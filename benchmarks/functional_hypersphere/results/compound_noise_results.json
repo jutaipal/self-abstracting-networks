@@ -1,0 +1,1035 @@
+{
+  "wall_total_s": 55.2,
+  "summary": {
+    "N6_Compound_Hetero_Outliers": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 3.1318,
+        "ood_rmse_mean": 5.8418,
+        "ood_cat_pct_mean": 83.78,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diags": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 3.5206,
+        "ood_rmse_mean": 6.2254,
+        "ood_cat_pct_mean": 85.28,
+        "var_f1_mean": 0.111,
+        "n_nodes_mean": 0.33,
+        "flops_mean": 1.0,
+        "diags": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 1.1589,
+        "ood_rmse_mean": 1.5772,
+        "ood_cat_pct_mean": 51.17,
+        "var_f1_mean": 0.859,
+        "n_nodes_mean": 2.0,
+        "flops_mean": 11.3,
+        "diags": null
+      },
+      "FHS_Always_Hetero": {
+        "id_rmse_mean": 2.9538,
+        "ood_rmse_mean": 5.6329,
+        "ood_cat_pct_mean": 81.89,
+        "var_f1_mean": 0.302,
+        "n_nodes_mean": 1.0,
+        "flops_mean": 2.7,
+        "diags": null
+      },
+      "FHS_Adaptive_Composable": {
+        "id_rmse_mean": 0.2951,
+        "ood_rmse_mean": 0.9402,
+        "ood_cat_pct_mean": 6.5,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.33,
+        "flops_mean": 15.3,
+        "diags": [
+          "compound_hetero_t",
+          "compound_hetero_t",
+          "compound_hetero_t"
+        ]
+      }
+    },
+    "N6_Compound_Hetero_Outliers_NULL": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 1.3468,
+        "ood_rmse_mean": 1.9409,
+        "ood_cat_pct_mean": 45.83,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diags": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 0.4073,
+        "ood_rmse_mean": 0.4073,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diags": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 0.0239,
+        "ood_rmse_mean": 0.0239,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diags": null
+      },
+      "FHS_Always_Hetero": {
+        "id_rmse_mean": 0.1637,
+        "ood_rmse_mean": 0.1637,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diags": null
+      },
+      "FHS_Adaptive_Composable": {
+        "id_rmse_mean": 0.0156,
+        "ood_rmse_mean": 0.0156,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diags": [
+          "compound_hetero_t",
+          "student_t_robust",
+          "compound_hetero_t"
+        ]
+      }
+    },
+    "N7_NegBin_SeqCount_MPRA": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 0.6802,
+        "ood_rmse_mean": 1.6813,
+        "ood_cat_pct_mean": 39.89,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diags": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 0.1109,
+        "ood_rmse_mean": 0.43,
+        "ood_cat_pct_mean": 3.39,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.0,
+        "flops_mean": 15.3,
+        "diags": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 0.1408,
+        "ood_rmse_mean": 0.664,
+        "ood_cat_pct_mean": 5.06,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.33,
+        "flops_mean": 16.7,
+        "diags": null
+      },
+      "FHS_Always_Hetero": {
+        "id_rmse_mean": 0.1688,
+        "ood_rmse_mean": 0.7039,
+        "ood_cat_pct_mean": 5.44,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.33,
+        "flops_mean": 16.7,
+        "diags": null
+      },
+      "FHS_Adaptive_Composable": {
+        "id_rmse_mean": 0.1007,
+        "ood_rmse_mean": 0.4258,
+        "ood_cat_pct_mean": 3.55,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 3.33,
+        "flops_mean": 16.7,
+        "diags": [
+          "student_t_robust",
+          "student_t_robust",
+          "student_t_robust"
+        ]
+      }
+    },
+    "N7_NegBin_SeqCount_MPRA_NULL": {
+      "Ens_Naive_L2": {
+        "id_rmse_mean": 0.202,
+        "ood_rmse_mean": 0.3462,
+        "ood_cat_pct_mean": 1.61,
+        "var_f1_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 59136.0,
+        "diags": null
+      },
+      "FHS_Euclidean_Fixed": {
+        "id_rmse_mean": 0.0134,
+        "ood_rmse_mean": 0.0134,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diags": null
+      },
+      "FHS_Always_Huber": {
+        "id_rmse_mean": 0.0453,
+        "ood_rmse_mean": 0.0453,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diags": null
+      },
+      "FHS_Always_Hetero": {
+        "id_rmse_mean": 0.023,
+        "ood_rmse_mean": 0.023,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diags": null
+      },
+      "FHS_Adaptive_Composable": {
+        "id_rmse_mean": 0.0453,
+        "ood_rmse_mean": 0.0453,
+        "ood_cat_pct_mean": 0.0,
+        "var_f1_mean": 1.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "diags": [
+          "student_t_robust",
+          "student_t_robust",
+          "student_t_robust"
+        ]
+      }
+    }
+  },
+  "runs": [
+    {
+      "regime": "N6_Compound_Hetero_Outliers",
+      "is_null": false,
+      "seed": 0,
+      "wall_s": 20.75,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 3.2512,
+          "ood_rmse": 5.9305,
+          "id_cat_pct": 77.0,
+          "ood_cat_pct": 85.83,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 3.7511,
+          "ood_rmse": 6.8914,
+          "id_cat_pct": 81.0,
+          "ood_cat_pct": 87.17,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 1.325,
+          "ood_rmse": 1.8117,
+          "id_cat_pct": 46.33,
+          "ood_cat_pct": 58.67,
+          "n_nodes": 2,
+          "var_f1": 0.8,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 14,
+          "nodes": [
+            "(+0.82*x_0-0.53*x_1-0.18*x_5+0.15*x_3)",
+            "x_2*x_3"
+          ]
+        },
+        "FHS_Always_Hetero": {
+          "id_rmse": 3.7079,
+          "ood_rmse": 6.9072,
+          "id_cat_pct": 79.83,
+          "ood_cat_pct": 87.67,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_Composable": {
+          "id_rmse": 0.314,
+          "ood_rmse": 0.9667,
+          "id_cat_pct": 0.67,
+          "ood_cat_pct": 6.17,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "compound_hetero_t",
+          "flops": 14,
+          "nodes": [
+            "(+0.82*x_0-0.57*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N6_Compound_Hetero_Outliers",
+      "is_null": false,
+      "seed": 1,
+      "wall_s": 24.27,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 3.4603,
+          "ood_rmse": 6.3094,
+          "id_cat_pct": 75.5,
+          "ood_cat_pct": 86.17,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 3.0697,
+          "ood_rmse": 5.1599,
+          "id_cat_pct": 76.17,
+          "ood_cat_pct": 81.33,
+          "n_nodes": 1,
+          "var_f1": 0.3333,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 3,
+          "nodes": [
+            "x_0"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 1.0625,
+          "ood_rmse": 1.4676,
+          "id_cat_pct": 27.33,
+          "ood_cat_pct": 46.17,
+          "n_nodes": 2,
+          "var_f1": 0.8889,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 10,
+          "nodes": [
+            "(+0.75*x_0-0.66*x_1)",
+            "x_2*x_3"
+          ]
+        },
+        "FHS_Always_Hetero": {
+          "id_rmse": 2.2578,
+          "ood_rmse": 4.4435,
+          "id_cat_pct": 62.0,
+          "ood_cat_pct": 76.67,
+          "n_nodes": 2,
+          "var_f1": 0.5714,
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "flops": 5,
+          "nodes": [
+            "x_0",
+            "x_1"
+          ]
+        },
+        "FHS_Adaptive_Composable": {
+          "id_rmse": 0.2482,
+          "ood_rmse": 0.8724,
+          "id_cat_pct": 0.67,
+          "ood_cat_pct": 7.0,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "compound_hetero_t",
+          "flops": 14,
+          "nodes": [
+            "(+0.77*x_0-0.64*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N6_Compound_Hetero_Outliers",
+      "is_null": false,
+      "seed": 2,
+      "wall_s": 23.9,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 2.6839,
+          "ood_rmse": 5.2856,
+          "id_cat_pct": 66.5,
+          "ood_cat_pct": 79.33,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 3.741,
+          "ood_rmse": 6.6249,
+          "id_cat_pct": 79.0,
+          "ood_cat_pct": 87.33,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 1.0891,
+          "ood_rmse": 1.4524,
+          "id_cat_pct": 32.67,
+          "ood_cat_pct": 48.67,
+          "n_nodes": 2,
+          "var_f1": 0.8889,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 10,
+          "nodes": [
+            "(+0.83*x_0-0.56*x_1)",
+            "x_2*x_3"
+          ]
+        },
+        "FHS_Always_Hetero": {
+          "id_rmse": 2.8958,
+          "ood_rmse": 5.5481,
+          "id_cat_pct": 71.67,
+          "ood_cat_pct": 81.33,
+          "n_nodes": 1,
+          "var_f1": 0.3333,
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "flops": 3,
+          "nodes": [
+            "x_0"
+          ]
+        },
+        "FHS_Adaptive_Composable": {
+          "id_rmse": 0.3231,
+          "ood_rmse": 0.9816,
+          "id_cat_pct": 0.83,
+          "ood_cat_pct": 6.33,
+          "n_nodes": 4,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "compound_hetero_t",
+          "flops": 18,
+          "nodes": [
+            "(+0.79*x_0-0.58*x_1+0.17*x_4)",
+            "x_2*x_3",
+            "abs(x_4)",
+            "x_4"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N6_Compound_Hetero_Outliers_NULL",
+      "is_null": true,
+      "seed": 0,
+      "wall_s": 12.68,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 1.8154,
+          "ood_rmse": 2.7049,
+          "id_cat_pct": 22.33,
+          "ood_cat_pct": 34.33,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.3921,
+          "ood_rmse": 0.3921,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0522,
+          "ood_rmse": 0.0522,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Hetero": {
+          "id_rmse": 0.1456,
+          "ood_rmse": 0.1456,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_Composable": {
+          "id_rmse": 0.0127,
+          "ood_rmse": 0.0127,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "compound_hetero_t",
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N6_Compound_Hetero_Outliers_NULL",
+      "is_null": true,
+      "seed": 1,
+      "wall_s": 9.69,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.7928,
+          "ood_rmse": 1.1238,
+          "id_cat_pct": 22.33,
+          "ood_cat_pct": 40.83,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.5605,
+          "ood_rmse": 0.5605,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0108,
+          "ood_rmse": 0.0108,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Hetero": {
+          "id_rmse": 0.2263,
+          "ood_rmse": 0.2263,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_Composable": {
+          "id_rmse": 0.0108,
+          "ood_rmse": 0.0108,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N6_Compound_Hetero_Outliers_NULL",
+      "is_null": true,
+      "seed": 2,
+      "wall_s": 10.47,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 1.4322,
+          "ood_rmse": 1.994,
+          "id_cat_pct": 47.17,
+          "ood_cat_pct": 62.33,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.2693,
+          "ood_rmse": 0.2693,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0088,
+          "ood_rmse": 0.0088,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Hetero": {
+          "id_rmse": 0.1191,
+          "ood_rmse": 0.1191,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_Composable": {
+          "id_rmse": 0.0232,
+          "ood_rmse": 0.0232,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "compound_hetero_t",
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N7_NegBin_SeqCount_MPRA",
+      "is_null": false,
+      "seed": 0,
+      "wall_s": 22.42,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.8384,
+          "ood_rmse": 1.9234,
+          "id_cat_pct": 21.5,
+          "ood_cat_pct": 46.33,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0847,
+          "ood_rmse": 0.2464,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 1.67,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 18,
+          "nodes": [
+            "(+0.79*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.067,
+          "ood_rmse": 0.2303,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 1.83,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 18,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Always_Hetero": {
+          "id_rmse": 0.2876,
+          "ood_rmse": 1.305,
+          "id_cat_pct": 1.17,
+          "ood_cat_pct": 9.17,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "flops": 14,
+          "nodes": [
+            "(+0.77*x_0-0.64*x_1)",
+            "x_2*x_3",
+            "square(x_4)"
+          ]
+        },
+        "FHS_Adaptive_Composable": {
+          "id_rmse": 0.067,
+          "ood_rmse": 0.2302,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 1.83,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 18,
+          "nodes": [
+            "(+0.78*x_0-0.62*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N7_NegBin_SeqCount_MPRA",
+      "is_null": false,
+      "seed": 1,
+      "wall_s": 24.53,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.6064,
+          "ood_rmse": 1.5128,
+          "id_cat_pct": 8.0,
+          "ood_cat_pct": 34.83,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.1235,
+          "ood_rmse": 0.4969,
+          "id_cat_pct": 0.33,
+          "ood_cat_pct": 3.33,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 14,
+          "nodes": [
+            "(+0.78*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.2419,
+          "ood_rmse": 1.2328,
+          "id_cat_pct": 0.67,
+          "ood_cat_pct": 8.17,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 14,
+          "nodes": [
+            "(+0.78*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "square(x_4)"
+          ]
+        },
+        "FHS_Always_Hetero": {
+          "id_rmse": 0.0774,
+          "ood_rmse": 0.211,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 1.33,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "flops": 18,
+          "nodes": [
+            "(+0.77*x_0-0.64*x_1)",
+            "x_2*x_3",
+            "exp_neg_sq(x_4)"
+          ]
+        },
+        "FHS_Adaptive_Composable": {
+          "id_rmse": 0.1219,
+          "ood_rmse": 0.5182,
+          "id_cat_pct": 0.33,
+          "ood_cat_pct": 3.83,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 14,
+          "nodes": [
+            "(+0.78*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N7_NegBin_SeqCount_MPRA",
+      "is_null": false,
+      "seed": 2,
+      "wall_s": 23.47,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.5959,
+          "ood_rmse": 1.6078,
+          "id_cat_pct": 8.0,
+          "ood_cat_pct": 38.5,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.1245,
+          "ood_rmse": 0.5468,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 5.17,
+          "n_nodes": 3,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 14,
+          "nodes": [
+            "(+0.78*x_0-0.63*x_1)",
+            "x_2*x_3",
+            "abs(x_4)"
+          ]
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.1135,
+          "ood_rmse": 0.5289,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 5.17,
+          "n_nodes": 4,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 18,
+          "nodes": [
+            "(+0.77*x_0-0.63*x_1-0.14*x_2)",
+            "x_2*x_3",
+            "abs(x_4)",
+            "x_2"
+          ]
+        },
+        "FHS_Always_Hetero": {
+          "id_rmse": 0.1414,
+          "ood_rmse": 0.5958,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 5.83,
+          "n_nodes": 4,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "flops": 18,
+          "nodes": [
+            "(+0.78*x_0-0.61*x_1-0.16*x_2)",
+            "x_2*x_3",
+            "abs(x_4)",
+            "x_2"
+          ]
+        },
+        "FHS_Adaptive_Composable": {
+          "id_rmse": 0.1133,
+          "ood_rmse": 0.5289,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 5.0,
+          "n_nodes": 4,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 18,
+          "nodes": [
+            "(+0.77*x_0-0.63*x_1-0.15*x_2)",
+            "x_2*x_3",
+            "abs(x_4)",
+            "x_2"
+          ]
+        }
+      }
+    },
+    {
+      "regime": "N7_NegBin_SeqCount_MPRA_NULL",
+      "is_null": true,
+      "seed": 0,
+      "wall_s": 10.41,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.1553,
+          "ood_rmse": 0.2316,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0039,
+          "ood_rmse": 0.0039,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0498,
+          "ood_rmse": 0.0498,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Hetero": {
+          "id_rmse": 0.0163,
+          "ood_rmse": 0.0163,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_Composable": {
+          "id_rmse": 0.0498,
+          "ood_rmse": 0.0498,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N7_NegBin_SeqCount_MPRA_NULL",
+      "is_null": true,
+      "seed": 1,
+      "wall_s": 9.6,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.1873,
+          "ood_rmse": 0.3027,
+          "id_cat_pct": 0.17,
+          "ood_cat_pct": 0.17,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.0194,
+          "ood_rmse": 0.0194,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0507,
+          "ood_rmse": 0.0507,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Hetero": {
+          "id_rmse": 0.033,
+          "ood_rmse": 0.033,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_Composable": {
+          "id_rmse": 0.0507,
+          "ood_rmse": 0.0507,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    },
+    {
+      "regime": "N7_NegBin_SeqCount_MPRA_NULL",
+      "is_null": true,
+      "seed": 2,
+      "wall_s": 10.36,
+      "arms": {
+        "Ens_Naive_L2": {
+          "id_rmse": 0.2635,
+          "ood_rmse": 0.5044,
+          "id_cat_pct": 0.67,
+          "ood_cat_pct": 4.67,
+          "n_nodes": 0,
+          "var_f1": 0.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 59136
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse": 0.017,
+          "ood_rmse": 0.017,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "gaussian_l2",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Huber": {
+          "id_rmse": 0.0353,
+          "ood_rmse": 0.0353,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Always_Hetero": {
+          "id_rmse": 0.0197,
+          "ood_rmse": 0.0197,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "heteroscedastic_precision",
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Adaptive_Composable": {
+          "id_rmse": 0.0353,
+          "ood_rmse": 0.0353,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "var_f1": 1.0,
+          "diagnosed_primitive": "student_t_robust",
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    }
+  ]
+}

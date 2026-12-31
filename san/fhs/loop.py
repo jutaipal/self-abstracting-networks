@@ -121,6 +121,14 @@ def _train_replica(
     def _loss_fn(pred: torch.Tensor, target: torch.Tensor, w_t: Optional[torch.Tensor], ep_i: int) -> torch.Tensor:
         if loss_mode == "weighted_mse" and w_t is not None:
             return torch.mean(w_t * ((pred - target) ** 2))
+        if loss_mode == "weighted_student_t" and w_t is not None:
+            # Precision-whitened Student-t NLL: z_i = sqrt(w_i) * (pred_i - target_i) / scale
+            sqrt_w = torch.sqrt(torch.clamp(w_t, min=1e-5))
+            z = sqrt_w * (pred - target)
+            if ep_i < max(15, epochs // 4):
+                return torch.nn.functional.huber_loss(z, torch.zeros_like(z), delta=1.35 * scale)
+            z2 = (z / scale) ** 2
+            return 0.5 * (nu + 1.0) * torch.mean(torch.log1p(z2 / nu))
         if loss_mode == "huber":
             return torch.nn.functional.huber_loss(pred, target, delta=1.35 * scale)
         if loss_mode == "student_t":
@@ -183,7 +191,7 @@ class IterativeFHSLoop:
         inner_max_rounds: int = 4,
         inject_crystal_features: bool = True,
         cross_fit_peeling: bool = True,
-        noise_primitive: str = "gaussian_l2",  # "auto" | "gaussian_l2" | "student_t_robust" | "heteroscedastic_precision" | "skewed_mean_preserving" | "correlated_field"
+        noise_primitive: str = "gaussian_l2",  # "auto" | "gaussian_l2" | "student_t_robust" | "heteroscedastic_precision" | "compound_hetero_t" | "skewed_mean_preserving" | "correlated_field"
         alpha: float = 0.05,
         seed: int = 0,
     ):
@@ -211,7 +219,7 @@ class IterativeFHSLoop:
         so every split `sp` is predicted out-of-split (immune to 15-sigma spikes and preserving
         within-split spatial correlation of random fields!).
         """
-        if self.noise_primitive not in ("auto", "heteroscedastic_precision"):
+        if self.noise_primitive not in ("auto", "heteroscedastic_precision", "compound_hetero_t"):
             return make_fixed_noise_diagnosis(self.noise_primitive)
 
         d = X_tr.shape[1]
@@ -221,17 +229,17 @@ class IterativeFHSLoop:
         idx_b = np.concatenate(splits[half:])
         mad_y = max(1.4826 * float(np.median(np.abs(y_tr - float(np.median(y_tr))))), 0.3)
 
-        m_a = _InjectedReplicaMLP(d_in=d, hidden=48)
-        m_b = _InjectedReplicaMLP(d_in=d, hidden=48)
+        m_a = _InjectedReplicaMLP(d_in=d, hidden=64)
+        m_b = _InjectedReplicaMLP(d_in=d, hidden=64)
         _train_replica(
             m_a, X_tr[idx_a], y_tr[idx_a],
-            epochs=90, lr=8e-3, weight_decay=3e-3, seed=7000 + self.seed,
-            loss_mode="huber", robust_scale=mad_y,
+            epochs=130, lr=7e-3, weight_decay=2e-3, seed=7000 + self.seed,
+            loss_mode="student_t", robust_scale=mad_y, student_nu=2.6,
         )
         _train_replica(
             m_b, X_tr[idx_b], y_tr[idx_b],
-            epochs=90, lr=8e-3, weight_decay=3e-3, seed=7001 + self.seed,
-            loss_mode="huber", robust_scale=mad_y,
+            epochs=130, lr=7e-3, weight_decay=2e-3, seed=7001 + self.seed,
+            loss_mode="student_t", robust_scale=mad_y, student_nu=2.6,
         )
         oof = np.zeros(len(y_tr), dtype=np.float64)
         oof[idx_b] = _eval_predictor(m_a, X_tr[idx_b])
@@ -258,7 +266,7 @@ class IterativeFHSLoop:
         prim = noise_diag.chosen_primitive if noise_diag is not None else "gaussian_l2"
         var_mod = noise_diag.variance_model if noise_diag is not None else None
         if not graph.nodes:
-            if prim == "student_t_robust":
+            if prim in ("student_t_robust", "compound_hetero_t"):
                 return np.full(n, float(np.median(y_disc)), dtype=np.float64)
             return np.full(n, float(np.mean(y_disc)), dtype=np.float64)
         if not self.cross_fit_peeling:
@@ -302,7 +310,11 @@ class IterativeFHSLoop:
         self.last_noise_diagnosis = noise_diag
         prim = noise_diag.chosen_primitive
         var_mod = noise_diag.variance_model
-        pw_pr = var_mod.precision_weights(X_pr) if (prim == "heteroscedastic_precision" and var_mod is not None) else None
+        pw_pr = (
+            var_mod.precision_weights(X_pr)
+            if (prim in ("heteroscedastic_precision", "compound_hetero_t") and var_mod is not None)
+            else None
+        )
 
         master_graph = FHSGraph(d_in=d)
         fit_crystal_readout_with_primitive(master_graph, X_tr, y_tr, prim, var_model=var_mod)
@@ -317,6 +329,22 @@ class IterativeFHSLoop:
                 oof_pred = self._cross_fitted_crystal_preds(master_graph, X_tr, y_tr, splits, noise_diag=noise_diag)
                 r_tr = y_tr - oof_pred
                 r_va = y_va - master_graph.predict_crystal(X_va)
+                # Closed-loop Noise Refinement: after Round 0 peels dominant signal, re-diagnose
+                # noise on the cleaner peeled residual so unmodeled signal cannot mask sigma(x)!
+                if outer_t == 1 and self.noise_primitive == "auto":
+                    refined_diag = diagnose_noise_character(X_tr, r_tr, splits=splits)
+                    # Upgrade to heteroscedastic/compound if peeled residuals cleanly expose sigma(x)!
+                    if refined_diag.chosen_primitive in ("heteroscedastic_precision", "compound_hetero_t"):
+                        noise_diag = refined_diag
+                        self.last_noise_diagnosis = noise_diag
+                        prim = noise_diag.chosen_primitive
+                        var_mod = noise_diag.variance_model
+                        pw_pr = var_mod.precision_weights(X_pr) if var_mod is not None else None
+                        fit_crystal_readout_with_primitive(master_graph, X_tr, y_tr, prim, var_model=var_mod)
+                        curr_cf_nll = proper_nll_with_primitive(y_va, master_graph.predict_crystal(X_va), X_va, noise_diag)
+                        oof_pred = self._cross_fitted_crystal_preds(master_graph, X_tr, y_tr, splits, noise_diag=noise_diag)
+                        r_tr = y_tr - oof_pred
+                        r_va = y_va - master_graph.predict_crystal(X_va)
             else:
                 r_tr = y_tr.copy()
                 r_va = y_va.copy()
@@ -333,7 +361,12 @@ class IterativeFHSLoop:
                 c_std = np.maximum(np.std(c_tr, axis=0), 1e-6)
 
             # Determine matched PyTorch training loss for this noise primitive
-            if prim == "student_t_robust":
+            if prim == "compound_hetero_t" and var_mod is not None:
+                loss_mode = "weighted_student_t"
+                w_all = var_mod.precision_weights(X_tr)
+                z_tr = np.sqrt(w_all) * r_tr
+                r_scale = max(1.4826 * float(np.median(np.abs(z_tr - float(np.median(z_tr))))), 0.20)
+            elif prim in ("student_t_robust", "compound_hetero_t"):
                 loss_mode = "student_t"
                 r_scale = max(1.4826 * float(np.median(np.abs(r_tr - float(np.median(r_tr))))), 0.25)
             elif prim == "heteroscedastic_precision" and var_mod is not None:
@@ -354,7 +387,11 @@ class IterativeFHSLoop:
                     c_std=c_std,
                     hidden=self.replica_hidden,
                 )
-                sw_sp = var_mod.precision_weights(X_tr[sp]) if (loss_mode == "weighted_mse" and var_mod is not None) else None
+                sw_sp = (
+                    var_mod.precision_weights(X_tr[sp])
+                    if (loss_mode in ("weighted_mse", "weighted_student_t") and var_mod is not None)
+                    else None
+                )
                 _train_replica(
                     mod, X_tr[sp], r_tr[sp],
                     epochs=self.replica_epochs, lr=6e-3, weight_decay=2e-3, seed=rep_seed,
@@ -367,8 +404,8 @@ class IterativeFHSLoop:
             G_pr = np.stack([_eval_predictor(m, X_pr) for m in reps], axis=0)
             res_fhs = fhs_multi_replica(G_pr, probe_weights=pw_pr, center=True, alpha=self.alpha, seed=self.seed + outer_t)
             res_active = bool(res_fhs.signal_above_shell)
-            if prim == "student_t_robust":
-                mom = median_of_means_fhs(G_pr, alpha=self.alpha, seed=self.seed + outer_t)
+            if prim in ("student_t_robust", "compound_hetero_t"):
+                mom = median_of_means_fhs(G_pr, probe_weights=pw_pr, alpha=self.alpha, seed=self.seed + outer_t)
                 res_active = bool(res_active and mom["signal_above_shell"])
             elif prim == "correlated_field":
                 cf_g = correlated_field_fhs_gate(G_pr, noise_diag.spatial_autocorr, alpha=self.alpha)

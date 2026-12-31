@@ -1,6 +1,6 @@
 # Functional Hypersphere Subtraction (`functional-hypersphere-subtraction`)
 
-> **Core module:** [`san/fhs/`](../../san/fhs/) (`17/17` unit tests in [`tests/test_fhs.py`](../../tests/test_fhs.py), zero-torch lazy import in `san/__init__.py`)
+> **Core module:** [`san/fhs/`](../../san/fhs/) (`18/18` unit tests in [`tests/test_fhs.py`](../../tests/test_fhs.py), zero-torch lazy import in `san/__init__.py`)
 > **Mathematical foundation & prior-art audit:** [`san/fhs/THEORY.md`](../../san/fhs/THEORY.md)
 > **Human-readable 4-page PDF brief (visually verified):** [`Functional_Hypersphere_Subtraction_Report.pdf`](Functional_Hypersphere_Subtraction_Report.pdf)
 > **Honest boundaries & 5-field future-model handoff:** [`OPEN_WALLS.md`](OPEN_WALLS.md)
@@ -11,12 +11,13 @@
 
 **Decisive Question:** *Does noise-corrected functional graph reconstruction provide value beyond simply averaging independent models?*
 
-**Empirical Verdict (450 matched-budget runs: 9 locked regimes × 10 arms × 5 seeds, plus 5 diagnostic, closed-loop & adaptive-noise studies):**
-- **Yes, decisively on structured, sparse, rare, interaction, collinear, cross-environment, and heterogeneous-architecture problems** — where **Functional Hypersphere Subtraction (FHS)** beats **BOTH** the matched-data 4-replica parent ensemble (`Ensemble_Disjoint`, **8/9 OOD wins**) **AND** the stronger 4×-data bootstrap ensemble (`Ensemble_FullData`, **6/9 OOD wins**), while cutting median inference compute by **2,787×** (`0–27 FLOPs` vs. `27k–44k FLOPs`), cutting OOD catastrophic errors dramatically, and exposing exact human-readable equations with **0.0 pure-noise false discoveries**.
+**Empirical Verdict (450 matched-budget runs: 9 locked regimes × 10 arms × 5 seeds, plus 7 diagnostic, closed-loop, composable-noise & Track 2 biological/real-assay studies):**
+- **Yes, decisively on structured, sparse, rare, interaction, collinear, cross-environment, heterogeneous-architecture, compound-noise, and real experimental chemistry (`esol_delaney.csv`) problems** — where **Functional Hypersphere Subtraction (FHS)** beats **BOTH** the matched-data 4-replica parent ensemble (`Ensemble_Disjoint`, **8/9 OOD wins**) **AND** the stronger 4×-data bootstrap ensemble (`Ensemble_FullData`, **6/9 OOD wins**), wins **5/5 CV folds + Heavy-MW OOD extrapolation** on real Delaney solubility (`0.788` vs `0.888` CV, `1.160` vs `1.946` MW-OOD), while cutting median inference compute dramatically and maintaining **0.0 pure-noise false discoveries** across every null control.
 - **Honest Boundaries (No Universal Superiority Claimed):**
   1. **Same-environment reproducible confounders (`S2a`):** Same-distribution FHS cannot distinguish a spurious confounder shared across all training splits from causal signal (Theorem 4 Information Wall; OOD RMSE `1.770` vs. `0.048` when cross-environment replication is available in `S2b`).
   2. **Dense, high-intrinsic-dimensional unstructured functions (`S8`):** Pure symbolic `FHS_Graph_Crystal` underfits (`1.239` OOD). Adding the gated bidirectional neural residual (`FHS_Graph_BiDir`) beats `Ensemble_Disjoint` on ID (`0.881 vs 0.897`) and narrows OOD (`1.157 vs 1.111`), while `Single_MLP_Reg` (`0.849`) and `Ensemble_FullData` (`0.929`) remain ahead on dense targets.
   3. **Single-model recovery without retraining:** Last-layer ridge-influence splits (`SingleModel_FHS`) and subnetwork splits remove readout-level sampling noise, but capture only ~15–25% of full sampling noise variance because representation-level noise is baked into frozen hidden weights (Exp 3).
+  4. **Rare-mechanism vs. impulsive-outlier indistinguishability (`Track 2A DNA_MPRA_Compound_Noise`, Wall 6):** Under simultaneous 5% impulsive PCR spikes ($\pm 9.0$) and 2% rare biological dimer switches (`M11*M12`, `M13*M14`), marginal redescending Student-$t$ loss rejects PCR spikes and decoys cleanly (`0` Null FP) at the cost of down-weighting undiscovered 2% rare dimers (`OPEN_WALLS.md` Wall 6).
 
 ---
 
@@ -38,7 +39,7 @@ Full per-seed JSON & F45 metrics (including rare-stratum RMSE, catastrophic erro
 
 ---
 
-## 3. Targeted Diagnostic, Recursive, Closed-Loop & Adaptive-Noise Studies (Exps 2–6)
+## 3. Targeted Diagnostic, Recursive, Closed-Loop, Composable-Noise & Track 2 Studies (Exps 2–8)
 
 1. **Exp 2 — Exact Factorial Noise Decomposition & Unequal Sample Sizes:**
    - 4 samples × 3 seeds (12 models): `Total = 4.3058 = Reproducible Signal (3.5256) + Sampling Var (0.5940) + Optimization Var (0.1862)` (exact identity residual = `0.0`).
@@ -53,12 +54,13 @@ Full per-seed JSON & F45 metrics (including rare-stratum RMSE, catastrophic erro
 4. **Exp 5 — Closed-Loop Iterative FHS on Noisy Data (`san/fhs/loop.py`, [`results/closed_loop_results.json`](results/closed_loop_results.json)):**
    - Naive self-distillation degrades across rounds (F31 echo chamber), whereas cross-fitted residual peeling + Crystal→Neural feature injection (`IterativeFHSLoop`, $R=2$) drops OOD RMSE **16.9×** on masked 2+3-XOR (`3.551 → 0.210`, `F1: 0.57 → 1.00`, 13 FLOPs) and **3×** ID on masked 3-tier hierarchy, with **0 nodes / 0 FLOPs** on pure noise.
 5. **Exp 6 — Adaptive Random-Noise Primitives (`san/fhs/noise_primitives.py`, [`results/noise_primitives_results.json`](results/noise_primitives_results.json)):**
-   - Across 5 distinct zero-mean random noise characters + 5 matched pure-noise null controls (3 seeds = 30 runs), `IterativeFHSLoop(noise_primitive="auto")` achieves **30/30 (100%) autonomous diagnosis accuracy** (zero test peeking) and **0/15 false discoveries** on all 5 null controls:
-     - `N1_Gaussian_Homoscedastic`: ID RMSE `0.171` vs. `0.694` (`Ens_Naive_L2`), `F1 = 1.00`.
-     - `N2_HeavyTail_Outliers` (Student-$t$ + 6% $\pm 16\sigma$ spikes): ID RMSE **`0.127`** vs. `0.812` (`FHS_Euclidean_Fixed`) and `1.575` (`Ens_L2`); OOD catastrophic error drops `69.7% → 2.9%`.
-     - `N3_Heteroscedastic_10x` ($10\times$ variance swing on $x_5, x_6$): ID RMSE **`0.277`** vs. `1.059` (`FHS_Euclidean_Fixed`), `1.225` (`FHS_Always_Huber`), and `1.694` (`Ens_L2`); OOD catastrophic error drops `72.1% → 5.7%`, `F1 = 1.00`.
-     - `N4_Skewed_ZeroMean` ($90\%$ at $-0.45$, $10\%$ at $+4.05$): ID RMSE **`0.135`** (`|bias| = 0.034`) vs. `0.442` (`|bias| = 0.434`) for blind `FHS_Always_Huber` (and `0.035` vs. `0.414` on Null!).
-     - `N5_Correlated_RandomField` (independent smooth GP per split): ID RMSE **`0.434`** vs. `0.757` (`Ens_L2`), `0` FP on Null (`0.244` vs. `0.631` `Ens_L2`).
+   - Across 5 distinct zero-mean random noise characters + 5 matched pure-noise null controls (3 seeds = 30 runs), `IterativeFHSLoop(noise_primitive="auto")` achieves **30/30 (100%) autonomous diagnosis accuracy** (zero test peeking) and **0/15 false discoveries** on all 5 null controls.
+6. **Exp 7 — Composable Compound & Sequencing-Count Random Noise ([`results/compound_noise_results.json`](results/compound_noise_results.json)):**
+   - On `N6_Compound_Hetero_Outliers` (simultaneous 12× $\sigma(x)^2$ + 5.5% $\pm 16\sigma(x)$ spikes), closed-loop noise refinement + `compound_hetero_t` reaches **`0.295` ID RMSE (`F1 = 1.00` across all 3 seeds)** — crushing **every** single-character fixed primitive (`Ens_L2 = 3.132`, `FHS_EU = 3.521`, `FHS_HET = 2.954`, `FHS_HB = 1.159`) with `0.00` FP (`0.016` RMSE) on `N6_NULL`.
+   - On `N7_NegBin_SeqCount_MPRA` (log Negative-Binomial sequencing counts + 4% PCR spikes), reaches **`0.101` ID RMSE (`F1 = 1.00`)** vs. `0.680` (`Ens_L2`) and `0.00` FP on `N7_NULL`.
+7. **Exp 8 — Mandatory Track 2 Biological & Real-Assay Validation ([`results/track2_bio_results.json`](results/track2_bio_results.json)):**
+   - **Track 2B — Real Experimental Delaney ESOL Molecular Solubility (`1,128` real molecules, zero synthetic noise):** `FHS_Adaptive_BiDir` wins **5/5 CV folds** (**`0.788` RMSE, $R^2=0.855$, `5.6%` Cat>1.5**) vs. `MLP_Ens_L2` (`0.888`, $R^2=0.812$, `8.0%`) and `Additive_Ridge` (`1.108`, $R^2=0.712$, `15.6%`), and slashes **Heavy-MW OOD extrapolation RMSE** from `1.946` (`MLP_Ens_L2`, `34.1%` Cat) and `1.746` (`Additive_Ridge`) down to **`1.160` (`20.4%` Cat)** at **10.7× fewer FLOPs** (`3,576` vs. `38,400`), autonomously diagnosing chemically correlated residual fields (`correlated_field`) on 5/6 splits!
+   - **Track 2A — Epistatic 120-bp DNA Sequence-to-Expression (`PWM500`-style, supplied 18-motif dictionary):** On `DNA_Gaussian_Assay`, `FHS_Adaptive_Crystal` matches `MLP_Ens_L2` on ID (`0.499` vs. `0.498`) at **1,434× fewer FLOPs** (`35` vs. `50,176`) with `0.0` decoys; on `DNA_MPRA_Compound_NULL`, achieves **0 FP / `0.011` RMSE** (23× better than `MLP_Ens_L2`); on `DNA_MPRA_Compound_Noise`, beats `FHS_Euclidean_Fixed` (`1.325` vs. `1.622` OOD) while exposing **Wall 6** (2% rare dimers vs. 5% impulsive PCR spikes).
 
 ---
 
@@ -68,4 +70,6 @@ Full per-seed JSON & F45 metrics (including rare-stratum RMSE, catastrophic erro
 bash benchmarks/functional_hypersphere/replay.sh
 python benchmarks/functional_hypersphere/run_closed_loop_experiment.py
 python benchmarks/functional_hypersphere/run_noise_primitives_experiment.py
+python benchmarks/functional_hypersphere/run_compound_noise_experiment.py
+python benchmarks/functional_hypersphere/run_track2_bio_experiment.py
 ```

@@ -67,6 +67,33 @@ def heteroscedastic_nll_bits(y: np.ndarray, pred: np.ndarray, var_hat: np.ndarra
     return float(nll_nats / math.log(2.0))
 
 
+def heteroscedastic_student_t_nll_bits(
+    y: np.ndarray,
+    pred: np.ndarray,
+    var_hat: np.ndarray,
+    nu: float = 3.0,
+) -> float:
+    """Proper heteroscedastic Student-t NLL in bits for compound (heteroscedastic + outlier) noise."""
+    res = np.asarray(y, dtype=np.float64) - np.asarray(pred, dtype=np.float64)
+    n = len(res)
+    if n == 0:
+        return 0.0
+    sig = np.sqrt(np.maximum(np.asarray(var_hat, dtype=np.float64).ravel(), 1e-5))
+    z = res / sig
+    mad_z = float(np.median(np.abs(z - float(np.median(z)))))
+    c_base = max(1.4826 * mad_z, 1e-3)
+    c_const = gammaln(0.5 * (nu + 1.0)) - gammaln(0.5 * nu) - 0.5 * math.log(nu * math.pi)
+    sum_log_sig = float(np.sum(np.log(sig)))
+    best_nll = float("inf")
+    for mult in (0.6, 0.85, 1.0, 1.25, 1.6):
+        c = max(c_base * mult, 1e-4)
+        ll = n * (c_const - math.log(c)) - sum_log_sig - 0.5 * (nu + 1.0) * float(np.sum(np.log1p((z / c) ** 2 / nu)))
+        nll_bits = -ll / math.log(2.0)
+        if nll_bits < best_nll:
+            best_nll = nll_bits
+    return float(best_nll)
+
+
 def gaussian_nll_bits(y: np.ndarray, pred: np.ndarray) -> float:
     mse = max(float(np.mean((y - pred) ** 2)), 1e-12)
     return float(0.5 * len(y) * math.log2(2.0 * math.pi * math.e * mse))
@@ -75,19 +102,21 @@ def gaussian_nll_bits(y: np.ndarray, pred: np.ndarray) -> float:
 def median_of_means_fhs(
     G: np.ndarray,
     n_blocks: int = 9,
+    probe_weights: Optional[np.ndarray] = None,
     center: bool = True,
     alpha: float = 0.05,
     seed: int = 0,
 ) -> Dict[str, Any]:
     """Heavy-tail-safe Median-of-Means (MoM) FHS U-statistic across probe blocks.
 
-    Partitions M probes into B disjoint blocks, computes the exact cross-replica FHS
-    inner product S2_b and noise N2_b on each block, and takes the block MEDIAN.
-    Achieves sub-Gaussian concentration even when functional errors have heavy tails /
-    outliers (e.g. Student-t with nu=2.1)!
+    Supports optional `probe_weights` for compound heteroscedastic + heavy-tailed noise.
     """
     G_arr = np.asarray(G, dtype=np.float64)
     R, M = G_arr.shape
+    pw = None
+    if probe_weights is not None:
+        pw = np.maximum(np.asarray(probe_weights, dtype=np.float64).ravel(), 0.0)
+        pw = pw / max(float(np.sum(pw)), 1e-15)
     rng = np.random.default_rng(seed)
     perm = rng.permutation(M)
     B = max(3, min(int(n_blocks), M // 16))
@@ -100,17 +129,24 @@ def median_of_means_fhs(
         if center:
             Gb = Gb - np.median(Gb, axis=1, keepdims=True)
         g_bar = np.mean(Gb, axis=0)
-        s2_b = (float(np.mean(g_bar ** 2)) - float(np.mean(Gb ** 2)) / float(R)) * (float(R) / float(R - 1))
-        n2_b = float(np.sum((Gb - g_bar[None, :]) ** 2)) / float((R - 1) * len(idx))
+        if pw is None:
+            e_bar = float(np.mean(g_bar ** 2))
+            e_all = float(np.mean(Gb ** 2))
+            e_diff = float(np.sum((Gb - g_bar[None, :]) ** 2)) / float((R - 1) * len(idx))
+        else:
+            pwb = pw[idx]
+            pwb = pwb / max(float(np.sum(pwb)), 1e-15)
+            e_bar = float(np.sum(pwb * (g_bar ** 2)))
+            e_all = float(np.mean(np.sum((Gb ** 2) * pwb[None, :], axis=1)))
+            e_diff = float(np.sum(((Gb - g_bar[None, :]) ** 2) * pwb[None, :])) / float(R - 1)
+        s2_b = (e_bar - e_all / float(R)) * (float(R) / float(R - 1))
         s2_blocks[b_idx] = s2_b
-        n2_blocks[b_idx] = n2_b
+        n2_blocks[b_idx] = e_diff
 
     s2_med = float(np.median(s2_blocks))
     n2_med = float(np.median(n2_blocks))
-    # Empirical MAD across blocks gives outlier-proof noise shell!
     mad_s2 = float(np.median(np.abs(s2_blocks - s2_med))) * 1.4826
     z = math.sqrt(2.0 * math.log(max(2.0 / max(alpha, 1e-9), 2.0)))
-    # Also require positive majority of blocks (> 75%)
     frac_pos = float(np.mean(s2_blocks > 0.0))
     tau_mom = max(z * mad_s2 / math.sqrt(float(B)), z * math.sqrt(2.0 / max(float(R * (R - 1) * M), 1.0)) * n2_med)
     above = bool(s2_med > tau_mom and frac_pos >= 0.70 and s2_med > 1e-10)
@@ -273,7 +309,7 @@ def make_fixed_noise_diagnosis(
     """Create a fixed NoiseCharacterDiagnosis for controlled ablation arms."""
     var_mod = None
     het_r2 = 0.0
-    if primitive == "heteroscedastic_precision" and X_disc is not None and residuals_disc is not None:
+    if primitive in ("heteroscedastic_precision", "compound_hetero_t") and X_disc is not None and residuals_disc is not None:
         rc = np.asarray(residuals_disc, dtype=np.float64).ravel()
         rc = rc - float(np.mean(rc))
         var_mod = HeteroscedasticVarianceModel(ridge=25.0).fit(X_disc, rc ** 2)
@@ -292,6 +328,30 @@ def make_fixed_noise_diagnosis(
     )
 
 
+def _tail_stats(v: np.ndarray) -> Tuple[float, float, float, float, float]:
+    """Return (outlier_frac_4mad, tail_asym, ex_kurt, trim_skew, raw_skew) for vector v."""
+    vc = v - float(np.mean(v))
+    med = float(np.median(v))
+    mad = max(1.4826 * float(np.median(np.abs(v - med))), 1e-8)
+    pos_out = float(np.mean((v - med) > 4.0 * mad))
+    neg_out = float(np.mean((med - v) > 4.0 * mad))
+    out_frac = pos_out + neg_out
+    tail_asym = abs(pos_out - neg_out) / max(out_frac, 1e-8) if out_frac > 0.005 else 0.0
+
+    m2 = float(np.mean(vc ** 2))
+    m3 = float(np.mean(vc ** 3))
+    m4 = float(np.mean(vc ** 4))
+    raw_skew = m3 / max(m2 ** 1.5, 1e-12)
+    ex_kurt = m4 / max(m2 ** 2, 1e-12) - 3.0
+
+    v_trim = np.clip(v - med, -6.0 * mad, 6.0 * mad)
+    v_tc = v_trim - float(np.mean(v_trim))
+    m2_t = float(np.mean(v_tc ** 2))
+    m3_t = float(np.mean(v_tc ** 3))
+    trim_skew = m3_t / max(m2_t ** 1.5, 1e-12)
+    return out_frac, tail_asym, ex_kurt, trim_skew, raw_skew
+
+
 def diagnose_noise_character(
     X_disc: np.ndarray,
     residuals_disc: np.ndarray,
@@ -300,62 +360,44 @@ def diagnose_noise_character(
     """Autonomously diagnose the random noise character strictly from discovery OOF residuals
     (zero test peeking!).
 
-    Diagnostic priority (statistically grounded):
-      1. Spatially correlated random field (`sp_corr >= 0.22`): checked first because a single
-         smooth random field can create spurious local variance ripples (`het_r2 ~ 0.08`) while
-         pointwise heteroscedastic noise has `sp_corr ~ 0`.
-      2. Heteroscedasticity (`het_r2 >= 0.10`): checked BEFORE marginal kurtosis, because a
-         heteroscedastic Gaussian scale mixture naturally exhibits high marginal kurtosis!
-      3. Asymmetric skewed zero-mean noise: uses outlier-robust trimmed skewness (winsorized at
-         +/-6 MAD) AND one-sided tail asymmetry (`tail_asym >= 0.55`) because raw 3rd-moment
-         skewness has infinite variance under Student-t (nu < 6) and misfires on symmetric spikes!
-      4. Symmetric heavy-tailed / impulsive outliers (`outlier_frac >= 0.020` or `ex_kurt >= 3.5`):
-         uses Student-t / Huber loss, IRLS crystal readout, MoM-FHS, and Student-t NLL.
-      5. Otherwise: homoscedastic light-tailed symmetric `gaussian_l2`.
+    Supports composable noise geometry:
+      1. `correlated_field` (`sp_corr >= 0.22`)
+      2. Heteroscedastic (`het_r2 >= 0.10`):
+         - Whitens residuals `z = rc / sigma_hat(X)` and inspects `z`'s tail structure!
+         - If `z` STILL has symmetric heavy tails / impulsive spikes (`out_z >= 0.022` or
+           `kurt_z >= 4.0` without strong one-sided skew): dispatches **`compound_hetero_t`**
+           (simultaneous precision whitening + redescending Student-t!).
+         - Otherwise: dispatches **`heteroscedastic_precision`** (pure heteroscedastic Gaussian).
+      3. `skewed_mean_preserving` (asymmetric bursts via trimmed skewness + tail asymmetry)
+      4. `student_t_robust` (homoscedastic symmetric heavy-tailed / impulsive spikes)
+      5. `gaussian_l2` (homoscedastic light-tailed symmetric)
     """
     X_arr = np.asarray(X_disc, dtype=np.float64)
     r = np.asarray(residuals_disc, dtype=np.float64).ravel()
     rc = r - float(np.mean(r))
-    med = float(np.median(r))
-    mad = max(1.4826 * float(np.median(np.abs(r - med))), 1e-8)
 
-    # 1. Tail & robust asymmetry statistics
-    pos_out = float(np.mean((r - med) > 4.0 * mad))
-    neg_out = float(np.mean((med - r) > 4.0 * mad))
-    outlier_frac = pos_out + neg_out
-    tail_asym = abs(pos_out - neg_out) / max(outlier_frac, 1e-8) if outlier_frac > 0.005 else 0.0
+    outlier_frac, tail_asym, ex_kurt, trim_skew, raw_skew = _tail_stats(r)
 
-    m2 = float(np.mean(rc ** 2))
-    m3 = float(np.mean(rc ** 3))
-    m4 = float(np.mean(rc ** 4))
-    raw_skew = m3 / max(m2 ** 1.5, 1e-12)
-    ex_kurt = m4 / max(m2 ** 2, 1e-12) - 3.0
-
-    # Trimmed skewness (winsorized at +/-6 MAD) — immune to single +/-25-sigma Student-t draws!
-    r_trim = np.clip(r - med, -6.0 * mad, 6.0 * mad)
-    r_tc = r_trim - float(np.mean(r_trim))
-    m2_t = float(np.mean(r_tc ** 2))
-    m3_t = float(np.mean(r_tc ** 3))
-    trim_skew = m3_t / max(m2_t ** 1.5, 1e-12)
-
-    # 2. Spatial / input-correlated random field check (within-split 1-NN correlation!)
+    # Spatial / input-correlated random field check (within-split 1-NN correlation!)
     if splits is not None and len(splits) >= 2:
         sp_vals = [_estimate_spatial_autocorr(X_arr[sp], rc[sp], max_pts=300) for sp in splits if len(sp) >= 15]
         sp_corr = float(np.mean(sp_vals)) if sp_vals else _estimate_spatial_autocorr(X_arr, rc, max_pts=300)
     else:
         sp_corr = _estimate_spatial_autocorr(X_arr, rc, max_pts=300)
 
-    # 3. Heteroscedasticity: split-half OOF R^2 of winsorized log(r^2) on X
+    # Heteroscedasticity: split-half OOF R^2 of winsorized log(r^2) on X
     var_mod = HeteroscedasticVarianceModel(ridge=25.0).fit(X_arr, rc ** 2)
     het_r2 = var_mod.r2_logvar
 
-    # Estimate Student-t degrees of freedom nu from excess kurtosis
-    if ex_kurt > 1.5:
-        nu_est = max(2.2, min(8.0, 4.0 + 6.0 / max(ex_kurt, 0.5)))
+    # Estimate Student-t degrees of freedom nu from excess kurtosis:
+    # For extreme impulsive spikes (ex_kurt > 6 or >3% >4-MAD spikes), nu must be in [2.2, 3.2]!
+    if ex_kurt > 6.0 or outlier_frac >= 0.03:
+        nu_est = max(2.2, min(3.2, 2.2 + 6.0 / max(ex_kurt, 2.0)))
+    elif ex_kurt > 1.5:
+        nu_est = max(2.5, min(8.0, 3.0 + 6.0 / max(ex_kurt, 0.5)))
     else:
         nu_est = 30.0
 
-    # Decision hierarchy:
     is_asymmetric_skew = (
         (abs(trim_skew) >= 0.85 and tail_asym >= 0.55)
         or (abs(trim_skew) >= 1.25 and abs(raw_skew) >= 1.0)
@@ -367,11 +409,24 @@ def diagnose_noise_character(
             f"using cross-replica FHS cancellation & effective-DOF noise shell."
         )
     elif het_r2 >= 0.10:
-        chosen = "heteroscedastic_precision"
-        note = (
-            f"Heteroscedastic noise (OOF log-var R2={het_r2:.3f}, raw kurt={ex_kurt:.1f}); "
-            f"whitening via precision-weighted Hilbert metric w(x)=1/sigma^2(x)."
-        )
+        # Composable tail inspection AFTER precision whitening: z = rc / sigma_hat(X)!
+        sig_hat = np.sqrt(var_mod.predict_var(X_arr))
+        z_white = rc / np.maximum(sig_hat, 1e-4)
+        out_z, asym_z, kurt_z, tskew_z, _ = _tail_stats(z_white)
+        skewed_z = abs(tskew_z) >= 0.85 and asym_z >= 0.55
+        if (out_z >= 0.022 or kurt_z >= 4.0) and not skewed_z:
+            chosen = "compound_hetero_t"
+            nu_est = max(2.2, min(3.2, 2.2 + 6.0 / max(kurt_z, 2.0)))
+            note = (
+                f"Compound heteroscedastic + heavy-tailed noise (hetR2={het_r2:.3f}, "
+                f"whitened kurt={kurt_z:.1f}, >4MAD_z={out_z:.3f}); composing precision w(x) x Student-t (nu={nu_est:.1f})."
+            )
+        else:
+            chosen = "heteroscedastic_precision"
+            note = (
+                f"Heteroscedastic noise (OOF log-var R2={het_r2:.3f}, whitened kurt={kurt_z:.1f}); "
+                f"whitening via precision-weighted Hilbert metric w(x)=1/sigma^2(x)."
+            )
     elif is_asymmetric_skew:
         chosen = "skewed_mean_preserving"
         note = (
@@ -400,7 +455,7 @@ def diagnose_noise_character(
         hetero_r2_logvar=round(float(het_r2), 4),
         spatial_autocorr=round(float(sp_corr), 4),
         estimated_nu=round(float(nu_est), 2),
-        variance_model=var_mod if chosen == "heteroscedastic_precision" else None,
+        variance_model=var_mod if chosen in ("heteroscedastic_precision", "compound_hetero_t") else None,
         notes=note,
     )
 
@@ -414,13 +469,13 @@ def fit_crystal_readout_with_primitive(
     ridge: float = 1e-4,
     n_irls: int = 8,
 ) -> None:
-    """Fit `FHSGraph` readout weights using the matched noise primitive!
+    """Fit `FHSGraph` readout weights using the matched (or composed) noise primitive!
 
     - `gaussian_l2` / `skewed_mean_preserving` / `correlated_field`: exact mean-unbiased Ridge.
-    - `student_t_robust`: Iteratively Reweighted Least Squares (IRLS) with Student-t (nu=3)
-      weights (immune to 15-sigma impulsive spikes!).
-    - `heteroscedastic_precision`: Weighted Least Squares (WLS / FGLS) with precision weights
-      `w_i = 1 / sigma_hat^2(x_i)` (achieves Gauss-Markov minimum variance!).
+    - `student_t_robust`: Student-t IRLS (immune to 15-sigma impulsive spikes).
+    - `heteroscedastic_precision`: Precision-weighted WLS (`w_i = 1 / sigma_hat^2(x_i)`).
+    - `compound_hetero_t`: Composed Precision-Whitened Student-t IRLS
+      (`W_i = w_het(x_i) * (nu + 1) / (nu + (r_i / (s * sigma_hat(x_i)))^2)`).
     """
     y_arr = np.asarray(y, dtype=np.float64).ravel()
     N = len(y_arr)
@@ -430,6 +485,17 @@ def fit_crystal_readout_with_primitive(
         graph.col_stds = np.ones(0, dtype=np.float64)
         if primitive == "student_t_robust":
             graph.intercept = float(np.median(y_arr))
+        elif primitive == "compound_hetero_t" and var_model is not None:
+            # Precision-weighted IRLS intercept (immune to both spikes and high-variance tail!)
+            w_het = var_model.precision_weights(X)
+            sig = np.sqrt(var_model.predict_var(X))
+            mu0 = float(np.median(y_arr))
+            for _ in range(n_irls):
+                z = (y_arr - mu0) / np.maximum(sig, 1e-4)
+                s = max(1.4826 * float(np.median(np.abs(z - float(np.median(z))))), 1e-3)
+                w = w_het * (4.0 / (3.0 + (z / s) ** 2))
+                mu0 = float(np.sum(w * y_arr) / max(float(np.sum(w)), 1e-12))
+            graph.intercept = mu0
         elif primitive == "heteroscedastic_precision" and var_model is not None:
             w = var_model.precision_weights(X)
             graph.intercept = float(np.sum(w * y_arr) / max(float(np.sum(w)), 1e-12))
@@ -446,13 +512,26 @@ def fit_crystal_readout_with_primitive(
     reg = ridge * np.eye(K + 1, dtype=np.float64)
     reg[-1, -1] = 1e-9
 
-    if primitive == "heteroscedastic_precision" and var_model is not None:
+    if primitive == "compound_hetero_t" and var_model is not None:
+        w_het = var_model.precision_weights(X)
+        sig = np.sqrt(var_model.predict_var(X))
+        theta = np.zeros(K + 1, dtype=np.float64)
+        theta[-1] = float(np.median(y_arr))
+        nu = 3.0
+        for _ in range(n_irls):
+            res = y_arr - A @ theta
+            z = res / np.maximum(sig, 1e-4)
+            s = max(1.4826 * float(np.median(np.abs(z - float(np.median(z))))), 1e-3)
+            w = w_het * ((nu + 1.0) / (nu + (z / s) ** 2))
+            wn = w / max(float(np.mean(w)), 1e-12)
+            Aw = A * wn[:, None]
+            theta = np.linalg.solve((Aw.T @ A) / float(N) + reg, (Aw.T @ y_arr) / float(N))
+    elif primitive == "heteroscedastic_precision" and var_model is not None:
         w = var_model.precision_weights(X)
         wn = w / max(float(np.mean(w)), 1e-12)
         Aw = A * wn[:, None]
         theta = np.linalg.solve((Aw.T @ A) / float(N) + reg, (Aw.T @ y_arr) / float(N))
-    elif primitive == "student_t_robust":
-        # IRLS initialized from median-centered Huber step -> Student-t (nu=3) weights
+    elif primitive in ("student_t_robust", "compound_hetero_t"):
         theta = np.zeros(K + 1, dtype=np.float64)
         theta[-1] = float(np.median(y_arr))
         nu = 3.0
@@ -478,15 +557,12 @@ def proper_nll_with_primitive(
     X: np.ndarray,
     diag: Optional[NoiseCharacterDiagnosis],
 ) -> float:
-    """Evaluate strictly proper NLL in bits matched to the diagnosed noise character.
-
-    For `correlated_field`, applies moderate effective-DOF damping (paired with
-    `correlated_field_fhs_gate` on cross-replica probes) so smooth random fields cannot
-    trigger false discoveries without starving real mechanisms against structural bits.
-    """
+    """Evaluate strictly proper NLL in bits matched to the diagnosed (or composed) noise character."""
     if diag is None:
         return gaussian_nll_bits(y, pred)
-    if diag.chosen_primitive == "student_t_robust":
+    if diag.chosen_primitive == "compound_hetero_t" and diag.variance_model is not None:
+        return heteroscedastic_student_t_nll_bits(y, pred, diag.variance_model.predict_var(X), nu=diag.estimated_nu)
+    if diag.chosen_primitive in ("student_t_robust", "compound_hetero_t"):
         return student_t_nll_bits(y, pred, nu=diag.estimated_nu)
     if diag.chosen_primitive == "heteroscedastic_precision" and diag.variance_model is not None:
         return heteroscedastic_nll_bits(y, pred, diag.variance_model.predict_var(X))

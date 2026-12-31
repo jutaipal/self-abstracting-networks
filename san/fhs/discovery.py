@@ -405,7 +405,7 @@ class FHSDirector:
         prim = noise_diag.chosen_primitive if noise_diag is not None else "gaussian_l2"
         var_mod = noise_diag.variance_model if noise_diag is not None else None
         pw: Optional[np.ndarray] = None
-        if prim == "heteroscedastic_precision" and var_mod is not None:
+        if prim in ("heteroscedastic_precision", "compound_hetero_t") and var_mod is not None:
             pw = var_mod.precision_weights(X_pr)
 
         def _fit_readout(g_obj: FHSGraph, x_fit: np.ndarray, y_f: np.ndarray) -> None:
@@ -423,8 +423,8 @@ class FHSDirector:
             G_probe, replica_weights=w, probe_weights=pw, center=True, alpha=self.alpha, seed=self.seed
         )
         init_signal_active = bool(init_fhs.signal_above_shell)
-        if prim == "student_t_robust":
-            mom_init = median_of_means_fhs(G_probe, alpha=self.alpha, seed=self.seed)
+        if prim in ("student_t_robust", "compound_hetero_t"):
+            mom_init = median_of_means_fhs(G_probe, probe_weights=pw, alpha=self.alpha, seed=self.seed)
             init_signal_active = bool(init_signal_active and mom_init["signal_above_shell"])
         elif prim == "correlated_field" and noise_diag is not None:
             cf_gate = correlated_field_fhs_gate(

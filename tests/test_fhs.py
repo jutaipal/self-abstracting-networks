@@ -527,3 +527,47 @@ def test_crystal_readout_primitives_dominance():
     assert err_l2 < 0.45 * err_rob
 
 
+def test_compound_hetero_student_t_primitive():
+    """Verify composable compound_hetero_t beats BOTH pure WLS and pure IRLS on
+    simultaneous heteroscedastic + impulsive-outlier random noise."""
+    from san.fhs import (
+        FHSGraph,
+        FHSNode,
+        diagnose_noise_character,
+        fit_crystal_readout_with_primitive,
+    )
+
+    rng = np.random.default_rng(2028)
+    N, d = 900, 8
+    X = rng.normal(size=(N, d))
+    X_te = rng.normal(size=(500, d))
+    f_true = lambda Z: 2.0 * Z[:, 0] - 1.5 * Z[:, 1]
+
+    sig_x = 0.12 + 2.8 * (0.5 * (X[:, 4] ** 2) + np.abs(X[:, 5]))
+    eps = rng.normal(size=N) * sig_x
+    sp_idx = rng.choice(N, size=int(0.055 * N), replace=False)
+    # Add +/- 16*sigma(x) impulsive spikes (zero mean, compound heteroscedastic + heavy tail!)
+    eps[sp_idx] += rng.choice((-1.0, 1.0), size=len(sp_idx)) * 16.0 * np.maximum(sig_x[sp_idx], 0.8)
+
+    diag = diagnose_noise_character(X, eps)
+    assert diag.chosen_primitive == "compound_hetero_t", diag
+    assert diag.variance_model is not None
+
+    y = f_true(X) + eps
+
+    def _fit_err(prim: str) -> float:
+        g = FHSGraph(d_in=d)
+        g.add_node(FHSNode(0, "var", dims=(0,)))
+        g.add_node(FHSNode(1, "var", dims=(1,)))
+        fit_crystal_readout_with_primitive(g, X, y, prim, var_model=diag.variance_model)
+        return float(np.sqrt(np.mean((g.predict(X_te) - f_true(X_te)) ** 2)))
+
+    err_ols = _fit_err("gaussian_l2")
+    err_wls = _fit_err("heteroscedastic_precision")
+    err_irls = _fit_err("student_t_robust")
+    err_comp = _fit_err("compound_hetero_t")
+    assert err_comp < 0.55 * err_wls
+    assert err_comp < 0.65 * err_irls
+    assert err_comp < 0.35 * err_ols
+
+

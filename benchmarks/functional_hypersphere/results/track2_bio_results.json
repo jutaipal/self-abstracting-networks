@@ -1,0 +1,1112 @@
+{
+  "wall_total_s": 410.5,
+  "track2a_dna_pwm": {
+    "DNA_Gaussian_Assay": {
+      "summary": {
+        "Additive_Ridge": {
+          "id_rmse_mean": 0.8792,
+          "ood_rmse_mean": 0.9701,
+          "rare_dimer_rmse_mean": 2.1798,
+          "ood_cat_pct_mean": 14.93,
+          "n_nodes_mean": 0.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 66.0
+        },
+        "MLP_Ens_L2": {
+          "id_rmse_mean": 0.4977,
+          "ood_rmse_mean": 0.5684,
+          "rare_dimer_rmse_mean": 1.2595,
+          "ood_cat_pct_mean": 4.27,
+          "n_nodes_mean": 0.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 50176.0
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse_mean": 0.6247,
+          "ood_rmse_mean": 0.8172,
+          "rare_dimer_rmse_mean": 1.9778,
+          "ood_cat_pct_mean": 9.47,
+          "n_nodes_mean": 10.33,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 45.3
+        },
+        "FHS_Adaptive_Crystal": {
+          "id_rmse_mean": 0.499,
+          "ood_rmse_mean": 0.7248,
+          "rare_dimer_rmse_mean": 1.7747,
+          "ood_cat_pct_mean": 6.33,
+          "n_nodes_mean": 7.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 35.0,
+          "diags": [
+            "correlated_field",
+            "student_t_robust",
+            "gaussian_l2"
+          ]
+        },
+        "FHS_Adaptive_BiDir": {
+          "id_rmse_mean": 0.499,
+          "ood_rmse_mean": 0.7248,
+          "rare_dimer_rmse_mean": 1.7747,
+          "ood_cat_pct_mean": 6.33,
+          "n_nodes_mean": 7.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 35.0
+        }
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "wall_s": 38.86,
+          "arms": {
+            "Additive_Ridge": {
+              "id_rmse": 0.9342,
+              "ood_rmse": 0.9398,
+              "rare_dimer_rmse": 2.0617,
+              "ood_cat_pct": 14.2,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 66
+            },
+            "MLP_Ens_L2": {
+              "id_rmse": 0.5511,
+              "ood_rmse": 0.6189,
+              "rare_dimer_rmse": 1.5994,
+              "ood_cat_pct": 6.2,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 50176
+            },
+            "FHS_Euclidean_Fixed": {
+              "id_rmse": 0.3402,
+              "ood_rmse": 0.3008,
+              "rare_dimer_rmse": 0.1637,
+              "ood_cat_pct": 0.8,
+              "n_nodes": 6,
+              "decoy_hits": 0,
+              "flops": 45
+            },
+            "FHS_Adaptive_Crystal": {
+              "id_rmse": 0.3471,
+              "ood_rmse": 0.3077,
+              "rare_dimer_rmse": 0.1679,
+              "ood_cat_pct": 0.8,
+              "n_nodes": 5,
+              "decoy_hits": 0,
+              "flops": 43,
+              "diagnosed_primitive": "correlated_field",
+              "nodes": [
+                "(+0.62*x_18+0.50*x_2-0.36*x_27+0.29*x_32)",
+                "x_11*x_12",
+                "x_32",
+                "x_6*x_32",
+                "I(x_14>0.00 & x_13>0.00)"
+              ]
+            },
+            "FHS_Adaptive_BiDir": {
+              "id_rmse": 0.3471,
+              "ood_rmse": 0.3077,
+              "rare_dimer_rmse": 0.1679,
+              "ood_cat_pct": 0.8,
+              "n_nodes": 5,
+              "decoy_hits": 0,
+              "flops": 43,
+              "has_neural": false
+            }
+          }
+        },
+        {
+          "seed": 1,
+          "wall_s": 44.1,
+          "arms": {
+            "Additive_Ridge": {
+              "id_rmse": 0.8749,
+              "ood_rmse": 0.9989,
+              "rare_dimer_rmse": 2.222,
+              "ood_cat_pct": 16.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 66
+            },
+            "MLP_Ens_L2": {
+              "id_rmse": 0.5011,
+              "ood_rmse": 0.4863,
+              "rare_dimer_rmse": 0.9671,
+              "ood_cat_pct": 2.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 50176
+            },
+            "FHS_Euclidean_Fixed": {
+              "id_rmse": 0.6718,
+              "ood_rmse": 1.0892,
+              "rare_dimer_rmse": 3.0106,
+              "ood_cat_pct": 12.2,
+              "n_nodes": 12,
+              "decoy_hits": 0,
+              "flops": 47
+            },
+            "FHS_Adaptive_Crystal": {
+              "id_rmse": 0.7278,
+              "ood_rmse": 1.2164,
+              "rare_dimer_rmse": 3.4332,
+              "ood_cat_pct": 12.2,
+              "n_nodes": 9,
+              "decoy_hits": 0,
+              "flops": 33,
+              "diagnosed_primitive": "student_t_robust",
+              "nodes": [
+                "x_18",
+                "x_2",
+                "x_32",
+                "x_27",
+                "x_7",
+                "x_10",
+                "I(x_32>1.00 & x_6>1.00)",
+                "x_8",
+                "x_9"
+              ]
+            },
+            "FHS_Adaptive_BiDir": {
+              "id_rmse": 0.7278,
+              "ood_rmse": 1.2164,
+              "rare_dimer_rmse": 3.4332,
+              "ood_cat_pct": 12.2,
+              "n_nodes": 9,
+              "decoy_hits": 0,
+              "flops": 33,
+              "has_neural": false
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "wall_s": 43.05,
+          "arms": {
+            "Additive_Ridge": {
+              "id_rmse": 0.8286,
+              "ood_rmse": 0.9715,
+              "rare_dimer_rmse": 2.2558,
+              "ood_cat_pct": 14.6,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 66
+            },
+            "MLP_Ens_L2": {
+              "id_rmse": 0.441,
+              "ood_rmse": 0.6001,
+              "rare_dimer_rmse": 1.2121,
+              "ood_cat_pct": 4.6,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 50176
+            },
+            "FHS_Euclidean_Fixed": {
+              "id_rmse": 0.8621,
+              "ood_rmse": 1.0617,
+              "rare_dimer_rmse": 2.759,
+              "ood_cat_pct": 15.4,
+              "n_nodes": 13,
+              "decoy_hits": 0,
+              "flops": 44
+            },
+            "FHS_Adaptive_Crystal": {
+              "id_rmse": 0.422,
+              "ood_rmse": 0.6503,
+              "rare_dimer_rmse": 1.7229,
+              "ood_cat_pct": 6.0,
+              "n_nodes": 7,
+              "decoy_hits": 0,
+              "flops": 29,
+              "diagnosed_primitive": "gaussian_l2",
+              "nodes": [
+                "x_2",
+                "x_18",
+                "x_32",
+                "x_27",
+                "x_11*x_12",
+                "x_6*x_32",
+                "(+0.54*x_7-0.52*x_8-0.43*x_10+0.36*x_9)"
+              ]
+            },
+            "FHS_Adaptive_BiDir": {
+              "id_rmse": 0.422,
+              "ood_rmse": 0.6503,
+              "rare_dimer_rmse": 1.7229,
+              "ood_cat_pct": 6.0,
+              "n_nodes": 7,
+              "decoy_hits": 0,
+              "flops": 29,
+              "has_neural": false
+            }
+          }
+        }
+      ]
+    },
+    "DNA_MPRA_Compound_Noise": {
+      "summary": {
+        "Additive_Ridge": {
+          "id_rmse_mean": 0.9629,
+          "ood_rmse_mean": 1.0242,
+          "rare_dimer_rmse_mean": 2.1451,
+          "ood_cat_pct_mean": 15.2,
+          "n_nodes_mean": 0.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 66.0
+        },
+        "MLP_Ens_L2": {
+          "id_rmse_mean": 1.03,
+          "ood_rmse_mean": 1.083,
+          "rare_dimer_rmse_mean": 2.1865,
+          "ood_cat_pct_mean": 13.67,
+          "n_nodes_mean": 0.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 50176.0
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse_mean": 1.4053,
+          "ood_rmse_mean": 1.6219,
+          "rare_dimer_rmse_mean": 3.6251,
+          "ood_cat_pct_mean": 22.0,
+          "n_nodes_mean": 2.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 14.0
+        },
+        "FHS_Adaptive_Crystal": {
+          "id_rmse_mean": 1.1014,
+          "ood_rmse_mean": 1.3248,
+          "rare_dimer_rmse_mean": 3.4027,
+          "ood_cat_pct_mean": 15.33,
+          "n_nodes_mean": 6.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 22.3,
+          "diags": [
+            "compound_hetero_t",
+            "compound_hetero_t",
+            "compound_hetero_t"
+          ]
+        },
+        "FHS_Adaptive_BiDir": {
+          "id_rmse_mean": 1.1014,
+          "ood_rmse_mean": 1.3248,
+          "rare_dimer_rmse_mean": 3.4027,
+          "ood_cat_pct_mean": 15.33,
+          "n_nodes_mean": 6.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 22.3
+        }
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "wall_s": 37.45,
+          "arms": {
+            "Additive_Ridge": {
+              "id_rmse": 0.964,
+              "ood_rmse": 0.9794,
+              "rare_dimer_rmse": 1.9897,
+              "ood_cat_pct": 13.2,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 66
+            },
+            "MLP_Ens_L2": {
+              "id_rmse": 1.0362,
+              "ood_rmse": 1.0493,
+              "rare_dimer_rmse": 1.9417,
+              "ood_cat_pct": 13.2,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 50176
+            },
+            "FHS_Euclidean_Fixed": {
+              "id_rmse": 1.3,
+              "ood_rmse": 1.3781,
+              "rare_dimer_rmse": 3.3814,
+              "ood_cat_pct": 17.0,
+              "n_nodes": 3,
+              "decoy_hits": 0,
+              "flops": 21
+            },
+            "FHS_Adaptive_Crystal": {
+              "id_rmse": 1.2633,
+              "ood_rmse": 1.3389,
+              "rare_dimer_rmse": 3.3735,
+              "ood_cat_pct": 15.0,
+              "n_nodes": 5,
+              "decoy_hits": 0,
+              "flops": 25,
+              "diagnosed_primitive": "compound_hetero_t",
+              "nodes": [
+                "x_2",
+                "I(x_32>0.00 & x_18>0.00)",
+                "x_27",
+                "x_7",
+                "x_8"
+              ]
+            },
+            "FHS_Adaptive_BiDir": {
+              "id_rmse": 1.2633,
+              "ood_rmse": 1.3389,
+              "rare_dimer_rmse": 3.3735,
+              "ood_cat_pct": 15.0,
+              "n_nodes": 5,
+              "decoy_hits": 0,
+              "flops": 25,
+              "has_neural": false
+            }
+          }
+        },
+        {
+          "seed": 1,
+          "wall_s": 32.75,
+          "arms": {
+            "Additive_Ridge": {
+              "id_rmse": 1.0107,
+              "ood_rmse": 1.0579,
+              "rare_dimer_rmse": 2.1002,
+              "ood_cat_pct": 17.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 66
+            },
+            "MLP_Ens_L2": {
+              "id_rmse": 1.0649,
+              "ood_rmse": 1.0561,
+              "rare_dimer_rmse": 1.9399,
+              "ood_cat_pct": 14.2,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 50176
+            },
+            "FHS_Euclidean_Fixed": {
+              "id_rmse": 1.7802,
+              "ood_rmse": 2.104,
+              "rare_dimer_rmse": 4.0035,
+              "ood_cat_pct": 31.8,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 0
+            },
+            "FHS_Adaptive_Crystal": {
+              "id_rmse": 1.0381,
+              "ood_rmse": 1.3698,
+              "rare_dimer_rmse": 3.4587,
+              "ood_cat_pct": 16.0,
+              "n_nodes": 6,
+              "decoy_hits": 0,
+              "flops": 13,
+              "diagnosed_primitive": "compound_hetero_t",
+              "nodes": [
+                "x_2",
+                "x_18",
+                "x_27",
+                "x_32",
+                "x_7",
+                "x_8"
+              ]
+            },
+            "FHS_Adaptive_BiDir": {
+              "id_rmse": 1.0381,
+              "ood_rmse": 1.3698,
+              "rare_dimer_rmse": 3.4587,
+              "ood_cat_pct": 16.0,
+              "n_nodes": 6,
+              "decoy_hits": 0,
+              "flops": 13,
+              "has_neural": false
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "wall_s": 40.53,
+          "arms": {
+            "Additive_Ridge": {
+              "id_rmse": 0.914,
+              "ood_rmse": 1.0353,
+              "rare_dimer_rmse": 2.3454,
+              "ood_cat_pct": 15.4,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 66
+            },
+            "MLP_Ens_L2": {
+              "id_rmse": 0.9889,
+              "ood_rmse": 1.1437,
+              "rare_dimer_rmse": 2.678,
+              "ood_cat_pct": 13.6,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 50176
+            },
+            "FHS_Euclidean_Fixed": {
+              "id_rmse": 1.1356,
+              "ood_rmse": 1.3837,
+              "rare_dimer_rmse": 3.4904,
+              "ood_cat_pct": 17.2,
+              "n_nodes": 3,
+              "decoy_hits": 0,
+              "flops": 21
+            },
+            "FHS_Adaptive_Crystal": {
+              "id_rmse": 1.0027,
+              "ood_rmse": 1.2656,
+              "rare_dimer_rmse": 3.3759,
+              "ood_cat_pct": 15.0,
+              "n_nodes": 7,
+              "decoy_hits": 0,
+              "flops": 29,
+              "diagnosed_primitive": "compound_hetero_t",
+              "nodes": [
+                "x_2",
+                "I(x_32>0.00 & x_18>0.00)",
+                "x_27",
+                "x_7",
+                "x_10",
+                "x_8",
+                "x_9"
+              ]
+            },
+            "FHS_Adaptive_BiDir": {
+              "id_rmse": 1.0027,
+              "ood_rmse": 1.2656,
+              "rare_dimer_rmse": 3.3759,
+              "ood_cat_pct": 15.0,
+              "n_nodes": 7,
+              "decoy_hits": 0,
+              "flops": 29,
+              "has_neural": false
+            }
+          }
+        }
+      ]
+    },
+    "DNA_MPRA_Compound_NULL": {
+      "summary": {
+        "Additive_Ridge": {
+          "id_rmse_mean": 0.0697,
+          "ood_rmse_mean": 0.0663,
+          "rare_dimer_rmse_mean": 0.0614,
+          "ood_cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 66.0
+        },
+        "MLP_Ens_L2": {
+          "id_rmse_mean": 0.2534,
+          "ood_rmse_mean": 0.2542,
+          "rare_dimer_rmse_mean": 0.3057,
+          "ood_cat_pct_mean": 0.07,
+          "n_nodes_mean": 0.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 50176.0
+        },
+        "FHS_Euclidean_Fixed": {
+          "id_rmse_mean": 0.0328,
+          "ood_rmse_mean": 0.0328,
+          "rare_dimer_rmse_mean": 0.0328,
+          "ood_cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 0.0
+        },
+        "FHS_Adaptive_Crystal": {
+          "id_rmse_mean": 0.0107,
+          "ood_rmse_mean": 0.0107,
+          "rare_dimer_rmse_mean": 0.0107,
+          "ood_cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 0.0,
+          "diags": [
+            "compound_hetero_t",
+            "compound_hetero_t",
+            "compound_hetero_t"
+          ]
+        },
+        "FHS_Adaptive_BiDir": {
+          "id_rmse_mean": 0.0107,
+          "ood_rmse_mean": 0.0107,
+          "rare_dimer_rmse_mean": 0.0107,
+          "ood_cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0,
+          "decoy_hits_mean": 0.0,
+          "flops_mean": 0.0
+        }
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "wall_s": 27.6,
+          "arms": {
+            "Additive_Ridge": {
+              "id_rmse": 0.0861,
+              "ood_rmse": 0.0772,
+              "rare_dimer_rmse": 0.0636,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 66
+            },
+            "MLP_Ens_L2": {
+              "id_rmse": 0.1723,
+              "ood_rmse": 0.1448,
+              "rare_dimer_rmse": 0.125,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 50176
+            },
+            "FHS_Euclidean_Fixed": {
+              "id_rmse": 0.0174,
+              "ood_rmse": 0.0174,
+              "rare_dimer_rmse": 0.0174,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 0
+            },
+            "FHS_Adaptive_Crystal": {
+              "id_rmse": 0.018,
+              "ood_rmse": 0.018,
+              "rare_dimer_rmse": 0.018,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 0,
+              "diagnosed_primitive": "compound_hetero_t",
+              "nodes": []
+            },
+            "FHS_Adaptive_BiDir": {
+              "id_rmse": 0.018,
+              "ood_rmse": 0.018,
+              "rare_dimer_rmse": 0.018,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 0,
+              "has_neural": false
+            }
+          }
+        },
+        {
+          "seed": 1,
+          "wall_s": 28.04,
+          "arms": {
+            "Additive_Ridge": {
+              "id_rmse": 0.0773,
+              "ood_rmse": 0.0779,
+              "rare_dimer_rmse": 0.0628,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 66
+            },
+            "MLP_Ens_L2": {
+              "id_rmse": 0.3848,
+              "ood_rmse": 0.3973,
+              "rare_dimer_rmse": 0.5539,
+              "ood_cat_pct": 0.2,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 50176
+            },
+            "FHS_Euclidean_Fixed": {
+              "id_rmse": 0.0584,
+              "ood_rmse": 0.0584,
+              "rare_dimer_rmse": 0.0584,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 0
+            },
+            "FHS_Adaptive_Crystal": {
+              "id_rmse": 0.0106,
+              "ood_rmse": 0.0106,
+              "rare_dimer_rmse": 0.0106,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 0,
+              "diagnosed_primitive": "compound_hetero_t",
+              "nodes": []
+            },
+            "FHS_Adaptive_BiDir": {
+              "id_rmse": 0.0106,
+              "ood_rmse": 0.0106,
+              "rare_dimer_rmse": 0.0106,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 0,
+              "has_neural": false
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "wall_s": 28.05,
+          "arms": {
+            "Additive_Ridge": {
+              "id_rmse": 0.0458,
+              "ood_rmse": 0.0439,
+              "rare_dimer_rmse": 0.0579,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 66
+            },
+            "MLP_Ens_L2": {
+              "id_rmse": 0.2032,
+              "ood_rmse": 0.2204,
+              "rare_dimer_rmse": 0.2381,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 50176
+            },
+            "FHS_Euclidean_Fixed": {
+              "id_rmse": 0.0225,
+              "ood_rmse": 0.0225,
+              "rare_dimer_rmse": 0.0225,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 0
+            },
+            "FHS_Adaptive_Crystal": {
+              "id_rmse": 0.0036,
+              "ood_rmse": 0.0036,
+              "rare_dimer_rmse": 0.0036,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 0,
+              "diagnosed_primitive": "compound_hetero_t",
+              "nodes": []
+            },
+            "FHS_Adaptive_BiDir": {
+              "id_rmse": 0.0036,
+              "ood_rmse": 0.0036,
+              "rare_dimer_rmse": 0.0036,
+              "ood_cat_pct": 0.0,
+              "n_nodes": 0,
+              "decoy_hits": 0,
+              "flops": 0,
+              "has_neural": false
+            }
+          }
+        }
+      ]
+    }
+  },
+  "track2b_real_esol": {
+    "n_molecules": 1128,
+    "feature_names": [
+      "MinDeg",
+      "MolWt",
+      "HDonors",
+      "Rings",
+      "RotBonds",
+      "PSA",
+      "nCarbon",
+      "nArom",
+      "nHalogen",
+      "nNO"
+    ],
+    "cv5_summary": {
+      "Additive_Ridge": {
+        "rmse_mean": 1.1081,
+        "r2_mean": 0.7118,
+        "cat_pct_1p5_mean": 15.6,
+        "q99_err_mean": 3.0802,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 20.0
+      },
+      "MLP_Ens_L2": {
+        "rmse_mean": 0.8885,
+        "r2_mean": 0.8119,
+        "cat_pct_1p5_mean": 7.98,
+        "q99_err_mean": 2.7601,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 38400.0
+      },
+      "FHS_Euclidean_Crystal": {
+        "rmse_mean": 1.0427,
+        "r2_mean": 0.7442,
+        "cat_pct_1p5_mean": 13.74,
+        "q99_err_mean": 2.8423,
+        "n_nodes_mean": 4.8,
+        "flops_mean": 35.2
+      },
+      "FHS_Adaptive_Crystal": {
+        "rmse_mean": 1.0682,
+        "r2_mean": 0.7337,
+        "cat_pct_1p5_mean": 14.89,
+        "q99_err_mean": 2.9607,
+        "n_nodes_mean": 5.4,
+        "flops_mean": 37.0,
+        "diags": [
+          "correlated_field",
+          "correlated_field",
+          "correlated_field",
+          "correlated_field",
+          "gaussian_l2"
+        ]
+      },
+      "FHS_Adaptive_BiDir": {
+        "rmse_mean": 0.788,
+        "r2_mean": 0.8551,
+        "cat_pct_1p5_mean": 5.58,
+        "q99_err_mean": 2.3717,
+        "n_nodes_mean": 5.4,
+        "flops_mean": 3576.2
+      }
+    },
+    "cv5_runs": [
+      {
+        "Additive_Ridge": {
+          "rmse": 1.1821,
+          "mae": 0.8879,
+          "r2": 0.6184,
+          "cat_pct_1p5": 18.14,
+          "q99_err": 3.6933,
+          "n_nodes": 0,
+          "flops": 20
+        },
+        "MLP_Ens_L2": {
+          "rmse": 0.9639,
+          "mae": 0.7028,
+          "r2": 0.7463,
+          "cat_pct_1p5": 9.73,
+          "q99_err": 3.4988,
+          "n_nodes": 0,
+          "flops": 38400
+        },
+        "FHS_Euclidean_Crystal": {
+          "rmse": 1.1084,
+          "mae": 0.8741,
+          "r2": 0.6645,
+          "cat_pct_1p5": 18.14,
+          "q99_err": 2.7438,
+          "n_nodes": 4,
+          "flops": 34
+        },
+        "FHS_Adaptive_Crystal": {
+          "rmse": 1.1233,
+          "mae": 0.8933,
+          "r2": 0.6555,
+          "cat_pct_1p5": 20.35,
+          "q99_err": 2.6201,
+          "n_nodes": 4,
+          "flops": 34,
+          "diagnosed_primitive": "correlated_field",
+          "diag_notes": "Spatially correlated random-field noise (within-split 1-NN autocorr=0.300); using cross-replica FHS cancellation & effective-DOF noise shell.",
+          "nodes": [
+            "sin(0.61*u^T x+0.54)",
+            "tanh(x_1)",
+            "x_0",
+            "mul(n1,n12)"
+          ]
+        },
+        "FHS_Adaptive_BiDir": {
+          "rmse": 0.7946,
+          "mae": 0.5908,
+          "r2": 0.8276,
+          "cat_pct_1p5": 5.75,
+          "q99_err": 2.3306,
+          "n_nodes": 4,
+          "flops": 3394,
+          "has_neural": true
+        }
+      },
+      {
+        "Additive_Ridge": {
+          "rmse": 1.1646,
+          "mae": 0.9227,
+          "r2": 0.7323,
+          "cat_pct_1p5": 16.37,
+          "q99_err": 3.1665,
+          "n_nodes": 0,
+          "flops": 20
+        },
+        "MLP_Ens_L2": {
+          "rmse": 0.8606,
+          "mae": 0.6704,
+          "r2": 0.8538,
+          "cat_pct_1p5": 6.19,
+          "q99_err": 2.4172,
+          "n_nodes": 0,
+          "flops": 38400
+        },
+        "FHS_Euclidean_Crystal": {
+          "rmse": 0.9882,
+          "mae": 0.747,
+          "r2": 0.8072,
+          "cat_pct_1p5": 11.06,
+          "q99_err": 3.1514,
+          "n_nodes": 7,
+          "flops": 48
+        },
+        "FHS_Adaptive_Crystal": {
+          "rmse": 1.0383,
+          "mae": 0.8125,
+          "r2": 0.7872,
+          "cat_pct_1p5": 14.6,
+          "q99_err": 2.8883,
+          "n_nodes": 7,
+          "flops": 45,
+          "diagnosed_primitive": "correlated_field",
+          "diag_notes": "Spatially correlated random-field noise (within-split 1-NN autocorr=0.350); using cross-replica FHS cancellation & effective-DOF noise shell.",
+          "nodes": [
+            "sin(0.33*u^T x+2.36)",
+            "relu(-(x_6--0.00))",
+            "sin(1.35*x_9+1.57)",
+            "x_8",
+            "mul(n1,n13)",
+            "x_5",
+            "mul(n2,n17)"
+          ]
+        },
+        "FHS_Adaptive_BiDir": {
+          "rmse": 0.8568,
+          "mae": 0.6493,
+          "r2": 0.8551,
+          "cat_pct_1p5": 6.19,
+          "q99_err": 2.8529,
+          "n_nodes": 7,
+          "flops": 3789,
+          "has_neural": true
+        }
+      },
+      {
+        "Additive_Ridge": {
+          "rmse": 1.0827,
+          "mae": 0.8158,
+          "r2": 0.7285,
+          "cat_pct_1p5": 15.04,
+          "q99_err": 2.9523,
+          "n_nodes": 0,
+          "flops": 20
+        },
+        "MLP_Ens_L2": {
+          "rmse": 1.0068,
+          "mae": 0.7302,
+          "r2": 0.7652,
+          "cat_pct_1p5": 8.85,
+          "q99_err": 3.4073,
+          "n_nodes": 0,
+          "flops": 38400
+        },
+        "FHS_Euclidean_Crystal": {
+          "rmse": 1.0394,
+          "mae": 0.8191,
+          "r2": 0.7498,
+          "cat_pct_1p5": 14.6,
+          "q99_err": 2.5865,
+          "n_nodes": 4,
+          "flops": 33
+        },
+        "FHS_Adaptive_Crystal": {
+          "rmse": 1.0465,
+          "mae": 0.8231,
+          "r2": 0.7463,
+          "cat_pct_1p5": 14.6,
+          "q99_err": 2.6002,
+          "n_nodes": 4,
+          "flops": 33,
+          "diagnosed_primitive": "correlated_field",
+          "diag_notes": "Spatially correlated random-field noise (within-split 1-NN autocorr=0.356); using cross-replica FHS cancellation & effective-DOF noise shell.",
+          "nodes": [
+            "sin(0.59*u^T x+2.50)",
+            "relu(-(x_1--0.00))",
+            "relu(-(x_9--0.80))",
+            "relu(-(x_6--0.00))"
+          ]
+        },
+        "FHS_Adaptive_BiDir": {
+          "rmse": 0.8513,
+          "mae": 0.6522,
+          "r2": 0.8322,
+          "cat_pct_1p5": 7.52,
+          "q99_err": 2.5875,
+          "n_nodes": 4,
+          "flops": 3393,
+          "has_neural": true
+        }
+      },
+      {
+        "Additive_Ridge": {
+          "rmse": 1.1044,
+          "mae": 0.8602,
+          "r2": 0.6797,
+          "cat_pct_1p5": 16.44,
+          "q99_err": 2.7558,
+          "n_nodes": 0,
+          "flops": 20
+        },
+        "MLP_Ens_L2": {
+          "rmse": 0.8632,
+          "mae": 0.6451,
+          "r2": 0.8043,
+          "cat_pct_1p5": 8.89,
+          "q99_err": 2.4708,
+          "n_nodes": 0,
+          "flops": 38400
+        },
+        "FHS_Euclidean_Crystal": {
+          "rmse": 1.0665,
+          "mae": 0.8141,
+          "r2": 0.7013,
+          "cat_pct_1p5": 14.67,
+          "q99_err": 2.6699,
+          "n_nodes": 5,
+          "flops": 34
+        },
+        "FHS_Adaptive_Crystal": {
+          "rmse": 1.0495,
+          "mae": 0.8046,
+          "r2": 0.7107,
+          "cat_pct_1p5": 15.11,
+          "q99_err": 2.6693,
+          "n_nodes": 5,
+          "flops": 34,
+          "diagnosed_primitive": "correlated_field",
+          "diag_notes": "Spatially correlated random-field noise (within-split 1-NN autocorr=0.351); using cross-replica FHS cancellation & effective-DOF noise shell.",
+          "nodes": [
+            "sin(0.24*u^T x+2.01)",
+            "relu(-(x_1--0.00))",
+            "square(x_0)",
+            "x_9",
+            "mul(n2,n14)"
+          ]
+        },
+        "FHS_Adaptive_BiDir": {
+          "rmse": 0.7392,
+          "mae": 0.5751,
+          "r2": 0.8565,
+          "cat_pct_1p5": 4.0,
+          "q99_err": 2.1419,
+          "n_nodes": 5,
+          "flops": 3522,
+          "has_neural": true
+        }
+      },
+      {
+        "Additive_Ridge": {
+          "rmse": 1.0065,
+          "mae": 0.8022,
+          "r2": 0.8003,
+          "cat_pct_1p5": 12.0,
+          "q99_err": 2.8333,
+          "n_nodes": 0,
+          "flops": 20
+        },
+        "MLP_Ens_L2": {
+          "rmse": 0.748,
+          "mae": 0.566,
+          "r2": 0.8897,
+          "cat_pct_1p5": 6.22,
+          "q99_err": 2.0063,
+          "n_nodes": 0,
+          "flops": 38400
+        },
+        "FHS_Euclidean_Crystal": {
+          "rmse": 1.0112,
+          "mae": 0.723,
+          "r2": 0.7984,
+          "cat_pct_1p5": 10.22,
+          "q99_err": 3.06,
+          "n_nodes": 4,
+          "flops": 27
+        },
+        "FHS_Adaptive_Crystal": {
+          "rmse": 1.0833,
+          "mae": 0.7726,
+          "r2": 0.7686,
+          "cat_pct_1p5": 9.78,
+          "q99_err": 4.0258,
+          "n_nodes": 7,
+          "flops": 39,
+          "diagnosed_primitive": "gaussian_l2",
+          "diag_notes": "Homoscedastic symmetric light-tailed noise (kurt=1.89, trim_skew=0.60, hetR2=-0.033, sp=0.22); Euclidean L2 hypersphere.",
+          "nodes": [
+            "sin(0.51*u^T x+2.40)",
+            "exp_neg_sq(x_9)",
+            "abs(x_6)",
+            "x_8",
+            "mul(n1,n13)",
+            "x_5",
+            "mul(n1,n15)"
+          ]
+        },
+        "FHS_Adaptive_BiDir": {
+          "rmse": 0.6981,
+          "mae": 0.532,
+          "r2": 0.9039,
+          "cat_pct_1p5": 4.44,
+          "q99_err": 1.9457,
+          "n_nodes": 7,
+          "flops": 3783,
+          "has_neural": true
+        }
+      }
+    ],
+    "mw_ood": {
+      "Additive_Ridge": {
+        "rmse": 1.7465,
+        "mae": 1.3504,
+        "r2": 0.1113,
+        "cat_pct_1p5": 34.51,
+        "q99_err": 6.132,
+        "n_nodes": 0,
+        "flops": 20
+      },
+      "MLP_Ens_L2": {
+        "rmse": 1.9464,
+        "mae": 1.3727,
+        "r2": -0.1036,
+        "cat_pct_1p5": 34.07,
+        "q99_err": 6.693,
+        "n_nodes": 0,
+        "flops": 38400
+      },
+      "FHS_Euclidean_Crystal": {
+        "rmse": 1.5887,
+        "mae": 1.2378,
+        "r2": 0.2647,
+        "cat_pct_1p5": 30.53,
+        "q99_err": 4.2226,
+        "n_nodes": 3,
+        "flops": 29
+      },
+      "FHS_Adaptive_Crystal": {
+        "rmse": 1.512,
+        "mae": 1.1755,
+        "r2": 0.3339,
+        "cat_pct_1p5": 28.76,
+        "q99_err": 4.1132,
+        "n_nodes": 3,
+        "flops": 31,
+        "diagnosed_primitive": "correlated_field",
+        "diag_notes": "Spatially correlated random-field noise (within-split 1-NN autocorr=0.354); using cross-replica FHS cancellation & effective-DOF noise shell.",
+        "nodes": [
+          "sin(0.42*u^T x+2.21)",
+          "relu(-(x_6--0.00))",
+          "sin(2.22*x_5+1.89)"
+        ]
+      },
+      "FHS_Adaptive_BiDir": {
+        "rmse": 1.1602,
+        "mae": 0.8918,
+        "r2": 0.6079,
+        "cat_pct_1p5": 20.35,
+        "q99_err": 3.3522,
+        "n_nodes": 3,
+        "flops": 3263,
+        "has_neural": true
+      }
+    }
+  }
+}
