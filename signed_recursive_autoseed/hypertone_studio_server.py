@@ -1775,7 +1775,12 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
           <div class="vu"><div class="vu-t">P(HIT)</div><div class="vu-n" id="vu-h">0.80</div><div class="vu-ndl" id="nd-h"></div></div>
           <div class="vu"><div class="vu-t">BITS/NOTE</div><div class="vu-n" id="vu-b">2.58b</div><div class="vu-ndl" id="nd-b"></div></div>
         </div>
-        <div class="sub-lbl">Visionary Space (Single Shared State — Also Playable on L3 Keys)</div>
+        <div class="sub-lbl">Three Vectors of Creativity &amp; Visionary Space</div>
+        <div class="row">
+          <button type="button" class="vbtn sm" id="cv-ord" title="1 · ORDINARY: High-craft tangent play inside Host A's shard (Δβ₀=0, Δβ₁=0)">1 · Ordinary</button>
+          <button type="button" class="vbtn sm lit-cyan" id="cv-assoc" title="2 · ASSOCIATIVE: Oblique-angle bridge &amp; A⊃B nesting between shards (Δβ₁=+1)">2 · Associative</button>
+          <button type="button" class="vbtn sm" id="cv-vis" title="3 · VISIONARY: Orthogonal normal-bundle escape beyond style associations (Δβ₀=+1)">3 · Visionary</button>
+        </div>
         <div class="row">
           <button type="button" class="vbtn sm lit-green" id="vis-toggle">VISION: ON</button>
           <button type="button" class="vbtn sm lit-cyan" id="vis-1">V1: Sober-Edgy</button>
@@ -2928,6 +2933,38 @@ document.getElementById("cb-alien-hook").addEventListener("click", () => applyCa
 document.getElementById("cb-sober-icing").addEventListener("click", () => applyCakePreset(-0.6, -0.6, -0.3, 0.95, "SOBER CAKE · WILD ICING"));
 document.getElementById("cb-thin-glaze").addEventListener("click", () => applyCakePreset(0.85, 0.4, 0.5, -0.9, "RAW GROOVE · THIN GLAZE"));
 syncCakeUI();
+
+// THREE VECTORS OF CREATIVITY (1 · ORDINARY | 2 · ASSOCIATIVE | 3 · VISIONARY)
+function setCreativityVector(mode) {{
+  ["cv-ord","cv-assoc","cv-vis"].forEach(id => document.getElementById(id).classList.remove("lit-cyan","lit-green","lit"));
+  if (mode === "ord") {{
+    document.getElementById("cv-ord").classList.add("lit-green");
+    ST.visionEnabled = false; ST.jiPure = false; ST.cakeCut = false; ST.keySplit = false;
+    document.getElementById("nm-off").click();
+    SL.hit(0.80); SL.edgy(0.22); SL.relax(0.08);
+    syncVisionUI(); syncKeySplitUI(); syncCakeUI();
+    setSt("1 · ORDINARY CREATIVITY: Tangent-space craft inside Host A's shard (zero topology break, high Hit & polish).");
+  }} else if (mode === "assoc") {{
+    document.getElementById("cv-assoc").classList.add("lit-cyan");
+    ST.visionEnabled = true; ST.vision = 1; ST.jiPure = false; ST.cakeCut = false;
+    document.getElementById("nm-pocket").click();
+    ST.nestDepth = 0.68; slNest.value = "0.68"; vlNest.textContent = "68%";
+    SL.hit(0.58); SL.edgy(0.62); SL.relax(0.22);
+    if (!ST.qaMode) document.getElementById("st-qa").click();
+    syncVisionUI(); syncCakeUI();
+    setSt("2 · ASSOCIATIVE CREATIVITY: Oblique-angle bridge & non-commuting A ⊃ B nesting across shards (1-handle bulge!).");
+  }} else {{
+    document.getElementById("cv-vis").classList.add("lit");
+    ST.visionEnabled = true; ST.vision = 2; ST.jiPure = false;
+    applyCakePreset(-0.4, 0.92, -0.65, 0.75, "VISIONARY ORTHOGONAL COMPLEMENT");
+    SL.hit(0.28); SL.edgy(0.88); SL.relax(0.45);
+    syncVisionUI();
+    setSt("3 · VISIONARY CREATIVITY: Stepping into the orthogonal normal complement beyond all ordinary style associations!");
+  }}
+}}
+document.getElementById("cv-ord").addEventListener("click", () => setCreativityVector("ord"));
+document.getElementById("cv-assoc").addEventListener("click", () => setCreativityVector("assoc"));
+document.getElementById("cv-vis").addEventListener("click", () => setCreativityVector("vis"));
 
 // EASY vs. VIRTUOSO MODE + k-MER/PWM TRUNCATION + MIDI LEARN / MCU / CLOCK TOGGLES
 document.getElementById("btn-virtuoso").addEventListener("click", () => {{
