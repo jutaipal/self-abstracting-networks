@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blind Audio Quiz V1 — Human DNA vs. Chromatin Loops vs. Music vs. Controls (Q01–Q10)</title>
+<style>
+  :root { --bg:#10120f; --panel:#1a1e18; --brass:#e0be78; --ink:#ebe6d8; --dim:#989384; --amber:#f59e0b; --cyan:#38bdf8; --green:#4ade80; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:22px 14px 48px; background:radial-gradient(circle at 50% 0%, #20261d 0%, #0d0f0c 70%); color:var(--ink); font-family:"Courier New", monospace; display:flex; justify-content:center; }
+  .wrap { width:100%; max-width:980px; }
+  .hero { background:#181c16; border:2px solid #4a5244; border-radius:9px; padding:16px 20px; margin-bottom:16px; }
+  .hero h1 { margin:0; color:var(--brass); font-size:19px; }
+  .hero p { margin:8px 0 0; font-size:12px; color:#cfc9b8; line-height:1.55; }
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+  @media (max-width:740px) { .grid { grid-template-columns:minmax(0, 1fr); } }
+  .card { background:var(--panel); border:1px solid #384034; border-radius:8px; padding:12px 14px; }
+  .c-head { display:flex; justify-content:space-between; align-items:center; }
+  .cid { font-size:15px; font-weight:900; color:var(--brass); }
+  .cmeta { font-size:9.5px; color:var(--dim); }
+  .q-row { margin:6px 0; font-size:11px; }
+  .q-row input[type=range] { width:100%; margin-top:4px; }
+  .guess-row { display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-top:7px; }
+  .glbl { font-size:10px; color:var(--dim); margin-right:3px; }
+  .gbtn { background:#131612; color:#d2ccb9; border:1px solid #444d3e; border-radius:4px; padding:5px 7px; font-family:inherit; font-size:9.5px; font-weight:800; cursor:pointer; }
+  .gbtn.active { background:#9b7a38; border-color:#e7ca88; color:#13110d; }
+  .export-box { margin-top:16px; background:#141813; border:2px solid #485042; border-radius:8px; padding:14px; }
+  textarea { width:100%; height:78px; background:#0d0f0c; color:var(--green); border:1px solid #3c4438; border-radius:5px; padding:8px; font-family:inherit; font-size:11px; }
+  .copy-btn { margin-top:8px; background:#166534; color:#fff; border:1px solid var(--green); border-radius:5px; padding:8px 14px; font-family:inherit; font-size:11px; font-weight:900; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>BLIND AUDIO QUIZ V1 &mdash; DNA AS MUSIC vs. PURE MUSIC vs. CONTROLS (Q01&ndash;Q10)</h1>
+    <p>
+      10 completely blind, loudness-matched stereo tracks (zero spoilers!). Mixed inside:
+      <strong>unseen human Promoters</strong>, <strong>unseen human Distal Enhancers</strong>,
+      <strong>3D Chromatin Loops (Enhancer &sup; Promoter)</strong>, <strong>Pure HYPERTONE Music</strong>,
+      and <strong>Controls (Naive A/C/G/T lookup &amp; Total Sellout)</strong>.<br/>
+      Rate musicality (0&ndash;100%) and pick your best guess for each track, then copy the rating string back to unblind &amp; score!
+    </p>
+  </div>
+  <div class="grid">
+        <div class="card" data-id="Q01">
+          <div class="c-head">
+            <span class="cid">Q01</span>
+            <span class="cmeta">17.0s &middot; Matched -16 dBFS Stereo</span>
+          </div>
+          <audio controls preload="metadata" src="audio/Q01.mp3" style="width:100%;margin:8px 0;"></audio>
+          <div class="q-row">
+            <label>Musicality / Quality: <strong id="mv-Q01">50%</strong></label>
+            <input type="range" min="0" max="100" step="5" value="50" id="ms-Q01" oninput="document.getElementById('mv-Q01').textContent=this.value+'%'; updateSummary();" />
+          </div>
+          <div class="guess-row" id="gr-Q01">
+            <span class="glbl">Best Guess:</span>
+            <button type="button" class="gbtn" data-g="PROMOTER">DNA Promoter</button>
+            <button type="button" class="gbtn" data-g="ENHANCER">DNA Enhancer</button>
+            <button type="button" class="gbtn" data-g="LOOP">DNA Loop (A⊃B)</button>
+            <button type="button" class="gbtn" data-g="MUSIC">Pure Music</button>
+            <button type="button" class="gbtn" data-g="CONTROL">Control / Sellout</button>
+          </div>
+        </div>
+        
+        <div class="card" data-id="Q02">
+          <div class="c-head">
+            <span class="cid">Q02</span>
+            <span class="cmeta">17.0s &middot; Matched -16 dBFS Stereo</span>
+          </div>
+          <audio controls preload="metadata" src="audio/Q02.mp3" style="width:100%;margin:8px 0;"></audio>
+          <div class="q-row">
+            <label>Musicality / Quality: <strong id="mv-Q02">50%</strong></label>
+            <input type="range" min="0" max="100" step="5" value="50" id="ms-Q02" oninput="document.getElementById('mv-Q02').textContent=this.value+'%'; updateSummary();" />
+          </div>
+          <div class="guess-row" id="gr-Q02">
+            <span class="glbl">Best Guess:</span>
+            <button type="button" class="gbtn" data-g="PROMOTER">DNA Promoter</button>
+            <button type="button" class="gbtn" data-g="ENHANCER">DNA Enhancer</button>
+            <button type="button" class="gbtn" data-g="LOOP">DNA Loop (A⊃B)</button>
+            <button type="button" class="gbtn" data-g="MUSIC">Pure Music</button>
+            <button type="button" class="gbtn" data-g="CONTROL">Control / Sellout</button>
+          </div>
+        </div>
+        
+        <div class="card" data-id="Q03">
+          <div class="c-head">
+            <span class="cid">Q03</span>
+            <span class="cmeta">16.6s &middot; Matched -16 dBFS Stereo</span>
+          </div>
+          <audio controls preload="metadata" src="audio/Q03.mp3" style="width:100%;margin:8px 0;"></audio>
+          <div class="q-row">
+            <label>Musicality / Quality: <strong id="mv-Q03">50%</strong></label>
+            <input type="range" min="0" max="100" step="5" value="50" id="ms-Q03" oninput="document.getElementById('mv-Q03').textContent=this.value+'%'; updateSummary();" />
+          </div>
+          <div class="guess-row" id="gr-Q03">
+            <span class="glbl">Best Guess:</span>
+            <button type="button" class="gbtn" data-g="PROMOTER">DNA Promoter</button>
+            <button type="button" class="gbtn" data-g="ENHANCER">DNA Enhancer</button>
+            <button type="button" class="gbtn" data-g="LOOP">DNA Loop (A⊃B)</button>
+            <button type="button" class="gbtn" data-g="MUSIC">Pure Music</button>
+            <button type="button" class="gbtn" data-g="CONTROL">Control / Sellout</button>
+          </div>
+        </div>
+        
+        <div class="card" data-id="Q04">
+          <div class="c-head">
+            <span class="cid">Q04</span>
+            <span class="cmeta">17.0s &middot; Matched -16 dBFS Stereo</span>
+          </div>
+          <audio controls preload="metadata" src="audio/Q04.mp3" style="width:100%;margin:8px 0;"></audio>
+          <div class="q-row">
+            <label>Musicality / Quality: <strong id="mv-Q04">50%</strong></label>
+            <input type="range" min="0" max="100" step="5" value="50" id="ms-Q04" oninput="document.getElementById('mv-Q04').textContent=this.value+'%'; updateSummary();" />
+          </div>
+          <div class="guess-row" id="gr-Q04">
+            <span class="glbl">Best Guess:</span>
+            <button type="button" class="gbtn" data-g="PROMOTER">DNA Promoter</button>
+            <button type="button" class="gbtn" data-g="ENHANCER">DNA Enhancer</button>
+            <button type="button" class="gbtn" data-g="LOOP">DNA Loop (A⊃B)</button>
+            <button type="button" class="gbtn" data-g="MUSIC">Pure Music</button>
+            <button type="button" class="gbtn" data-g="CONTROL">Control / Sellout</button>
+          </div>
+        </div>
+        
+        <div class="card" data-id="Q05">
+          <div class="c-head">
+            <span class="cid">Q05</span>
+            <span class="cmeta">17.0s &middot; Matched -16 dBFS Stereo</span>
+          </div>
+          <audio controls preload="metadata" src="audio/Q05.mp3" style="width:100%;margin:8px 0;"></audio>
+          <div class="q-row">
+            <label>Musicality / Quality: <strong id="mv-Q05">50%</strong></label>
+            <input type="range" min="0" max="100" step="5" value="50" id="ms-Q05" oninput="document.getElementById('mv-Q05').textContent=this.value+'%'; updateSummary();" />
+          </div>
+          <div class="guess-row" id="gr-Q05">
+            <span class="glbl">Best Guess:</span>
+            <button type="button" class="gbtn" data-g="PROMOTER">DNA Promoter</button>
+            <button type="button" class="gbtn" data-g="ENHANCER">DNA Enhancer</button>
+            <button type="button" class="gbtn" data-g="LOOP">DNA Loop (A⊃B)</button>
+            <button type="button" class="gbtn" data-g="MUSIC">Pure Music</button>
+            <button type="button" class="gbtn" data-g="CONTROL">Control / Sellout</button>
+          </div>
+        </div>
+        
+        <div class="card" data-id="Q06">
+          <div class="c-head">
+            <span class="cid">Q06</span>
+            <span class="cmeta">17.0s &middot; Matched -16 dBFS Stereo</span>
+          </div>
+          <audio controls preload="metadata" src="audio/Q06.mp3" style="width:100%;margin:8px 0;"></audio>
+          <div class="q-row">
+            <label>Musicality / Quality: <strong id="mv-Q06">50%</strong></label>
+            <input type="range" min="0" max="100" step="5" value="50" id="ms-Q06" oninput="document.getElementById('mv-Q06').textContent=this.value+'%'; updateSummary();" />
+          </div>
+          <div class="guess-row" id="gr-Q06">
+            <span class="glbl">Best Guess:</span>
+            <button type="button" class="gbtn" data-g="PROMOTER">DNA Promoter</button>
+            <button type="button" class="gbtn" data-g="ENHANCER">DNA Enhancer</button>
+            <button type="button" class="gbtn" data-g="LOOP">DNA Loop (A⊃B)</button>
+            <button type="button" class="gbtn" data-g="MUSIC">Pure Music</button>
+            <button type="button" class="gbtn" data-g="CONTROL">Control / Sellout</button>
+          </div>
+        </div>
+        
+        <div class="card" data-id="Q07">
+          <div class="c-head">
+            <span class="cid">Q07</span>
+            <span class="cmeta">17.0s &middot; Matched -16 dBFS Stereo</span>
+          </div>
+          <audio controls preload="metadata" src="audio/Q07.mp3" style="width:100%;margin:8px 0;"></audio>
+          <div class="q-row">
+            <label>Musicality / Quality: <strong id="mv-Q07">50%</strong></label>
+            <input type="range" min="0" max="100" step="5" value="50" id="ms-Q07" oninput="document.getElementById('mv-Q07').textContent=this.value+'%'; updateSummary();" />
+          </div>
+          <div class="guess-row" id="gr-Q07">
+            <span class="glbl">Best Guess:</span>
+            <button type="button" class="gbtn" data-g="PROMOTER">DNA Promoter</button>
+            <button type="button" class="gbtn" data-g="ENHANCER">DNA Enhancer</button>
+            <button type="button" class="gbtn" data-g="LOOP">DNA Loop (A⊃B)</button>
+            <button type="button" class="gbtn" data-g="MUSIC">Pure Music</button>
+            <button type="button" class="gbtn" data-g="CONTROL">Control / Sellout</button>
+          </div>
+        </div>
+        
+        <div class="card" data-id="Q08">
+          <div class="c-head">
+            <span class="cid">Q08</span>
+            <span class="cmeta">16.6s &middot; Matched -16 dBFS Stereo</span>
+          </div>
+          <audio controls preload="metadata" src="audio/Q08.mp3" style="width:100%;margin:8px 0;"></audio>
+          <div class="q-row">
+            <label>Musicality / Quality: <strong id="mv-Q08">50%</strong></label>
+            <input type="range" min="0" max="100" step="5" value="50" id="ms-Q08" oninput="document.getElementById('mv-Q08').textContent=this.value+'%'; updateSummary();" />
+          </div>
+          <div class="guess-row" id="gr-Q08">
+            <span class="glbl">Best Guess:</span>
+            <button type="button" class="gbtn" data-g="PROMOTER">DNA Promoter</button>
+            <button type="button" class="gbtn" data-g="ENHANCER">DNA Enhancer</button>
+            <button type="button" class="gbtn" data-g="LOOP">DNA Loop (A⊃B)</button>
+            <button type="button" class="gbtn" data-g="MUSIC">Pure Music</button>
+            <button type="button" class="gbtn" data-g="CONTROL">Control / Sellout</button>
+          </div>
+        </div>
+        
+        <div class="card" data-id="Q09">
+          <div class="c-head">
+            <span class="cid">Q09</span>
+            <span class="cmeta">17.0s &middot; Matched -16 dBFS Stereo</span>
+          </div>
+          <audio controls preload="metadata" src="audio/Q09.mp3" style="width:100%;margin:8px 0;"></audio>
+          <div class="q-row">
+            <label>Musicality / Quality: <strong id="mv-Q09">50%</strong></label>
+            <input type="range" min="0" max="100" step="5" value="50" id="ms-Q09" oninput="document.getElementById('mv-Q09').textContent=this.value+'%'; updateSummary();" />
+          </div>
+          <div class="guess-row" id="gr-Q09">
+            <span class="glbl">Best Guess:</span>
+            <button type="button" class="gbtn" data-g="PROMOTER">DNA Promoter</button>
+            <button type="button" class="gbtn" data-g="ENHANCER">DNA Enhancer</button>
+            <button type="button" class="gbtn" data-g="LOOP">DNA Loop (A⊃B)</button>
+            <button type="button" class="gbtn" data-g="MUSIC">Pure Music</button>
+            <button type="button" class="gbtn" data-g="CONTROL">Control / Sellout</button>
+          </div>
+        </div>
+        
+        <div class="card" data-id="Q10">
+          <div class="c-head">
+            <span class="cid">Q10</span>
+            <span class="cmeta">17.0s &middot; Matched -16 dBFS Stereo</span>
+          </div>
+          <audio controls preload="metadata" src="audio/Q10.mp3" style="width:100%;margin:8px 0;"></audio>
+          <div class="q-row">
+            <label>Musicality / Quality: <strong id="mv-Q10">50%</strong></label>
+            <input type="range" min="0" max="100" step="5" value="50" id="ms-Q10" oninput="document.getElementById('mv-Q10').textContent=this.value+'%'; updateSummary();" />
+          </div>
+          <div class="guess-row" id="gr-Q10">
+            <span class="glbl">Best Guess:</span>
+            <button type="button" class="gbtn" data-g="PROMOTER">DNA Promoter</button>
+            <button type="button" class="gbtn" data-g="ENHANCER">DNA Enhancer</button>
+            <button type="button" class="gbtn" data-g="LOOP">DNA Loop (A⊃B)</button>
+            <button type="button" class="gbtn" data-g="MUSIC">Pure Music</button>
+            <button type="button" class="gbtn" data-g="CONTROL">Control / Sellout</button>
+          </div>
+        </div>
+        </div>
+  <div class="export-box">
+    <div style="font-size:11px;font-weight:900;color:var(--brass);margin-bottom:6px;">YOUR BLIND RATINGS (Paste back to unblind &amp; compute ROC-AUC + confusion matrix):</div>
+    <textarea id="outTxt" readonly></textarea>
+    <button type="button" class="copy-btn" id="btnCopy">&#128203; COPY RATINGS STRING</button>
+    <span id="copyStat" style="font-size:10.5px;color:var(--cyan);margin-left:10px;"></span>
+  </div>
+</div>
+<script>
+const guesses = {};
+document.querySelectorAll(".guess-row").forEach(row => {
+  const bid = row.id.replace("gr-", "");
+  row.querySelectorAll(".gbtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      row.querySelectorAll(".gbtn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      guesses[bid] = btn.dataset.g;
+      updateSummary();
+    });
+  });
+});
+function updateSummary() {
+  const parts = [];
+  for (let i = 1; i <= 10; i++) {
+    const bid = "Q" + String(i).padStart(2, "0");
+    const v = document.getElementById("ms-" + bid).value;
+    const g = guesses[bid] || "?";
+    parts.push(`${bid}=${v}%[${g}]`);
+  }
+  document.getElementById("outTxt").value = "MUSIC_QUIZ_V1_RATINGS: " + parts.join(", ");
+}
+document.getElementById("btnCopy").addEventListener("click", () => {
+  const ta = document.getElementById("outTxt");
+  ta.select();
+  navigator.clipboard.writeText(ta.value).catch(() => document.execCommand("copy"));
+  document.getElementById("copyStat").textContent = "Copied!";
+});
+updateSummary();
+</script>
+</body>
+</html>
