@@ -108,8 +108,8 @@ def make_fig1() -> Path:
             fontsize=5.5, fontweight="bold", color="white", zorder=5)
     ax.text(-1, 38.5, "1-shift\nshadow\n(pruned)", ha="center", va="bottom",
             fontsize=5.6, color=C_NAVY)
-    ax.text(1.06, 65.5, "Rare motif\nabove skirt!\n(recovered)", ha="center", va="bottom",
-            fontsize=5.75, fontweight="bold", color="#9A4E04")
+    ax.text(1.06, 65.5, "Rare motif\nabove skirt\n(recovered)", ha="center", va="bottom",
+            fontsize=5.7, fontweight="bold", color="#9A4E04")
 
     ax.set_xticks(pos)
     ax.set_xticklabels(["2-step", "1-shift\n(Hud.=1)", "Center\nM*", "1-edit\n(Hud.=1)", "2-edit"], fontsize=6.2)
@@ -351,7 +351,7 @@ def make_fig3() -> Path:
 
     ax.scatter([0], [0], s=30, color="#0F172A", zorder=5)
     ax.text(-0.02, -0.09, "0 (exact truth)", fontsize=6.0, color="#0F172A")
-    ax.text(0.32, 0.15, "Strictly inside\nmin(‖e₁‖, ‖e₂‖)\ncircle!", fontsize=5.85,
+    ax.text(0.32, 0.15, "Strictly inside\nmin(‖e₁‖, ‖e₂‖)\ncircle", fontsize=5.8,
             color=C_TEAL, fontweight="bold", ha="left", va="bottom")
     ax.text(0.65, 0.68, "Diversity chord\n‖e₁ − e₂‖ > 0", fontsize=5.9, color="#9A4E04",
             ha="left", va="bottom")
@@ -427,8 +427,8 @@ def make_fig4() -> Path:
 
     ax.text(0.39, 4.15, "Rare / visionary wins\non both EV & z", ha="center", va="center",
             fontsize=6.2, fontweight="bold", color=C_TEAL)
-    ax.text(0.20, 2.22, "Weitzman Paradox Wedge\nLower standalone EV,\nyet probe RARE first!",
-            ha="center", va="center", fontsize=5.75, fontweight="bold", color="#9A4E04")
+    ax.text(0.20, 2.22, "Binary-payoff wedge:\nlower standalone EV,\nyet higher index z",
+            ha="center", va="center", fontsize=5.7, fontweight="bold", color="#9A4E04")
     ax.text(0.095, 1.13, "Safe box first", ha="left", va="center",
             fontsize=5.85, color=C_MUTED, fontweight="bold")
 
