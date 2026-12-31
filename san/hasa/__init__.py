@@ -41,6 +41,12 @@ from .tabular_pioneer import (
     TabularNeuralPioneerAdviser,
     TabularPioneerAudit,
 )
+from .graph_primitives import (
+    extract_seed_walk_features,
+    extract_whole_graph_features,
+    grid_to_graph,
+    smiles_to_graph,
+)
 from .red_plenty import (
     RedPlentyMixResult,
     RedPlentyPriorMixerWorker,
@@ -118,12 +124,16 @@ __all__ = [
     "deduplicate_shift_shadows",
     "dudkin_ershov_iad_solve",
     "estimate_nonlinear_residual_rbb",
+    "extract_seed_walk_features",
+    "extract_whole_graph_features",
     "fisher_information_speedup",
     "fit_convex_or_contrast_fusion",
     "fit_kantorovich_oof_mixer",
     "fit_scoped_feature_abstractor",
     "golshtein_tretyakov_proximal_step",
+    "grid_to_graph",
     "is_shift_shadow",
+    "smiles_to_graph",
     "kantorovich_optimal_alpha",
     "kantorovich_pareto_risk",
     "kantorovich_rental_slot_gate",
