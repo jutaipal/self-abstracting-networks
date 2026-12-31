@@ -130,3 +130,45 @@ def test_jacobian_rank_algebraic_codimension_deduplicates_sphere_and_finds_plane
     res_n = disc.estimate_algebraic_dimension(X_n[:600], X_n[600:])
     assert res_n["n_independent_invariants"] == 0
     assert res_n["algebraic_dim"] == 5
+
+
+def test_astra_disjoint_chords_high_d_32_in_r1024_and_hadamard_nested_mixture():
+    """Verify Astra-benchmarked fast fallbacks inside IntrinsicDimensionDiscoverer:
+      1. High-D d=32 in R^1024 (only 256 pts): TwoNN underestimates, local_chord_dim & recommended_dim nail ~32!
+      2. Nested subspace mixture (d=2, 8, 32 sharing origin in R^256): Hadamard check detects mixture & cuts,
+         while a covariance-matched single Gaussian control triggers ZERO false mixture detections!
+    """
+    from san.hasa import IntrinsicDimensionDiscoverer
+
+    rng = np.random.default_rng(8105)
+    disc = IntrinsicDimensionDiscoverer(max_points=1200, seed=8105)
+
+    # 1. High-D d=32 in R^1024 with small N=256 (classic TwoNN downward bias regime!)
+    Q32, _ = np.linalg.qr(rng.normal(0.0, 1.0, (1024, 32)))
+    X32 = rng.normal(0.0, 1.0, (256, 32)) @ Q32.T
+    r32 = disc.discover(X32)
+    assert abs(r32.local_chord_dim - 32.0) < 3.5
+    assert r32.regime_diagnosis == "high_d_undersampled_prefer_chords"
+    assert abs(r32.recommended_dim - 32.0) < 3.5
+    assert r32.mixture_detected is False
+
+    # 2. Nested subspace mixture (d=2, 8, 32 sharing origin in R^256)
+    Q_mix, _ = np.linalg.qr(rng.normal(0.0, 1.0, (256, 32)))
+    parts = []
+    for n_g, d_g in ((260, 2), (140, 8), (112, 32)):
+        z = rng.normal(0.0, 1.0, (n_g, d_g)) / math.sqrt(d_g)
+        parts.append(z @ Q_mix[:, :d_g].T)
+    X_mix = np.vstack(parts)
+    r_mix = disc.discover(X_mix)
+    assert r_mix.mixture_detected is True
+    assert 2 in r_mix.spectral_block_dims and 8 in r_mix.spectral_block_dims
+
+    # 3. Matched-covariance single Gaussian control -> MUST NOT falsely trigger mixture_detected!
+    # Draw IID zero-mean Gaussian rows with the EXACT same empirical covariance as X_mix!
+    C_emp = (X_mix.T @ X_mix) / len(X_mix)
+    ev, V = np.linalg.eigh(C_emp)
+    ev = np.maximum(ev, 0.0)
+    X_gauss_ctrl = (rng.normal(0.0, 1.0, (len(X_mix), 256)) * np.sqrt(ev)[None, :]) @ V.T
+    r_ctrl = disc.discover(X_gauss_ctrl)
+    assert r_ctrl.mixture_detected is False
+
