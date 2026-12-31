@@ -740,36 +740,91 @@ class HypertoneStudioEngine:
         self.custom_chords.clear()
         return {"ok": True}
 
-    def _table_prob(self, tbl: Dict, x: int, prev1: int, prev2: int) -> float:
+    def _table_prob(self, tbl: Dict, x: int, prev1: int, prev2: int, max_order: int = 3) -> float:
         p = float(tbl["uni"][x]) if x < len(tbl["uni"]) else (1.0 / 25.0)
-        if prev1 >= 0:
+        if max_order >= 2 and prev1 >= 0:
             bi = tbl["bi"].get(str(prev1))
             if bi:
                 hp = next((prob for sym, prob in bi if sym == x), 0.0)
                 p = 0.65 * hp + 0.35 * p
-        if prev1 >= 0 and prev2 >= 0:
+        if max_order >= 3 and prev1 >= 0 and prev2 >= 0:
             tri = tbl["tri"].get(f"{prev2},{prev1}")
             if tri:
                 hp = next((prob for sym, prob in tri if sym == x), 0.0)
                 p = 0.72 * hp + 0.28 * p
         return max(p, 1e-6)
 
-    def _sample_autoseed_interval(self, weights: List[float], prev1: int, prev2: int, temp: float, cur_midi: int) -> int:
+    def _sample_autoseed_interval(
+        self,
+        weights: List[float],
+        prev1: int,
+        prev2: int,
+        temp: float,
+        cur_midi: int,
+        v_cut_feats: Optional[Sequence[str]] = None,
+        v_cut_comms: Optional[Sequence[int]] = None,
+        kmer_order: int = 3,
+        tail_trunc: float = 0.0,
+    ) -> int:
+        vc_f = set(v_cut_feats or ())
+        vc_c = set(v_cut_comms or ())
+        k_ord = max(1, min(3, int(kmer_order)))
         probs = np.zeros(25, dtype=np.float64)
         for x in range(25):
-            pg = self._table_prob(self.codec["global"], x, prev1, prev2)
-            pp = sum(w * self._table_prob(self.codec["pots"][k], x, prev1, prev2) for k, w in enumerate(weights) if k < len(self.codec["pots"]) and w > 0.01)
+            iv = x - 12
+            pg = self._table_prob(self.codec["global"], x, prev1, prev2, max_order=k_ord)
+            pp = sum(
+                w * self._table_prob(self.codec["pots"][k], x, prev1, prev2, max_order=k_ord)
+                for k, w in enumerate(weights)
+                if k < len(self.codec["pots"]) and k not in vc_c and w > 0.01
+            )
             p = 0.55 * pp + 0.45 * pg
-            cand = cur_midi + (x - 12)
+            cand = cur_midi + iv
             if cand < 57 or cand > 84:
                 p *= 0.02
             if cand in self.recent_pitches[-3:]:
                 p *= 0.22  # Anti-loop melodic freshness!
-            probs[x] = max(p, 1e-7)
+            # Vertical Feature Cutter (V-CUT): exact generative probability excision across layers!
+            if "chrom" in vc_f and abs(iv) in (1, 6, 11):
+                p = 1e-12
+            if "leaps" in vc_f and abs(iv) >= 6:
+                p = 1e-12
+            if "rep" in vc_f and (iv == 0 or cand in self.recent_pitches[-4:]):
+                p = 1e-12
+            probs[x] = max(p, 1e-12)
         logits = np.log(probs) / max(0.55, temp)
         logits -= np.max(logits)
         ps = np.exp(logits)
-        ps /= ps.sum()
+        # Hard-zero strictly excised support after softmax so cut features truly never fire
+        for x in range(25):
+            iv = x - 12
+            if ("chrom" in vc_f and abs(iv) in (1, 6, 11)) or ("leaps" in vc_f and abs(iv) >= 6) or ("rep" in vc_f and iv == 0):
+                ps[x] = 0.0
+        # Right-Tail Probability Truncation (`tail_trunc` in [0, 0.90] -> nucleus / top-p core!)
+        t_cut = float(np.clip(tail_trunc, 0.0, 0.92))
+        s_pre = float(ps.sum())
+        if t_cut > 0.02 and s_pre > 1e-12:
+            ps_norm = ps / s_pre
+            order_idx = np.argsort(ps_norm)[::-1]
+            keep_mass = max(0.12, 1.0 - t_cut)
+            cum = 0.0
+            keep_mask = np.zeros(25, dtype=bool)
+            for rank_i, idx in enumerate(order_idx):
+                if ps_norm[idx] <= 0.0:
+                    break
+                keep_mask[idx] = True
+                cum += float(ps_norm[idx])
+                if rank_i >= 1 and cum >= keep_mass:
+                    break
+            ps = np.where(keep_mask, ps, 0.0)
+        s_ps = float(ps.sum())
+        if s_ps <= 1e-12:
+            ps = np.zeros(25, dtype=np.float64)
+            for iv_fb in (-5, -3, -2, 2, 3, 5):
+                ps[iv_fb + 12] = 1.0
+            ps /= ps.sum()
+        else:
+            ps /= s_ps
         return int(self.rng.choice(25, p=ps)) - 12
 
     def _infer_user_phrase_abstraction(self, user_events: Sequence[Dict], eff: Dict) -> Dict:
@@ -835,6 +890,7 @@ class HypertoneStudioEngine:
         vision_on = bool(eff.get("visionEnabled", True))
         vision = int(eff.get("vision", 1)) if vision_on else 0
         h_bias = float(eff.get("_h_bias", 0.0))
+        v_cut_feats = set(eff.get("_v_cut_feats") or ())
         pedal = bool(eff.get("pedalPoint", False))
         rand = eff["randomness"]
         n_bars = max(1, min(4, int(n_bars)))
@@ -872,11 +928,12 @@ class HypertoneStudioEngine:
                     "walk": [rb, rb + (3 if qual in ("min", "dim") else 4), rb + (6 if qual == "dim" else 7), rb + 5],
                     "chord": c_tones,
                 }
-            elif h_bias <= -0.45:
-                # Cake Cutter Grounded Harmony: strictly consonant diatonic ii-V-I-vi foundation!
+            elif h_bias <= -0.45 or "chrom" in v_cut_feats:
+                # Grounded Harmony or V-CUT Chromatic Excision: strictly consonant diatonic ii-V-I-vi foundation!
                 st_name = ["ii", "V", "I", "vi"][(self.bar_counter + b) % 4]
                 base_ch = HARMONIC_STATES[st_name]
-                ch = {"name": base_ch["name"] + " [CAKE]", "root": base_ch["root"], "walk": list(base_ch["walk"]), "chord": list(base_ch["chord"])}
+                tag = " [NO-CHROM]" if "chrom" in v_cut_feats else " [CAKE]"
+                ch = {"name": base_ch["name"] + tag, "root": base_ch["root"], "walk": list(base_ch["walk"]), "chord": list(base_ch["chord"])}
             elif h_bias >= 0.55 or (vision == 2 and h_bias > -0.20):
                 base_ch = GENRE_CHORDS["cross_layer"][(self.bar_counter + b) % 4]
                 tag = " [H+]" if h_bias >= 0.55 else ""
@@ -976,7 +1033,7 @@ class HypertoneStudioEngine:
         lead_b = FastStereoBus(n_total)
         nest_b = FastStereoBus(n_total)  # Dedicated orthogonal 4th bus for Nested B / Icing!
 
-        # UNDER-THE-HOOD 4-LAYER CAKE BIAS ENGINE (`cakeCut` decouples Rhythm / Harmony / Melody / Nest-Icing!)
+        # UNDER-THE-HOOD 4-LAYER HORIZONTAL CUTTER (`cakeCut`) + VERTICAL FEATURE CUTTER (`vCut`)!
         cake_cut = bool(raw_params.get("cakeCut", False))
         lb_raw = raw_params.get("layerBias") or {}
         r_bias = float(np.clip(lb_raw.get("rhythm", 0.0), -1.0, 1.0)) if cake_cut else 0.0
@@ -984,6 +1041,17 @@ class HypertoneStudioEngine:
         m_bias = float(np.clip(lb_raw.get("melody", 0.0), -1.0, 1.0)) if cake_cut else 0.0
         n_bias = float(np.clip(lb_raw.get("nest", 0.0), -1.0, 1.0)) if cake_cut else 0.0
         eff["_h_bias"] = h_bias
+
+        v_cut_on = bool(raw_params.get("vCut", False))
+        v_cut_feats = [str(f) for f in (raw_params.get("vCutFeats") or []) if str(f) in ("chrom", "leaps", "sync", "rep")] if v_cut_on else []
+        v_cut_comms = [int(c) for c in (raw_params.get("vCutComms") or []) if isinstance(c, (int, float)) and int(c) >= 0] if v_cut_on else []
+        eff["_v_cut_feats"] = v_cut_feats
+
+        # k-mer Left Context Order (1..3), Right-Tail Simplex Truncation, & PWM/Motif [Left..Right] Slice!
+        kmer_order = max(1, min(3, int(raw_params.get("kmerOrder", 3))))
+        tail_trunc = float(np.clip(raw_params.get("tailTrunc", 0.0), 0.0, 0.90))
+        pwm_left = float(np.clip(raw_params.get("pwmLeft", 0.0), 0.0, 0.70))
+        pwm_right = float(np.clip(raw_params.get("pwmRight", 1.0), min(1.0, pwm_left + 0.20), 1.0))
 
         a_vec = np.array(eff.get("a", [0.7, 0.5, 0.1, 0.2, 0.4, 0.3]), dtype=np.float64)
         b_vec = np.array(eff.get("b", [0.2, 0.3, 0.2, 0.6, 0.5, 0.4]), dtype=np.float64)
@@ -994,6 +1062,17 @@ class HypertoneStudioEngine:
                 a_vec[phrase_inf["best_community_idx"]] = min(1.0, a_vec[phrase_inf["best_community_idx"]] + 0.45)
             else:
                 a_vec[phrase_inf["best_community_idx"]] = min(1.0, a_vec[phrase_inf["best_community_idx"]] + 0.28)
+        # Apply Vertical Cutter community column excision across BOTH Host A and Nested B!
+        if v_cut_comms:
+            for ci in v_cut_comms:
+                if 0 <= ci < len(a_vec):
+                    a_vec[ci] = 0.0
+                if 0 <= ci < len(b_vec):
+                    b_vec[ci] = 0.0
+            if a_vec.sum() <= 1e-6:
+                a_vec[:] = [0.0 if i in v_cut_comms else 1.0 for i in range(len(a_vec))]
+            if b_vec.sum() <= 1e-6:
+                b_vec[:] = [0.0 if i in v_cut_comms else 1.0 for i in range(len(b_vec))]
         wA = (a_vec / max(a_vec.sum(), 1e-6)).tolist()
         wB = (b_vec / max(b_vec.sum(), 1e-6)).tolist()
 
@@ -1039,8 +1118,10 @@ class HypertoneStudioEngine:
         mix = eff.get("mix", {"drums": 0.78, "bass": 0.82, "chords": 0.76, "lead": 0.88, "reverb": 0.34, "tone": 0.75})
         inst_on = eff.get("inst", {"drums": True, "bass": True, "chords": True, "lead": True})
 
-        # Phrase-level coherent rhythmic templates WITH BREATHING RESTS (not random 8th-note dice!)
-        if sellout:
+        # Phrase-level coherent rhythmic templates WITH BREATHING RESTS (or strict on-beat grid if V-CUT removes Syncopation!)
+        if "sync" in v_cut_feats:
+            bar_templates = [[0.0, 1.0, 2.0, 3.0], [0.0, 1.0, 2.0], [0.0, 1.0, 2.0, 3.0], [0.0, 2.0]]
+        elif sellout:
             bar_templates = [[0.0, 0.5, 1.0, 2.0, 2.5, 3.0]] * 4
         elif eff.get("motifAug") or arc == "breathe" or ji_pure:
             bar_templates = [[0.0, 2.0], [0.5, 2.5], [0.0, 1.5, 3.0], [0.0, 2.0]]
@@ -1081,6 +1162,17 @@ class HypertoneStudioEngine:
                 self.theme_intervals = ivs_u
                 self.last_midi = int(user_keys[-1])
 
+        def _slice_pwm(seq: Sequence[int]) -> List[int]:
+            n_s = len(seq)
+            if n_s <= 1:
+                return list(seq)
+            i0 = int(math.floor(pwm_left * n_s))
+            i1 = max(i0 + 1, int(math.ceil(pwm_right * n_s)))
+            return list(seq[i0:min(n_s, i1)])
+
+        active_theme = _slice_pwm(self.theme_intervals)
+        active_user_nest = _slice_pwm(user_nest_intervals) if user_nest_intervals else []
+
         for bar in range(n_bars):
             ch = chords4[bar]
             bar_t = bar * 4.0 * beat_s
@@ -1088,6 +1180,8 @@ class HypertoneStudioEngine:
             swell = (1.0 + live * (0.20 if is_burst else -0.10)) * (1.22 if arc == "build" else (0.68 if arc == "breathe" else 1.0))
 
             def jit(off_b: float, sc: float = 1.0) -> float:
+                if "sync" in v_cut_feats:
+                    return bar_t + off_b * beat_s  # V-CUT Syncopation: razor-straight on-beat grid!
                 sw_amt = 0.05 if r_bias <= -0.45 else (0.19 if r_bias >= 0.45 else 0.14)
                 sw = (sw_amt * 0.5 * beat_s) if (genre_a == "jazz" and abs((off_b * 2) % 2 - 1.0) < 0.1) else 0.0
                 j_scale = 0.35 if r_bias <= -0.45 else (1.35 if r_bias >= 0.45 else 1.0)
@@ -1121,7 +1215,7 @@ class HypertoneStudioEngine:
                         drums_b.add(synth_drum_hit("snare", 0.78 * swell, bar * 7 + int(sb)), jit(sb, 0.7), pan=0.0)
                     for hb in (0.5, 1.5, 2.5, 3.5):
                         drums_b.add(synth_drum_hit("ride", 0.50 * swell, bar * 11 + int(hb * 4)), jit(hb, 0.8), pan=0.18)
-                if r_bias >= 0.45 and not sellout:
+                if r_bias >= 0.45 and not sellout and "sync" not in v_cut_feats:
                     # Syncopated ghost kicks & rim anticipations when Rhythm layer is biased adventurous!
                     drums_b.add(synth_drum_hit("kick", 0.62 * swell, bar * 29 + 1), jit(2.5, 0.6), pan=0.0)
                     drums_b.add(synth_drum_hit("rim", 0.56 * swell, bar * 29 + 2), jit(3.5, 0.9), pan=-0.16)
@@ -1166,28 +1260,28 @@ class HypertoneStudioEngine:
                     if sellout:
                         iv = [0, 0, 7, -2, -5, 3][ni % 6]
                         nm = ch["chord"][0] + 12 if (bar % 2 == 0 and ni == 0) else self.last_midi + iv
-                    elif eff.get("motifRetro") and len(self.theme_intervals) >= 4:
-                        iv = -self.theme_intervals[-(ni % len(self.theme_intervals)) - 1]
+                    elif eff.get("motifRetro") and len(active_theme) >= 2:
+                        iv = -active_theme[-(ni % len(active_theme)) - 1]
                         nm = self.last_midi + (-iv if eff.get("motifInvert") else iv)
-                    elif eff.get("motifSeq") and len(self.theme_intervals) >= 4:
-                        iv = self.theme_intervals[ni % 4]
+                    elif eff.get("motifSeq") and len(active_theme) >= 2:
+                        iv = active_theme[ni % len(active_theme)]
                         nm = self.last_midi + (-iv if eff.get("motifInvert") else iv) + (2 if (ni == 0 and bar in (1, 2)) else (-2 if (ni == 0 and bar == 3) else 0))
-                    elif (eff.get("themeLocked") or ((bar == 2 or m_bias <= -0.55) and self.rng.random() < hit_m * 0.78)) and len(self.theme_intervals) >= 4:
-                        iv = self.theme_intervals[ni % len(self.theme_intervals)]
+                    elif (eff.get("themeLocked") or ((bar == 2 or m_bias <= -0.55) and self.rng.random() < hit_m * 0.78)) and len(active_theme) >= 2:
+                        iv = active_theme[ni % len(active_theme)]
                         nm = self.last_midi + (-iv if eff.get("motifInvert") else iv)
                     else:
                         temp = 0.82 + 0.48 * edgy_m + 0.65 * rand - 0.22 * hit_m + (0.18 if k_vis_on else -0.06)
-                        iv = self._sample_autoseed_interval(w_lead, prev1, prev2, max(0.32, temp), self.last_midi)
+                        iv = self._sample_autoseed_interval(w_lead, prev1, prev2, max(0.32, temp), self.last_midi, v_cut_feats, v_cut_comms, kmer_order, tail_trunc)
                         if m_bias <= -0.55:
                             iv = int(np.clip(iv, -4, 4))  # Singable tight-step melody bias!
                         if eff.get("motifInvert"):
                             iv = -iv
                         # Cadential resolution target on final bar final note (real phrase closure!)
-                        if bar == (n_bars - 1) and ni == len(beats_bar) - 1:
+                        if bar == (n_bars - 1) and ni == len(beats_bar) - 1 and not v_cut_feats:
                             nm = ch["chord"][-1]
                         else:
                             nm = self.last_midi + iv
-                    nm = self._guard_note(nm, ch["chord"], guard_m)
+                    nm = self._guard_note(nm, ch["chord"], True if "chrom" in v_cut_feats else guard_m)
                     real_iv = int(np.clip(nm - self.last_midi, -12, 12)) + 12
                     prev2, prev1 = prev1, real_iv
                     self.last_midi = nm
@@ -1215,7 +1309,7 @@ class HypertoneStudioEngine:
                     lead_b.add(sig_l, t_note, pan=pan_l)
 
                     # ROW B HIERARCHICAL NESTING / ICING (A ⊃ B) -> DEDICATED `nest_b` BUS WITH INDEPENDENT `n_bias`!
-                    force_user_nest = (key_target == "nest" and len(user_nest_intervals) >= 1 and dur_b >= 0.65)
+                    force_user_nest = (key_target == "nest" and len(active_user_nest) >= 1 and dur_b >= 0.65)
                     eff_nest_d = float(np.clip(nest_depth + 0.35 * n_bias, 0.0, 1.0)) if (cake_cut and not force_user_nest) else nest_depth
                     if not sellout and ((nest_mode != "off" and eff_nest_d > 0.05 and dur_b >= 0.75) or force_user_nest):
                         dens_mul = 0.45 if n_bias <= -0.50 else (1.15 if n_bias >= 0.50 else 1.0)
@@ -1232,13 +1326,13 @@ class HypertoneStudioEngine:
                             gain_n = (0.48 if n_bias <= -0.50 else (0.72 + 0.24 * eff_nest_d)) * swell
                             for k in range(1, eff_subdiv):
                                 if force_user_nest:
-                                    niv = user_nest_intervals[(bar * eff_subdiv + k - 1) % len(user_nest_intervals)]
+                                    niv = active_user_nest[(bar * eff_subdiv + k - 1) % len(active_user_nest)]
                                 else:
-                                    niv = self._sample_autoseed_interval(wB, prev1, prev2, max(0.35, 0.95 + 0.45 * edgy_n), cm)
+                                    niv = self._sample_autoseed_interval(wB, prev1, prev2, max(0.35, 0.95 + 0.45 * edgy_n), cm, v_cut_feats, v_cut_comms, kmer_order, tail_trunc)
                                     niv = int(np.clip(niv, -iv_cap, iv_cap))
                                 if eff.get("motifInvert"):
                                     niv = -niv
-                                cm = self._guard_note(cm + niv, ch["chord"], k_guard if force_user_nest else guard_n)
+                                cm = self._guard_note(cm + niv, ch["chord"], True if "chrom" in v_cut_feats else (k_guard if force_user_nest else guard_n))
                                 s_n = self._render_voice(
                                     v_nest, cm, sub_s * 1.12, gain_n,
                                     (genre_b == "metal") or (n_bias >= 0.65) or (force_user_nest and k_vis_on and k_edgy > 0.68),
@@ -1326,6 +1420,18 @@ class HypertoneStudioEngine:
             },
             "layer_cake": {
                 "cake_cut": cake_cut,
+                "v_cut": v_cut_on,
+                "v_cut_feats": v_cut_feats,
+                "v_cut_comms": v_cut_comms,
+                "codec_trunc": {
+                    "kmer_order": kmer_order,
+                    "tail_trunc": round(tail_trunc, 2),
+                    "pwm_left": round(pwm_left, 2),
+                    "pwm_right": round(pwm_right, 2),
+                    "active_theme_len": len(active_theme),
+                },
+                "wA_eff": [round(float(x), 3) for x in wA],
+                "wB_eff": [round(float(x), 3) for x in wB],
                 "bias": {"rhythm": round(r_bias, 2), "harmony": round(h_bias, 2), "melody": round(m_bias, 2), "nest": round(n_bias, 2)},
                 "rms_share": {
                     "rhythm": round(rms_r / rms_tot, 3),
@@ -1465,9 +1571,11 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
   .platter-wrap {{ display:flex; flex-direction:column; align-items:center; gap:5px; }}
   #platterCanvas {{ border-radius:50%; cursor:grab; touch-action:none; box-shadow:0 6px 18px rgba(0,0,0,0.75), 0 0 0 3px #4b3d26; }}
   #platterCanvas:active {{ cursor:grabbing; }}
+  body.easy-mode .pro-only {{ display:none !important; }}
+  input.vslider.learn-target {{ outline:2px solid #4ade80; box-shadow:0 0 8px #4ade80; }}
 </style>
 </head>
-<body>
+<body class="easy-mode">
 <div class="cabinet">
   <div class="wood"></div>
   <div class="chassis">
@@ -1479,10 +1587,11 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
       <div class="bar">
         <button type="button" class="vbtn" id="btn-play">▶ START STUDIO STREAM</button>
         <button type="button" class="vbtn" id="btn-responder" title="Wall Ping-Pong Responder: play a phrase on any MIDI instrument or keys, pause, and HYPERTONE answers back!">🏓 RESPONDER: OFF</button>
-        <button type="button" class="vbtn" id="btn-deck" title="Open MC Red Plenty Turntable, Scratch, Crossfader &amp; Beat-Juggle Deck">🎛️ MC RED PLENTY</button>
+        <button type="button" class="vbtn lit-green" id="btn-virtuoso" title="EASY: clean 10-second entry · VIRTUOSO: unlocks all sliders, H-CUT/V-CUT, k-mer/PWM truncation, MC Red Plenty &amp; Pro MIDI/OSC hardware surfaces!">MODE: EASY ▸ VIRTUOSO</button>
+        <button type="button" class="vbtn pro-only" id="btn-deck" title="Open MC Red Plenty Turntable, Scratch, Crossfader &amp; Beat-Juggle Deck">🎛️ MC RED PLENTY</button>
         <button type="button" class="vbtn" id="btn-reseed">↻ RESEED</button>
-        <button type="button" class="vbtn lit-cyan" id="btn-load-new" title="Load .mid/.midi/.wav/.mp3 to self-abstract a BRAND-NEW paired A/B feature slider (U1, U2...)">📂 + LOAD FEATURE</button>
-        <button type="button" class="vbtn" id="btn-load-merge" title="Merge multiple .mid/.wav files into your Personal Catalog Pool (U1)">📂 MERGE POOL</button>
+        <button type="button" class="vbtn lit-cyan pro-only" id="btn-load-new" title="Load .mid/.midi/.wav/.mp3 to self-abstract a BRAND-NEW paired A/B feature slider (U1, U2...)">📂 + LOAD FEATURE</button>
+        <button type="button" class="vbtn pro-only" id="btn-load-merge" title="Merge multiple .mid/.wav files into your Personal Catalog Pool (U1)">📂 MERGE POOL</button>
         <input type="file" id="file-ingest" accept=".mid,.midi,.wav,.mp3,.flac,.ogg" multiple style="display:none;" />
         <button type="button" class="vbtn" id="btn-save">💾 SAVE 4 BARS</button>
         <button type="button" class="vbtn lit" id="btn-tutorial" title="Open interactive 60-second Quickstart &amp; playable recipes">📖 ? TUTORIAL</button>
@@ -1541,7 +1650,7 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
             <button type="button" class="vbtn sm" id="pb-reggae">Reggae</button>
           </div>
         </div>
-        <div class="ab-grid" id="abGrid"></div>
+        <div class="ab-grid pro-only" id="abGrid"></div>
         <div class="mcell">
           <div class="mhd"><span style="color:#7dd3fc;">A ⊃ B Nesting Depth</span><span class="val" id="vl-nest">50%</span></div>
           <input type="range" class="vslider cyan" id="sl-nest" min="0" max="1" step="0.01" value="0.50" />
@@ -1569,12 +1678,16 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
           <button type="button" class="vbtn sm lit-green" id="in-lead">Lead: AUTO</button>
           <button type="button" class="vbtn sm lit-cyan" id="ks-both">Keys Steer ON</button>
         </div>
-        <!-- UNDER-THE-HOOD LAYER CAKE BIAS DECOUPLER ("CAKE CUTTER") -->
-        <div class="sub-lbl" style="display:flex;justify-content:space-between;align-items:center;">
-          <span>🍰 Layer Cake Bias (Per-Layer Under the Hood)</span>
-          <button type="button" class="vbtn sm" id="btn-cakecut" title="Decouple Rhythm, Harmony, Melody &amp; Nested Icing so each layer has its own Grounded(-1) <-> Visionary(+1) generative bias!">CAKE CUTTER: OFF</button>
+        <!-- UNDER-THE-HOOD 2D LAYER CAKE CUTTER + k-MER/PWM TRUNCATION (VIRTUOSO BAY) -->
+        <div class="sub-lbl pro-only" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;">
+          <span>🍰 Cake Cutter &amp; k-mer/PWM Truncation</span>
+          <span style="display:inline-flex;gap:4px;">
+            <button type="button" class="vbtn sm" id="btn-cakecut" title="HORIZONTAL CUTTER: Decouple Rhythm, Harmony, Melody &amp; Icing strata so each has its own Grounded(-1) <-> Visionary(+1) bias!">H-CUT: OFF</button>
+            <button type="button" class="vbtn sm" id="btn-vcut" title="VERTICAL CUTTER: Excise specific structural features (Chrom, Leaps, Sync, Rep) or style columns (G1..G6) straight through all layers!">V-CUT: OFF</button>
+            <button type="button" class="vbtn sm" id="btn-kmerbox" title="Left/Right truncation of k-mer context order, simplex tail mass &amp; PWM/motif window!">✂ k-MER/PWM</button>
+          </span>
         </div>
-        <div id="cakeBiasBox" style="display:none;background:#121611;border:1px solid #3c4635;border-radius:4px;padding:6px;">
+        <div id="cakeBiasBox" class="pro-only" style="display:none;background:#121611;border:1px solid #3c4635;border-radius:4px;padding:6px;margin-bottom:5px;">
           <div class="row" style="margin-bottom:5px;">
             <button type="button" class="vbtn sm" id="cb-flat">Flat</button>
             <button type="button" class="vbtn sm lit-cyan" id="cb-alien-hook" title="Tight Rhythm + Alien V2 Harmony + Simple Singable Hook + Shimmering Icing">Alien·Hook</button>
@@ -1586,6 +1699,30 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
           <div class="sl-row"><span class="tb">3·MELODY</span><input type="range" class="vslider cyan" id="sl-lb-melody" min="-1" max="1" step="0.05" value="0" /><span class="val" id="vl-lb-melody">0.0</span></div>
           <div class="sl-row"><span class="tb">4·ICING</span><input type="range" class="vslider cyan" id="sl-lb-nest" min="-1" max="1" step="0.05" value="0" /><span class="val" id="vl-lb-nest">0.0</span></div>
           <div id="cakeRmsReadout" style="font-size:8.5px;color:#cbd5e1;margin-top:4px;text-align:center;">STRATA RMS: R — · H — · M — · ICING —</div>
+        </div>
+        <div id="vCutBox" class="pro-only" style="display:none;background:#161214;border:1px solid #59323f;border-radius:4px;padding:6px;margin-bottom:5px;">
+          <div style="font-size:8.5px;color:#fda4af;font-weight:800;margin-bottom:4px;">VERTICAL EXCISION — Click any feature or style column to slice it OUT across all layers:</div>
+          <div class="row" style="margin-bottom:4px;">
+            <button type="button" class="vbtn sm" id="vc-chrom" title="Cut chromatic semitones, tritones &amp; borrowed harmonic shocks across all layers">✂ CHROM</button>
+            <button type="button" class="vbtn sm" id="vc-leaps" title="Cut wide interval leaps (>=6 semitones) across Melody &amp; Icing">✂ LEAPS</button>
+            <button type="button" class="vbtn sm" id="vc-sync" title="Cut swing, offbeat anticipations &amp; ghost hits across Rhythm &amp; Melody">✂ SYNC</button>
+            <button type="button" class="vbtn sm" id="vc-rep" title="Cut unison &amp; short-loop pitch repetitions across Melody &amp; Icing">✂ REP</button>
+          </div>
+          <div class="row" id="vCutCommRow" style="margin-bottom:0;">
+            <button type="button" class="vbtn sm" id="vc-g0">✂ G1</button>
+            <button type="button" class="vbtn sm" id="vc-g1">✂ G2</button>
+            <button type="button" class="vbtn sm" id="vc-g2">✂ G3</button>
+            <button type="button" class="vbtn sm" id="vc-g3">✂ G4</button>
+            <button type="button" class="vbtn sm" id="vc-g4">✂ G5</button>
+            <button type="button" class="vbtn sm" id="vc-g5">✂ G6</button>
+          </div>
+        </div>
+        <div id="kmerTruncBox" class="pro-only" style="display:none;background:#111519;border:1px solid #2f4d63;border-radius:4px;padding:6px;">
+          <div style="font-size:8.5px;color:#7dd3fc;font-weight:800;margin-bottom:4px;">k-MER &amp; PWM LEFT/RIGHT TRUNCATION (Dual-Codec Context &amp; Motif Window):</div>
+          <div class="sl-row"><span class="ta">k-ORDER</span><input type="range" class="vslider amber" id="sl-kmer-ord" min="1" max="3" step="1" value="3" /><span class="val" id="vl-kmer-ord">3-mer</span></div>
+          <div class="sl-row"><span class="ta">R-TAIL CUT</span><input type="range" class="vslider amber" id="sl-tail-cut" min="0" max="0.90" step="0.05" value="0" /><span class="val" id="vl-tail-cut">0%</span></div>
+          <div class="sl-row"><span class="tb">PWM LEFT</span><input type="range" class="vslider cyan" id="sl-pwm-l" min="0" max="0.70" step="0.05" value="0" /><span class="val" id="vl-pwm-l">0%</span></div>
+          <div class="sl-row"><span class="tb">PWM RIGHT</span><input type="range" class="vslider cyan" id="sl-pwm-r" min="0.25" max="1" step="0.05" value="1" /><span class="val" id="vl-pwm-r">100%</span></div>
         </div>
       </div>
 
@@ -1682,7 +1819,10 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
           <option value="9">CH 9</option><option value="10">CH 10 (Drums)</option><option value="11">CH 11</option><option value="12">CH 12</option>
           <option value="13">CH 13</option><option value="14">CH 14</option><option value="15">CH 15</option><option value="16">CH 16</option>
         </select>
-        <button type="button" class="vbtn sm lit-green" id="midi-cc-tog" title="Map CC1 Mod->Edgy, CC2/11 Breath/Expr->Nest, CC74->Hit, CC64->Theme, PitchBend->Bend+Relax">CC+BEND: ON</button>
+        <button type="button" class="vbtn sm lit-green" id="midi-cc-tog" title="Map Standard CC + 8-Fader CC 20–27 + DJ Jog CC16 + PitchBend">CC+BEND: ON</button>
+        <button type="button" class="vbtn sm pro-only" id="btn-midi-learn" title="Click MIDI LEARN -> Click ANY slider -> Turn ANY external hardware fader/knob/pedal to bind!">🎚️ MIDI LEARN</button>
+        <button type="button" class="vbtn sm pro-only" id="btn-mcu-mode" title="Mackie Control Universal (MCU) / HUI 8-Fader hardware board mode (Pitch Bend Ch 1–8 -> 8 faders)">🎛️ MCU: OFF</button>
+        <button type="button" class="vbtn sm pro-only" id="btn-midi-clk" title="Lock HYPERTONE BPM &amp; Start/Stop to incoming MIDI Clock (24 PPQN from Elektron / TR-8S / MPC / DAW)">⏱️ CLK SYNC: ON</button>
         <span style="color:#94a3b8;">|</span>
         <span style="color:#fbbf24;font-weight:800;">🏓 GAP:</span>
         <select class="midi-sel" id="resp-gap" title="Silence pause before Wall Ping-Pong fires its musical return">
@@ -1766,6 +1906,9 @@ const ST = {{
   keySteer:'both', absLevel:1, phraseBars:2, keyTarget:'main', keySplit:false, keyVisionEnabled:true, keyVision:2, keyHit:0.20, keyEdgy:0.80,
   responderMode:false, responderGapMs:650, midiCcMap:true, pitchBend:0.0,
   cakeCut:false, layerBias:{{ rhythm:0.0, harmony:0.0, melody:0.0, nest:0.0 }},
+  vCut:false, vCutFeats:[], vCutComms:[],
+  kmerOrder:3, tailTrunc:0.0, pwmLeft:0.0, pwmRight:1.0,
+  virtuoso:false, mcuMode:false, midiClkSync:true,
   userKeys:[], userEvents:[], qaMode:false, themeLocked:false, arcMode:'normal',
   transposeSemi:0, motifInvert:false, motifRetro:false, motifAug:false, motifDim:false, motifSeq:false,
   harmMode:'markov', pedalPoint:false, pendingReseed:false,
@@ -2369,62 +2512,128 @@ function playKey(m, vel=0.82, srcName="keys") {{
   applyL3ManifoldKey(visM);
 }}
 
-// UNIVERSAL MIDI INPUT ENGINE (Web MIDI API + Native Desktop CoreMIDI/WinMM/ALSA Bridge!)
-let midiAccess = null;
+// UNIVERSAL MIDI + MACKIE MCU + MIDI CLOCK + MIDI LEARN + OSC ENGINE!
+let midiAccess = null, midiLearnArmed = false, midiLearnSlider = null;
+const midiLearnMap = {{}}; // ccNum -> HTMLInputElement
+let clkTicks = [], lastClkMs = 0;
 const midiInfoEl = document.getElementById("midi-info");
 const midiDevEl = document.getElementById("midi-dev");
 const midiChEl = document.getElementById("midi-ch");
 
+function driveSliderNorm(el, norm01) {{
+  if (!el) return;
+  const mn = Number(el.min || 0), mx = Number(el.max || 1);
+  const val = mn + Math.max(0, Math.min(1, norm01)) * (mx - mn);
+  el.value = String(val);
+  el.dispatchEvent(new Event("input", {{ bubbles: true }}));
+}}
+
 function handleIncomingMidiBytes(data, srcName="MIDI") {{
-  if (!data || data.length < 2) return;
-  const status = data[0] & 0xF0;
-  const ch = (data[0] & 0x0F) + 1;
+  if (!data || data.length < 1) return;
+  const b0 = data[0];
+  // MIDI Real-Time Clock (24 PPQN) + Transport Sync (Elektron / TR-8S / MPC / Ableton / Logic!)
+  if (b0 === 0xF8 && ST.midiClkSync) {{
+    const now = performance.now();
+    if (lastClkMs > 0) {{
+      const dt = now - lastClkMs;
+      if (dt > 5 && dt < 120) {{
+        clkTicks.push(dt); if (clkTicks.length > 24) clkTicks.shift();
+        if (clkTicks.length >= 12) {{
+          const avg = clkTicks.reduce((a, b) => a + b, 0) / clkTicks.length;
+          const bpm = Math.round(Math.max(74, Math.min(138, 60000 / (avg * 24))));
+          if (Math.abs(bpm - ST.bpm) >= 1) {{ SL.bpm(bpm); midiInfoEl.textContent = `⏱️ MIDI CLOCK LOCK: ${{bpm}} BPM`; }}
+        }}
+      }}
+    }}
+    lastClkMs = now;
+    return;
+  }}
+  if (b0 === 0xFA && ST.midiClkSync) {{ if (!ST.playing) document.getElementById("btn-play").click(); midiInfoEl.textContent = "⏱️ MIDI CLOCK START"; return; }}
+  if (b0 === 0xFC && ST.midiClkSync) {{ if (ST.playing) document.getElementById("btn-play").click(); midiInfoEl.textContent = "⏱️ MIDI CLOCK STOP"; return; }}
+  if (data.length < 2) return;
+
+  const status = b0 & 0xF0;
+  const ch = (b0 & 0x0F) + 1;
   const chFilter = midiChEl.value;
   if (chFilter !== "all" && parseInt(chFilter, 10) !== ch) return;
   const d1 = data[1], d2 = data.length > 2 ? data[2] : 0;
 
+  // Mackie Control Universal (MCU) / HUI 8-Fader Bank: Pitch Bend on Ch 1..8 -> 8 Studio Faders!
+  if (status === 0xE0 && ST.mcuMode && ch >= 1 && ch <= 8) {{
+    const norm = ((d2 << 7) | d1) / 16383.0;
+    const mcuIds = ["s-hit","s-edgy","s-live","sl-nest","s-relax","sl-xfader","sl-lb-harmony","sl-lb-nest"];
+    driveSliderNorm(document.getElementById(mcuIds[ch - 1]), norm);
+    flashMidiLed("on");
+    midiInfoEl.textContent = `🎛️ MCU FADER ${{ch}} -> ${{pct(norm)}}`;
+    return;
+  }}
+
   if (status === 0x90 && d2 > 0) {{
-    // Note On (any instrument: keyboard, MIDI guitar, EWI, drums, pads, DAW!)
     const vel = d2 / 127.0;
     flashMidiLed("on");
     midiInfoEl.textContent = `${{srcName}} [Ch${{ch}}] NOTE ${{NM[d1%12]}}${{Math.floor(d1/12)-1}} (v${{d2}})`;
     if (ch === 10 && ST.midiCcMap) {{
-      // Electronic drums / pad trigger: velocity nudges LIVE! dynamics AND feeds responder/rhythm!
       SL.live(Math.min(0.98, Math.max(0.20, 0.30 + 0.68 * vel)));
     }}
     playKey(d1, vel, `${{srcName}}·Ch${{ch}}`);
   }} else if (status === 0xB0 && ST.midiCcMap) {{
-    // Continuous Controllers ("Abstraction Distortion Pedalboard"!)
     const v = d2 / 127.0;
     flashMidiLed("on");
-    if (d1 === 1) {{ // Mod Wheel -> Edgy / Visionary
+    // 1-Click MIDI LEARN binding!
+    if (midiLearnArmed && midiLearnSlider) {{
+      midiLearnMap[d1] = midiLearnSlider;
+      midiLearnSlider.classList.remove("learn-target");
+      const sid = midiLearnSlider.id || "slider";
+      midiLearnArmed = false; midiLearnSlider = null;
+      document.getElementById("btn-midi-learn").classList.remove("lit-green");
+      document.getElementById("btn-midi-learn").textContent = "🎚️ MIDI LEARN";
+      driveSliderNorm(midiLearnMap[d1], v);
+      midiInfoEl.textContent = `✓ BOUND CC${{d1}} -> #${{sid}}!`;
+      setSt(`🎚️ MIDI LEARN BOUND: External CC${{d1}} now drives #${{sid}}!`);
+      return;
+    }}
+    if (midiLearnMap[d1]) {{
+      driveSliderNorm(midiLearnMap[d1], v);
+      midiInfoEl.textContent = `${{srcName}} CC${{d1}} -> #${{midiLearnMap[d1].id}} (${{pct(v)}})`;
+      return;
+    }}
+    // Standard 8-Fader Pro Controller Bank (CC 20..27: Akai/Novation/Korg nanoKONTROL/Arturia!)
+    const bank8 = {{ 20:"s-hit", 21:"s-edgy", 22:"s-live", 23:"sl-nest", 24:"s-relax", 25:"sl-lb-harmony", 26:"sl-lb-nest", 27:"sl-xfader" }};
+    if (bank8[d1]) {{
+      driveSliderNorm(document.getElementById(bank8[d1]), v);
+      midiInfoEl.textContent = `${{srcName}} BANK CC${{d1}} -> ${{bank8[d1]}} ${{pct(v)}}`;
+      return;
+    }}
+    if (d1 === 1) {{
       if (ST.keySplit) {{ ST.keyEdgy = v; ST.keyHit = Number((1 - v).toFixed(2)); syncKeySplitUI(); }}
       else {{ SL.edgy(v); }}
       midiInfoEl.textContent = `${{srcName}} CC1 MOD -> ${{ST.keySplit ? 'KEY VIS' : 'EDGY'}} ${{pct(v)}}`;
-    }} else if (d1 === 2 || d1 === 11) {{ // Breath (EWI) or Expression Pedal -> A⊃B Nesting Depth
+    }} else if (d1 === 2 || d1 === 11) {{
       ST.nestDepth = v; slNest.value = v.toFixed(2); vlNest.textContent = pct(v);
       midiInfoEl.textContent = `${{srcName}} CC${{d1}} EXPR -> A⊃B NEST ${{pct(v)}}`;
-    }} else if (d1 === 74) {{ // Brightness / MPE Slide -> Hit ↔ Visionary
+    }} else if (d1 === 71) {{
+      SL.relax(v);
+      midiInfoEl.textContent = `${{srcName}} CC71 RESO -> Σ⁻¹ RELAX ${{pct(v)}}`;
+    }} else if (d1 === 74) {{
       if (ST.keySplit) {{ ST.keyHit = v; ST.keyEdgy = Number((1 - v).toFixed(2)); syncKeySplitUI(); }}
       else {{ SL.hit(v); }}
       midiInfoEl.textContent = `${{srcName}} CC74 -> HIT ${{pct(v)}}`;
-    }} else if (d1 === 64) {{ // Sustain Pedal -> Theme Lock!
+    }} else if (d1 === 64) {{
       const lockOn = d2 >= 64;
       if (lockOn !== ST.themeLocked) document.getElementById("st-theme").click();
       midiInfoEl.textContent = `${{srcName}} CC64 SUSTAIN -> THEME ${{lockOn ? 'LOCKED' : 'FREE'}}`;
-    }} else if (d1 === 16) {{ // DJ MIDI Jog Wheel -> MC Red Plenty Scratch!
+    }} else if (d1 === 16) {{
       const vel = (d2 - 64) / 24.0;
       triggerScratchImpulse(vel, 0.14);
       midiInfoEl.textContent = `${{srcName}} CC16 JOG -> SCRATCH ${{vel >= 0 ? '+' : ''}}${{vel.toFixed(1)}}x`;
-    }} else if (d1 === 8 || d1 === 9) {{ // DJ Crossfader -> Battle Crossfader!
+    }} else if (d1 === 8 || d1 === 9) {{
       setCrossfader(v);
       midiInfoEl.textContent = `${{srcName}} CC${{d1}} XFADER -> ${{pct(v)}}`;
-    }} else if (d1 === 17) {{ // DJ Transformer Cut switch!
+    }} else if (d1 === 17) {{
       setTransformCut(d2 >= 64);
       midiInfoEl.textContent = `${{srcName}} CC17 CUT -> ${{d2 >= 64 ? 'MUTED' : 'OPEN'}}`;
     }}
   }} else if (status === 0xE0 && ST.midiCcMap) {{
-    // 14-bit Pitch Bend (-1..+1): live pitch bend + extreme bend nudges Σ⁻¹ RELAX!
     const raw14 = ((d2 << 7) | d1) - 8192;
     ST.pitchBend = Math.max(-1, Math.min(1, raw14 / 8192.0));
     if (Math.abs(ST.pitchBend) > 0.72) {{
@@ -2434,6 +2643,39 @@ function handleIncomingMidiBytes(data, srcName="MIDI") {{
   }}
 }}
 window.__HYPERTONE_MIDI_IN__ = handleIncomingMidiBytes;
+
+// Open Sound Control (OSC) live bridge handler (called by HYPERTONE DESKTOP UDP :9000!)
+window.__HYPERTONE_OSC_IN__ = function(addr, args) {{
+  const v = (args && args.length > 0) ? Number(args[0]) : 0;
+  flashMidiLed("on");
+  const direct = {{
+    "/hypertone/hit": "s-hit", "/hypertone/edgy": "s-edgy", "/hypertone/live": "s-live",
+    "/hypertone/relax": "s-relax", "/hypertone/nest": "sl-nest", "/hypertone/bpm": "s-bpm",
+    "/hypertone/layer/rhythm": "sl-lb-rhythm", "/hypertone/layer/harmony": "sl-lb-harmony",
+    "/hypertone/layer/melody": "sl-lb-melody", "/hypertone/layer/nest": "sl-lb-nest",
+    "/hypertone/kmer/order": "sl-kmer-ord", "/hypertone/kmer/tail": "sl-tail-cut",
+    "/hypertone/pwm/left": "sl-pwm-l", "/hypertone/pwm/right": "sl-pwm-r",
+    "/hypertone/deck/xfader": "sl-xfader",
+  }};
+  if (addr === "/hypertone/note" && args.length >= 1) {{
+    playKey(Math.round(Number(args[0])), args.length > 1 ? Number(args[1]) : 0.85, "OSC");
+  }} else if (addr === "/hypertone/deck/scratch") {{
+    triggerScratchImpulse(v, 0.14);
+  }} else if (addr === "/hypertone/deck/cut") {{
+    setTransformCut(v >= 0.5);
+  }} else if (direct[addr]) {{
+    if (addr.startsWith("/hypertone/layer/") && !ST.cakeCut) {{ ST.cakeCut = true; syncCakeUI(); }}
+    const el = document.getElementById(direct[addr]);
+    if (el) {{
+      if (addr === "/hypertone/bpm" || addr === "/hypertone/kmer/order" || addr.startsWith("/hypertone/layer/")) {{
+        el.value = String(v); el.dispatchEvent(new Event("input", {{ bubbles: true }}));
+      }} else {{
+        driveSliderNorm(el, v);
+      }}
+    }}
+  }}
+  midiInfoEl.textContent = `📡 OSC ${{addr}} = ${{v.toFixed(2)}}`;
+}};
 
 function refreshWebMidiPorts() {{
   if (!midiAccess) return;
@@ -2575,11 +2817,11 @@ document.getElementById("btn-deck").addEventListener("click", () => {{
   document.getElementById("btn-deck").classList.toggle("lit", open);
 }});
 
-// UNDER-THE-HOOD 4-LAYER CAKE BIAS CONTROLS ("🍰 CAKE CUTTER")
+// UNDER-THE-HOOD 2D CAKE CUTTER: HORIZONTAL (4-LAYER BIAS) + VERTICAL (FEATURE & STYLE EXCISION)
 const LB_KEYS = ["rhythm", "harmony", "melody", "nest"];
 function syncCakeUI() {{
   const b = document.getElementById("btn-cakecut");
-  b.textContent = ST.cakeCut ? "CAKE CUTTER: ON" : "CAKE CUTTER: OFF";
+  b.textContent = ST.cakeCut ? "H-CUT: ON" : "H-CUT: OFF";
   b.classList.toggle("lit", ST.cakeCut);
   document.getElementById("cakeBiasBox").style.display = ST.cakeCut ? "block" : "none";
   LB_KEYS.forEach(k => {{
@@ -2587,11 +2829,43 @@ function syncCakeUI() {{
     document.getElementById("sl-lb-" + k).value = v.toFixed(2);
     document.getElementById("vl-lb-" + k).textContent = (v > 0 ? "+" : "") + v.toFixed(1);
   }});
+  const vb = document.getElementById("btn-vcut");
+  const nCut = ST.vCutFeats.length + ST.vCutComms.length;
+  vb.textContent = ST.vCut ? `V-CUT: ON${{nCut ? ' ('+nCut+')' : ''}}` : "V-CUT: OFF";
+  vb.classList.toggle("lit", ST.vCut);
+  document.getElementById("vCutBox").style.display = ST.vCut ? "block" : "none";
+  ["chrom","leaps","sync","rep"].forEach(f => document.getElementById("vc-"+f).classList.toggle("lit", ST.vCutFeats.includes(f)));
+  for (let i = 0; i < 6; i++) {{
+    const el = document.getElementById("vc-g"+i);
+    if (el) el.classList.toggle("lit", ST.vCutComms.includes(i));
+  }}
 }}
 document.getElementById("btn-cakecut").addEventListener("click", () => {{
   ST.cakeCut = !ST.cakeCut; syncCakeUI();
-  setSt(ST.cakeCut ? "🍰 CAKE CUTTER ON: Rhythm, Harmony, Melody & Icing now run independent generative biases & orthogonal EQ!" : "🍰 CAKE CUTTER OFF: All 4 layers coupled to the unified manifold.");
+  setSt(ST.cakeCut ? "🍰 H-CUT ON: Rhythm, Harmony, Melody & Icing now run independent horizontal generative biases!" : "🍰 H-CUT OFF: All 4 horizontal strata coupled to global manifold.");
 }});
+document.getElementById("btn-vcut").addEventListener("click", () => {{
+  ST.vCut = !ST.vCut; syncCakeUI();
+  setSt(ST.vCut ? "✂ V-CUT ON: Click any structural feature or G1–G6 column to vertically excise it across all layers!" : "✂ V-CUT OFF: All vertical feature & style columns restored.");
+}});
+["chrom","leaps","sync","rep"].forEach(f => {{
+  document.getElementById("vc-"+f).addEventListener("click", () => {{
+    ST.vCut = true;
+    const idx = ST.vCutFeats.indexOf(f);
+    if (idx >= 0) ST.vCutFeats.splice(idx, 1); else ST.vCutFeats.push(f);
+    syncCakeUI();
+    setSt(`✂ V-CUT FEATURES: ${{ST.vCutFeats.length ? ST.vCutFeats.map(x => x.toUpperCase()).join(', ') + ' EXCISED across all layers!' : 'none excised'}}`);
+  }});
+}});
+for (let i = 0; i < 6; i++) {{
+  document.getElementById("vc-g"+i).addEventListener("click", () => {{
+    ST.vCut = true;
+    const idx = ST.vCutComms.indexOf(i);
+    if (idx >= 0) ST.vCutComms.splice(idx, 1); else ST.vCutComms.push(i);
+    syncCakeUI();
+    setSt(`✂ V-CUT STYLE COLUMNS: ${{ST.vCutComms.length ? ST.vCutComms.map(k => 'G'+(k+1)).join(', ') + ' zeroed out of BOTH Host A & Nest B!' : 'all styles active'}}`);
+  }});
+}}
 LB_KEYS.forEach(k => {{
   document.getElementById("sl-lb-" + k).addEventListener("input", e => {{
     ST.layerBias[k] = Number(e.target.value); syncCakeUI();
@@ -2606,6 +2880,72 @@ document.getElementById("cb-alien-hook").addEventListener("click", () => applyCa
 document.getElementById("cb-sober-icing").addEventListener("click", () => applyCakePreset(-0.6, -0.6, -0.3, 0.95, "SOBER CAKE · WILD ICING"));
 document.getElementById("cb-thin-glaze").addEventListener("click", () => applyCakePreset(0.85, 0.4, 0.5, -0.9, "RAW GROOVE · THIN GLAZE"));
 syncCakeUI();
+
+// EASY vs. VIRTUOSO MODE + k-MER/PWM TRUNCATION + MIDI LEARN / MCU / CLOCK TOGGLES
+document.getElementById("btn-virtuoso").addEventListener("click", () => {{
+  ST.virtuoso = !ST.virtuoso;
+  document.body.classList.toggle("easy-mode", !ST.virtuoso);
+  const b = document.getElementById("btn-virtuoso");
+  b.textContent = ST.virtuoso ? "MODE: ⚡ VIRTUOSO" : "MODE: EASY ▸ VIRTUOSO";
+  b.classList.toggle("lit", ST.virtuoso);
+  b.classList.toggle("lit-green", !ST.virtuoso);
+  setSt(ST.virtuoso ? "⚡ VIRTUOSO MODE: Full slider cockpit unlocked (G1–G6 A/B, H-CUT, V-CUT, k-mer/PWM Truncation, MC Red Plenty, MIDI Learn, MCU & OSC)!" : "EASY MODE: Clean 10-second entry view (all settings preserved!).");
+}});
+document.getElementById("btn-kmerbox").addEventListener("click", () => {{
+  const box = document.getElementById("kmerTruncBox");
+  const open = box.style.display === "none";
+  box.style.display = open ? "block" : "none";
+  document.getElementById("btn-kmerbox").classList.toggle("lit-cyan", open);
+}});
+document.getElementById("sl-kmer-ord").addEventListener("input", e => {{
+  ST.kmerOrder = parseInt(e.target.value, 10);
+  document.getElementById("vl-kmer-ord").textContent = ST.kmerOrder + "-mer";
+}});
+document.getElementById("sl-tail-cut").addEventListener("input", e => {{
+  ST.tailTrunc = Number(e.target.value);
+  document.getElementById("vl-tail-cut").textContent = pct(ST.tailTrunc);
+}});
+document.getElementById("sl-pwm-l").addEventListener("input", e => {{
+  ST.pwmLeft = Number(e.target.value);
+  if (ST.pwmRight < ST.pwmLeft + 0.20) {{ ST.pwmRight = Math.min(1.0, ST.pwmLeft + 0.20); document.getElementById("sl-pwm-r").value = ST.pwmRight.toFixed(2); document.getElementById("vl-pwm-r").textContent = pct(ST.pwmRight); }}
+  document.getElementById("vl-pwm-l").textContent = pct(ST.pwmLeft);
+}});
+document.getElementById("sl-pwm-r").addEventListener("input", e => {{
+  ST.pwmRight = Math.max(ST.pwmLeft + 0.20, Number(e.target.value));
+  e.target.value = ST.pwmRight.toFixed(2);
+  document.getElementById("vl-pwm-r").textContent = pct(ST.pwmRight);
+}});
+document.getElementById("btn-midi-learn").addEventListener("click", () => {{
+  midiLearnArmed = !midiLearnArmed;
+  const b = document.getElementById("btn-midi-learn");
+  b.classList.toggle("lit-green", midiLearnArmed);
+  b.textContent = midiLearnArmed ? "🎚️ CLICK SLIDER..." : "🎚️ MIDI LEARN";
+  if (!midiLearnArmed && midiLearnSlider) {{ midiLearnSlider.classList.remove("learn-target"); midiLearnSlider = null; }}
+  if (midiLearnArmed) setSt("🎚️ MIDI LEARN ARMED: Click ANY slider, then move a fader/knob/pedal on your MIDI controller!");
+}});
+document.addEventListener("pointerdown", e => {{
+  if (!midiLearnArmed) return;
+  if (e.target && e.target.tagName === "INPUT" && e.target.type === "range") {{
+    if (midiLearnSlider) midiLearnSlider.classList.remove("learn-target");
+    midiLearnSlider = e.target;
+    midiLearnSlider.classList.add("learn-target");
+    document.getElementById("btn-midi-learn").textContent = "🎚️ MOVE HW CC...";
+    setSt(`🎚️ TARGET LOCKED (#${{midiLearnSlider.id}}): Now wiggle ANY fader/knob on your external MIDI board!`);
+  }}
+}});
+document.getElementById("btn-mcu-mode").addEventListener("click", () => {{
+  ST.mcuMode = !ST.mcuMode;
+  const b = document.getElementById("btn-mcu-mode");
+  b.textContent = ST.mcuMode ? "🎛️ MCU: ON" : "🎛️ MCU: OFF";
+  b.classList.toggle("lit-cyan", ST.mcuMode);
+  setSt(ST.mcuMode ? "🎛️ MACKIE CONTROL (MCU) ON: Hardware Faders 1–8 mapped to Hit, Edgy, LIVE!, Nest, Relax, Xfader, Harmony & Icing!" : "🎛️ MCU OFF: Pitch Bend returns to expressive pitch + Σ⁻¹ Relax.");
+}});
+document.getElementById("btn-midi-clk").addEventListener("click", () => {{
+  ST.midiClkSync = !ST.midiClkSync;
+  const b = document.getElementById("btn-midi-clk");
+  b.textContent = ST.midiClkSync ? "⏱️ CLK SYNC: ON" : "⏱️ CLK SYNC: OFF";
+  b.classList.toggle("lit-green", ST.midiClkSync);
+}});
 document.querySelectorAll("#scratchModeSwitch .abs-btn").forEach(btn => btn.addEventListener("click", () => {{
   scratchMode = btn.dataset.sm;
   document.querySelectorAll("#scratchModeSwitch .abs-btn").forEach(b => b.classList.toggle("active", b === btn));

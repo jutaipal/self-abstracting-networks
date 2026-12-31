@@ -27,6 +27,7 @@ import json
 import os
 import secrets
 import socket
+import struct
 import sys
 import threading
 import time
@@ -83,6 +84,10 @@ class DesktopHardwareBridge:
         self._midi_queue: List[Dict[str, Any]] = []
         self._midi_seq: int = 0
         self._last_midi_ts: float = 0.0
+        self._osc_queue: List[Dict[str, Any]] = []
+        self._osc_seq: int = 0
+        self.osc_port: int = 0
+        self._osc_sock: Optional[socket.socket] = None
         self.last_state: Dict[str, Any] = {
             "hostW": [0.25, 0.15, 0.85, 0.20, 0.10, 0.55],
             "nestW": [0.15, 0.65, 0.20, 0.45, 0.15, 0.70],
@@ -209,6 +214,99 @@ class DesktopHardwareBridge:
         except Exception:
             pass
 
+    @staticmethod
+    def _decode_osc_packet(data: bytes) -> List[Dict[str, Any]]:
+        """Zero-dependency RFC-compliant Open Sound Control (OSC 1.0) UDP packet parser."""
+        def _read_str(buf: bytes, off: int):
+            end = buf.find(b"\x00", off)
+            if end < 0:
+                return "", len(buf)
+            s = buf[off:end].decode("utf-8", errors="ignore")
+            nxt = (end + 4) & ~3
+            return s, nxt
+
+        if data.startswith(b"#bundle\x00"):
+            out: List[Dict[str, Any]] = []
+            off = 16
+            while off + 4 <= len(data):
+                sz = struct.unpack(">i", data[off:off + 4])[0]
+                off += 4
+                if sz <= 0 or off + sz > len(data):
+                    break
+                out.extend(DesktopHardwareBridge._decode_osc_packet(data[off:off + sz]))
+                off += sz
+            return out
+
+        addr, off = _read_str(data, 0)
+        if not addr.startswith("/"):
+            return []
+        tags, off = _read_str(data, off)
+        args: List[Any] = []
+        if tags.startswith(","):
+            for t in tags[1:]:
+                if t == "f" and off + 4 <= len(data):
+                    args.append(float(struct.unpack(">f", data[off:off + 4])[0]))
+                    off += 4
+                elif t == "i" and off + 4 <= len(data):
+                    args.append(int(struct.unpack(">i", data[off:off + 4])[0]))
+                    off += 4
+                elif t == "s":
+                    sv, off = _read_str(data, off)
+                    args.append(sv)
+                elif t == "T":
+                    args.append(1.0)
+                elif t == "F":
+                    args.append(0.0)
+        return [{"addr": addr, "args": args}]
+
+    def start_osc_udp(self, port: int = 9000) -> bool:
+        if port <= 0:
+            return False
+        try:
+            sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            sock.bind(("127.0.0.1", port))
+            sock.settimeout(0.5)
+            self._osc_sock = sock
+            self.osc_port = int(sock.getsockname()[1])
+        except Exception:
+            self.osc_port = 0
+            return False
+
+        def _loop():
+            while self._osc_sock is not None:
+                try:
+                    pkt, _ = self._osc_sock.recvfrom(4096)
+                except socket.timeout:
+                    continue
+                except Exception:
+                    break
+                for msg in self._decode_osc_packet(pkt):
+                    self.push_osc_message(msg["addr"], msg["args"])
+
+        threading.Thread(target=_loop, daemon=True).start()
+        return True
+
+    def push_osc_message(self, addr: str, args: List[Any]) -> Dict[str, Any]:
+        with self._lock:
+            self._osc_seq += 1
+            self._osc_queue.append({"seq": self._osc_seq, "addr": addr, "args": list(args)})
+            if len(self._osc_queue) > 128:
+                self._osc_queue = self._osc_queue[-128:]
+            if addr == "/hypertone/note" and len(args) >= 1:
+                m = int(round(float(args[0])))
+                vel = float(args[1]) if len(args) > 1 else 0.85
+                self.live_midi_notes.append(m)
+                self.live_midi_events.append({"midi": m, "dt_ms": 220, "vel": round(vel, 2)})
+                self.live_midi_notes = self.live_midi_notes[-16:]
+                self.live_midi_events = self.live_midi_events[-16:]
+            return {"ok": True, "seq": self._osc_seq}
+
+    def poll_osc_events(self, since_seq: int = 0) -> Dict[str, Any]:
+        with self._lock:
+            evs = [e for e in self._osc_queue if e["seq"] > since_seq]
+            return {"ok": True, "seq": self._osc_seq, "osc_port": self.osc_port, "events": evs}
+
     def capabilities(self) -> Dict[str, Any]:
         return {
             "ok": True,
@@ -221,6 +319,7 @@ class DesktopHardwareBridge:
             "native_midi_available": mido is not None,
             "midi_inputs": self.list_midi_inputs(),
             "selected_midi_port": self.selected_midi_port,
+            "osc_udp_port": self.osc_port,
             "webview_available": webview is not None,
         }
 
@@ -281,7 +380,22 @@ def _inject_desktop_toolbar(studio_html: str, api_token: str) -> bytes:
             (pj.events || []).forEach(ev => {{
               if (window.__HYPERTONE_MIDI_IN__) window.__HYPERTONE_MIDI_IN__(ev.bytes, ev.port || "NativeMIDI");
             }});
+            if (j.osc_udp_port) {{
+        document.getElementById("dtHwStatus").textContent = `Token Guard + OSC UDP :${{j.osc_udp_port}} Live`;
+        let _oscSeq = 0;
+        setInterval(async () => {{
+          try {{
+            const or = await fetch("./api/osc_poll?since=" + _oscSeq);
+            if (!or.ok) return;
+            const oj = await or.json();
+            if (oj.seq > _oscSeq) _oscSeq = oj.seq;
+            (oj.events || []).forEach(ev => {{
+              if (window.__HYPERTONE_OSC_IN__) window.__HYPERTONE_OSC_IN__(ev.addr, ev.args);
+            }});
           }} catch (_) {{}}
+        }}, 50);
+      }}
+    }} catch (_) {{}}
         }}, 45);
       }}
       mSel.addEventListener("change", async () => {{
@@ -294,6 +408,21 @@ def _inject_desktop_toolbar(studio_html: str, api_token: str) -> bytes:
         document.getElementById("dtHwStatus").textContent = mj.ok ? ("MIDI: " + mSel.value) : ("MIDI err: " + mj.error);
         if (mj.ok) startNativeMidiPoll();
       }});
+      if (j.osc_udp_port) {{
+        document.getElementById("dtHwStatus").textContent = `Token Guard + OSC UDP :${{j.osc_udp_port}} Live`;
+        let _oscSeq = 0;
+        setInterval(async () => {{
+          try {{
+            const or = await fetch("./api/osc_poll?since=" + _oscSeq);
+            if (!or.ok) return;
+            const oj = await or.json();
+            if (oj.seq > _oscSeq) _oscSeq = oj.seq;
+            (oj.events || []).forEach(ev => {{
+              if (window.__HYPERTONE_OSC_IN__) window.__HYPERTONE_OSC_IN__(ev.addr, ev.args);
+            }});
+          }} catch (_) {{}}
+        }}, 50);
+      }}
     }} catch (_) {{}}
   }})();
 }})();
@@ -361,6 +490,16 @@ def make_desktop_handler(bridge: DesktopHardwareBridge, html_bytes: bytes, api_t
                         except Exception:
                             since = 0
                 self._json(bridge.poll_midi_events(since))
+            elif path == "/api/osc_poll":
+                qs = self.path.split("?", 1)[1] if "?" in self.path else ""
+                since = 0
+                for kv in qs.split("&"):
+                    if kv.startswith("since="):
+                        try:
+                            since = int(kv.split("=", 1)[1])
+                        except Exception:
+                            since = 0
+                self._json(bridge.poll_osc_events(since))
             else:
                 self._json({"error": f"Unknown GET: {path}"}, 404)
 
@@ -426,6 +565,7 @@ def main():
     ap = argparse.ArgumentParser(description="HYPERTONE DESKTOP — Native macOS/Windows/Linux Studio App")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8768)
+    ap.add_argument("--osc-port", type=int, default=9000, help="Open Sound Control UDP port (0 to disable)")
     ap.add_argument("--headless", action="store_true", help="Serve HTTP only without opening a GUI window")
     ap.add_argument("--browser", action="store_true", help="Open in system web browser instead of pywebview")
     args = ap.parse_args()
@@ -434,6 +574,8 @@ def main():
     api_token = secrets.token_urlsafe(24)
     engine = HSS.HypertoneStudioEngine()
     bridge = DesktopHardwareBridge(engine)
+    if args.osc_port > 0:
+        bridge.start_osc_udp(args.osc_port)
     html_bytes = _inject_desktop_toolbar(HSS.build_studio_html(engine), api_token)
 
     srv = ThreadingHTTPServer((args.host, port), make_desktop_handler(bridge, html_bytes, api_token))

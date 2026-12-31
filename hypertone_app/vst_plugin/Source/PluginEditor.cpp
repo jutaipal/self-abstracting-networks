@@ -1,7 +1,7 @@
 #include "PluginEditor.h"
 
-static void cfgKnob(juce::Slider& s, const juce::String& suffix = {}) {
-    s.setSliderStyle(juce::Slider::RotaryVerticalDrag);
+static void cfgFader(juce::Slider& s, const juce::String& suffix = {}) {
+    s.setSliderStyle(juce::Slider::LinearVertical);
     s.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 58, 18);
     if (suffix.isNotEmpty()) s.setTextValueSuffix(suffix);
 }
@@ -10,7 +10,7 @@ HypertonePluginEditor::HypertonePluginEditor(HypertonePluginProcessor& p)
     : AudioProcessorEditor(&p), proc_(p) {
     setSize(680, 340);
     for (auto* s : {&sHit_, &sEdgy_, &sLive_, &sNest_, &sRelax_, &sMix_, &sPlatter_}) {
-        cfgKnob(*s);
+        cfgFader(*s);
         addAndMakeVisible(*s);
     }
     sXfader_.setSliderStyle(juce::Slider::LinearHorizontal);
