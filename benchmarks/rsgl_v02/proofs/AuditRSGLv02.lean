@@ -1,0 +1,9 @@
+import RSGLv02Theory
+
+#print axioms RSGLv02.post_collapse_output_injection_impossible
+#print axioms RSGLv02.reversible_zero_init_wrapper_no_regret
+#print axioms RSGLv02.hard_overwrite_destroys_orthogonal_signal
+#print axioms RSGLv02.output_residual_vanishes_at_interior_source
+#print axioms RSGLv02.blind_all_site_injection_search_inflation
+#print axioms RSGLv02.delocalized_global_parity_evades_local_witness
+#print axioms RSGLv02.oof_writing_rule_penalizes_bloat_over_infamily
