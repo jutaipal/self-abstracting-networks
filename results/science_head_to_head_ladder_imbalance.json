@@ -1,0 +1,251 @@
+{
+  "device": "cpu",
+  "gpu_name": "NVIDIA GeForce RTX 3060",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "datasets": {
+    "SPARC_Galaxies_RAR": {
+      "ood_label": "LSB_Dwarfs_OOD",
+      "arms": {
+        "Crystal_Only": {
+          "id_rmse": 0.1395,
+          "id_r2": 0.8981,
+          "ood_rmse": 0.23,
+          "crystal_id_rmse": 0.1395,
+          "crystal_ood_rmse": 0.23,
+          "n_crystal": 2.3333,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 0.0731
+        },
+        "Flat_Bidirectional": {
+          "id_rmse": 0.1419,
+          "id_r2": 0.8937,
+          "ood_rmse": 0.2249,
+          "crystal_id_rmse": 0.1419,
+          "crystal_ood_rmse": 0.2249,
+          "n_crystal": 2.3333,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 1.2992
+        },
+        "Staged_Ladder": {
+          "id_rmse": 0.1363,
+          "id_r2": 0.9023,
+          "ood_rmse": 0.2376,
+          "crystal_id_rmse": 0.14,
+          "crystal_ood_rmse": 0.2181,
+          "n_crystal": 1.6667,
+          "fluid_alpha": 0.2878,
+          "final_width": 21.3333,
+          "wall_s": 1.1544
+        },
+        "Staged_Imbalanced_During": {
+          "id_rmse": 0.1473,
+          "id_r2": 0.8924,
+          "ood_rmse": 0.2275,
+          "crystal_id_rmse": 0.1473,
+          "crystal_ood_rmse": 0.2249,
+          "n_crystal": 1.0,
+          "fluid_alpha": 0.2731,
+          "final_width": 21.3333,
+          "wall_s": 0.7817
+        },
+        "Staged_FinalReadout_Damped": {
+          "id_rmse": 0.1363,
+          "id_r2": 0.9023,
+          "ood_rmse": 0.2376,
+          "crystal_id_rmse": 0.14,
+          "crystal_ood_rmse": 0.2181,
+          "n_crystal": 1.6667,
+          "fluid_alpha": 0.2878,
+          "final_width": 21.3333,
+          "wall_s": 1.1607
+        }
+      }
+    },
+    "PantheonPlus_SNeIa": {
+      "ood_label": "High_z_OOD",
+      "arms": {
+        "Crystal_Only": {
+          "id_rmse": 0.1565,
+          "id_r2": 0.9974,
+          "ood_rmse": 0.2636,
+          "crystal_id_rmse": 0.1565,
+          "crystal_ood_rmse": 0.2636,
+          "n_crystal": 2.0,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 0.0941
+        },
+        "Flat_Bidirectional": {
+          "id_rmse": 0.1575,
+          "id_r2": 0.9974,
+          "ood_rmse": 0.1931,
+          "crystal_id_rmse": 0.1618,
+          "crystal_ood_rmse": 0.2471,
+          "n_crystal": 1.6667,
+          "fluid_alpha": 0.3063,
+          "final_width": 21.3333,
+          "wall_s": 0.7813
+        },
+        "Staged_Ladder": {
+          "id_rmse": 0.1565,
+          "id_r2": 0.9974,
+          "ood_rmse": 0.2636,
+          "crystal_id_rmse": 0.1565,
+          "crystal_ood_rmse": 0.2636,
+          "n_crystal": 2.0,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 0.7502
+        },
+        "Staged_Imbalanced_During": {
+          "id_rmse": 0.1579,
+          "id_r2": 0.9974,
+          "ood_rmse": 0.5926,
+          "crystal_id_rmse": 0.2243,
+          "crystal_ood_rmse": 1.0088,
+          "n_crystal": 2.6667,
+          "fluid_alpha": 0.991,
+          "final_width": 16.0,
+          "wall_s": 2.0816
+        },
+        "Staged_FinalReadout_Damped": {
+          "id_rmse": 0.1565,
+          "id_r2": 0.9974,
+          "ood_rmse": 0.2636,
+          "crystal_id_rmse": 0.1565,
+          "crystal_ood_rmse": 0.2636,
+          "n_crystal": 2.0,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 0.7547
+        }
+      }
+    },
+    "Delaney_ESOL_Chem": {
+      "ood_label": "Heavy_MW_OOD",
+      "arms": {
+        "Crystal_Only": {
+          "id_rmse": 1.034,
+          "id_r2": 0.6624,
+          "ood_rmse": 1.9312,
+          "crystal_id_rmse": 1.034,
+          "crystal_ood_rmse": 1.9312,
+          "n_crystal": 3.6667,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 0.0883
+        },
+        "Flat_Bidirectional": {
+          "id_rmse": 0.8013,
+          "id_r2": 0.7949,
+          "ood_rmse": 1.8164,
+          "crystal_id_rmse": 1.1004,
+          "crystal_ood_rmse": 2.6048,
+          "n_crystal": 2.3333,
+          "fluid_alpha": 0.9558,
+          "final_width": 64.0,
+          "wall_s": 1.1756
+        },
+        "Staged_Ladder": {
+          "id_rmse": 0.791,
+          "id_r2": 0.8006,
+          "ood_rmse": 1.4804,
+          "crystal_id_rmse": 1.0111,
+          "crystal_ood_rmse": 1.8121,
+          "n_crystal": 4.0,
+          "fluid_alpha": 0.929,
+          "final_width": 34.6667,
+          "wall_s": 1.8639
+        },
+        "Staged_Imbalanced_During": {
+          "id_rmse": 0.7999,
+          "id_r2": 0.7951,
+          "ood_rmse": 1.4818,
+          "crystal_id_rmse": 1.0425,
+          "crystal_ood_rmse": 1.5284,
+          "n_crystal": 4.0,
+          "fluid_alpha": 0.9379,
+          "final_width": 34.6667,
+          "wall_s": 1.586
+        },
+        "Staged_FinalReadout_Damped": {
+          "id_rmse": 0.791,
+          "id_r2": 0.8006,
+          "ood_rmse": 1.4804,
+          "crystal_id_rmse": 1.0111,
+          "crystal_ood_rmse": 1.8121,
+          "n_crystal": 4.0,
+          "fluid_alpha": 0.929,
+          "final_width": 34.6667,
+          "wall_s": 1.8752
+        }
+      }
+    },
+    "MegaScale_Protein_ddG": {
+      "ood_label": "Rare_Stabilizing_Tail",
+      "arms": {
+        "Crystal_Only": {
+          "id_rmse": 0.8411,
+          "id_r2": 0.2494,
+          "ood_rmse": 1.3262,
+          "crystal_id_rmse": 0.8411,
+          "crystal_ood_rmse": 1.3262,
+          "n_crystal": 4.3333,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 0.1745
+        },
+        "Flat_Bidirectional": {
+          "id_rmse": 0.8414,
+          "id_r2": 0.2469,
+          "ood_rmse": 1.3547,
+          "crystal_id_rmse": 0.8552,
+          "crystal_ood_rmse": 1.3522,
+          "n_crystal": 2.3333,
+          "fluid_alpha": 0.669,
+          "final_width": 64.0,
+          "wall_s": 1.5411
+        },
+        "Staged_Ladder": {
+          "id_rmse": 0.8308,
+          "id_r2": 0.2679,
+          "ood_rmse": 1.3393,
+          "crystal_id_rmse": 0.8563,
+          "crystal_ood_rmse": 1.3385,
+          "n_crystal": 3.6667,
+          "fluid_alpha": 0.6891,
+          "final_width": 53.3333,
+          "wall_s": 1.6
+        },
+        "Staged_Imbalanced_During": {
+          "id_rmse": 0.8127,
+          "id_r2": 0.3004,
+          "ood_rmse": 1.335,
+          "crystal_id_rmse": 0.8579,
+          "crystal_ood_rmse": 1.3496,
+          "n_crystal": 3.6667,
+          "fluid_alpha": 0.7423,
+          "final_width": 48.0,
+          "wall_s": 1.5619
+        },
+        "Staged_FinalReadout_Damped": {
+          "id_rmse": 0.8308,
+          "id_r2": 0.2679,
+          "ood_rmse": 1.3393,
+          "crystal_id_rmse": 0.8563,
+          "crystal_ood_rmse": 1.3385,
+          "n_crystal": 3.6667,
+          "fluid_alpha": 0.6891,
+          "final_width": 53.3333,
+          "wall_s": 1.592
+        }
+      }
+    }
+  }
+}
