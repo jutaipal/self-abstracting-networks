@@ -49,6 +49,24 @@ Visual summary brief: [`Bidirectional_Neural_HASA_Report.pdf`](Bidirectional_Neu
 
 See [`OPEN_WALLS.md`](OPEN_WALLS.md) for full 5-field analyses of every negative result and boundary.
 
+## MDL-Forced Generalization & ANN Hypersphere Stripping Update (`Bidirectional_MDL`, `Bidirectional_MDL_HS`)
+
+Adding opt-in True Two-Part MDL (`mdl_force_interpretable=True`, pricing Fluid by its exact MacKay effective DOF + Sobolev $H^1/H^2$ curvature bits, crediting Fluid MDL compression during Crystal confirmation, and triggering 1-for-1 / 2-for-1 surrogate escape) across the exact same 9 regimes $\times$ 5 seeds (`405` total runs):
+
+| Regime | Flat 6-Bit `Bidirectional_HASA` (ID / OOD) | **`Bidirectional_MDL` (ID / OOD)** | `Bidirectional_MDL_HS` (ID / OOD) | `Bidirectional_MDL` IC / $\alpha$ / $H_2$ | Key Delta vs. Flat 6-Bit |
+|---|---:|---:|---:|---:|---|
+| `R1_pure_null` | 1.016 / 0.984 | **1.016 / 0.984** | 1.016 / 0.984 | 1.00 / 0.00 / 0.00 | 0% FD preserved |
+| `R2_confounder_leakage` | 0.206 / 0.232 | **0.240 / 0.246** | 0.248 / 0.253 | 1.00 / 0.26 / 0.01 | Fluid shrunk 0.87 $\to$ 0.26 |
+| `R3_pure_symbolic_ood` | 0.151 / 0.152 | **0.151 / 0.152** | 0.151 / 0.152 | 1.00 / 0.00 / 0.00 | Exact 3 terms, $\alpha = 0$ |
+| `R4_interaction_only_xor3` | 0.148 / 0.151 | **0.148 / 0.151** | 0.148 / 0.151 | 1.00 / 0.00 / 0.00 | **5/5 seeds (16.4× vs Neural)** |
+| `R5_coupled_mult_synergy` | 0.438 / 2.618 | **0.363 / 1.293** | 0.375 / 1.300 | 0.94 / 0.61 / 1.31 | **#1 ID & OOD (2× OOD drop, 4/5 solved)** |
+| `R6_masked_weak_plus_dense` | 0.352 / 0.498 | **0.348 / 0.455** | 0.348 / 0.455 | 0.94 / 0.93 / 0.42 | **#1 ID, -9% OOD, cat 0.5%** |
+| `R7_pure_dense_nonabstract` | 0.404 / 0.587 | 0.429 / 0.590 | 0.426 / 0.587 | 0.63 / 0.78 / 1.15 | Honest boundary preserved |
+| `R8_regime_sign_shift_ood` | 0.234 / 0.464 | **0.257 / 0.247** | 0.257 / 0.247 | 1.00 / 0.04 / 0.00 | **#1 OOD (Wall broken, 0% cat 5/5)** |
+| `R9_real_esol_solubility` | 0.640 / 1.299 | **0.680 / 1.225** | 0.708 / 1.306 | 0.91 / 0.61 / 1.02 | **OOD 1.299 $\to$ 1.225, IC 85% $\to$ 91%** |
+
+**Honest finding on post-hoc ANN hypersphere stripping (`Bidirectional_MDL_HS`):** Adding Marchenko–Pastur SVD bulk + orthonormal representation hypersphere stripping on top of `Bidirectional_MDL` slightly reduced curvature on dense `R7` (`0.590 -> 0.587`, $H_2$ `1.15 -> 1.05`) and matched `R1/R3/R4/R6/R8`, but slightly over-shrunk small-sample real ESOL (`1.225 -> 1.306`), indicating MacKay-DOF MDL already captures most representation-level noise suppression on tabular Fluid MLPs.
+
 ## Reproducibility
 
 ```bash

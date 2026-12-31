@@ -169,3 +169,54 @@ def test_bidirectional_xor3_discovery_neither_achieves_alone():
     assert ev["rmse"] < 0.25
     assert rep.final_fluid_retained is False
     assert ev["interpretable_coverage_var"] == pytest.approx(1.0)
+
+
+def test_mdl_forced_generalization_and_hypersphere_stripping():
+    from san.hasa import (
+        compute_crystal_mdl_bits,
+        compute_fluid_mdl_bits,
+        fit_mdl_kantorovich_fluid_alpha,
+    )
+
+    # 1. Exact Fluid MDL helper checks: alpha=0 -> 0 bits; lower variance -> strictly fewer bits!
+    svd_p = np.array([0.4, 0.3, 0.2, 0.1])
+    b0, g0 = compute_fluid_mdl_bits(0.0, 2.0, 0.1, svd_p, 1.0, 1.0, 200)
+    assert b0 == 0.0 and g0 == 0.0
+    b_lo, g_lo = compute_fluid_mdl_bits(0.5, 0.1, 0.1, svd_p, 0.2, 0.2, 200)
+    b_hi, g_hi = compute_fluid_mdl_bits(1.0, 4.0, 0.1, svd_p, 5.0, 10.0, 200)
+    assert b_hi > b_lo > 0.0 and g_hi > g_lo > 0.0
+
+    # Pure noise Fluid gets heavily shrunk by MDL Kantorovich (alpha <= 0.04, rejected by Kraft gate!)
+    rng = np.random.default_rng(77)
+    y_n = rng.normal(size=200)
+    g_n = rng.normal(size=200)
+    a_null, _, _ = fit_mdl_kantorovich_fluid_alpha(y_n, np.zeros_like(y_n), g_n, svd_p, 1.0, 1.0)
+    assert a_null <= 0.04
+
+    # 2. End-to-end MDL + Hypersphere Stripping on R8-like sign-shift problem
+    rng = np.random.default_rng(46)
+    X = rng.normal(size=(1340, 10))
+    y = 1.8 * np.abs(X[:, 0] - X[:, 1]) - 1.4 * X[:, 2] + 0.9 * np.cos(X[:, 3]) + rng.normal(0.0, 0.15, size=1340)
+    X_tr, y_tr, X_sc, y_sc, X_cf, y_cf, _, _ = _split(X, y, 700, 220, 220)
+    X_ood = rng.normal(size=(300, 10))
+    X_ood[:, 0] = rng.normal(-2.0, 1.0, size=300)
+    X_ood[:, 1] = rng.normal(1.5, 1.0, size=300)
+    X_ood[:, 2] = rng.normal(-2.2, 1.0, size=300)
+    y_ood = 1.8 * np.abs(X_ood[:, 0] - X_ood[:, 1]) - 1.4 * X_ood[:, 2] + 0.9 * np.cos(X_ood[:, 3]) + rng.normal(0.0, 0.15, size=300)
+
+    cfg = BidirectionalConfig(
+        max_rounds=3,
+        crystal_steps_per_round=3,
+        fluid_epochs_per_round=100,
+        mdl_force_interpretable=True,
+        mdl_enable_surrogate_escape=True,
+        hypersphere_strip_fluid=True,
+        seed=46,
+    )
+    model = BidirectionalResidualAbstractor(X_tr, y_tr, X_sc, y_sc, X_cf, y_cf, config=cfg)
+    rep = model.fit()
+    ev_ood = model.evaluate_split(X_ood, y_ood)
+    assert "abs_diff_0_1" in rep.final_crystal_features
+    assert ev_ood["rmse"] < 0.30
+    assert compute_crystal_mdl_bits(model.active_features, len(y_cf)) > 0.0
+

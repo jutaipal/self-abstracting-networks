@@ -315,6 +315,45 @@ def run_single_job(job: Tuple[str, str, int]) -> Dict[str, Any]:
             enable_rebalance=True,
             enable_reversibility=True,
             enable_backward_prune=True,
+            mdl_force_interpretable=False,
+            **base,
+        )
+    elif arm == "Bidirectional_MDL":
+        cfg = BidirectionalConfig(
+            max_rounds=3,
+            crystal_steps_per_round=3,
+            max_crystal_accepts_per_round=3,
+            fluid_epochs_per_round=120,
+            fluid_min_epochs=40,
+            fluid_patience=25,
+            injection_mode="calibrated_gated",
+            enable_fluid_to_crystal=True,
+            enable_rebalance=True,
+            enable_reversibility=True,
+            enable_backward_prune=True,
+            mdl_force_interpretable=True,
+            mdl_fluid_weight=1.0,
+            mdl_enable_surrogate_escape=True,
+            **base,
+        )
+    elif arm == "Bidirectional_MDL_HS":
+        cfg = BidirectionalConfig(
+            max_rounds=3,
+            crystal_steps_per_round=3,
+            max_crystal_accepts_per_round=3,
+            fluid_epochs_per_round=120,
+            fluid_min_epochs=40,
+            fluid_patience=25,
+            injection_mode="calibrated_gated",
+            enable_fluid_to_crystal=True,
+            enable_rebalance=True,
+            enable_reversibility=True,
+            enable_backward_prune=True,
+            mdl_force_interpretable=True,
+            mdl_fluid_weight=1.0,
+            mdl_enable_surrogate_escape=True,
+            hypersphere_strip_fluid=True,
+            hypersphere_gamma=1.5,
             **base,
         )
     elif arm == "Neural_Only":
@@ -500,6 +539,8 @@ def main() -> None:
         "Abl_NoRebalance",
         "Abl_WideUncalibrated",
         "Bidirectional_HASA",
+        "Bidirectional_MDL",
+        "Bidirectional_MDL_HS",
     ]
     seeds = [42, 43, 44, 45, 46]
 

@@ -91,6 +91,14 @@ class BidirectionalConfig:
     protected_feature_indices: Optional[Tuple[int, ...]] = None
     kraft_alpha: float = 0.05
     fluid_retention_bits: float = 6.0
+    # Opt-in True Two-Part MDL generalization pressure (Crystal vs. Fluid MacKay-DOF + Sobolev bits)
+    mdl_force_interpretable: bool = False
+    mdl_fluid_weight: float = 1.0
+    mdl_enable_surrogate_escape: bool = True
+    mdl_fluid_grad_reg: float = 0.0
+    # Opt-in ANN Hypersphere Stripping (representation-space noise shell + spectral MP bulk)
+    hypersphere_strip_fluid: bool = False
+    hypersphere_gamma: float = 1.5
     crystal_ridge_alpha: float = 1e-2
     max_neural_proposals_per_round: int = 10
     max_crystal_accepts_per_round: int = 3
@@ -119,6 +127,10 @@ class FluidComplexityMetrics:
     injection_weight_norm: float        # sqrt(||W_phi||_F^2 + ||V_phi||_F^2)
     hidden_effective_rank: float        # Roy-Vetterli spectral entropy rank of last hidden layer
     combined_rbb_r2: float              # Nonlinear residual r_BB on y_sc - (f_C + alpha * g_F)
+    fluid_mdl_bits: float = 0.0         # MacKay-DOF + Sobolev neural description length (bits)
+    fluid_gamma_eff: float = 0.0        # MacKay SNR-weighted effective neural DOF
+    crystal_mdl_bits: float = 0.0       # Symbolic Crystal description length (bits)
+    total_confirm_mdl_bits: float = 0.0 # Data NLL + Crystal MDL + Fluid MDL on val_confirm
 
     def to_dict(self) -> Dict[str, float]:
         return {k: round(float(v), 6) for k, v in asdict(self).items()}
@@ -267,6 +279,137 @@ def effective_representation_rank(H: np.ndarray) -> float:
     return float(math.exp(ent))
 
 
+def _normalized_svd_energy(H: np.ndarray) -> np.ndarray:
+    """Normalized squared singular values `s_m^2 / sum s^2` of a centered hidden activation matrix."""
+    H2 = np.atleast_2d(np.asarray(H, dtype=np.float64))
+    if H2.shape[0] < 2 or H2.shape[1] < 1:
+        return np.zeros(0, dtype=np.float64)
+    Hc = H2 - np.mean(H2, axis=0, keepdims=True)
+    if float(np.linalg.norm(Hc)) <= 1e-12:
+        return np.zeros(0, dtype=np.float64)
+    s = np.linalg.svd(Hc, compute_uv=False)
+    e = s * s
+    tot = float(np.sum(e))
+    if tot <= 1e-12:
+        return np.zeros(0, dtype=np.float64)
+    return (e / tot).astype(np.float64)
+
+
+def compute_crystal_mdl_bits(specs: Sequence[FeatureSpec], n_samples: int) -> float:
+    """Two-part Rissanen MDL code length (bits) of active Crystal abstractions:
+    `sum_j (0.5 * struct_bits(phi_j) + 0.5 * log2(max(N, 2)))`."""
+    if not specs:
+        return 0.0
+    param_bits = 0.5 * math.log2(max(int(n_samples), 2))
+    return float(sum(0.5 * float(sp.struct_bits) + param_bits for sp in specs))
+
+
+def compute_fluid_mdl_bits(
+    alpha: float,
+    fluid_var_unit: float,
+    resid_mse: float,
+    hidden_svd_norm_sq: np.ndarray,
+    grad_h1_unit: float,
+    hess_h2_unit: float,
+    n_samples: int,
+) -> Tuple[float, float]:
+    """Scale-invariant finite-sample Two-Part MDL code length `(bits, gamma_eff)` for Fluid `alpha * g_F`.
+
+    Combines:
+      1. Exact MacKay (1992) / Rissanen effective degrees of freedom:
+           gamma_eff(alpha) = sum_m (p_m * SNR_F) / (p_m * SNR_F + 1),
+         where `SNR_F = N * alpha^2 * Var(g_F) / max(resid_mse, 1e-8)` and `p_m = s_m^2 / sum s^2`
+         are the normalized singular energies of Fluid's hidden activations.
+         Parameter coding cost = `0.5 * gamma_eff * log2(max(N, 2))` bits.
+      2. Sobolev H1+H2 nonlinear curvature coding cost:
+           `0.5 * log2(1 + alpha^2 * (E_grad + E_hess) / max(resid_mse, 1e-6))` bits.
+    Strictly 0.0 when `alpha <= 1e-6` or `fluid_var_unit <= 1e-12`, and strictly decreases as
+    mechanisms migrate out of Fluid into Crystal!
+    """
+    a = float(alpha)
+    if a <= 1e-6 or float(fluid_var_unit) <= 1e-12:
+        return 0.0, 0.0
+    n = max(int(n_samples), 2)
+    a2 = a * a
+    mse_eff = max(float(resid_mse), 1e-8)
+    snr_f = float(n) * a2 * float(fluid_var_unit) / mse_eff
+    p = np.asarray(hidden_svd_norm_sq, dtype=np.float64).ravel()
+    if p.size == 0:
+        gamma_eff = snr_f / (snr_f + 1.0)
+    else:
+        ps = p * snr_f
+        gamma_eff = float(np.sum(ps / (ps + 1.0)))
+    dof_bits = 0.5 * gamma_eff * math.log2(float(n))
+    curv_ratio = a2 * max(0.0, float(grad_h1_unit) + float(hess_h2_unit)) / max(float(resid_mse), 1e-6)
+    curv_bits = 0.5 * math.log2(1.0 + curv_ratio)
+    return float(dof_bits + curv_bits), float(gamma_eff)
+
+
+def fit_mdl_kantorovich_fluid_alpha(
+    y_screen: np.ndarray,
+    pred_crystal_screen: np.ndarray,
+    pred_fluid_screen: np.ndarray,
+    hidden_svd_norm_sq: np.ndarray,
+    grad_h1_unit: float,
+    hess_h2_unit: float,
+    *,
+    mdl_weight: float = 1.0,
+    groups_screen: Optional[np.ndarray] = None,
+    worst_group_weight: float = 0.35,
+) -> Tuple[float, float, float]:
+    """Minimize Two-Part Total MDL `NLL_screen(f_C + alpha * g_F) + lambda * L_F(alpha * g_F)`
+    over `alpha in [0, 1]`, returning `(alpha_star, fluid_mdl_bits, gamma_eff)`.
+
+    Automatically shrinks `alpha` toward 0 whenever Fluid's MacKay-DOF + Sobolev code length
+    outweighs its marginal data-compression gain — forcing generalization to Crystal!
+    """
+    y = np.asarray(y_screen, dtype=np.float64).ravel()
+    fc = np.asarray(pred_crystal_screen, dtype=np.float64).ravel()
+    gf = np.asarray(pred_fluid_screen, dtype=np.float64).ravel()
+    n = len(y)
+    gf_var = float(np.var(gf))
+    if n < 2 or gf_var <= 1e-12:
+        return 0.0, 0.0, 0.0
+
+    # Optional group masks for worst-group-robust NLL
+    grp_masks: List[np.ndarray] = []
+    if groups_screen is not None:
+        g_arr = np.asarray(groups_screen).ravel()
+        uniq_g = np.unique(g_arr)
+        if len(uniq_g) >= 2:
+            grp_masks = [g_arr == ug for ug in uniq_g]
+    w_worst = float(np.clip(worst_group_weight, 0.0, 1.0))
+
+    def _data_nll(pred: np.ndarray) -> Tuple[float, float]:
+        sq = (y - pred) ** 2
+        mse_pool = max(float(np.mean(sq)), 1e-12)
+        if not grp_masks:
+            return float(0.5 * n * math.log2(2.0 * math.pi * math.e * mse_pool)), mse_pool
+        per_g = [float(np.mean(sq[m])) for m in grp_masks if int(np.sum(m)) > 0]
+        mse_obj = max((1.0 - w_worst) * float(np.mean(per_g)) + w_worst * float(np.max(per_g)), 1e-12)
+        return float(0.5 * n * math.log2(2.0 * math.pi * math.e * mse_obj)), mse_pool
+
+    best_a = 0.0
+    nll0, _ = _data_nll(fc)
+    best_obj = nll0
+    best_l_f = 0.0
+    best_gamma = 0.0
+    lam = max(0.0, float(mdl_weight))
+
+    for step_i in range(1, 51):
+        a = step_i / 50.0
+        nll_a, mse_a = _data_nll(fc + a * gf)
+        l_f, g_eff = compute_fluid_mdl_bits(a, gf_var, mse_a, hidden_svd_norm_sq, grad_h1_unit, hess_h2_unit, n)
+        obj = nll_a + lam * l_f
+        if obj < best_obj - 1e-9:
+            best_obj = obj
+            best_a = a
+            best_l_f = l_f
+            best_gamma = g_eff
+
+    return float(best_a), float(best_l_f), float(best_gamma)
+
+
 def fit_kantorovich_fluid_alpha(
     y_screen: np.ndarray,
     pred_crystal_screen: np.ndarray,
@@ -411,6 +554,131 @@ def _build_fluid_mlp(
     return CalibratedFluidMLP()
 
 
+def hypersphere_strip_ann_readout_and_weights(
+    model: Any,
+    xt_tr: Any,
+    pt_tr: Optional[Any],
+    rt_tr: Any,
+    xt_sc: Any,
+    pt_sc: Optional[Any],
+    rt_sc: Any,
+    *,
+    gamma: float = 1.5,
+    init_state_dict: Optional[Dict[str, Any]] = None,
+) -> Dict[str, float]:
+    """Strip finite-N sampling noise from a fitted ANN (`CalibratedFluidMLP`) via two
+    scale-invariant generalizations of hypersphere subtraction:
+
+      1. **Spectral / Marchenko–Pastur bulk soft-thresholding** on internal hidden weight
+         updates `dW = W - W_0` (validated on `val_screen` so finite-width layers never
+         degrade, while noise-bulk singular values collapse to exact zero).
+      2. **Orthonormal Representation-Space Hypersphere Subtraction** on the last hidden
+         layer `H_c(X_tr) = U S V^T`: projects `r_tr` onto orthonormal `U` (where isotropic
+         sampling noise maps to an exact hypersphere of radius `gamma * sigma * sqrt(r_eff)`),
+         shrinks each spectral mode / block outside the noise shell, and updates `out_head`
+         iff it improves or preserves `val_screen` MSE.
+
+    Returns diagnostic telemetry `{mp_sv_zeroed_frac, rep_shrink_factor, val_mse_before, val_mse_after}`.
+    """
+    import torch
+    import torch.nn as nn
+
+    model.eval()
+    with torch.no_grad():
+        val_before = float(nn.functional.mse_loss(model(xt_sc, pt_sc), rt_sc).item())
+
+    # 1. Spectral / Marchenko-Pastur bulk soft-thresholding on internal hidden layer updates dW = W - W_0
+    mp_zeroed = 0
+    mp_total = 0
+    if init_state_dict is not None:
+        best_mp_loss = val_before
+        best_mp_sd = copy.deepcopy(model.state_dict())
+        for scale_tau in (0.35, 0.70, 1.05):
+            cand_sd = copy.deepcopy(best_mp_sd)
+            z_cnt, t_cnt = 0, 0
+            for name, param in model.named_parameters():
+                if param.ndim == 2 and "out_head" not in name and "phi_" not in name and name in init_state_dict:
+                    w0 = init_state_dict[name].to(param.device)
+                    dw = param.detach() - w0
+                    try:
+                        U, S, Vh = torch.linalg.svd(dw, full_matrices=False)
+                    except RuntimeError:
+                        continue
+                    t_cnt += int(S.numel())
+                    if S.numel() >= 4:
+                        # Gavish-Donoho median-SV proxy for finite-size Marchenko-Pastur bulk edge
+                        tau_mp = float(scale_tau) * float(torch.median(S).item())
+                        S_clean = torch.clamp(S - tau_mp, min=0.0)
+                        z_cnt += int(torch.sum(S_clean <= 1e-8).item())
+                        cand_sd[name] = w0 + (U * S_clean.unsqueeze(0)) @ Vh
+            model.load_state_dict(cand_sd)
+            with torch.no_grad():
+                v_c = float(nn.functional.mse_loss(model(xt_sc, pt_sc), rt_sc).item())
+            if v_c <= best_mp_loss + 1e-4:
+                best_mp_loss = min(best_mp_loss, v_c)
+                best_mp_sd = cand_sd
+                mp_zeroed, mp_total = z_cnt, t_cnt
+        model.load_state_dict(best_mp_sd)
+
+    # 2. Orthonormal Representation-Space Hypersphere Subtraction on last hidden layer H(X_tr)
+    rep_shrink = 1.0
+    with torch.no_grad():
+        pred_tr, H_tr_t = model.forward_with_hidden(xt_tr, pt_tr)
+        H_tr = H_tr_t.detach().cpu().numpy().astype(np.float64)
+        y_tr_n = rt_tr.detach().cpu().numpy().astype(np.float64).ravel()
+        n_tr = len(y_tr_n)
+        y_mu = float(np.mean(y_tr_n))
+        y_c = y_tr_n - y_mu
+        h_mu = np.mean(H_tr, axis=0)
+        H_c = H_tr - h_mu[None, :]
+        # SVD: H_c = U diag(S) Vt -> U has exact orthonormal columns!
+        U, S, Vt = np.linalg.svd(H_c, full_matrices=False)
+        keep = S > 1e-5 * max(float(S[0]) if S.size else 1.0, 1e-8)
+        if np.any(keep):
+            Uk, Sk, Vtk = U[:, keep], S[keep], Vt[keep, :]
+            # Exact projection onto orthonormal basis U: noise maps to exact isotropic sphere N(0, sigma^2 I_r)!
+            c_raw = Uk.T @ y_c  # (r,)
+            r_hat = Uk @ c_raw
+            sig_est = math.sqrt(max(float(np.mean((y_c - r_hat) ** 2)), 1e-6))
+            # Block-wise + global hypersphere subtraction in spectral order (protects leading modes, strips tail shell!)
+            c_norm = float(np.linalg.norm(c_raw))
+            r_eff = max(1.0, effective_representation_rank(H_tr))
+            tau_sphere = float(gamma) * sig_est * math.sqrt(r_eff)
+            # Soft-threshold individual noisy modes at sigma * sqrt(2 log r) AND apply James-Stein radial shrink
+            tau_mode = float(gamma) * sig_est * math.sqrt(max(1.0, math.log(max(len(Sk), 2))))
+            c_mode = np.sign(c_raw) * np.maximum(0.0, np.abs(c_raw) - 0.5 * tau_mode)
+            sh_global = max(0.0, 1.0 - tau_sphere / max(c_norm, 1e-12))
+            # Test both mode-wise and global hypersphere-stripped readouts on val_screen
+            best_rep_loss = float(nn.functional.mse_loss(model(xt_sc, pt_sc), rt_sc).item())
+            best_w = model.out_head.weight.detach().clone()
+            best_b = model.out_head.bias.detach().clone()
+            for c_cand, sh_tag in ((c_mode, float(np.linalg.norm(c_mode)) / max(c_norm, 1e-12)),
+                                   (sh_global * c_raw, sh_global)):
+                # Map back to hidden readout weights with ridge-stabilized inverse S
+                lam_s = max(1e-3 * float(Sk[0] ** 2), 1e-6)
+                w_new_np = Vtk.T @ ((Sk / (Sk * Sk + lam_s)) * c_cand)
+                b_new_val = y_mu - float(np.dot(h_mu, w_new_np))
+                model.out_head.weight.data.copy_(torch.tensor(w_new_np[None, :], dtype=best_w.dtype, device=best_w.device))
+                model.out_head.bias.data.fill_(b_new_val)
+                v_rep = float(nn.functional.mse_loss(model(xt_sc, pt_sc), rt_sc).item())
+                if v_rep <= best_rep_loss + 1e-4:
+                    best_rep_loss = min(best_rep_loss, v_rep)
+                    best_w = model.out_head.weight.detach().clone()
+                    best_b = model.out_head.bias.detach().clone()
+                    rep_shrink = sh_tag
+            model.out_head.weight.data.copy_(best_w)
+            model.out_head.bias.data.copy_(best_b)
+
+        val_after = float(nn.functional.mse_loss(model(xt_sc, pt_sc), rt_sc).item())
+
+    return {
+        "mp_sv_zeroed_frac": float(mp_zeroed) / float(max(1, mp_total)),
+        "rep_shrink_factor": float(rep_shrink),
+        "val_mse_before": val_before,
+        "val_mse_after": val_after,
+    }
+
+
 @dataclass
 class _FittedFluidState:
     """Immutable snapshot of a fitted Fluid neural residual predictor."""
@@ -430,6 +698,11 @@ class _FittedFluidState:
     screen_r2_on_resid: float
     protected_mask: np.ndarray
     device: str = "cpu"
+    hidden_svd_norm_sq: np.ndarray = field(default_factory=lambda: np.zeros(0, dtype=np.float64))
+    grad_h1_unit: float = 0.0
+    hess_h2_unit: float = 0.0
+    fluid_mdl_bits: float = 0.0
+    fluid_gamma_eff: float = 0.0
 
     def predict_raw(self, X: np.ndarray, crystal_eval_fn: Callable[[np.ndarray, Sequence[FeatureSpec]], np.ndarray]) -> np.ndarray:
         """Unscaled Fluid prediction `g_F(x, Phi_C(x))`."""
@@ -779,6 +1052,7 @@ class BidirectionalResidualAbstractor:
             injection_mode=cfg.injection_mode,
             injection_clip=cfg.injection_clip,
         ).to(dev)
+        init_sd = copy.deepcopy(model.state_dict()) if cfg.hypersphere_strip_fluid else None
 
         inj_params = model.injection_parameters()
         trunk_params = model.trunk_parameters()
@@ -801,8 +1075,15 @@ class BidirectionalResidualAbstractor:
             model.train()
             if n_tr <= batch_size:
                 opt.zero_grad()
-                pred = model(xt_tr, pt_tr)
-                loss = nn.functional.mse_loss(pred, rt_tr)
+                if cfg.mdl_fluid_grad_reg > 0.0:
+                    xt_req = xt_tr.detach().clone().requires_grad_(True)
+                    pred = model(xt_req, pt_tr)
+                    mse_l = nn.functional.mse_loss(pred, rt_tr)
+                    (gx_b,) = torch.autograd.grad(pred.sum(), (xt_req,), create_graph=True)
+                    loss = mse_l + float(cfg.mdl_fluid_grad_reg) * torch.mean(torch.sum(gx_b ** 2, dim=1))
+                else:
+                    pred = model(xt_tr, pt_tr)
+                    loss = nn.functional.mse_loss(pred, rt_tr)
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
                 opt.step()
@@ -812,8 +1093,15 @@ class BidirectionalResidualAbstractor:
                     idx = perm[s0 : s0 + batch_size]
                     opt.zero_grad()
                     p_b = None if pt_tr is None else pt_tr[idx]
-                    pred = model(xt_tr[idx], p_b)
-                    loss = nn.functional.mse_loss(pred, rt_tr[idx])
+                    if cfg.mdl_fluid_grad_reg > 0.0:
+                        xt_req = xt_tr[idx].detach().clone().requires_grad_(True)
+                        pred = model(xt_req, p_b)
+                        mse_l = nn.functional.mse_loss(pred, rt_tr[idx])
+                        (gx_b,) = torch.autograd.grad(pred.sum(), (xt_req,), create_graph=True)
+                        loss = mse_l + float(cfg.mdl_fluid_grad_reg) * torch.mean(torch.sum(gx_b ** 2, dim=1))
+                    else:
+                        pred = model(xt_tr[idx], p_b)
+                        loss = nn.functional.mse_loss(pred, rt_tr[idx])
                     loss.backward()
                     torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
                     opt.step()
@@ -833,6 +1121,20 @@ class BidirectionalResidualAbstractor:
 
         model.load_state_dict(best_sd)
         model.eval()
+
+        # Opt-in ANN Hypersphere Stripping (Marchenko-Pastur bulk + orthonormal representation noise shell)
+        if cfg.hypersphere_strip_fluid:
+            hypersphere_strip_ann_readout_and_weights(
+                model,
+                xt_tr,
+                pt_tr,
+                rt_tr,
+                xt_sc,
+                pt_sc,
+                rt_sc,
+                gamma=float(cfg.hypersphere_gamma),
+                init_state_dict=init_sd,
+            )
 
         # Per-feature val_screen injection gate (Law-3 / OOD safety): for calibrated modes,
         # keep each Crystal feature column `a` active in Fluid ONLY if zeroing column `a`
@@ -883,15 +1185,61 @@ class BidirectionalResidualAbstractor:
         r_sc_var = max(float(np.var(r_sc)), 1e-12)
         fluid_r2_sc = float(np.clip(1.0 - float(np.mean((r_sc - gf_sc) ** 2)) / r_sc_var, -1.0, 1.0))
 
-        # Finite-sample Kantorovich rebalancing on val_screen
+        # Extract unit-scale (alpha=1) hidden SVD spectrum & Sobolev energies on val_screen
+        # so Two-Part MDL rebalancing can price Fluid's exact MacKay DOF + curvature in bits!
+        with torch.no_grad():
+            _, h_sc_t = model.forward_with_hidden(xt_sc, pt_sc)
+        h_svd_sq = _normalized_svd_energy(h_sc_t.detach().cpu().numpy())
+
+        # Compute unit-scale Sobolev H1 & H2 on a deterministic val_screen subsample (used by both MDL & telemetry)
+        n_sub_m = min(48, int(xt_sc.shape[0]))
+        sub_idx_m = np.linspace(0, int(xt_sc.shape[0]) - 1, n_sub_m, dtype=np.int64)
+        xs_sub_m = xt_sc[sub_idx_m].detach().clone().requires_grad_(True)
+        ps_sub_m = None if pt_sc is None else pt_sc[sub_idx_m].detach().clone().requires_grad_(True)
+        out_m = model(xs_sub_m, ps_sub_m)
+        if ps_sub_m is not None and ps_sub_m.shape[1] > 0:
+            gx_m, gp_m = torch.autograd.grad(out_m.sum(), (xs_sub_m, ps_sub_m), create_graph=True)
+        else:
+            (gx_m,) = torch.autograd.grad(out_m.sum(), (xs_sub_m,), create_graph=True)
+            gp_m = None
+        gx_unit_np = gx_m.detach().cpu().numpy() * float(r_scale)
+        if np.any(self.protected_mask):
+            gx_unit_np[:, self.protected_mask] = 0.0
+        grad_h1_unit = float(np.mean(np.sum(gx_unit_np ** 2, axis=1)))
+        col_imp_m = np.mean(np.abs(gx_unit_np), axis=0)
+        top_x_m = np.argsort(col_imp_m)[::-1][: min(12, self.n_features)].tolist()
+        hess_h2_unit = 0.0
+        for ci in top_x_m:
+            if ci in self.protected_set:
+                continue
+            (hx_r,) = torch.autograd.grad(gx_m[:, ci].sum(), (xs_sub_m,), retain_graph=True)
+            hx_np_m = hx_r.detach().cpu().numpy() * float(r_scale)
+            if np.any(self.protected_mask):
+                hx_np_m[:, self.protected_mask] = 0.0
+            hess_h2_unit += float(np.mean(np.sum(hx_np_m ** 2, axis=1)))
+
+        # Finite-sample Kantorovich rebalancing on val_screen (either standard or MDL-penalized!)
         if cfg.enable_rebalance:
-            alpha_raw = fit_kantorovich_fluid_alpha(
-                self.y_screen,
-                fc_sc,
-                gf_sc,
-                groups_screen=self.groups_screen,
-                worst_group_weight=cfg.worst_group_weight,
-            )
+            if cfg.mdl_force_interpretable:
+                alpha_raw, _, _ = fit_mdl_kantorovich_fluid_alpha(
+                    self.y_screen,
+                    fc_sc,
+                    gf_sc,
+                    h_svd_sq,
+                    grad_h1_unit,
+                    hess_h2_unit,
+                    mdl_weight=float(cfg.mdl_fluid_weight),
+                    groups_screen=self.groups_screen,
+                    worst_group_weight=cfg.worst_group_weight,
+                )
+            else:
+                alpha_raw = fit_kantorovich_fluid_alpha(
+                    self.y_screen,
+                    fc_sc,
+                    gf_sc,
+                    groups_screen=self.groups_screen,
+                    worst_group_weight=cfg.worst_group_weight,
+                )
         else:
             alpha_raw = 1.0
 
@@ -900,7 +1248,24 @@ class BidirectionalResidualAbstractor:
         nll_j_cf = _gaussian_profile_nll_bits(self.y_confirm, fc_cf + alpha_raw * gf_cf)
         gain_bits_cf = float(nll_c_cf - nll_j_cf)
         self._kraft_step += 1
-        kraft_pen_fluid = kraft_selection_bits(1, self._kraft_step, alpha=cfg.kraft_alpha) + float(cfg.fluid_retention_bits)
+
+        gf_cf_var = float(np.var(gf_cf))
+        joint_cf_mse = float(np.mean((self.y_confirm - (fc_cf + alpha_raw * gf_cf)) ** 2))
+        fluid_mdl_cf, gamma_eff_cf = compute_fluid_mdl_bits(
+            alpha_raw,
+            gf_cf_var,
+            joint_cf_mse,
+            h_svd_sq,
+            grad_h1_unit,
+            hess_h2_unit,
+            len(self.y_confirm),
+        )
+
+        if cfg.mdl_force_interpretable:
+            # Fluid MUST pay its exact MacKay-DOF + Sobolev code length + anytime Kraft on untouched val_confirm!
+            kraft_pen_fluid = kraft_selection_bits(1, self._kraft_step, alpha=cfg.kraft_alpha) + float(cfg.mdl_fluid_weight) * fluid_mdl_cf
+        else:
+            kraft_pen_fluid = kraft_selection_bits(1, self._kraft_step, alpha=cfg.kraft_alpha) + float(cfg.fluid_retention_bits)
 
         if cfg.enable_rebalance:
             retained = bool(alpha_raw > 0.02 and gain_bits_cf > kraft_pen_fluid)
@@ -908,6 +1273,19 @@ class BidirectionalResidualAbstractor:
         else:
             retained = True
             alpha_active = 1.0
+
+        if not retained:
+            fluid_mdl_active, gamma_eff_active = 0.0, 0.0
+        else:
+            fluid_mdl_active, gamma_eff_active = compute_fluid_mdl_bits(
+                alpha_active,
+                gf_cf_var,
+                float(np.mean((self.y_confirm - (fc_cf + alpha_active * gf_cf)) ** 2)),
+                h_svd_sq,
+                grad_h1_unit,
+                hess_h2_unit,
+                len(self.y_confirm),
+            )
 
         fluid_state = _FittedFluidState(
             model=model,
@@ -925,6 +1303,11 @@ class BidirectionalResidualAbstractor:
             screen_r2_on_resid=fluid_r2_sc,
             protected_mask=self.protected_mask.copy(),
             device=cfg.device,
+            hidden_svd_norm_sq=h_svd_sq,
+            grad_h1_unit=grad_h1_unit,
+            hess_h2_unit=hess_h2_unit,
+            fluid_mdl_bits=fluid_mdl_active,
+            fluid_gamma_eff=gamma_eff_active,
         )
 
         # Compute exact remaining neural complexity metrics on val_screen
@@ -968,6 +1351,15 @@ class BidirectionalResidualAbstractor:
             )
         )
 
+        cryst_mdl = compute_crystal_mdl_bits(self.active_features, len(self.y_confirm))
+        fc_cf_c = self.predict_crystal(self.X_confirm)
+        ff_cf_c = fluid_state.predict_scaled(self.X_confirm, self._eval_specs_matrix)
+        tot_mdl_cf = (
+            _gaussian_profile_nll_bits(self.y_confirm, fc_cf_c + ff_cf_c)
+            + cryst_mdl
+            + float(self.config.mdl_fluid_weight) * float(fluid_state.fluid_mdl_bits)
+        )
+
         if model is None or alpha_eff <= 0.0:
             return FluidComplexityMetrics(
                 residual_var_ratio=resid_var_ratio,
@@ -980,6 +1372,10 @@ class BidirectionalResidualAbstractor:
                 injection_weight_norm=0.0,
                 hidden_effective_rank=0.0,
                 combined_rbb_r2=rbb_r2,
+                fluid_mdl_bits=0.0,
+                fluid_gamma_eff=0.0,
+                crystal_mdl_bits=cryst_mdl,
+                total_confirm_mdl_bits=tot_mdl_cf,
             )
 
         scale = alpha_eff * float(fluid_state.target_scale)
@@ -1050,6 +1446,10 @@ class BidirectionalResidualAbstractor:
             injection_weight_norm=inj_norm,
             hidden_effective_rank=h_rank,
             combined_rbb_r2=rbb_r2,
+            fluid_mdl_bits=float(fluid_state.fluid_mdl_bits),
+            fluid_gamma_eff=float(fluid_state.fluid_gamma_eff),
+            crystal_mdl_bits=cryst_mdl,
+            total_confirm_mdl_bits=tot_mdl_cf,
         )
 
     # ------------------------------------------------------------------
@@ -1458,6 +1858,27 @@ class BidirectionalResidualAbstractor:
             base_j_nll_sc = _gaussian_profile_nll_bits(self.y_screen, base_joint_sc)
             base_c_nll_cf = _gaussian_profile_nll_bits(self.y_confirm, fc_cf)
             base_j_nll_cf = _gaussian_profile_nll_bits(self.y_confirm, base_joint_cf)
+            base_fluid_mdl_sc = 0.0
+            base_fluid_mdl_cf = 0.0
+            if has_fluid and cfg.mdl_force_interpretable:
+                base_fluid_mdl_sc, _ = compute_fluid_mdl_bits(
+                    alpha_cur,
+                    float(np.var(gf_sc)),
+                    float(np.mean((self.y_screen - base_joint_sc) ** 2)),
+                    self._fluid.hidden_svd_norm_sq,
+                    self._fluid.grad_h1_unit,
+                    self._fluid.hess_h2_unit,
+                    len(self.y_screen),
+                )
+                base_fluid_mdl_cf, _ = compute_fluid_mdl_bits(
+                    alpha_cur,
+                    float(np.var(gf_cf)),
+                    float(np.mean((self.y_confirm - base_joint_cf) ** 2)),
+                    self._fluid.hidden_svd_norm_sq,
+                    self._fluid.grad_h1_unit,
+                    self._fluid.hess_h2_unit,
+                    len(self.y_confirm),
+                )
 
             # Screen all candidates strictly on (X_train, X_screen), testing BOTH addition AND
             # 1-for-1 surrogate swap (breaks Fluid-shielded surrogate lock-in, e.g. sin_prod -> pair_prod!)
@@ -1474,28 +1895,43 @@ class BidirectionalResidualAbstractor:
                     return None
                 fc_sc_new = self._predict_crystal_with(self.X_screen, trial_specs, mu, sd, w, bias)
                 df_sc = fc_sc_new - fc_sc
+                fluid_mdl_credit_sc = 0.0
                 if has_fluid:
                     denom = float(np.dot(df_sc, df_sc)) + 1e-8
                     beta_ov = float(np.clip(np.dot(gf_sc, df_sc) / denom, 0.0, 1.0))
                     gf_sc_def = gf_sc - beta_ov * df_sc
-                    alpha_new = (
-                        fit_kantorovich_fluid_alpha(
-                            self.y_screen,
-                            fc_sc_new,
-                            gf_sc_def,
-                            groups_screen=self.groups_screen,
-                            worst_group_weight=cfg.worst_group_weight,
-                        )
-                        if cfg.enable_rebalance
-                        else 1.0
-                    )
+                    if cfg.enable_rebalance:
+                        if cfg.mdl_force_interpretable:
+                            var_ratio = float(np.var(gf_sc_def)) / max(float(np.var(gf_sc)), 1e-8)
+                            alpha_new, l_f_new_sc, _ = fit_mdl_kantorovich_fluid_alpha(
+                                self.y_screen,
+                                fc_sc_new,
+                                gf_sc_def,
+                                self._fluid.hidden_svd_norm_sq,
+                                self._fluid.grad_h1_unit * var_ratio,
+                                self._fluid.hess_h2_unit * var_ratio,
+                                mdl_weight=float(cfg.mdl_fluid_weight),
+                                groups_screen=self.groups_screen,
+                                worst_group_weight=cfg.worst_group_weight,
+                            )
+                            fluid_mdl_credit_sc = float(cfg.mdl_fluid_weight) * (base_fluid_mdl_sc - l_f_new_sc)
+                        else:
+                            alpha_new = fit_kantorovich_fluid_alpha(
+                                self.y_screen,
+                                fc_sc_new,
+                                gf_sc_def,
+                                groups_screen=self.groups_screen,
+                                worst_group_weight=cfg.worst_group_weight,
+                            )
+                    else:
+                        alpha_new = 1.0
                 else:
                     beta_ov = 0.0
                     gf_sc_def = gf_sc
                     alpha_new = 0.0
                 j_sc_new = fc_sc_new + alpha_new * gf_sc_def
                 gain_c_sc = base_c_nll_sc - _gaussian_profile_nll_bits(self.y_screen, fc_sc_new)
-                gain_j_sc = base_j_nll_sc - _gaussian_profile_nll_bits(self.y_screen, j_sc_new)
+                gain_j_sc = (base_j_nll_sc - _gaussian_profile_nll_bits(self.y_screen, j_sc_new)) + fluid_mdl_credit_sc
                 sc_val = max(
                     gain_j_sc if gain_c_sc >= -2.0 else -1e9,
                     gain_c_sc if gain_j_sc >= -2.0 else -1e9,
@@ -1549,10 +1985,29 @@ class BidirectionalResidualAbstractor:
             j_cf_new = fc_cf_new + alpha_new * gf_cf_def
 
             gain_c_cf = float(base_c_nll_cf - _gaussian_profile_nll_bits(self.y_confirm, fc_cf_new))
-            gain_j_cf = float(base_j_nll_cf - _gaussian_profile_nll_bits(self.y_confirm, j_cf_new))
+            gain_j_data_cf = float(base_j_nll_cf - _gaussian_profile_nll_bits(self.y_confirm, j_cf_new))
+            fluid_mdl_credit_cf = 0.0
+            if has_fluid and cfg.mdl_force_interpretable:
+                var_ratio_cf = float(np.var(gf_cf_def)) / max(float(np.var(gf_cf)), 1e-8)
+                l_f_new_cf, _ = compute_fluid_mdl_bits(
+                    alpha_new,
+                    float(np.var(gf_cf_def)),
+                    float(np.mean((self.y_confirm - j_cf_new) ** 2)),
+                    self._fluid.hidden_svd_norm_sq,
+                    self._fluid.grad_h1_unit * var_ratio_cf,
+                    self._fluid.hess_h2_unit * var_ratio_cf,
+                    len(self.y_confirm),
+                )
+                fluid_mdl_credit_cf = float(cfg.mdl_fluid_weight) * (base_fluid_mdl_cf - l_f_new_cf)
+            gain_j_cf = gain_j_data_cf + fluid_mdl_credit_cf
 
             kraft_bits = kraft_selection_bits(max(1, n_screened), self._kraft_step, alpha=cfg.kraft_alpha)
-            threshold_bits = kraft_bits + struct_tax
+            param_tax = (
+                0.5 * math.log2(max(len(self.y_confirm), 2))
+                if (cfg.mdl_force_interpretable and best_swap_idx is None)
+                else 0.0
+            )
+            threshold_bits = kraft_bits + struct_tax + param_tax
 
             accept_joint = bool(has_fluid and gain_j_cf > threshold_bits and gain_c_cf >= -1.0)
             accept_cryst = bool(gain_c_cf > threshold_bits and (not has_fluid or gain_j_cf >= -1.5))
@@ -1571,6 +2026,201 @@ class BidirectionalResidualAbstractor:
         return accepted, accepted_origins
 
     # ------------------------------------------------------------------
+    # MDL-Triggered Surrogate Escape (1-for-1 & 2-for-1 Atomic Replacement)
+    # ------------------------------------------------------------------
+    def _mdl_surrogate_escape(self) -> Tuple[List[FeatureSpec], List[str]]:
+        """Break Fluid-shielded ID surrogate lock-in (e.g., `sin_prod -> {pair_prod, compose_sin(pair_prod)}`
+        or `cos_diff -> abs_diff`) using Total MDL on untouched `val_confirm`.
+
+        Triggered ONLY when `mdl_force_interpretable=True`, Fluid carries substantial MDL cost
+        (`fluid_mdl_bits > 12`), AND Fluid's autograd gradient energy is STILL concentrated on the
+        exact coordinates claimed by an active nonlinear Crystal feature!
+        """
+        cfg = self.config
+        if not (cfg.mdl_force_interpretable and cfg.mdl_enable_surrogate_escape):
+            return [], []
+        if not (self._fluid.retained and self._fluid.alpha_active > 0.0 and self._fluid.model is not None):
+            return [], []
+        if self._fluid.fluid_mdl_bits < 12.0 or self._fluid.screen_r2_on_resid < 0.08:
+            return [], []
+        if not self.active_features:
+            return [], []
+
+        import torch
+
+        # Compute Fluid's coordinate-wise gradient share on val_screen
+        dev = torch.device(cfg.device)
+        Xs_sc = (self.X_screen - self._x_mean) / self._x_std
+        if np.any(self.protected_mask):
+            Xs_sc[:, self.protected_mask] = 0.0
+        n_sub = min(64, len(Xs_sc))
+        sub_idx = np.linspace(0, len(Xs_sc) - 1, n_sub, dtype=np.int64)
+        xs = torch.tensor(Xs_sc[sub_idx], dtype=torch.float32, device=dev, requires_grad=True)
+        ps = None
+        if self._fluid.phi_specs:
+            P_sc = self._eval_specs_matrix(self.X_screen[sub_idx], self._fluid.phi_specs)
+            Ps_sc = (P_sc - self._fluid.phi_mean[None, :]) / self._fluid.phi_std[None, :]
+            ps = torch.tensor(Ps_sc, dtype=torch.float32, device=dev)
+        self._fluid.model.eval()
+        out = self._fluid.model(xs, ps)
+        (gx,) = torch.autograd.grad(out.sum(), (xs,), create_graph=False)
+        gx_abs = gx.detach().abs().mean(dim=0).cpu().numpy()
+        if np.any(self.protected_mask):
+            gx_abs[self.protected_mask] = 0.0
+        gx_tot = float(np.sum(gx_abs)) + 1e-12
+        gx_share = gx_abs / gx_tot
+
+        # Flag active nonlinear Crystal features whose support coordinates remain hot in Fluid!
+        surrogate_kinds = {
+            "sin_prod", "cos_prod", "cos_diff", "sin_diff",
+            "abs", "sin", "cos", "hinge_pos", "square", "sq_diff",
+        }
+        flagged_indices: List[int] = []
+        for idx, sp in enumerate(self.active_features):
+            if sp.kind not in surrogate_kinds:
+                continue
+            supp_share = sum(float(gx_share[c]) for c in sp.indices if 0 <= c < self.n_features)
+            if supp_share >= 0.12:
+                flagged_indices.append(idx)
+
+        if not flagged_indices:
+            return [], []
+
+        fc_sc = self.predict_crystal(self.X_screen)
+        fc_cf = self.predict_crystal(self.X_confirm)
+        gf_sc = self._fluid.predict_raw(self.X_screen, self._eval_specs_matrix)
+        gf_cf = self._fluid.predict_raw(self.X_confirm, self._eval_specs_matrix)
+        alpha_cur = float(self._fluid.alpha_active)
+        base_joint_sc = fc_sc + alpha_cur * gf_sc
+        base_joint_cf = fc_cf + alpha_cur * gf_cf
+        base_c_nll_sc = _gaussian_profile_nll_bits(self.y_screen, fc_sc)
+        base_j_nll_sc = _gaussian_profile_nll_bits(self.y_screen, base_joint_sc)
+        base_c_nll_cf = _gaussian_profile_nll_bits(self.y_confirm, fc_cf)
+        base_j_nll_cf = _gaussian_profile_nll_bits(self.y_confirm, base_joint_cf)
+        base_lf_sc, _ = compute_fluid_mdl_bits(
+            alpha_cur, float(np.var(gf_sc)), float(np.mean((self.y_screen - base_joint_sc) ** 2)),
+            self._fluid.hidden_svd_norm_sq, self._fluid.grad_h1_unit, self._fluid.hess_h2_unit, len(self.y_screen),
+        )
+        base_lf_cf, _ = compute_fluid_mdl_bits(
+            alpha_cur, float(np.var(gf_cf)), float(np.mean((self.y_confirm - base_joint_cf) ** 2)),
+            self._fluid.hidden_svd_norm_sq, self._fluid.grad_h1_unit, self._fluid.hess_h2_unit, len(self.y_confirm),
+        )
+
+        # Build candidate 1-for-1 and 2-for-1 replacement bundles
+        active_ids = {f.feature_id for f in self.active_features}
+        bundles: List[Tuple[int, List[FeatureSpec]]] = []
+        for idx in flagged_indices:
+            old_sp = self.active_features[idx]
+            inds = list(old_sp.indices)
+            if len(inds) == 2:
+                i, j = inds[0], inds[1]
+                pp = make_feature_spec("pair_prod", [i, j], origin="mdl_surrogate_escape")
+                ad = make_feature_spec("abs_diff", [i, j], origin="mdl_surrogate_escape")
+                sd = make_feature_spec("sq_diff", [i, j], origin="mdl_surrogate_escape")
+                x2 = make_feature_spec("xor2", [i, j], origin="mdl_surrogate_escape")
+                sin_pp = make_feature_spec(
+                    "compose", [i, j], params={"op": "sin", "children": [pp.to_dict()]}, origin="mdl_surrogate_escape"
+                )
+                cos_pp = make_feature_spec(
+                    "compose", [i, j], params={"op": "cos", "children": [pp.to_dict()]}, origin="mdl_surrogate_escape"
+                )
+                cand_lists = [[pp], [ad], [sd], [x2], [pp, sin_pp], [pp, cos_pp]]
+            elif len(inds) == 1:
+                i = inds[0]
+                li = make_feature_spec("linear", [i], origin="mdl_surrogate_escape")
+                sq = make_feature_spec("square", [i], origin="mdl_surrogate_escape")
+                ab = make_feature_spec("abs", [i], origin="mdl_surrogate_escape")
+                si = make_feature_spec("sin", [i], origin="mdl_surrogate_escape")
+                co = make_feature_spec("cos", [i], origin="mdl_surrogate_escape")
+                cand_lists = [[li], [sq], [ab], [si], [co], [li, sq], [li, si]]
+            else:
+                continue
+            for cl in cand_lists:
+                if any(c.feature_id in active_ids and c.feature_id != old_sp.feature_id for c in cl):
+                    continue
+                if len(cl) == 1 and cl[0].feature_id == old_sp.feature_id:
+                    continue
+                if any(self._uses_protected(c) for c in cl):
+                    continue
+                bundles.append((idx, cl))
+
+        if not bundles:
+            return [], []
+
+        best_bundle: Optional[Tuple[int, List[FeatureSpec], List[FeatureSpec], Tuple[np.ndarray, np.ndarray, np.ndarray, float, float, float]]] = None
+        best_sc_gain = -float("inf")
+        n_screened = 0
+        n_sc = len(self.y_screen)
+        n_cf = len(self.y_confirm)
+
+        for idx, rep_list in bundles:
+            n_screened += 1
+            trial_specs = [f for k, f in enumerate(self.active_features) if k != idx] + list(rep_list)
+            try:
+                mu, sd, w, bias, _ = self._fit_crystal_weights(trial_specs)
+            except np.linalg.LinAlgError:
+                continue
+            fc_sc_new = self._predict_crystal_with(self.X_screen, trial_specs, mu, sd, w, bias)
+            df_sc = fc_sc_new - fc_sc
+            denom = float(np.dot(df_sc, df_sc)) + 1e-8
+            beta_ov = float(np.clip(np.dot(gf_sc, df_sc) / denom, 0.0, 1.0))
+            gf_sc_def = gf_sc - beta_ov * df_sc
+            var_ratio = float(np.var(gf_sc_def)) / max(float(np.var(gf_sc)), 1e-8)
+            alpha_new, lf_new_sc, _ = fit_mdl_kantorovich_fluid_alpha(
+                self.y_screen, fc_sc_new, gf_sc_def,
+                self._fluid.hidden_svd_norm_sq,
+                self._fluid.grad_h1_unit * var_ratio,
+                self._fluid.hess_h2_unit * var_ratio,
+                mdl_weight=float(cfg.mdl_fluid_weight),
+                groups_screen=self.groups_screen,
+                worst_group_weight=cfg.worst_group_weight,
+            )
+            j_sc_new = fc_sc_new + alpha_new * gf_sc_def
+            delta_lc_sc = compute_crystal_mdl_bits(trial_specs, n_sc) - compute_crystal_mdl_bits(self.active_features, n_sc)
+            gain_c_sc = (base_c_nll_sc - _gaussian_profile_nll_bits(self.y_screen, fc_sc_new)) - max(0.0, delta_lc_sc)
+            gain_j_sc = (
+                (base_j_nll_sc - _gaussian_profile_nll_bits(self.y_screen, j_sc_new))
+                + float(cfg.mdl_fluid_weight) * (base_lf_sc - lf_new_sc)
+                - max(0.0, delta_lc_sc)
+            )
+            sc_val = max(gain_c_sc, gain_j_sc)
+            if sc_val > best_sc_gain:
+                best_sc_gain = sc_val
+                best_bundle = (idx, rep_list, trial_specs, (mu, sd, w, bias, beta_ov, alpha_new))
+
+        self.cumulative_candidates_tested += n_screened
+        if best_bundle is None or best_sc_gain <= 0.0:
+            return [], []
+
+        idx, rep_list, trial_specs, (mu, sd, w, bias, beta_ov, alpha_new) = best_bundle
+        self._kraft_step += 1
+        fc_cf_new = self._predict_crystal_with(self.X_confirm, trial_specs, mu, sd, w, bias)
+        df_cf = fc_cf_new - fc_cf
+        gf_cf_def = gf_cf - beta_ov * df_cf
+        j_cf_new = fc_cf_new + alpha_new * gf_cf_def
+        var_ratio_cf = float(np.var(gf_cf_def)) / max(float(np.var(gf_cf)), 1e-8)
+        lf_new_cf, _ = compute_fluid_mdl_bits(
+            alpha_new, float(np.var(gf_cf_def)), float(np.mean((self.y_confirm - j_cf_new) ** 2)),
+            self._fluid.hidden_svd_norm_sq,
+            self._fluid.grad_h1_unit * var_ratio_cf,
+            self._fluid.hess_h2_unit * var_ratio_cf,
+            n_cf,
+        )
+        delta_lc_cf = max(0.0, compute_crystal_mdl_bits(trial_specs, n_cf) - compute_crystal_mdl_bits(self.active_features, n_cf))
+        gain_c_cf = float(base_c_nll_cf - _gaussian_profile_nll_bits(self.y_confirm, fc_cf_new))
+        gain_j_cf = (
+            float(base_j_nll_cf - _gaussian_profile_nll_bits(self.y_confirm, j_cf_new))
+            + float(cfg.mdl_fluid_weight) * (base_lf_cf - lf_new_cf)
+        )
+        kraft_bits = kraft_selection_bits(max(1, n_screened), self._kraft_step, alpha=cfg.kraft_alpha)
+        thr_bits = kraft_bits + delta_lc_cf
+
+        if (gain_c_cf > thr_bits and gain_j_cf >= -1.5) or (gain_j_cf > thr_bits and gain_c_cf >= -1.0):
+            self._sync_crystal_state(trial_specs)
+            return list(rep_list), [f"mdl_surrogate_escape:{len(rep_list)}for1" for _ in rep_list]
+        return [], []
+
+    # ------------------------------------------------------------------
     # Reversible Backward Crystal Pruning on Untouched `val_confirm`
     # ------------------------------------------------------------------
     def _backward_prune_crystal(self) -> List[str]:
@@ -1578,6 +2228,7 @@ class BidirectionalResidualAbstractor:
         if not self.config.enable_backward_prune or len(self.active_features) < 2:
             return []
         pruned: List[str] = []
+        param_bits = 0.5 * math.log2(max(len(self.y_confirm), 2)) if self.config.mdl_force_interpretable else 0.0
         changed = True
         while changed and len(self.active_features) >= 2:
             changed = False
@@ -1591,8 +2242,8 @@ class BidirectionalResidualAbstractor:
                 mu, sd, w, bias, _ = self._fit_crystal_weights(rem_specs)
                 fc_rem = self._predict_crystal_with(self.X_confirm, rem_specs, mu, sd, w, bias)
                 drop_nll = _gaussian_profile_nll_bits(self.y_confirm, fc_rem)
-                # Remove if NLL loss is strictly smaller than structural description saving
-                mdl_saving = (base_c_nll + 0.5 * float(sp.struct_bits)) - drop_nll
+                # Remove if NLL loss is strictly smaller than structural + parameter description saving
+                mdl_saving = (base_c_nll + 0.5 * float(sp.struct_bits) + param_bits) - drop_nll
                 if mdl_saving > best_mdl_saving + 0.25:
                     best_mdl_saving = mdl_saving
                     best_drop_idx = idx
@@ -1674,6 +2325,13 @@ class BidirectionalResidualAbstractor:
                     1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
                 )
 
+            # Step 3b: MDL-triggered surrogate escape (1-for-1 & 2-for-1 atomic replacement when Fluid
+            # still spends high gradient energy on coordinates claimed by an active nonlinear surrogate!)
+            acc_esc, orig_esc = self._mdl_surrogate_escape()
+            if acc_esc:
+                acc_neural.extend(acc_esc)
+                orig_neural.extend(orig_esc)
+
             # Step 4: Reversible backward pruning of superseded Crystal surrogates
             pruned_ids: List[str] = []
             if acc_auto or acc_neural:
@@ -1695,7 +2353,7 @@ class BidirectionalResidualAbstractor:
                     and cfg.enable_fluid_to_crystal
                     and (not acc_auto)
                     and (not acc_neural)
-                    and fluid_state.retained
+                    and (fluid_state.retained or fluid_state.screen_r2_on_resid >= float(cfg.min_fluid_screen_r2_for_harvest))
                     and fluid_state.model is not None
                 ):
                     extra_props, last_neural_meta = self._harvest_neural_proposals(fluid_state)
@@ -1710,14 +2368,22 @@ class BidirectionalResidualAbstractor:
                             fluid_state, comp = self._fit_fluid_on_residual(round_idx=r_idx * 10 + 2)
                             self._fluid = fluid_state
 
-            # Step 6: Reversibility check on untouched val_confirm (roll back if combined NLL degraded!)
+            # Step 6: Reversibility check on untouched val_confirm (roll back if Total MDL or NLL degraded!)
             fc_cf = self.predict_crystal(self.X_confirm)
             ff_cf = self._fluid.predict_scaled(self.X_confirm, self._eval_specs_matrix)
             joint_cf = fc_cf + ff_cf
             cur_confirm_nll = _gaussian_profile_nll_bits(self.y_confirm, joint_cf)
+            if cfg.mdl_force_interpretable:
+                cur_confirm_obj = (
+                    cur_confirm_nll
+                    + compute_crystal_mdl_bits(self.active_features, len(self.y_confirm))
+                    + float(cfg.mdl_fluid_weight) * float(self._fluid.fluid_mdl_bits)
+                )
+            else:
+                cur_confirm_obj = cur_confirm_nll
 
             rolled_back = False
-            if cfg.enable_reversibility and r_idx > 1 and cur_confirm_nll > best_confirm_nll + 3.0:
+            if cfg.enable_reversibility and r_idx > 1 and cur_confirm_obj > best_confirm_nll + 3.0:
                 # Roll back to last best checkpoint!
                 self._sync_crystal_state(list(best_snapshot[0]))
                 self._fluid = best_snapshot[1]
@@ -1726,10 +2392,10 @@ class BidirectionalResidualAbstractor:
                 fc_cf = self.predict_crystal(self.X_confirm)
                 ff_cf = self._fluid.predict_scaled(self.X_confirm, self._eval_specs_matrix)
                 joint_cf = fc_cf + ff_cf
-            elif cur_confirm_nll <= best_confirm_nll + 0.5:
-                # Update best checkpoint (allows neutral-NLL migration that increases interpretable coverage!)
-                if cur_confirm_nll < best_confirm_nll or len(self.active_features) > len(best_snapshot[0]):
-                    best_confirm_nll = min(best_confirm_nll, cur_confirm_nll)
+            elif cur_confirm_obj <= best_confirm_nll + 0.5:
+                # Update best checkpoint (allows neutral-MDL migration that increases interpretable coverage!)
+                if cur_confirm_obj < best_confirm_nll or len(self.active_features) > len(best_snapshot[0]):
+                    best_confirm_nll = min(best_confirm_nll, cur_confirm_obj)
                     best_snapshot = (list(self.active_features), self._fluid)
 
             # Calibrate predictive uncertainty strictly on val_screen
@@ -1971,7 +2637,11 @@ __all__ = [
     "BidirectionalResidualAbstractor",
     "FluidComplexityMetrics",
     "RoundTelemetry",
+    "compute_crystal_mdl_bits",
+    "compute_fluid_mdl_bits",
     "compute_interpretable_coverage",
     "effective_representation_rank",
     "fit_kantorovich_fluid_alpha",
+    "fit_mdl_kantorovich_fluid_alpha",
+    "hypersphere_strip_ann_readout_and_weights",
 ]
