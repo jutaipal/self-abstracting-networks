@@ -83,47 +83,51 @@ def make_figures() -> tuple[Path, Path]:
         t["task_id"]: t
         for t in json.load(open(POST_ROOT / "gravity_galaxies" / "gravity_galaxies_results.json"))["tasks"]
     }
+    rich_post = {
+        t["task_id"]: t
+        for t in json.load(open(POST_ROOT / "rich_primitives" / "wall_benchmark_results.json"))["tasks"]
+    }
     hinge = json.load(open(PRE_ROOT / "gravity_galaxies" / "hinge_knee_probe.json"))
 
     # =========================================================================
-    # FIGURE 1: How Fixing 4 Engine Bugs Transformed Real-World Performance + Red Plenty/KN
+    # FIGURE 1: How Fixing Bugs + Adding Log Lens/Compose Transformed Real Performance
     # =========================================================================
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.8, 4.45), gridspec_kw={"width_ratios": [1.18, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.8, 4.45), gridspec_kw={"width_ratios": [1.20, 1.0]})
     fig.patch.set_facecolor("white")
 
-    # Panel a: Before Bug Fixes vs. After Bug Fixes vs. Neural Network (Blind SAN, zero hints!)
+    # Panel a: Before Fixes -> After Fixes + New Primitives (Log Lens / Compose / Periodic) vs Neural Net
     comp_rows = [
         ("Quantum Magnets\n(6-Qubit Ising)", pre_pilot["qm_a_ising_gs"]["summary"]["SAN_Default_ASA"]["id"]["r2"], post_pilot["qm_a_ising_gs"]["summary"]["SAN_Default_ASA"]["id"]["r2"], post_pilot["qm_a_ising_gs"]["summary"]["f_BB_MLP"]["id"]["r2"]),
+        ("Quantum Bell-Singlet\n(3D Wave Interference)", pre_pilot["qm_b_bell_interference"]["summary"]["SAN_Default_ASA"]["id"]["r2"], rich_post["qm_b_bell_interference"]["rich_san_id_r2"], rich_post["qm_b_bell_interference"]["mlp_id_r2"]),
+        ("2-Body Gravity (Raw)\n(Inverse-Square 1/r²)", pre_pilot["phys_b_gravity"]["summary"]["SAN_Default_ASA"]["id"]["r2"], rich_post["phys_b_gravity"]["rich_san_id_r2"], rich_post["phys_b_gravity"]["mlp_id_r2"]),
+        ("NASA Exoplanets*\n(Real T_eq Power Law)", pre_pilot["astro_b_exoplanet_eqt"]["summary"]["SAN_Default_ASA"]["id"]["r2"], rich_post["astro_b_exoplanet_eqt"]["rich_san_id_r2"], rich_post["astro_b_exoplanet_eqt"]["mlp_id_r2"]),
         ("Real Chess Endgames*\n(UCI King-Rook)", pre_pilot["chess_a_krk_depth"]["summary"]["SAN_Default_ASA"]["id"]["r2"], post_pilot["chess_a_krk_depth"]["summary"]["SAN_Default_ASA"]["id"]["r2"], post_pilot["chess_a_krk_depth"]["summary"]["f_BB_MLP"]["id"]["r2"]),
-        ("Chess Endgames (New File)*\n(Out-of-Sample Test)", pre_pilot["chess_a_krk_depth"]["summary"]["SAN_Default_ASA"]["ood"]["r2"], post_pilot["chess_a_krk_depth"]["summary"]["SAN_Default_ASA"]["ood"]["r2"], post_pilot["chess_a_krk_depth"]["summary"]["f_BB_MLP"]["ood"]["r2"]),
-        ("Newtonian Forces\n(Springs, Drag & Ramp)", pre_pilot["phys_a_mechanics"]["summary"]["SAN_Default_ASA"]["id"]["r2"], post_pilot["phys_a_mechanics"]["summary"]["SAN_Default_ASA"]["id"]["r2"], post_pilot["phys_a_mechanics"]["summary"]["f_BB_MLP"]["id"]["r2"]),
-        ("Real Galaxies Distance*\n(SDSS Telescope)", pre_pilot["astro_a_sdss_photoz"]["summary"]["SAN_Default_ASA"]["id"]["r2"], post_pilot["astro_a_sdss_photoz"]["summary"]["SAN_Default_ASA"]["id"]["r2"], post_pilot["astro_a_sdss_photoz"]["summary"]["f_BB_MLP"]["id"]["r2"]),
-        ("2-Body Gravity (Raw)\n(Inverse-Square Wall)", pre_pilot["phys_b_gravity"]["summary"]["SAN_Default_ASA"]["id"]["r2"], post_pilot["phys_b_gravity"]["summary"]["SAN_Default_ASA"]["id"]["r2"], post_pilot["phys_b_gravity"]["summary"]["f_BB_MLP"]["id"]["r2"]),
-        ("Mini-Go 5×5 Winner\n(Fixed Binary Crash!)", 2 * pre_pilot["go_b_minigo_win"]["summary"]["SAN_Default_ASA"]["id"]["auroc"] - 1, 2 * post_pilot["go_b_minigo_win"]["summary"]["SAN_Default_ASA"]["id"]["auroc"] - 1, 2 * post_pilot["go_b_minigo_win"]["summary"]["f_BB_MLP"]["id"]["auroc"] - 1),
+        ("Chess (Unseen File)*\n(Out-of-Sample Test)", pre_pilot["chess_a_krk_depth"]["summary"]["SAN_Default_ASA"]["ood"]["r2"], post_pilot["chess_a_krk_depth"]["summary"]["SAN_Default_ASA"]["ood"]["r2"], post_pilot["chess_a_krk_depth"]["summary"]["f_BB_MLP"]["ood"]["r2"]),
+        ("SDSS Galaxies*\n(Telescope Distance)", pre_pilot["astro_a_sdss_photoz"]["summary"]["SAN_Default_ASA"]["id"]["r2"], rich_post["astro_a_sdss_photoz"]["rich_san_id_r2"], rich_post["astro_a_sdss_photoz"]["mlp_id_r2"]),
     ]
     yp = np.arange(len(comp_rows))[::-1]
     for i, (lbl, v0, v1, vm) in enumerate(comp_rows):
         if v1 > v0 + 0.01:
             ax1.annotate("", xy=(v1, yp[i]), xytext=(v0, yp[i]),
                          arrowprops=dict(arrowstyle="->,head_width=0.25,head_length=0.35", color=C_POST, lw=2.0), zorder=3)
-    ax1.scatter([r[1] for r in comp_rows], yp, s=48, color=C_PRE, edgecolor="#334155", linewidth=0.7, zorder=4, label="Before bug fixes")
-    ax1.scatter([r[2] for r in comp_rows], yp, s=56, marker="s", color=C_POST, edgecolor="white", linewidth=0.7, zorder=5, label="After bug fixes (blind)")
+    ax1.scatter([r[1] for r in comp_rows], yp, s=48, color=C_PRE, edgecolor="#334155", linewidth=0.7, zorder=4, label="Before fixes")
+    ax1.scatter([r[2] for r in comp_rows], yp, s=56, marker="s", color=C_POST, edgecolor="white", linewidth=0.7, zorder=5, label="Fixed + new primitives")
     ax1.scatter([r[3] for r in comp_rows], yp, s=48, marker="D", color=C_MLP, edgecolor="white", linewidth=0.7, zorder=4, label="Standard Neural Net")
 
     for i, (_, v0, v1, vm) in enumerate(comp_rows):
         delta = v1 - v0
         x_txt = max(v1, vm) + 0.03
-        ax1.text(min(x_txt, 1.03), yp[i], f"{delta:+.2f}", va="center", ha="left", fontsize=7.5, fontweight="bold", color=C_POST)
+        ax1.text(min(x_txt, 1.02), yp[i], f"{delta:+.2f}", va="center", ha="left", fontsize=7.4, fontweight="bold", color=C_POST)
 
     ax1.set_yticks(yp)
-    ax1.set_yticklabels([r[0] for r in comp_rows], fontsize=7.6)
-    ax1.set_xlim(-0.04, 1.15)
-    ax1.set_xlabel("Accuracy Score ($R^2$, or Skill for Go; higher is better)", fontsize=8.1)
+    ax1.set_yticklabels([r[0] for r in comp_rows], fontsize=7.5)
+    ax1.set_xlim(-0.04, 1.16)
+    ax1.set_xlabel("Accuracy Score ($R^2$; higher is better, 1.0 = exact)", fontsize=8.0)
     ax1.grid(axis="x", color=C_GRID, linewidth=0.6, zorder=0)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
-    ax1.legend(loc="upper center", bbox_to_anchor=(0.48, -0.16), ncol=3, frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.1)
-    ax1.set_title("Impact of Fixing 4 Engine Bugs (* = Real Data)", fontsize=8.9, fontweight="bold", pad=9)
+    ax1.legend(loc="upper center", bbox_to_anchor=(0.48, -0.16), ncol=3, frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.0)
+    ax1.set_title("Impact of Bug Fixes + New Primitives (* = Real Data)", fontsize=8.7, fontweight="bold", pad=9)
     ax1.text(-0.26, 1.04, "a", transform=ax1.transAxes, fontsize=12, fontweight="bold", va="bottom")
 
     # Panel b: New Red Plenty & Reversible Planner vs Fixed Simple Rules on 4 Binary Real-World Tests
@@ -217,15 +221,15 @@ def make_figures() -> tuple[Path, Path]:
     ax1.set_title("One Unlabeled Table: Planets to Spinning Galaxies", fontsize=8.9, fontweight="bold", pad=9)
     ax1.text(-0.15, 1.04, "a", transform=ax1.transAxes, fontsize=12, fontweight="bold", va="bottom")
 
-    # Panel b: Occam's Razor Scorecard (Galileo, Dark Matter, Dark Energy)
+    # Panel b: Occam's Razor Scorecard (Galileo, Dark Matter, Dark Energy, QM+Gravity)
     trials = [
         ("Galileo vs. Pope\n(1 planet: Mars alone)", 0.0, C_PRE, "0 bits (Exact tie!)"),
         ("Galileo vs. Pope\n(5 planets: shared Earth)", 39.86, C_POST, "+40 bits (Galileo)"),
         ("Galileo's Telescope\n(Phases of Venus, 1610)", 9428.7, C_POST, "+9,429 bits (Knockout)"),
         ("153 Spinning Galaxies*\n(Beyond Visible Newton)", 5298.0, C_POST, "+5,298 bits"),
-        ("Individual Galaxy Halos*\n(Inside 153 Galaxies)", 1061.4, C_TEAL, "+1,061 bits (Extra scatter)"),
+        ("QM & Gravity (No Bridge)\n(2 Pieces vs. 1 Forced)", 1759.9, C_TEAL, "+1,760 bits (2 pieces ok!)"),
+        ("Hawking Black Hole\n(Must Unite ħ and G!)", 1772.1, C_POST, "+1,772 bits (Unite!)"),
         ("1,473 Supernovae*\n(Dark Energy vs. Matter)", 419.9, C_POST, "+420 bits (Dark Energy!)"),
-        ("1,473 Supernovae*\n(Dark Energy vs. Empty)", 22.65, C_POST, "+23 bits (Dark Energy!)"),
         ("1,473 Supernovae*\n(Fancier Evolving DE?)", -10.11, C_RED, "-10 bits (Rejected!)"),
     ]
     yp2 = np.arange(len(trials))[::-1]
@@ -330,20 +334,21 @@ def build_pdf(f1: Path, f2: Path) -> None:
     # PAGE 1: Clean White Masthead, KPI Strip, Plain-English Explainer, Figure 1
     # =========================================================================
     story.append(Paragraph("GENERAL SCIENCE BRIEF  |  SELF-ABSTRACTING NETWORKS", st["kicker"]))
-    story.append(Paragraph("Teaching Machines to Find Simple Laws — From Chess and Magnets to Spinning Galaxies", st["title"]))
+    story.append(Paragraph("Teaching Machines to Find Simple Laws — From Chess and Molecules to Spinning Galaxies", st["title"]))
     story.append(Paragraph(
         "Most modern AI behaves like a brilliant student who memorizes millions of flashcards but cannot write down a simple rule. "
-        "We tested a different kind of AI—a Self-Abstracting Network (SAN)—broadly across physics, quantum magnets, real telescopes, "
-        "chess, and Go: fixing four hidden bugs it exposed along the way and watching it rediscover natural laws from scratch.",
+        "We tested a different kind of AI—a Self-Abstracting Network (SAN)—broadly across physics, quantum mechanics, telescopes, "
+        "chess, Go, real drug molecules, World Bank economies, chaos, and math games: fixing six real bugs, adding a few universal "
+        "math lenses, and watching it rediscover natural laws from scratch.",
         st["deck"],
     ))
 
     kpi = Table([
-        [Paragraph("0 False Alarms", st["kpi_num"]), Paragraph("4 Bugs Fixed", st["kpi_num"]), Paragraph("14 Decades of Gravity", st["kpi_num"])],
+        [Paragraph("0 False Alarms", st["kpi_num"]), Paragraph("6 Bugs + 3 Lenses", st["kpi_num"]), Paragraph("12+ Worlds Tested", st["kpi_num"])],
         [
-            Paragraph("Across 42 shuffled-noise traps, the engine accepted zero fake rules (90/90 tests green).", st["kpi_sub"]),
-            Paragraph("Testing unfamiliar domains caught real flaws—fixing them beat neural nets on real Chess & SDSS.", st["kpi_sub"]),
-            Paragraph("From Mercury to 153 spinning galaxies, SAN spotted the exact bend where visible matter falls short.", st["kpi_sub"]),
+            Paragraph("Across 80+ shuffled-noise traps, the engine accepted zero fake rules (95/95 tests green).", st["kpi_sub"]),
+            Paragraph("Broad testing caught 6 bugs; adding Log Lens, 1-step composition & waves beat neural nets across physics & stars.", st["kpi_sub"]),
+            Paragraph("From FDA drugs & World Bank GDP to 153 galaxies, black holes, Lambert W, and math operators.", st["kpi_sub"]),
         ],
     ], colWidths=[W / 3.0] * 3)
     kpi.setStyle(TableStyle([
@@ -367,10 +372,12 @@ def build_pdf(f1: Path, f2: Path) -> None:
         "The idea blends three timeless scientific principles into one automated loop. "
         "<b>1. Occam's Razor priced in bits:</b> Every candidate rule has to pay rent—it is only kept if the surprises it removes on "
         "untouched confirmation data outweigh the cost of writing the rule down. "
-        "<b>2. A skeptical watchdog:</b> A standard neural network inspects whatever the simple rules got <i>wrong</i>. If the watchdog "
-        "finds nothing left, the simple law is complete; if it still spots a pattern, our simple math vocabulary is missing a word. "
-        "<b>3. The \"Red Plenty\" ceiling:</b> Inspired by Nobel laureate Leonid Kantorovich's optimal-planning math—memorably summarized as "
-        "<i>\"don't round 8.888 up to 9\"</i>—the latest version knows when to stop over-generalizing and when to reversibly split a rule if the world changes.",
+        "<b>2. A skeptical watchdog & Neural Pioneer:</b> A neural network inspects whatever the simple rules got <i>wrong</i>. If nothing "
+        "remains, the simple law is complete; if a pattern remains, a generalized Tabular Neural Pioneer uses derivatives to point SAN straight "
+        "at missing interactions. "
+        "<b>3. The \"Red Plenty\" ceiling:</b> Inspired by Nobel laureate Leonid Kantorovich's planning math—and the cautionary tale of an LLM "
+        "falsely declaring <i>8.888... = 9 as an exact identity</i> by over-generalizing from <i>0.999... = 1</i> (rounding is fine in practice, "
+        "over-generalizing an identity is not!)—SAN knows when to stop abstracting and when to reversibly split a rule if the world changes.",
         st["body"],
     ))
 
@@ -378,98 +385,100 @@ def build_pdf(f1: Path, f2: Path) -> None:
     story.append(Spacer(1, 2))
     story.append(img1)
     story.append(Paragraph(
-        "<b>Figure 1 | Why broad testing beats narrow polishing.</b> "
-        "<b>a</b>, Running one blind engine across unfamiliar fields immediately exposed hidden blind spots (gray circles). Fixing four concrete "
-        "bugs lifted accuracy sharply (green squares)—beating a 9,000-parameter neural network (amber diamonds) on real chess endgames and "
-        "real SDSS telescope distances while matching it on Newtonian forces. "
-        "<b>b</b>, Testing the new Red Plenty ceiling and Reversible Planner alongside fixed SAN on four real-world yes/no problems: the new "
-        "planner beat linear baselines on galaxies and Go, Red Plenty rejected corrupted priors 4/4 times, and fixed SAN jumped from crashing "
-        "to 0.96 accuracy on chess King-Rook draws using just two rules.",
+        "<b>Figure 1 | Why broad testing and a few universal lenses beat narrow polishing.</b> "
+        "<b>a</b>, Running one blind engine across unfamiliar fields exposed hidden blind spots (gray circles). Fixing 6 concrete bugs and "
+        "adding an automatic Log Lens, 1-step composition, and continuous waves lifted accuracy sharply (green squares)—beating a neural "
+        "network (amber diamonds) on real NASA exoplanets (exact Kepler -1/3 exponent!), 3D quantum Bell-singlet interference (2.7x better "
+        "OOD!), raw 1/r^2 gravity, real chess endgames, and SDSS galaxy distances. "
+        "<b>b</b>, Testing the new Red Plenty ceiling and Reversible Planner alongside fixed SAN on four real-world yes/no problems: "
+        "Red Plenty rejected corrupted priors 4/4 times, and fixed SAN jumped from crashing to 0.96 accuracy on chess draws using 2 rules.",
         st["cap"],
     ))
 
     # =========================================================================
-    # PAGE 2: Plain-English Tour of Five Worlds + How Bug-Hunting Helped
+    # PAGE 2: Plain-English Tour of Twelve Worlds + Bug Fixes & Neural Pioneer
     # =========================================================================
     story.append(PageBreak())
-    story.append(Paragraph("Five New Worlds Tested in Five Minutes of Compute", st["h2"]))
+    story.append(Paragraph("Twelve Worlds Tested on a Desktop PC (Zero Supercomputers)", st["h2"]))
     story.append(Paragraph(
-        "Earlier studies tested SAN on DNA, music, handwritten digits, and protein folding. To see how broadly it transfers without "
-        "burning supercomputer budgets, we ran small datasets across five brand-new arenas—using real public astronomy and chess catalogs "
-        "alongside exact physics and Go engines. Every single time the true pattern lay inside the engine's vocabulary, SAN found a tiny, "
-        "readable formula and ignored noise completely:",
+        "Earlier studies tested SAN on DNA, music, images, and protein folding. We pushed broadly across seven new clusters of real public "
+        "catalogs, exact physics, chaos, and pure math—running every test with matched neural-net baselines and shuffled-noise traps:",
         st["body"],
     ))
 
     tour_rows = [
         [
             Paragraph("Domain", st["tbl_hdr"]),
-            Paragraph("What We Asked It to Learn", st["tbl_hdr"]),
+            Paragraph("Real Data / Challenge", st["tbl_hdr"]),
             Paragraph("What SAN Found All by Itself (Zero Hints)", st["tbl_hdr"]),
             Paragraph("Honest Limit Found", st["tbl_hdr"]),
         ],
         [
             Paragraph("<b>Telescopes &<br/>Stars (Real)</b>", st["tbl_bold"]),
-            Paragraph("Galaxy distances (6,000 SDSS galaxies) & exoplanet temperatures (6,041 NASA planets).", st["tbl_cell"]),
-            Paragraph("Rediscovered optical star color (green minus red light) in 3 rules, beating a 10,000-parameter neural net even on dimmer unseen galaxies.", st["tbl_cell"]),
-            Paragraph("Needed a log-scale transform to recover exact power-law temperatures (2.2x better than neural net once unlocked).", st["tbl_cell"]),
+            Paragraph("6,000 SDSS galaxies & 6,041 NASA exoplanets (host-disjoint).", st["tbl_cell"]),
+            Paragraph("Rediscovered optical star color (beating MLP on faint OOD galaxies) and, with Log Lens, exact Kepler P^(-0.333) & R^(+0.465) exoplanet temperatures (2.2x better than MLP!).", st["tbl_cell"]),
+            Paragraph("Caught BUG-005: exp(T^2) blew up hot stars until super-exponential terms were banned in log-chart.", st["tbl_cell"]),
         ],
         [
-            Paragraph("<b>Classical<br/>Physics</b>", st["tbl_bold"]),
-            Paragraph("Forces on moving bodies (springs, drag, ramps), planet orbits, and 2-body gravity.", st["tbl_cell"]),
-            Paragraph("Recovered all 4 force laws & exact 1/r^2 gravity on real exoplanets; 10.7x more accurate than a neural net on our 8 unseen Solar System planets.", st["tbl_cell"]),
-            Paragraph("Raw Cartesian 1/r^2 gravity is hard for polynomials until switched to log-scale (then 13.6x better OOD!).", st["tbl_cell"]),
+            Paragraph("<b>Physics, Chaos<br/>& Lambert W</b>", st["tbl_bold"]),
+            Paragraph("1/r^2 gravity, Lorenz, double pendulum, SIR, Lotka-Volterra & Lambert W.", st["tbl_cell"]),
+            Paragraph("Recovered exact SIR (6x better OOD), Lotka-Volterra (33x better OOD), raw 1/r^2 gravity (beats MLP 39% OOD), and 1-term implicit Lambert W (19x better OOD than MLP!).", st["tbl_cell"]),
+            Paragraph("Explicit Lambert W is transcendental; double pendulum's depth-3 denominator still stumps depth-2 compose.", st["tbl_cell"]),
         ],
         [
-            Paragraph("<b>Quantum<br/>Mechanics</b>", st["tbl_bold"]),
-            Paragraph("Ground energy of a 6-atom quantum magnet & entangled Bell-singlet wave correlations.", st["tbl_cell"]),
-            Paragraph("Caught a silent blind spot (missing x^2); once fixed, jumped from 2% to 95% accuracy and whitened 99% of the watchdog's residual.", st["tbl_cell"]),
-            Paragraph("Needs sine/cosine wave primitives for quantum interference; quadratic energy diverges at very high fields.", st["tbl_cell"]),
+            Paragraph("<b>Quantum &<br/>QM + Gravity</b>", st["tbl_bold"]),
+            Paragraph("6-qubit Ising, 3D Bell-Singlet, COW neutrons & Hawking black holes.", st["tbl_cell"]),
+            Paragraph("Recovered 3D Bell wave interference (2.7x better than MLP on 2*pi OOD!) plus exact 3-decimal exponents of COW neutron gravity and Hawking radiation.", st["tbl_cell"]),
+            Paragraph("Greedy forward search locks into h^2 on weak-field Ising; needs a replace/prune move for strong-field OOD.", st["tbl_cell"]),
         ],
         [
-            Paragraph("<b>Chess<br/>(Real & 8x8)</b>", st["tbl_bold"]),
-            Paragraph("Exact moves-to-checkmate (28,056 UCI King-Rook endgames) & 8x8 tactical evals.", st["tbl_cell"]),
-            Paragraph("After bug fixes, 8 rules beat the neural net on real endgames and cut error 29% on unseen board files; 2 rules solved Draw vs. Win (0.96 AUROC).", st["tbl_cell"]),
-            Paragraph("Cannot yet do deep multi-move tactical calculation; still shines when paired with a neural net for safety.", st["tbl_cell"]),
+            Paragraph("<b>Real Chess &<br/>Mini-Go</b>", st["tbl_bold"]),
+            Paragraph("28,056 UCI Chess KRK endgames & 5x5 Go chains/wins.", st["tbl_cell"]),
+            Paragraph("Beats MLP on Chess ID & OOD (2 rules solve Draw vs. Win at 0.96); Tabular Neural Pioneer found exact radial & Chebyshev King distance from Hessians.", st["tbl_cell"]),
+            Paragraph("4+ stone Go snakes broke BOTH SAN and a 2D CNN—requires graph-walking loop rules.", st["tbl_cell"]),
         ],
         [
-            Paragraph("<b>Mini-Go<br/>(5x5 Board)</b>", st["tbl_bold"]),
-            Paragraph("Counting breathing spaces (liberties) of stone chains & predicting midgame winners.", st["tbl_cell"]),
-            Paragraph("From 25 raw grid squares, discovered 1-step and 2-step chain breathing rules, beating a standard neural net with just 14 rules.", st["tbl_cell"]),
-            Paragraph("Long snakes (4+ connected stones) broke BOTH SAN and a 2D image-recognition CNN—an open frontier.", st["tbl_cell"]),
+            Paragraph("<b>Small Molecules<br/>& Drugs (Real)</b>", st["tbl_bold"]),
+            Paragraph("Delaney ESOL (1,128), BBBP drugs (2,050), FDA ClinTox (1,484).", st["tbl_cell"]),
+            Paragraph("1 rule (H-bond donors) matched an 11-feature neural net on blood-brain drugs (0.83 OOD AUROC); LogP beat MLP on heavy OOD ESOL molecules; refused fake FDA toxicity rules.", st["tbl_cell"]),
+            Paragraph("Clinical trial toxicity depends on 3D biological targets beyond 11 bulk 2D descriptors.", st["tbl_cell"]),
+        ],
+        [
+            Paragraph("<b>World Bank<br/>Econ (Real)</b>", st["tbl_bold"]),
+            Paragraph("2015-2022 national GDP, capital & labor (country-disjoint).", st["tbl_cell"]),
+            Paragraph("1 rule (GDP ~ 4.05 * Capital Investment) beat both linear regression and MLP on unseen large economies—rediscovering the ~25% investment share of GDP.", st["tbl_cell"]),
+            Paragraph("Dollar RMSE favors linear scale; percentage-error log-GDP needed for full Cobb-Douglas.", st["tbl_cell"]),
+        ],
+        [
+            Paragraph("<b>Math as a<br/>Game</b>", st["tbl_bold"]),
+            Paragraph("Matrix det, commutator [A,B], derivative D(p), triangular sum & primes.", st["tbl_cell"]),
+            Paragraph("Exact R^2=1.000 recovery of det(A)=ad-bc, [A,B], and n(n+1)/2; 1 rule rediscovered the first Sieve of Eratosthenes filter (odd & not div by 3, 0.88 AUROC).", st["tbl_cell"]),
+            Paragraph("3-way zero-marginal products (c3*x^2) and full primality remain genuine walls.", st["tbl_cell"]),
         ],
     ]
-    t1 = Table(tour_rows, colWidths=[0.95 * inch, 1.65 * inch, 2.22 * inch, W - 4.82 * inch])
+    t1 = Table(tour_rows, colWidths=[0.95 * inch, 1.48 * inch, 2.52 * inch, W - 4.95 * inch])
     t1.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), TBL_HDR),
         ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, ROW_ALT]),
         ("BACKGROUND", (0, 1), (-1, 1), ROW_HI),
         ("LINEBELOW", (0, 0), (-1, -1), 0.4, LINE),
-        ("TOPPADDING", (0, 0), (-1, -1), 4.5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
-        ("LEFTPADDING", (0, 0), (-1, -1), 5),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), 3.3),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.3),
+        ("LEFTPADDING", (0, 0), (-1, -1), 4.5),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4.5),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
     ]))
     story.append(t1)
-    story.append(Spacer(1, 7))
+    story.append(Spacer(1, 5))
 
     story.append(_callout(
-        "FOUR REAL ENGINE BUGS CAUGHT BY BROAD TESTING -- AND NOW FIXED",
+        "SIX REAL ENGINE BUGS FIXED + THREE NEW UNIVERSAL CAPABILITIES (ALL LOGGED IN BUGS.md)",
         [
-            "<b>1. Yes/No Crash Fixed:</b> On yes/no tasks (like Go wins or Chess draws), the engine's linear estimates could drift slightly past 100% (e.g., 1.001) and crash. Adding a built-in probability model turned 3/4 crashes into clean wins (including 0.96 accuracy on Chess draws).",
-            "<b>2. Blind to Squares & Distances Fixed:</b> The engine already knew how to compute squares (x^2) and distances (|x - y|), but forgot to ever propose them! Wiring them in unlocked Galileo's falling-stone law (t^2), quantum magnets (2% -> 95%), and real Chess endgames (beating the neural net).",
-            "<b>3. Smooth Bends & Unit Sanity Fixed:</b> Adding gentle bent-line hinges (applied only *after* a straight line is already in place, so predictions never flat-line out of range) unlocked the galaxy gravity bend, while an optional physical-units guard stopped the AI from subtracting galaxy shape numbers from star brightness.",
-            "<b>4. Reversible Planner Unseen-World Fix:</b> The new Kantorovich-Novozhilov planner crashed if handed a brand-new unseen environment at test time; now it automatically routes new environments to the closest known rule and splits cleanly only if the data genuinely demand a new law.",
+            "<b>Bugs 1-4 (Core Engine & Planner):</b> Fixed the yes/no probability crash (0.96 on Chess draws), wired missing squares & distances (beating MLPs on Chess & SDSS), added marginality-safe hinges + physical-unit sanity checks, and fixed unseen-world routing in the Kantorovich-Novozhilov planner.",
+            "<b>Bugs 5-6 (New Primitives OOD Hardening):</b> Real NASA exoplanets exposed super-exponential exp(x^2) blow-ups in log-chart (fixed: 2150 -> 0.219 OOD), and Chess exposed a singular division pole on unseen files (fixed via pole-safe denominators: 175 -> 1.85 OOD).",
+            "<b>New Opt-In Primitives & Tabular Neural Pioneer:</b> Added a Jacobian-exact automatic Log Lens, depth-2 composition, continuous sin/cos waves, and a zero-torch-import Tabular Neural Pioneer (autograding residuals to propose radial/Chebyshev Chess geometry)—with <b>0 false alarms</b> across every noise control.",
         ],
         W,
-    ))
-    story.append(Spacer(1, 6))
-    story.append(Paragraph(
-        "<b>Net score after all fixes:</b> Across all 14 benchmarks, fixing these bugs produced <b>10 wins, 4 ties, and 0 regressions</b> "
-        "on standard test sets—and <b>10 wins out of 14</b> on harder out-of-distribution tests—while keeping false alarms on shuffled "
-        "noise strictly at zero.",
-        st["body"],
     ))
 
     # =========================================================================
@@ -500,10 +509,16 @@ def build_pdf(f1: Path, f2: Path) -> None:
         st["bullet"],
     ))
     story.append(Paragraph(
-        "<b>3. Dark Energy (1,473 Real Exploding Stars, Pantheon+):</b> People often think Occam's Razor would hate \"Dark Energy\" as "
-        "an invisible extra ingredient. In bits, the exact opposite happens: adding a single Cosmological Constant costs just <b>5 bits</b> "
-        "and erases <b>425 bits</b> of error across 10 billion years of cosmic expansion (an 80-to-1 win!). At the same time, Occam "
-        "<i>rejects</i> adding fancier evolving dark energy (-10 bits) on supernovae alone—it doesn't pay its rent without extra data.",
+        "<b>3. Dark Energy (1,473 Real Exploding Stars, Pantheon+):</b> Adding a single Cosmological Constant costs just <b>5 bits</b> "
+        "and erases <b>425 bits</b> of error across 10 billion years of cosmic expansion (80-to-1 win!), while Occam <i>rejects</i> fancier "
+        "evolving dark energy (-10 bits) on supernovae alone—it doesn't pay its rent without extra data.",
+        st["bullet"],
+    ))
+    story.append(Paragraph(
+        "<b>4. Can the Universe Come in Two Pieces (Quantum + Gravity)?</b> Far from black holes, Occam happily keeps quantum atoms and "
+        "classical orbits in <b>two separate pieces</b> (saving <b>1,760 bits</b>, KN clusters = 2). The moment bridge data arrive—1975 "
+        "COW neutron-gravity interferometry or Hawking black-hole radiation—SAN's Log Lens locks both constants into one law "
+        "(m^2 g A lam / hbar^2 and hbar c^3 / G M to 3 decimals) and penalizes dropping either constant by <b>+1,772 bits</b>!",
         st["bullet"],
     ))
 
@@ -526,54 +541,54 @@ def build_pdf(f1: Path, f2: Path) -> None:
     story.append(PageBreak())
     story.append(Paragraph("What Still Stumps the Machine — and Where to Go Next", st["h2"]))
     story.append(Paragraph(
-        "Equally valuable to the wins is a crisp map of what <i>still</i> breaks today's engine. Across all nine domains tested so far "
-        "(adding earlier DNA, music, image, and protein studies to these five), every remaining limitation falls into just three clear frontiers:",
+        "Equally valuable to the wins is a crisp map of what <i>still</i> breaks today's engine—and what messy real-world frontiers remain "
+        "untried across all twelve arenas tested so far:",
         st["body"],
     ))
     story.append(Paragraph(
-        "<b>1. Choosing the right \"lens\" automatically (logs & waves):</b> In raw units, inverse-square gravity (1/r^2), starlight "
-        "temperatures, and quantum wave interference (cosines) are awkward for polynomials. Adding an automatic \"lens picker\" that tries "
-        "log-scale and wave bases—and keeps them only when untouched test data improve—turned 1/r^2 gravity into a 13.6x win over neural nets.",
+        "<b>1. Replace/prune moves & deeper composition:</b> Forward-only search locked into h^2 on weak-field Ising before seeing strong "
+        "fields, and the double pendulum's depth-3 rational denominator exceeded depth-2 composition. Adding a simple MDL <i>swap/prune</i> "
+        "move (e.g., trading h^2 for sqrt(J^2 + h^2)) will close both gaps cleanly.",
         st["bullet"],
     ))
     story.append(Paragraph(
-        "<b>2. Seeing the forest, not just one tree (diffuse patterns):</b> On a 5x5 Go board, no single square decides who wins—the "
-        "signal is spread lightly across all 25 squares. Greedy one-rule-at-a-time search stops too early, whereas the new Reversible Planner "
-        "and symmetry-aware pooling over board rings can gather diffuse patterns together.",
+        "<b>2. Unbounded chains & graph walks (Go snakes & drug scaffolds):</b> Counting breathing spaces on a 4-stone Go chain broke "
+        "<i>both</i> SAN and a 2D CNN, and 11 bulk descriptors missed FDA clinical trial toxicity. Solving molecules, circuits, and Go chains "
+        "requires a local \"walk to neighboring nodes\" graph primitive.",
         st["bullet"],
     ))
     story.append(Paragraph(
-        "<b>3. Unbounded chains & lookahead (long Go snakes & deep Chess):</b> Counting breathing spaces on a 4-stone Go chain after "
-        "training only on 1-to-3-stone chains broke <i>both</i> SAN and a 40,000-parameter image CNN. Solving arbitrary chain lengths "
-        "requires teaching SAN simple repeating loop rules (\"keep walking to neighboring same-color stones until you stop\").",
+        "<b>3. Implicit laws beat transcendental swamps:</b> Solving the SIR epidemic size explicitly forced a messy Lambert W product-log "
+        "approximation, while switching to implicit form collapsed it to 1 exact rule (-R0 * R_inf, 19x better OOD than a neural net).",
         st["bullet"],
     ))
     story.append(Paragraph(
-        "<b>4. Next great real-world tests:</b> Galaxy clusters & wide binary stars (the decisive tie-breakers for dark matter vs. modified "
-        "gravity at 10^-10 m/s^2), combined Supernovae + DESI galaxy maps for evolving dark energy, real chaotic double pendulums, and "
-        "a fast 30-second \"torture-test\" suite (outliers, Simpson's paradox, hidden 3-way switches) logged automatically to <b>BUGS.md</b>.",
+        "<b>4. Next untried real-world frontiers:</b> (a) <b>Financial markets</b> (say \"0 rules\" on unpredictable daily stock returns while "
+        "discovering real volatility clustering!), (b) <b>city traffic & power grids</b> (nested 24h/7d human clocks + holiday shocks), "
+        "(c) <b>real weather & USGS earthquakes</b> (Gutenberg-Richter power laws + climate drift), and (d) <b>clinical U-shaped risk & active "
+        "experiment design</b> (letting SAN choose what to measure next!).",
         st["bullet"],
     ))
 
     story.append(Spacer(1, 5))
     story.append(Paragraph("Standing on Shoulders (Prior Science)", st["h2"]))
     story.append(Paragraph(
-        "This is an empirical progress report, not a claim of theoretical novelty. Minimum Description Length and anytime statistical "
-        "testing build on Rissanen, Grunwald, Ville, and Kraft; symbolic law discovery builds on Schmidt & Lipson, SINDy, and AI Feynman; "
-        "the Red Plenty / reversible planning modules draw directly on Kantorovich, Novozhilov, and Dudkin-Ershov. Real telescope and game "
-        "catalogs come from SDSS DR17, the NASA Exoplanet Archive, the SPARC galaxy team (Lelli, McGaugh & Schombert 2016), the Pantheon+ "
-        "Supernova collaboration (Brout et al. 2022), and Bain & Muggleton's UCI Chess KRK tablebase.",
+        "This is an empirical progress report, not a claim of theoretical novelty. Minimum Description Length and anytime testing build on "
+        "Rissanen, Grunwald, Ville, and Kraft; symbolic law discovery builds on Schmidt & Lipson, SINDy, and AI Feynman; Red Plenty / "
+        "reversible planning draws on Kantorovich, Novozhilov, and Dudkin-Ershov. Real public data come from SDSS DR17, NASA Exoplanet "
+        "Archive, SPARC galaxies (Lelli et al. 2016), Pantheon+ SNe (Brout et al. 2022), UCI Chess KRK, MoleculeNet/RDKit (ESOL, BBBP, "
+        "ClinTox), and the World Bank Open Data API.",
         st["body"],
     ))
 
     story.append(Spacer(1, 5))
     story.append(Paragraph("The Conversation That Guided This Exploration", st["h2"]))
     p_tbl = Table([[Paragraph(
-        "\"try SAN on some small datasets, physics (measurements to learn newtonian physics), quantum mech, astronomy and some game type "
-        "datasets like chess and go? broadly, not deeply...\"  ->  \"OK, how about gravity from movement of planets and spinning of galaxies?\"  ->  "
-        "\"can it do Galileo, or will it side with Pope, and what is its MDL opinion on dark matter? and dark energy?\"  ->  "
-        "\"can you check the new version and rerun (is there a new version with the red plenty?). lets then bug fix\"  ->  "
-        "\"OK, fix those, rerun and give report of the new findings in .pdf. human readable one in the favored style, general scientist, not specialist. dilettante like me\"",
+        "\"try SAN on some small datasets, physics, quantum mech, astronomy, chess and go? broadly, not deeply...\"  ->  "
+        "\"how about gravity from movement of planets and spinning of galaxies?\"  ->  \"can it do Galileo, or will it side with Pope, and "
+        "what is its MDL opinion on dark matter? and dark energy?\"  ->  \"check the new version with red plenty, fix bugs, do we need new "
+        "primitives?\"  ->  \"generalise neural pioneer, try small molecules & approved drugs, economics, chaos (I once got lost in the product "
+        "log function myself), combining quantum mechanics with gravity, and treating math as a game\"",
         st["prompt"],
     )]], colWidths=[W])
     p_tbl.setStyle(TableStyle([
@@ -586,26 +601,26 @@ def build_pdf(f1: Path, f2: Path) -> None:
     ]))
     story.append(p_tbl)
 
-    story.append(Spacer(1, 8))
+    story.append(Spacer(1, 7))
     story.append(HRFlowable(width="100%", thickness=0.7, color=LINE))
     story.append(Spacer(1, 4))
 
     prov = Table([[
         Paragraph(
             "<b>Reproducibility & Verification</b><br/>"
-            "Branch: san-red-plenty-bugfix (off Red Plenty / KN release f08de11)<br/>"
-            "Tests: 90/90 passing + bit-for-bit legacy default invariance verified<br/>"
-            "Compute: Desktop RTX 3060 + i9 (~5 min total) | Paid API spend: $0.00",
+            "Branch: san-primitives-lens-compose (off san-red-plenty-bugfix)<br/>"
+            "Tests: 95/95 passing + bit-for-bit legacy default invariance verified<br/>"
+            "Compute: Desktop RTX 3060 + i9 (~8 min total) | Paid API spend: $0.00",
             st["foot"],
         ),
         Paragraph(
             "<b>Public Catalogs (SHA-256 prefix) & Companion Files</b><br/>"
-            "SDSS DR17: a07159193bce6b6f | NASA Exoplanets: c188655ec4367b4a<br/>"
-            "SPARC Galaxies: 9108994b12cc401b | Pantheon+ SNe: 1cb0fc379ef066af<br/>"
-            "UCI Chess KRK: 497b61d20d3d9e2c | Bug Ledger: BUGS.md",
+            "SDSS: a0715919 | NASA Exo: c188655e | SPARC: 9108994b | Pantheon+: 1cb0fc37<br/>"
+            "UCI Chess: 497b61d2 | ESOL: 8c06a76f | BBBP: d07a3848 | ClinTox: 7324a84a<br/>"
+            "World Bank Macro (2015-2022): 877e0557 | Bug Ledger: BUGS.md",
             st["foot"],
         ),
-    ]], colWidths=[W * 0.52, W * 0.48])
+    ]], colWidths=[W * 0.50, W * 0.50])
     prov.setStyle(TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LEFTPADDING", (0, 0), (-1, -1), 0),
