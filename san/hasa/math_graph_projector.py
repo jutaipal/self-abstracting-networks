@@ -273,6 +273,9 @@ class FiniteMathGraph:
             elif nd.op == "sign":
                 # Pole-3 (`Π`) discrete sign primitive (`+1` for `x >= 0`, `-1` for `x < 0`)
                 vals[nd.node_id] = np.where(vals[nd.inputs[0]] >= 0.0, 1.0, -1.0)
+            elif nd.op == "step":
+                # Context-gate Heaviside primitive (`1` for `x >= 0`, `0` for `x < 0` — e.g. open chromatin gate)
+                vals[nd.node_id] = np.where(vals[nd.inputs[0]] >= 0.0, 1.0, 0.0)
             else:
                 raise ValueError(f"Unknown GraphOpNode op: {nd.op!r}")
         return vals[self.root_id]
@@ -341,6 +344,8 @@ class FiniteMathGraph:
                 exprs[nd.node_id] = f"FixPt(y^2={rhs_s})"
             elif nd.op == "sign":
                 exprs[nd.node_id] = f"sgn({exprs[nd.inputs[0]]})"
+            elif nd.op == "step":
+                exprs[nd.node_id] = f"I({exprs[nd.inputs[0]]}>=0)"
         base_expr = exprs.get(self.root_id, "0")
         if self.kind == "crystal_plus_smooth_residual" and self.smooth_residual_leaf is not None:
             r2h = self.smooth_residual_leaf.holdout_resid_r2
@@ -596,6 +601,10 @@ class UniversalMathGraphProjector:
                                 nxt.append(layer[k])
                         layer = nxt
                     base_id = layer[0]
+                elif kind == "context_gate":
+                    # Context-gated interaction `x_i * I(x_j >= 0)` (fan-in <= 2: `mul(var_i, step(var_j))`)
+                    gate_id = _add_node("step", inputs=(_get_var(spec[2]),))
+                    base_id = _add_node("mul", inputs=(_get_var(spec[1]), gate_id))
                 else:
                     raise ValueError(f"Unknown term spec {spec!r}")
                 if rat.p == 1 and rat.q == 1:
@@ -1024,6 +1033,75 @@ class UniversalMathGraphProjector:
         g.two_part_mdl_bits = round(g.two_part_mdl_bits + 2.0, 2)  # Sparse Kraft Pole-3 routing tax
         return g
 
+    def _fit_context_gate_tier(
+        self,
+        X: np.ndarray,
+        y: np.ndarray,
+        target_er: float,
+        max_denom: int,
+    ) -> Optional[FiniteMathGraph]:
+        """Context-Gated Regulation (`L2d_context_gate`): discovers object-in-context terms
+        `x_i * I(x_j >= 0)` (e.g., TF activity gated by open chromatin/cofactor presence),
+        strictly Bonferroni holdout-verified with `fan-in <= 2`!"""
+        n, d = X.shape
+        if n < 24 or d < 2:
+            return None
+        rng = np.random.default_rng(4242 + n * 13 + d * 7)
+        perm = rng.permutation(n)
+        n_va = max(8, n // 4)
+        idx_va = perm[:n_va]
+        idx_tr = perm[n_va:]
+
+        var_pool = list(range(d)) if d <= 8 else list(np.argsort(-np.var(X, axis=0))[:8])
+        pairs = [(i, j) for i in var_pool for j in var_pool if i != j]
+        if not pairs:
+            return None
+
+        y_tr = y[idx_tr]
+        y_va = y[idx_va]
+        var_va = float(np.mean((y_va - float(np.mean(y_va))) ** 2)) + 1e-12
+        y_tr_c = y_tr - float(np.mean(y_tr))
+        y_tr_norm = float(np.linalg.norm(y_tr_c))
+        if y_tr_norm < 1e-12:
+            return None
+
+        best_pair: Optional[Tuple[int, int]] = None
+        best_corr = -1.0
+        for i, j in pairs:
+            col = X[idx_tr, i] * (X[idx_tr, j] >= 0.0).astype(np.float64)
+            col_c = col - float(np.mean(col))
+            cn = float(np.linalg.norm(col_c))
+            if cn < 1e-12:
+                continue
+            cval = abs(float(np.dot(col_c, y_tr_c))) / (cn * y_tr_norm)
+            if cval > best_corr:
+                best_corr = cval
+                best_pair = (i, j)
+        if best_pair is None:
+            return None
+
+        i_b, j_b = best_pair
+        col_tr = X[idx_tr, i_b] * (X[idx_tr, j_b] >= 0.0).astype(np.float64)
+        col_va = X[idx_va, i_b] * (X[idx_va, j_b] >= 0.0).astype(np.float64)
+        A_tr = np.column_stack([np.ones(len(idx_tr), dtype=np.float64), col_tr])
+        w_tr, _, _, _ = np.linalg.lstsq(A_tr, y_tr, rcond=None)
+        mse_va = float(np.mean((y_va - (w_tr[0] + w_tr[1] * col_va)) ** 2))
+        holdout_r2 = 1.0 - mse_va / var_va
+        bonf_floor = min(0.65, max(0.25, 2.0 * math.log(max(2.0 * len(pairs), 2.0)) / float(n_va)))
+        if holdout_r2 < bonf_floor:
+            return None
+
+        col_f = X[:, i_b] * (X[:, j_b] >= 0.0).astype(np.float64)
+        A_f = np.column_stack([np.ones(n, dtype=np.float64), col_f])
+        w_f, _, _, _ = np.linalg.lstsq(A_f, y, rcond=None)
+        terms: List[Tuple[Tuple[Any, ...], FiniteRational]] = [
+            (("const",), stern_brocot_snap(float(w_f[0]), max_denom=max_denom)),
+            (("context_gate", i_b, j_b), stern_brocot_snap(float(w_f[1]), max_denom=max_denom)),
+        ]
+        g = self._compile_sparse_terms_to_dag(terms, d, "L2d_context_gate", target_er, X, y)
+        g.two_part_mdl_bits = round(g.two_part_mdl_bits + 2.0, 2)
+        return g
+
     def project_portfolio(
         self,
         math_fn: Callable[[np.ndarray], np.ndarray],
@@ -1275,7 +1353,7 @@ class UniversalMathGraphProjector:
                 best_crystal_mdl = m_c
                 best_crystal = gc
 
-        # Pole-3 Global Parity candidate (pure OR on top of best crystal)
+        # Pole-3 Global Parity & Context-Gated Switch candidates
         g_par_raw = self._fit_global_parity_switch_tier(X_tr, y_tr, 0.0, max_denom, crystal_backbone=None)
         if g_par_raw is not None:
             candidates.append(g_par_raw)
@@ -1283,6 +1361,9 @@ class UniversalMathGraphProjector:
             g_par_res = self._fit_global_parity_switch_tier(X_tr, y_tr, 0.0, max_denom, crystal_backbone=best_crystal)
             if g_par_res is not None:
                 candidates.append(g_par_res)
+        g_cg = self._fit_context_gate_tier(X_tr, y_tr, 0.0, max_denom)
+        if g_cg is not None:
+            candidates.append(g_cg)
 
         # Pole-2 Orthogonal Smooth Residual candidate on top of best crystal
         if self.enable_smooth_residual and best_crystal is not None:

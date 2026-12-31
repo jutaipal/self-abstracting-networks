@@ -304,3 +304,22 @@ def test_project_portfolio_directly_feeds_frame_consolidator():
     rep3 = cons.consolidate([p_crys, p_fluid, p_pi], er_max=0.50)
     assert rep3.n_frames_required == 3
     assert rep3.odd_cycle_certificate is not None and len(rep3.odd_cycle_certificate) == 3
+
+
+def test_context_gated_regulation_chromatin_switch():
+    """Object-in-context law (`y = 2*x0 * I(x1 >= 0) + noise` — e.g. TF activation gated by
+    open chromatin): cleanly recovered by `L2d_context_gate` under Holdout MDL with exact far-OOD!"""
+    rng = np.random.default_rng(2036)
+    X = rng.uniform(-2.0, 2.0, size=(200, 4))
+    y = 2.0 * X[:, 0] * (X[:, 1] >= 0.0).astype(np.float64) + rng.normal(0.0, 0.12, size=(200,))
+    proj = UniversalMathGraphProjector(max_terms=5)
+    res = proj.fit_empirical(X, y)
+    assert res.selected_tier == "L2d_context_gate"
+    assert res.graph.max_graph_degree_ok()
+    assert res.holdout_r2 > 0.96
+    assert "I(x1>=0)" in res.math_expression
+    # Far-OOD test (10x outside training box): exact context-gated extrapolation!
+    X_ood = rng.uniform(-15.0, 15.0, size=(40, 4))
+    y_ood_true = 2.0 * X_ood[:, 0] * (X_ood[:, 1] >= 0.0).astype(np.float64)
+    ood_r2 = 1.0 - float(np.mean((res.graph.eval_batch(X_ood) - y_ood_true) ** 2)) / float(np.var(y_ood_true))
+    assert ood_r2 > 0.995
