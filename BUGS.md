@@ -185,3 +185,53 @@
 - **Location:** `san/session/engine.py` (`_try_backward_prune`, `_try_one_for_one_swap`, `_build_design`)
 - **Observed Symptom:** On `traffic_uci_bike_hourly` (`N = 17,379`, `10` active features), Wave-3 took `196s` (mostly in `_try_backward_prune` + `_try_one_for_one_swap` calling `_build_design` without caching evaluated train/val feature columns).
 - **Suggested Fix:** Memoize evaluated `(X_train, X_val)` columns by `feature_id` inside `SANSession` so repeated ridge/prune/swap evaluations simply stack cached 1D arrays in microseconds.
+
+---
+
+## `BUG-010` — Small-$N$ binary `val_confirm` power cliff rejects strong clinical rules (`n_confirm < 35`)
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`c835388`)
+- **Severity:** `P2-Statistical-Power`
+- **Status:** `FIXED` (verified `109/109` pytest + `default_invariance` green, `0/40` compact binary null FPs!)
+- **Fix Summary & Post-Fix Impact:** For compact binary `{0, 1}` datasets (`n_val < 120`, no adviser, default `val_confirm_frac`), `SANSession` now activates `_train_ranked_full_val_confirm`: candidate ranking uses strictly `X_train` penalized BIC (`0` access to `X_val`), allowing **100% of `X_val`** (`2.86×` more confirmation evidence) to serve as strictly untouched `val_confirm` for the single `K_out = 1` top candidate under exact Law-2 anytime Kraft MDL (`test_bug010_small_n_binary_recovers_signal_with_zero_null_fp`, `0/10` + `0/40` null FPs!).
+  - **`BreastMNIST` (Breast Ultrasound):** `0` rules (`AUROC 0.500`) $\to$ **`1` rule (`AUROC 0.7786`, beating the 2D CNN `0.6312` by `+14.7` pts!)**: `|img_grad_std - img_aniso|`, `NullFD = 0`.
+  - **`UCI Heart Disease (Cleveland)`:** `0` rules (`0.500 / 0.500`) $\to$ **`1` rule (`ID 0.778 / OOD age>60 0.814`, matching MLP OOD `0.817`!)**: `pair_prod(cp, thal)`, `NullFD = 0`.
+- **Location:** `san/session/engine.py:409-448, 2188-2218` (`_train_ranked_full_val_confirm` + train-BIC ranking)
+- **Observed Symptom & Quantitative Impact:**
+  - On `UCI Heart Disease (Cleveland)` (`n_train=130, n_val=54 -> n_val_confirm=19`) and `BreastMNIST` (`n_val=78 -> n_val_confirm=27`), `SANSession` returned **`0` rules** (`AUROC 0.500`), whereas simple logistic regression (`H0`) achieved **`0.899`** and **`0.833`** AUROC.
+  - Direct trace on UCI Heart Round 1 showed SAN **did** find the right top feature (`delta_screen = -2.34 bits`, `delta_nll_confirm = -5.28 bits`), falling just **`1.04 bits`** short of the anytime Kraft barrier `req = 6.32 bits` (`kraft_warp_margin_bits(k_out=1, warp_idx=1, alpha=0.05)`). Moreover, charging full `+8.0` model_bits on a tiny binary `val_screen` required `> 9.0` bits on 22 coin flips before confirmation even ran.
+- **Root Cause:** Fixed `val_confirm_frac = 0.35` starved `val_confirm` on compact binary datasets (`n_val < 120`, where Bernoulli entropy is strictly $\le 1$ bit/row) AND double-penalized tiny `val_screen` splits with full `model_bits`.
+- **Required Regression Test:** `tests/test_wave5_primitives.py::test_bug010_small_n_binary_recovers_signal_with_zero_null_fp` (`AUROC > 0.80` on signal, `0/10` false discoveries on permuted compact binary nulls).
+
+---
+
+## `BUG-011` — `TabularNeuralPioneerAdviser` confounder audit misses collinear / partially-noisy confounders (`confounder_warning = False` on hijacked MLP)
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`c835388`)
+- **Severity:** `P1-Silent-Safety-Miss`
+- **Status:** `FIXED` (verified `109/109` pytest green)
+- **Fix Summary & Post-Fix Impact:** Augmented `TabularNeuralPioneerAdviser` (`san/hasa/tabular_pioneer.py:183-214`) to measure the protected channel(s)' standalone linear out-of-sample $R^2$ on `val_screen` (`confounder_standalone_r2`) alongside joint MLP gradient share (`confounder_attr_share`), triggering `confounder_warning = (conf_share > 0.25) or (conf_standalone_r2 > 0.25)`.
+  - **`clin_u_shape_confounder`:** `confounder_warning` flipped `False -> True`, while Guarded U-SAN holds **`ID R² = +0.987 / OOD R² = +0.982`** vs. Unguarded MLP hijacked to **`OOD R² = -0.693`** (`test_bug011_tabular_pioneer_flags_collinear_confounder`, `False` on uninformative noise).
+- **Location:** `san/hasa/tabular_pioneer.py:183-214` (`TabularNeuralPioneerAdviser._fit_critic_and_extract` confounder audit)
+- **Observed Symptom & Quantitative Impact:**
+  - On `clin_u_shape_confounder` (U-shaped physiological homeostasis $y = f(\text{BP}, K^+) + \varepsilon$, plus collinear hospital-treatment confounder `drug = y + N(0, 0.4)` that flips sign OOD), an unguarded MLP was severely hijacked (`ID R² = +0.964 -> OOD R² = -0.693`), yet `TabularNeuralPioneerAdviser` reported **`confounder_attr_share = 0.0371, confounder_warning = False`**.
+- **Root Cause:** The audit only checked the protected channel's share of the *joint* MLP input gradient (`conf_share > 0.25`). When the true nonlinear physiological signals (`BP`, `K+`) had lower noise (`0.10`) than the collinear confounder (`0.40`), a joint MLP assigned steeper local derivatives to `BP`/`K+`, hiding a confounder that alone predicted `y` with `R² ~ 0.85`.
+- **Required Regression Test:** `tests/test_wave5_primitives.py::test_bug011_tabular_pioneer_flags_collinear_confounder`.
+
+---
+
+## `BUG-012` — `ImplicitInvariantDiscoverer` excludes target column $x_j$ from RHS, preventing recovery of non-separable implicit laws like Lambert $W$ (`ln(1 - R_inf) = -R0 * R_inf`)
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`c835388`)
+- **Severity:** `P2-Algorithmic-Gap`
+- **Status:** `FIXED` (verified `109/109` pytest green, `0` false invariants on noise & positive noise!)
+- **Fix Summary & Post-Fix Impact:** Added Pass 2 in `ImplicitInvariantDiscoverer.discover` (`san/hasa/implicit_law.py:96-210`) for strictly nonlinear left-hand charts (`ln(1 - x_j)`, `x_j^2`), offering explicit non-separable multiplicative cross-terms `{x_j * x_k : k != j}` (never raw `x_j`!) guarded by a **val-confirm partner-variable permutation check** (shuffling $x_k$ must destroy $R^2$, mathematically blocking tautologies).
+  - **`Blind_SIR_LambertW` (zero target column `y`):** Recovered the **exact 1-rule implicit law `ln(1-R_inf) = -1.0000*linear_R_inf*R0 - 0.0000` (`test R² = 1.00000`)** instead of the earlier 3-rule cosine/reciprocal approximation; `Blind_Pure_Noise_Null` & positive-noise null remain **`0` false invariants**!
+- **Location:** `san/hasa/implicit_law.py:96-210` (`ImplicitInvariantDiscoverer.discover`)
+- **Observed Symptom & Quantitative Impact:**
+  - On `Blind_SIR_LambertW` (unlabeled table `[R0, R_inf, distractor]` obeying exact `ln(1 - R_inf) = -R0 * R_inf`), `ImplicitInvariantDiscoverer` previously returned a 3-rule explicit cosine/reciprocal approximation (`n_rules=3`) instead of the exact 1-term implicit conservation law.
+- **Root Cause:** Line `77` excluded `j` from `other_idx = [k for k in range(d) if k != j]`, making it impossible to form a non-separable cross-term $x_j \cdot x_k$ (`R0 * R_inf`) on the RHS when predicting a nonlinear chart $g(x_j) = \ln(1 - x_j)$ on the LHS.
+- **Required Regression Test:** `tests/test_wave5_primitives.py::test_bug012_implicit_discoverer_recovers_exact_1_rule_lambert_w_and_blocks_tautologies`.

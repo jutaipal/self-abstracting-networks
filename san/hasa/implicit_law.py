@@ -94,36 +94,70 @@ class ImplicitInvariantDiscoverer:
                 charts.append((f"ln(1-{names[j]})", np.log(1.0 - col_tr), np.log(1.0 - col_va), te_v))
 
             best_for_j: Optional[DiscoveredInvariant] = None
-            for expr_nm, ytr_j, yva_j, yte_j in charts:
+
+            def _eval_and_record(
+                expr_nm: str,
+                ytr_j: np.ndarray,
+                yva_j: np.ndarray,
+                yte_j: Optional[np.ndarray],
+                Xtr_rhs: np.ndarray,
+                Xva_rhs: np.ndarray,
+                Xte_rhs: Optional[np.ndarray],
+                rhs_names: List[str],
+                rhs_units: Optional[List[Optional[str]]],
+                *,
+                interaction_order: int,
+                rich_primitives: Any,
+                seed_off: int,
+                cross_src_cols: Optional[Dict[int, int]] = None,
+            ) -> None:
+                nonlocal best_for_j
                 sess = SANSession(
-                    Xtr[:, other_idx], ytr_j, Xva[:, other_idx], yva_j,
-                    feature_names=other_names,
-                    feature_units=other_units,
+                    Xtr_rhs, ytr_j, Xva_rhs, yva_j,
+                    feature_names=rhs_names,
+                    feature_units=rhs_units,
                     strategy={
-                        "interaction_order": 2,
-                        "rich_primitives": self.rich_primitives,
+                        "interaction_order": interaction_order,
+                        "rich_primitives": rich_primitives,
                         "enable_prune_replace": True,
                         "max_candidates": 32,
                     },
                     budget=SessionBudget(max_rounds=self.max_rounds),
-                    seed=self.seed + j * 13,
+                    seed=self.seed + seed_off,
                 )
                 sess.run(max_rounds=self.max_rounds)
                 if not sess.active_features:
-                    continue
+                    return
                 cf_idx = sess._val_confirm_idx
-                cf_m = sess.evaluate_test(Xva[cf_idx][:, other_idx], yva_j[cf_idx])
+                cf_m = sess.evaluate_test(Xva_rhs[cf_idx], yva_j[cf_idx])
                 cf_r2 = float(cf_m["r2"])
                 if cf_r2 < self.min_confirm_r2:
-                    continue
+                    return
+                # Anti-tautology permutation guard for non-separable cross-terms `x_j * x_k`:
+                # Shuffling the partner variable `x_k` on `val_confirm` MUST destroy R^2!
+                if cross_src_cols:
+                    used_cross = [
+                        (loc_idx, orig_k)
+                        for loc_idx, orig_k in cross_src_cols.items()
+                        if any(loc_idx in sp.indices for sp in sess.active_features)
+                    ]
+                    if used_cross:
+                        rng_perm = np.random.default_rng(self.seed + 7919 + seed_off)
+                        Xva_shuf = Xva_rhs[cf_idx].copy()
+                        perm_cf = rng_perm.permutation(len(cf_idx))
+                        for loc_idx, orig_k in used_cross:
+                            Xva_shuf[:, loc_idx] = Xva[cf_idx, j] * Xva[cf_idx[perm_cf], orig_k]
+                        shuf_r2 = float(sess.evaluate_test(Xva_shuf, yva_j[cf_idx])["r2"])
+                        if shuf_r2 > 0.70 or (cf_r2 - shuf_r2) < 0.25:
+                            return
                 te_r2 = None
-                if Xte is not None and yte_j is not None:
-                    te_r2 = float(sess.evaluate_test(Xte[:, other_idx], yte_j)["r2"])
+                if Xte_rhs is not None and yte_j is not None:
+                    te_r2 = float(sess.evaluate_test(Xte_rhs, yte_j)["r2"])
                 inv_ratio = float(math.sqrt(max(0.0, 1.0 - cf_r2)))
 
                 def _fmt(sp, w):
                     nm = sp.feature_id
-                    for idx_loc, onm in enumerate(other_names):
+                    for idx_loc, onm in enumerate(rhs_names):
                         nm = nm.replace(f"_{idx_loc}_", f"_{onm}_")
                         if nm.endswith(f"_{idx_loc}"):
                             nm = nm[: -(len(str(idx_loc)) + 1)] + f"_{onm}"
@@ -144,8 +178,52 @@ class ImplicitInvariantDiscoverer:
                     n_rules=len(r_list),
                     equation_str=eq,
                 )
-                if best_for_j is None or (cand.val_confirm_r2 - 0.002 * cand.n_rules) > (best_for_j.val_confirm_r2 - 0.002 * best_for_j.n_rules):
+                if best_for_j is None or (cand.val_confirm_r2 - 0.005 * cand.n_rules) > (best_for_j.val_confirm_r2 - 0.005 * best_for_j.n_rules):
                     best_for_j = cand
+
+            for c_idx, (expr_nm, ytr_j, yva_j, yte_j) in enumerate(charts):
+                # Pass 1: Separable conservation law `g(x_j) = f(X_{-j})`
+                _eval_and_record(
+                    expr_nm, ytr_j, yva_j, yte_j,
+                    Xtr[:, other_idx], Xva[:, other_idx],
+                    None if Xte is None else Xte[:, other_idx],
+                    other_names, other_units,
+                    interaction_order=2,
+                    rich_primitives=self.rich_primitives,
+                    seed_off=j * 13 + c_idx,
+                )
+                # Pass 2 (BUG-012 fix): Non-separable implicit cross-terms `{x_j * x_k : k != j}`
+                # ONLY for strictly nonlinear charts `g(x_j)` (`ln(1 - x_j)`, `x_j^2`), never raw `x_j`,
+                # and strictly verified by the partner-variable shuffle test above!
+                if expr_nm != names[j]:
+                    cross_cols_tr, cross_cols_va, cross_cols_te = [], [], []
+                    cross_names: List[str] = []
+                    cross_src_cols: Dict[int, int] = {}
+                    for k in other_idx:
+                        xk_tr = Xtr[:, k]
+                        if float(np.std(xk_tr)) <= 0.15 * max(abs(float(np.mean(xk_tr))), 1e-6):
+                            continue
+                        loc_pos = len(other_idx) + len(cross_cols_tr)
+                        cross_src_cols[loc_pos] = k
+                        cross_cols_tr.append(col_tr * xk_tr)
+                        cross_cols_va.append(col_va * Xva[:, k])
+                        if Xte is not None:
+                            cross_cols_te.append(Xte[:, j] * Xte[:, k])
+                        cross_names.append(f"{names[j]}*{names[k]}")
+                    if cross_cols_tr:
+                        Xtr_ns = np.column_stack([Xtr[:, other_idx]] + cross_cols_tr)
+                        Xva_ns = np.column_stack([Xva[:, other_idx]] + cross_cols_va)
+                        Xte_ns = None if Xte is None else np.column_stack([Xte[:, other_idx]] + cross_cols_te)
+                        ns_units = None if other_units is None else other_units + [None] * len(cross_names)
+                        _eval_and_record(
+                            expr_nm, ytr_j, yva_j, yte_j,
+                            Xtr_ns, Xva_ns, Xte_ns,
+                            other_names + cross_names, ns_units,
+                            interaction_order=1,
+                            rich_primitives=False,
+                            seed_off=j * 13 + c_idx + 503,
+                            cross_src_cols=cross_src_cols,
+                        )
             if best_for_j is not None:
                 found.append(best_for_j)
 

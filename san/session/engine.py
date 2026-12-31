@@ -387,7 +387,11 @@ class SANSession:
         self.prior = StructurePrior.from_spec(prior) or StructurePrior()
         self.budget = copy.deepcopy(budget) if budget is not None else SessionBudget()
         self.kraft_alpha = float(kraft_alpha)
-        self.val_confirm_frac = float(np.clip(val_confirm_frac, 0.0, 0.6))
+        self.val_confirm_frac = float(np.clip(val_confirm_frac, 0.0, 0.75))
+        _uniq_y = np.unique(np.concatenate([self.y_train, self.y_val]))
+        self._is_binary_target: bool = bool(
+            len(_uniq_y) == 2 and all(float(u) in (0.0, 1.0) for u in _uniq_y)
+        )
         self.feature_names: List[str] = (
             [str(nm) for nm in feature_names]
             if feature_names is not None
@@ -405,9 +409,23 @@ class SANSession:
         # Anti-adaptive-leakage validation split (supports group-disjoint splits via `val_groups`!):
         #   - val_screen  : candidate ranking, residual diagnostics & adviser ask/tell feedback
         #   - val_confirm : independent final acceptance gate (NEVER shown to advisers!)
+        # BUG-010 fix: compact binary `{0, 1}` datasets (`n_va < 120`, no adviser) have <= 1 bit/row
+        # max entropy, so splitting `X_val` starves confirmation (e.g., 19 rows on UCI Heart).
+        # Instead, rank candidates strictly on `X_train` penalized BIC (ZERO `X_val` peeking!)
+        # and confirm the single `K_out = 1` winner on 100% untouched `X_val` under exact Law-2 Kraft!
         n_va = len(self.y_val)
+        self._train_ranked_full_val_confirm: bool = bool(
+            self._is_binary_target
+            and n_va < 120
+            and self.adviser is None
+            and val_groups is None
+            and abs(self.val_confirm_frac - 0.35) < 1e-9
+        )
         perm_rng = np.random.default_rng(self.seed + 10_007)
-        if val_groups is not None and self.val_confirm_frac > 0.0:
+        if self._train_ranked_full_val_confirm:
+            self._val_confirm_idx = np.arange(n_va)
+            self._val_screen_idx = np.arange(n_va)
+        elif val_groups is not None and self.val_confirm_frac > 0.0:
             vg = np.asarray(list(val_groups))
             if len(vg) != n_va:
                 raise ValueError(f"val_groups length {len(vg)} != len(y_val) {n_va}")
@@ -497,10 +515,6 @@ class SANSession:
         self.revision_history: RevisionHistory = RevisionHistory()
         self._checkpoints: Dict[str, Dict[str, Any]] = {}
         self._rejected_ids: set = set()
-        _uniq_y = np.unique(np.concatenate([self.y_train, self.y_val]))
-        self._is_binary_target: bool = bool(
-            len(_uniq_y) == 2 and all(float(u) in (0.0, 1.0) for u in _uniq_y)
-        )
         if target_chart not in ("raw", "log"):
             raise ValueError(f"target_chart must be 'raw' or 'log', got {target_chart!r}")
         if target_chart == "log":
@@ -2177,14 +2191,31 @@ class SANSession:
             else 2.0
         )
 
-        # Screen candidates strictly on `val_screen` (NEVER peek at `val_confirm` during selection!)
+        # Screen candidates strictly without peeking at `val_confirm`!
+        # In compact-binary `_train_ranked_full_val_confirm` mode (BUG-010 fix), rank strictly
+        # on `X_train` penalized BIC (0 access to `X_val`!) so 100% of `X_val` serves as
+        # strictly untouched `val_confirm` for the single `K_out = 1` top candidate.
         screened: List[Tuple[float, FeatureSpec, Optional[Advice], Tuple[np.ndarray, float, float, np.ndarray], Dict[str, float]]] = []
-        for sp, adv in cand_pool:
-            trial_feats = list(self.active_features) + [sp]
-            fit_params = self._fit_ridge(trial_feats)
-            sp_splits = self._evaluate_mdl_splits(trial_feats, *fit_params)
-            delta_screen = sp_splits["val_screen_mdl_bits"] - cur_splits["val_screen_mdl_bits"]
-            screened.append((round(delta_screen, 9), sp, adv, fit_params, sp_splits))
+        if self._train_ranked_full_val_confirm:
+            A_tr0 = self._build_design(self.X_train, self.active_features)
+            p_tr0 = _sigmoid_clip(A_tr0 @ np.concatenate([self.weights_, np.array([self.bias_], dtype=np.float64)]))
+            tr_nll0 = _bernoulli_nll_bits(self.y_train, p_tr0)
+            bic_pen = 0.5 * math.log2(max(len(self.y_train), 2))
+            for sp, adv in cand_pool:
+                trial_feats = list(self.active_features) + [sp]
+                fit_params = self._fit_ridge(trial_feats)
+                A_tr = self._build_design(self.X_train, trial_feats)
+                p_tr = _sigmoid_clip(A_tr @ np.concatenate([fit_params[0], np.array([fit_params[1]], dtype=np.float64)]))
+                delta_screen = (_bernoulli_nll_bits(self.y_train, p_tr) - tr_nll0) + bic_pen + sp.struct_bits
+                sp_splits = self._evaluate_mdl_splits(trial_feats, *fit_params)
+                screened.append((round(delta_screen, 9), sp, adv, fit_params, sp_splits))
+        else:
+            for sp, adv in cand_pool:
+                trial_feats = list(self.active_features) + [sp]
+                fit_params = self._fit_ridge(trial_feats)
+                sp_splits = self._evaluate_mdl_splits(trial_feats, *fit_params)
+                delta_screen = sp_splits["val_screen_mdl_bits"] - cur_splits["val_screen_mdl_bits"]
+                screened.append((round(delta_screen, 9), sp, adv, fit_params, sp_splits))
         screened.sort(key=lambda t: t[0])
 
         accepted_ids: List[str] = []
