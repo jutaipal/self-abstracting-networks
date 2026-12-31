@@ -377,6 +377,25 @@ def test_merge_cross_modal_models_same_target_and_cross_modal_residual():
     assert rec_gigo.report_.gigo_fallback_to_primary is True
     assert np.allclose(rec_gigo.predict(X_test), full_dms_model(X_test))
 
+    # Strict F03 calibration-leak guard: even if primary has a large constant bias (+1.8),
+    # a pure-noise auxiliary MUST NOT clear the GIGO gate via the intercept alone!
+    def biased_dms_model(X):
+        return full_dms_model(X) + 1.8
+
+    rec_biased_gigo = merge_cross_modal_models(
+        {"dms_biased": biased_dms_model, "garbage_nmr": garbage_nmr_model},
+        X_stab, y_s2,
+        groups_stab=g_stab,
+        X_unlab_stab=X_unlab,
+        mode="cross_modal_residual",
+        primary_model_name="dms_biased",
+        enable_neural_stabilizer=True,
+        seed=405,
+    )
+    assert rec_biased_gigo.report_.gigo_fallback_to_primary is True
+    assert rec_biased_gigo.report_.used_neural_stabilizer is False
+    assert np.allclose(rec_biased_gigo.predict(X_test), biased_dms_model(X_test))
+
     # Verify direct 1-line conversion to ExternalEKIPillar for HASAOrchestrator!
     eki_pil = rec_m.to_eki_pillar("DMS_NMR_Reconciled_FullModel")
     assert eki_pil.name == "DMS_NMR_Reconciled_FullModel"

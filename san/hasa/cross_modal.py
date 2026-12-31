@@ -1237,9 +1237,20 @@ def merge_cross_modal_models(
         I_reg = np.eye(dz + 1, dtype=np.float64)
         I_reg[-1, -1] = 1e-6
 
+        # Strict OOF primary-only intercept baseline: prevents a global offset/bias in `primary`
+        # from masquerading as auxiliary-modality signal under an F03 pure-noise auxiliary!
+        oof_b0 = np.zeros(n, dtype=np.float64)
+        for tr_i, va_i in folds:
+            oof_b0[va_i] = float(np.mean(resid_s[tr_i]))
+        mse_raw_primary = float(np.mean(resid_s ** 2))
+        mse_b0_oof = float(np.mean((resid_s - oof_b0) ** 2))
+        # Auxiliary modality must strictly beat BOTH raw primary AND intercept-only OOF recalibration!
+        mse_baseline = min(mse_raw_primary, mse_b0_oof)
+        r2_baseline = float(1.0 - mse_baseline / var_y)
+
         best_alpha = 10.0
-        best_oof_mse = float(np.mean(resid_s ** 2))
-        best_oof_corr = np.zeros(n, dtype=np.float64)
+        best_oof_mse = mse_baseline
+        best_oof_corr = oof_b0.copy() if mse_b0_oof < mse_raw_primary else np.zeros(n, dtype=np.float64)
         for alpha in (0.5, 2.0, 10.0, 50.0, 200.0):
             oof_c = np.zeros(n, dtype=np.float64)
             for tr_i, va_i in folds:
@@ -1252,72 +1263,97 @@ def merge_cross_modal_models(
                 best_alpha = alpha
                 best_oof_corr = oof_c
 
-        r2_merged = float(1.0 - best_oof_mse / var_y)
-        r2_gain = r2_merged - r2_primary
+        r2_lin_inc_gain = float((mse_baseline - best_oof_mse) / var_y)
+        use_lin_bridge = r2_lin_inc_gain >= float(min_oof_gain_r2)
 
         # Optional capacity-collapsing, orthogonal-deflated, OOD-anchored Red Plenty Neural Stabilizer!
-        # Bounded tanh basis on Zs_std, orthogonally deflated against linear span [Zs_std, 1],
+        # Bounded tanh basis on Zs_std, orthogonally deflated strictly INSIDE each CV fold against
+        # linear span [Zs_std, 1] (zero linear double-counting and zero pre-fold leakage),
         # stabilized to 0 on unlabeled OOD Xu, and collapsed to exact 0 unless OOF MSE strictly improves!
         use_nl_stab = False
         W_nl_enc: Optional[np.ndarray] = None
         b_nl_enc: Optional[np.ndarray] = None
         P_defl_lin: Optional[np.ndarray] = None
         w_nl_res: Optional[np.ndarray] = None
-        oof_total_corr = best_oof_corr.copy()
-        final_oof_mse = best_oof_mse
+        oof_total_corr = best_oof_corr.copy() if use_lin_bridge else (
+            oof_b0.copy() if mse_b0_oof < mse_raw_primary else np.zeros(n, dtype=np.float64)
+        )
+        final_oof_mse = best_oof_mse if use_lin_bridge else mse_baseline
 
         if enable_neural_stabilizer and n >= 24 and neural_hidden_dim >= 4:
             rng_nl = np.random.default_rng(seed + 777)
             h_dim = int(neural_hidden_dim)
             W_e = rng_nl.normal(0.0, 0.9 / math.sqrt(max(dz, 1)), size=(dz, h_dim))
             b_e = rng_nl.uniform(-1.2, 1.2, size=(1, h_dim))
-            H_s = np.tanh(Zs_std @ W_e + b_e)
-            # Exact orthogonal deflation against linear span [Zs_std, 1] (zero linear double-counting!)
-            P_defl = np.linalg.lstsq(Zs_b, H_s, rcond=None)[0]
-            H_s_def = H_s - Zs_b @ P_defl
+            H_s_raw = np.tanh(Zs_std @ W_e + b_e)
 
-            H_nl_unlab = np.zeros((h_dim, h_dim), dtype=np.float64)
-            if Xu is not None and Z_blocks_u:
+            # Precompute unlabeled manifold weights once; project Hu inside each fold for strict hygiene
+            has_unlab_nl = (Xu is not None) and bool(Z_blocks_u)
+            if has_unlab_nl:
                 Z_u_nl = np.hstack(Z_blocks_u)
                 Zu_s_nl = (Z_u_nl - mu_z[None, :]) / sd_z[None, :]
                 Zu_b_nl = np.hstack([Zu_s_nl, np.ones((len(Zu_s_nl), 1))])
-                Hu_def = np.tanh(Zu_s_nl @ W_e + b_e) - Zu_b_nl @ P_defl
+                Hu_raw_nl = np.tanh(Zu_s_nl @ W_e + b_e)
                 m2_un = np.sum((Zu_s_nl @ inv_cov_z) * Zu_s_nl, axis=1)
                 wu_nl = np.minimum(3.0, 0.15 + np.maximum(0.0, m2_un / max(dz, 1) - 1.5))
-                H_nl_unlab = (float(unlabeled_stab_weight) * (n / max(len(Hu_def), 1))) * ((Hu_def.T * wu_nl[None, :]) @ Hu_def)
+                scale_unlab_nl = float(unlabeled_stab_weight) * (n / max(len(Hu_raw_nl), 1))
 
-            # Target strictly the remaining residual after linear bridge (or full resid_s if linear was weak!)
-            base_oof_lin = best_oof_corr if (r2_gain >= float(min_oof_gain_r2)) else np.zeros(n, dtype=np.float64)
+            # Target strictly the remaining residual after linear bridge (or after intercept baseline)
+            base_oof_lin = oof_total_corr.copy()
             r_after_lin = resid_s - base_oof_lin
-            best_nl_mse = float(np.mean(r_after_lin ** 2))
+            base_nl_mse = float(np.mean(r_after_lin ** 2))
+            best_nl_mse = base_nl_mse
             best_nl_alpha = 10.0
             best_nl_oof = np.zeros(n, dtype=np.float64)
             I_h = np.eye(h_dim, dtype=np.float64)
+
+            # Precompute strict in-fold orthogonal deflation matrices once across alpha grid
+            fold_nl_cache = []
+            for tr_i, va_i in folds:
+                P_f = np.linalg.lstsq(Zs_b[tr_i], H_s_raw[tr_i], rcond=None)[0]
+                H_tr_def = H_s_raw[tr_i] - Zs_b[tr_i] @ P_f
+                H_va_def = H_s_raw[va_i] - Zs_b[va_i] @ P_f
+                if has_unlab_nl:
+                    Hu_def_f = Hu_raw_nl - Zu_b_nl @ P_f
+                    H_nl_u_f = scale_unlab_nl * ((Hu_def_f.T * wu_nl[None, :]) @ Hu_def_f)
+                else:
+                    H_nl_u_f = np.zeros((h_dim, h_dim), dtype=np.float64)
+                fold_nl_cache.append((tr_i, va_i, H_tr_def, H_va_def, H_nl_u_f))
+
             for a_nl in (1.0, 5.0, 20.0, 80.0):
                 oof_n = np.zeros(n, dtype=np.float64)
-                for tr_i, va_i in folds:
-                    A_nl = H_s_def[tr_i].T @ H_s_def[tr_i] + a_nl * I_h + H_nl_unlab
-                    wn = np.linalg.solve(A_nl, H_s_def[tr_i].T @ r_after_lin[tr_i])
-                    oof_n[va_i] = H_s_def[va_i] @ wn
+                for tr_i, va_i, H_tr_def, H_va_def, H_nl_u_f in fold_nl_cache:
+                    A_nl = H_tr_def.T @ H_tr_def + a_nl * I_h + H_nl_u_f
+                    wn = np.linalg.solve(A_nl, H_tr_def.T @ r_after_lin[tr_i])
+                    oof_n[va_i] = H_va_def @ wn
                 mse_n = float(np.mean((r_after_lin - oof_n) ** 2))
                 if mse_n < best_nl_mse:
                     best_nl_mse = mse_n
                     best_nl_alpha = a_nl
                     best_nl_oof = oof_n
 
-            nl_gain_r2 = (float(np.mean(r_after_lin ** 2)) - best_nl_mse) / var_y
+            nl_gain_r2 = (base_nl_mse - best_nl_mse) / var_y
             if nl_gain_r2 >= max(0.02, float(min_oof_gain_r2)):
                 use_nl_stab = True
+                P_defl = np.linalg.lstsq(Zs_b, H_s_raw, rcond=None)[0]
+                H_s_def = H_s_raw - Zs_b @ P_defl
+                if has_unlab_nl:
+                    Hu_def = Hu_raw_nl - Zu_b_nl @ P_defl
+                    H_nl_unlab = scale_unlab_nl * ((Hu_def.T * wu_nl[None, :]) @ Hu_def)
+                else:
+                    H_nl_unlab = np.zeros((h_dim, h_dim), dtype=np.float64)
                 W_nl_enc, b_nl_enc, P_defl_lin = W_e, b_e, P_defl
                 w_nl_res = np.linalg.solve(H_s_def.T @ H_s_def + best_nl_alpha * I_h + H_nl_unlab, H_s_def.T @ r_after_lin)
                 oof_total_corr = base_oof_lin + best_nl_oof
                 final_oof_mse = float(np.mean((resid_s - oof_total_corr) ** 2))
 
         r2_merged = float(1.0 - final_oof_mse / var_y)
+        r2_inc_gain = float((mse_baseline - final_oof_mse) / var_y)
         r2_gain = r2_merged - r2_primary
 
-        if r2_gain < float(min_oof_gain_r2):
-            # Strict GIGO guard: auxiliary full model(s) did not improve OOF residual -> return exact primary model!
+        if (not use_lin_bridge and not use_nl_stab) or (r2_inc_gain < float(min_oof_gain_r2)):
+            # Strict GIGO guard: auxiliary full model(s) did not strictly improve OOF residual
+            # beyond primary (+ intercept-only baseline) -> return exact primary model!
             rep = ModelMergeReport(
                 mode=mode,
                 model_names=names,
@@ -1337,12 +1373,12 @@ def merge_cross_modal_models(
                 report=rep,
             )
 
-        use_lin_bridge = ((float(np.mean(resid_s ** 2)) - best_oof_mse) / var_y) >= float(min_oof_gain_r2)
-        w_res = (
-            np.linalg.solve(Zs_b.T @ Zs_b + best_alpha * I_reg + H_unlab, Zs_b.T @ resid_s)
-            if use_lin_bridge
-            else np.zeros(dz + 1, dtype=np.float64)
-        )
+        if use_lin_bridge:
+            w_res = np.linalg.solve(Zs_b.T @ Zs_b + best_alpha * I_reg + H_unlab, Zs_b.T @ resid_s)
+        else:
+            w_res = np.zeros(dz + 1, dtype=np.float64)
+            if mse_b0_oof < mse_raw_primary:
+                w_res[-1] = float(np.mean(resid_s))
         # Residual variance for Kantorovich OOD precision shrinkage of the injected correction
         v_sig_res = max(1e-6, float(np.var(resid_s) - final_oof_mse))
         v_err_res = max(1e-6, float(final_oof_mse))
