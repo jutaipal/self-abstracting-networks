@@ -559,11 +559,16 @@ def build_pdf(data: dict, fig1: Path, fig2: Path, fig3: Path) -> None:
     story.append(ntbl)
     story.append(Spacer(1, 7))
 
-    story.append(Paragraph("5. Verbatim Prompts & Formal Verification Provenance", h2_st))
+    story.append(Paragraph("5. Verbatim Prompts (All Prompts on This Branch — Unabbreviated) & Provenance", h2_st))
     p_box = Table([[Paragraph(
-        "<b>User Prompt (Noise &amp; Theory):</b> can you test with different types of noise, then go on with the theory<br/>"
-        "<b>User Prompt (Finite Representation &amp; Allowance):</b> do we need systematic representation error allowance also? "
-        "since the representations are not equivalent, or are they? I do not want infinites, like 0.333...",
+        "<b>Prompt 1:</b> can you debug the writer and reader with loops. from math to graph and back? play with it for a while, "
+        "changing models, say 2 hours, then fix if you find bugs. Identify parts that are lost and think if they are relevant, and how "
+        "the math relates to the initial math in that space. Is there a pattern, does it help the writer. it is bit like the Wolfram thing. "
+        "if a piece is missing, write that first. commit in the end, regardless of success (negatives are good also to record)<br/>"
+        "<b>Prompt 2:</b> please go on<br/>"
+        "<b>Prompt 3:</b> can you test with different types of noise, then go on with the theory<br/>"
+        "<b>Prompt 4:</b> do we need systematic representation error allowance also? since the representations are not equivalent, or are they? I do not want infinites, like 0.333...<br/>"
+        "<b>Prompt 5:</b> OK, record the prompts, do you do that always, verbatim? some prompts seem abbreviated in the records",
         box_st,
     )]], colWidths=[7.40 * inch])
     p_box.setStyle(TableStyle([
