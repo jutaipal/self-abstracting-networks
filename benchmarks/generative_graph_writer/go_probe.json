@@ -1,0 +1,144 @@
+{
+  "seed": 2026,
+  "programs": 120,
+  "exact_train": [
+    "same/2/0",
+    "same/2/0/scaled",
+    "same/closure/0",
+    "same/closure/0/scaled"
+  ],
+  "query_count": 30,
+  "worst_survivors": 1,
+  "forcing_input": "BBBB. then four empty rows, top left seed",
+  "predictions": {
+    "same/2/0": 3.0,
+    "same/2/0/scaled": 1.5,
+    "same/closure/0": 5.0,
+    "same/closure/0/scaled": 2.5
+  },
+  "label": 5,
+  "retained": [
+    "same/closure/0"
+  ],
+  "capped_control": [
+    "same/2/0"
+  ],
+  "metadata": {
+    "id_chain_sizes": {
+      "1": 1838,
+      "2": 932,
+      "3": 830
+    },
+    "ood_chain_sizes_min_max": [
+      4,
+      18
+    ],
+    "d4_deduplicated": true
+  },
+  "results": {
+    "train": {
+      "same/2/0": {
+        "n": 1800,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      },
+      "same/2/0/scaled": {
+        "n": 1800,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      },
+      "same/closure/0": {
+        "n": 1800,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      },
+      "same/closure/0/scaled": {
+        "n": 1800,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      }
+    },
+    "val": {
+      "same/2/0": {
+        "n": 900,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      },
+      "same/2/0/scaled": {
+        "n": 900,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      },
+      "same/closure/0": {
+        "n": 900,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      },
+      "same/closure/0/scaled": {
+        "n": 900,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      }
+    },
+    "test_id": {
+      "same/2/0": {
+        "n": 900,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      },
+      "same/2/0/scaled": {
+        "n": 900,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      },
+      "same/closure/0": {
+        "n": 900,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      },
+      "same/closure/0/scaled": {
+        "n": 900,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      }
+    },
+    "test_ood": {
+      "same/2/0": {
+        "n": 900,
+        "wrong": 420,
+        "rmse": 0.991071,
+        "bad_2": 115
+      },
+      "same/2/0/scaled": {
+        "n": 900,
+        "wrong": 420,
+        "rmse": 0.991071,
+        "bad_2": 115
+      },
+      "same/closure/0": {
+        "n": 900,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      },
+      "same/closure/0/scaled": {
+        "n": 900,
+        "wrong": 0,
+        "rmse": 0.0,
+        "bad_2": 0
+      }
+    }
+  }
+}
