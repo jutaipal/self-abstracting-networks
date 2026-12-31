@@ -37,6 +37,10 @@ from .pioneer_frontier import (
     is_shift_shadow,
     synthesize_symbolic_frontier_probes,
 )
+from .tabular_pioneer import (
+    TabularNeuralPioneerAdviser,
+    TabularPioneerAudit,
+)
 from .red_plenty import (
     RedPlentyMixResult,
     RedPlentyPriorMixerWorker,
@@ -102,6 +106,8 @@ __all__ = [
     "SymbolicASAWorker",
     "SymbolicCandidate",
     "SymmetryReformulatorWorker",
+    "TabularNeuralPioneerAdviser",
+    "TabularPioneerAudit",
     "Tier0Gatekeeper",
     "Tier1Directive",
     "VisionaryRedTeamWorker",
