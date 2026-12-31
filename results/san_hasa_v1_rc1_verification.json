@@ -1,0 +1,73 @@
+{
+  "version_banner": {
+    "hasa_version": "1.0.0-rc1",
+    "hasa_version_info": [
+      1,
+      0,
+      0
+    ],
+    "git_commit": "401ea09a"
+  },
+  "all_passed": true,
+  "wall_seconds": 0.6,
+  "checks": {
+    "1_import_hygiene": {
+      "passed": true,
+      "hasa_version": "1.0.0-rc1",
+      "public_exports": 127,
+      "heavy_modules_loaded": []
+    },
+    "2_physics_ood_corruption_stress": {
+      "passed": true,
+      "ood_r2": 0.9985,
+      "ood_mae": 0.1838,
+      "n_laws_discovered": 5,
+      "discovered_laws": [
+        "square_0",
+        "square_1",
+        "linear_2",
+        "linear_0",
+        "pair_and_1_5"
+      ]
+    },
+    "3_protein_state_potential_ltv_nuisance": {
+      "passed": true,
+      "champion_name": "ParallelEKI_ContrastRidge_c2",
+      "test_mae": 0.5754,
+      "test_r2": 0.9198,
+      "test_nll_bits": 1.5529,
+      "self_bias_max": 0.0,
+      "antisym_max": 0.0,
+      "nuisance_transfer_r2": 0.9995,
+      "collinearity_guard_triggered": true
+    },
+    "4_empirical_null_controls": {
+      "passed": true,
+      "regression_null_runs": 5,
+      "regression_false_discoveries": 0,
+      "binary_null_runs": 5,
+      "binary_false_discoveries": 0,
+      "total_observed_false_discoveries": 0,
+      "total_null_runs": 10
+    },
+    "5_four_trap_gigo_suite": {
+      "passed": true,
+      "shadow_anchored": true,
+      "traps_blocked": "4/4",
+      "trap_details": {
+        "trap1_random_noise": true,
+        "trap2_subgroup_poison": true,
+        "trap3_self_bias_memorizer": true,
+        "trap4_subtle_unclipped_cubic": true
+      },
+      "trap4_oos_amp": 11.0891,
+      "genuine_control_accepted": true,
+      "genuine_control_oos_amp": 2.0267
+    },
+    "6_waves_4_to_6_log_lens_multiclass": {
+      "passed": true,
+      "log_lens_ood_r2": 0.999983,
+      "multiclass_test_accuracy": 1.0
+    }
+  }
+}
