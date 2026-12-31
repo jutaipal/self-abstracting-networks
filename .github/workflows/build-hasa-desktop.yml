@@ -2,14 +2,24 @@ name: Build Standalone H-ASA Desktop (Windows & macOS)
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - hasa-v1-rc1
+      - main
+    paths:
+      - "san/**"
+      - "apps/hasa_desktop/**"
+      - "tests/test_hasa_desktop*.py"
+      - ".github/workflows/build-hasa-desktop.yml"
   push:
     branches:
       - hasa-v1-rc1
       - h-asa-recursive-director
+      - fix/hasa-desktop-security-packaging
     paths:
       - "san/**"
       - "apps/hasa_desktop/**"
-      - "tests/test_hasa_desktop_and_api_contracts.py"
+      - "tests/test_hasa_desktop*.py"
       - ".github/workflows/build-hasa-desktop.yml"
 
 jobs:
@@ -41,13 +51,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install numpy pywebview pyinstaller pytest
 
-      - name: Run zero-torch SAN API contract & desktop GUI tests
+      - name: Run zero-torch SAN API contract & desktop security/GUI tests
         env:
           OMP_NUM_THREADS: "4"
         run: |
-          python -m pytest -v tests/test_hasa_desktop_and_api_contracts.py tests/test_wave6_stress_fixes.py tests/test_reasoning_helper_adviser.py -k "not optuna_cpsat"
+          python -m pytest -v tests/test_hasa_desktop_and_api_contracts.py tests/test_hasa_desktop_security_packaging.py tests/test_wave6_stress_fixes.py tests/test_reasoning_helper_adviser.py -k "not optuna_cpsat"
 
-      - name: Build standalone H-ASA Desktop executable & run binary smoke test
+      - name: Build standalone H-ASA Desktop executable & run webview + smoke tests
         run: |
           python apps/hasa_desktop/build_desktop.py
 

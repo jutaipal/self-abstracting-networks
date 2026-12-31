@@ -231,6 +231,8 @@ class HASADesktopBackend:
         self.X_test: Optional[np.ndarray] = None
         self.y_test: Optional[np.ndarray] = None
         self.heavy_tail_info: Dict[str, Any] = {}
+        self.csv_warnings: List[str] = []
+        self.csv_columns: List[str] = []
 
         # Active model handles
         self.engine_mode: str = "san_session"  # "san_session" | "multiclass" | "hasa_orchestrator"
@@ -263,6 +265,8 @@ class HASADesktopBackend:
         dataset_name: str,
         task_type: str,
         seed: int = 42,
+        warnings: Optional[List[str]] = None,
+        csv_columns: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
         n = len(X)
         if n < 30:
@@ -283,6 +287,8 @@ class HASADesktopBackend:
         self.dataset_name = str(dataset_name)
         self.task_type = str(task_type)
         self.heavy_tail_info = detect_heavy_tails(np.nan_to_num(self.X_train, nan=0.0))
+        self.csv_warnings = list(warnings or [])
+        self.csv_columns = list(csv_columns) if csv_columns is not None else (list(feature_names) + [str(target_name)])
 
         # Reset active models
         self.session = None
@@ -308,6 +314,8 @@ class HASADesktopBackend:
             "n_test": int(len(self.X_test)) if self.X_test is not None else 0,
             "n_train_nans": n_nan,
             "heavy_tail": self.heavy_tail_info,
+            "warnings": self.csv_warnings,
+            "csv_columns": self.csv_columns,
         })
 
     def load_preset(self, preset_id: str, *, seed: int = 42) -> Dict[str, Any]:
@@ -370,36 +378,81 @@ class HASADesktopBackend:
         header = [c.strip() for c in rows[0]]
         if len(header) < 2:
             raise ValueError("CSV must have at least 1 feature column and 1 target column.")
-        t_idx = header.index(target_col) if (target_col and target_col in header) else (len(header) - 1)
+        if target_col is not None and str(target_col).strip() != "":
+            if target_col not in header:
+                raise ValueError(f"Requested target_col={target_col!r} not found in CSV header {header}")
+            t_idx = header.index(target_col)
+        else:
+            t_idx = len(header) - 1
         f_indices = [i for i in range(len(header)) if i != t_idx]
         f_names = [header[i] for i in f_indices]
         t_name = header[t_idx]
 
         X_rows: List[List[float]] = []
         y_raw: List[str] = []
+        dropped_malformed = 0
+        dropped_missing_target = 0
+        non_numeric_counts = [0] * len(f_indices)
+        missing_tokens = {"", "nan", "na", "null", "none"}
+
         for r in rows[1:]:
             if len(r) != len(header):
+                dropped_malformed += 1
+                continue
+            y_cell = r[t_idx].strip()
+            if y_cell.lower() in missing_tokens:
+                dropped_missing_target += 1
                 continue
             vals = []
-            for fi in f_indices:
+            for pos, fi in enumerate(f_indices):
                 cell = r[fi].strip()
-                if cell == "" or cell.lower() in ("nan", "na", "null", "none"):
+                if cell.lower() in missing_tokens:
                     vals.append(float("nan"))
                 else:
                     try:
                         vals.append(float(cell))
                     except ValueError:
+                        non_numeric_counts[pos] += 1
                         vals.append(float("nan"))
             X_rows.append(vals)
-            y_raw.append(r[t_idx].strip())
+            y_raw.append(y_cell)
+
+        if len(X_rows) < 30:
+            raise ValueError(
+                f"CSV has only {len(X_rows)} valid rows after dropping {dropped_malformed} malformed "
+                f"and {dropped_missing_target} missing-target rows (minimum 30 required)."
+            )
 
         X = np.asarray(X_rows, dtype=np.float64)
+        warnings_list: List[str] = []
+        if dropped_malformed > 0:
+            warnings_list.append(f"Dropped {dropped_malformed} malformed row(s) with mismatched column count.")
+        if dropped_missing_target > 0:
+            warnings_list.append(f"Dropped {dropped_missing_target} row(s) with missing target value.")
+        all_nan_cols = [f_names[i] for i in range(len(f_names)) if bool(np.all(np.isnan(X[:, i])))]
+        if all_nan_cols:
+            warnings_list.append(
+                f"Feature column(s) {all_nan_cols} contain only missing/non-numeric values (all NaN)."
+            )
+        partial_non_num = [
+            f_names[i]
+            for i, cnt in enumerate(non_numeric_counts)
+            if cnt > 0 and f_names[i] not in all_nan_cols
+        ]
+        if partial_non_num:
+            warnings_list.append(
+                f"Coerced non-numeric cell(s) to NaN in feature column(s): {partial_non_num}."
+            )
+
         # Auto-detect target type: binary {0,1}, multiclass strings/small ints, or continuous regression
         all_numeric = True
-        y_num = []
+        y_num: List[float] = []
         for s in y_raw:
             try:
-                y_num.append(float(s))
+                v = float(s)
+                if not math.isfinite(v):
+                    raise ValueError("non-finite")
+                y_num.append(v)
             except ValueError:
                 all_numeric = False
                 break
@@ -426,7 +479,15 @@ class HASADesktopBackend:
                 task_type = "regression"
 
         return self._split_and_store(
-            X, y, feature_names=f_names, target_name=t_name, dataset_name=dataset_name, task_type=task_type, seed=seed
+            X,
+            y,
+            feature_names=f_names,
+            target_name=t_name,
+            dataset_name=dataset_name,
+            task_type=task_type,
+            seed=seed,
+            warnings=warnings_list,
+            csv_columns=header,
         )
 
     def _build_adviser(self, cfg: Dict[str, Any]):
@@ -462,6 +523,7 @@ class HASADesktopBackend:
 
         seed = int(cfg.get("seed", 42))
         max_rounds = int(cfg.get("max_rounds", 10))
+        max_wall_seconds = float(np.clip(float(cfg.get("max_wall_seconds", 60.0)), 5.0, 3600.0))
         kraft_alpha = float(cfg.get("kraft_alpha", 0.05))
         strategy: Dict[str, Any] = {
             "interaction_order": int(cfg.get("interaction_order", 2)),
@@ -484,7 +546,7 @@ class HASADesktopBackend:
             self.multiclass_model = MulticlassSAN(
                 self.X_train, self.y_train, self.X_val, self.y_val,
                 strategy=strategy,
-                budget=SessionBudget(max_rounds=max_rounds, max_wall_seconds=30.0),
+                budget=SessionBudget(max_rounds=max_rounds, max_wall_seconds=max_wall_seconds),
                 feature_names=self.feature_names,
                 kraft_alpha=kraft_alpha,
                 seed=seed,
@@ -514,7 +576,7 @@ class HASADesktopBackend:
                 self.X_train, self.y_train, X_sc, y_sc,
                 adviser=self._build_adviser(cfg),
                 strategy=strategy,
-                budget=SessionBudget(max_rounds=max_rounds, max_wall_seconds=30.0),
+                budget=SessionBudget(max_rounds=max_rounds, max_wall_seconds=max_wall_seconds),
                 feature_names=self.feature_names,
                 kraft_alpha=kraft_alpha,
                 target_chart=target_chart,
@@ -555,7 +617,7 @@ class HASADesktopBackend:
                     self.X_train, self.y_train, self.X_val, self.y_val,
                     adviser=self._build_adviser(cfg),
                     strategy=strategy,
-                    budget=SessionBudget(max_rounds=max_rounds, max_wall_seconds=30.0),
+                    budget=SessionBudget(max_rounds=max_rounds, max_wall_seconds=max_wall_seconds),
                     feature_names=self.feature_names,
                     kraft_alpha=kraft_alpha,
                     target_chart=target_chart,
@@ -640,7 +702,7 @@ class HASADesktopBackend:
                 "test_metrics": test_m,
                 "hasa_report": self.last_hasa_report,
                 "svg_plot": svg,
-                "checkpoints": sorted(sess._checkpoints.keys()) if sess is not None else [],
+                "checkpoints": sess.list_checkpoints() if sess is not None else [],
                 "interventions": [iv.to_dict() for iv in sess.intervention_log[-10:]] if sess is not None else [],
             })
 
@@ -684,7 +746,7 @@ class HASADesktopBackend:
                 },
                 "cumulative_candidates_tested": sess.cumulative_candidates_tested,
                 "svg_plot": svg,
-                "checkpoints": sorted(sess._checkpoints.keys()),
+                "checkpoints": sess.list_checkpoints(),
                 "interventions": [iv.to_dict() for iv in sess.intervention_log[-10:]],
             })
 
@@ -743,7 +805,7 @@ class HASADesktopBackend:
         if self.session is None:
             raise RuntimeError("Checkpoints require an active SANSession.")
         cid = self.session.checkpoint(label or None)
-        return {"checkpoint_id": cid, "checkpoints": sorted(self.session._checkpoints.keys())}
+        return {"checkpoint_id": cid, "checkpoints": self.session.list_checkpoints()}
 
     def rollback_checkpoint(self, checkpoint_id: str) -> Dict[str, Any]:
         if self.session is None:

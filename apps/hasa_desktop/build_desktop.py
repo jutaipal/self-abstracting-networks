@@ -18,6 +18,14 @@ def _run(cmd: list[str]) -> None:
     subprocess.run(cmd, cwd=str(REPO_ROOT), check=True)
 
 
+def _zip_directory(src_dir: Path, zip_path: Path, root_name: str) -> None:
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for file_path in sorted(src_dir.rglob("*")):
+            if file_path.is_file():
+                rel = file_path.relative_to(src_dir)
+                zf.write(file_path, arcname=str(Path(root_name) / rel))
+
+
 def main() -> int:
     system = platform.system()
     arch = platform.machine().lower()
@@ -32,13 +40,20 @@ def main() -> int:
     ])
 
     if system == "Windows":
-        exe_path = DIST_DIR / "HASA-Desktop.exe"
+        onedir_dir = DIST_DIR / "HASA-Desktop"
+        onedir_exe = onedir_dir / "HASA-Desktop.exe"
+        onefile_exe = DIST_DIR / "HASA-Desktop.exe"
+        exe_path = onedir_exe if onedir_exe.is_file() else onefile_exe
         if not exe_path.is_file():
-            raise FileNotFoundError(f"Expected built executable at {exe_path}")
+            raise FileNotFoundError(f"Expected built executable at {onedir_exe} or {onefile_exe}")
+        _run([str(exe_path), "--check-webview"])
         _run([str(exe_path), "--smoke-test"])
         zip_path = DIST_DIR / f"HASA-Desktop-Windows-{arch}.zip"
-        with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-            zf.write(exe_path, arcname="HASA-Desktop.exe")
+        if onedir_exe.is_file():
+            _zip_directory(onedir_dir, zip_path, root_name="HASA-Desktop")
+        else:
+            with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                zf.write(exe_path, arcname="HASA-Desktop.exe")
         print(f"Built & verified Windows artifact: {zip_path} ({zip_path.stat().st_size / 1e6:.1f} MB)")
         return 0
 
@@ -47,6 +62,7 @@ def main() -> int:
         bin_path = app_path / "Contents" / "MacOS" / "HASA-Desktop"
         if not bin_path.is_file():
             raise FileNotFoundError(f"Expected macOS bundle binary at {bin_path}")
+        _run([str(bin_path), "--check-webview"])
         _run([str(bin_path), "--smoke-test"])
         dmg_path = DIST_DIR / f"HASA-Desktop-macOS-{arch}.dmg"
         if dmg_path.exists():
@@ -63,10 +79,12 @@ def main() -> int:
             shutil.make_archive(str(zip_path.with_suffix("")), "zip", str(DIST_DIR), "HASA-Desktop.app")
         return 0
 
-    # Linux native binary (for local testing)
-    bin_path = DIST_DIR / "HASA-Desktop"
+    # Linux native binary (onedir or onefile)
+    onedir_bin = DIST_DIR / "HASA-Desktop" / "HASA-Desktop"
+    onefile_bin = DIST_DIR / "HASA-Desktop"
+    bin_path = onedir_bin if onedir_bin.is_file() else onefile_bin
     if not bin_path.is_file():
-        raise FileNotFoundError(f"Expected Linux binary at {bin_path}")
+        raise FileNotFoundError(f"Expected Linux binary at {onedir_bin} or {onefile_bin}")
     _run([str(bin_path), "--smoke-test"])
     print(f"Built & verified Linux binary: {bin_path} ({bin_path.stat().st_size / 1e6:.1f} MB)")
     return 0

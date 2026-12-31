@@ -1,12 +1,14 @@
 """Local & External-Compute HTTP+JSON Server for H-ASA Desktop GUI (`apps/hasa_desktop/server.py`).
 
 Pure Python stdlib `ThreadingHTTPServer`:
-  - Default Desktop Mode: binds strictly to `127.0.0.1:<ephemeral>` with a per-launch
-    random `X-HASA-Token` CSRF guard. Supports switching seamlessly at runtime between
-    **Local Compute** (in-process) and an **External Compute Server** (via server-side
-    authenticated HTTP/HTTPS proxy, eliminating browser/WebView CORS issues).
-  - External Compute Server Mode (`--serve`): binds to a chosen host/port (e.g. a remote
-    Linux workstation, cloud VM, or SSH-tunneled HPC node) protected by `X-HASA-Token`.
+  - Default Desktop Mode (`headless_serve=False`): binds strictly to `127.0.0.1:<ephemeral>`
+    with a per-launch random `X-HASA-Token` CSRF guard (compared in constant time). Supports
+    switching seamlessly at runtime between **Local Compute** (in-process) and an **External
+    Compute Server** (via server-side authenticated HTTP/HTTPS proxy, eliminating CORS issues).
+  - External Compute Server Mode (`--serve`, `headless_serve=True`): binds to a chosen host/port
+    (e.g. a remote Linux workstation, cloud VM, or SSH-tunneled HPC node). Disables `GET /`
+    HTML serving completely so `X-HASA-Token` is NEVER leaked over the network, and requires
+    `X-HASA-Token` on EVERY `/api/*` endpoint (both `GET` and `POST`).
 """
 from __future__ import annotations
 
@@ -22,6 +24,8 @@ from typing import Any, Dict, Optional, Tuple
 
 from .backend import HASADesktopBackend
 
+DEFAULT_MAX_BODY_BYTES: int = 32 * 1024 * 1024  # 32 MiB upload/request cap
+
 
 def _resolve_ui_html_path() -> Path:
     """Resolve `ui.html` both in source checkouts and inside PyInstaller frozen bundles."""
@@ -36,6 +40,10 @@ def _resolve_ui_html_path() -> Path:
     return Path(__file__).resolve().parent / "ui.html"
 
 
+class _PayloadTooLargeError(ValueError):
+    """Raised when an HTTP request body exceeds `max_body_bytes`."""
+
+
 class HASADesktopServer:
     """HTTP+JSON server supporting both local desktop execution and external compute proxying."""
 
@@ -48,19 +56,31 @@ class HASADesktopServer:
         remote_url: Optional[str] = None,
         remote_token: Optional[str] = None,
         enable_cors: bool = False,
+        headless_serve: bool = False,
+        allow_shutdown: bool = False,
+        max_body_bytes: int = DEFAULT_MAX_BODY_BYTES,
     ) -> None:
         self.host = str(host)
         self.requested_port = int(port)
-        self.token = str(token) if token else secrets.token_hex(16)
+        self.token = str(token) if token else secrets.token_hex(24)
         self.enable_cors = bool(enable_cors)
+        self.headless_serve = bool(headless_serve)
+        self.allow_shutdown = bool(allow_shutdown) and (not self.headless_serve)
+        self.max_body_bytes = max(1024, int(max_body_bytes))
         self.backend = HASADesktopBackend()
         self.remote_url: Optional[str] = remote_url.rstrip("/") if remote_url else None
         self.remote_token: Optional[str] = str(remote_token) if remote_token else None
         self.remote_node_info: Optional[Dict[str, Any]] = None
         self._lock = threading.Lock()
+        self._shutdown_event = threading.Event()
         self._httpd: Optional[ThreadingHTTPServer] = None
         self._thread: Optional[threading.Thread] = None
-        self._ui_html = _resolve_ui_html_path().read_text(encoding="utf-8").replace("__HASA_TOKEN__", self.token)
+        # Never embed or cache the auth token in HTML when running as a headless compute server!
+        self._ui_html: Optional[str] = (
+            None
+            if self.headless_serve
+            else _resolve_ui_html_path().read_text(encoding="utf-8").replace("__HASA_TOKEN__", self.token)
+        )
 
     @property
     def url(self) -> str:
@@ -68,6 +88,15 @@ class HASADesktopServer:
             raise RuntimeError("Server not started")
         host, port = self._httpd.server_address[:2]
         return f"http://{host}:{port}/"
+
+    @property
+    def shutdown_requested(self) -> bool:
+        return self._shutdown_event.is_set()
+
+    def wait_for_shutdown(self, poll_interval: float = 0.25) -> None:
+        """Block until either `POST /api/shutdown` or `KeyboardInterrupt` fires."""
+        while not self._shutdown_event.is_set():
+            self._shutdown_event.wait(timeout=poll_interval)
 
     def _proxy_request(
         self,
@@ -77,7 +106,7 @@ class HASADesktopServer:
         *,
         target_url: Optional[str] = None,
         target_token: Optional[str] = None,
-        timeout: float = 120.0,
+        timeout: float = 180.0,
     ) -> Tuple[int, Dict[str, Any]]:
         base = (target_url or self.remote_url or "").rstrip("/")
         tok = target_token if target_token is not None else (self.remote_token or "")
@@ -118,6 +147,9 @@ class HASADesktopServer:
                 "compute_mode": "local",
                 "remote_url": None,
                 "active_compute_node": local_info["compute_node"],
+                "san_version": local_info["san_version"],
+                "hasa_version": local_info["hasa_version"],
+                "presets": local_info["presets"],
                 "message": "Switched to Local Compute.",
             }
         if mode_l != "remote":
@@ -157,7 +189,10 @@ class HASADesktopServer:
             def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
                 return  # silent loopback/compute server
 
-            def _add_cors(self) -> None:
+            def _add_security_headers(self) -> None:
+                self.send_header("X-Content-Type-Options", "nosniff")
+                self.send_header("X-Frame-Options", "DENY")
+                self.send_header("Referrer-Policy", "no-referrer")
                 if server_ref.enable_cors:
                     self.send_header("Access-Control-Allow-Origin", "*")
                     self.send_header("Access-Control-Allow-Headers", "Content-Type, X-HASA-Token")
@@ -169,44 +204,82 @@ class HASADesktopServer:
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.send_header("Content-Length", str(len(body)))
                 self.send_header("Cache-Control", "no-store")
-                self._add_cors()
+                self._add_security_headers()
                 self.end_headers()
                 self.wfile.write(body)
 
             def _read_json(self) -> Dict[str, Any]:
-                n = int(self.headers.get("Content-Length", "0"))
+                cl_raw = self.headers.get("Content-Length", "0")
+                try:
+                    n = int(cl_raw)
+                except ValueError as exc:
+                    raise ValueError(f"Invalid Content-Length header: {cl_raw!r}") from exc
+                if n < 0:
+                    raise ValueError("Content-Length must be non-negative")
+                if n > server_ref.max_body_bytes:
+                    raise _PayloadTooLargeError(
+                        f"Request body ({n} bytes) exceeds limit of {server_ref.max_body_bytes} bytes"
+                    )
                 raw = self.rfile.read(n) if n > 0 else b"{}"
-                return json.loads(raw.decode("utf-8")) if raw else {}
+                if not raw:
+                    return {}
+                parsed = json.loads(raw.decode("utf-8"))
+                if not isinstance(parsed, dict):
+                    raise ValueError("JSON payload must be an object")
+                return parsed
 
             def _check_token(self) -> bool:
-                return self.headers.get("X-HASA-Token", "") == server_ref.token
+                supplied = self.headers.get("X-HASA-Token", "")
+                return secrets.compare_digest(supplied, server_ref.token)
 
             def do_OPTIONS(self) -> None:  # noqa: N802
                 self.send_response(204)
-                self._add_cors()
+                self._add_security_headers()
                 self.end_headers()
 
             def do_GET(self) -> None:  # noqa: N802
                 path = self.path.split("?", 1)[0]
                 if path in ("/", "/index.html"):
+                    if server_ref.headless_serve or server_ref._ui_html is None:
+                        self._send_json(
+                            403,
+                            {"error": "Web UI disabled in headless --serve compute mode; connect via H-ASA Desktop."},
+                        )
+                        return
                     body = server_ref._ui_html.encode("utf-8")
                     self.send_response(200)
                     self.send_header("Content-Type", "text/html; charset=utf-8")
                     self.send_header("Content-Length", str(len(body)))
                     self.send_header("Cache-Control", "no-store")
+                    self._add_security_headers()
                     self.end_headers()
                     self.wfile.write(body)
                     return
+
+                # In headless --serve mode, ALL API GET endpoints require X-HASA-Token!
+                if server_ref.headless_serve and not self._check_token():
+                    self._send_json(403, {"error": "Invalid or missing X-HASA-Token"})
+                    return
+
                 if path == "/api/info":
+                    if server_ref.remote_url:
+                        st_c, info = server_ref._proxy_request("GET", "/api/info", timeout=15.0)
+                        if st_c == 200:
+                            info["compute_mode"] = "remote"
+                            info["remote_url"] = server_ref.remote_url
+                            info["active_compute_node"] = info.get("compute_node") or server_ref.remote_node_info
+                            info["allow_shutdown"] = server_ref.allow_shutdown
+                        self._send_json(st_c, info)
+                        return
                     with server_ref._lock:
                         info = server_ref.backend.get_system_info()
-                        info["compute_mode"] = "remote" if server_ref.remote_url else "local"
-                        info["remote_url"] = server_ref.remote_url
-                        info["active_compute_node"] = (
-                            server_ref.remote_node_info if server_ref.remote_url else info["compute_node"]
-                        )
+                        info["compute_mode"] = "local"
+                        info["remote_url"] = None
+                        info["active_compute_node"] = info["compute_node"]
+                        info["allow_shutdown"] = server_ref.allow_shutdown
                         self._send_json(200, info)
                     return
+
                 if path == "/api/results":
                     if server_ref.remote_url:
                         st_c, r_body = server_ref._proxy_request("GET", "/api/results")
@@ -215,6 +288,7 @@ class HASADesktopServer:
                     with server_ref._lock:
                         self._send_json(200, server_ref.backend.get_results())
                     return
+
                 self._send_json(404, {"error": f"Unknown endpoint {path}"})
 
             def do_POST(self) -> None:  # noqa: N802
@@ -236,7 +310,17 @@ class HASADesktopServer:
                             "hasa_version": info["hasa_version"],
                         })
                         return
+                    if path == "/api/shutdown":
+                        if not server_ref.allow_shutdown:
+                            self._send_json(403, {"error": "Shutdown endpoint is disabled in this mode."})
+                            return
+                        self._send_json(200, {"ok": True, "message": "Shutting down H-ASA Desktop server."})
+                        server_ref._shutdown_event.set()
+                        return
                     if path == "/api/compute_target":
+                        if server_ref.headless_serve:
+                            self._send_json(403, {"error": "Cannot retarget compute on a headless --serve node."})
+                            return
                         st_c, res = server_ref.set_compute_target(
                             mode=str(data.get("mode", "local")),
                             remote_url=data.get("remote_url"),
@@ -283,6 +367,8 @@ class HASADesktopServer:
                             self._send_json(404, {"error": f"Unknown endpoint {path}"})
                             return
                     self._send_json(200, res)
+                except _PayloadTooLargeError as exc:
+                    self._send_json(413, {"error": str(exc)})
                 except Exception as exc:
                     self._send_json(400, {"error": f"{type(exc).__name__}: {exc}"})
 
@@ -292,6 +378,7 @@ class HASADesktopServer:
         return self.url
 
     def stop(self) -> None:
+        self._shutdown_event.set()
         if self._httpd is not None:
             self._httpd.shutdown()
             self._httpd.server_close()
