@@ -100,3 +100,14 @@
 - **Follow-up Commit:** `69fc5224fecd2c2bae9e2809b36edae22f4fdc34` (`69fc522`) — Add composable `compound_hetero_t` noise primitive (precision-whitened redescending Student-$t$), closed-loop noise refinement after Round-0 peeling, `18/18` unit tests, Track 1 compound & Negative-Binomial sequencing-count benchmark (`run_compound_noise_experiment.py`), mandatory Track 2 validation on 120-bp epistatic DNA PWM + real experimental Delaney ESOL solubility (`run_track2_bio_experiment.py`), and Wall 6 handoff in `OPEN_WALLS.md`.
 
 > OK, go on please
+
+## Follow-up Prompts (Coherent Language Assessment & FHS x SGL Joint Frontier Synthesis)
+
+- **Date:** 2026-12-31
+- **Model / Reasoning Level:** unknown
+- **Research Branch:** `fhs-sgl-synthesis` (integrating `functional-hypersphere-subtraction` @ `69fc522` + `self-abstracting-graph-language` @ `b9e65e5`, audited alongside `sgl-recursion-cost-pilot` @ `e27a8c9`)
+- **Follow-up Commit:** `3b2265a` — Synthesize FHS x SGL: solve SGL Wall 2 (`U6` alien domain `1.677 -> 0.204` via Reversible Language Fallback), SGL Wall 1 (`U3` zero-marginal dark valley `0.724 -> 0.197` via Graph-Level Split-Half Cross-Replica FHS Bilinear Scoring), Stage 3 adaptive random-noise primitives in SGL (`U2_Heteroscedastic_10x` `0.760 -> 0.342`, `U1_Impulsive_Outliers` `0.199`, `0` FP on clean & outlier nulls), and FHS Wall 6 (`DNA_MPRA_Compound_Noise` `RareE5 3.392 -> 0.667`, `OOD 1.313 -> 0.592`, `Cat% 15.13% -> 2.93%`, `0` decoys, `0` FP on `DNA_MPRA_Compound_NULL` via `cross_split_consistent_burst_gate`); add `JOINT_FRONTIER_HANDOFF.md` leaving hardest walls cleanly for stronger future models; `31/31` tests pass + zero-torch import check.
+
+> OK, is there now coherent language that works? what are the limits?
+
+> OK, work together with the other thread to improve, solve easy stuff first, then harder, and leave hardest to stronger models of the future if needed
