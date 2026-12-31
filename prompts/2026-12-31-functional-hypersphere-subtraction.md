@@ -91,3 +91,12 @@
 - **Follow-up Commit:** `d1303302b6b3100bf73eb5ac8d99672ce64a84d4` (`d130330`) — Add adaptive random-noise primitives (`san/fhs/noise_primitives.py`), precision-weighted FHS gradient & candidate operators, `IterativeFHSLoop(noise_primitive="auto")`, Section 6c (`san/fhs/THEORY.md`), `17/17` unit tests, and 5-noise-character + 5-null-control 3-seed benchmark (`benchmarks/functional_hypersphere/run_noise_primitives_experiment.py`, `results/noise_primitives_results.json`).
 
 > OK, can you use different noise primitives and solve (not systematic error per se, as that is signal), just random noise with different characters
+
+## Follow-up Prompt (Composable Compound Noise & Track 2 Biological / Real-Assay Validation)
+
+- **Date:** 2026-12-31
+- **Model / Reasoning Level:** unknown
+- **Research Branch:** `functional-hypersphere-subtraction`
+- **Follow-up Commit:** `69fc5224fecd2c2bae9e2809b36edae22f4fdc34` (`69fc522`) — Add composable `compound_hetero_t` noise primitive (precision-whitened redescending Student-$t$), closed-loop noise refinement after Round-0 peeling, `18/18` unit tests, Track 1 compound & Negative-Binomial sequencing-count benchmark (`run_compound_noise_experiment.py`), mandatory Track 2 validation on 120-bp epistatic DNA PWM + real experimental Delaney ESOL solubility (`run_track2_bio_experiment.py`), and Wall 6 handoff in `OPEN_WALLS.md`.
+
+> OK, go on please
