@@ -31,10 +31,12 @@ Then open:
 
 import argparse
 import base64
+import collections
 import io
 import json
 import math
 import os
+import struct
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -335,6 +337,178 @@ class FastStereoBus:
 
 
 # ==============================================================================
+# 1B. ZERO-DEPENDENCY LIVE MUSIC INGESTION (PURE-PYTHON MIDI + AUDIO PITCH TRACKER)
+# ==============================================================================
+def _read_vlq(data: bytes, pos: int) -> Tuple[int, int]:
+    val = 0
+    while pos < len(data):
+        b = data[pos]
+        pos += 1
+        val = (val << 7) | (b & 0x7F)
+        if not (b & 0x80):
+            break
+    return val, pos
+
+
+def parse_midi_bytes(raw: bytes) -> Tuple[List[Tuple[float, int]], List[Dict], float]:
+    """
+    Pure-Python Standard MIDI File (Format 0/1) parser — ZERO external packages (`mido` not needed!).
+    Returns `(lead_notes_beats_midi, extracted_4bar_chords, est_bpm)`.
+    """
+    if len(raw) < 14 or raw[:4] != b"MThd":
+        raise ValueError("Invalid MIDI header (missing MThd)")
+    hdr_len = struct.unpack(">I", raw[4:8])[0]
+    fmt, n_tracks, division = struct.unpack(">HHH", raw[8:14])
+    tpq = max(1, division & 0x7FFF)
+    pos = 8 + hdr_len
+    est_bpm = 112.0
+    all_events: List[Tuple[float, int, int]] = []  # (beat, pitch, ch)
+
+    for _ in range(n_tracks):
+        if pos + 8 > len(raw) or raw[pos : pos + 4] != b"MTrk":
+            break
+        trk_len = struct.unpack(">I", raw[pos + 4 : pos + 8])[0]
+        end = min(len(raw), pos + 8 + trk_len)
+        p = pos + 8
+        tick = 0
+        running = 0
+        while p < end:
+            delta, p = _read_vlq(raw, p)
+            tick += delta
+            if p >= end:
+                break
+            st = raw[p]
+            if st < 0x80:
+                st = running
+            else:
+                p += 1
+                if st < 0xF0:
+                    running = st
+            cmd = st & 0xF0
+            ch = st & 0x0F
+            if cmd == 0x90 and p + 1 < end:
+                note, vel = raw[p], raw[p + 1]
+                p += 2
+                if vel > 0 and ch != 9 and 24 <= note <= 108:
+                    all_events.append((tick / tpq, int(note), ch))
+            elif cmd in (0x80, 0xA0, 0xB0, 0xE0):
+                p += 2
+            elif cmd in (0xC0, 0xD0):
+                p += 1
+            elif st == 0xFF and p < end:
+                mtype = raw[p]
+                p += 1
+                mlen, p = _read_vlq(raw, p)
+                if mtype == 0x51 and mlen == 3 and p + 3 <= end:
+                    us = (raw[p] << 16) | (raw[p + 1] << 8) | raw[p + 2]
+                    if us > 100000:
+                        est_bpm = max(72.0, min(142.0, round(60_000_000.0 / us, 1)))
+                p += mlen
+            elif st in (0xF0, 0xF7):
+                slen, p = _read_vlq(raw, p)
+                p += slen
+            else:
+                break
+        pos = end
+
+    if len(all_events) < 8:
+        raise ValueError("MIDI contained fewer than 8 pitched notes")
+    all_events.sort(key=lambda x: (x[0], -x[1]))
+
+    # Extract skyline lead melody (highest note at each onset bucket) & bar-by-bar polyphonic chords!
+    lead: List[Tuple[float, int]] = []
+    bar_pcs: Dict[int, collections.Counter] = collections.defaultdict(collections.Counter)
+    bar_bass: Dict[int, List[int]] = collections.defaultdict(list)
+    last_b = -1.0
+    for b, m, _ in all_events[:1200]:
+        bar_i = int(b // 4.0)
+        bar_pcs[bar_i][m % 12] += 1
+        if m < 56:
+            bar_bass[bar_i].append(m)
+        if b - last_b >= 0.18:
+            lead.append((b, m))
+            last_b = b
+
+    # Build up to 8 real extracted chords from the uploaded MIDI's bars!
+    note_names = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
+    chords_out: List[Dict] = []
+    for bar_i in sorted(bar_pcs.keys())[:8]:
+        top_pcs = [pc for pc, _ in bar_pcs[bar_i].most_common(4)]
+        if len(top_pcs) < 2:
+            continue
+        root_pc = (int(np.median(bar_bass[bar_i])) % 12) if bar_bass[bar_i] else top_pcs[0]
+        rb = 36 + root_pc
+        if rb > 47:
+            rb -= 12
+        voicing = sorted(60 + pc for pc in top_pcs)
+        chords_out.append({
+            "name": f"{note_names[root_pc]} [USER]",
+            "root": rb,
+            "walk": [rb, rb + 4, rb + 7, rb + 5],
+            "chord": voicing,
+        })
+    return lead[:320], chords_out, est_bpm
+
+
+def parse_audio_bytes(raw: bytes) -> Tuple[List[Tuple[float, int]], List[Dict], float]:
+    """Fast Harmonic Product Spectrum (HPS) melody pitch extractor for uploaded .wav/.mp3/.flac/.ogg files!"""
+    data, sr = sf.read(io.BytesIO(raw), dtype="float64")
+    if data.ndim > 1:
+        data = np.mean(data, axis=1)
+    data = data[: int(min(len(data), 30.0 * sr))]
+    hop = int(0.11 * sr)
+    win = 4096
+    hann = np.hanning(win)
+    freqs = np.fft.rfftfreq(win, 1.0 / sr)
+    lo_i = int(np.searchsorted(freqs, 120.0))
+    hi_i = int(np.searchsorted(freqs, 1200.0))
+    rms_all = float(np.sqrt(np.mean(data ** 2))) + 1e-9
+
+    lead: List[Tuple[float, int]] = []
+    last_m = -1
+    for i in range(0, max(0, len(data) - win), hop):
+        seg = data[i : i + win]
+        if float(np.sqrt(np.mean(seg ** 2))) < 0.14 * rms_all:
+            continue
+        mag = np.abs(np.fft.rfft((seg - np.mean(seg)) * hann))
+        # 3-harmonic Harmonic Product Spectrum (isolates true fundamental pitch even inside full mixes!)
+        n3 = len(mag) // 3
+        hps = mag[:n3] * mag[: 2 * n3 : 2] * mag[: 3 * n3 : 3]
+        sub = hps[lo_i : min(hi_i, len(hps))]
+        if len(sub) == 0:
+            continue
+        pk = int(np.argmax(sub))
+        # Tonal prominence check (rejects pure broadband noise!)
+        if sub[pk] < 4.0 * (float(np.median(sub)) + 1e-12):
+            continue
+        f0 = float(freqs[lo_i + pk])
+        m = int(round(69.0 + 12.0 * math.log2(max(f0, 40.0) / 440.0)))
+        if 40 <= m <= 96 and (m != last_m or len(lead) == 0 or ((i / sr) * 1.8 - lead[-1][0] > 0.65)):
+            lead.append((round((i / sr) * 1.8, 3), m))
+            last_m = m
+    if len(lead) < 6:
+        raise ValueError("Could not track >= 6 tonal melody notes from audio (is it pure noise?)")
+    return lead[:240], [], 108.0
+
+
+def build_compact_table_from_intervals(ivs: List[int]) -> Dict:
+    """Packs pitch-interval stream (0..24) into the exact compact Dual-Autoseed codec format!"""
+    uni = collections.Counter(ivs)
+    bi: Dict[int, collections.Counter] = collections.defaultdict(collections.Counter)
+    tri: Dict[Tuple[int, int], collections.Counter] = collections.defaultdict(collections.Counter)
+    for t, x in enumerate(ivs):
+        if t >= 1:
+            bi[ivs[t - 1]][x] += 1
+        if t >= 2:
+            tri[(ivs[t - 2], ivs[t - 1])][x] += 1
+    tot = max(sum(uni.values()), 1)
+    uni_p = [round((uni.get(x, 0) + 0.4) / (tot + 10.0), 5) for x in range(25)]
+    bi_out = {str(k): [[int(s), round(v / sum(c.values()), 4)] for s, v in c.most_common(7)] for k, c in bi.items() if sum(c.values()) >= 1}
+    tri_out = {f"{a},{b}": [[int(s), round(v / sum(c.values()), 4)] for s, v in c.most_common(5)] for (a, b), c in tri.items() if sum(c.values()) >= 1}
+    return {"uni": uni_p, "bi": bi_out, "tri": tri_out}
+
+
+# ==============================================================================
 # 2. RIEMANNIAN Σ⁻¹ ORTHOGONAL CONTROL PROJECTION + 4-BAR PHRASE ENGINE!
 # ==============================================================================
 HARMONIC_STATES = {
@@ -445,19 +619,126 @@ def project_orthogonal_musical_controls(params: Dict) -> Tuple[Dict, Dict]:
 
 
 class HypertoneStudioEngine:
-    """Stateful 4-bar studio phrase composer & DSP renderer (runs in <0.7s per 4-bar phrase!)."""
+    """Stateful 4-bar studio phrase composer, live music ingestor & DSP renderer."""
 
     def __init__(self):
         with open(GRAPH_POTS_PATH) as f:
             self.graph = json.load(f)
         with open(CODEC_PATH) as f:
             self.codec = json.load(f)
+        self.base_n_pots = len(self.codec["pots"])
+        self.custom_pots: List[Dict] = []      # User-loaded music feature pots (U1, U2, ...)
+        self.custom_intervals: List[List[int]] = []
+        self.custom_chords: Dict[str, List[Dict]] = {}
         self.harm_state = "ii"
         self.bar_counter = 0
         self.last_midi = 69
         self.theme_intervals = [2, 3, -2, 5, -3, -2, 2, 0]
         self.recent_pitches: List[int] = []
         self.rng = np.random.default_rng(42)
+
+    def ingest_music(self, filename: str, raw_bytes: bytes, mode: str = "new_pot") -> Dict:
+        """
+        Ingests a user-uploaded MIDI (.mid/.midi) or Audio (.wav/.mp3/.flac/.ogg) file,
+        extracts its real Autoseed 3-mer grammar + polyphonic chord progression + motif seed,
+        computes its exact MDL Novelty (bits/note saved vs existing 247-song Atlas!), and mounts
+        it as a live custom feature pot (`U1`, `U2`, ...) directly on the synthesizer!
+        """
+        ext = os.path.splitext(filename.lower())[1]
+        if ext in (".mid", ".midi"):
+            notes, chords_ext, est_bpm = parse_midi_bytes(raw_bytes)
+        else:
+            notes, chords_ext, est_bpm = parse_audio_bytes(raw_bytes)
+
+        pitches = [p for _, p in notes]
+        ivs = (np.clip(np.diff(pitches), -12, 12) + 12).tolist()
+        if len(ivs) < 6:
+            raise ValueError("Need at least 6 melodic transitions to self-abstract a feature")
+
+        # Measure exact MDL surprise under the existing Global Atlas vs. a dedicated feature table!
+        b_atlas = 0.0
+        for t, x in enumerate(ivs):
+            p1 = ivs[t - 1] if t >= 1 else -1
+            p2 = ivs[t - 2] if t >= 2 else -1
+            pa = self._table_prob(self.codec["global"], x, p1, p2)
+            b_atlas += -math.log2(max(pa, 1e-7))
+        bpn_atlas = b_atlas / len(ivs)
+
+        # Online causal self-codelength of this song's own grammar (to check if it earns a new node!)
+        loc_u = collections.Counter()
+        loc_b: Dict[int, collections.Counter] = collections.defaultdict(collections.Counter)
+        b_self = 0.0
+        for t, x in enumerate(ivs):
+            p1 = (loc_u[x] + 0.4) / (t + 10.0)
+            if t >= 1 and sum(loc_b[ivs[t - 1]].values()) > 0:
+                cb = loc_b[ivs[t - 1]]
+                p2 = (cb[x] + 0.8 * p1) / (sum(cb.values()) + 0.8)
+            else:
+                p2 = p1
+            p_mix = 0.35 * self._table_prob(self.codec["global"], x, ivs[t - 1] if t >= 1 else -1, ivs[t - 2] if t >= 2 else -1) + 0.65 * p2
+            b_self += -math.log2(max(p_mix, 1e-7))
+            loc_u[x] += 1
+            if t >= 1:
+                loc_b[ivs[t - 1]][x] += 1
+        bpn_self = (b_self + math.log2(len(self.codec["pots"]) + 1)) / len(ivs)
+        mdl_gain = round(bpn_atlas - bpn_self, 3)
+
+        clean_label = os.path.splitext(os.path.basename(filename))[0][:18].replace("_", " ").replace("-", " ").strip() or "Custom"
+        if mode == "merge" and len(self.custom_pots) > 0:
+            # Pool into existing U1 personal catalog!
+            self.custom_intervals[0].extend(ivs)
+            tbl = build_compact_table_from_intervals(self.custom_intervals[0])
+            self.codec["pots"][self.base_n_pots] = tbl
+            cp = self.custom_pots[0]
+            cp["n_songs"] += 1
+            cp["sub"] = f"Personal Pool ({cp['n_songs']} files · {len(self.custom_intervals[0])} ivs)"
+            if chords_ext:
+                self.custom_chords[cp["pot_id"]] = (self.custom_chords.get(cp["pot_id"], []) + chords_ext)[:8]
+            pot_out = cp
+        else:
+            u_idx = len(self.custom_pots) + 1
+            pot_id = f"U{u_idx}"
+            tbl = build_compact_table_from_intervals(ivs)
+            self.codec["pots"].append(tbl)
+            self.custom_intervals.append(list(ivs))
+            pot_out = {
+                "pot_id": pot_id,
+                "idx": self.base_n_pots + len(self.custom_pots),
+                "name": clean_label,
+                "sub": f"Loaded ({len(notes)} notes · ΔMDL={mdl_gain:+.2f}b)",
+                "n_songs": 1,
+                "est_bpm": round(est_bpm),
+                "has_chords": len(chords_ext) >= 2,
+                "mdl_gain_bpn": mdl_gain,
+                "atlas_bpn": round(bpn_atlas, 2),
+                "self_bpn": round(bpn_self, 2),
+                "earned_new_node": bool(mdl_gain > 0.05),
+            }
+            self.custom_pots.append(pot_out)
+            if chords_ext:
+                self.custom_chords[pot_id] = chords_ext
+
+        # Also seed theme_intervals from the newly uploaded song so you can hear its motif immediately!
+        self.theme_intervals = [int(np.clip(x - 12, -7, 7)) for x in ivs[:8]]
+        return {
+            "ok": True,
+            "pot": pot_out,
+            "all_custom_pots": self.custom_pots,
+            "n_notes": len(notes),
+            "n_chords": len(chords_ext),
+            "est_bpm": round(est_bpm),
+            "atlas_bpn": round(bpn_atlas, 2),
+            "self_bpn": round(bpn_self, 2),
+            "mdl_gain_bpn": mdl_gain,
+            "earned_new_node": bool(mdl_gain > 0.05),
+        }
+
+    def clear_custom_pots(self) -> Dict:
+        self.codec["pots"] = self.codec["pots"][: self.base_n_pots]
+        self.custom_pots.clear()
+        self.custom_intervals.clear()
+        self.custom_chords.clear()
+        return {"ok": True}
 
     def _table_prob(self, tbl: Dict, x: int, prev1: int, prev2: int) -> float:
         p = float(tbl["uni"][x]) if x < len(tbl["uni"]) else (1.0 / 25.0)
@@ -477,7 +758,7 @@ class HypertoneStudioEngine:
         probs = np.zeros(25, dtype=np.float64)
         for x in range(25):
             pg = self._table_prob(self.codec["global"], x, prev1, prev2)
-            pp = sum(w * self._table_prob(self.codec["pots"][k], x, prev1, prev2) for k, w in enumerate(weights) if w > 0.01)
+            pp = sum(w * self._table_prob(self.codec["pots"][k], x, prev1, prev2) for k, w in enumerate(weights) if k < len(self.codec["pots"]) and w > 0.01)
             p = 0.55 * pp + 0.45 * pg
             cand = cur_midi + (x - 12)
             if cand < 57 or cand > 84:
@@ -528,6 +809,10 @@ class HypertoneStudioEngine:
                 }
             elif vision == 2:
                 ch = GENRE_CHORDS["cross_layer"][(self.bar_counter + b) % 4]
+            elif genre_a in self.custom_chords and len(self.custom_chords[genre_a]) >= 2:
+                # Use the REAL extracted polyphonic chords from the user's loaded MIDI file!
+                c_list = self.custom_chords[genre_a]
+                ch = c_list[(self.bar_counter + b) % len(c_list)]
             elif genre_a in ("rock", "metal", "classical", "reggae") and harm_mode == "markov" and rand < 0.35:
                 ch = GENRE_CHORDS[genre_a][(self.bar_counter + b) % 4]
             else:
@@ -969,7 +1254,10 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
       <div class="bar">
         <button type="button" class="vbtn" id="btn-play">▶ START STUDIO STREAM</button>
         <button type="button" class="vbtn" id="btn-reseed">↻ RESEED</button>
-        <button type="button" class="vbtn" id="btn-save">💾 SAVE LAST 4 BARS (.WAV)</button>
+        <button type="button" class="vbtn lit-cyan" id="btn-load-new" title="Load .mid/.midi/.wav/.mp3 to self-abstract a BRAND-NEW paired A/B feature slider (U1, U2...)">📂 + LOAD FEATURE</button>
+        <button type="button" class="vbtn" id="btn-load-merge" title="Merge multiple .mid/.wav files into your Personal Catalog Pool (U1)">📂 MERGE POOL</button>
+        <input type="file" id="file-ingest" accept=".mid,.midi,.wav,.mp3,.flac,.ogg" multiple style="display:none;" />
+        <button type="button" class="vbtn" id="btn-save">💾 SAVE 4 BARS</button>
         <div class="sell-wrap"><button type="button" class="eject" id="btn-sellout">⏏ TOTAL SELLOUT</button></div>
       </div>
     </div>
@@ -1107,20 +1395,72 @@ const stEl = document.getElementById("status");
 const setSt = (m, err) => {{ stEl.textContent = m; stEl.style.color = err ? "#fca5a5" : "#86efac"; }};
 const pct = v => Math.round(v * 100) + "%";
 
-// Build paired A/B sliders
+// Build paired A/B sliders (supports dynamically appending U1, U2... from uploaded MIDI/Audio!)
 const abGrid = document.getElementById("abGrid");
 const SL = {{}};
-POTS.forEach((p, i) => {{
+function appendPotCard(p, i, initA, initB) {{
   const d = document.createElement("div"); d.className = "card";
+  if (p.pot_id.startsWith("U")) d.style.borderColor = "#38bdf8";
   d.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:10px;font-weight:800;margin-bottom:3px;"><span>${{p.pot_id}} · ${{p.name}}</span><span style="font-size:8px;color:#8c8470;">${{p.sub}}</span></div>
-    <div class="sl-row"><span class="ta">A·HOST</span><input type="range" class="vslider amber" id="sa${{i}}" min="0" max="1" step="0.01" value="${{ST.a[i]}}" /><span class="val" id="va${{i}}">${{pct(ST.a[i])}}</span></div>
-    <div class="sl-row"><span class="tb">B·NEST</span><input type="range" class="vslider cyan" id="sb${{i}}" min="0" max="1" step="0.01" value="${{ST.b[i]}}" /><span class="val" id="vb${{i}}">${{pct(ST.b[i])}}</span></div>`;
+    <div class="sl-row"><span class="ta">A·HOST</span><input type="range" class="vslider amber" id="sa${{i}}" min="0" max="1" step="0.01" value="${{initA}}" /><span class="val" id="va${{i}}">${{pct(initA)}}</span></div>
+    <div class="sl-row"><span class="tb">B·NEST</span><input type="range" class="vslider cyan" id="sb${{i}}" min="0" max="1" step="0.01" value="${{initB}}" /><span class="val" id="vb${{i}}">${{pct(initB)}}</span></div>`;
   abGrid.appendChild(d);
   const sA = d.querySelector(`#sa${{i}}`), vA = d.querySelector(`#va${{i}}`), sB = d.querySelector(`#sb${{i}}`), vB = d.querySelector(`#vb${{i}}`);
   SL["a"+i] = v => {{ ST.a[i]=Number(v); sA.value=ST.a[i]; vA.textContent=pct(ST.a[i]); }};
   SL["b"+i] = v => {{ ST.b[i]=Number(v); sB.value=ST.b[i]; vB.textContent=pct(ST.b[i]); }};
   sA.addEventListener("input", () => SL["a"+i](sA.value));
   sB.addEventListener("input", () => SL["b"+i](sB.value));
+}}
+POTS.forEach((p, i) => appendPotCard(p, i, ST.a[i], ST.b[i]));
+
+// LIVE MUSIC INGESTION (LOAD .mid/.wav/.mp3 -> SELF-ABSTRACT NEW PAIRED A/B FEATURE SLIDER!)
+let ingestMode = "new_pot";
+const fileIn = document.getElementById("file-ingest");
+document.getElementById("btn-load-new").addEventListener("click", () => {{ ingestMode = "new_pot"; fileIn.value = ""; fileIn.click(); }});
+document.getElementById("btn-load-merge").addEventListener("click", () => {{ ingestMode = "merge"; fileIn.value = ""; fileIn.click(); }});
+fileIn.addEventListener("change", async () => {{
+  const files = Array.from(fileIn.files || []);
+  for (const f of files) {{
+    setSt(`📂 Self-abstracting ${{f.name}} (extracting 3-mers, chords & MDL novelty)...`);
+    try {{
+      const ab = await f.arrayBuffer();
+      const bytes = new Uint8Array(ab);
+      let bin = ""; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      const resp = await fetch("./api/ingest_music", {{
+        method: "POST",
+        headers: {{ "Content-Type": "application/json" }},
+        body: JSON.stringify({{ filename: f.name, data_b64: btoa(bin), mode: ingestMode }})
+      }});
+      const res = await resp.json();
+      if (!resp.ok || !res.ok) throw new Error(res.error || ("HTTP " + resp.status));
+      const p = res.pot;
+      if (p.idx >= ST.a.length) {{
+        ST.a.push(0.85); ST.b.push(0.55);
+        appendPotCard(p, p.idx, 0.85, 0.55);
+        // Also add quick SET A / SET B button for the new custom feature!
+        const rowA = document.querySelectorAll(".ab-row")[0], rowB = document.querySelectorAll(".ab-row")[1];
+        const bA = document.createElement("button"); bA.type = "button"; bA.className = "vbtn sm lit"; bA.textContent = p.pot_id;
+        bA.addEventListener("click", () => {{
+          ST.genreA = p.pot_id;
+          for (let j = 0; j < ST.a.length; j++) SL["a"+j](j === p.idx ? 0.95 : 0.10);
+          document.getElementById("ab-readout").textContent = `A:${{p.pot_id}} (${{p.name}}) ⊃ B:${{ST.genreB.toUpperCase()}}`;
+          setSt(`ROW A (HOST) -> YOUR LOADED ${{p.pot_id}} (${{p.name}} · ${{res.n_chords}} extracted chords!)`);
+        }});
+        const bB = document.createElement("button"); bB.type = "button"; bB.className = "vbtn sm lit-cyan"; bB.textContent = p.pot_id;
+        bB.addEventListener("click", () => {{
+          ST.genreB = p.pot_id;
+          for (let j = 0; j < ST.b.length; j++) SL["b"+j](j === p.idx ? 0.95 : 0.10);
+          document.getElementById("ab-readout").textContent = `A:${{ST.genreA.toUpperCase()}} ⊃ B:${{p.pot_id}} (${{p.name}})`;
+          setSt(`ROW B (NESTED) -> YOUR LOADED ${{p.pot_id}} (${{p.name}}) nested inside Host!`);
+        }});
+        rowA.appendChild(bA); rowB.appendChild(bB);
+      }}
+      const verdict = res.earned_new_node ? `EARNED NEW NODE (ΔMDL=${{res.mdl_gain_bpn > 0 ? '+' : ''}}${{res.mdl_gain_bpn}} b/n!)` : `CLOSE TO EXISTING ATLAS (ΔMDL=${{res.mdl_gain_bpn}} b/n)`;
+      setSt(`✓ LOADED ${{p.pot_id}} (${{p.name}}): ${{res.n_notes}} notes, ${{res.n_chords}} chords · Atlas ${{res.atlas_bpn}}b → Self ${{res.self_bpn}}b · ${{verdict}}`);
+    }} catch (err) {{
+      setSt("INGEST ERR: " + err.message, true);
+    }}
+  }}
 }});
 
 const slNest = document.getElementById("sl-nest"), vlNest = document.getElementById("vl-nest");
@@ -1347,6 +1687,22 @@ def make_handler(engine: HypertoneStudioEngine, html_bytes: bytes):
                 self.send_header("Content-Length", str(len(out)))
                 self.end_headers()
                 self.wfile.write(out)
+            elif self.path.endswith("/api/ingest_music"):
+                try:
+                    n = int(self.headers.get("Content-Length", "0"))
+                    body = self.rfile.read(n) if n > 0 else b"{}"
+                    req = json.loads(body.decode("utf-8"))
+                    raw = base64.b64decode(req["data_b64"])
+                    res = engine.ingest_music(req.get("filename", "upload.mid"), raw, mode=req.get("mode", "new_pot"))
+                    out = json.dumps(res).encode("utf-8")
+                    self.send_response(200)
+                except Exception as exc:
+                    out = json.dumps({"ok": False, "error": str(exc)}).encode("utf-8")
+                    self.send_response(400)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(out)))
+                self.end_headers()
+                self.wfile.write(out)
             else:
                 self.send_response(404)
                 self.end_headers()
@@ -1359,6 +1715,22 @@ def make_handler(engine: HypertoneStudioEngine, html_bytes: bytes):
                 res = engine.render_4bar_phrase(params)
                 out = json.dumps(res).encode("utf-8")
                 self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(out)))
+                self.end_headers()
+                self.wfile.write(out)
+            elif self.path.endswith("/api/ingest_music"):
+                try:
+                    n = int(self.headers.get("Content-Length", "0"))
+                    body = self.rfile.read(n) if n > 0 else b"{}"
+                    req = json.loads(body.decode("utf-8"))
+                    raw = base64.b64decode(req["data_b64"])
+                    res = engine.ingest_music(req.get("filename", "upload.mid"), raw, mode=req.get("mode", "new_pot"))
+                    out = json.dumps(res).encode("utf-8")
+                    self.send_response(200)
+                except Exception as exc:
+                    out = json.dumps({"ok": False, "error": str(exc)}).encode("utf-8")
+                    self.send_response(400)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(out)))
                 self.end_headers()

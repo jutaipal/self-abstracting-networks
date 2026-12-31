@@ -4,7 +4,8 @@
 
 - **Render speed:** `300–665 ms` per 4-bar stereo phrase (`14×–35×` faster than real time) — zero gaps, zero clicks.
 - **Minimal dependencies:** Python 3.9+, `numpy`, `scipy`, `soundfile` (zero web frameworks needed — uses stdlib `ThreadingHTTPServer`).
-- **Reverse-proxy ready:** Uses strictly relative URLs (`./api/render_phrase`), so it works both directly on a port and mounted under any `/www` subpath (e.g., `https://your-host/hypertone/`).
+- **Reverse-proxy ready:** Uses strictly relative URLs (`./api/render_phrase`, `./api/ingest_music`), so it works both directly on a port and mounted under any `/www` subpath (e.g., `https://your-host/hypertone/`).
+- **Live Music Loader (`📂 + LOAD FEATURE` / `📂 MERGE POOL`):** Upload `.mid`/`.midi` (pure-Python parser — extracts 3-mer grammar + real polyphonic chords, zero `mido` needed) or `.wav`/`.mp3`/`.flac`/`.ogg` (Harmonic Product Spectrum pitch tracker) directly in the browser to check its **MDL Novelty (`Δ bits/note`)** and mount a live paired `A·HOST / B·NEST` slider (`U1, U2, ...`) on the chassis!
 
 ---
 
