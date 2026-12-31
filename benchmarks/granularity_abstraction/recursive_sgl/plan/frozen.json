@@ -1,0 +1,398 @@
+{
+  "cap": 4200,
+  "constant": "pair",
+  "controller": {
+    "critic_history": [
+      {
+        "critic_residual_r2": 0.1293,
+        "mean_regret": 0.08509,
+        "n_audited": 60,
+        "n_high_regret": 17,
+        "overlooked_source_rate": 0.2833,
+        "summary": "Audited 60 decisions: wasted_effort=5.0%, overlooked=28.3%, mean_regret=0.0851, critic_R2=0.129.",
+        "wasted_effort_rate": 0.05
+      },
+      {
+        "critic_residual_r2": 0.0977,
+        "mean_regret": 0.07404,
+        "n_audited": 60,
+        "n_high_regret": 19,
+        "overlooked_source_rate": 0.3167,
+        "summary": "Audited 60 decisions: wasted_effort=5.0%, overlooked=31.7%, mean_regret=0.0740, critic_R2=0.098.",
+        "wasted_effort_rate": 0.05
+      }
+    ],
+    "frozen": true,
+    "n_experiences": 60,
+    "n_human_hint_experiences": 0,
+    "rules": {
+      "nested": {
+        "action": "nested",
+        "intercept": 0.35126,
+        "n_samples": 60,
+        "struct_bits": 6.0,
+        "terms": [
+          {
+            "expr": "activity*weight_alignment",
+            "indices": [
+              0,
+              2
+            ],
+            "weight": -5.15221
+          }
+        ],
+        "train_r2": 0.3614
+      },
+      "pair": {
+        "action": "pair",
+        "intercept": 0.21657,
+        "n_samples": 60,
+        "struct_bits": 2.0,
+        "terms": [],
+        "train_r2": 0.0
+      },
+      "repair": {
+        "action": "repair",
+        "intercept": 0.08487,
+        "n_samples": 60,
+        "struct_bits": 2.0,
+        "terms": [],
+        "train_r2": 0.0
+      },
+      "stop": {
+        "action": "stop",
+        "intercept": 0.0,
+        "n_samples": 0,
+        "struct_bits": 0.0,
+        "terms": [],
+        "train_r2": 0.0
+      }
+    },
+    "total_director_bits": 10.0
+  },
+  "costs": {
+    "atom_prior": 0,
+    "decoy": 0,
+    "flat_replay": 0,
+    "meta": 834798,
+    "nested": 0,
+    "nested_prior": 0,
+    "pair": 0,
+    "repair": 0,
+    "salvage": 95245,
+    "source": 8383,
+    "stop": 0
+  },
+  "menus": {
+    "atom_prior": [],
+    "decoy": [
+      [
+        "n",
+        "n"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "flat_replay": [],
+    "nested": [
+      [
+        "n",
+        "?"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "nested_prior": [
+      [
+        "n",
+        "?"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "pair": [
+      [
+        "n",
+        "?"
+      ]
+    ],
+    "repair": [
+      [
+        "n",
+        "n"
+      ]
+    ],
+    "stop": []
+  },
+  "meta_mean": {
+    "nested": 0.03693516699410609,
+    "pair": 0.10561558611656845,
+    "repair": -0.14689137197118535,
+    "stop": -0.036949492468893265
+  },
+  "old_seed": 97631,
+  "query_limit": 0,
+  "recovered": [
+    "nbnnna",
+    "nnannb",
+    "nnnbnc"
+  ],
+  "seeds": [
+    93041,
+    93043,
+    93047,
+    93053
+  ],
+  "source_solutions": [
+    "na",
+    "nb",
+    "nc",
+    "nana",
+    "nanb",
+    "nanc",
+    "nbna",
+    "nbnb",
+    "nbnc",
+    "ncna",
+    "ncnb",
+    "ncnc"
+  ],
+  "stages": {
+    "atom_prior": [
+      "stop",
+      "source",
+      "prior",
+      "atom_prior"
+    ],
+    "atoms": [
+      "stop"
+    ],
+    "constant": [
+      "stop",
+      "source",
+      "mine1",
+      "mine2",
+      "nested",
+      "pair",
+      "salvage",
+      "remine",
+      "repair",
+      "meta",
+      "director_fit"
+    ],
+    "decoy": [
+      "decoy"
+    ],
+    "director": [
+      "stop",
+      "source",
+      "mine1",
+      "mine2",
+      "nested",
+      "pair",
+      "salvage",
+      "remine",
+      "repair",
+      "meta",
+      "director_fit"
+    ],
+    "double": [
+      "stop"
+    ],
+    "flat_replay": [
+      "stop",
+      "source",
+      "mine1",
+      "mine2",
+      "nested",
+      "flat_replay"
+    ],
+    "nested": [
+      "stop",
+      "source",
+      "mine1",
+      "mine2",
+      "nested"
+    ],
+    "nested_prior": [
+      "stop",
+      "source",
+      "mine1",
+      "mine2",
+      "prior",
+      "nested_prior"
+    ],
+    "pair": [
+      "stop",
+      "source",
+      "mine1",
+      "pair"
+    ],
+    "post": [
+      "stop",
+      "source",
+      "mine1",
+      "mine2"
+    ],
+    "repair": [
+      "stop",
+      "source",
+      "mine1",
+      "mine2",
+      "nested",
+      "salvage",
+      "remine",
+      "repair"
+    ]
+  },
+  "test_words": [
+    [
+      "triple",
+      "ncnbnb"
+    ],
+    [
+      "triple",
+      "nbnbnc"
+    ],
+    [
+      "triple",
+      "ncnana"
+    ],
+    [
+      "triple",
+      "nancna"
+    ],
+    [
+      "triple",
+      "nbnanb"
+    ],
+    [
+      "triple",
+      "nbnana"
+    ],
+    [
+      "triple",
+      "nananc"
+    ],
+    [
+      "triple",
+      "ncnbnc"
+    ],
+    [
+      "quad",
+      "ncnancnb"
+    ],
+    [
+      "quad",
+      "ncnananc"
+    ],
+    [
+      "quad",
+      "nananana"
+    ],
+    [
+      "quad",
+      "ncnanbnb"
+    ],
+    [
+      "quad",
+      "nanbncnb"
+    ],
+    [
+      "quad",
+      "ncncncnc"
+    ],
+    [
+      "quad",
+      "ncnanbna"
+    ],
+    [
+      "quad",
+      "ncnbnbna"
+    ],
+    [
+      "gap",
+      "nnncna"
+    ],
+    [
+      "gap",
+      "nnbnnb"
+    ],
+    [
+      "gap",
+      "nnbnnc"
+    ],
+    [
+      "gap",
+      "nannnc"
+    ],
+    [
+      "gap",
+      "nnnbnb"
+    ],
+    [
+      "gap",
+      "ncnnnc"
+    ],
+    [
+      "gap",
+      "ncnnnb"
+    ],
+    [
+      "gap",
+      "nannna"
+    ],
+    [
+      "shift",
+      "ncnnbnnb"
+    ],
+    [
+      "shift",
+      "nbnncnnb"
+    ],
+    [
+      "shift",
+      "nbnnbnnc"
+    ],
+    [
+      "shift",
+      "nnnnbncn"
+    ],
+    [
+      "shift",
+      "nncnannb"
+    ],
+    [
+      "shift",
+      "nnbnannb"
+    ],
+    [
+      "shift",
+      "nbnnbnnb"
+    ],
+    [
+      "shift",
+      "nnbncnnc"
+    ]
+  ],
+  "upfront": {
+    "atom_prior": 8383,
+    "atoms": 0,
+    "constant": 938426,
+    "decoy": 0,
+    "director": 938426,
+    "double": 0,
+    "flat_replay": 8383,
+    "nested": 8383,
+    "nested_prior": 8383,
+    "pair": 8383,
+    "post": 8383,
+    "repair": 103628
+  }
+}
