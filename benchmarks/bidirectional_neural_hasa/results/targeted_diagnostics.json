@@ -1,0 +1,93 @@
+{
+  "law3_decoy_injection": {
+    "none": {
+      "id_rmse_mean": 0.241,
+      "id_rmse_sd": 0.0089,
+      "ood_rmse_mean": 0.2328,
+      "ood_rmse_sd": 0.0122,
+      "inj_norm_mean": 0.0
+    },
+    "calibrated_gated": {
+      "id_rmse_mean": 0.8372,
+      "id_rmse_sd": 0.0406,
+      "ood_rmse_mean": 0.9095,
+      "ood_rmse_sd": 0.0429,
+      "inj_norm_mean": 1.8704
+    },
+    "additive_only": {
+      "id_rmse_mean": 0.8123,
+      "id_rmse_sd": 0.07,
+      "ood_rmse_mean": 0.8613,
+      "ood_rmse_sd": 0.0695,
+      "inj_norm_mean": 1.1251
+    },
+    "wide_uncalibrated": {
+      "id_rmse_mean": 0.8685,
+      "id_rmse_sd": 0.0525,
+      "ood_rmse_mean": 1.3622,
+      "ood_rmse_sd": 0.2525,
+      "inj_norm_mean": 4.7269
+    }
+  },
+  "esol": {
+    "esol_seeds": [
+      {
+        "seed": 42,
+        "id_rmse": 0.6410762827052947,
+        "ood_rmse": 0.9948172789091502,
+        "ic_var": 0.9312985101075961,
+        "alpha": 0.9030106158078757,
+        "features_readable": [
+          "compose_max(linear_MolLogP,linear_MolWt)",
+          "cos_diff_MolLogP_MolWt",
+          "abs_diff_MolLogP_MolWt"
+        ]
+      },
+      {
+        "seed": 43,
+        "id_rmse": 0.766271249418681,
+        "ood_rmse": 1.2830056207387552,
+        "ic_var": 0.7662091251596171,
+        "alpha": 0.8601210601236532,
+        "features_readable": [
+          "abs_MolLogP",
+          "linear_BertzCT"
+        ]
+      },
+      {
+        "seed": 44,
+        "id_rmse": 0.6072261530143653,
+        "ood_rmse": 1.4681537383318872,
+        "ic_var": 0.9053136704288343,
+        "alpha": 0.7638318377358037,
+        "features_readable": [
+          "square_MolLogP",
+          "log_pos_LabuteASA",
+          "xor2_NumHAcceptors_BalabanJ"
+        ]
+      },
+      {
+        "seed": 45,
+        "id_rmse": 0.5945090128539829,
+        "ood_rmse": 1.2439861759706203,
+        "ic_var": 0.7569409338892632,
+        "alpha": 0.9680289725622966,
+        "features_readable": [
+          "cos_diff_TPSA_LabuteASA"
+        ]
+      },
+      {
+        "seed": 46,
+        "id_rmse": 0.5905870888376663,
+        "ood_rmse": 1.5064574094906444,
+        "ic_var": 0.8700358828439515,
+        "alpha": 0.8647233041220799,
+        "features_readable": [
+          "abs_MolLogP",
+          "linear_MolLogP",
+          "hinge_pos_TPSA_MolLogP.202"
+        ]
+      }
+    ]
+  }
+}
