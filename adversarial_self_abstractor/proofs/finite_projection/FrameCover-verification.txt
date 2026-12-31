@@ -1,0 +1,8 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+03ac485d0c618b74df6ac2c345c057d8a9296479767fedaf59b9b2e995d2f29c  FrameCover.lean
+'SAN.FrameCover.separated' does not depend on any axioms
+'SAN.FrameCover.realise' depends on axioms: [propext, Quot.sound]
+'SAN.FrameCover.two_iff' depends on axioms: [propext, Quot.sound]
+'SAN.FrameCover.one_iff' depends on axioms: [propext, Quot.sound]
+'SAN.FrameCover.triangle_blocks_two' depends on axioms: [propext, Quot.sound]
+'SAN.FrameCover.alternatives_iff' depends on axioms: [propext, Quot.sound]
