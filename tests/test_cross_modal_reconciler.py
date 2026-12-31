@@ -6,6 +6,7 @@ import numpy as np
 
 from san.hasa import (
     CrossModalReconciler,
+    CrossModalReconciliationWorker,
     HASAOrchestrator,
     MissionSpec,
     ModalityChannel,
@@ -381,3 +382,82 @@ def test_merge_cross_modal_models_same_target_and_cross_modal_residual():
     assert eki_pil.name == "DMS_NMR_Reconciled_FullModel"
     assert np.allclose(eki_pil.predictor_fn(X_test[:10]), rec_m.predict(X_test[:10]))
     assert eki_pil.sigma_fn is not None and np.all(eki_pil.sigma_fn(X_test[:10]) > 0.0)
+
+
+def test_hasa_orchestrator_automatically_dispatches_2e_cross_modal_reconcile_worker():
+    """Verifies StrategicMetaAuditor + HASAOrchestrator automatically invoke 2E_cross_modal_reconcile:
+      - Crystal fits linear DMS burial features (x0, x1) -> stalls around R^2 ~ 0.45.
+      - StrategicMetaAuditor dispatches CrossModalReconciliationWorker with full NMR dynamics model
+        + unlabeled OOD stabilizer -> Red Plenty Neural Stabilizer unlocks confirm R^2 > 0.85!
+      - With a pure-noise NMR model -> 2E cleanly abstains via GIGO and Crystal stays untouched!
+    """
+    rng = np.random.default_rng(406)
+    X_tr = rng.normal(0, 1.0, (220, 5))
+    X_sc = rng.normal(0, 1.0, (160, 5))
+    X_cf = rng.normal(0, 1.0, (160, 5))
+    X_unlab = rng.normal(0, 2.0, (180, 5))
+
+    def nmr_model(X):
+        return np.column_stack([1.2 * X[:, 2] - 0.5 * X[:, 3], 0.4 * X[:, 2] + 1.3 * X[:, 3]])
+
+    def y_fn(X):
+        z = nmr_model(X)
+        return 1.6 * X[:, 0] - 1.3 * X[:, 1] + 1.5 * (z[:, 0] * z[:, 1])
+
+    y_tr = y_fn(X_tr) + rng.normal(0, 0.25, len(X_tr))
+    y_sc = y_fn(X_sc) + rng.normal(0, 0.25, len(X_sc))
+    y_cf = y_fn(X_cf) + rng.normal(0, 0.25, len(X_cf))
+
+    sess = SANSession(
+        X_tr, y_tr, X_sc, y_sc,
+        strategy={"interaction_order": 1},
+        budget=SessionBudget(max_rounds=2),
+        seed=406,
+    )
+    cm_worker = CrossModalReconciliationWorker(
+        {"nmr_dynamics": nmr_model},
+        mode="cross_modal_residual",
+        X_unlab_stab=X_unlab,
+        enable_neural_stabilizer=True,
+        seed=406,
+    )
+    orch = HASAOrchestrator(
+        MissionSpec(mission_name="auto_2e_cross_modal", objective="Automatic 2E DMS+NMR reconciliation", max_cycles=5, rbb_high_threshold=0.95),
+        X_train=X_tr, y_train=y_tr,
+        X_screen=X_sc, y_screen=y_sc,
+        X_confirm=X_cf, y_confirm=y_cf,
+        asa_worker=SymbolicASAWorker(sess, rounds_per_dispatch=2, warm_start_ridge_block=True),
+        cross_modal_worker=cm_worker,
+    )
+    rep = orch.run()
+    dispatched = [d.target_worker for d in rep.directives]
+    assert "2E_cross_modal_reconcile" in dispatched, f"2E was not dispatched: {dispatched}"
+    assert cm_worker.last_ood_report_ is not None
+    assert cm_worker.last_reconciled_model_ is not None
+    assert cm_worker.last_reconciled_model_.report_.used_neural_stabilizer is True
+    assert rep.champion_eval is not None and rep.champion_eval.confirm_r2 > 0.85
+
+    # Pure-noise auxiliary model -> 2E GIGO abstains cleanly, Crystal champion remains intact!
+    sess_g = SANSession(
+        X_tr, y_tr, X_sc, y_sc,
+        strategy={"interaction_order": 1},
+        budget=SessionBudget(max_rounds=2),
+        seed=406,
+    )
+    cm_gigo = CrossModalReconciliationWorker(
+        {"garbage_nmr": lambda X: np.random.default_rng(123).normal(0, 1.0, (len(X), 2))},
+        mode="cross_modal_residual",
+        seed=406,
+    )
+    orch_g = HASAOrchestrator(
+        MissionSpec(mission_name="auto_2e_gigo", objective="2E GIGO abstention", max_cycles=4, rbb_high_threshold=0.95),
+        X_train=X_tr, y_train=y_tr,
+        X_screen=X_sc, y_screen=y_sc,
+        X_confirm=X_cf, y_confirm=y_cf,
+        asa_worker=SymbolicASAWorker(sess_g, rounds_per_dispatch=2, warm_start_ridge_block=True),
+        cross_modal_worker=cm_gigo,
+    )
+    rep_g = orch_g.run()
+    assert cm_gigo.last_reconciled_model_ is not None
+    assert cm_gigo.last_reconciled_model_.report_.gigo_fallback_to_primary is True
+    assert rep_g.fluid_name is None and rep_g.champion_role != "2E_cross_modal_reconcile"

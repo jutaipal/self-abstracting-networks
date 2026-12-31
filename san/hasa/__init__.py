@@ -19,6 +19,7 @@ from .adaptive_acquisition import (
 from .cross_modal import (
     CrossModalBridgeReport,
     CrossModalReconciler,
+    CrossModalReconciliationWorker,
     ModalityChannel,
     ModalityFeatureInjector,
     ModelMergeReport,
@@ -210,6 +211,7 @@ __all__ = [
     "ContinuousKantorovichMixResult",
     "CrossModalBridgeReport",
     "CrossModalReconciler",
+    "CrossModalReconciliationWorker",
     "CrystalFluidConsolidator",
     "DEFAULT_ACTION_COSTS",
     "DIRECTOR_ACTION_SPACE",

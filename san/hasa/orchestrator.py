@@ -887,6 +887,7 @@ class HASAOrchestrator:
         parallel_eki_worker: Optional[ParallelEKIScoutWorker] = None,
         symmetry_worker: Optional[SymmetryReformulatorWorker] = None,
         visionary_worker: Optional[VisionaryRedTeamWorker] = None,
+        cross_modal_worker: Optional[Any] = None,
         consolidator: Optional[CrystalFluidConsolidator] = None,
         future_direction_head: Optional[ExperimentalDirectionHead] = None,
         future_budget_usd: Optional[float] = None,
@@ -914,6 +915,7 @@ class HASAOrchestrator:
         self.parallel_eki_worker = parallel_eki_worker
         self.symmetry_worker = symmetry_worker
         self.visionary_worker = visionary_worker
+        self.cross_modal_worker = cross_modal_worker
         self.consolidator = consolidator or CrystalFluidConsolidator()
         self.future_direction_head = future_direction_head
         self.future_budget_usd = future_budget_usd
@@ -935,6 +937,8 @@ class HASAOrchestrator:
             out.append("2C_symmetry_loss")
         if self.visionary_worker is not None:
             out.append("2D_visionary_audit")
+        if self.cross_modal_worker is not None:
+            out.append("2E_cross_modal_reconcile")
         if self.consolidator is not None:
             out.append("3_consolidate")
         return out
@@ -952,6 +956,8 @@ class HASAOrchestrator:
         consolidated = False
         symmetry_attempted = False
         visionary_attempted = False
+        cross_modal_attempted = False
+        cross_modal_ood_detected = False
         stop_reason = "max_cycles_reached"
 
         for cyc in range(1, cap_cycles + 1):
@@ -977,6 +983,8 @@ class HASAOrchestrator:
                 consolidated=consolidated,
                 symmetry_attempted=symmetry_attempted,
                 visionary_attempted=visionary_attempted,
+                cross_modal_attempted=cross_modal_attempted,
+                cross_modal_ood_detected=cross_modal_ood_detected,
                 asa_rounds_run=asa_runs,
                 parallel_eki_runs=eki_runs,
             )
@@ -1031,6 +1039,23 @@ class HASAOrchestrator:
                     latest_rbb = float(prop.adversary_rbb_r2)
                 proposals_this_cycle.append(prop)
 
+            elif directive.target_worker == "2E_cross_modal_reconcile" and self.cross_modal_worker is not None:
+                cross_modal_attempted = True
+                anchor_p = self.gatekeeper.champion_proposal or self._best_crystal or self._best_fluid
+                prop = self.cross_modal_worker.run(
+                    self.X_train,
+                    self.X_screen,
+                    self.y_screen,
+                    self.X_confirm,
+                    cycle_idx=cyc,
+                    anchor_proposal=anchor_p,
+                    groups_screen=self.groups_screen,
+                )
+                if getattr(self.cross_modal_worker, "last_ood_report_", None) is not None:
+                    cross_modal_ood_detected = bool(self.cross_modal_worker.last_ood_report_.is_ood)
+                if prop is not None:
+                    proposals_this_cycle.append(prop)
+
             elif directive.target_worker == "3_consolidate":
                 consolidated = True
                 if self._best_crystal is not None and self._best_fluid is not None:
@@ -1061,7 +1086,7 @@ class HASAOrchestrator:
                     self._accepted_pillars[prop.name] = prop
                     if prop.role in ("2A_symbolic_asa", "2D_visionary_audit"):
                         self._best_crystal = prop
-                    elif prop.role == "2B_parallel_eki_scout":
+                    elif prop.role in ("2B_parallel_eki_scout", "2E_cross_modal_reconcile"):
                         self._best_fluid = prop
                     elif prop.role == "2C_symmetry_loss":
                         if self._best_crystal is not None and self._best_fluid is None:

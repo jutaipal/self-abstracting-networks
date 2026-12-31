@@ -208,6 +208,8 @@ class DiagnosticState:
     consolidated: bool = False
     symmetry_attempted: bool = False
     visionary_attempted: bool = False
+    cross_modal_attempted: bool = False
+    cross_modal_ood_detected: bool = False
     asa_rounds_run: int = 0
     parallel_eki_runs: int = 0
 

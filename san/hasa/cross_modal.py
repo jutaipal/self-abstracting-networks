@@ -31,6 +31,7 @@ import numpy as np
 from .orchestrator import ExternalEKIPillar
 from .red_plenty import kantorovich_optimal_alpha
 from .topology import TopologicalPeeler, _standardize
+from .types import PillarProposal
 
 
 # ==============================================================================
@@ -1592,9 +1593,112 @@ def merge_cross_modal_models(
     return ReconciledModel(predict_fn=_pred_same, uncertainty_fn=_unc_same, report=rep)
 
 
+class CrossModalReconciliationWorker:
+    """Tier 2E H-ASA Specialist: Automatic OOD audit + Full-Model Reconciliation & Merging.
+
+    Dispatched automatically by `StrategicMetaAuditor` inside `HASAOrchestrator`:
+      1. Automatically audits OOD shift (`detect_cross_modal_ood`) between `X_train` and `X_screen`
+         (and against optional `X_unlab_stab`).
+      2. Reconciles the supplied full models (`models`) with the current H-ASA champion using
+         `merge_cross_modal_models(...)` strictly on `(X_screen, y_screen, groups_screen)` +
+         optional unlabeled stabilizing manifold `X_unlab_stab` (NEVER touching `X_confirm`!).
+      3. Emits a calibrated `PillarProposal` directly to `Tier0Gatekeeper` on untouched `val_confirm`.
+    """
+
+    role = "2E_cross_modal_reconcile"
+
+    def __init__(
+        self,
+        models: Dict[str, Any],
+        *,
+        mode: str = "cross_modal_residual",
+        X_unlab_stab: Optional[np.ndarray] = None,
+        enable_local_gating: bool = True,
+        enable_neural_stabilizer: bool = True,
+        min_oof_gain_r2: float = 0.01,
+        name: str = "CrossModal_Reconciled",
+        seed: int = 42,
+    ) -> None:
+        self.models = dict(models)
+        self.mode = str(mode)
+        self.X_unlab_stab = X_unlab_stab
+        self.enable_local_gating = bool(enable_local_gating)
+        self.enable_neural_stabilizer = bool(enable_neural_stabilizer)
+        self.min_oof_gain_r2 = float(min_oof_gain_r2)
+        self.name = str(name)
+        self.seed = int(seed)
+        self.last_ood_report_: Optional[OODModalityReport] = None
+        self.last_reconciled_model_: Optional[ReconciledModel] = None
+
+    def run(
+        self,
+        X_train: np.ndarray,
+        X_screen: np.ndarray,
+        y_screen: np.ndarray,
+        X_confirm: np.ndarray,
+        *,
+        cycle_idx: int,
+        anchor_proposal: Optional[PillarProposal] = None,
+        groups_screen: Optional[np.ndarray] = None,
+    ) -> Optional[PillarProposal]:
+        self.last_ood_report_ = detect_cross_modal_ood(
+            X_train,
+            self.X_unlab_stab if self.X_unlab_stab is not None else X_screen,
+            seed=self.seed,
+        )
+        merge_dict: Dict[str, Any] = {}
+        primary_name: Optional[str] = None
+        if anchor_proposal is not None and callable(anchor_proposal.predictor_fn):
+            primary_name = f"anchor_{anchor_proposal.name}"
+            merge_dict[primary_name] = anchor_proposal.predictor_fn
+        merge_dict.update(self.models)
+
+        if len(merge_dict) == 0:
+            return None
+
+        reconciled = merge_cross_modal_models(
+            merge_dict,
+            X_screen,
+            y_screen,
+            groups_stab=groups_screen,
+            X_unlab_stab=self.X_unlab_stab,
+            mode=self.mode,
+            primary_model_name=primary_name,
+            enable_local_gating=self.enable_local_gating,
+            enable_neural_stabilizer=self.enable_neural_stabilizer,
+            min_oof_gain_r2=self.min_oof_gain_r2,
+            seed=self.seed,
+        )
+        self.last_reconciled_model_ = reconciled
+        if reconciled.report_.gigo_fallback_to_primary:
+            return None
+
+        pred_sc, sig_sc = reconciled.predict_with_uncertainty(X_screen)
+        pred_cf, sig_cf = reconciled.predict_with_uncertainty(X_confirm)
+        return PillarProposal(
+            name=f"{self.name}_c{cycle_idx}",
+            role=self.role,
+            pred_screen=pred_sc,
+            pred_confirm=pred_cf,
+            sigma_screen=sig_sc,
+            sigma_confirm=sig_cf,
+            n_params=max(2, len(merge_dict) * 2),
+            struct_bits=float(6.0 * len(self.models) + (8.0 if reconciled.report_.used_neural_stabilizer else 0.0)),
+            n_candidates_searched=max(1, len(self.models)),
+            predictor_fn=reconciled.predict,
+            sigma_fn=lambda X_in, rm=reconciled: rm.predict_with_uncertainty(X_in)[1],
+            provenance={
+                "source": "2E_cross_modal_reconcile",
+                "ood_report": self.last_ood_report_.to_dict(),
+                "merge_report": reconciled.report_.to_dict(),
+            },
+        )
+
+
 __all__ = [
     "CrossModalBridgeReport",
     "CrossModalReconciler",
+    "CrossModalReconciliationWorker",
     "ModalityChannel",
     "ModalityFeatureInjector",
     "ModelMergeReport",

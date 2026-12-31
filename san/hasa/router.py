@@ -122,6 +122,25 @@ class StrategicMetaAuditor:
                 metadata={"candidate_pillars": list(state.unused_eki_pillars)},
             )
 
+        # Priority 3.5: Automatic Cross-Modal OOD Detection & Full-Model Reconciliation (`2E_cross_modal_reconcile`)
+        if (
+            ("2E_cross_modal_reconcile" in avail)
+            and not state.cross_modal_attempted
+            and (state.champion_name is not None or state.asa_rounds_run > 0 or state.cross_modal_ood_detected)
+        ):
+            return Tier1Directive(
+                cycle_idx=cyc,
+                target_worker="2E_cross_modal_reconcile",
+                rationale=(
+                    f"Dispatching 2E Cross-Modal Full-Model Reconciliation (champion={state.champion_name!r}, "
+                    f"confirm R^2={state.champion_confirm_r2:.4f}, ood_detected={state.cross_modal_ood_detected}): "
+                    "OOD audit + Kantorovich/Red-Plenty Neural Stabilizer full-model merge on stabilizing screen."
+                ),
+                triggered_rules=("CrossModalReconcile", "RedPlentyNeuralStabilizer", "F43_CrossModal"),
+                f43_wall_class="structural_wall",
+                maturity_phase=maturity.phase,
+            )
+
         # Priority 4: Tier 3 Bidirectional Crystal <-> Fluid Consolidation once >=2 pillars accepted
         if (
             ("3_consolidate" in avail)
