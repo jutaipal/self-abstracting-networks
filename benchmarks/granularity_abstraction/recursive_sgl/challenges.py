@@ -144,10 +144,14 @@ def main(path):
             for active in [False,True]:
                 seen = []
                 def ask(g):
+                    lo, hi = bridge.query_spec.n_nodes_range
+                    assert lo <= g.n_nodes <= hi and g.node_feats.shape == (g.n_nodes, 1)
                     label = oracle(g)
-                    seen.append(dict(states=g.node_states.tolist(),label=label))
+                    seen.append(dict(states=g.node_states.tolist(),label=label,
+                                     seed=g.seed,edges=g.edges,features=g.node_feats.tolist()))
                     return label
-                a = sgl.solve(m,tr,va,ask if active else None,18000)
+                a = sgl.solve(m,tr,va,ask if active else None,18000,
+                              spec=bridge.query_spec)
                 pred = sgl.evaluate(a.script,a.repeat,m.lib,bridge.test_ood_batch) if a.script else None
                 tag = f"G12/{world}/{name}/{int(active)}"
                 out.append(dict(tag=tag,**vars(a),**metrics(y,pred)))

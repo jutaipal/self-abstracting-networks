@@ -183,8 +183,8 @@ class Menu:
         assert len(set(records)) == len(self.programs) and len(self.raw) == len(records)*10
 
 
-def witness(w):
-    """Path with the candidate's colour pattern twice. Only the endpoint has weight."""
+def witness(w, spec):
+    """Path with the candidate's colour pattern twice. Only the end of the second copy has weight."""
     labels = [1]
     for op in w:
         if op == "n":
@@ -192,10 +192,20 @@ def witness(w):
         else:
             labels[-1] = ord(op)-96
     labels.extend(labels[1:])
+    endpoint = len(labels)-1
+    lo, hi = spec.n_nodes_range
+    labels.extend([0] * max(0, lo - len(labels)))
     n = len(labels)
+    if (spec.mode != "general_graph" or not spec.has_node_feats or spec.d_cont != 1
+            or not lo <= n <= min(hi, 63) or spec.noise_std != 0
+            or not set(labels).issubset(spec.observed_states)):
+        raise ValueError("Witness outside supported noiseless query domain")
     x = np.zeros((n, 1))
-    x[-1] = 1
-    return GraphInstance(n, [(i, i+1) for i in range(n-1)], np.array(labels), 0, x)
+    x[endpoint] = 1
+    g = GraphInstance(n, [(i, i+1) for i in range(n-1)], np.array(labels), 0, x)
+    if spec.valid_fn is not None and not spec.valid_fn(g):
+        raise ValueError("Rejected witness")
+    return g
 
 
 @dataclass
@@ -211,7 +221,7 @@ class Answer:
     status: str = "budget"
 
 
-def solve(menu, train, confirm, ask, budget=CAP, split=3, rewrite=None):
+def solve(menu, train, confirm, ask, budget=CAP, split=3, rewrite=None, spec=None):
     """Backtrack on challenge failures, then at most one active counterexample.
     The independent confirmation set can veto the final answer only once.
     """
@@ -232,7 +242,9 @@ def solve(menu, train, confirm, ask, budget=CAP, split=3, rewrite=None):
             a.first = w + ("*" if rep else "")
         if not rep and ask is not None and not a.queries:
             # Seed cannot reach a distance of 2h in h hops. Repetition can.
-            q = witness(w)
+            if spec is None:
+                raise ValueError("Active search requires an explicit query domain")
+            q = witness(w, spec)
             y = ask(q)
             a.queries = 1
             train = (Row*(len(train)+1))(*train, pack([q], [y])[0])
