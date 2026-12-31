@@ -1617,15 +1617,31 @@ class SANSession:
 
         # 1. Unary compositions on already-accepted nonlinear/compound features
         in_log_chart = (self.target_chart == "log")
+        _POS_SAFE_DENOM_KINDS = ("abs", "abs_diff", "square", "sq_diff")
+
+        def _is_safe_pos_denom(sp_d: FeatureSpec, vd: np.ndarray) -> Optional[float]:
+            mn_d = float(np.min(vd))
+            sd_d = float(np.std(vd))
+            if mn_d <= 0.0 or mn_d <= 0.1 * sd_d:
+                return None
+            # Only allow denominators that are structurally non-negative (or positive continuous linear/compose)
+            if sp_d.kind in _POS_SAFE_DENOM_KINDS:
+                return max(1e-12, 0.5 * mn_d)
+            if sp_d.kind == "linear" and self._train_is_continuous[sp_d.indices[0]]:
+                return max(1e-12, 0.5 * mn_d)
+            if sp_d.kind == "compose" and sp_d.params.get("op") in ("sum_sq", "l2_norm", "sqrt_pos", "square"):
+                return max(1e-12, 0.5 * mn_d)
+            return None
+
         for idx_a, sp_a in enumerate(eligible):
             va = vals_tr[idx_a]
             mn_a = float(np.min(va))
             u_ops: List[Tuple[str, np.ndarray, Optional[float]]] = []
-            if mn_a > 0.0 and sp_a.kind not in ("linear", "log_pos"):
-                fl = max(1e-12, 0.01 * mn_a)
-                u_ops.append(("log_pos", np.log(np.maximum(va, fl)), fl))
+            fl_safe = _is_safe_pos_denom(sp_a, va)
+            if fl_safe is not None and sp_a.kind not in ("linear", "log_pos"):
+                u_ops.append(("log_pos", np.log(np.maximum(va, fl_safe)), fl_safe))
                 if not in_log_chart and sp_a.kind != "inv_pos":
-                    u_ops.append(("inv_pos", 1.0 / np.maximum(va, fl), fl))
+                    u_ops.append(("inv_pos", 1.0 / np.maximum(va, fl_safe), fl_safe))
             if mn_a >= 0.0 and sp_a.kind not in ("linear", "abs", "abs_diff"):
                 u_ops.append(("sqrt_pos", np.sqrt(np.maximum(va, 0.0)), None))
             if not in_log_chart and sp_a.kind not in ("linear", "square", "sq_diff"):
@@ -1680,25 +1696,24 @@ class SANSession:
                 b_ops: List[Tuple[str, np.ndarray, Optional[float], List[Dict[str, Any]]]] = []
                 if not in_log_chart:
                     b_ops.append(("prod", va * vb, None, [sp_a.to_dict(), sp_b.to_dict()]))
-                    # Ordered ratios a/b and b/a when denominator is strictly positive
-                    mn_b = float(np.min(vb))
-                    if mn_b > 0.0:
-                        fl_b = max(1e-12, 0.01 * mn_b)
+                    # Ordered ratios a/b and b/a ONLY for structurally positive, pole-safe denominators!
+                    fl_b = _is_safe_pos_denom(sp_b, vb)
+                    if fl_b is not None:
                         b_ops.append(("ratio_pos", va / np.maximum(vb, fl_b), fl_b, [sp_a.to_dict(), sp_b.to_dict()]))
-                    mn_a = float(np.min(va))
-                    if mn_a > 0.0:
-                        fl_a = max(1e-12, 0.01 * mn_a)
+                    fl_a = _is_safe_pos_denom(sp_a, va)
+                    if fl_a is not None:
                         b_ops.append(("ratio_pos", vb / np.maximum(va, fl_a), fl_a, [sp_b.to_dict(), sp_a.to_dict()]))
                 if same_unit_ok:
                     s2 = va ** 2 + vb ** 2
                     mn_s2 = float(np.min(s2))
+                    sd_s2 = float(np.std(s2))
                     b_ops.append(("max", np.maximum(va, vb), None, [sp_a.to_dict(), sp_b.to_dict()]))
                     b_ops.append(("min", np.minimum(va, vb), None, [sp_a.to_dict(), sp_b.to_dict()]))
                     b_ops.append(("l2_norm", np.sqrt(s2), None, [sp_a.to_dict(), sp_b.to_dict()]))
                     if not in_log_chart:
                         b_ops.append(("sum_sq", s2, None, [sp_a.to_dict(), sp_b.to_dict()]))
-                    if mn_s2 > 1e-12:
-                        fl_s = max(1e-12, 0.01 * mn_s2)
+                    if mn_s2 > 1e-12 and mn_s2 > 0.05 * sd_s2:
+                        fl_s = max(1e-12, 0.5 * mn_s2)
                         b_ops.append(("log_sum_sq", np.log(np.maximum(s2, fl_s)), fl_s, [sp_a.to_dict(), sp_b.to_dict()]))
                         if not in_log_chart:
                             b_ops.append(("inv_sum_sq", 1.0 / np.maximum(s2, fl_s), fl_s, [sp_a.to_dict(), sp_b.to_dict()]))
