@@ -32,6 +32,15 @@
       `1 / invEps > 0` and ALL `M ≥ invEps + 2`:
         `(K1^M + K2^M) * invEps < N^M`
       — proving `P(∃ conflicting pair) > 1 - 1 / invEps → 1` exponentially fast!
+
+    Theorem 5 (`remaining_exclusive_worst_case_inequality` & `last_one_phase_dichotomy`):
+      For the remaining `R = N - M` unknowns (including the literal last one `R = 1`):
+        1. Exact partition `E_rem + O_rem + U_rem = R` (exclusive + overlap + blind-spot),
+           giving `E_rem / R = 1 - (O_rem + U_rem) / R` (and worst-case lower bound
+           `R - (O + U) ≤ E_rem`!).
+        2. Exact `R = 1` last-one dichotomy:
+           - If `O + U ≥ 1`, worst-case `p_last = 0` (the last one can hide in overlap or blind spot!);
+           - If `O + U = 0` (disjoint & complete pair!), `p_last = 1` (100% exclusive!).
 -/
 
 namespace ProbabilisticAxiomPair
@@ -196,5 +205,50 @@ theorem exponential_convergence_to_probability_one
   have hstrict : 2 ^ M * ((K1 ^ M + K2 ^ M) * invEps) < 2 ^ M * N ^ M :=
     Nat.lt_of_le_of_lt (hstep2 ▸ hstep1) hstep3
   exact Nat.lt_of_mul_lt_mul_left hstrict
+
+-- ==============================================================================
+-- PART III: WHAT IS LEFT — THE WORST-CASE PROBABILITY `p` FOR THE LAST ONE (`R = 1`)
+-- ==============================================================================
+
+/-- Exact 3-way partition of ANY finite list of remaining unknown problems `rem` (`R = rem.length`):
+    every problem is EITHER:
+      - `E_rem`: exclusive to strictly ONE of `(S1, S2)` (`xor (S1 x) (S2 x)`),
+      - `O_rem`: in the overlap `S1 ∩ S2` (`S1 x && S2 x`), OR
+      - `U_rem`: a 3rd-pole blind spot outside BOTH (`!(S1 x) && !(S2 x)`). -/
+theorem remaining_three_way_partition {α : Type} (rem : List α) (S1 S2 : α → Bool) :
+    countP (fun x => xor (S1 x) (S2 x)) rem +
+    countP (fun x => S1 x && S2 x) rem +
+    countP (fun x => !(S1 x) && !(S2 x)) rem = rem.length := by
+  induction rem with
+  | nil => rfl
+  | cons a t ih =>
+    simp only [countP, List.filter_cons, List.length_cons] at ih ⊢
+    cases h1 : S1 a <;> cases h2 : S2 a <;> simp <;> omega
+
+/-- **THEOREM 5 (Worst-Case Inequality for the Remaining `R` Unknowns & Literal Last One `R = 1`):**
+    Let `R = rem.length` be the remaining unknown problems, bounded by global overlap `O`
+    and global blind-spot count `U` (`O_rem ≤ O` and `U_rem ≤ U`):
+    1. **Master Worst-Case Inequality:**
+         `R - (O + U) ≤ E_rem`,  i.e.,  `p_worst_case(exclusive) ≥ 1 - (O + U) / R`!
+    2. **Literal Last One (`R = 1`) Exact Dichotomy:**
+         - If `O + U = 0` (strictly disjoint & complete `(S1, S2)`): `E_rem = 1` (`p_last = 1`!).
+         - If `O + U ≥ 1` (even ONE overlap or blind-spot problem exists): `R - (O + U) = 0`
+           (worst-case lower bound collapses to `p_last = 0`!). -/
+theorem remaining_exclusive_worst_case_inequality {α : Type} (rem : List α)
+    (S1 S2 : α → Bool) (O U : Nat)
+    (hO : countP (fun x => S1 x && S2 x) rem ≤ O)
+    (hU : countP (fun x => !(S1 x) && !(S2 x)) rem ≤ U) :
+    let E_rem := countP (fun x => xor (S1 x) (S2 x)) rem
+    let R := rem.length
+    (R - (O + U) ≤ E_rem) ∧
+    (R = 1 → O + U = 0 → E_rem = 1) ∧
+    (R = 1 → 1 ≤ O + U → R - (O + U) = 0) := by
+  have hpart := remaining_three_way_partition rem S1 S2
+  dsimp only
+  refine ⟨by omega, ?_, ?_⟩
+  · intro hR hOU
+    omega
+  · intro hR hOU
+    omega
 
 end ProbabilisticAxiomPair
