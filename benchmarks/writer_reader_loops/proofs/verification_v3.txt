@@ -1,0 +1,25 @@
+=== Lean Version ===
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+=== Compile WriterReaderLoops.lean (-DwarningAsError=true) ===
+PASS: WriterReaderLoops.lean (10 thms, 0 warnings, 0 sorry)
+=== Compile WriterReaderV3.lean (-DwarningAsError=true) ===
+PASS: WriterReaderV3.lean (8 thms, 0 warnings, 0 sorry)
+=== Axiom Audit ===
+'WriterReaderLoops.retraction_implies_idempotent' does not depend on any axioms
+'WriterReaderLoops.idempotent_iter_collapse' does not depend on any axioms
+'WriterReaderLoops.non_idempotence_witnesses_bug' does not depend on any axioms
+'WriterReaderLoops.gauge_invariant_writer_implies_confluence' does not depend on any axioms
+'WriterReaderLoops.gauge_confluence_all_hops' does not depend on any axioms
+'WriterReaderLoops.euler_harmonic_energy_identity' depends on axioms: [propext, Quot.sound]
+'WriterReaderLoops.symplectic_kick_and_drift_preserve_area' depends on axioms: [propext, Quot.sound]
+'WriterReaderLoops.rg_noise_ball_phase_transition' depends on axioms: [propext, Quot.sound]
+'WriterReaderLoops.coarse_graining_micro_loss_irreversible' does not depend on any axioms
+'WriterReaderLoops.linear_drift_accumulates_with_hops' depends on axioms: [propext, Quot.sound]
+'WriterReaderV3.discrete_summation_by_parts' depends on axioms: [propext, Quot.sound]
+'WriterReaderV3.weak_form_discrete_ibp' depends on axioms: [propext, Quot.sound]
+'WriterReaderV3.weak_form_noise_contraction' depends on axioms: [propext, Quot.sound]
+'WriterReaderV3.t2_audit_soundness' does not depend on any axioms
+'WriterReaderV3.wolfram_diamond_implies_multiway_confluence' depends on axioms: [propext, Quot.sound]
+'WriterReaderV3.bisection_bracket_exact_halving' depends on axioms: [propext, Quot.sound]
+'WriterReaderV3.cavity_h1_supports_harmonic_curl' depends on axioms: [propext, Quot.sound]
+'WriterReaderV3.lossy_projection_idempotent_needs_residual' does not depend on any axioms

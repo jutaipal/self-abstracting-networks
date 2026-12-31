@@ -112,6 +112,16 @@ class MathTerm:
             u = np.maximum(X[:, self.args[0]], 0.0)
             km = max(float(self.param), 1e-4)
             return self.coef * (u / (km + u))
+        if self.op == "hill_sat":
+            # Cooperative Hill kinetics: u^n / (K^n + u^n), extra = (n_hill,)
+            u = np.maximum(X[:, self.args[0]], 0.0)
+            km = max(float(self.param), 1e-4)
+            n_h = float(self.extra[0]) if self.extra else 2.0
+            un = u ** n_h
+            return self.coef * (un / ((km ** n_h) + un))
+        if self.op == "mul_pow2":
+            # Mixed cubic hyperedge: x_i^2 * x_j (e.g. Van der Pol nonlinear damping)
+            return self.coef * (X[:, self.args[0]] ** 2) * X[:, self.args[1]]
         if self.op == "pocket_prod":
             # args = (i, j, loc_a, loc_b), param = radius, extra = (cx, cy)
             i, j, la, lb = self.args
@@ -187,6 +197,12 @@ class MathModel:
                     elif t.op == "mm_sat":
                         vn = self.var_names[t.args[0]]
                         expr = f"{c:.3f}*{vn}/({t.param:.3f}+{vn})"
+                    elif t.op == "hill_sat":
+                        vn = self.var_names[t.args[0]]
+                        n_h = int(t.extra[0]) if t.extra else 2
+                        expr = f"{c:.3f}*{vn}^{n_h}/({t.param:.3f}^{n_h}+{vn}^{n_h})"
+                    elif t.op == "mul_pow2":
+                        expr = f"{c:.3f}*{self.var_names[t.args[0]]}^2*{self.var_names[t.args[1]]}"
                     elif t.op == "pocket_prod":
                         i, j, la, lb = t.args
                         expr = f"{c:.3f}*{self.var_names[i]}*{self.var_names[j]}*1[B(({t.extra[0]:.2f},{t.extra[1]:.2f}),{t.param:.2f})]"

@@ -1,0 +1,10 @@
+import WriterReaderV3
+
+#print axioms WriterReaderV3.discrete_summation_by_parts
+#print axioms WriterReaderV3.weak_form_discrete_ibp
+#print axioms WriterReaderV3.weak_form_noise_contraction
+#print axioms WriterReaderV3.t2_audit_soundness
+#print axioms WriterReaderV3.wolfram_diamond_implies_multiway_confluence
+#print axioms WriterReaderV3.bisection_bracket_exact_halving
+#print axioms WriterReaderV3.cavity_h1_supports_harmonic_curl
+#print axioms WriterReaderV3.lossy_projection_idempotent_needs_residual
