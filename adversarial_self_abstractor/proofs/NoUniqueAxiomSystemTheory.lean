@@ -34,6 +34,16 @@
        each holding at most 1 problem), EVERY individual problem is solvable by BOTH
        frames (`0` exclusive problems!), yet 2 frames are STILL strictly necessary to
        cover the finite world jointly!
+    6. `almost_all_known_still_leaves_last_point_non_unique`:
+       Even when `N` out of `N + 1` points of a finite world are ALREADY KNOWN
+       ("almost all is known!"), TWO genuinely distinct polynomial laws match all `N`
+       known points while disagreeing on the 1 remaining point — AND even after the
+       final point's truth value is ALSO fixed, two distinct laws STILL solve all `N + 1`!
+    7. `selected_two_systems_almost_all_known_last_point_both_or_neither`:
+       Even for a SELECTED irreducible pair `(S1, S2)` covering 100% of the `N` known
+       points (with exclusive problems for both `S1` and `S2` among the known points!),
+       the 1 remaining unknown point is STILL NOT forced to be "only one of the 2":
+       it can be solved by **BOTH** `S1` and `S2` (overlap) OR by **NEITHER** (3rd pole)!
 -/
 
 namespace NoUniqueAxiomSystem
@@ -254,5 +264,83 @@ theorem joint_capacity_counterexample_needs_two_frames_with_zero_exclusive_probl
   cases b
   · exact Or.inl (List.mem_cons_self _ _)
   · exact Or.inr (List.mem_cons_self _ _)
+
+-- ==============================================================================
+-- THEOREMS 6 & 7: "IF ALMOST ALL IS KNOWN, WHAT IS LEFT ONLY NEEDS ONE SYSTEM?"
+--                 — REFUTED CONSTRUCTIVELY IN LEAN 4 (ZERO Classical.choice!)
+-- ==============================================================================
+
+/-- **THEOREM 6 (Knowing `N` Out of `N + 1` Points STILL Never Forces One Unique Law!):**
+    Suppose `N` out of `N + 1` points `{0, ..., N - 1}` of a finite world are ALREADY
+    KNOWN and matched by a law `f : Int → Int`, leaving ONLY ONE point `x = N`:
+    1. **Before fixing `x = N`:** there exists a genuinely distinct law `g_diff` matching
+       ALL `N` known points identically while predicting a DIFFERENT answer at `x = N`
+       (`f N < g_diff N`).
+    2. **Even AFTER fixing `x = N` to `f N` (100% of the `N + 1` world fixed!):**
+       there STILL exists a genuinely distinct law `g_same` matching ALL `N + 1` points
+       (all `N` known points AND the final point `x = N`) while diverging at `x = N + 1`! -/
+theorem almost_all_known_still_leaves_last_point_non_unique
+    (N : Nat) (f : Int → Int) :
+    (∃ g_diff : Int → Int,
+      (∀ k : Nat, k < N → g_diff (Int.ofNat k) = f (Int.ofNat k)) ∧
+      f (Int.ofNat N) < g_diff (Int.ofNat N) ∧
+      g_diff ≠ f) ∧
+    (∃ g_same : Int → Int,
+      (∀ k : Nat, k < N + 1 → g_same (Int.ofNat k) = f (Int.ofNat k)) ∧
+      f (Int.ofNat (N + 1)) < g_same (Int.ofNat (N + 1)) ∧
+      g_same ≠ f) := by
+  exact ⟨finite_world_always_admits_two_genuinely_distinct_laws N f,
+         finite_world_always_admits_two_genuinely_distinct_laws (N + 1) f⟩
+
+/-- **THEOREM 7 (Selected Irreducible Pair `(S1, S2)` + "Almost All Known" Still Does NOT
+    Force the Remaining Point to Be Solved by Only One of the Two!):**
+    For EVERY `N ≥ 2` known points `{0, ..., N - 1}` and 1 remaining unknown point `x = N`:
+    1. **Overlap witness ("solved by BOTH"):** there exist irreducible systems `(S1, S2)`
+       covering all `N` known points (with point `0` exclusive to `S1` and point `1`
+       exclusive to `S2`!) such that the 1 remaining point `N` is solved by **BOTH**
+       `S1` and `S2`!
+    2. **Blind-spot witness ("solved by NEITHER"):** there exist irreducible systems
+       `(S1', S2')` covering all `N` known points (same exclusives on `0` and `1`!)
+       such that the 1 remaining point `N` is solved by **NEITHER** `S1'` nor `S2'`! -/
+theorem selected_two_systems_almost_all_known_last_point_both_or_neither
+    (N : Nat) (hN : 2 ≤ N) :
+    let last : Fin (N + 1) := ⟨N, Nat.lt_succ_self N⟩
+    (∃ S1 S2 : Fin (N + 1) → Bool,
+      (∀ i : Fin (N + 1), i.val < N → S1 i = true ∨ S2 i = true) ∧
+      (∃ i1 : Fin (N + 1), i1.val < N ∧ S1 i1 = true ∧ S2 i1 = false) ∧
+      (∃ i2 : Fin (N + 1), i2.val < N ∧ S1 i2 = false ∧ S2 i2 = true) ∧
+      (S1 last = true ∧ S2 last = true)) ∧
+    (∃ S1 S2 : Fin (N + 1) → Bool,
+      (∀ i : Fin (N + 1), i.val < N → S1 i = true ∨ S2 i = true) ∧
+      (∃ i1 : Fin (N + 1), i1.val < N ∧ S1 i1 = true ∧ S2 i1 = false) ∧
+      (∃ i2 : Fin (N + 1), i2.val < N ∧ S1 i2 = false ∧ S2 i2 = true) ∧
+      (S1 last = false ∧ S2 last = false)) := by
+  dsimp only
+  let i0 : Fin (N + 1) := ⟨0, by omega⟩
+  let i1 : Fin (N + 1) := ⟨1, by omega⟩
+  constructor
+  · -- Witness 1: S1 solves `{i ≠ 1}` (including `last`), S2 solves `{i ≠ 0}` (including `last`)!
+    refine ⟨fun i => decide (i.val ≠ 1), fun i => decide (i.val ≠ 0), ?_, ?_, ?_, ?_⟩
+    · intro i _
+      by_cases h : i.val = 1
+      · right; simp [h]
+      · left; simp [h]
+    · exact ⟨i0, by simp [i0]; omega, by simp [i0], by simp [i0]⟩
+    · exact ⟨i1, by simp [i1]; omega, by simp [i1], by simp [i1]⟩
+    · constructor
+      · simp; omega
+      · simp; omega
+  · -- Witness 2: S1' solves `{i < N ∧ i ≠ 1}`, S2' solves `{i < N ∧ i ≠ 0}` -> NEITHER solves `last`!
+    refine ⟨fun i => decide (i.val < N ∧ i.val ≠ 1),
+            fun i => decide (i.val < N ∧ i.val ≠ 0), ?_, ?_, ?_, ?_⟩
+    · intro i hi
+      by_cases h : i.val = 1
+      · right; simp [hi, h]; omega
+      · left; simp [hi, h]
+    · exact ⟨i0, by simp [i0]; omega, by simp [i0]; omega, by simp [i0]⟩
+    · exact ⟨i1, by simp [i1]; omega, by simp [i1], by simp [i1]; omega⟩
+    · constructor
+      · simp
+      · simp
 
 end NoUniqueAxiomSystem
