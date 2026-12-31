@@ -99,11 +99,13 @@ ENH_TF_MOTIFS = (
     "AACAAT", "ATTGTT", "CTTTGTT", "AACAAAG",  # SOX
     "TGTTT", "AAACA",  # FOX pioneer
     "TGCCT", "AGGCA",  # Nuclear receptor / enhancer
+    "CTTTGAT", "ATCAAAG", "CCTTTCA", "TGAAAGG", "TCAAAG", "CTTTGA",  # TCF7L2 / Wnt (incl. MYC-335 rs6983267 G!)
 )
 MOTIF_FAMILIES = {
     "TATA_Inr": PROM_CORE_MOTIFS,
     "Sp1_ETS": PROM_SP1_ETS,
     "EBox_MYC": ("CACGTG", "CAGCTG", "CATGTG", "CACATG", "CACCTG", "CAGGTG"),
+    "TCF7L2_Wnt": ("CTTTGAT", "ATCAAAG", "CCTTTCA", "TGAAAGG", "TCAAAG", "CTTTGA", "CTTTGTT", "AACAAAG"),
     "AP1_GATA_FOX": ("TGACTCA", "TGAGTCA", "AGATAA", "TTATCT", "TGATAA", "TTATCA", "AACAAT", "ATTGTT", "TGTTT", "AAACA"),
 }
 
@@ -428,6 +430,7 @@ TF_MOTIF_CELLS = {
     "TATA_Inr":     [(0.0, 0, 0.5), (0.5, 4, 0.5), (1.0, 7, 1.0)],                     # Anchored 1-5-8 TSS fanfare
     "Sp1_ETS":      [(0.0, 2, 0.5), (0.5, 3, 0.5), (1.0, 5, 0.5), (1.5, 4, 0.5)],      # Crisp Baroque/chamber figure
     "EBox_MYC":     [(0.0, 7, 0.5), (0.5, 5, 0.5), (1.0, 4, 0.5), (1.5, 2, 0.5)],      # Descending architectural motif
+    "TCF7L2_Wnt":   [(0.0, 0, 0.4), (0.4, 4, 0.4), (0.8, 7, 0.4), (1.2, 9, 0.5), (1.7, 11, 1.0)],  # Rising Wnt/TCF7L2 activation surge!
     "AP1_GATA_FOX": [(0.0, 4, 0.5), (0.5, 6, 0.5), (1.0, 8, 0.5), (1.5, 7, 0.5), (2.0, 5, 1.0)],  # Expansive lyrical enhancer arc
 }
 
@@ -484,10 +487,13 @@ def dna_to_bar_controls(rep: Dict[str, Any], audit: Dict[str, Any], relax: float
         pr = proj.project([prom_score, burst_raw, tension_raw, craft_raw], relax=relax)
         u_eff = pr.u_eff
 
-        # Pick strongest firing TF motif family in this genomic window
+        # Pick strongest firing TF motif family in this genomic window (prioritizing TCF7L2_Wnt when present!)
         mot_hits = rep["window_motifs"][b]
-        best_fam = max(mot_hits.items(), key=lambda kv: (kv[1], kv[0]))
-        active_motif = best_fam[0] if best_fam[1] > 0 else ("Sp1_ETS" if u_eff[0] >= 0 else "AP1_GATA_FOX")
+        if mot_hits.get("TCF7L2_Wnt", 0) > 0:
+            active_motif = "TCF7L2_Wnt"
+        else:
+            best_fam = max(mot_hits.items(), key=lambda kv: (kv[1], kv[0]))
+            active_motif = best_fam[0] if best_fam[1] > 0 else ("Sp1_ETS" if u_eff[0] >= 0 else "AP1_GATA_FOX")
 
         bars.append(dict(
             bar=b + 1,
@@ -657,14 +663,22 @@ def render_dna_track(
             # Even bars = Question (hollowbody guitar warm phrase left-center)
             # Odd bars = Answer (shimmering JI crystal + brass echo right-center, inverted/mirrored!)
             is_answer = (b_idx % 2 == 1)
+            is_wnt = (motif_name == "TCF7L2_Wnt")
+            if is_wnt:
+                # Iconic Wnt / TCF7L2 activation flare (e.g., rs6983267 [G] in MYC-335!)
+                for cn in cnotes:
+                    bus.add(HSS.synth_big_band_brass(cn + 12, bar_s * 0.88, vel=0.36, edgy=0.85), t0 + 0.04, pan=0.0)
             for idx_n, (off_bt, deg_off, dur_bt) in enumerate(cell):
-                d_step = (-deg_off + 7) if is_answer else deg_off
+                d_step = (-deg_off + 7) if (is_answer and not is_wnt) else deg_off
                 sc_idx = int(np.clip(anchor_deg + d_step, 3, len(scale) - 2))
                 midi_n = scale[sc_idx]
                 note_pitches.append(midi_n)
-                start_bt = (1.0 if is_answer else 0.0) + off_bt * 0.85
+                start_bt = (0.0 if is_wnt else (1.0 if is_answer else 0.0)) + off_bt * 0.85
                 if start_bt < 3.6:
-                    if is_answer:
+                    if is_wnt:
+                        bus.add(HSS.synth_hollowbody_or_tube_guitar(midi_n, dur_bt * beat_s * 1.15, vel=0.80, overdrive=True, bend_semi=1.0 if idx_n == len(cell) - 1 else 0.0, seed=seed + b_idx * 53 + idx_n), t0 + start_bt * beat_s + jit(0.4), pan=0.12)
+                        bus.add(HSS.synth_ji_crystal(midi_n + 12, dur_bt * beat_s * 1.25, vel=0.48), t0 + start_bt * beat_s + 0.02, pan=-0.28)
+                    elif is_answer:
                         bus.add(HSS.synth_ji_crystal(midi_n + 12, dur_bt * beat_s * 1.4, vel=0.58 + 0.16 * burst), t0 + start_bt * beat_s + jit(0.6), pan=0.38)
                         if idx_n in (0, len(cell) - 1):
                             bus.add(HSS.synth_hollowbody_or_tube_guitar(midi_n, dur_bt * beat_s * 1.3, vel=0.62, overdrive=False, bend_semi=1.0 if live > 0.55 else 0.0, seed=seed + b_idx * 41 + idx_n), t0 + start_bt * beat_s + jit(0.6), pan=-0.22)
@@ -690,23 +704,24 @@ def render_dna_track(
             e_cell = TF_MOTIF_CELLS[ec["active_motif"]]
             e_burst = ec["motif_burst"]
             e_live = ec["dna_craft_live"]
-            if e_burst >= 0.30 or (b_idx % 2 == 1):
+            e_wnt = (ec["active_motif"] == "TCF7L2_Wnt")
+            if e_wnt or e_burst >= 0.30 or (b_idx % 2 == 1):
                 pocket_injections += 1
-                # Brass super-enhancer swell answering in the right stereo field
+                # Brass super-enhancer swell answering in the right stereo field (brighter & octave-doubled on TCF7L2_Wnt!)
                 for cn in cnotes[1:4]:
-                    bus.add(HSS.synth_big_band_brass(cn, beat_s * 1.75, vel=0.30 + 0.16 * e_burst, edgy=ec["harmonic_tension"]), t0 + 2.0 * beat_s + jit(0.4), pan=0.40)
+                    bus.add(HSS.synth_big_band_brass(cn + (12 if e_wnt else 0), beat_s * 1.80, vel=(0.42 if e_wnt else 0.30) + 0.16 * e_burst, edgy=0.92 if e_wnt else ec["harmonic_tension"]), t0 + 2.0 * beat_s + jit(0.4), pan=0.40)
                 # Singing Plexi tube guitar Enhancer motif burst inside the open pocket!
-                for idx_e, (off_e, deg_e, dur_e) in enumerate(e_cell[:4]):
-                    bt_pos = 2.0 + off_e * 0.65
-                    if bt_pos >= 3.85:
+                for idx_e, (off_e, deg_e, dur_e) in enumerate(e_cell[: (5 if e_wnt else 4)]):
+                    bt_pos = 2.0 + off_e * (0.52 if e_wnt else 0.65)
+                    if bt_pos >= 3.88:
                         break
-                    sc_idx = int(np.clip(anchor_deg + 2 + deg_e, 4, len(scale) - 1))
+                    sc_idx = int(np.clip(anchor_deg + (3 if e_wnt else 2) + deg_e, 4, len(scale) - 1))
                     midi_e = scale[sc_idx]
                     note_pitches.append(midi_e)
                     bus.add(
                         HSS.synth_hollowbody_or_tube_guitar(
-                            midi_e, dur_e * beat_s * 0.95, vel=0.66 + 0.18 * e_burst,
-                            overdrive=True, bend_semi=1.0 if (idx_e == 1 and e_live > 0.45) else 0.0,
+                            midi_e, dur_e * beat_s * (1.05 if e_wnt else 0.95), vel=(0.78 if e_wnt else 0.66) + 0.16 * e_burst,
+                            overdrive=True, bend_semi=1.0 if ((e_wnt and idx_e >= 2) or (idx_e == 1 and e_live > 0.45)) else 0.0,
                             seed=seed + 500 + b_idx * 19 + idx_e,
                         ),
                         t0 + bt_pos * beat_s + jit(0.4),
@@ -739,7 +754,7 @@ def render_naive_acgt_control(seq: str, n_notes: int = 64, bpm: float = 112.0) -
     return bus.stereo()
 
 
-def render_audit_figure(audit: Dict[str, Any], myc_prom_bars: List[Dict], myc_enh_bars: List[Dict]) -> str:
+def render_audit_figure(audit: Dict[str, Any], myc_prom_bars: List[Dict], myc_enh_bars: List[Dict], myc335_g_bars: List[Dict]) -> str:
     fig, axes = plt.subplots(1, 3, figsize=(15.5, 4.8), dpi=160)
     fig.patch.set_facecolor("#111310")
 
@@ -759,20 +774,21 @@ def render_audit_figure(audit: Dict[str, Any], myc_prom_bars: List[Dict], myc_en
     ax.tick_params(colors="#b8b2a0", labelsize=8)
     ax.grid(axis="x", alpha=0.18, color="#8a8578")
 
-    # Panel B: 16-Bar Sliding Genomic Trajectory (MYC Promoter vs MYC Distal Enhancer EH38E2666086)
+    # Panel B: 16-Bar Sliding Genomic Trajectory (MYC Promoter vs MYC-335 [-335kb] vs MYC [-89kb])
     ax = axes[1]
     ax.set_facecolor("#181c16")
     xb = np.arange(1, 17)
-    ax.plot(xb, [b["prom_axis"] for b in myc_prom_bars], "o-", color="#f59e0b", lw=2.2, ms=5, label="MYC Promoter (TSS Axis)")
-    ax.plot(xb, [b["prom_axis"] for b in myc_enh_bars], "s-", color="#38bdf8", lw=2.2, ms=5, label="MYC Enhancer (-89.4kb)")
-    ax.fill_between(xb, [b["prom_axis"] for b in myc_prom_bars], [b["prom_axis"] for b in myc_enh_bars], color="#a78bfa", alpha=0.15)
+    ax.plot(xb, [b["prom_axis"] for b in myc_prom_bars], "o-", color="#f59e0b", lw=2.2, ms=4.5, label="MYC Promoter (TSS)")
+    ax.plot(xb, [b["prom_axis"] for b in myc335_g_bars], "D-", color="#ef4444", lw=2.2, ms=4.8, label="MYC-335 (-335kb, rs6983267 G)")
+    ax.plot(xb, [b["prom_axis"] for b in myc_enh_bars], "s--", color="#38bdf8", lw=1.6, ms=3.8, alpha=0.85, label="MYC enhD (-89.4kb)")
+    ax.axvspan(7.5, 9.5, color="#ef4444", alpha=0.14, label="rs6983267 TCF7L2 core")
     ax.axhline(0.0, color="#8a8578", ls="--", lw=1.0)
     ax.set_xlabel("Musical Bar / Genomic Window (1..16 across 400 bp)", color="#e5e0d2", fontsize=8.5)
     ax.set_ylabel("Σ⁻¹ Projected Promoter(+) ↔ Enhancer(-) Axis", color="#e5e0d2", fontsize=8.5)
-    ax.set_title("B. MYC Promoter vs. Distal Enhancer Trajectory", color="#e0be78", fontsize=9.8, fontweight="bold")
+    ax.set_title("B. MYC Promoter vs. MYC-335 (-335 kb) Trajectory", color="#e0be78", fontsize=9.8, fontweight="bold")
     ax.tick_params(colors="#b8b2a0", labelsize=8)
     ax.grid(alpha=0.18, color="#8a8578")
-    ax.legend(loc="lower right", fontsize=7.5, facecolor="#141712", edgecolor="#3a4036", labelcolor="#e5e0d2")
+    ax.legend(loc="lower left", fontsize=7.0, facecolor="#141712", edgecolor="#3a4036", labelcolor="#e5e0d2")
 
     # Panel C: Dudkin-Ershov / MDL Hierarchy Sweep on 265 Human Regulatory Sequences
     ax = axes[2]
@@ -809,8 +825,12 @@ def build_showcase_html(manifest: Dict[str, Any]) -> str:
         if tr.get("bars"):
             cells = []
             for b in tr["bars"][:16]:
+                is_wnt = (b["active_motif"] == "TCF7L2_Wnt")
                 is_p = b["prom_axis"] >= 0
-                bg = f"rgba(245,158,11,{0.20 + 0.55*abs(b['prom_axis']):.2f})" if is_p else f"rgba(56,189,248,{0.20 + 0.55*abs(b['prom_axis']):.2f})"
+                if is_wnt:
+                    bg = "rgba(239,68,68,0.78)"
+                else:
+                    bg = f"rgba(245,158,11,{0.20 + 0.55*abs(b['prom_axis']):.2f})" if is_p else f"rgba(56,189,248,{0.20 + 0.55*abs(b['prom_axis']):.2f})"
                 cells.append(
                     f'<div class="bar-cell" style="background:{bg}" title="Bar {b["bar"]} ({b["bp_start"]}bp): GC={b["gc_pct"]}%, CpG O/E={b["cpg_oe"]}, Motif={b["active_motif"]}, DNA={b["dna_bpt"]} b/w">'
                     f'<span class="bn">{b["bar"]}</span><span class="bm">{b["active_motif"].split("_")[0]}</span></div>'
@@ -933,26 +953,84 @@ def main():
         flush=True,
     )
 
-    # Extract featured matched human gene pairs: MYC & POLR2A!
+    # Extract featured matched human gene pairs: MYC, MYC-335 (chr8q24, rs6983267 G & T), & POLR2A!
+    myc335_data = json.load(open(os.path.join(OUT_DIR, "myc335_grch38_real.json")))
     myc_p_rep = extract_dna_sequence_representation(prom_by_gene["MYC"]["seq"], n_windows=16)
     myc_e_rep = extract_dna_sequence_representation(enh_by_id["MYC_EH38E2666086"]["seq"], n_windows=16)
+    myc335_g_rep = extract_dna_sequence_representation(myc335_data["seq_400bp_G_risk"], n_windows=16)
+    myc335_t_rep = extract_dna_sequence_representation(myc335_data["seq_400bp_T_prot"], n_windows=16)
     pol_p_rep = extract_dna_sequence_representation(prom_by_gene["POLR2A"]["seq"], n_windows=8)
     pol_e_rep = extract_dna_sequence_representation(enh_by_id["POLR2A_EH38E1844347"]["seq"], n_windows=8)
 
     myc_p_bars = dna_to_bar_controls(myc_p_rep, audit, relax=0.18)
     myc_e_bars = dna_to_bar_controls(myc_e_rep, audit, relax=0.18)
+    myc335_g_bars = dna_to_bar_controls(myc335_g_rep, audit, relax=0.18)
+    myc335_t_bars = dna_to_bar_controls(myc335_t_rep, audit, relax=0.18)
     pol_p_bars = dna_to_bar_controls(pol_p_rep, audit, relax=0.18)
     pol_e_bars = dna_to_bar_controls(pol_e_rep, audit, relax=0.18)
 
-    fig_p = render_audit_figure(audit, myc_p_bars, myc_e_bars)
+    fig_p = render_audit_figure(audit, myc_p_bars, myc_e_bars, myc335_g_bars)
 
     tracks_manifest = []
 
-    # Track 1: Human MYC Promoter (Directional TSS Cadence)
-    st1, m1 = render_dna_track(myc_p_bars, mode="promoter", bpm=108.0, seed=7101)
-    a1 = _master_and_export(st1, "01_myc_promoter_tss_cadence", bpm=108.0, n_bars=16)
+    # FEATURED MYC-335 TRACKS FIRST (requested explicitly!)
+    # Track 01 (MYC-335 Solo): Human MYC-335 Super-Enhancer (-335 kb, chr8q24, Risk G-Allele rs6983267)
+    st_m335, mm335 = render_dna_track(myc335_g_bars, mode="enhancer", bpm=98.0, seed=7601)
+    am335 = _master_and_export(st_m335, "01_myc335_super_enhancer_rs6983267_G", bpm=98.0, n_bars=16)
+    wnt_bars_g = [b["bar"] for b in myc335_g_bars if b["active_motif"] == "TCF7L2_Wnt"]
+    wnt_bars_t = [b["bar"] for b in myc335_t_bars if b["active_motif"] == "TCF7L2_Wnt"]
     tracks_manifest.append(dict(
-        title="01. Human MYC Promoter — Directional TSS Cadence",
+        title="01. Human MYC-335 Super-Enhancer (-335 kb, chr8q24, Risk G-Allele)",
+        subtitle=f"Real GRCh38 chr8:127,400,860–127,401,259 centered on rs6983267 [G] · Mean GC={np.mean([b['gc_pct'] for b in myc335_g_bars]):.1f}% · TCF7L2/Wnt bars: {wnt_bars_g}",
+        badge="MYC-335 · RISK G",
+        description="The legendary chr8q24 colorectal/prostate cancer super-enhancer (-335 kb upstream of MYC; Tuupanen et al. 2009, Sur et al. Science 2012). Right across the center bars where rs6983267 [G] creates the canonical TCF7L2/Wnt binding site (TGAAAGG / CCTTTCA, crimson bars), the self-abstracted DNA triggers a rising Wnt activation surge over the expansive D-Dorian enhancer bed.",
+        mp3=am335["mp3"], audio=am335, bars=myc335_g_bars,
+        extra_meta=f"TCF7L2/Wnt hits: {len(wnt_bars_g)} bars · Notes: {mm335['n_lead_notes']} · Pitch H={mm335['pitch_entropy_bits']}b",
+    ))
+
+    # Track 02 (MYC-335 ⊃ MYC Promoter 335 kb Chromatin Loop!)
+    st_m335_lp, mm335_lp = render_dna_track(myc_p_bars, mode="chromatin_loop", nest_ctrl=myc335_g_bars, bpm=108.0, seed=7602)
+    am335_lp = _master_and_export(st_m335_lp, "02_myc335_in_myc_promoter_335kb_loop", bpm=108.0, n_bars=16)
+    tracks_manifest.append(dict(
+        title="02. MYC-335 (G) ⊃ MYC Promoter — The 335 kb Chromatin Super-Loop (A ⊃ B)",
+        subtitle="Nested Macro-Invariant Feature Injection · MYC Promoter Host A locked · MYC-335 Nest B loops in across 335 kb!",
+        badge="MYC-335 ⊃ MYC PROM",
+        description="The exact 335 kb 3D chromatin loop: MYC Promoter anchors its directional CpG/TSS chamber-jazz cadence (Host A), while MYC-335's TCF7L2/Wnt & pioneer motif bursts loop in across 335 kb and fire singing Plexi guitar + octave brass surges strictly inside the Promoter's open low-C_fb pockets!",
+        mp3=am335_lp["mp3"], audio=am335_lp, bars=myc335_g_bars,
+        extra_meta=f"Pocket injections: {mm335_lp['pocket_injections']}/16 bars · TCF7L2/Wnt surges: {len(wnt_bars_g)} · Pitch H={mm335_lp['pitch_entropy_bits']}b",
+    ))
+
+    # Track 03: Single-Base Variant Effect (1-bp SNV Audible VEP!): MYC-335 Protective (T) -> Cancer-Risk (G) on MYC Promoter!
+    # Bars 1-8: MYC-335 [T] (center window bars 5..12 where rs6983267 sits!) looping onto MYC Promoter
+    # Bars 9-16: Exact same DNA with ONLY 1 single base flipped T -> G (rs6983267)!
+    bpm_snp = 104.0
+    t_mid8 = myc335_t_bars[4:12]
+    g_mid8 = myc335_g_bars[4:12]
+    p_mid8 = myc_p_bars[4:12]
+    s_snp_t, _ = render_dna_track(p_mid8, mode="chromatin_loop", nest_ctrl=t_mid8, bpm=bpm_snp, seed=7609)
+    s_snp_g, _ = render_dna_track(p_mid8, mode="chromatin_loop", nest_ctrl=g_mid8, bpm=bpm_snp, seed=7609)  # SAME SEED so ONLY the 1-bp DNA diff changes the music!!
+    bn_snp = int(round(8 * 4.0 * 60.0 / bpm_snp * SR))
+    xf_s = int(0.04 * SR)
+    st_snp = np.zeros((2 * bn_snp + int(0.5 * SR), 2), dtype=np.float64)
+    st_snp[:bn_snp] += s_snp_t[:bn_snp]
+    st_snp[bn_snp - xf_s : bn_snp] *= np.linspace(1.0, 0.0, xf_s)[:, None]
+    seg_g = s_snp_g[: bn_snp + int(0.4 * SR)].copy(); seg_g[:xf_s] *= np.linspace(0.0, 1.0, xf_s)[:, None]
+    st_snp[bn_snp - xf_s : bn_snp - xf_s + len(seg_g)] += seg_g
+    a_snp = _master_and_export(st_snp, "03_myc335_rs6983267_1bp_T_to_G_vep", bpm=bpm_snp, n_bars=16)
+    tracks_manifest.append(dict(
+        title="03. Single-Base SNP Effect (1-bp Audible VEP): MYC-335 Protective [T] → Risk [G]",
+        subtitle=f"IDENTICAL random seed & MYC Promoter Host · ONLY chr8:127,401,060 flipped T → G (rs6983267) · Wnt bars: T={wnt_bars_t} vs G={wnt_bars_g}",
+        badge="1-BP SNV · T → G",
+        description="Bars 1–8 play the Protective [T] allele of MYC-335 (TCF7L2 motif disrupted: TGAAAGT) looping onto the MYC Promoter. At Bar 9, the exact same sequence and random seed replay with ONE single base flipped T → G (TGAAAGG): listen at Bars 12–13 as the newly formed TCF7L2/Wnt motif ignites a brass + singing guitar flare!",
+        mp3=a_snp["mp3"], audio=a_snp, bars=t_mid8 + g_mid8,
+        extra_meta=f"1-bp mutation at chr8:127,401,060 · Identical seed (7609) · T Wnt={len(wnt_bars_t)} → G Wnt={len(wnt_bars_g)}",
+    ))
+
+    # Track 04: Human MYC Promoter (Directional TSS Cadence)
+    st1, m1 = render_dna_track(myc_p_bars, mode="promoter", bpm=108.0, seed=7101)
+    a1 = _master_and_export(st1, "04_myc_promoter_tss_cadence", bpm=108.0, n_bars=16)
+    tracks_manifest.append(dict(
+        title="04. Human MYC Promoter — Directional TSS Cadence",
         subtitle="Homo sapiens MYC Core Promoter (400 bp) · Mean GC={:.1f}% · CpG O/E={:.2f}".format(
             float(np.mean([b["gc_pct"] for b in myc_p_bars])), float(np.mean([b["cpg_oe"] for b in myc_p_bars]))
         ),
@@ -962,39 +1040,26 @@ def main():
         extra_meta=f"Notes: {m1['n_lead_notes']} · Pitch H={m1['pitch_entropy_bits']}b · Mean Δ={m1['mean_abs_interval']}st",
     ))
 
-    # Track 2: Human MYC Distal Enhancer (-89.4 kb upstream of MYC!)
+    # Track 05: Human MYC Distal Enhancer (-89.4 kb upstream of MYC!)
     st2, m2 = render_dna_track(myc_e_bars, mode="enhancer", bpm=96.0, seed=7202)
-    a2 = _master_and_export(st2, "02_myc_enhancer_modular_archipelago", bpm=96.0, n_bars=16)
+    a2 = _master_and_export(st2, "05_myc_enhancer_modular_archipelago", bpm=96.0, n_bars=16)
     tracks_manifest.append(dict(
-        title="02. Human MYC Distal Enhancer — Modular Archipelago",
+        title="05. Human MYC Distal Enhancer (-89.4 kb) — Modular Archipelago",
         subtitle="ENCODE enhD MYC_EH38E2666086 (-89.4 kb upstream, 400 bp) · Mean GC={:.1f}% · CpG O/E={:.2f}".format(
             float(np.mean([b["gc_pct"] for b in myc_e_bars])), float(np.mean([b["cpg_oe"] for b in myc_e_bars]))
         ),
-        badge="ENHANCER · MODULAR",
+        badge="ENHANCER · -89.4 KB",
         description="AT-rich nucleosome bendability, palindromic symmetry, and distal AP-1/GATA/FOX/E-box clusters map onto a spacious D-Dorian modal groove with bidirectional Q ↔ A call-and-response (smoky muted brass swells, warm hollowbody guitar, and JI crystal echoes).",
         mp3=a2["mp3"], audio=a2, bars=myc_e_bars,
         extra_meta=f"Notes: {m2['n_lead_notes']} · Pitch H={m2['pitch_entropy_bits']}b · Mean Δ={m2['mean_abs_interval']}st",
     ))
 
-    # Track 3: MYC Enhancer ⊃ MYC Promoter — 3D Chromatin Loop (Nested A ⊃ B Feature Injection!)
-    st3, m3 = render_dna_track(myc_p_bars, mode="chromatin_loop", nest_ctrl=myc_e_bars, bpm=108.0, seed=7303)
-    a3 = _master_and_export(st3, "03_myc_enhancer_in_promoter_chromatin_loop", bpm=108.0, n_bars=16)
-    tracks_manifest.append(dict(
-        title="03. MYC Enhancer ⊃ MYC Promoter — 3D Chromatin Loop (A ⊃ B Injection)",
-        subtitle="Nested Macro-Invariant Feature Injection · Promoter Host A locked · Enhancer Nest B loops in at -89.4 kb!",
-        badge="ENHANCER ⊃ PROMOTER",
-        description="The musical equivalent of 3D enhancer–promoter looping: the MYC Promoter holds its directional TSS harmonic anchor and walking bass invariant (Host A), while the distal MYC Enhancer's TF-motif bursts (singing tube guitar + brass swells) inject strictly into open low-C_fb structural pockets!",
-        mp3=a3["mp3"], audio=a3, bars=myc_p_bars,
-        extra_meta=f"Pocket injections: {m3['pocket_injections']}/16 bars · Notes: {m3['n_lead_notes']} · Pitch H={m3['pitch_entropy_bits']}b",
-    ))
-
-    # Track 4: POLR2A (RNA Polymerase II) 24-Bar Side-by-Side Genomic Suite (Promoter -> Enhancer -> Loop!)
+    # Track 06: POLR2A (RNA Polymerase II) 24-Bar Side-by-Side Genomic Suite (Promoter -> Enhancer -> Loop!)
     bpm4 = 104.0
     s4_a, _ = render_dna_track(pol_p_bars, mode="promoter", bpm=bpm4, seed=7401)
     s4_b, _ = render_dna_track(pol_e_bars, mode="enhancer", bpm=bpm4, seed=7402)
     s4_c, m4c = render_dna_track(pol_p_bars, mode="chromatin_loop", nest_ctrl=pol_e_bars, bpm=bpm4, seed=7403)
     bar_n = int(round(8 * 4.0 * 60.0 / bpm4 * SR))
-    # Smooth 40ms overlap-add crossfade between the 3 8-bar genomic movements!
     xf = int(0.04 * SR)
     st4 = np.zeros((3 * bar_n + int(0.6 * SR), 2), dtype=np.float64)
     st4[:bar_n] += s4_a[:bar_n]
@@ -1004,9 +1069,9 @@ def main():
     st4[2 * bar_n - 2 * xf : 2 * bar_n - xf] *= np.linspace(1.0, 0.0, xf)[:, None]
     seg_c = s4_c[: bar_n + int(0.4 * SR)].copy(); seg_c[:xf] *= np.linspace(0.0, 1.0, xf)[:, None]
     st4[2 * bar_n - 2 * xf : 2 * bar_n - 2 * xf + len(seg_c)] += seg_c
-    a4 = _master_and_export(st4, "04_polr2a_promoter_enhancer_loop_suite", bpm=bpm4, n_bars=24)
+    a4 = _master_and_export(st4, "06_polr2a_promoter_enhancer_loop_suite", bpm=bpm4, n_bars=24)
     tracks_manifest.append(dict(
-        title="04. POLR2A (RNA Pol II) — 3-Act Genomic Suite (Promoter → Enhancer → Loop)",
+        title="06. POLR2A (RNA Pol II) — 3-Act Genomic Suite (Promoter → Enhancer → Loop)",
         subtitle="Bars 1–8: POLR2A Promoter · Bars 9–16: POLR2A Distal Enhancer EH38E1844347 (-78.3 kb) · Bars 17–24: Chromatin Loop",
         badge="3-ACT A/B SUITE",
         description="Hear the contrast directly on a second human gene (RNA Polymerase II itself!): Act I establishes the tight CpG promoter anchor, Act II opens into the distal enhancer's modular brass/crystal space, and Act III loops both together.",
@@ -1014,16 +1079,16 @@ def main():
         extra_meta=f"24 bars · Loop pocket injections: {m4c['pocket_injections']}/8 bars",
     ))
 
-    # Track 5: Scientific Control — Naive A=C, C=D, G=E, T=G Base-to-Note Mapping on EXACT SAME MYC Promoter!
-    st5 = render_naive_acgt_control(prom_by_gene["MYC"]["seq"], n_notes=64, bpm=112.0)
-    a5 = _master_and_export(st5, "05_control_naive_acgt_myc_promoter", bpm=112.0, n_bars=8)
+    # Track 07: Scientific Control — Naive A=C, C=D, G=E, T=G Base-to-Note Mapping on EXACT SAME MYC-335 DNA!
+    st5 = render_naive_acgt_control(myc335_data["seq_400bp_G_risk"], n_notes=64, bpm=112.0)
+    a5 = _master_and_export(st5, "07_control_naive_acgt_myc335", bpm=112.0, n_bars=8)
     tracks_manifest.append(dict(
-        title="05. Control — Naive A/C/G/T Nucleotide Lookup (Same MYC Promoter DNA)",
+        title="07. Control — Naive A/C/G/T Nucleotide Lookup (Same MYC-335 DNA)",
         subtitle="Direct A=C, C=D, G=E, T=G raw base mapping (ZERO self-abstraction, ZERO manifold alignment)",
         badge="NAIVE CONTROL",
-        description="Why self-abstraction matters: mapping raw nucleotides directly to pitches treats base pairs like notes instead of low-level pixels, producing repetitive mechanical noise compared to Tracks 01–04.",
+        description="Why self-abstraction matters: mapping raw MYC-335 nucleotides directly to pitches treats base pairs like notes instead of low-level pixels, producing repetitive mechanical noise compared to Tracks 01–06.",
         mp3=a5["mp3"], audio=a5, bars=[],
-        extra_meta="64 raw nucleotides · 4-pitch lookup",
+        extra_meta="64 raw MYC-335 nucleotides · 4-pitch lookup",
     ))
 
     manifest = dict(

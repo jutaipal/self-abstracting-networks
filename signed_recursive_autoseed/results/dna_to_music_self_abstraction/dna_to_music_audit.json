@@ -3,61 +3,61 @@
     "n_total": 265,
     "n_promoters": 116,
     "n_enhancers": 149,
-    "oof_prom_vs_enh_auc": 0.8731,
+    "oof_prom_vs_enh_auc": 0.876,
     "mdl_optimal_K": 1,
-    "mdl_optimal_bpt": 2.75496,
-    "mdl_k1_bpt": 2.75496,
-    "mdl_nested_2_to_6_bpt": 2.84104,
-    "craft_raw_angle_deg": 30.94,
+    "mdl_optimal_bpt": 2.78289,
+    "mdl_k1_bpt": 2.78289,
+    "mdl_nested_2_to_6_bpt": 2.85991,
+    "craft_raw_angle_deg": 31.55,
     "craft_orth_angle_deg": 90.0,
     "top_prom_vs_enh_loadings": [
       [
         "cpg_oe",
-        0.5233
+        0.5177
       ],
       [
         "dinuc_bendability",
-        -0.4765
+        -0.4714
       ],
       [
         "gc_content",
-        0.4546
+        0.4497
       ],
       [
         "enhancer_tf_cluster",
-        -0.3191
+        -0.3498
       ],
       [
         "positional_grad",
-        0.2405
+        0.2379
       ],
       [
         "palindromic_sym",
-        0.2017
+        0.1995
       ],
       [
         "gc_box_sp1_ets",
-        0.1977
+        0.1956
       ],
       [
         "kmer_entropy",
-        -0.1446
+        -0.143
       ],
       [
         "tata_inr_core",
-        0.1356
+        0.1341
       ],
       [
         "helical_10_5bp",
-        -0.1095
-      ],
-      [
-        "motif_burst_conc",
-        -0.0379
+        -0.1083
       ],
       [
         "strand_skew_pol",
-        -0.0155
+        -0.0153
+      ],
+      [
+        "motif_burst_conc",
+        -0.0064
       ]
     ],
     "cert_promoter": {
@@ -72,13 +72,13 @@
       "low_ic_memorization_free": true
     },
     "cert_enhancer": {
-      "target_total_bits": 43.2484,
-      "target_bpt": 2.70303,
+      "target_total_bits": 43.4532,
+      "target_bpt": 2.71582,
       "community_id": "Enhancer",
-      "community_delta_bits": 1.0552,
-      "mean_abs_single_bits": 0.03578,
-      "max_abs_single_bits": 0.63439,
-      "max_single_share_pct": 1.4669,
+      "community_delta_bits": 1.0468,
+      "mean_abs_single_bits": 0.03548,
+      "max_abs_single_bits": 0.63846,
+      "max_single_share_pct": 1.4693,
       "n_peers_audited": 149,
       "low_ic_memorization_free": true
     },
@@ -86,47 +86,98 @@
       {
         "K": 1,
         "modularity_Q": 0.0,
-        "loso_mdl_bpt": 2.75496,
+        "loso_mdl_bpt": 2.78289,
         "delta_vs_k1_bpt": 0.0
       },
       {
         "K": 2,
-        "modularity_Q": 0.4011,
-        "loso_mdl_bpt": 2.762,
-        "delta_vs_k1_bpt": 0.00704
+        "modularity_Q": 0.3992,
+        "loso_mdl_bpt": 2.78739,
+        "delta_vs_k1_bpt": 0.0045
       },
       {
         "K": 3,
-        "modularity_Q": 0.4444,
-        "loso_mdl_bpt": 2.78571,
-        "delta_vs_k1_bpt": 0.03075
+        "modularity_Q": 0.4429,
+        "loso_mdl_bpt": 2.80983,
+        "delta_vs_k1_bpt": 0.02694
       },
       {
         "K": 4,
-        "modularity_Q": 0.4742,
-        "loso_mdl_bpt": 2.81545,
-        "delta_vs_k1_bpt": 0.06049
+        "modularity_Q": 0.474,
+        "loso_mdl_bpt": 2.83764,
+        "delta_vs_k1_bpt": 0.05475
       },
       {
         "K": 6,
-        "modularity_Q": 0.4616,
-        "loso_mdl_bpt": 2.8484,
-        "delta_vs_k1_bpt": 0.09344
+        "modularity_Q": 0.475,
+        "loso_mdl_bpt": 2.86518,
+        "delta_vs_k1_bpt": 0.08229
       }
     ]
   },
   "tracks": [
     {
-      "title": "01. Human MYC Promoter \u2014 Directional TSS Cadence",
+      "title": "01. Human MYC-335 Super-Enhancer (-335 kb, chr8q24, Risk G-Allele)",
+      "subtitle": "Real GRCh38 chr8:127,400,860\u2013127,401,259 centered on rs6983267 [G] \u00b7 Mean GC=46.7% \u00b7 TCF7L2/Wnt bars: [7, 8, 9, 12, 13, 14]",
+      "badge": "MYC-335 \u00b7 RISK G",
+      "description": "The legendary chr8q24 colorectal/prostate cancer super-enhancer (-335 kb upstream of MYC; Tuupanen et al. 2009, Sur et al. Science 2012). Right across the center bars where rs6983267 [G] creates the canonical TCF7L2/Wnt binding site (TGAAAGG / CCTTTCA, crimson bars), the self-abstracted DNA triggers a rising Wnt activation surge over the expansive D-Dorian enhancer bed.",
+      "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/01_myc335_super_enhancer_rs6983267_G.mp3",
+      "audio": {
+        "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/01_myc335_super_enhancer_rs6983267_G.wav",
+        "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/01_myc335_super_enhancer_rs6983267_G.mp3",
+        "duration_s": 39.56,
+        "peak_dbfs": -2.1,
+        "rms_dbfs": -16.3,
+        "cutouts": 0
+      },
+      "extra_meta": "TCF7L2/Wnt hits: 6 bars \u00b7 Notes: 67 \u00b7 Pitch H=3.519b",
+      "n_bars": 16
+    },
+    {
+      "title": "02. MYC-335 (G) \u2283 MYC Promoter \u2014 The 335 kb Chromatin Super-Loop (A \u2283 B)",
+      "subtitle": "Nested Macro-Invariant Feature Injection \u00b7 MYC Promoter Host A locked \u00b7 MYC-335 Nest B loops in across 335 kb!",
+      "badge": "MYC-335 \u2283 MYC PROM",
+      "description": "The exact 335 kb 3D chromatin loop: MYC Promoter anchors its directional CpG/TSS chamber-jazz cadence (Host A), while MYC-335's TCF7L2/Wnt & pioneer motif bursts loop in across 335 kb and fire singing Plexi guitar + octave brass surges strictly inside the Promoter's open low-C_fb pockets!",
+      "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/02_myc335_in_myc_promoter_335kb_loop.mp3",
+      "audio": {
+        "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/02_myc335_in_myc_promoter_335kb_loop.wav",
+        "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/02_myc335_in_myc_promoter_335kb_loop.mp3",
+        "duration_s": 35.94,
+        "peak_dbfs": -2.33,
+        "rms_dbfs": -16.24,
+        "cutouts": 0
+      },
+      "extra_meta": "Pocket injections: 11/16 bars \u00b7 TCF7L2/Wnt surges: 6 \u00b7 Pitch H=3.366b",
+      "n_bars": 16
+    },
+    {
+      "title": "03. Single-Base SNP Effect (1-bp Audible VEP): MYC-335 Protective [T] \u2192 Risk [G]",
+      "subtitle": "IDENTICAL random seed & MYC Promoter Host \u00b7 ONLY chr8:127,401,060 flipped T \u2192 G (rs6983267) \u00b7 Wnt bars: T=[7, 8, 12, 13, 14] vs G=[7, 8, 9, 12, 13, 14]",
+      "badge": "1-BP SNV \u00b7 T \u2192 G",
+      "description": "Bars 1\u20138 play the Protective [T] allele of MYC-335 (TCF7L2 motif disrupted: TGAAAGT) looping onto the MYC Promoter. At Bar 9, the exact same sequence and random seed replay with ONE single base flipped T \u2192 G (TGAAAGG): listen at Bars 12\u201313 as the newly formed TCF7L2/Wnt motif ignites a brass + singing guitar flare!",
+      "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/03_myc335_rs6983267_1bp_T_to_G_vep.mp3",
+      "audio": {
+        "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/03_myc335_rs6983267_1bp_T_to_G_vep.wav",
+        "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/03_myc335_rs6983267_1bp_T_to_G_vep.mp3",
+        "duration_s": 37.3,
+        "peak_dbfs": -2.14,
+        "rms_dbfs": -16.24,
+        "cutouts": 0
+      },
+      "extra_meta": "1-bp mutation at chr8:127,401,060 \u00b7 Identical seed (7609) \u00b7 T Wnt=5 \u2192 G Wnt=6",
+      "n_bars": 16
+    },
+    {
+      "title": "04. Human MYC Promoter \u2014 Directional TSS Cadence",
       "subtitle": "Homo sapiens MYC Core Promoter (400 bp) \u00b7 Mean GC=63.0% \u00b7 CpG O/E=0.79",
       "badge": "PROMOTER \u00b7 HOST A",
       "description": "High CpG island density, Sp1/ETS GC-boxes, and directional TSS strand polarity map via \u03a3\u207b\u00b9 transfer onto an anchored D-Minor chamber-jazz cadence (Rhodes, pipe organ, harpsichord shimmer on GC peaks, walking upright bass, hollowbody guitar motif lead).",
-      "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/01_myc_promoter_tss_cadence.mp3",
+      "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/04_myc_promoter_tss_cadence.mp3",
       "audio": {
-        "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/01_myc_promoter_tss_cadence.wav",
-        "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/01_myc_promoter_tss_cadence.mp3",
+        "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/04_myc_promoter_tss_cadence.wav",
+        "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/04_myc_promoter_tss_cadence.mp3",
         "duration_s": 35.94,
-        "peak_dbfs": -2.52,
+        "peak_dbfs": -2.51,
         "rms_dbfs": -16.22,
         "cutouts": 0
       },
@@ -134,50 +185,33 @@
       "n_bars": 16
     },
     {
-      "title": "02. Human MYC Distal Enhancer \u2014 Modular Archipelago",
+      "title": "05. Human MYC Distal Enhancer (-89.4 kb) \u2014 Modular Archipelago",
       "subtitle": "ENCODE enhD MYC_EH38E2666086 (-89.4 kb upstream, 400 bp) \u00b7 Mean GC=40.0% \u00b7 CpG O/E=0.34",
-      "badge": "ENHANCER \u00b7 MODULAR",
+      "badge": "ENHANCER \u00b7 -89.4 KB",
       "description": "AT-rich nucleosome bendability, palindromic symmetry, and distal AP-1/GATA/FOX/E-box clusters map onto a spacious D-Dorian modal groove with bidirectional Q \u2194 A call-and-response (smoky muted brass swells, warm hollowbody guitar, and JI crystal echoes).",
-      "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/02_myc_enhancer_modular_archipelago.mp3",
+      "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/05_myc_enhancer_modular_archipelago.mp3",
       "audio": {
-        "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/02_myc_enhancer_modular_archipelago.wav",
-        "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/02_myc_enhancer_modular_archipelago.mp3",
+        "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/05_myc_enhancer_modular_archipelago.wav",
+        "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/05_myc_enhancer_modular_archipelago.mp3",
         "duration_s": 40.38,
-        "peak_dbfs": -1.51,
+        "peak_dbfs": -1.59,
         "rms_dbfs": -16.27,
         "cutouts": 0
       },
-      "extra_meta": "Notes: 70 \u00b7 Pitch H=3.315b \u00b7 Mean \u0394=3.04st",
+      "extra_meta": "Notes: 70 \u00b7 Pitch H=3.305b \u00b7 Mean \u0394=3.04st",
       "n_bars": 16
     },
     {
-      "title": "03. MYC Enhancer \u2283 MYC Promoter \u2014 3D Chromatin Loop (A \u2283 B Injection)",
-      "subtitle": "Nested Macro-Invariant Feature Injection \u00b7 Promoter Host A locked \u00b7 Enhancer Nest B loops in at -89.4 kb!",
-      "badge": "ENHANCER \u2283 PROMOTER",
-      "description": "The musical equivalent of 3D enhancer\u2013promoter looping: the MYC Promoter holds its directional TSS harmonic anchor and walking bass invariant (Host A), while the distal MYC Enhancer's TF-motif bursts (singing tube guitar + brass swells) inject strictly into open low-C_fb structural pockets!",
-      "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/03_myc_enhancer_in_promoter_chromatin_loop.mp3",
-      "audio": {
-        "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/03_myc_enhancer_in_promoter_chromatin_loop.wav",
-        "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/03_myc_enhancer_in_promoter_chromatin_loop.mp3",
-        "duration_s": 35.94,
-        "peak_dbfs": -2.7,
-        "rms_dbfs": -16.22,
-        "cutouts": 0
-      },
-      "extra_meta": "Pocket injections: 12/16 bars \u00b7 Notes: 95 \u00b7 Pitch H=3.413b",
-      "n_bars": 16
-    },
-    {
-      "title": "04. POLR2A (RNA Pol II) \u2014 3-Act Genomic Suite (Promoter \u2192 Enhancer \u2192 Loop)",
+      "title": "06. POLR2A (RNA Pol II) \u2014 3-Act Genomic Suite (Promoter \u2192 Enhancer \u2192 Loop)",
       "subtitle": "Bars 1\u20138: POLR2A Promoter \u00b7 Bars 9\u201316: POLR2A Distal Enhancer EH38E1844347 (-78.3 kb) \u00b7 Bars 17\u201324: Chromatin Loop",
       "badge": "3-ACT A/B SUITE",
       "description": "Hear the contrast directly on a second human gene (RNA Polymerase II itself!): Act I establishes the tight CpG promoter anchor, Act II opens into the distal enhancer's modular brass/crystal space, and Act III loops both together.",
-      "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/04_polr2a_promoter_enhancer_loop_suite.mp3",
+      "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/06_polr2a_promoter_enhancer_loop_suite.mp3",
       "audio": {
-        "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/04_polr2a_promoter_enhancer_loop_suite.wav",
-        "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/04_polr2a_promoter_enhancer_loop_suite.mp3",
+        "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/06_polr2a_promoter_enhancer_loop_suite.wav",
+        "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/06_polr2a_promoter_enhancer_loop_suite.mp3",
         "duration_s": 55.76,
-        "peak_dbfs": -2.19,
+        "peak_dbfs": -1.79,
         "rms_dbfs": -16.25,
         "cutouts": 0
       },
@@ -185,20 +219,20 @@
       "n_bars": 16
     },
     {
-      "title": "05. Control \u2014 Naive A/C/G/T Nucleotide Lookup (Same MYC Promoter DNA)",
+      "title": "07. Control \u2014 Naive A/C/G/T Nucleotide Lookup (Same MYC-335 DNA)",
       "subtitle": "Direct A=C, C=D, G=E, T=G raw base mapping (ZERO self-abstraction, ZERO manifold alignment)",
       "badge": "NAIVE CONTROL",
-      "description": "Why self-abstraction matters: mapping raw nucleotides directly to pitches treats base pairs like notes instead of low-level pixels, producing repetitive mechanical noise compared to Tracks 01\u201304.",
-      "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/05_control_naive_acgt_myc_promoter.mp3",
+      "description": "Why self-abstraction matters: mapping raw MYC-335 nucleotides directly to pitches treats base pairs like notes instead of low-level pixels, producing repetitive mechanical noise compared to Tracks 01\u201306.",
+      "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/07_control_naive_acgt_myc335.mp3",
       "audio": {
-        "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/05_control_naive_acgt_myc_promoter.wav",
-        "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/05_control_naive_acgt_myc_promoter.mp3",
+        "wav": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/07_control_naive_acgt_myc335.wav",
+        "mp3": "/home/agy/.gemini/antigravity-cli/scratch/san-signed-recursive/signed_recursive_autoseed/results/dna_to_music_self_abstraction/audio/07_control_naive_acgt_myc335.mp3",
         "duration_s": 17.52,
-        "peak_dbfs": -5.24,
+        "peak_dbfs": -5.27,
         "rms_dbfs": -16.09,
         "cutouts": 0
       },
-      "extra_meta": "64 raw nucleotides \u00b7 4-pitch lookup",
+      "extra_meta": "64 raw MYC-335 nucleotides \u00b7 4-pitch lookup",
       "n_bars": 0
     }
   ]
