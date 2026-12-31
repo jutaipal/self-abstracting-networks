@@ -198,9 +198,105 @@ def compile_bounded_degree_universal(values: Sequence[int]) -> BoundedDegreeGrap
     return BoundedDegreeGraph(nodes=nodes, root_id=root, k_input_bits=k_bits)
 
 
+def _elias_gamma_encode(n: int) -> str:
+    """Self-delimiting prefix-free Elias gamma code for positive integer `n >= 1`."""
+    if n < 1:
+        raise ValueError(f"Elias gamma requires n >= 1, got {n}")
+    b = format(n, "b")
+    return ("0" * (len(b) - 1)) + b
+
+
+def _elias_gamma_decode(bits: str, pos: int) -> Tuple[int, int]:
+    zeros = 0
+    while pos + zeros < len(bits) and bits[pos + zeros] == "0":
+        zeros += 1
+    start = pos + zeros
+    end = start + zeros + 1
+    val = int(bits[start:end], 2)
+    return val, end
+
+
+def _fixed_encode(val: int, width: int) -> str:
+    if width == 0:
+        return ""
+    return format(val, f"0{width}b")
+
+
+def _fixed_decode(bits: str, pos: int, width: int) -> Tuple[int, int]:
+    if width == 0:
+        return 0, pos
+    return int(bits[pos : pos + width], 2), pos + width
+
+
+def decode_two_part_graph_bits(bitstring: str) -> List[int]:
+    """Exact prefix-free decoder for bitstrings emitted by `analyze_two_part_graph_mdl`.
+    Guarantees by construction that reported MDL bits satisfy Kraft's inequality!"""
+    pos = 0
+    mode = bitstring[pos]
+    pos += 1
+    k_bits, pos = _elias_gamma_decode(bitstring, pos)
+    k_bits -= 1  # shifted by +1 for k=0 support
+    v_bits, pos = _elias_gamma_decode(bitstring, pos)
+    min_val_off, pos = _elias_gamma_decode(bitstring, pos)
+    min_val_sign = -1 if bitstring[pos] == "1" else 1
+    pos += 1
+    min_val = min_val_sign * (min_val_off - 1)
+    n = 1 << k_bits
+
+    if mode == "0":
+        # Raw flat table fallback (no library/DAG overhead)
+        out = []
+        for _ in range(n):
+            v, pos = _fixed_decode(bitstring, pos, v_bits)
+            out.append(min_val + v)
+        return out
+
+    # Mode "1": Two-Part Library + DAG encoding (`L(L)` macro defs + `L(G | L)` non-macro defs + root)
+    n_nodes, pos = _elias_gamma_decode(bitstring, pos)
+    n_macros, pos = _elias_gamma_decode(bitstring, pos)
+    n_macros -= 1
+    ptr_w = max(1, (n_nodes - 1).bit_length())
+    bit_w = max(1, (max(k_bits, 1) - 1).bit_length()) if k_bits > 1 else 1
+
+    # Nodes stored in topological order (id = 0 .. n_nodes - 1); children always have id < cur_id!
+    # Part 1: Library macro IDs + definitions (`L(L)`), Part 2: non-macro nodes (`L(G | L)`) + root
+    nodes: Dict[int, Tuple[Any, ...]] = {}
+    for _ in range(n_macros):
+        cid, pos = _fixed_decode(bitstring, pos, ptr_w)
+        b_idx, pos = _fixed_decode(bitstring, pos, bit_w)
+        lo, pos = _fixed_decode(bitstring, pos, ptr_w)
+        hi, pos = _fixed_decode(bitstring, pos, ptr_w)
+        nodes[cid] = ("mux", b_idx, lo, hi)
+    for _ in range(n_nodes - n_macros):
+        cid, pos = _fixed_decode(bitstring, pos, ptr_w)
+        is_mux = bitstring[pos] == "1"
+        pos += 1
+        if not is_mux:
+            v, pos = _fixed_decode(bitstring, pos, v_bits)
+            nodes[cid] = ("leaf", min_val + v)
+        else:
+            b_idx, pos = _fixed_decode(bitstring, pos, bit_w)
+            lo, pos = _fixed_decode(bitstring, pos, ptr_w)
+            hi, pos = _fixed_decode(bitstring, pos, ptr_w)
+            nodes[cid] = ("mux", b_idx, lo, hi)
+    root_cid, pos = _fixed_decode(bitstring, pos, ptr_w)
+
+    out = []
+    for x in range(n):
+        cur = root_cid
+        while True:
+            nd = nodes[cur]
+            if nd[0] == "leaf":
+                out.append(nd[1])
+                break
+            bit_val = (x >> nd[1]) & 1
+            cur = nd[2] if bit_val == 0 else nd[3]
+    return out
+
+
 @dataclass
 class TwoPartMDLReport:
-    """Honest Two-Part MDL report explicitly charging Language/Library Learning Cost `L(L)`."""
+    """Honest, bit-exact, round-trip-decoded Two-Part MDL report explicitly charging `L(L)`."""
 
     table_size_N: int
     value_alphabet_M: int
@@ -210,9 +306,10 @@ class TwoPartMDLReport:
     congruence_dag_nodes: int
     congruence_dag_mdl_bits: float
     library_macros_learned: int
-    language_cost_bits: float          # Explicit L(L): cost of defining the learned library!
-    program_given_lang_bits: float     # Explicit L(G | L): cost of calling library macros!
-    two_part_total_mdl_bits: float     # L(L) + L(G | L)
+    language_cost_bits: float          # Exact serialized L(L) bits!
+    program_given_lang_bits: float     # Exact serialized L(G | L) bits!
+    two_part_total_mdl_bits: float     # Exact serialized total bitstring length == len(bitstring)!
+    roundtrip_decoded_exact: bool      # Verified `decode_two_part_graph_bits(bits) == values`!
     compression_ratio_vs_raw: float
     beats_counting_bound: bool         # True ONLY for structured/compressible functions, False for random!
 
@@ -225,38 +322,44 @@ def analyze_two_part_graph_mdl(
     *,
     value_bits: Optional[int] = None,
 ) -> TwoPartMDLReport:
-    """Computes:
-      1. Raw bounded-degree tree MDL,
-      2. Congruence-quotient (hash-consed intermediate equivalence) DAG MDL,
-      3. HASA-style recursive macro library Two-Part MDL (`L(L) + L(G | L)`),
-      4. Exact Shannon/Kolmogorov finite counting lower bound (`N * log2(M)`).
+    """Builds a REAL, prefix-free, round-trip-verified binary encoding for `values` comparing:
+      1. Raw flat prefix-free table encoding (mode '0'),
+      2. Congruence-quotient DAG + HASA reusable macro library Two-Part encoding (`L(L) + L(G | L)`, mode '1'),
+      3. Exact Shannon/Kolmogorov finite counting lower bound (`N * log2(M)`).
 
-    Explicitly charges language definition cost `L(L)` so incompressible pseudorandom tables
-    CANNOT cheat the counting lower bound!
+    Because every reported bit count is the EXACT length of a verified decodable prefix-free
+    bitstring (`decode_two_part_graph_bits(bits) == values`), Kraft's inequality holds by
+    construction — cheating the counting lower bound is mathematically impossible!
     """
     vals = [int(v) for v in values]
     n = len(vals)
     if n == 0 or (n & (n - 1)) != 0:
         raise ValueError(f"Table length must be a power of 2, got {n}")
     k_bits = int(round(math.log2(n)))
+    min_val = min(vals)
+    max_span = max(vals) - min_val
     uniq_vals = sorted(set(vals))
     M = max(2, len(uniq_vals))
-    v_bits = int(value_bits) if value_bits is not None else max(1, int(math.ceil(math.log2(M))))
+    v_bits = int(value_bits) if value_bits is not None else max(1, max_span.bit_length())
+    if (1 << v_bits) <= max_span:
+        v_bits = max(1, max_span.bit_length())
     counting_lb = float(n * math.log2(M))
 
-    # 1. Raw bounded-degree binary decision tree: `2^(k+1) - 1` nodes
-    #    Each leaf costs `1 + v_bits` bits; each internal mux costs `1 + ceil(log2(k+1))` bits.
-    raw_nodes = 2 * n - 1
-    bit_id_bits = max(1.0, math.log2(max(k_bits, 2)))
-    raw_mdl = float(n * (1.0 + v_bits) + (n - 1) * (1.0 + bit_id_bits))
+    header_common = (
+        _elias_gamma_encode(k_bits + 1)
+        + _elias_gamma_encode(v_bits)
+        + _elias_gamma_encode(abs(min_val) + 1)
+        + ("1" if min_val < 0 else "0")
+    )
 
-    # 2. Congruence Quotient (Hash-Consing / Equivalence of Intermediate Computations):
-    #    Collapse identical subtrees bottom-up AND prune dead muxes where `lo == hi` (ROBDD reduction!).
-    #    Each distinct canonical signature is stored ONCE (exact finite congruence quotient!).
+    # 1. Exact serialized flat table bitstring (mode '0')
+    raw_bits_str = "0" + header_common + "".join(_fixed_encode(v - min_val, v_bits) for v in vals)
+    raw_mdl = float(len(raw_bits_str))
+    raw_nodes = 2 * n - 1
+
+    # 2. Congruence Quotient (Hash-Consing / ROBDD Equivalence of Intermediate Computations)
     canon_id_of_sig: Dict[Tuple[Any, ...], int] = {}
     sig_of_id: Dict[int, Tuple[Any, ...]] = {}
-    subtree_counts: Dict[int, int] = {}
-    subtree_tree_cost: Dict[int, float] = {}
 
     def _canonicalize(bit_k: int, offset: int) -> int:
         if bit_k == 0:
@@ -265,74 +368,81 @@ def analyze_two_part_graph_mdl(
                 cid = len(canon_id_of_sig)
                 canon_id_of_sig[sig] = cid
                 sig_of_id[cid] = sig
-                subtree_tree_cost[cid] = 1.0 + float(v_bits)
-            cid = canon_id_of_sig[sig]
-            subtree_counts[cid] = subtree_counts.get(cid, 0) + 1
-            return cid
+            return canon_id_of_sig[sig]
         lo = _canonicalize(bit_k - 1, offset)
         hi = _canonicalize(bit_k - 1, offset + (1 << (bit_k - 1)))
         if lo == hi:
-            # Semantically redundant decision (congruence collapse!) -> return child directly
             return lo
         sig = ("mux", bit_k - 1, lo, hi)
         if sig not in canon_id_of_sig:
             cid = len(canon_id_of_sig)
             canon_id_of_sig[sig] = cid
             sig_of_id[cid] = sig
-            subtree_tree_cost[cid] = 1.0 + bit_id_bits + subtree_tree_cost[lo] + subtree_tree_cost[hi]
-        cid = canon_id_of_sig[sig]
-        subtree_counts[cid] = subtree_counts.get(cid, 0) + 1
-        return cid
+        return canon_id_of_sig[sig]
 
     root_cid = _canonicalize(k_bits, 0)
-    dag_nodes = len(canon_id_of_sig)
-    # Exact bit cost to specify the DAG itself: each internal node stores (bit_id, ptr_lo, ptr_hi)
-    ptr_bits = max(1.0, math.log2(max(dag_nodes, 2)))
-    dag_mdl = 0.0
-    for cid, sig in sig_of_id.items():
-        if sig[0] == "leaf":
-            dag_mdl += 1.0 + float(v_bits)
-        else:
-            dag_mdl += 1.0 + bit_id_bits + 2.0 * ptr_bits
+    dag_nodes = len(sig_of_id)
 
-    # 3. HASA-Style Reusable Macro Library Two-Part MDL (Explicit `L(L) + L(G | L)`):
-    #    A shared subgraph `cid` (non-leaf, non-root, used `r >= 2` times) is promoted into
-    #    library `L` ONLY when paying explicit definition cost `L_def` + `r * L_call` strictly
-    #    beats inline duplication! (Exact counterpart of Lean Thm 3 & Thm 6!)
-    #    Compute exact parent reference counts inside the canonical DAG:
+    # Identify reusable subgraphs (`in_deg >= 2` non-leaf non-root nodes) as library macros L(L)
     in_deg: Dict[int, int] = {cid: 0 for cid in sig_of_id}
     for cid, sig in sig_of_id.items():
         if sig[0] == "mux":
             in_deg[sig[2]] += 1
             in_deg[sig[3]] += 1
     in_deg[root_cid] += 1
+    macro_ids = sorted(cid for cid, sig in sig_of_id.items() if sig[0] == "mux" and cid != root_cid and in_deg[cid] >= 2)
+    macro_set = set(macro_ids)
 
-    # Greedy macro selection charging explicit library header `L(L)`!
-    macros: List[int] = []
-    for cid, sig in sig_of_id.items():
-        if sig[0] == "mux" and cid != root_cid and in_deg[cid] >= 2:
-            macros.append(cid)
+    ptr_w = max(1, (dag_nodes - 1).bit_length())
+    bit_w = max(1, (max(k_bits, 1) - 1).bit_length()) if k_bits > 1 else 1
 
-    # Encode the reduced graph as:
-    #   L(L)     = library header (4 bits) + definition of each reusable macro node
-    #   L(G | L) = definition of remaining non-macro nodes referencing macros via `log2(|L|+1)` call bits
-    if macros:
-        lang_bits = 4.0 + len(macros) * (1.0 + bit_id_bits + 2.0 * ptr_bits)
-        non_macro_leaves = sum(1 for cid, s in sig_of_id.items() if s[0] == "leaf")
-        non_macro_mux = sum(1 for cid, s in sig_of_id.items() if s[0] == "mux" and cid not in macros)
-        prog_bits = non_macro_leaves * (1.0 + float(v_bits)) + non_macro_mux * (1.0 + bit_id_bits + 2.0 * ptr_bits)
-        two_part_mdl = lang_bits + prog_bits
-        # Strict MDL acceptance gate: only keep library if `L(L) + L(G | L)` doesn't exceed raw tree MDL!
-        if two_part_mdl >= raw_mdl:
-            macros = []
-            lang_bits = 0.0
-            prog_bits = raw_mdl
-            two_part_mdl = raw_mdl
+    # Exact serialized Two-Part Library + DAG bitstring (mode '1')
+    hdr_dag = "1" + header_common + _elias_gamma_encode(dag_nodes) + _elias_gamma_encode(len(macro_ids) + 1)
+    # Part 1: Explicit Language / Library definitions `L(L)`
+    lib_chunks = []
+    for cid in macro_ids:
+        sig = sig_of_id[cid]
+        lib_chunks.append(
+            _fixed_encode(cid, ptr_w) + _fixed_encode(sig[1], bit_w) + _fixed_encode(sig[2], ptr_w) + _fixed_encode(sig[3], ptr_w)
+        )
+    lib_bits_str = "".join(lib_chunks)
+
+    # Part 2: Program given Library `L(G | L)` (non-macro nodes + root pointer)
+    prog_chunks = []
+    for cid in range(dag_nodes):
+        if cid in macro_set:
+            continue
+        sig = sig_of_id[cid]
+        if sig[0] == "leaf":
+            prog_chunks.append(_fixed_encode(cid, ptr_w) + "0" + _fixed_encode(sig[1] - min_val, v_bits))
+        else:
+            prog_chunks.append(
+                _fixed_encode(cid, ptr_w) + "1" + _fixed_encode(sig[1], bit_w) + _fixed_encode(sig[2], ptr_w) + _fixed_encode(sig[3], ptr_w)
+            )
+    prog_chunks.append(_fixed_encode(root_cid, ptr_w))
+    prog_bits_str = "".join(prog_chunks)
+
+    dag_bits_str = hdr_dag + lib_bits_str + prog_bits_str
+    dag_mdl = float(len(dag_bits_str))
+
+    # Strict Two-Part MDL selection: choose whichever verified prefix-free bitstring is shorter!
+    if dag_mdl < raw_mdl:
+        chosen_bits = dag_bits_str
+        lang_bits = float(len(lib_bits_str))
+        prog_bits = float(len(hdr_dag) + len(prog_bits_str))
+        n_macros_kept = len(macro_ids)
     else:
+        chosen_bits = raw_bits_str
         lang_bits = 0.0
-        prog_bits = min(dag_mdl, raw_mdl)
-        two_part_mdl = prog_bits
+        prog_bits = raw_mdl
+        n_macros_kept = 0
 
+    decoded = decode_two_part_graph_bits(chosen_bits)
+    rt_ok = (decoded == vals)
+    if not rt_ok:
+        raise RuntimeError("Prefix-free Two-Part MDL bitstring round-trip decode mismatch!")
+
+    two_part_mdl = float(len(chosen_bits))
     return TwoPartMDLReport(
         table_size_N=n,
         value_alphabet_M=M,
@@ -341,13 +451,107 @@ def analyze_two_part_graph_mdl(
         raw_tree_mdl_bits=round(raw_mdl, 2),
         congruence_dag_nodes=dag_nodes,
         congruence_dag_mdl_bits=round(dag_mdl, 2),
-        library_macros_learned=len(macros),
+        library_macros_learned=n_macros_kept,
         language_cost_bits=round(lang_bits, 2),
         program_given_lang_bits=round(prog_bits, 2),
         two_part_total_mdl_bits=round(two_part_mdl, 2),
+        roundtrip_decoded_exact=rt_ok,
         compression_ratio_vs_raw=round(raw_mdl / max(two_part_mdl, 1e-9), 3),
         beats_counting_bound=bool(two_part_mdl < 0.85 * counting_lb),
     )
+
+
+@dataclass
+class ExactFiniteKolmogorovResult:
+    """Exact finite-space Kolmogorov complexity `K_S(f)` found by exhaustive length-ordered search
+    over finite bounded-degree straight-line circuits (exact & terminating by Pigeonhole!)."""
+
+    k_input_bits: int
+    target_truth_table: Tuple[int, ...]
+    exact_gate_count: Optional[int]
+    exact_program_desc: Optional[str]
+    programs_enumerated: int
+    exhausted_budget: bool
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+
+def exact_finite_kolmogorov_boolean(
+    truth_table: Sequence[int],
+    *,
+    max_gates: int = 3,
+) -> ExactFiniteKolmogorovResult:
+    """Computes EXACT finite-space Kolmogorov complexity `K_S(f)` (minimum gate count in a
+    bounded-fan-in `{NOT, AND, XOR}` straight-line graph over inputs `x_0..x_{k-1}` and constants `0, 1`)
+    by exact breadth-first / increasing-size enumeration!
+
+    Demonstrates concretely that finite-space Kolmogorov complexity IS decidable/soluble (zero
+    Halting Problem!), while scaling combinatorially on larger `max_gates` (MCSP!).
+    """
+    tbl = tuple(1 if int(v) != 0 else 0 for v in truth_table)
+    n = len(tbl)
+    if n == 0 or (n & (n - 1)) != 0:
+        raise ValueError(f"truth_table length must be a power of 2, got {n}")
+    k = int(round(math.log2(n)))
+    full_mask = (1 << n) - 1
+    target_mask = sum((tbl[x] << x) for x in range(n))
+
+    # Base 0-gate pool: constants 0, 1 and input wires x_0 .. x_{k-1}
+    base_masks: List[Tuple[int, str]] = [(0, "0"), (full_mask, "1")]
+    for b in range(k):
+        m = sum((((x >> b) & 1) << x) for x in range(n))
+        base_masks.append((m, f"x{b}"))
+
+    enumerated = 0
+    for m, name in base_masks:
+        enumerated += 1
+        if m == target_mask:
+            return ExactFiniteKolmogorovResult(k, tbl, 0, name, enumerated, False)
+
+    # Frontier of reachable `(mask_tuple, desc)` sets by exact gate count `g = 1 .. max_gates`
+    # Store each program state as sorted tuple of unique wire masks to prune congruence duplicates!
+    init_wires = tuple(m for m, _ in base_masks)
+    init_names = tuple(nm for _, nm in base_masks)
+    frontier: List[Tuple[Tuple[int, ...], Tuple[str, ...]]] = [(init_wires, init_names)]
+    seen_sets: set[Tuple[int, ...]] = {tuple(sorted(set(init_wires)))}
+
+    for g in range(1, max_gates + 1):
+        next_frontier: List[Tuple[Tuple[int, ...], Tuple[str, ...]]] = []
+        for wires, names in frontier:
+            w_set = set(wires)
+            L = len(wires)
+            # Unary NOT gates
+            for i in range(L):
+                nm_val = (~wires[i]) & full_mask
+                if nm_val in w_set:
+                    continue
+                enumerated += 1
+                desc = f"NOT({names[i]})"
+                if nm_val == target_mask:
+                    return ExactFiniteKolmogorovResult(k, tbl, g, desc, enumerated, False)
+                if g < max_gates:
+                    key = tuple(sorted(w_set | {nm_val}))
+                    if key not in seen_sets:
+                        seen_sets.add(key)
+                        next_frontier.append((wires + (nm_val,), names + (desc,)))
+            # Binary AND / XOR gates (unordered pairs `i < j`)
+            for i in range(L):
+                for j in range(i + 1, L):
+                    for op_name, val in (("AND", wires[i] & wires[j]), ("XOR", wires[i] ^ wires[j])):
+                        if val in w_set:
+                            continue
+                        enumerated += 1
+                        desc = f"{op_name}({names[i]},{names[j]})"
+                        if val == target_mask:
+                            return ExactFiniteKolmogorovResult(k, tbl, g, desc, enumerated, False)
+                        if g < max_gates:
+                            key = tuple(sorted(w_set | {val}))
+                            if key not in seen_sets:
+                                seen_sets.add(key)
+                                next_frontier.append((wires + (val,), names + (desc,)))
+        frontier = next_frontier
+    return ExactFiniteKolmogorovResult(k, tbl, None, None, enumerated, True)
 
 
 # ==============================================================================
@@ -598,6 +802,7 @@ __all__ = [
     "BoundedDegreeNode",
     "CyclicMathObject",
     "ErrorBudgetAudit",
+    "ExactFiniteKolmogorovResult",
     "FiniteAmbiguityResolver",
     "FiniteHorizonShadowingCertificate",
     "TwoPartMDLReport",
@@ -605,4 +810,6 @@ __all__ = [
     "certify_finite_horizon_expanding_shadowing",
     "certify_finite_horizon_nonlinear_shadowing",
     "compile_bounded_degree_universal",
+    "decode_two_part_graph_bits",
+    "exact_finite_kolmogorov_boolean",
 ]

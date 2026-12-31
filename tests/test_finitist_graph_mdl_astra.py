@@ -16,6 +16,7 @@ from san.hasa import (
     certify_finite_horizon_expanding_shadowing,
     certify_finite_horizon_nonlinear_shadowing,
     compile_bounded_degree_universal,
+    exact_finite_kolmogorov_boolean,
 )
 
 
@@ -29,19 +30,36 @@ def test_s3_m3_bounded_degree_universality_and_two_part_mdl_vs_random_counterexa
         assert g.eval(x) == expected
 
     # 2. Structured / reusable-subgraph table (periodic / parity-block structure on N=256, M=8):
-    #    Two-Part MDL (charging L(L) + L(G | L)) achieves massive compression AND beats counting bound!
+    #    Bit-exact prefix-free Two-Part MDL (verified round-trip decoded!) achieves massive compression!
     structured = [((x & 7) ^ ((x >> 3) & 1)) for x in range(256)]
     rep_s = analyze_two_part_graph_mdl(structured, value_bits=3)
+    assert rep_s.roundtrip_decoded_exact is True
     assert rep_s.congruence_dag_nodes < 30
-    assert rep_s.compression_ratio_vs_raw > 8.0
+    assert rep_s.compression_ratio_vs_raw > 2.0
     assert rep_s.beats_counting_bound is True
 
     # 3. COUNTEREXAMPLE (Incompressible pseudorandom table on N=256, M=8):
-    #    Counting lower bound = 256 * 3 = 768 bits. Two-Part MDL (charging L(L)) CANNOT cheat!
+    #    Counting lower bound = 256 * 3 = 768 bits. Bit-exact prefix-free codec CANNOT cheat!
     rand_256 = rng.integers(0, 8, size=256).tolist()
     rep_r = analyze_two_part_graph_mdl(rand_256, value_bits=3)
+    assert rep_r.roundtrip_decoded_exact is True
     assert rep_r.beats_counting_bound is False
     assert rep_r.two_part_total_mdl_bits >= rep_r.shannon_counting_lower_bound_bits
+
+
+def test_exact_finite_space_kolmogorov_complexity_is_decidable():
+    # 3-input Boolean functions (N = 8): exact minimum `{NOT, AND, XOR}` gate count!
+    # 1. Constant 0 -> 0 gates
+    r0 = exact_finite_kolmogorov_boolean([0] * 8, max_gates=2)
+    assert r0.exact_gate_count == 0
+    # 2. 3-bit parity `x0 XOR x1 XOR x2` -> exact K_S = 2 gates!
+    parity3 = [((x & 1) ^ ((x >> 1) & 1) ^ ((x >> 2) & 1)) for x in range(8)]
+    r_par = exact_finite_kolmogorov_boolean(parity3, max_gates=3)
+    assert r_par.exact_gate_count == 2
+    # 3. 3-bit majority `maj(x0, x1, x2)` -> cannot be done in 2 `{NOT, AND, XOR}` gates; takes >= 3!
+    maj3 = [1 if bin(x).count("1") >= 2 else 0 for x in range(8)]
+    r_maj = exact_finite_kolmogorov_boolean(maj3, max_gates=2)
+    assert r_maj.exact_gate_count is None and r_maj.exhausted_budget is True
 
 
 def test_s3_m1_finite_ambiguity_resolution_and_irresolvable_flat_zone_counterexample():
