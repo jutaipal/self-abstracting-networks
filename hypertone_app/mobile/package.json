@@ -1,0 +1,19 @@
+{
+  "name": "hypertone-mobile",
+  "version": "1.0.0",
+  "description": "HYPERTONE Self-Abstracted Synthesizer — Native Android & iOS Capacitor App",
+  "private": true,
+  "scripts": {
+    "sync": "cap sync",
+    "android": "cap sync android",
+    "ios": "cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/ios": "^6.1.0"
+  }
+}

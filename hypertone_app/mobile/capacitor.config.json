@@ -1,0 +1,12 @@
+{
+  "appId": "com.autoseed.hypertone",
+  "appName": "HYPERTONE",
+  "webDir": "../www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "allowsLinkPreview": false
+  }
+}

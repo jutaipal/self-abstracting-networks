@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HYPERTONE MK.I — Self-Abstracted Synthesizer (Ref. Nitta et al.)</title>
+<script src="https://cdn.jsdelivr.net/npm/soundfont-player@0.12.0/dist/soundfont-player.min.js"></script>
+<style>
+  :root {
+    --wood1: #54321a;
+    --wood2: #2b1609;
+    --steel1: #272b24;
+    --steel2: #1b1e19;
+    --panel: #21251f;
+    --ink: #e8e0cc;
+    --silk: #c9bfa6;
+    --dim: #8c8470;
+    --brass1: #d4b46a;
+    --brass2: #8a6c2e;
+    --amber: #f59e0b;
+    --cyan: #38bdf8;
+    --green: #4ade80;
+    --red: #dc2626;
+    --parch1: #f5ebd1;
+    --parch2: #d9c89e;
+  }
+  * { box-sizing: border-box; user-select: none; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #24211c 0%, #0e0d0b 70%);
+    color: var(--ink);
+    font-family: "Courier New", Courier, "Lucida Console", monospace;
+    padding: 14px 10px 44px;
+  }
+
+  .cabinet {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 22px 1fr 22px;
+    border-radius: 14px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.85);
+    overflow: hidden;
+  }
+  .wood-cheek {
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 2px, transparent 2px, transparent 7px),
+      linear-gradient(180deg, var(--wood1) 0%, #3d210f 45%, var(--wood2) 100%);
+    border-top: 2px solid #754827;
+    border-bottom: 2px solid #1c0d04;
+    position: relative;
+  }
+  .wood-cheek::before, .wood-cheek::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--brass1), var(--brass2) 70%, #3a2a0f);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.4), 0 1px 3px rgba(0,0,0,0.8);
+  }
+  .wood-cheek::before { top: 18px; }
+  .wood-cheek::after { bottom: 18px; }
+
+  .chassis {
+    background:
+      radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0),
+      linear-gradient(180deg, var(--steel1) 0%, var(--steel2) 100%);
+    background-size: 6px 6px, 100% 100%;
+    border-top: 3px solid #3c4237;
+    border-bottom: 3px solid #0e100d;
+    padding: 13px 15px 15px;
+  }
+
+  .top-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; border-bottom: 2px solid #343a30; padding-bottom: 11px; margin-bottom: 12px;
+  }
+  .brass-plate {
+    background: linear-gradient(135deg, #c8a85e 0%, #8f7133 48%, #b9974d 100%);
+    color: #1a150b; padding: 7px 13px; border-radius: 4px; border: 1px solid #ecd69c;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.45), 0 3px 8px rgba(0,0,0,0.65);
+  }
+  .brass-plate h1 {
+    margin: 0; font-size: 19px; font-weight: 900; letter-spacing: 0.12em;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  .brass-plate .sub {
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-top: 1px;
+  }
+  .transport-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+  .vbtn {
+    background: linear-gradient(180deg, #3a3e35 0%, #242720 100%);
+    color: var(--ink); border: 1px solid #575e50; border-bottom: 3px solid #121410;
+    border-radius: 4px; padding: 7px 10px; font-family: inherit; font-size: 11px;
+    font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5); transition: all 0.08s;
+  }
+  .vbtn:hover { border-color: var(--brass1); color: #fff; }
+  .vbtn:active { transform: translateY(1px); border-bottom-width: 1px; }
+  .vbtn.lit {
+    background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+    color: #fffbeb; border-color: #fcd34d;
+    box-shadow: 0 0 12px rgba(245,158,11,0.5), inset 0 1px 2px rgba(255,255,255,0.4);
+  }
+  .vbtn.lit-green {
+    background: linear-gradient(180deg, #15803d 0%, #14532d 100%);
+    color: #dcfce7; border-color: #4ade80; box-shadow: 0 0 12px rgba(74,222,128,0.45);
+  }
+  .vbtn.lit-cyan {
+    background: linear-gradient(180deg, #0369a1 0%, #0c4a6e 100%);
+    color: #e0f2fe; border-color: #38bdf8; box-shadow: 0 0 12px rgba(56,189,248,0.45);
+  }
+
+  .sellout-housing {
+    background: repeating-linear-gradient(-45deg, #eab308, #eab308 7px, #141414 7px, #141414 14px);
+    padding: 4px; border-radius: 7px; border: 2px solid #0b0b0b; box-shadow: 0 4px 12px rgba(0,0,0,0.75);
+  }
+  .eject-btn {
+    background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
+    color: #fee2e2; border: 2px solid #ef4444; border-bottom: 4px solid #450a0a;
+    border-radius: 4px; padding: 7px 12px; font-family: inherit; font-size: 11.5px;
+    font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  }
+  .eject-btn.engaged {
+    background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%); color: #fff;
+    animation: sellPulse 0.85s infinite alternate;
+  }
+  @keyframes sellPulse {
+    from { box-shadow: 0 0 12px rgba(239,68,68,0.7); }
+    to   { box-shadow: 0 0 28px rgba(255,80,80,1.0); }
+  }
+
+  .grid-upper {
+    display: grid; grid-template-columns: 1.95fr 1.05fr 1.05fr; gap: 11px; margin-bottom: 11px;
+  }
+  @media (max-width: 1060px) { .grid-upper { grid-template-columns: 1fr; } }
+
+  .bay {
+    background: var(--panel); border: 1px solid #3f463a; border-radius: 6px;
+    padding: 10px 11px 11px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .bay-hdr {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    border-bottom: 1px solid #3b4236; padding-bottom: 5px; margin-bottom: 9px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--silk);
+  }
+  .bay-hdr .mark { font-size: 9.5px; color: var(--brass1); letter-spacing: 0.05em; }
+
+  .ab-preset-bar {
+    background: #141713; border: 1px solid #384033; border-radius: 5px; padding: 6px 8px;
+    margin-bottom: 8px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .ab-preset-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .ab-preset-lbl { font-size: 9px; font-weight: 900; min-width: 78px; letter-spacing: 0.05em; }
+  .vbtn.sm { padding: 4px 7px; font-size: 9.5px; border-bottom-width: 2px; }
+
+  .mixer-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px 8px; margin-bottom: 7px;
+  }
+  .mix-cell {
+    background: #161914; border: 1px solid #31372c; border-radius: 4px; padding: 4px 6px;
+  }
+  .mix-cell .meta-head { margin-bottom: 1px; }
+
+  .ab-grid-6 {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 10px; margin-bottom: 9px;
+  }
+  @media (max-width: 680px) { .ab-grid-6 { grid-template-columns: 1fr; } }
+
+  .ab-card {
+    background: #171a15; border: 1px solid #343b2f; border-radius: 5px;
+    padding: 6px 8px 6px; box-shadow: inset 0 1px 4px rgba(0,0,0,0.45);
+  }
+  .ab-title { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+  .ab-name { font-size: 10.5px; font-weight: 800; color: var(--ink); text-transform: uppercase; }
+  .ab-sub { font-size: 8.5px; color: var(--dim); }
+
+  .slider-row { display: grid; grid-template-columns: 52px 1fr 38px; align-items: center; gap: 6px; margin: 3px 0; }
+  .tag-a { font-size: 9px; font-weight: 900; color: #fbbf24; letter-spacing: 0.04em; }
+  .tag-b { font-size: 9px; font-weight: 900; color: #38bdf8; letter-spacing: 0.04em; }
+  .pot-val {
+    font-size: 10px; font-weight: 800; color: var(--brass1); background: #10120e;
+    border: 1px solid #353b30; padding: 1px 4px; border-radius: 3px; text-align: center;
+  }
+  .pot-val.cyan { color: #7dd3fc; border-color: #164e63; }
+
+  .nest-strip {
+    background: #151914; border: 1px solid #495342; border-radius: 5px; padding: 8px 10px;
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; align-items: center;
+  }
+  @media (max-width: 720px) { .nest-strip { grid-template-columns: 1fr; } }
+
+  .pots-grid-meta { display: flex; flex-direction: column; gap: 7px; margin-bottom: 9px; }
+  .meta-card { background: #181b16; border: 1px solid #33392f; border-radius: 5px; padding: 5px 8px 5px; }
+  .meta-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+  .meta-lbl { font-size: 10px; font-weight: 800; color: var(--ink); text-transform: uppercase; }
+  .meta-sub { font-size: 8.5px; color: var(--dim); margin-left: 5px; }
+
+  input.vslider {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 9px;
+    background: linear-gradient(180deg, #090a08 0%, #151713 100%);
+    border: 1px solid #444a3e; border-radius: 3px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.9);
+    outline: none; cursor: pointer; margin: 2px 0;
+  }
+  input.vslider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 22px; height: 17px; border-radius: 3px;
+    background:
+      linear-gradient(90deg, transparent 43%, var(--parch1) 43%, var(--parch1) 57%, transparent 57%),
+      linear-gradient(180deg, #4b4d46 0%, #1d1f1b 50%, #10110f 100%);
+    border: 1px solid #707466; box-shadow: 0 2px 5px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.28);
+    cursor: ew-resize;
+  }
+  input.vslider.amber::-webkit-slider-thumb {
+    background:
+      linear-gradient(90deg, transparent 43%, #fbbf24 43%, #fbbf24 57%, transparent 57%),
+      linear-gradient(180deg, #524732 0%, #241e14 50%, #120f0a 100%);
+    border-color: #d97706;
+  }
+  input.vslider.cyan::-webkit-slider-thumb {
+    background:
+      linear-gradient(90deg, transparent 43%, #38bdf8 43%, #38bdf8 57%, transparent 57%),
+      linear-gradient(180deg, #354b54 0%, #162228 50%, #0b1114 100%);
+    border-color: #0284c7;
+  }
+  input.vslider::-moz-range-thumb {
+    width: 22px; height: 17px; border-radius: 3px;
+    background:
+      linear-gradient(90deg, transparent 43%, var(--parch1) 43%, var(--parch1) 57%, transparent 57%),
+      linear-gradient(180deg, #4b4d46 0%, #1d1f1b 50%, #10110f 100%);
+    border: 1px solid #707466; cursor: ew-resize;
+  }
+  input.vslider.amber::-moz-range-thumb {
+    background:
+      linear-gradient(90deg, transparent 43%, #fbbf24 43%, #fbbf24 57%, transparent 57%),
+      linear-gradient(180deg, #524732 0%, #241e14 50%, #120f0a 100%);
+    border-color: #d97706;
+  }
+  input.vslider.cyan::-moz-range-thumb {
+    background:
+      linear-gradient(90deg, transparent 43%, #38bdf8 43%, #38bdf8 57%, transparent 57%),
+      linear-gradient(180deg, #354b54 0%, #162228 50%, #0b1114 100%);
+    border-color: #0284c7;
+  }
+  input.vslider:hover { border-color: var(--brass1); }
+
+  .meters-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 9px; }
+  .vu-meter {
+    background: linear-gradient(180deg, var(--parch1) 0%, var(--parch2) 100%);
+    border: 3px solid #121411; border-radius: 5px; padding: 5px 4px 3px;
+    box-shadow: inset 0 2px 8px rgba(80,50,10,0.35), 0 0 12px rgba(245,180,70,0.16);
+    text-align: center; position: relative; height: 74px; overflow: hidden;
+  }
+  .vu-title { font-size: 8.5px; font-weight: 900; color: #2b2113; letter-spacing: 0.05em; text-transform: uppercase; }
+  .vu-num { font-size: 11px; font-weight: 900; color: #7c2d12; margin-top: 1px; }
+  .vu-arc {
+    position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%);
+    width: 76px; height: 76px; border-radius: 50%; border: 1.5px solid rgba(40,30,15,0.45); pointer-events: none;
+  }
+  .vu-needle {
+    position: absolute; bottom: 2px; left: 50%; width: 2px; height: 42px;
+    background: #b91c1c; transform-origin: bottom center;
+    transform: translateX(-50%) rotate(-38deg); transition: transform 0.2s ease-out;
+  }
+  .vu-pin {
+    position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 10px; border-radius: 50%; background: #1a1814;
+  }
+
+  .led-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+  .sub-lbl { font-size: 9px; color: var(--silk); letter-spacing: 0.07em; text-transform: uppercase; margin: 6px 0 4px; font-weight: 700; }
+  .led-lamp {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: #2f2a22; border: 1px solid #111; margin-right: 4px; vertical-align: middle;
+  }
+  .vbtn.lit .led-lamp { background: #fef08a; box-shadow: 0 0 8px #fde047; }
+  .vbtn.lit-green .led-lamp { background: #86efac; box-shadow: 0 0 8px #4ade80; }
+  .vbtn.lit-cyan .led-lamp { background: #7dd3fc; box-shadow: 0 0 8px #38bdf8; }
+
+  .status-strip {
+    font-size: 10px; color: #86efac; background: #111611; border: 1px solid #2b3a2b;
+    border-radius: 4px; padding: 4px 8px; margin-top: 6px;
+  }
+
+  .theory-bay {
+    background: var(--panel); border: 1px solid #485141; border-radius: 6px;
+    padding: 8px 11px 9px; margin-bottom: 11px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+  }
+  .theory-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center;
+  }
+  @media (max-width: 920px) { .theory-grid { grid-template-columns: 1fr; } }
+  .midi-sel {
+    background: #141713; color: var(--brass1); border: 1px solid #575e50; border-radius: 4px;
+    padding: 6px 8px; font-family: inherit; font-size: 10.5px; font-weight: 700; max-width: 165px;
+  }
+
+  .solo-deck {
+    background: #191c17; border: 1px solid #3f463a; border-radius: 6px;
+    padding: 9px 11px 11px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.55);
+  }
+  .solo-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .kbd-wrap { background: #0d0f0c; border: 2px solid #2b2f28; border-radius: 5px; padding: 7px 7px 9px; overflow-x: auto; }
+  .kbd-keys { position: relative; display: flex; height: 128px; min-width: 680px; }
+  .wkey {
+    flex: 1; background: linear-gradient(180deg, #ede4cc 0%, #d4c7a5 100%);
+    border: 1px solid #6b614b; border-radius: 0 0 5px 5px; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    padding-bottom: 5px; color: #4a4233; font-size: 9.5px; font-weight: 800;
+  }
+  .wkey:hover { background: #f8f0dc; }
+  .wkey.active { background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); color: #1a0f02; }
+  .wkey.band-lit { background: linear-gradient(180deg, #86efac 0%, #22c55e 100%); color: #052e16; }
+  .wkey.nest-lit { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); color: #082f49; }
+  .bkey {
+    position: absolute; top: 0; width: 3.9%; height: 60%;
+    background: linear-gradient(180deg, #2a2824 0%, #0d0c0b 100%);
+    border: 1px solid #000; border-radius: 0 0 4px 4px; z-index: 4; cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.75);
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px;
+    color: #9c927d; font-size: 8.5px; font-weight: 700;
+  }
+  .bkey.active { background: linear-gradient(180deg, #f59e0b 0%, #92400e 100%); color: #fff; }
+  .bkey.band-lit { background: linear-gradient(180deg, #4ade80 0%, #15803d 100%); color: #fff; }
+  .bkey.nest-lit { background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%); color: #fff; }
+
+  .vintage-foot {
+    margin-top: 9px; display: flex; justify-content: space-between; flex-wrap: wrap;
+    gap: 8px; font-size: 9.5px; color: var(--dim); letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .vintage-foot a { color: var(--brass1); text-decoration: none; }
+</style>
+
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="HYPERTONE" />
+<meta name="theme-color" content="#242922" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="./icon.svg" />
+<style>
+  html, body { touch-action: manipulation; -webkit-tap-highlight-color: transparent; padding-top: env(safe-area-inset-top); }
+  @media (pointer: coarse) {
+    input[type="range"] { min-height: 28px !important; }
+    button { min-height: 36px !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cabinet">
+  <div class="wood-cheek"></div>
+
+  <div class="chassis">
+    <!-- TOP BRASS PLATE + TRANSPORT + 4 CLEAN EXAMPLES + TOTAL SELLOUT -->
+    <div class="top-bar">
+      <div class="brass-plate">
+        <h1>HYPERTONE MK.I</h1>
+        <div class="sub">SELF-ABSTRACTED SYNTHESIZER · AUTOSEED &amp; SPLINTERED HYPERSPHERES · REF: NITTA ET AL. · SER. 0247-KN</div>
+      </div>
+
+      <div class="transport-bar">
+        <button type="button" class="vbtn" id="btn-play"><span class="led-lamp"></span>▶ AUTO BAND: OFF</button>
+        <button type="button" class="vbtn" id="btn-reseed" title="Clear current motif seed and launch a fresh Autoseed melodic trajectory immediately">↻ RESEED</button>
+        <button type="button" class="vbtn lit-green" id="btn-sf" title="Toggle real studio-sampled instruments (MusyngKite SoundFonts) vs. built-in synth">🎻 SAMPLES: ON</button>
+        <button type="button" class="vbtn" id="btn-midi" title="Connect WebMIDI Out to send multi-channel MIDI to Logic/GarageBand/Ableton/hardware synths">🎹 MIDI OUT</button>
+        <select class="midi-sel" id="midi-port" title="Select WebMIDI Output Port"><option value="">MIDI: Off</option></select>
+        <button type="button" class="vbtn lit-cyan" id="sc-lounge">Ex.1: Lounge</button>
+        <button type="button" class="vbtn" id="sc-organ">Ex.2: Organ⊃Boogie</button>
+        <button type="button" class="vbtn" id="sc-shred">Ex.3: Guitar⊃Run</button>
+        <button type="button" class="vbtn" id="sc-crystal">Ex.4: Crystal</button>
+        <button type="button" class="vbtn" id="btn-rec">● REC</button>
+        <div class="sellout-housing">
+          <button type="button" class="eject-btn" id="btn-sellout">⏏ TOTAL SELLOUT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPPER 3 LABORATORY BAYS -->
+    <div class="grid-upper">
+      <!-- BAY I: SEPARATE A & B FAMILIAR GENRE PRESETS + PAIRED A/B SLIDERS + MASTER NESTING -->
+      <div class="bay">
+        <div class="bay-hdr">
+          <span>I. Style Matrix: A (Host) ⊃ B (Nested) · 247 Songs · Q=0.501</span>
+          <span class="mark" id="nest-readout">A ⊃ B NESTING</span>
+        </div>
+
+        <!-- SEPARATE FAMILIAR STARTING POINTS FOR A (HOST) AND B (NESTED) -->
+        <div class="ab-preset-bar">
+          <div class="ab-preset-row">
+            <span class="ab-preset-lbl tag-a">SET A (HOST):</span>
+            <button type="button" class="vbtn sm lit" id="pa-jazz">Jazz/Lounge</button>
+            <button type="button" class="vbtn sm" id="pa-rock">Rock</button>
+            <button type="button" class="vbtn sm" id="pa-metal">Metal</button>
+            <button type="button" class="vbtn sm" id="pa-classical">Classical</button>
+            <button type="button" class="vbtn sm" id="pa-arcade">Arcade</button>
+            <button type="button" class="vbtn sm" id="pa-reggae">Reggae</button>
+          </div>
+          <div class="ab-preset-row">
+            <span class="ab-preset-lbl tag-b">SET B (NEST):</span>
+            <button type="button" class="vbtn sm lit-cyan" id="pb-jazz">Jazz/Lounge</button>
+            <button type="button" class="vbtn sm" id="pb-rock">Rock</button>
+            <button type="button" class="vbtn sm" id="pb-metal">Metal</button>
+            <button type="button" class="vbtn sm" id="pb-classical">Classical</button>
+            <button type="button" class="vbtn sm" id="pb-arcade">Arcade</button>
+            <button type="button" class="vbtn sm" id="pb-reggae">Reggae</button>
+          </div>
+        </div>
+
+        <div class="ab-grid-6" id="abStyleGrid"></div>
+
+        <div class="nest-strip">
+          <div>
+            <div class="meta-head">
+              <div><span class="meta-lbl" style="color:#7dd3fc;">A ⊃ B Nesting Depth</span><span class="meta-sub">(0% Pure A → 100% Full B Inside A)</span></div>
+              <div class="pot-val cyan" id="val-nestDepth">52%</div>
+            </div>
+            <input type="range" class="vslider cyan" id="sl-nestDepth" min="0" max="1" step="0.01" value="0.52" />
+          </div>
+          <div>
+            <div class="led-row" style="margin-bottom:4px;">
+              <button type="button" class="vbtn" id="nm-off">Flat A+B</button>
+              <button type="button" class="vbtn lit-cyan" id="nm-pocket">Pocket A⊃B</button>
+              <button type="button" class="vbtn" id="nm-full">Full A⊃B</button>
+            </div>
+            <div class="led-row" style="margin-bottom:0;">
+              <button type="button" class="vbtn" id="ns-2">×2 (16th)</button>
+              <button type="button" class="vbtn lit-cyan" id="ns-3">×3 (Trip)</button>
+              <button type="button" class="vbtn" id="ns-4">×4 (32nd)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAY II: STANDARD MIXER + META FADERS + BAND INSTRUMENTS + USER KEY STEERING -->
+      <div class="bay">
+        <div class="bay-hdr">
+          <span>II. Mix Console &amp; Meta Faders</span>
+          <span class="mark">MIX · HIT · EDGY · LIVE!</span>
+        </div>
+        <div class="sub-lbl" style="margin-top:0;">Standard Mix Faders (Live Audio Buses)</div>
+        <div class="mixer-grid" id="stdMixer"></div>
+
+        <div class="sub-lbl">Meta Faders (Hit · Edgy · LIVE! 88.3° · Tempo)</div>
+        <div class="pots-grid-meta" id="metaPots"></div>
+
+        <div class="sub-lbl">Mute / Solo Mode &amp; User Keys → Sequence</div>
+        <div class="led-row">
+          <button type="button" class="vbtn lit" id="inst-drums"><span class="led-lamp"></span>Drums</button>
+          <button type="button" class="vbtn lit" id="inst-bass"><span class="led-lamp"></span>Bass</button>
+          <button type="button" class="vbtn lit" id="inst-chords"><span class="led-lamp"></span>Chords</button>
+          <button type="button" class="vbtn lit-green" id="inst-lead"><span class="led-lamp"></span>Lead: FULL AUTO</button>
+        </div>
+        <div class="led-row">
+          <button type="button" class="vbtn" id="ks-off">Solo Only</button>
+          <button type="button" class="vbtn" id="ks-motif">Steer Motif</button>
+          <button type="button" class="vbtn lit-cyan" id="ks-both">Steer Chord+Motif</button>
+        </div>
+        <div class="led-row" style="margin-bottom:0;">
+          <button type="button" class="vbtn lit" id="av-auto">Auto Lead</button>
+          <button type="button" class="vbtn" id="av-guitar">Guitar</button>
+          <button type="button" class="vbtn" id="av-brass">Brass</button>
+          <button type="button" class="vbtn" id="av-organ">Organ</button>
+        </div>
+      </div>
+
+      <!-- BAY III: BACKLIT VU METERS + SHARDS + RED PLENTY + STATUS -->
+      <div class="bay">
+        <div class="bay-hdr">
+          <span>III. Kantorovich–Novozhilov</span>
+          <span class="mark" id="chord-readout">Dm9 · LOUNGE</span>
+        </div>
+
+        <div class="meters-row">
+          <div class="vu-meter">
+            <div class="vu-title">D_eff DIM</div>
+            <div class="vu-num" id="vu-deff">2.65D</div>
+            <div class="vu-arc"></div>
+            <div class="vu-needle" id="ndl-deff"></div>
+            <div class="vu-pin"></div>
+          </div>
+          <div class="vu-meter">
+            <div class="vu-title">P(HIT)</div>
+            <div class="vu-num" id="vu-phit">0.80</div>
+            <div class="vu-arc"></div>
+            <div class="vu-needle" id="ndl-phit"></div>
+            <div class="vu-pin"></div>
+          </div>
+          <div class="vu-meter" title="Real-time Causal Autoseed Compression Rate (Human Band: 1.66–3.49 b/note)">
+            <div class="vu-title">BITS/NOTE</div>
+            <div class="vu-num" id="vu-bpn">2.58b</div>
+            <div class="vu-arc"></div>
+            <div class="vu-needle" id="ndl-bpn"></div>
+            <div class="vu-pin"></div>
+          </div>
+        </div>
+
+        <div class="sub-lbl">Abstract Live Steering (Form &amp; Arc)</div>
+        <div class="led-row">
+          <button type="button" class="vbtn" id="st-qa" title="Alternate odd-bar Question (Row A) and even-bar Answer (Row B) stereo phrases">Q ↔ A</button>
+          <button type="button" class="vbtn" id="st-theme" title="Lock/unlock current 8-note motif as the recurring thematic anchor">★ Lock Theme</button>
+          <button type="button" class="vbtn" id="st-build" title="4-bar rising climax: lifts register, brass swell &amp; groove energy">↗ Build</button>
+          <button type="button" class="vbtn" id="st-breathe" title="4-bar intimate breakdown: sparse phrasing &amp; space">↘ Breathe</button>
+          <button type="button" class="vbtn" id="st-mod" title="Modulate entire band harmony up to a fresh tonal center (+2/+3/+5 semi)">⟳ Modulate</button>
+        </div>
+
+        <div class="sub-lbl">The 3 Visions (Escape Geometries)</div>
+        <div class="led-row">
+          <button type="button" class="vbtn lit-cyan" id="vis-1">V1: Sober-Edgy</button>
+          <button type="button" class="vbtn" id="vis-2">V2: Cross-Layer</button>
+          <button type="button" class="vbtn" id="vis-3">V3: Pure Crystal</button>
+        </div>
+
+        <div class="sub-lbl">Hypersphere Shard Bank</div>
+        <div class="led-row">
+          <button type="button" class="vbtn" id="sh-kmer">K-mer</button>
+          <button type="button" class="vbtn" id="sh-pwm">PWM-ADM</button>
+          <button type="button" class="vbtn lit" id="sh-lc">Layer Cake</button>
+        </div>
+
+        <div class="sub-lbl">Red Plenty α · Guard · Metric · Pure JI</div>
+        <div class="led-row">
+          <button type="button" class="vbtn" id="rp-0">α=0 Loc</button>
+          <button type="button" class="vbtn lit" id="rp-1">α=.5</button>
+          <button type="button" class="vbtn" id="rp-2">α=1 Atl</button>
+          <button type="button" class="vbtn lit-green" id="ng-btn">Guard ON</button>
+          <button type="button" class="vbtn lit" id="mt-btn">Σ⁻¹</button>
+          <button type="button" class="vbtn" id="am-btn">JI Pure</button>
+        </div>
+
+        <div class="status-strip" id="status-strip">READY (Edgy Lounge Default) · Click ▶ AUTO BAND or play Guitar keys below!</div>
+      </div>
+    </div>
+
+    <!-- BAY IV: MUSIC THEORY & HIGHER-ORDER MOTIF OPERATORS (ANTI-LOOP COMPOSITIONAL ENGINE!) -->
+    <div class="theory-bay">
+      <div class="bay-hdr" style="margin-bottom:7px;">
+        <span>IV. Music Theory &amp; Higher-Order Motif Operators (Anti-Loop Markov Harmony + Counterpoint)</span>
+        <span class="mark" id="theory-readout">HARMONIC GRAPH: MARKOV · MOTIF: DIRECT</span>
+      </div>
+      <div class="theory-grid">
+        <div>
+          <div class="sub-lbl" style="margin-top:0;">Higher-Order Motif Transforms (Real-Time Counterpoint)</div>
+          <div class="led-row" style="margin-bottom:0;">
+            <button type="button" class="vbtn sm" id="mt-invert" title="Melodic Inversion: flips every melodic interval upside-down (iv -> -iv)">↕ Invert</button>
+            <button type="button" class="vbtn sm" id="mt-retro" title="Retrograde: plays the recent 8-note motif backwards">⇄ Retrograde</button>
+            <button type="button" class="vbtn sm" id="mt-aug" title="Rhythmic Augmentation: stretches phrasing to 2x half-time durations">½ Augment</button>
+            <button type="button" class="vbtn sm" id="mt-dim" title="Rhythmic Diminution: compresses phrasing into double-time runs">2× Diminish</button>
+            <button type="button" class="vbtn sm" id="mt-seq" title="Melodic Sequence: steps a 4-note cell sequentially across scale degrees (+2/+2/-2)">⛓ Sequence</button>
+          </div>
+        </div>
+        <div>
+          <div class="sub-lbl" style="margin-top:0;">Harmonic Theory Operators (Non-Circular Chord Graph)</div>
+          <div class="led-row" style="margin-bottom:0;">
+            <button type="button" class="vbtn sm" id="ht-251" title="Inject a falling-fifths ii -> V -> I chain">↻ ii–V–I</button>
+            <button type="button" class="vbtn sm" id="ht-tritone" title="Tritone Substitution: swaps V7 for smoky bII13">⚡ Tritone Sub</button>
+            <button type="button" class="vbtn sm" id="ht-decept" title="Deceptive Cadence: dodges I into dramatic vi or bVI">🎭 Deceptive</button>
+            <button type="button" class="vbtn sm" id="ht-borrow" title="Modal Interchange: borrows parallel minor/Lydian chords (iv, bVI, bVII)">♭ Modal Borrow</button>
+            <button type="button" class="vbtn sm" id="ht-pedal" title="Pedal Point: locks bass on a hypnotic drone while upper chords move">⚓ Pedal Point</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOWER DECK: SEPARATE SOLO SYNTH KEYBOARD -->
+    <div class="solo-deck">
+      <div class="solo-top">
+        <div>
+          <span style="font-size:11px;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;color:var(--silk);">
+            V. Separate Solo Synth Keyboard (Play Live — Steers Band &amp; Triggers B-Nesting!)
+          </span>
+          <span style="font-size:9.5px;color:var(--dim);margin-left:8px;">Keys A–K / W–P · Space = Start/Stop</span>
+        </div>
+        <div class="led-row" style="margin:0;">
+          <span style="font-size:9.5px;color:var(--brass1);align-self:center;margin-right:3px;">SOLO VOICE:</span>
+          <button type="button" class="vbtn lit" id="si-guitar">Guitar</button>
+          <button type="button" class="vbtn" id="si-brass">Muted Brass</button>
+          <button type="button" class="vbtn" id="si-rhodes">Electric Piano</button>
+          <button type="button" class="vbtn" id="si-organ">Pipe Organ</button>
+          <button type="button" class="vbtn" id="si-sid">Warm 6581 SID</button>
+          <button type="button" class="vbtn" id="si-harp">Harpsichord</button>
+          <button type="button" class="vbtn" id="si-bell">Crystal Bell</button>
+        </div>
+      </div>
+      <div class="kbd-wrap">
+        <div class="kbd-keys" id="kbdKeys"></div>
+      </div>
+    </div>
+
+    <div class="vintage-foot">
+      <span>MARKINGS: HYPERTONE MK.I · AUTOSEED 3-MER · GRAPH Q=0.501 · A ⊃ B NESTING · LIVE! (88.3°) · SPLINTERED HYPERSPHERES · SHARDS · KANTOROVICH–NOVOZHILOV · NO 8.888=9</span>
+      <span><a href="../ribbons_cross_mixes/ribbons_cross_mixes_website.html">Cross-Mix Studio</a></span>
+    </div>
+  </div>
+
+  <div class="wood-cheek"></div>
+</div>
+
+<script>
+(function() {
+"use strict";
+
+const ATLAS = {"stress_euc":0.9835,"stress_riem":0.6304,"eff_rank":9.653,"live_angle_deg":88.3};
+const GRAPH_DATA = {"n_songs":247,"k_nn":10,"graph_modularity_Q":0.501,"pots":[{"pot_id":"G1","name":"Syncopated Groove","sub":"High offbeat \u00b7 wide leaps (n=41)","n_songs":41,"real_top_3mers":[[-12,12,-2],[2,-12,12],[-2,-12,12],[-12,12,2]],"voice":"rhodes","profile":{"hook_conc":0.158,"rep_rate":0.116,"breath_ratio":0.136,"offbeat_rate":0.336,"stepwise_rate":0.176,"wide_leap_rate":0.588,"density_nps":0.349,"chromatic_rate":0.057,"median_midi":69}},{"pot_id":"G2","name":"Expressive Leap","sub":"Broad contour \u00b7 low chrom. (n=41)","n_songs":41,"real_top_3mers":[[-5,5,-5],[-12,12,3],[-7,-12,12],[5,-5,5]],"voice":"guitar","profile":{"hook_conc":0.159,"rep_rate":0.148,"breath_ratio":0.148,"offbeat_rate":0.344,"stepwise_rate":0.208,"wide_leap_rate":0.486,"density_nps":0.205,"chromatic_rate":0.07,"median_midi":64}},{"pot_id":"G3","name":"Driving Riff","sub":"High repetition \u00b7 pedal motif (n=33)","n_songs":33,"real_top_3mers":[[2,0,0],[0,0,-2],[0,2,0],[0,0,2]],"voice":"guitar","profile":{"hook_conc":0.391,"rep_rate":0.495,"breath_ratio":0.237,"offbeat_rate":0.308,"stepwise_rate":0.194,"wide_leap_rate":0.225,"density_nps":0.213,"chromatic_rate":0.075,"median_midi":60}},{"pot_id":"G4","name":"Chromatic Turn","sub":"Stepwise \u00b7 crisp arcade turns (n=39)","n_songs":39,"real_top_3mers":[[-2,-1,1],[-1,1,-1],[-1,1,2],[-3,3,-3]],"voice":"sid","profile":{"hook_conc":0.187,"rep_rate":0.153,"breath_ratio":0.2,"offbeat_rate":0.321,"stepwise_rate":0.387,"wide_leap_rate":0.263,"density_nps":0.205,"chromatic_rate":0.158,"median_midi":71}},{"pot_id":"G5","name":"Symphonic Minor","sub":"High breath \u00b7 stepwise runs (n=56)","n_songs":56,"real_top_3mers":[[-1,-2,-2],[-2,-1,-2],[-2,-2,-1],[1,2,2]],"voice":"piano","profile":{"hook_conc":0.131,"rep_rate":0.148,"breath_ratio":0.285,"offbeat_rate":0.279,"stepwise_rate":0.405,"wide_leap_rate":0.273,"density_nps":0.151,"chromatic_rate":0.188,"median_midi":70}},{"pot_id":"G6","name":"Dense Counterpoint","sub":"High chrom. \u00b7 upper register (n=37)","n_songs":37,"real_top_3mers":[[1,1,1],[-1,-2,-2],[-2,-2,-1],[-2,-1,-2]],"voice":"harp","profile":{"hook_conc":0.109,"rep_rate":0.105,"breath_ratio":0.244,"offbeat_rate":0.289,"stepwise_rate":0.432,"wide_leap_rate":0.264,"density_nps":0.336,"chromatic_rate":0.243,"median_midi":74}}]};
+const GRAPH_POTS = GRAPH_DATA.pots;
+const CODEC = {"alphabet_size":25,"offset":12,"global":{"uni":[0.07425,0.0028,0.00764,0.01024,0.00957,0.02353,0.00548,0.03545,0.027,0.0447,0.09867,0.06345,0.18692,0.06336,0.08846,0.05142,0.0274,0.04094,0.00538,0.02578,0.01168,0.01247,0.00881,0.00235,0.07225],"bi":{"12":[[12,0.4955],[10,0.0618],[24,0.0588],[14,0.0549],[0,0.0547],[11,0.0445],[13,0.0302]],"14":[[10,0.1853],[13,0.1544],[14,0.1501],[12,0.1253],[15,0.0741],[0,0.0641],[8,0.0475]],"13":[[14,0.1992],[11,0.1895],[13,0.1318],[12,0.097],[9,0.0625],[16,0.0499],[0,0.0408]],"11":[[10,0.2886],[13,0.2601],[11,0.0813],[12,0.0739],[15,0.0605],[8,0.0531],[0,0.0408]],"10":[[10,0.1789],[14,0.1724],[11,0.1669],[12,0.1165],[9,0.0755],[16,0.0379],[7,0.0367]],"8":[[14,0.1323],[9,0.1115],[16,0.1028],[12,0.1007],[11,0.0819],[7,0.0806],[17,0.0685]],"16":[[15,0.1745],[10,0.1481],[8,0.1369],[12,0.0908],[17,0.0843],[13,0.0757],[0,0.0507]],"9":[[15,0.1764],[10,0.1243],[12,0.1078],[13,0.0937],[8,0.0779],[14,0.0553],[17,0.0472]],"19":[[5,0.1905],[17,0.131],[12,0.1239],[0,0.0819],[10,0.0721],[13,0.0581],[8,0.0504]],"17":[[7,0.175],[12,0.1286],[14,0.11],[10,0.0928],[0,0.0751],[9,0.0698],[11,0.0663]],"7":[[17,0.179],[12,0.1117],[14,0.0994],[15,0.0739],[10,0.0699],[19,0.0571],[24,0.0556]],"5":[[19,0.204],[12,0.1432],[14,0.097],[24,0.0847],[0,0.0716],[17,0.0685],[16,0.0431]],"24":[[0,0.4084],[12,0.1542],[10,0.0616],[14,0.043],[11,0.042],[7,0.0328],[9,0.029]],"21":[[3,0.2134],[12,0.1437],[0,0.0958],[10,0.074],[8,0.061],[7,0.0552],[5,0.0508]],"15":[[9,0.164],[14,0.1235],[10,0.0971],[12,0.0936],[11,0.0873],[16,0.0827],[17,0.0686]],"0":[[24,0.5018],[12,0.1387],[15,0.0512],[14,0.0456],[17,0.0363],[19,0.0329],[22,0.0246]],"4":[[20,0.1739],[15,0.1134],[17,0.1115],[12,0.0945],[13,0.0907],[19,0.0851],[24,0.0813]],"2":[[22,0.182],[21,0.1348],[24,0.1206],[17,0.0993],[15,0.0686],[20,0.0615],[12,0.0615]],"3":[[21,0.1989],[12,0.1119],[24,0.1066],[19,0.103],[14,0.0924],[16,0.0817],[17,0.071]],"22":[[2,0.1605],[0,0.1337],[12,0.1193],[14,0.1152],[9,0.1091],[10,0.0864],[11,0.0494]],"18":[[6,0.1356],[11,0.1288],[12,0.1119],[13,0.1119],[15,0.1085],[9,0.0678],[0,0.061]],"23":[[12,0.2231],[0,0.1923],[10,0.1769],[1,0.1154],[13,0.1],[3,0.0385],[8,0.0308]],"6":[[18,0.1689],[13,0.1424],[12,0.0927],[15,0.0828],[11,0.0728],[14,0.0662],[16,0.0596]],"20":[[4,0.1925],[11,0.1708],[12,0.1351],[9,0.0761],[16,0.0652],[0,0.0637],[14,0.0637]],"1":[[24,0.1806],[19,0.1548],[23,0.1484],[18,0.0839],[11,0.0774],[14,0.0774],[22,0.0645]]},"tri":{"12,12":[[12,0.6596],[0,0.0453],[10,0.0396],[14,0.0387],[24,0.0328]],"0,24":[[0,0.3962],[12,0.152],[10,0.0546],[14,0.0395],[15,0.0356]],"24,0":[[24,0.5373],[12,0.1774],[14,0.0376],[17,0.029],[22,0.0283]],"11,10":[[10,0.3588],[14,0.1477],[12,0.0783],[7,0.0605],[11,0.0595]],"10,10":[[11,0.3786],[14,0.1451],[10,0.0895],[12,0.0792],[16,0.0628]],"10,14":[[10,0.2845],[12,0.1091],[13,0.1016],[14,0.0984],[15,0.0952]],"10,11":[[10,0.3656],[13,0.2974],[15,0.0771],[12,0.0529],[8,0.0407]],"11,13":[[11,0.2863],[14,0.2555],[9,0.0683],[12,0.0672],[16,0.0518]],"14,10":[[11,0.2131],[14,0.1987],[10,0.1743],[12,0.0921],[9,0.0921]],"14,13":[[14,0.2961],[11,0.2218],[12,0.0823],[13,0.0797],[16,0.0611]],"14,14":[[13,0.3338],[10,0.1409],[8,0.119],[15,0.0999],[14,0.0725]],"13,14":[[14,0.3477],[10,0.2299],[13,0.1264],[9,0.0546],[0,0.0489]],"13,11":[[10,0.3308],[13,0.2959],[11,0.0698],[8,0.0653],[12,0.0531]],"12,10":[[12,0.3213],[14,0.1874],[10,0.1055],[11,0.085],[9,0.0772]],"10,12":[[12,0.25],[14,0.1677],[11,0.1472],[10,0.1297],[13,0.0364]],"24,12":[[12,0.4388],[0,0.2512],[10,0.0571],[11,0.0375],[14,0.031]],"14,12":[[12,0.4066],[10,0.1705],[14,0.0721],[7,0.0541],[13,0.0525]],"12,24":[[0,0.5322],[12,0.1802],[10,0.0612],[11,0.043],[14,0.0413]],"0,12":[[24,0.5141],[12,0.2958],[0,0.0246],[14,0.0229],[19,0.0211]],"12,0":[[24,0.573],[12,0.1406],[14,0.0623],[13,0.0267],[21,0.0249]],"12,14":[[12,0.3321],[10,0.1661],[14,0.1179],[13,0.1161],[15,0.0643]],"15,9":[[15,0.3376],[10,0.1527],[12,0.1097],[13,0.0581],[17,0.0473]],"12,11":[[13,0.2331],[10,0.2157],[12,0.2048],[15,0.0806],[8,0.0654]],"13,13":[[13,0.5621],[11,0.0719],[12,0.0588],[14,0.0501],[0,0.0501]],"9,15":[[9,0.3326],[14,0.1468],[11,0.0917],[12,0.0803],[10,0.078]],"10,9":[[10,0.1317],[24,0.1195],[12,0.1171],[15,0.1122],[13,0.0927]],"17,7":[[17,0.2354],[12,0.1063],[9,0.1038],[10,0.0785],[5,0.0658]],"14,15":[[9,0.2201],[7,0.1588],[10,0.1337],[14,0.117],[12,0.0836]],"7,17":[[7,0.3114],[9,0.1514],[14,0.12],[12,0.1057],[5,0.0514]],"15,14":[[10,0.2622],[12,0.1931],[14,0.1153],[13,0.1037],[15,0.0692]],"13,12":[[12,0.358],[11,0.1568],[13,0.1213],[14,0.1006],[9,0.0533]],"12,13":[[12,0.3226],[11,0.2],[14,0.1226],[13,0.0613],[9,0.0484]],"14,0":[[24,0.3935],[12,0.1387],[15,0.0871],[17,0.071],[22,0.0613]],"9,10":[[14,0.3431],[10,0.1797],[12,0.0915],[9,0.0621],[24,0.0523]],"17,12":[[12,0.3218],[7,0.1626],[5,0.0761],[0,0.0657],[10,0.0623]],"11,11":[[11,0.4965],[13,0.1303],[10,0.1127],[12,0.0704],[9,0.0317]],"15,10":[[11,0.3055],[12,0.16],[16,0.1055],[14,0.0764],[9,0.0655]],"12,7":[[12,0.2263],[17,0.1788],[15,0.1642],[14,0.1204],[3,0.0438]],"19,5":[[19,0.2862],[12,0.1896],[0,0.0967],[17,0.0818],[21,0.0781]],"15,12":[[12,0.3346],[9,0.2406],[11,0.1128],[10,0.0677],[14,0.0564]],"9,12":[[12,0.2744],[15,0.1128],[10,0.1015],[14,0.0714],[13,0.0714]],"5,19":[[5,0.2652],[17,0.1629],[12,0.0833],[10,0.072],[13,0.072]],"16,15":[[17,0.2586],[12,0.1407],[0,0.1027],[14,0.0989],[9,0.0798]],"11,12":[[12,0.3062],[10,0.2016],[13,0.1434],[11,0.0698],[15,0.0659]],"12,15":[[12,0.2248],[9,0.186],[14,0.1473],[10,0.1008],[2,0.0853]],"15,11":[[10,0.2702],[13,0.2621],[15,0.1613],[8,0.1129],[11,0.0363]],"17,14":[[14,0.1903],[12,0.1457],[17,0.1134],[13,0.1134],[10,0.1134]],"24,10":[[14,0.2222],[10,0.2058],[0,0.1358],[9,0.1029],[11,0.1029]],"15,16":[[17,0.1957],[5,0.1277],[8,0.1149],[15,0.1106],[10,0.1064]],"9,13":[[14,0.3276],[9,0.1638],[11,0.0948],[12,0.0862],[16,0.0819]],"14,8":[[14,0.2338],[16,0.1558],[11,0.1342],[12,0.1126],[9,0.1082]],"12,17":[[12,0.3612],[7,0.2291],[14,0.1145],[10,0.0661],[0,0.0617]],"16,10":[[10,0.3973],[14,0.1562],[9,0.1384],[15,0.0714],[12,0.0491]],"12,9":[[15,0.2242],[12,0.2063],[10,0.1256],[13,0.0897],[14,0.0852]],"13,9":[[14,0.2831],[15,0.1963],[12,0.105],[10,0.0913],[13,0.0548]],"7,12":[[12,0.2248],[17,0.156],[14,0.1239],[11,0.0826],[10,0.0734]],"11,15":[[10,0.5166],[12,0.0995],[5,0.0521],[14,0.0474],[9,0.0474]],"17,10":[[11,0.2714],[9,0.2048],[14,0.0905],[12,0.0905],[16,0.0762]],"0,15":[[17,0.1627],[16,0.1435],[24,0.1435],[14,0.1388],[9,0.0766]],"10,16":[[10,0.3816],[7,0.1014],[13,0.0918],[8,0.0773],[15,0.0773]]}},"pots":[{"uni":[0.18428,0.00356,0.00997,0.01647,0.008,0.02886,0.00284,0.03289,0.01967,0.0363,0.06965,0.02432,0.11024,0.02411,0.06728,0.03919,0.01854,0.03599,0.00315,0.02959,0.0111,0.01978,0.01275,0.00408,0.18738],"bi":{"19":[[5,0.1825],[0,0.1579],[12,0.0912],[13,0.0702],[7,0.0667],[24,0.0632],[17,0.0491]],"0":[[24,0.6539],[12,0.0692],[17,0.0298],[14,0.0287],[10,0.0248],[22,0.0248],[0,0.0242]],"17":[[0,0.1507],[7,0.1507],[24,0.1101],[14,0.1043],[12,0.0841],[10,0.0667],[9,0.0435]],"24":[[0,0.4746],[12,0.1061],[10,0.0569],[14,0.0409],[24,0.0354],[9,0.0348],[7,0.026]],"12":[[12,0.291],[0,0.1525],[24,0.1309],[10,0.0621],[14,0.0471],[21,0.0311],[11,0.0301]],"20":[[4,0.1776],[0,0.1402],[7,0.1028],[12,0.1028],[24,0.0841],[9,0.0654],[11,0.0654]],"4":[[24,0.2632],[17,0.0921],[20,0.0921],[22,0.0789],[15,0.0789],[12,0.0789],[10,0.0658]],"8":[[0,0.164],[14,0.127],[16,0.1058],[9,0.1005],[24,0.0688],[7,0.0688],[21,0.0635]],"9":[[15,0.2143],[10,0.1257],[0,0.12],[12,0.0771],[14,0.0714],[17,0.06],[5,0.0571]],"5":[[24,0.1491],[19,0.1273],[0,0.12],[12,0.1164],[21,0.0727],[14,0.0691],[10,0.0582]],"14":[[0,0.1713],[10,0.1497],[15,0.1188],[12,0.0957],[13,0.0802],[24,0.0648],[14,0.0633]],"3":[[24,0.2025],[21,0.1646],[12,0.1646],[14,0.0949],[17,0.0696],[19,0.057],[5,0.0506]],"21":[[3,0.2105],[0,0.1579],[7,0.1105],[24,0.1],[12,0.1],[5,0.0684],[10,0.0526]],"10":[[14,0.2125],[10,0.1293],[24,0.1144],[0,0.11],[9,0.0817],[12,0.0773],[11,0.0535]],"7":[[17,0.2025],[14,0.1013],[24,0.1013],[10,0.0949],[0,0.0886],[19,0.0791],[15,0.0696]],"15":[[9,0.2175],[14,0.1645],[0,0.1459],[12,0.0875],[16,0.0504],[24,0.0504],[19,0.0424]],"2":[[24,0.2188],[0,0.2188],[10,0.1042],[22,0.0833],[17,0.0729],[12,0.0625],[15,0.0417]],"13":[[11,0.2232],[14,0.1717],[0,0.1416],[12,0.1159],[9,0.0687],[24,0.0472],[4,0.0429]],"16":[[8,0.1899],[0,0.1844],[10,0.1006],[12,0.0838],[5,0.0782],[15,0.0782],[17,0.067]],"22":[[0,0.2377],[10,0.1475],[2,0.1393],[14,0.1066],[24,0.0738],[12,0.0574],[9,0.041]],"1":[[23,0.4118],[24,0.2353],[18,0.0588],[12,0.0588],[14,0.0588],[17,0.0588],[11,0.0294]],"18":[[13,0.1724],[12,0.1724],[0,0.1379],[6,0.1034],[4,0.069],[9,0.069],[17,0.0345]],"11":[[10,0.2179],[0,0.1709],[13,0.1581],[8,0.0897],[12,0.0684],[1,0.0641],[20,0.0385]],"23":[[0,0.4872],[10,0.1538],[13,0.0769],[15,0.0513],[1,0.0513],[3,0.0513],[12,0.0256]],"6":[[12,0.1923],[0,0.1538],[11,0.1154],[10,0.0769],[9,0.0769],[18,0.0769],[19,0.0769]]},"tri":{"0,24":[[0,0.4349],[12,0.1061],[10,0.0638],[24,0.0414],[14,0.0414]],"24,0":[[24,0.6444],[12,0.0772],[14,0.0304],[0,0.0269],[10,0.0246]],"12,12":[[12,0.4091],[0,0.1623],[24,0.0844],[10,0.0455],[11,0.0325]],"24,12":[[0,0.3246],[12,0.2408],[24,0.0628],[10,0.0576],[11,0.0419]],"12,0":[[24,0.6852],[12,0.0988],[19,0.0432],[17,0.0309],[10,0.0247]],"10,14":[[0,0.2746],[10,0.2606],[15,0.0986],[17,0.0915],[12,0.0563]],"12,24":[[0,0.5971],[12,0.1439],[14,0.0719],[10,0.036],[11,0.0288]],"0,12":[[24,0.5285],[12,0.1707],[0,0.0488],[21,0.0488],[19,0.0407]],"14,0":[[24,0.5818],[17,0.0909],[22,0.0545],[10,0.0455],[12,0.0364]],"24,10":[[14,0.301],[10,0.2039],[0,0.1845],[9,0.0777],[12,0.0485]],"14,10":[[14,0.1856],[10,0.1546],[0,0.1237],[9,0.1134],[12,0.1031]],"10,10":[[14,0.2069],[9,0.1494],[16,0.1494],[0,0.1264],[11,0.1034]],"15,9":[[15,0.439],[10,0.1585],[0,0.1463],[17,0.0732],[12,0.061]],"10,24":[[0,0.5974],[24,0.1039],[12,0.0649],[2,0.0649],[7,0.0519]],"14,15":[[9,0.2078],[0,0.1948],[12,0.1948],[14,0.1429],[10,0.0649]],"9,15":[[9,0.4267],[14,0.1867],[0,0.1467],[12,0.0667],[16,0.04]],"24,14":[[15,0.2162],[0,0.1757],[10,0.1216],[12,0.0946],[14,0.0811]],"10,0":[[24,0.6849],[17,0.0822],[5,0.0411],[19,0.0411],[23,0.0274]],"12,10":[[24,0.197],[12,0.197],[14,0.1818],[10,0.1515],[9,0.1212]],"24,24":[[0,0.5469],[14,0.0781],[10,0.0781],[12,0.0469],[11,0.0469]],"24,9":[[10,0.1746],[0,0.1587],[15,0.1587],[5,0.0952],[12,0.0952]],"7,17":[[7,0.3175],[24,0.1905],[0,0.1111],[12,0.0952],[5,0.0476]],"15,14":[[7,0.1935],[14,0.1613],[10,0.1452],[15,0.1452],[0,0.1129]],"14,12":[[10,0.2295],[12,0.1639],[24,0.1311],[14,0.1311],[0,0.0984]],"15,0":[[24,0.7593],[13,0.0556],[12,0.0556],[3,0.037],[5,0.0185]],"10,9":[[10,0.2222],[5,0.0926],[0,0.0926],[24,0.0926],[17,0.0741]],"0,17":[[24,0.2692],[7,0.1731],[14,0.1346],[17,0.0769],[15,0.0577]],"17,0":[[24,0.6346],[12,0.0962],[14,0.0962],[22,0.0577],[19,0.0385]],"17,7":[[17,0.4423],[12,0.1346],[10,0.0962],[20,0.0577],[24,0.0577]],"10,12":[[10,0.1923],[12,0.1538],[14,0.1346],[0,0.1154],[2,0.0769]],"14,13":[[14,0.1923],[11,0.1731],[12,0.1538],[0,0.1346],[9,0.1154]],"13,11":[[1,0.2885],[10,0.2308],[13,0.1346],[0,0.0962],[12,0.0577]],"0,14":[[24,0.36],[12,0.14],[10,0.12],[17,0.08],[22,0.06]],"11,10":[[10,0.2],[0,0.16],[14,0.12],[2,0.08],[12,0.06]],"19,5":[[21,0.3],[12,0.2],[19,0.12],[0,0.1],[24,0.08]],"12,14":[[12,0.3265],[10,0.1633],[0,0.1429],[15,0.102],[13,0.0612]],"24,7":[[0,0.2391],[10,0.1739],[17,0.1739],[14,0.087],[19,0.087]],"24,11":[[0,0.2609],[13,0.2609],[10,0.1957],[8,0.1304],[6,0.0217]],"19,0":[[24,0.6],[17,0.0667],[15,0.0667],[10,0.0444],[14,0.0444]],"0,10":[[24,0.5],[21,0.0909],[14,0.0909],[9,0.0682],[10,0.0682]],"24,5":[[0,0.1818],[9,0.1818],[19,0.1364],[14,0.1136],[15,0.0682]],"0,22":[[10,0.2273],[24,0.1818],[0,0.1364],[14,0.1364],[21,0.0682]]}},{"uni":[0.10494,0.00382,0.01041,0.01333,0.00988,0.03101,0.00371,0.05757,0.0263,0.04742,0.07064,0.02965,0.14792,0.03728,0.06531,0.0582,0.03937,0.05861,0.00539,0.04052,0.00925,0.01908,0.01323,0.00277,0.09438],"bi":{"24":[[0,0.3304],[12,0.1791],[15,0.0601],[7,0.0567],[10,0.0534],[14,0.0412],[11,0.0389]],"7":[[17,0.1737],[10,0.1115],[19,0.0951],[14,0.0896],[12,0.0713],[22,0.0676],[5,0.0658]],"10":[[10,0.159],[14,0.1516],[9,0.1308],[12,0.0966],[24,0.0758],[11,0.0713],[7,0.0535]],"2":[[21,0.3636],[22,0.3232],[19,0.0606],[17,0.0606],[24,0.0505],[12,0.0404],[15,0.0303]],"21":[[3,0.2582],[12,0.2033],[0,0.1264],[5,0.0659],[4,0.0659],[10,0.044],[2,0.0385]],"3":[[19,0.252],[24,0.1024],[21,0.1024],[5,0.0866],[16,0.0866],[7,0.0551],[10,0.0551]],"5":[[19,0.2508],[0,0.1424],[24,0.1085],[17,0.0915],[15,0.0644],[14,0.0542],[12,0.0508]],"22":[[9,0.264],[2,0.152],[12,0.144],[0,0.104],[7,0.08],[14,0.08],[17,0.048]],"19":[[17,0.2545],[5,0.1299],[8,0.1013],[13,0.0961],[0,0.0909],[12,0.0857],[7,0.0519]],"17":[[7,0.2742],[12,0.1219],[0,0.1183],[10,0.0753],[15,0.0735],[16,0.0699],[14,0.0663]],"0":[[24,0.408],[12,0.149],[15,0.072],[14,0.062],[17,0.048],[19,0.047],[16,0.037]],"8":[[7,0.196],[9,0.168],[16,0.144],[14,0.108],[17,0.084],[0,0.06],[12,0.044]],"16":[[15,0.2234],[8,0.1649],[17,0.1117],[0,0.0798],[5,0.0745],[10,0.0691],[20,0.0691]],"23":[[12,0.3077],[13,0.1154],[1,0.1154],[3,0.0769],[7,0.0769],[10,0.0769],[24,0.0769]],"4":[[19,0.2581],[21,0.2043],[15,0.1398],[13,0.129],[17,0.0538],[20,0.043],[24,0.0323]],"12":[[12,0.348],[0,0.1222],[24,0.1179],[10,0.0575],[9,0.044],[14,0.044],[13,0.044]],"9":[[15,0.1943],[7,0.1192],[12,0.117],[24,0.1104],[10,0.106],[0,0.0971],[8,0.0574]],"14":[[12,0.1577],[0,0.1463],[10,0.1106],[14,0.0976],[15,0.0878],[13,0.0878],[24,0.0797]],"15":[[16,0.1495],[17,0.1405],[14,0.1297],[9,0.1027],[11,0.0883],[12,0.0865],[0,0.0739]],"6":[[18,0.2571],[13,0.2],[12,0.1714],[9,0.1143],[16,0.0571],[24,0.0571],[0,0.0571]],"13":[[11,0.2051],[14,0.1766],[12,0.1054],[9,0.094],[24,0.0598],[4,0.0513],[16,0.0513]],"11":[[10,0.266],[13,0.2589],[0,0.117],[12,0.0638],[5,0.0603],[15,0.0496],[24,0.0355]],"18":[[12,0.2157],[13,0.1176],[11,0.098],[15,0.098],[2,0.0784],[0,0.0588],[6,0.0588]],"1":[[19,0.5],[24,0.1667],[11,0.0833],[15,0.0556],[22,0.0556],[16,0.0556],[14,0.0556]],"20":[[0,0.2273],[16,0.1705],[4,0.125],[12,0.1136],[7,0.0909],[9,0.0568],[21,0.0568]]},"tri":{"12,12":[[12,0.5644],[0,0.1145],[10,0.0573],[9,0.0409],[24,0.0368]],"0,24":[[0,0.2562],[12,0.1502],[15,0.0961],[19,0.069],[5,0.0591]],"24,0":[[24,0.3435],[12,0.2177],[14,0.0782],[17,0.0714],[10,0.0646]],"12,0":[[24,0.5116],[12,0.1453],[14,0.1047],[13,0.064],[10,0.0407]],"12,24":[[0,0.4424],[12,0.303],[7,0.0667],[14,0.0424],[10,0.0364]],"24,12":[[12,0.425],[0,0.2812],[10,0.0875],[15,0.0312],[13,0.0312]],"17,7":[[17,0.2418],[10,0.1373],[8,0.098],[5,0.0915],[9,0.0784]],"0,12":[[24,0.7181],[12,0.0872],[14,0.0537],[0,0.0403],[10,0.0268]],"10,10":[[11,0.3208],[14,0.1792],[9,0.0849],[19,0.0849],[10,0.0566]],"10,14":[[10,0.2178],[12,0.1584],[0,0.1485],[14,0.0792],[16,0.0792]],"19,17":[[7,0.3469],[12,0.1837],[16,0.1224],[0,0.0918],[15,0.0714]],"14,12":[[12,0.2577],[24,0.1443],[10,0.134],[0,0.1134],[7,0.0825]],"7,17":[[7,0.4842],[14,0.1474],[9,0.1263],[10,0.0632],[15,0.0526]],"14,0":[[24,0.3889],[12,0.2778],[15,0.1444],[14,0.0667],[17,0.0556]],"10,9":[[24,0.2955],[10,0.1477],[0,0.1364],[8,0.1023],[12,0.0795]],"9,15":[[11,0.2614],[16,0.1705],[10,0.1364],[12,0.125],[9,0.1023]],"16,15":[[17,0.2976],[0,0.2143],[14,0.1429],[5,0.0952],[9,0.0833]],"15,16":[[17,0.3012],[5,0.1928],[15,0.1446],[8,0.1325],[0,0.1205]],"12,10":[[7,0.2099],[12,0.1975],[14,0.1605],[0,0.1605],[9,0.1111]],"15,17":[[0,0.2821],[7,0.2051],[16,0.1667],[19,0.0769],[14,0.0769]],"11,10":[[10,0.4189],[15,0.1622],[14,0.0946],[12,0.0541],[9,0.0541]],"5,19":[[5,0.3014],[17,0.2192],[13,0.2055],[8,0.0822],[6,0.0685]],"13,11":[[10,0.5],[13,0.1806],[5,0.1111],[0,0.0556],[12,0.0417]],"11,13":[[14,0.3239],[11,0.2958],[4,0.169],[9,0.0563],[5,0.0563]],"0,15":[[17,0.3521],[14,0.2113],[16,0.169],[24,0.0704],[13,0.0563]],"15,14":[[12,0.3429],[10,0.2143],[0,0.1143],[15,0.0857],[14,0.0714]],"14,10":[[14,0.2647],[10,0.2353],[9,0.1176],[12,0.1029],[11,0.0735]],"17,12":[[7,0.209],[0,0.1791],[3,0.1194],[5,0.1194],[12,0.0746]],"17,0":[[15,0.2879],[24,0.2576],[16,0.1515],[19,0.0909],[20,0.0606]],"10,12":[[12,0.375],[13,0.2188],[0,0.1406],[9,0.0625],[7,0.0469]],"16,8":[[9,0.2742],[17,0.2581],[16,0.0968],[7,0.0806],[14,0.0484]],"12,9":[[12,0.3065],[15,0.1935],[10,0.1452],[0,0.0968],[22,0.0484]],"13,14":[[14,0.4355],[0,0.2419],[15,0.0968],[5,0.0968],[13,0.0645]],"0,14":[[24,0.3871],[17,0.2097],[13,0.1774],[10,0.0968],[22,0.0484]],"7,10":[[24,0.3934],[14,0.2951],[7,0.082],[19,0.0656],[23,0.0328]],"12,14":[[12,0.2951],[24,0.1475],[0,0.1475],[5,0.0984],[10,0.0656]],"12,13":[[12,0.5333],[10,0.2167],[11,0.1333],[16,0.0333],[24,0.0333]],"14,14":[[13,0.322],[8,0.1356],[15,0.1186],[14,0.1186],[24,0.0678]],"15,9":[[15,0.3158],[7,0.193],[12,0.1228],[24,0.0702],[0,0.0526]],"14,15":[[14,0.2222],[7,0.1667],[12,0.1667],[0,0.1111],[5,0.1111]],"14,13":[[14,0.4074],[11,0.2222],[16,0.1481],[0,0.0741],[7,0.0556]],"24,15":[[16,0.3704],[7,0.2037],[14,0.1111],[12,0.0926],[11,0.0741]]}},{"uni":[0.05772,0.00282,0.00466,0.00479,0.00886,0.02633,0.00322,0.01464,0.0128,0.01674,0.05444,0.0283,0.502,0.035,0.07571,0.02462,0.01083,0.01477,0.0019,0.0241,0.00689,0.00269,0.00926,0.0019,0.05496],"bi":{"13":[[12,0.1992],[11,0.1429],[13,0.1278],[14,0.094],[0,0.0902],[4,0.0602],[9,0.0526]],"11":[[13,0.293],[10,0.1953],[12,0.1349],[8,0.1116],[11,0.0837],[0,0.0512],[15,0.0419]],"12":[[12,0.7313],[24,0.0555],[10,0.0342],[14,0.0305],[0,0.0231],[19,0.0195],[17,0.0152]],"7":[[12,0.4],[14,0.2091],[24,0.1545],[15,0.0545],[5,0.0455],[3,0.0364],[0,0.0273]],"14":[[12,0.3108],[10,0.1962],[13,0.099],[14,0.0868],[15,0.059],[0,0.0556],[5,0.0521]],"6":[[14,0.3333],[16,0.1667],[10,0.125],[11,0.0833],[18,0.0833],[12,0.0417],[1,0.0417]],"16":[[8,0.2963],[10,0.2222],[15,0.1358],[12,0.1111],[6,0.0988],[0,0.0494],[17,0.037]],"15":[[9,0.3172],[14,0.2312],[12,0.1398],[5,0.0699],[13,0.0699],[11,0.0645],[16,0.0323]],"10":[[14,0.3333],[12,0.2092],[11,0.1144],[10,0.1095],[0,0.0511],[7,0.0341],[19,0.0292]],"17":[[7,0.2973],[12,0.2342],[14,0.1441],[10,0.0631],[0,0.0541],[16,0.0541],[5,0.036]],"9":[[12,0.2126],[15,0.2126],[10,0.189],[8,0.0551],[13,0.0472],[14,0.0472],[0,0.0394]],"19":[[5,0.5519],[12,0.1803],[0,0.0546],[7,0.0383],[10,0.0328],[14,0.0219],[2,0.0164]],"0":[[12,0.4931],[24,0.3005],[14,0.078],[22,0.0573],[15,0.0252],[20,0.0115],[0,0.0115]],"24":[[0,0.4783],[12,0.2705],[13,0.0483],[11,0.0338],[14,0.0266],[10,0.0242],[9,0.0242]],"8":[[12,0.3402],[14,0.2784],[16,0.1237],[17,0.0619],[2,0.0412],[9,0.0412],[19,0.0309]],"20":[[4,0.6154],[12,0.2115],[14,0.0577],[24,0.0385],[2,0.0385],[0,0.0192],[15,0.0192]],"5":[[12,0.33],[19,0.275],[14,0.1],[17,0.06],[20,0.06],[24,0.04],[15,0.035]],"4":[[12,0.4179],[15,0.1493],[13,0.1493],[19,0.1194],[22,0.0746],[20,0.0448],[24,0.0299]],"2":[[12,0.4286],[24,0.1143],[10,0.0857],[22,0.0857],[14,0.0857],[15,0.0571],[20,0.0571]],"22":[[14,0.3913],[0,0.2464],[12,0.1159],[2,0.1014],[11,0.058],[5,0.0435],[10,0.029]],"3":[[14,0.3611],[21,0.3056],[12,0.1111],[17,0.0556],[24,0.0556],[16,0.0556],[3,0.0556]],"1":[[11,0.3333],[14,0.2857],[12,0.1429],[23,0.1429],[16,0.0476],[5,0.0476]],"21":[[12,0.35],[3,0.3],[24,0.1],[13,0.1],[0,0.05],[7,0.05],[10,0.05]],"23":[[12,0.5714],[1,0.2857],[13,0.1429]],"18":[[0,0.3571],[6,0.2143],[12,0.1429],[13,0.0714],[11,0.0714],[17,0.0714],[10,0.0714]]},"tri":{"12,12":[[12,0.7793],[24,0.0401],[10,0.0293],[14,0.0282],[0,0.0257]],"0,12":[[12,0.5116],[24,0.4],[22,0.0279],[19,0.0186],[15,0.0186]],"12,24":[[0,0.689],[12,0.067],[11,0.0622],[10,0.0383],[14,0.0335]],"24,0":[[12,0.731],[24,0.1523],[22,0.0558],[14,0.0457],[13,0.0102]],"14,12":[[12,0.6704],[10,0.1732],[16,0.0279],[19,0.0223],[17,0.0223]],"10,14":[[10,0.4307],[12,0.2993],[19,0.1168],[14,0.0511],[15,0.0365]],"12,10":[[12,0.5039],[14,0.2636],[10,0.0465],[0,0.0465],[7,0.0388]],"0,24":[[12,0.5194],[0,0.3101],[13,0.093],[5,0.031],[10,0.0155]],"12,14":[[12,0.681],[15,0.1207],[13,0.0603],[0,0.0431],[14,0.0345]],"14,10":[[14,0.5664],[11,0.1504],[10,0.0531],[19,0.0442],[12,0.0442]],"24,12":[[12,0.8018],[0,0.1171],[14,0.027],[24,0.018],[5,0.018]],"19,5":[[19,0.396],[12,0.3465],[20,0.1188],[17,0.0792],[14,0.0495]],"12,0":[[24,0.6818],[12,0.1364],[14,0.0682],[15,0.0568],[20,0.0114]],"10,12":[[12,0.5294],[14,0.2471],[11,0.0824],[7,0.0353],[0,0.0235]],"12,19":[[5,0.8649],[12,0.0811],[9,0.027],[0,0.0135],[14,0.0135]],"5,12":[[12,0.5231],[19,0.3846],[20,0.0308],[17,0.0308],[9,0.0154]],"11,13":[[24,0.2222],[12,0.2063],[11,0.1746],[16,0.1587],[7,0.0952]],"15,9":[[10,0.3898],[15,0.2712],[12,0.1356],[18,0.0678],[8,0.0508]],"14,13":[[13,0.386],[11,0.2456],[14,0.1228],[9,0.1053],[0,0.0702]],"12,17":[[7,0.4737],[12,0.2982],[14,0.1404],[10,0.0351],[11,0.0175]],"12,11":[[13,0.3818],[12,0.3273],[10,0.1273],[8,0.0727],[14,0.0364]],"5,19":[[5,0.4909],[7,0.1273],[12,0.0727],[0,0.0727],[2,0.0545]],"13,12":[[12,0.7925],[24,0.0566],[15,0.0377],[11,0.0377],[9,0.0377]],"12,15":[[14,0.3137],[9,0.3137],[12,0.2157],[11,0.1373],[13,0.0196]],"14,14":[[10,0.22],[12,0.22],[13,0.12],[15,0.08],[8,0.08]],"10,11":[[13,0.3617],[10,0.2553],[8,0.1915],[15,0.1064],[12,0.0426]],"10,10":[[11,0.2889],[16,0.2],[7,0.1556],[14,0.1333],[10,0.0667]],"12,13":[[12,0.6444],[11,0.2667],[14,0.0444],[0,0.0444]],"7,12":[[12,0.5],[19,0.25],[14,0.1136],[9,0.0455],[17,0.0227]],"15,14":[[13,0.5116],[10,0.1395],[12,0.093],[5,0.093],[0,0.0698]],"11,10":[[10,0.2619],[12,0.1905],[0,0.1429],[17,0.0952],[14,0.0476]],"13,11":[[10,0.3158],[8,0.1842],[0,0.1842],[13,0.1316],[12,0.0789]],"0,14":[[12,0.5],[14,0.1471],[15,0.0882],[10,0.0882],[22,0.0588]],"14,15":[[9,0.5294],[14,0.2353],[10,0.1176],[5,0.0882],[16,0.0294]],"13,13":[[4,0.4706],[5,0.3529],[3,0.1765]],"19,12":[[12,0.7879],[21,0.0909],[9,0.0303],[2,0.0303],[0,0.0303]],"17,7":[[12,0.4242],[24,0.1818],[5,0.1212],[3,0.1212],[15,0.1212]],"8,12":[[12,0.6562],[19,0.0938],[14,0.0938],[5,0.0625],[11,0.0625]],"20,4":[[12,0.625],[22,0.1562],[19,0.1562],[24,0.0625]],"14,0":[[24,0.3548],[12,0.3226],[22,0.3226]],"14,5":[[12,0.4],[14,0.3333],[22,0.1333],[0,0.0667],[19,0.0333]],"11,12":[[12,0.7931],[13,0.1724],[14,0.0345]]}},{"uni":[0.01476,0.0016,0.00377,0.00914,0.01195,0.01872,0.00134,0.05105,0.03866,0.06012,0.12006,0.08939,0.16823,0.0784,0.11328,0.05693,0.03482,0.06191,0.0039,0.02025,0.01489,0.00773,0.00313,0.00173,0.01425],"bi":{"15":[[9,0.2483],[12,0.1535],[10,0.1016],[16,0.0993],[11,0.0993],[7,0.088],[17,0.0813]],"16":[[15,0.2169],[10,0.2096],[12,0.2022],[8,0.0993],[17,0.0662],[13,0.0551],[5,0.0404]],"24":[[12,0.3761],[14,0.1101],[10,0.1009],[7,0.0734],[11,0.0642],[16,0.0642],[15,0.055]],"12":[[12,0.413],[14,0.0947],[10,0.0794],[7,0.0634],[11,0.058],[17,0.0443],[15,0.0351]],"10":[[14,0.1929],[11,0.1672],[10,0.1511],[12,0.1426],[9,0.074],[7,0.0718],[16,0.0386]],"14":[[14,0.1848],[10,0.1837],[13,0.1667],[15,0.0884],[8,0.085],[12,0.0782],[9,0.0442]],"8":[[16,0.1409],[14,0.1242],[12,0.1174],[11,0.1141],[9,0.104],[17,0.0872],[7,0.0671]],"4":[[20,0.3871],[17,0.2258],[14,0.1505],[12,0.0753],[13,0.0538],[15,0.043],[10,0.0323]],"11":[[13,0.3184],[10,0.3084],[11,0.1311],[8,0.0692],[12,0.0461],[15,0.0418],[3,0.0159]],"5":[[19,0.2847],[12,0.1597],[14,0.1181],[17,0.1042],[15,0.0625],[21,0.0625],[16,0.0486]],"19":[[17,0.2089],[12,0.1899],[10,0.1709],[11,0.0823],[5,0.0759],[15,0.057],[16,0.0506]],"17":[[12,0.1726],[14,0.1559],[7,0.1538],[9,0.1351],[11,0.0915],[10,0.0728],[15,0.0561]],"0":[[24,0.4474],[19,0.1579],[17,0.1228],[20,0.0702],[14,0.0439],[15,0.0263],[16,0.0263]],"13":[[11,0.2373],[14,0.2013],[13,0.1424],[12,0.072],[9,0.0655],[16,0.0638],[7,0.0573]],"7":[[17,0.2932],[12,0.1253],[20,0.0902],[9,0.0777],[14,0.0627],[10,0.0627],[15,0.0551]],"2":[[22,0.2759],[17,0.2414],[19,0.1724],[14,0.1034],[24,0.069],[20,0.069],[23,0.069]],"9":[[15,0.2324],[10,0.1514],[13,0.1045],[12,0.1002],[8,0.0874],[14,0.0704],[17,0.0554]],"3":[[21,0.2286],[19,0.1857],[12,0.1714],[17,0.1571],[16,0.1286],[14,0.0571],[11,0.0429]],"21":[[17,0.2],[12,0.1667],[10,0.1333],[8,0.1167],[7,0.0833],[15,0.0833],[3,0.05]],"6":[[11,0.2],[12,0.2],[14,0.2],[13,0.1],[1,0.1],[17,0.1],[10,0.1]],"18":[[7,0.2333],[10,0.2333],[11,0.1667],[14,0.1333],[12,0.1],[9,0.0667],[16,0.0667]],"20":[[11,0.3879],[4,0.2328],[14,0.1466],[12,0.0948],[16,0.0345],[10,0.0345],[9,0.0259]],"22":[[11,0.2917],[17,0.2083],[12,0.1667],[9,0.1667],[2,0.125],[14,0.0417]],"1":[[23,0.5],[19,0.25],[24,0.0833],[13,0.0833],[14,0.0833]],"23":[[12,0.3077],[1,0.3077],[10,0.3077],[3,0.0769]]},"tri":{"12,12":[[12,0.5527],[14,0.0628],[17,0.0499],[10,0.0444],[7,0.0407]],"11,13":[[11,0.3182],[14,0.3182],[12,0.0818],[7,0.0636],[16,0.0364]],"11,10":[[14,0.1925],[7,0.1925],[10,0.1878],[15,0.0845],[12,0.0751]],"10,14":[[15,0.2429],[10,0.1638],[8,0.1525],[14,0.1299],[9,0.096]],"14,14":[[13,0.2883],[8,0.2393],[10,0.1411],[0,0.0982],[15,0.0859]],"14,10":[[11,0.2812],[12,0.2062],[10,0.15],[14,0.1375],[9,0.0813]],"10,11":[[13,0.4645],[10,0.2645],[15,0.0516],[12,0.0516],[11,0.0452]],"14,13":[[11,0.3469],[14,0.2041],[4,0.0816],[16,0.0748],[9,0.0748]],"13,11":[[10,0.4225],[13,0.3239],[8,0.0775],[11,0.0704],[15,0.0493]],"10,10":[[11,0.3901],[14,0.2128],[9,0.0922],[16,0.078],[10,0.0709]],"10,12":[[14,0.3258],[12,0.1818],[10,0.1667],[11,0.1212],[16,0.0682]],"12,14":[[12,0.2661],[14,0.1935],[10,0.1613],[13,0.1532],[15,0.0645]],"13,14":[[10,0.3415],[14,0.2602],[12,0.0976],[5,0.0976],[13,0.0813]],"7,17":[[9,0.3248],[7,0.2393],[12,0.1538],[14,0.1282],[11,0.0513]],"9,15":[[9,0.6239],[17,0.0734],[11,0.0642],[10,0.055],[12,0.055]],"15,9":[[15,0.4037],[12,0.156],[13,0.1009],[14,0.0826],[9,0.055]],"12,10":[[12,0.3786],[14,0.1748],[11,0.1165],[10,0.0971],[9,0.0583]],"11,11":[[11,0.6044],[10,0.1429],[13,0.0989],[12,0.0879],[20,0.022]],"13,13":[[13,0.7209],[11,0.093],[12,0.0465],[20,0.0465],[14,0.0349]],"12,7":[[12,0.241],[17,0.2289],[15,0.1566],[3,0.1446],[19,0.0482]],"17,12":[[12,0.3537],[7,0.3537],[5,0.0854],[10,0.0732],[14,0.061]],"14,15":[[7,0.3718],[9,0.1795],[10,0.1154],[11,0.1154],[17,0.0897]],"12,11":[[13,0.25],[10,0.2105],[8,0.1842],[12,0.1184],[15,0.0658]],"17,14":[[14,0.4667],[13,0.1067],[17,0.0933],[5,0.08],[10,0.08]],"14,8":[[16,0.2703],[14,0.1486],[9,0.1216],[11,0.0946],[12,0.0811]],"17,7":[[9,0.2973],[17,0.2703],[12,0.0811],[8,0.0811],[18,0.0676]],"9,10":[[14,0.5571],[12,0.1429],[10,0.1286],[17,0.0429],[21,0.0429]],"14,12":[[12,0.3043],[14,0.1449],[10,0.1304],[0,0.1304],[9,0.1014]],"10,9":[[13,0.1304],[24,0.1159],[17,0.1159],[12,0.1014],[10,0.1014]],"15,12":[[12,0.5],[9,0.1765],[11,0.0882],[14,0.0735],[10,0.0735]],"10,7":[[20,0.5075],[14,0.1045],[17,0.0896],[15,0.0597],[10,0.0597]],"17,9":[[10,0.4615],[15,0.1692],[17,0.0923],[7,0.0769],[8,0.0769]],"12,17":[[12,0.4483],[14,0.2069],[7,0.1724],[16,0.0517],[0,0.0345]],"16,15":[[12,0.2586],[17,0.2069],[16,0.1724],[10,0.0862],[11,0.0862]],"16,10":[[10,0.4643],[9,0.125],[14,0.1071],[5,0.0893],[12,0.0714]],"16,12":[[8,0.2037],[10,0.1667],[15,0.1667],[12,0.1667],[7,0.1296]],"0,24":[[12,0.5294],[16,0.1176],[15,0.098],[14,0.0784],[8,0.0588]],"7,12":[[17,0.38],[11,0.28],[12,0.12],[15,0.06],[5,0.06]],"9,13":[[9,0.2653],[14,0.2449],[16,0.1429],[17,0.0612],[7,0.0612]],"11,8":[[14,0.2553],[9,0.1489],[17,0.1489],[10,0.1064],[12,0.0851]],"9,12":[[12,0.383],[15,0.1702],[14,0.0851],[17,0.0851],[13,0.0851]],"12,15":[[12,0.5333],[10,0.1333],[9,0.0889],[14,0.0667],[0,0.0667]]}},{"uni":[0.03907,0.00165,0.00984,0.00911,0.00807,0.021,0.00847,0.02951,0.03658,0.04822,0.13398,0.09238,0.14442,0.08524,0.1135,0.04983,0.02574,0.03762,0.00743,0.02373,0.01393,0.01449,0.00638,0.00205,0.03778],"bi":{"12":[[12,0.4],[11,0.0777],[10,0.0771],[14,0.0765],[13,0.0525],[0,0.0464],[24,0.0402]],"14":[[10,0.2144],[14,0.1966],[13,0.1887],[12,0.109],[8,0.0556],[15,0.0499],[9,0.042]],"13":[[14,0.2254],[11,0.1828],[13,0.1117],[12,0.0881],[16,0.0606],[9,0.0597],[15,0.053]],"11":[[10,0.3505],[13,0.2107],[12,0.0726],[11,0.0682],[8,0.0594],[15,0.0385],[0,0.0323]],"10":[[10,0.2219],[11,0.2135],[14,0.1491],[12,0.098],[9,0.0698],[16,0.0337],[17,0.0331]],"8":[[14,0.1419],[11,0.1109],[9,0.1064],[12,0.0843],[19,0.0732],[7,0.071],[17,0.0621]],"16":[[10,0.2163],[13,0.1442],[15,0.1348],[8,0.1191],[12,0.0627],[17,0.0533],[7,0.0408]],"9":[[13,0.1636],[12,0.1219],[8,0.1052],[15,0.1035],[10,0.0751],[14,0.0668],[17,0.0651]],"19":[[5,0.1356],[12,0.1322],[9,0.1186],[17,0.1085],[10,0.1017],[0,0.0576],[8,0.0542]],"17":[[10,0.1624],[14,0.1517],[7,0.1154],[12,0.1047],[11,0.0748],[9,0.0705],[8,0.0598]],"7":[[14,0.1421],[17,0.1175],[12,0.1175],[15,0.1093],[13,0.0738],[10,0.0519],[9,0.0519]],"5":[[14,0.1839],[19,0.1456],[12,0.1226],[16,0.0651],[24,0.0651],[21,0.0613],[17,0.0613]],"24":[[0,0.3454],[12,0.1684],[10,0.1151],[11,0.0959],[14,0.0469],[13,0.0341],[19,0.032]],"21":[[3,0.2303],[12,0.1348],[8,0.1236],[10,0.0955],[9,0.0618],[17,0.0506],[11,0.0506]],"15":[[14,0.1678],[9,0.1221],[10,0.1075],[11,0.1042],[12,0.0684],[16,0.0684],[15,0.044]],"0":[[24,0.334],[12,0.1328],[15,0.1079],[14,0.0477],[19,0.0436],[13,0.0394],[22,0.0373]],"22":[[12,0.2532],[2,0.2405],[10,0.1139],[0,0.0506],[9,0.0506],[14,0.0506],[4,0.0506]],"18":[[11,0.2065],[6,0.163],[13,0.1413],[0,0.0652],[12,0.0652],[15,0.0652],[10,0.0543]],"23":[[10,0.32],[12,0.28],[8,0.12],[13,0.12],[0,0.08],[14,0.04],[1,0.04]],"2":[[17,0.1818],[15,0.1653],[21,0.1405],[24,0.1157],[22,0.1074],[20,0.1074],[13,0.0413]],"3":[[21,0.3571],[14,0.1429],[22,0.0982],[12,0.0982],[20,0.0804],[17,0.0536],[24,0.0357]],"6":[[18,0.2404],[13,0.2115],[15,0.0962],[19,0.0481],[12,0.0481],[21,0.0481],[7,0.0385]],"20":[[11,0.2312],[12,0.1387],[9,0.1329],[4,0.0983],[16,0.0809],[14,0.0636],[7,0.052]],"4":[[20,0.19],[13,0.15],[15,0.12],[17,0.08],[24,0.07],[12,0.06],[14,0.06]],"1":[[21,0.25],[17,0.2],[18,0.1],[13,0.1],[19,0.1],[7,0.05],[22,0.05]]},"tri":{"12,12":[[12,0.5169],[14,0.059],[15,0.0562],[0,0.052],[10,0.0492]],"11,10":[[10,0.4165],[14,0.1671],[12,0.0698],[11,0.0599],[17,0.0499]],"10,10":[[11,0.4251],[14,0.1362],[10,0.1035],[12,0.0845],[16,0.0436]],"10,11":[[10,0.4507],[13,0.2113],[12,0.0648],[15,0.0648],[8,0.0451]],"14,10":[[10,0.2425],[11,0.2193],[9,0.0997],[14,0.0963],[15,0.0897]],"14,14":[[13,0.3418],[10,0.16],[15,0.1018],[12,0.08],[14,0.0764]],"14,13":[[14,0.3258],[11,0.1477],[12,0.1174],[13,0.0758],[15,0.072]],"10,14":[[10,0.3226],[13,0.1976],[14,0.129],[8,0.0766],[12,0.0605]],"11,13":[[11,0.2833],[14,0.2167],[9,0.0833],[16,0.0625],[12,0.0417]],"13,14":[[14,0.4538],[10,0.2227],[13,0.1345],[9,0.0588],[12,0.0294]],"13,11":[[10,0.3194],[13,0.2094],[11,0.1257],[8,0.0785],[12,0.0733]],"10,12":[[12,0.2147],[11,0.1963],[14,0.1288],[10,0.0982],[19,0.0736]],"24,0":[[24,0.5988],[12,0.0679],[22,0.0556],[15,0.037],[17,0.037]],"0,24":[[0,0.5155],[12,0.1366],[11,0.0745],[19,0.0559],[10,0.0435]],"14,12":[[12,0.3684],[10,0.1776],[7,0.1053],[13,0.0789],[14,0.0724]],"12,11":[[10,0.2446],[13,0.2302],[12,0.1439],[11,0.0576],[15,0.0504]],"12,10":[[12,0.2409],[14,0.2044],[10,0.1679],[11,0.1241],[9,0.0803]],"12,14":[[10,0.2481],[12,0.2331],[13,0.1955],[14,0.1353],[9,0.0451]],"13,13":[[13,0.5214],[11,0.1026],[12,0.0684],[14,0.0684],[15,0.0513]],"10,9":[[12,0.1983],[13,0.1466],[15,0.1379],[17,0.1207],[10,0.0776]],"15,14":[[10,0.4059],[12,0.2673],[14,0.1188],[15,0.0495],[8,0.0495]],"9,13":[[14,0.4082],[9,0.1633],[11,0.1429],[12,0.0408],[16,0.0408]],"12,13":[[11,0.2447],[12,0.2021],[14,0.1489],[9,0.0957],[13,0.0851]],"13,12":[[12,0.3763],[14,0.1613],[11,0.129],[13,0.086],[9,0.0538]],"11,12":[[12,0.2195],[13,0.1951],[10,0.1829],[15,0.1098],[11,0.0976]],"12,0":[[12,0.325],[24,0.2375],[21,0.075],[14,0.0625],[15,0.05]],"24,12":[[12,0.5443],[0,0.2532],[14,0.0633],[11,0.0506],[10,0.0253]],"14,8":[[14,0.2436],[11,0.1795],[24,0.1667],[9,0.1538],[12,0.0897]],"11,11":[[11,0.2308],[10,0.1667],[13,0.1667],[12,0.1154],[14,0.0769]],"17,10":[[11,0.3289],[12,0.1579],[5,0.1316],[14,0.1053],[9,0.0789]],"15,9":[[15,0.2667],[11,0.16],[13,0.1467],[12,0.1333],[14,0.08]],"12,24":[[0,0.2917],[12,0.25],[10,0.2083],[16,0.1389],[19,0.0278]],"9,12":[[12,0.1944],[10,0.1528],[13,0.125],[15,0.0972],[17,0.0694]],"17,14":[[12,0.3099],[0,0.1972],[10,0.1268],[17,0.0986],[13,0.0986]],"12,15":[[2,0.3143],[12,0.1571],[10,0.1286],[14,0.1],[16,0.0714]],"16,10":[[10,0.4493],[9,0.2464],[14,0.1304],[7,0.0725],[12,0.0435]],"14,15":[[10,0.2985],[7,0.194],[9,0.1194],[11,0.1194],[14,0.0448]],"11,8":[[9,0.2239],[14,0.1343],[16,0.1343],[12,0.1194],[7,0.1045]],"15,10":[[12,0.2879],[11,0.2879],[7,0.0758],[14,0.0758],[8,0.0606]],"8,14":[[14,0.3281],[10,0.1875],[9,0.1562],[5,0.0781],[12,0.0625]],"15,11":[[10,0.5],[13,0.1406],[8,0.125],[15,0.0938],[11,0.0469]],"0,12":[[24,0.5312],[12,0.2656],[11,0.0469],[10,0.0312],[15,0.0156]]}},{"uni":[0.03506,0.00384,0.00514,0.00739,0.01188,0.01472,0.01224,0.02643,0.02418,0.05694,0.1312,0.11133,0.11394,0.11701,0.09017,0.07905,0.03459,0.03565,0.00964,0.01449,0.0133,0.00704,0.00798,0.0016,0.03518],"bi":{"9":[[10,0.1587],[15,0.1587],[13,0.119],[9,0.0898],[8,0.0835],[12,0.0835],[14,0.0543]],"10":[[11,0.2437],[10,0.2056],[12,0.1241],[14,0.1187],[9,0.067],[16,0.048],[15,0.0417]],"14":[[13,0.2361],[10,0.2164],[14,0.1887],[12,0.0686],[15,0.0646],[9,0.0515],[8,0.0449]],"15":[[10,0.1832],[9,0.1246],[15,0.1096],[11,0.0991],[12,0.0736],[17,0.0646],[14,0.0631]],"4":[[20,0.23],[17,0.18],[15,0.15],[24,0.11],[19,0.06],[10,0.05],[14,0.04]],"12":[[12,0.2933],[11,0.1441],[10,0.1253],[14,0.0814],[13,0.0605],[9,0.0564],[15,0.0344]],"5":[[19,0.1774],[12,0.1452],[22,0.1129],[16,0.0887],[11,0.0806],[15,0.0726],[17,0.0645]],"7":[[13,0.139],[17,0.13],[15,0.1076],[12,0.0987],[9,0.0897],[24,0.0807],[14,0.0628]],"19":[[5,0.1393],[10,0.1393],[12,0.1311],[0,0.082],[13,0.0656],[17,0.0574],[7,0.0492]],"8":[[11,0.1324],[13,0.1225],[12,0.1176],[9,0.1078],[14,0.0882],[16,0.0784],[17,0.0539]],"13":[[14,0.2128],[13,0.2026],[11,0.1662],[12,0.0871],[9,0.0537],[15,0.0446],[16,0.0395]],"11":[[13,0.2956],[10,0.2444],[15,0.1174],[11,0.095],[12,0.0864],[8,0.0192],[0,0.0192]],"3":[[16,0.2333],[24,0.1333],[17,0.1167],[21,0.1],[11,0.0833],[12,0.0667],[19,0.05]],"1":[[24,0.375],[18,0.2812],[22,0.2188],[3,0.0312],[16,0.0312],[11,0.0312],[15,0.0312]],"24":[[0,0.3763],[12,0.1051],[11,0.0712],[10,0.0678],[14,0.0542],[7,0.0407],[9,0.0373]],"0":[[24,0.4966],[15,0.1156],[16,0.0918],[12,0.051],[17,0.0442],[14,0.0408],[13,0.0238]],"22":[[2,0.194],[10,0.194],[9,0.1045],[7,0.0746],[1,0.0746],[6,0.0597],[4,0.0448]],"18":[[15,0.2532],[6,0.2025],[9,0.1392],[13,0.1013],[11,0.0886],[12,0.0759],[14,0.0253]],"6":[[18,0.1262],[15,0.1262],[13,0.1165],[11,0.1068],[20,0.0874],[12,0.0874],[16,0.0777]],"17":[[15,0.1367],[11,0.1367],[12,0.12],[7,0.1],[10,0.09],[16,0.0833],[9,0.0567]],"16":[[15,0.1849],[10,0.1267],[17,0.1233],[13,0.1096],[12,0.0822],[8,0.0788],[7,0.0753]],"23":[[10,0.2308],[0,0.2308],[13,0.1538],[11,0.1538],[9,0.0769],[1,0.0769],[12,0.0769]],"2":[[22,0.3023],[13,0.1628],[24,0.1163],[11,0.093],[19,0.093],[20,0.0698],[21,0.0465]],"21":[[3,0.1695],[10,0.1186],[13,0.1017],[14,0.0847],[0,0.0847],[15,0.0508],[9,0.0508]],"20":[[12,0.1852],[4,0.1667],[11,0.1481],[9,0.1019],[13,0.0926],[15,0.0463],[16,0.0463]]},"tri":{"12,12":[[12,0.4875],[13,0.0824],[11,0.0789],[14,0.0789],[10,0.0717]],"11,13":[[11,0.296],[14,0.2744],[9,0.0722],[12,0.065],[13,0.0542]],"10,11":[[10,0.3633],[13,0.3071],[15,0.1236],[12,0.0375],[24,0.0225]],"11,10":[[10,0.4498],[14,0.1135],[11,0.1048],[12,0.0873],[16,0.0742]],"10,10":[[11,0.4469],[12,0.115],[10,0.1106],[14,0.0796],[13,0.0398]],"13,14":[[14,0.2981],[10,0.2548],[13,0.1731],[9,0.0481],[0,0.0481]],"13,13":[[13,0.608],[0,0.0854],[12,0.0704],[11,0.0653],[14,0.0553]],"14,13":[[14,0.3799],[11,0.2346],[13,0.0726],[9,0.067],[12,0.067]],"13,11":[[13,0.5122],[10,0.2256],[12,0.061],[11,0.061],[15,0.0488]],"14,10":[[11,0.3148],[14,0.1728],[10,0.142],[9,0.1111],[12,0.0802]],"0,24":[[0,0.5548],[12,0.0822],[14,0.0411],[7,0.0411],[2,0.0411]],"14,14":[[13,0.4755],[10,0.1329],[14,0.1119],[8,0.0979],[15,0.0699]],"12,11":[[12,0.2336],[13,0.219],[10,0.2044],[15,0.1533],[14,0.0292]],"10,12":[[11,0.2574],[10,0.2426],[12,0.1618],[14,0.0809],[17,0.0515]],"10,14":[[10,0.3],[13,0.1692],[14,0.1462],[15,0.0923],[9,0.0769]],"15,10":[[11,0.2975],[16,0.124],[12,0.1157],[9,0.0909],[14,0.0744]],"12,10":[[12,0.3193],[11,0.1597],[14,0.1176],[10,0.1176],[9,0.1092]],"24,0":[[24,0.8364],[16,0.0364],[17,0.0273],[4,0.0182],[15,0.0182]],"11,15":[[10,0.5963],[12,0.1009],[9,0.0734],[11,0.0642],[15,0.0275]],"11,11":[[11,0.6364],[13,0.1705],[15,0.0341],[10,0.0227],[12,0.0227]],"13,12":[[11,0.2941],[14,0.1647],[12,0.1412],[24,0.0706],[9,0.0588]],"15,9":[[10,0.3253],[15,0.2771],[8,0.0843],[17,0.0602],[9,0.0602]],"11,12":[[10,0.321],[12,0.2593],[11,0.0864],[13,0.0864],[15,0.0494]],"12,14":[[10,0.3247],[14,0.2078],[12,0.1169],[9,0.0909],[13,0.0779]],"9,10":[[14,0.2105],[10,0.1842],[11,0.1316],[9,0.1184],[12,0.1184]],"9,15":[[9,0.25],[10,0.1974],[14,0.1842],[15,0.0658],[12,0.0658]],"10,9":[[15,0.2329],[10,0.1781],[9,0.0959],[13,0.0959],[8,0.0822]],"15,15":[[15,0.2329],[6,0.1233],[4,0.0959],[11,0.0822],[18,0.0822]],"15,11":[[15,0.3636],[10,0.303],[13,0.1212],[12,0.0758],[11,0.0606]],"12,13":[[14,0.2069],[12,0.1897],[11,0.1207],[13,0.0862],[9,0.0862]],"9,13":[[14,0.3158],[12,0.193],[9,0.1228],[16,0.0702],[13,0.0702]],"16,15":[[17,0.4074],[12,0.1667],[5,0.1111],[14,0.0741],[9,0.0556]],"12,9":[[13,0.1852],[10,0.1667],[12,0.1111],[15,0.1111],[14,0.1111]],"10,16":[[7,0.3019],[10,0.2264],[17,0.1132],[8,0.0943],[9,0.0755]],"13,9":[[14,0.1887],[10,0.1887],[12,0.1509],[13,0.0943],[15,0.0755]],"14,12":[[12,0.3077],[13,0.2115],[10,0.1923],[14,0.1346],[15,0.0577]],"14,15":[[9,0.4082],[10,0.2041],[14,0.1429],[7,0.0816],[12,0.0408]],"15,12":[[9,0.2041],[10,0.1633],[11,0.1224],[7,0.1224],[12,0.0816]],"10,15":[[11,0.4444],[16,0.1556],[12,0.1111],[9,0.0889],[13,0.0667]],"13,15":[[11,0.2955],[9,0.1818],[10,0.1364],[8,0.1136],[13,0.1136]],"15,17":[[16,0.3721],[4,0.2093],[12,0.1395],[13,0.0698],[24,0.0698]],"9,9":[[9,0.3023],[13,0.1628],[18,0.1628],[15,0.093],[8,0.0698]]}}]};
+
+const statusEl = document.getElementById("status-strip");
+function setStatus(msg, isErr) {
+  if (!statusEl) return;
+  statusEl.textContent = msg;
+  statusEl.style.color = isErr ? "#fca5a5" : "#86efac";
+}
+window.addEventListener("error", e => setStatus("JS ERR: " + (e.message || e), true));
+
+// ============================================================================
+// DEFAULT STATE: SMOKY EDGY LOUNGE / BIG-BAND EASY LISTENING (104 BPM!)
+// ============================================================================
+const ST = {
+  scene: 'lounge',
+  genreA: 'jazz',           // 'jazz' | 'rock' | 'metal' | 'classical' | 'arcade' | 'reggae'
+  genreB: 'jazz',           // Separate familiar preset for nested Row B!
+  vision: 1,
+  a: [0.72, 0.55, 0.10, 0.25, 0.45, 0.30],
+  b: [0.20, 0.30, 0.15, 0.65, 0.55, 0.40],
+  mix: { drums: 0.78, bass: 0.82, chords: 0.76, lead: 0.88, reverb: 0.34, tone: 0.72 },
+  nestMode: 'pocket',
+  nestDepth: 0.52,
+  nestSubdiv: 3,
+  hit: 0.68,
+  edgy: 0.54,               // Bit edgy easy listening!
+  live: 0.68,               // Warm swinging human rubato!
+  randomness: 0.32,         // Escapes overly circular chord & motif loops!
+  bpm: 104,                 // Smooth lounge swing tempo!
+  qaMode: false,            // Odd bar = Question (A), Even bar = Answer (B)
+  themeLocked: false,       // Locks captured themeSeed for strong thematic return
+  arcMode: 'normal',
+  arcBarsLeft: 0,
+  transposeSemi: 0,
+  chordStep: 0,
+  // Real Sampled SoundFont + WebMIDI + Anti-Loop Markov Harmony + Higher-Order Theory Operators!
+  useSamples: true,
+  sfLoadedCount: 0,
+  motifInvert: false,
+  motifRetro: false,
+  motifAug: false,
+  motifDim: false,
+  motifSeq: false,
+  seqStepShift: 0,
+  harmMode: 'markov',       // 'markov' | '251' | 'tritone' | 'deceptive' | 'borrow'
+  pedalPoint: false,
+  harmState: 'ii',          // Current Markov functional chord state!
+  recentPitches: [],        // Anti-repeat sliding window (breaks circular melodic loops!)
+  sellout: false,
+  jiPure: false,
+  inst: { drums: true, bass: true, chords: true, lead: true },
+  keySteer: 'both',
+  userChord: null,
+  userChordBarsLeft: 0,
+  userPhrase: [],
+  userPhraseCursor: 0,
+  userPhraseFresh: 0,
+  autoVoiceOverride: 'auto',
+  soloInst: 'guitar',       // Real Karplus-Strong Plucked/Singing Guitar by default!
+  shard: 'layercake',
+  alpha: 0.5,
+  guard: true,
+  metric: 'riemannian',
+  playing: false,
+  recording: false,
+  barIdx: 0,
+  stepIdx: 0,
+  lastMidi: 64,
+  userMotif: [62, 65, 69, 72, 71, 69],
+  ivHist: [],
+  locUni: new Int32Array(25),
+  locTot: 0,
+  locBi: {},
+  locTri: {},
+  themeSeed: [],
+  emaBpn: 2.58,
+};
+
+function resetCodecHistory() {
+  ST.ivHist = []; ST.locUni = new Int32Array(25); ST.locTot = 0;
+  ST.locBi = {}; ST.locTri = {}; ST.themeSeed = []; ST.emaBpn = 2.58;
+}
+
+function tableProb(tbl, x, prev1, prev2) {
+  let p = tbl.uni[x] || (1.0 / 25.0);
+  if (prev1 >= 0) {
+    const biArr = tbl.bi[String(prev1)];
+    if (biArr) {
+      let hitP = 0.0;
+      for (let i = 0; i < biArr.length; i++) if (biArr[i][0] === x) { hitP = biArr[i][1]; break; }
+      p = 0.65 * hitP + 0.35 * p;
+    }
+  }
+  if (prev1 >= 0 && prev2 >= 0) {
+    const triArr = tbl.tri[`${prev2},${prev1}`];
+    if (triArr) {
+      let hitP = 0.0;
+      for (let i = 0; i < triArr.length; i++) if (triArr[i][0] === x) { hitP = triArr[i][1]; break; }
+      p = 0.72 * hitP + 0.28 * p;
+    }
+  }
+  return Math.max(p, 1e-6);
+}
+
+function localOnlineProb(x, prev1, prev2) {
+  const p1 = (ST.locUni[x] + 0.35) / (ST.locTot + 0.35 * 25);
+  let p2 = p1;
+  if (prev1 >= 0 && ST.locBi[prev1]) {
+    const m = ST.locBi[prev1]; p2 = ((m[x] || 0) + 0.8 * p1) / (m._t + 0.8);
+  }
+  let p3 = p2;
+  if (prev1 >= 0 && prev2 >= 0) {
+    const k = `${prev2},${prev1}`;
+    if (ST.locTri[k]) { const m = ST.locTri[k]; p3 = ((m[x] || 0) + 0.8 * p2) / (m._t + 0.8); }
+  }
+  return Math.max(p3, 1e-6);
+}
+
+function dualCodecDistribution(weights, curMidi) {
+  const L = ST.ivHist.length;
+  const prev1 = L >= 1 ? ST.ivHist[L - 1] : -1;
+  const prev2 = L >= 2 ? ST.ivHist[L - 2] : -1;
+  const wA = ST.alpha + (1.0 - ST.alpha) * Math.exp(-L / 18.0);
+  const probs = new Float64Array(25);
+  let sum = 0;
+  for (let x = 0; x < 25; x++) {
+    const pGlob = tableProb(CODEC.global, x, prev1, prev2);
+    let pPot = 0;
+    for (let k = 0; k < weights.length; k++) {
+      if (weights[k] > 0.01) pPot += weights[k] * tableProb(CODEC.pots[k], x, prev1, prev2);
+    }
+    const pAtlas = 0.55 * pPot + 0.45 * pGlob;
+    const pLoc = localOnlineProb(x, prev1, prev2);
+    let p = (ST.alpha <= 0.0) ? pLoc : ((ST.alpha >= 1.0) ? pAtlas : (wA * pAtlas + (1.0 - wA) * pLoc));
+    if (curMidi !== null) {
+      const cand = curMidi + (x - 12);
+      if (cand < 54 || cand > 86) p *= 0.01;
+    }
+    probs[x] = Math.max(p, 1e-7); sum += probs[x];
+  }
+  for (let x = 0; x < 25; x++) probs[x] /= sum;
+  return probs;
+}
+
+function observeNoteAndCompress(newMidi, weights) {
+  const iv = Math.max(-12, Math.min(12, newMidi - ST.lastMidi)) + 12;
+  const probs = dualCodecDistribution(weights, null);
+  const bits = -Math.log2(Math.max(probs[iv], 1e-7));
+  ST.emaBpn = 0.88 * ST.emaBpn + 0.12 * bits;
+  const L = ST.ivHist.length;
+  const prev1 = L >= 1 ? ST.ivHist[L - 1] : -1;
+  const prev2 = L >= 2 ? ST.ivHist[L - 2] : -1;
+  ST.locUni[iv]++; ST.locTot++;
+  if (prev1 >= 0) {
+    if (!ST.locBi[prev1]) ST.locBi[prev1] = { _t: 0 };
+    ST.locBi[prev1][iv] = (ST.locBi[prev1][iv] || 0) + 1; ST.locBi[prev1]._t++;
+  }
+  if (prev1 >= 0 && prev2 >= 0) {
+    const k = `${prev2},${prev1}`;
+    if (!ST.locTri[k]) ST.locTri[k] = { _t: 0 };
+    ST.locTri[k][iv] = (ST.locTri[k][iv] || 0) + 1; ST.locTri[k]._t++;
+  }
+  ST.ivHist.push(iv);
+  if (ST.ivHist.length === 8 && ST.themeSeed.length === 0) ST.themeSeed = ST.ivHist.slice(0, 8);
+  if (ST.ivHist.length > 256) ST.ivHist.shift();
+  ST.lastMidi = newMidi;
+  updateMeters();
+}
+
+// SMOKY EDGY LOUNGE BIG-BAND PROGRESSION (DEFAULT!) + ORGAN HYMN + EDGY + SELLOUT!
+// FAMILIAR GENRE STARTING POINTS -> MAP DIRECTLY ONTO THE 6 UNSUPERVISED GRAPH SLIDERS (G1..G6)!
+const GENRE_PRESETS = {
+  jazz:      { w:[0.72, 0.55, 0.10, 0.25, 0.45, 0.30], bpm:104, voiceA:'guitar', voiceB:'rhodes', label:"Jazz/Lounge" },
+  rock:      { w:[0.90, 0.65, 0.35, 0.20, 0.10, 0.05], bpm:118, voiceA:'guitar', voiceB:'guitar', label:"Rock" },
+  metal:     { w:[0.15, 0.45, 0.96, 0.15, 0.20, 0.10], bpm:128, voiceA:'guitar', voiceB:'guitar', label:"Metal" },
+  classical: { w:[0.05, 0.05, 0.05, 0.15, 0.60, 0.96], bpm:110, voiceA:'organ',  voiceB:'harp',   label:"Classical" },
+  arcade:    { w:[0.20, 0.10, 0.15, 0.96, 0.35, 0.15], bpm:124, voiceA:'sid',    voiceB:'sid',    label:"Arcade" },
+  reggae:    { w:[0.92, 0.35, 0.05, 0.10, 0.15, 0.05], bpm:86,  voiceA:'rhodes', voiceB:'organ',  label:"Reggae" },
+};
+
+const PROG_ROCK = [
+  { name: "Em [Rock]", root: 40, walk: [40, 40, 47, 43], chord: [64, 67, 71, 76] },
+  { name: "C [Rock]",  root: 36, walk: [36, 36, 43, 40], chord: [60, 64, 67, 72] },
+  { name: "G [Rock]",  root: 43, walk: [43, 43, 38, 43], chord: [62, 67, 71, 74] },
+  { name: "D [Rock]",  root: 38, walk: [38, 38, 45, 42], chord: [62, 66, 69, 74] },
+];
+const PROG_METAL = [
+  { name: "E5 [Metal]",  root: 40, walk: [40, 40, 40, 40], chord: [52, 59, 64, 67] },
+  { name: "C5 [Metal]",  root: 36, walk: [36, 36, 36, 38], chord: [48, 55, 60, 64] },
+  { name: "D5 [Metal]",  root: 38, walk: [38, 38, 38, 40], chord: [50, 57, 62, 66] },
+  { name: "B7#9[Metal]", root: 35, walk: [35, 35, 38, 39], chord: [59, 63, 66, 71] },
+];
+const PROG_LOUNGE = [
+  { name: "Dm9",       root: 38, walk: [38, 41, 45, 44], chord: [60, 64, 65, 69] },
+  { name: "G13",       root: 43, walk: [43, 47, 45, 41], chord: [59, 64, 65, 69] },
+  { name: "Cmaj9",     root: 36, walk: [36, 40, 43, 47], chord: [59, 62, 64, 67] },
+  { name: "A7#5",      root: 45, walk: [45, 43, 41, 40], chord: [61, 65, 67, 72] }, // Smoky noir tension!
+  { name: "Dm9",       root: 38, walk: [38, 41, 45, 43], chord: [60, 64, 65, 69] },
+  { name: "Ab13",      root: 44, walk: [44, 42, 41, 44], chord: [60, 65, 66, 70] }, // Edgy lounge tritone sub!
+  { name: "G13b9",     root: 43, walk: [43, 41, 40, 38], chord: [59, 64, 65, 68] },
+  { name: "Cmaj9#11",  root: 36, walk: [36, 40, 42, 43], chord: [59, 62, 66, 67] }, // Shimmering Lydian easy-listening resolve!
+];
+const PROG_HYMN = [
+  { name: "C [Organ]",  root: 36, walk: [36, 36, 43, 43], chord: [60, 64, 67, 72] },
+  { name: "G [Organ]",  root: 43, walk: [43, 43, 38, 38], chord: [59, 62, 67, 71] },
+  { name: "Am [Organ]", root: 45, walk: [45, 45, 40, 40], chord: [60, 64, 69, 72] },
+  { name: "Em [Organ]", root: 40, walk: [40, 40, 47, 47], chord: [59, 64, 67, 71] },
+  { name: "F [Organ]",  root: 41, walk: [41, 41, 36, 36], chord: [60, 65, 69, 72] },
+  { name: "C [Organ]",  root: 36, walk: [36, 36, 43, 43], chord: [60, 64, 67, 72] },
+  { name: "Dm [Organ]", root: 38, walk: [38, 38, 45, 45], chord: [62, 65, 69, 74] },
+  { name: "G7 [Organ]", root: 43, walk: [43, 43, 38, 41], chord: [59, 62, 65, 67] },
+];
+const PROG_BLUES_MINOR = [
+  { name: "Em7",   root: 40, walk: [40, 43, 45, 47], chord: [62, 64, 67, 71] },
+  { name: "Am7",   root: 45, walk: [45, 48, 47, 45], chord: [60, 64, 67, 69] },
+  { name: "Em7",   root: 40, walk: [40, 43, 42, 40], chord: [62, 64, 67, 71] },
+  { name: "B7#9",  root: 35, walk: [35, 38, 39, 42], chord: [62, 63, 66, 69] },
+];
+const PROG_CROSS_LAYER = [
+  { name: "Em9 [V2]",       root: 40, walk: [40, 43, 47, 46], chord: [64, 67, 71, 74] },
+  { name: "Fmaj7#11 [V2]",  root: 41, walk: [41, 45, 47, 46], chord: [65, 69, 71, 76] },
+  { name: "Bbmaj7#11 [V2]", root: 46, walk: [46, 44, 42, 40], chord: [70, 74, 76, 81] },
+  { name: "C#m7b5 [V2]",    root: 37, walk: [37, 40, 43, 39], chord: [61, 64, 67, 71] },
+];
+const PROG_SELLOUT = [
+  { name: "C [SELL]", root: 36, walk: [36, 48, 36, 48], chord: [60, 64, 67] },
+  { name: "G [SELL]", root: 43, walk: [43, 55, 43, 55], chord: [67, 71, 74] },
+  { name: "Am[SELL]", root: 45, walk: [45, 57, 45, 57], chord: [69, 72, 76] },
+  { name: "F [SELL]", root: 41, walk: [41, 53, 41, 53], chord: [65, 69, 72] },
+];
+
+// ============================================================================
+// BUILD PAIRED A (HOST) / B (NESTED) SLIDERS DIRECTLY BELOW EACH OTHER
+// ============================================================================
+const SL_REFS = {};
+const pctFmt = v => Math.round(v * 100) + "%";
+const abGrid = document.getElementById("abStyleGrid");
+GRAPH_POTS.forEach((pot, idx) => {
+  const card = document.createElement("div");
+  card.className = "ab-card";
+  card.title = `${pot.pot_id} (${pot.name}) | Top 3-mer: [${pot.real_top_3mers[0].join(', ')}]`;
+  card.innerHTML = `
+    <div class="ab-title">
+      <span class="ab-name">${pot.pot_id} · ${pot.name}</span>
+      <span class="ab-sub">${pot.sub}</span>
+    </div>
+    <div class="slider-row">
+      <span class="tag-a">A·HOST</span>
+      <input type="range" class="vslider amber" id="sl-a${idx}" min="0" max="1" step="0.01" value="${ST.a[idx]}" />
+      <span class="pot-val" id="vl-a${idx}">${pctFmt(ST.a[idx])}</span>
+    </div>
+    <div class="slider-row">
+      <span class="tag-b">B·NEST</span>
+      <input type="range" class="vslider cyan" id="sl-b${idx}" min="0" max="1" step="0.01" value="${ST.b[idx]}" />
+      <span class="pot-val cyan" id="vl-b${idx}">${pctFmt(ST.b[idx])}</span>
+    </div>
+  `;
+  abGrid.appendChild(card);
+  const slA = card.querySelector(`#sl-a${idx}`), vlA = card.querySelector(`#vl-a${idx}`);
+  const slB = card.querySelector(`#sl-b${idx}`), vlB = card.querySelector(`#vl-b${idx}`);
+  const setA = (v, trig) => { ST.a[idx] = Math.max(0, Math.min(1, Number(v))); slA.value = ST.a[idx]; vlA.textContent = pctFmt(ST.a[idx]); if (trig) updateMeters(); };
+  const setB = (v, trig) => { ST.b[idx] = Math.max(0, Math.min(1, Number(v))); slB.value = ST.b[idx]; vlB.textContent = pctFmt(ST.b[idx]); if (trig) updateMeters(); };
+  slA.addEventListener("input", () => { initAudio(); setA(slA.value, true); });
+  slB.addEventListener("input", () => { initAudio(); setB(slB.value, true); });
+  SL_REFS["a" + idx] = setA; SL_REFS["b" + idx] = setB;
+});
+
+const slNest = document.getElementById("sl-nestDepth"), vlNest = document.getElementById("val-nestDepth");
+function setNestDepth(v, trig) { ST.nestDepth = Math.max(0, Math.min(1, Number(v))); slNest.value = ST.nestDepth; vlNest.textContent = pctFmt(ST.nestDepth); if (trig) updateMeters(); }
+slNest.addEventListener("input", () => { initAudio(); setNestDepth(slNest.value, true); });
+SL_REFS.nestDepth = setNestDepth;
+
+// Build Standard Mix Console Faders (Drums / Bass / Chords / Lead / Reverb / Tone)
+const mixBox = document.getElementById("stdMixer");
+[
+  ["drums",  "Drums",  ""],
+  ["bass",   "Bass",   ""],
+  ["chords", "Chords", ""],
+  ["lead",   "Lead",   "amber"],
+  ["reverb", "Reverb", "cyan"],
+  ["tone",   "Tone",   "cyan"],
+].forEach(([key, lbl, cls]) => {
+  const c = document.createElement("div"); c.className = "mix-cell";
+  c.innerHTML = `<div class="meta-head"><span class="meta-lbl">${lbl}</span><div class="pot-val" id="vl-mx-${key}">${pctFmt(ST.mix[key])}</div></div><input type="range" class="vslider ${cls}" id="sl-mx-${key}" min="0" max="1" step="0.01" value="${ST.mix[key]}" />`;
+  mixBox.appendChild(c);
+  const sl = c.querySelector(`#sl-mx-${key}`), vl = c.querySelector(`#vl-mx-${key}`);
+  const setM = (v) => {
+    ST.mix[key] = Math.max(0, Math.min(1, Number(v)));
+    sl.value = ST.mix[key]; vl.textContent = pctFmt(ST.mix[key]);
+    applyMixBuses();
+  };
+  sl.addEventListener("input", () => { initAudio(); setM(sl.value); });
+  SL_REFS["mx_" + key] = setM;
+});
+
+const metaBox = document.getElementById("metaPots");
+function addMetaSlider(id, label, sub, minV, maxV, initV, cls, fmtFn, onChg, tip) {
+  const c = document.createElement("div"); c.className = "meta-card"; if (tip) c.title = tip;
+  const stepV = (maxV - minV) <= 2 ? 0.01 : 1;
+  c.innerHTML = `<div class="meta-head"><div><span class="meta-lbl">${label}</span><span class="meta-sub">${sub}</span></div><div class="pot-val" id="vl-${id}">${fmtFn(initV)}</div></div><input type="range" class="vslider ${cls}" id="sl-${id}" min="${minV}" max="${maxV}" step="${stepV}" value="${initV}" />`;
+  metaBox.appendChild(c);
+  const sl = c.querySelector(`#sl-${id}`), vl = c.querySelector(`#vl-${id}`);
+  const setV = (v, trig) => { const val = Math.max(minV, Math.min(maxV, Number(v))); sl.value = val; vl.textContent = fmtFn(val); if (trig) onChg(val); };
+  sl.addEventListener("input", () => { initAudio(); setV(sl.value, true); });
+  SL_REFS[id] = setV;
+}
+addMetaSlider("hit",  "Hit Fader",    "λ_hit Hook",         0, 1, ST.hit,        "amber", pctFmt, v => { ST.hit = v; updateMeters(); });
+addMetaSlider("edgy", "Edgy Fader",   "Σ⁻¹ Escape",         0, 1, ST.edgy,       "cyan",  v => (v * 2.8).toFixed(1) + "σ", v => { ST.edgy = v; updateMeters(); });
+addMetaSlider("live", "LIVE! Fader",  "88.3° Stage/Rubato", 0, 1, ST.live,       "amber", pctFmt, v => { ST.live = v; updateMeters(); });
+addMetaSlider("rand", "Random/Escape","Break Circular Loop",0, 1, ST.randomness, "cyan",  pctFmt, v => { ST.randomness = v; updateMeters(); });
+addMetaSlider("bpm",  "Tempo",        "BPM Clock",         74, 138, ST.bpm,      "",      v => Math.round(v), v => { ST.bpm = Math.round(v); restartBand(); });
+
+// ============================================================================
+// 100% BULLETPROOF WEBAUDIO ENGINE + REAL KARPLUS-STRONG PLUCKED GUITAR!
+// ============================================================================
+let ctx = null, comp = null, master = null, masterTone = null, revNode = null, revWet = null;
+let drumsBus = null, bassBus = null, chordsBus = null, leadBus = null;
+let schedTimer = null, nextStepTime = 0.0, mediaDest = null, mediaRec = null, recChunks = [];
+const GUITAR_BUF_CACHE = {};
+const SF_BANKS = {};
+let sfLoadingStarted = false;
+let midiAccess = null, midiOutPort = null;
+
+// --- WEBMIDI OUT (DIRECTLY DRIVES LOGIC / GARAGEBAND / ABLETON / HARDWARE SYNTHS!) ---
+function sendMidiNote(channel1to16, midi, vel01, durSec, schedTimeSec) {
+  if (!midiOutPort) return;
+  try {
+    const ch = Math.max(0, Math.min(15, channel1to16 - 1));
+    const n = Math.max(24, Math.min(108, Math.round(midi)));
+    const v = Math.max(1, Math.min(127, Math.round(vel01 * 127)));
+    const deltaMs = ctx ? Math.max(0, (schedTimeSec - ctx.currentTime) * 1000.0) : 0;
+    const tOn = performance.now() + deltaMs;
+    const tOff = tOn + Math.max(45, durSec * 1000.0);
+    midiOutPort.send([0x90 | ch, n, v], tOn);
+    midiOutPort.send([0x80 | ch, n, 0], tOff);
+  } catch (e) {}
+}
+
+async function connectWebMIDI() {
+  if (!navigator.requestMIDIAccess) {
+    setStatus("WebMIDI unavailable in this browser (try Chrome/Edge on macOS)", true);
+    return;
+  }
+  try {
+    midiAccess = await navigator.requestMIDIAccess();
+    const sel = document.getElementById("midi-port");
+    sel.innerHTML = '<option value="">MIDI: Off</option>';
+    const outs = Array.from(midiAccess.outputs.values());
+    outs.forEach(o => {
+      const opt = document.createElement("option");
+      opt.value = o.id; opt.textContent = "MIDI: " + o.name;
+      sel.appendChild(opt);
+    });
+    if (outs.length > 0) {
+      midiOutPort = outs[0]; sel.value = outs[0].id;
+      document.getElementById("btn-midi").classList.add("lit-cyan");
+      setStatus(`🎹 MIDI OUT CONNECTED -> ${outs[0].name} (Ch1 Lead, Ch2 Chords, Ch3 Bass, Ch4 Nest, Ch10 Drums)`);
+    } else {
+      setStatus("WebMIDI ready — no MIDI ports found (enable macOS IAC Driver in Audio MIDI Setup!)", true);
+    }
+  } catch (err) {
+    setStatus("WebMIDI permission error: " + err.message, true);
+  }
+}
+
+// --- ASYNC REAL STUDIO SOUNDFONT LOADER (MUSYNGKITE REAL RECORDED INSTRUMENTS!) ---
+function loadStudioSoundFonts() {
+  if (sfLoadingStarted || !ctx || typeof Soundfont === "undefined") return;
+  sfLoadingStarted = true;
+  const manifest = [
+    ["guitar_jazz", "electric_guitar_jazz", leadBus],
+    ["guitar_drive","overdriven_guitar",    leadBus],
+    ["brass",       "brass_section",        chordsBus],
+    ["bass",        "acoustic_bass",        bassBus],
+    ["rhodes",      "electric_piano_1",     chordsBus],
+    ["organ",       "church_organ",         chordsBus],
+    ["harp",        "harpsichord",          leadBus],
+    ["bell",        "vibraphone",           leadBus],
+  ];
+  setStatus("🎻 Loading 8 real studio SoundFont instruments (built-in synth plays meanwhile)...");
+  manifest.forEach(([key, gmName, destBus]) => {
+    Soundfont.instrument(ctx, gmName, {
+      soundfont: "MusyngKite",
+      destination: destBus,
+      gain: 1.35,
+    }).then(inst => {
+      SF_BANKS[key] = inst;
+      ST.sfLoadedCount++;
+      if (ST.sfLoadedCount === manifest.length) {
+        setStatus("🎻 ALL 8 REAL STUDIO SAMPLED INSTRUMENTS READY (Jazz Guitar, Brass, Upright Bass, Rhodes, Organ, Vibes)!");
+      } else {
+        setStatus(`🎻 Loaded ${ST.sfLoadedCount}/${manifest.length} real studio instruments (${gmName})...`);
+      }
+    }).catch(() => {});
+  });
+}
+
+function applyMixBuses() {
+  if (!ctx || !drumsBus) return;
+  const t = ctx.currentTime;
+  drumsBus.gain.setTargetAtTime(ST.mix.drums * 1.15, t, 0.03);
+  bassBus.gain.setTargetAtTime(ST.mix.bass * 1.15, t, 0.03);
+  chordsBus.gain.setTargetAtTime(ST.mix.chords * 1.15, t, 0.03);
+  leadBus.gain.setTargetAtTime(ST.mix.lead * 1.18, t, 0.03);
+  revWet.gain.setTargetAtTime(ST.mix.reverb * 0.85, t, 0.05);
+  // Master Tone filter: 0% = warm dark 900 Hz -> 100% = crisp open 14,000 Hz!
+  const fc = 900 * Math.pow(15.5, ST.mix.tone);
+  masterTone.frequency.setTargetAtTime(fc, t, 0.04);
+}
+
+function midiToHz(m) { return 440.0 * Math.pow(2.0, (m - 69.0) / 12.0); }
+
+function makeHall(ac) {
+  const sr = ac.sampleRate, len = Math.floor(sr * 1.9), b = ac.createBuffer(2, len, sr);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = b.getChannelData(ch); let lp = 0;
+    for (let i = 0; i < len; i++) { lp = 0.78 * lp + 0.22 * (Math.random() * 2 - 1); d[i] = lp * Math.pow(1 - i / len, 2.8); }
+  }
+  return b;
+}
+
+function safePanner(panVal) {
+  if (typeof ctx.createStereoPanner === "function") {
+    const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, panVal)); return p;
+  }
+  return ctx.createGain();
+}
+
+function initAudio() {
+  try {
+    if (ctx) { if (ctx.state === "suspended") ctx.resume(); return true; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { setStatus("WebAudio not supported", true); return false; }
+    ctx = new AC();
+    comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.ratio.value = 3.0;
+    masterTone = ctx.createBiquadFilter(); masterTone.type = 'lowpass'; masterTone.frequency.value = 8500; masterTone.Q.value = 0.7;
+    master = ctx.createGain(); master.gain.value = 0.90;
+    drumsBus = ctx.createGain(); bassBus = ctx.createGain(); chordsBus = ctx.createGain(); leadBus = ctx.createGain();
+    [drumsBus, bassBus, chordsBus, leadBus].forEach(b => b.connect(comp));
+    revNode = ctx.createConvolver(); revNode.buffer = makeHall(ctx);
+    revWet = ctx.createGain(); revWet.gain.value = 0.28;
+    revNode.connect(revWet); revWet.connect(comp);
+    comp.connect(masterTone); masterTone.connect(master); master.connect(ctx.destination);
+    applyMixBuses();
+    loadStudioSoundFonts();
+    try {
+      if (typeof ctx.createMediaStreamDestination === "function") {
+        mediaDest = ctx.createMediaStreamDestination(); master.connect(mediaDest);
+      }
+    } catch (e) { mediaDest = null; }
+    if (ctx.state === "suspended") ctx.resume();
+    return true;
+  } catch (err) {
+    setStatus("AUDIO INIT ERR: " + err.message, true);
+    return false;
+  }
+}
+
+function safeNow(startTime) {
+  const floorT = ctx.currentTime + 0.005;
+  return (startTime !== null && startTime > floorT) ? startTime : floorT;
+}
+
+// REAL KARPLUS-STRONG PLUCKED / SINGING GUITAR BUFFER (100% BufferSource — IMPOSSIBLE TO MUTE!)
+function getGuitarBuffer(midi, isOverdrive) {
+  const key = `${midi}_${isOverdrive ? 1 : 0}`;
+  if (GUITAR_BUF_CACHE[key]) return GUITAR_BUF_CACHE[key];
+  const sr = ctx.sampleRate;
+  const dur = 1.65;
+  const len = Math.floor(sr * dur);
+  const buf = ctx.createBuffer(1, len, sr);
+  const out = buf.getChannelData(0);
+  const hz = midiToHz(midi);
+  const period = Math.max(8, Math.round(sr / hz));
+  const ring = new Float32Array(period);
+  // Warm filtered pick-pluck excitation (mix of soft noise + body fundamental!)
+  let lp = 0;
+  for (let i = 0; i < period; i++) {
+    const rnd = (Math.random() * 2 - 1);
+    lp = 0.45 * lp + 0.55 * rnd;
+    ring[i] = 0.72 * lp + 0.28 * Math.sin(2 * Math.PI * i / period);
+  }
+  const decay = isOverdrive ? 0.9968 : 0.9942;
+  let ptr = 0, bodyLp = 0;
+  for (let i = 0; i < len; i++) {
+    const s0 = ring[ptr];
+    const s1 = ring[(ptr + 1) % period];
+    const next = decay * (0.54 * s0 + 0.46 * s1);
+    ring[ptr] = next;
+    ptr = (ptr + 1) % period;
+    // Warm hollowbody resonance + optional silky tube saturation!
+    let y = isOverdrive ? Math.tanh(s0 * 3.4) * 0.72 : Math.tanh(s0 * 1.45) * 0.92;
+    bodyLp = 0.72 * bodyLp + 0.28 * y;
+    const env = Math.min(1.0, i / (sr * 0.004)) * Math.exp(-i / (sr * (isOverdrive ? 1.15 : 0.78)));
+    out[i] = (0.65 * y + 0.35 * bodyLp) * env;
+  }
+  GUITAR_BUF_CACHE[key] = buf;
+  return buf;
+}
+
+// --- DRUMS (LOUNGE SWING BRUSH RIDE + SOFT RIM + KICK!) ---
+function hitKick(vel, startTime = null) {
+  const now = safeNow(startTime);
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(118, now); o.frequency.exponentialRampToValueAtTime(44, now + 0.11);
+  g.gain.setValueAtTime(Math.max(0.01, vel), now); g.gain.exponentialRampToValueAtTime(0.0005, now + 0.22);
+  o.connect(g); g.connect(drumsBus); o.start(now); o.stop(now + 0.25);
+}
+function hitSnare(vel, isBrush, startTime = null) {
+  const now = safeNow(startTime);
+  const dur = isBrush ? 0.11 : 0.16;
+  const len = Math.floor(ctx.sampleRate * dur);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * (isBrush ? 0.45 : 0.28)));
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = isBrush ? 2400 : 1200; f.Q.value = isBrush ? 1.8 : 1.1;
+  const g = ctx.createGain(); g.gain.value = Math.max(0.01, vel);
+  src.connect(f); f.connect(g); g.connect(drumsBus); g.connect(revNode); src.start(now);
+}
+function hitRide(vel, open, startTime = null) {
+  const now = safeNow(startTime);
+  const dur = open ? 0.18 : 0.065;
+  const len = Math.floor(ctx.sampleRate * dur);
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 5400;
+  const g = ctx.createGain(); g.gain.value = Math.max(0.01, vel);
+  src.connect(f); f.connect(g); g.connect(drumsBus); g.connect(revNode); src.start(now);
+}
+
+// --- MULTI-INSTRUMENT ENGINE: REAL SAMPLED SOUNDFONTS + INSTANT SYNTH FALLBACK + WEBMIDI OUT! ---
+function playSynthVoice(instName, midi, durSec, vel, panVal, bendSemi = 0, startTime = null, bus = null, midiCh = 1) {
+  if (!initAudio()) return;
+  const outBus = bus || leadBus;
+  const now = safeNow(startTime);
+  const dur = Math.max(0.07, durSec);
+  const v = Math.max(0.02, vel);
+
+  // Transmit sample-accurate WebMIDI Out if connected!
+  sendMidiNote(midiCh, midi, Math.min(1.0, v * 2.2), dur, now);
+
+  // Prefer REAL studio-sampled SoundFont instrument whenever loaded & Samples ON (except V3 Pure Crystal JI & 6581 SID!)
+  if (ST.useSamples && !ST.jiPure && instName !== 'sid') {
+    const isDrive = (ST.genreA === 'metal' || ST.genreB === 'metal' || ST.scene === 'shred' || ST.a[2] > 0.65 || ST.b[2] > 0.65);
+    const sfKey = (instName === 'guitar') ? (isDrive ? 'guitar_drive' : 'guitar_jazz')
+      : (instName === 'piano' ? 'rhodes' : instName);
+    const sfInst = SF_BANKS[sfKey];
+    if (sfInst) {
+      try {
+        sfInst.play(Math.round(midi), now, { duration: dur + 0.18, gain: Math.min(2.2, v * 2.8) });
+        return;
+      } catch (e) {}
+    }
+  }
+
+  const hz = midiToHz(midi);
+  const pan = safePanner(panVal);
+  const amp = ctx.createGain();
+
+  if (instName === 'guitar') {
+    const isDrive = (ST.genreA === 'metal' || ST.genreB === 'metal' || ST.scene === 'shred' || ST.a[2] > 0.65 || ST.b[2] > 0.65);
+    const src = ctx.createBufferSource();
+    src.buffer = getGuitarBuffer(Math.round(midi), isDrive);
+    if (Math.abs(bendSemi) > 0.05) {
+      const startRate = Math.pow(2.0, bendSemi / 12.0);
+      src.playbackRate.setValueAtTime(startRate, now);
+      src.playbackRate.linearRampToValueAtTime(1.0, now + Math.min(0.14, dur * 0.4));
+    }
+    amp.gain.setValueAtTime(v * 1.35, now);
+    amp.gain.setValueAtTime(v * 1.25, now + Math.max(0.06, dur * 0.85));
+    amp.gain.linearRampToValueAtTime(0.0005, now + dur + 0.35);
+    src.connect(amp); amp.connect(pan); pan.connect(outBus); pan.connect(revNode);
+    src.start(now);
+    src.stop(now + dur + 0.38);
+    return;
+  }
+
+  if (instName === 'brass') {
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+    o1.type = 'sawtooth'; o1.frequency.value = hz;
+    o2.type = 'sawtooth'; o2.frequency.value = hz * 1.0045;
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 1.6;
+    f.frequency.setValueAtTime(520, now);
+    f.frequency.linearRampToValueAtTime(1550 + 600 * ST.edgy, now + Math.min(0.16, dur * 0.45));
+    f.frequency.linearRampToValueAtTime(880, now + dur + 0.12);
+    amp.gain.setValueAtTime(0.0005, now);
+    amp.gain.linearRampToValueAtTime(v * 0.48, now + 0.055);
+    amp.gain.setValueAtTime(v * 0.42, now + dur * 0.80);
+    amp.gain.linearRampToValueAtTime(0.0005, now + dur + 0.18);
+    o1.connect(f); o2.connect(f); f.connect(amp); amp.connect(pan); pan.connect(outBus); pan.connect(revNode);
+    o1.start(now); o2.start(now); o1.stop(now + dur + 0.22); o2.stop(now + dur + 0.22);
+    return;
+  }
+
+  if (instName === 'rhodes' || instName === 'piano') {
+    const partials = [[1, 0.72, 1.0], [2, 0.22, 0.55], [4, 0.09, 0.20]];
+    partials.forEach(([mul, wt, decF]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = hz * mul;
+      g.gain.setValueAtTime(0.0005, now);
+      g.gain.linearRampToValueAtTime(v * wt * 0.85, now + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0005, now + dur * decF + 0.50);
+      o.connect(g); g.connect(pan); o.start(now); o.stop(now + dur * decF + 0.55);
+    });
+    pan.connect(outBus); pan.connect(revNode);
+    return;
+  }
+
+  if (instName === 'organ') {
+    const bars = [[0.5, 0.30], [1.0, 0.50], [2.0, 0.26], [3.0, 0.14], [4.0, 0.08]];
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 3000;
+    amp.gain.setValueAtTime(0.0005, now);
+    amp.gain.linearRampToValueAtTime(v * 0.58, now + 0.030);
+    amp.gain.setValueAtTime(v * 0.54, now + dur * 0.85);
+    amp.gain.linearRampToValueAtTime(0.0005, now + dur + 0.24);
+    bars.forEach(([mul, wt]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = hz * mul; g.gain.value = wt;
+      o.connect(g); g.connect(f); o.start(now); o.stop(now + dur + 0.28);
+    });
+    f.connect(amp); amp.connect(pan); pan.connect(outBus); pan.connect(revNode);
+    return;
+  }
+
+  if (instName === 'bell') {
+    [[1, 0.72, 1.0], [2, 0.22, 0.5], [3, 0.07, 0.28]].forEach(([mul, wt, decF]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = hz * mul;
+      g.gain.setValueAtTime(0.0005, now); g.gain.linearRampToValueAtTime(v * wt, now + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0005, now + dur * decF + 0.48);
+      o.connect(g); g.connect(pan); o.start(now); o.stop(now + dur * decF + 0.52);
+    });
+    pan.connect(outBus); pan.connect(revNode);
+    return;
+  }
+
+  if (instName === 'harp') {
+    const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz;
+    const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = Math.min(4600, hz * 3.5); f.Q.value = 1.4;
+    amp.gain.setValueAtTime(0.0005, now); amp.gain.linearRampToValueAtTime(v * 0.85, now + 0.004);
+    amp.gain.exponentialRampToValueAtTime(0.0005, now + dur * 0.85 + 0.18);
+    o.connect(f); f.connect(amp); amp.connect(pan); pan.connect(outBus); pan.connect(revNode);
+    o.start(now); o.stop(now + dur + 0.22);
+    return;
+  }
+
+  const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+  o1.type = 'square'; o1.frequency.value = hz;
+  o2.type = 'triangle'; o2.frequency.value = hz * 1.0025;
+  const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2500 + 1000 * ST.edgy; f.Q.value = 2.0;
+  amp.gain.setValueAtTime(0.0005, now); amp.gain.linearRampToValueAtTime(v * 0.58, now + 0.008);
+  amp.gain.exponentialRampToValueAtTime(0.0005, now + dur + 0.14);
+  o1.connect(f); o2.connect(f); f.connect(amp); amp.connect(pan); pan.connect(outBus); pan.connect(revNode);
+  o1.start(now); o2.start(now); o1.stop(now + dur + 0.18); o2.stop(now + dur + 0.18);
+}
+
+function mixProfileFromVec(vec) {
+  let sumW = 0;
+  for (let i = 0; i < GRAPH_POTS.length; i++) sumW += vec[i];
+  const weights = GRAPH_POTS.map((_, i) => sumW > 1e-4 ? vec[i] / sumW : (1.0 / GRAPH_POTS.length));
+  let domIdx = 0;
+  for (let i = 1; i < weights.length; i++) if (weights[i] > weights[domIdx]) domIdx = i;
+  const avg = key => GRAPH_POTS.reduce((acc, p, i) => acc + weights[i] * p.profile[key], 0);
+  let r = Math.random(), acc = 0, pickIdx = domIdx;
+  for (let i = 0; i < weights.length; i++) { acc += weights[i]; if (r <= acc) { pickIdx = i; break; } }
+  return {
+    weights, sumW, domIdx, domPot: GRAPH_POTS[domIdx], pickIdx, pickPot: GRAPH_POTS[pickIdx],
+    offbeat: avg("offbeat_rate"), breath: avg("breath_ratio"), chrom: avg("chromatic_rate"),
+    leap: avg("wide_leap_rate"), density: avg("density_nps"), medianMidi: avg("median_midi"), repRate: avg("rep_rate"),
+  };
+}
+
+const NOTE_NAMES_12 = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
+function chordFromUserMidi(m) {
+  const pc = ((m % 12) + 12) % 12;
+  let rb = 36 + pc; if (rb > 47) rb -= 12;
+  const bm = 60 + pc;
+  const minorPcs = new Set([2, 4, 9, 11, 6]);
+  const isMin = minorPcs.has(pc);
+  // Edgy Lounge 9th voicing when in lounge mode!
+  const chord = (ST.scene === 'lounge')
+    ? [bm + (isMin ? 3 : 4), bm + 7, bm + (isMin ? 10 : 11), bm + 14]
+    : [bm, bm + (isMin ? 3 : 4), bm + 7, bm + 12];
+  return {
+    name: `${NOTE_NAMES_12[pc]}${isMin ? 'm9' : 'maj9'} [KEYS]`,
+    root: rb,
+    walk: [rb, rb + (isMin ? 3 : 4), rb + 7, rb + 5],
+    chord,
+  };
+}
+
+function transposeChordObj(base, semi) {
+  if (!semi) return base;
+  const s = ((semi % 12) + 12) % 12;
+  const rb = base.root + s;
+  const rootAdj = (rb > 47) ? rb - 12 : rb;
+  return {
+    name: `${base.name} +${s}st`,
+    root: rootAdj,
+    walk: base.walk.map(n => (n + s > 50 ? n + s - 12 : n + s)),
+    chord: base.chord.map(n => (n + s > 78 ? n + s - 12 : n + s)),
+  };
+}
+
+// ============================================================================
+// NON-CIRCULAR MUSIC-THEORY MARKOV HARMONIC GRAPH (CURES REPETITIVE LOOPS!)
+// ============================================================================
+const HARMONIC_STATES = {
+  I:     { name:"Cmaj9",    root:36, walk:[36,40,43,47], chord:[59,62,64,67], next:[["vi",0.26],["ii",0.26],["IV",0.20],["bVI",0.14],["V",0.14]] },
+  ii:    { name:"Dm9",      root:38, walk:[38,41,45,44], chord:[60,64,65,69], next:[["V",0.48],["bII7",0.24],["iv",0.14],["IV",0.14]] },
+  iii:   { name:"Em9",      root:40, walk:[40,43,47,45], chord:[62,64,67,71], next:[["vi",0.42],["IV",0.26],["ii",0.18],["bVI",0.14]] },
+  IV:    { name:"Fmaj9#11", root:41, walk:[41,45,48,47], chord:[60,64,67,69], next:[["V",0.32],["ii",0.26],["iv",0.22],["#IVdim",0.20]] },
+  V:     { name:"G13",      root:43, walk:[43,47,45,41], chord:[59,64,65,69], next:[["I",0.40],["vi",0.26],["iii",0.18],["bVI",0.16]] },
+  vi:    { name:"Am9",      root:45, walk:[45,48,47,43], chord:[60,64,67,71], next:[["ii",0.38],["IV",0.28],["bVII",0.18],["V",0.16]] },
+  bII7:  { name:"Db13 [Sub]",root:37,walk:[37,41,44,43], chord:[59,61,65,68], next:[["I",0.58],["vi",0.22],["ii",0.20]] },
+  bVI:   { name:"Abmaj9#11",root:44, walk:[44,48,46,43], chord:[60,63,67,70], next:[["bVII",0.42],["V",0.32],["ii",0.26]] },
+  bVII:  { name:"Bb13",     root:46, walk:[46,45,43,41], chord:[60,62,65,68], next:[["I",0.46],["V",0.28],["iii",0.26]] },
+  iv:    { name:"Fm9 [Bor]",root:41, walk:[41,44,48,46], chord:[60,63,67,68], next:[["I",0.44],["bVII",0.32],["V",0.24]] },
+  "#IVdim":{ name:"F#m7b5", root:42, walk:[42,45,48,47], chord:[60,64,66,69], next:[["V",0.48],["bII7",0.28],["iv",0.24]] },
+};
+
+function advanceMarkovHarmony() {
+  const cur = HARMONIC_STATES[ST.harmState] || HARMONIC_STATES.ii;
+  if (ST.harmMode === '251') {
+    const map251 = { ii:'V', V:'I', I:'vi', vi:'ii', iii:'vi', IV:'ii' };
+    ST.harmState = map251[ST.harmState] || 'ii';
+    return;
+  }
+  if (ST.harmMode === 'tritone') {
+    const mapT = { ii:'bII7', bII7:'I', I:'vi', vi:'ii', V:'bII7' };
+    ST.harmState = mapT[ST.harmState] || 'bII7';
+    return;
+  }
+  if (ST.harmMode === 'deceptive') {
+    const mapD = { ii:'V', V:(Math.random()<0.55?'vi':'bVI'), vi:'IV', bVI:'bVII', bVII:'ii', IV:'V', I:'ii' };
+    ST.harmState = mapD[ST.harmState] || 'V';
+    return;
+  }
+  if (ST.harmMode === 'borrow') {
+    const pool = ['iv', 'bVI', 'bVII', '#IVdim', 'I', 'ii'];
+    ST.harmState = pool[Math.floor(Math.random() * pool.length)];
+    return;
+  }
+  // Default Markov graph with randomness-weighted flattening (never trapped in a 4-bar circle!)
+  const edges = cur.next;
+  let sum = 0;
+  const ws = edges.map(([_, p]) => { const w = Math.pow(p, 1.0 - 0.65 * ST.randomness); sum += w; return w; });
+  let r = Math.random() * sum, acc = 0, pick = edges[0][0];
+  for (let i = 0; i < edges.length; i++) { acc += ws[i]; if (r <= acc) { pick = edges[i][0]; break; } }
+  // Extra edgy escape jump when Edgy or Randomness is high!
+  if ((ST.edgy > 0.68 || ST.randomness > 0.65) && Math.random() < 0.28) {
+    const edgyPool = ['bII7', 'bVI', 'iv', '#IVdim', 'bVII'];
+    pick = edgyPool[Math.floor(Math.random() * edgyPool.length)];
+  }
+  ST.harmState = pick;
+}
+
+function activeChord(hostProf) {
+  if (ST.sellout) return PROG_SELLOUT[ST.barIdx % 4];
+  if (ST.keySteer === 'both' && ST.userChord && ST.userChordBarsLeft > 0) return ST.userChord;
+  let rawCh;
+  if (ST.vision === 2) {
+    rawCh = PROG_CROSS_LAYER[ST.chordStep % PROG_CROSS_LAYER.length];
+  } else if (ST.genreA === 'jazz' || ST.harmMode !== 'markov' || ST.randomness > 0.28) {
+    // Use the non-circular Music-Theory Markov Harmonic Graph!
+    rawCh = HARMONIC_STATES[ST.harmState] || HARMONIC_STATES.ii;
+  } else if (ST.genreA === 'classical') {
+    rawCh = PROG_HYMN[ST.chordStep % PROG_HYMN.length];
+  } else if (ST.genreA === 'metal') {
+    rawCh = PROG_METAL[ST.chordStep % PROG_METAL.length];
+  } else if (ST.genreA === 'rock' || ST.genreA === 'arcade') {
+    rawCh = PROG_ROCK[ST.chordStep % PROG_ROCK.length];
+  } else {
+    rawCh = PROG_BLUES_MINOR[ST.chordStep % PROG_BLUES_MINOR.length];
+  }
+  const tr = transposeChordObj(rawCh, ST.transposeSemi);
+  if (ST.pedalPoint) {
+    const ped = 36 + ST.transposeSemi;
+    return { name: tr.name + " [PED]", root: ped, walk: [ped, ped, ped, ped], chord: tr.chord };
+  }
+  return tr;
+}
+
+function mapVoice(v) {
+  if (ST.jiPure) return 'bell';
+  if (ST.autoVoiceOverride !== 'auto') return ST.autoVoiceOverride;
+  return v;
+}
+
+// ============================================================================
+// SAMPLE-ACCURATE LOOKAHEAD SCHEDULER (ZERO setInterval JITTER!)
+// ============================================================================
+function scheduleStep(schedTime) {
+  if (!ctx || !ST.playing) return;
+  const stepSec = (60.0 / ST.bpm) * 0.5;
+  const s = ST.stepIdx % 8;
+
+  const effectiveHostVec = (ST.nestMode === 'off')
+    ? ST.a.map((av, i) => av * (1.0 - 0.5 * ST.nestDepth) + ST.b[i] * (0.5 * ST.nestDepth))
+    : ST.a;
+  const gmA = mixProfileFromVec(effectiveHostVec);
+  const gmB = mixProfileFromVec(ST.b);
+  const ch = activeChord(gmA);
+
+  document.getElementById("chord-readout").textContent = `${ch.name} · A:${ST.genreA.toUpperCase()}`;
+  const liveAmt = ST.sellout ? 0.0 : ST.live;
+  const isBurstBar = (ST.barIdx % 4 === 3) || (ST.barIdx % 8 >= 4);
+  const arcGain = (ST.arcMode === 'build') ? 1.26 : ((ST.arcMode === 'breathe') ? 0.62 : 1.0);
+  const dynSwell = (1.0 + liveAmt * (isBurstBar ? 0.24 : -0.14)) * arcGain;
+  const swingOff = (ST.genreA === 'jazz' && s % 2 === 1) ? (stepSec * 0.16) : 0.0;
+  const atT = (sc = 1.0) => schedTime + swingOff + Math.random() * 0.016 * liveAmt * sc;
+
+  // 1. DRUMS (Sample-accurate + WebMIDI Ch 10!)
+  if (ST.inst.drums && !ST.jiPure) {
+    const dScale = dynSwell;
+    if (ST.sellout) {
+      if (s % 2 === 0) { hitKick(0.32, atT(0)); sendMidiNote(10, 36, 0.8, 0.1, atT(0)); }
+      if (s === 2 || s === 6) { hitSnare(0.26, false, atT(0)); sendMidiNote(10, 38, 0.75, 0.1, atT(0)); }
+      hitRide(0.12, false, atT(0));
+    } else if (ST.genreA === 'jazz') {
+      if (s === 0 || s === 4) { const t = atT(0.4); hitKick(0.22 * dScale, t); sendMidiNote(10, 36, 0.55, 0.1, t); }
+      if (s === 2 || s === 6) { const t = atT(0.8); hitSnare(0.18 * dScale, true, t); sendMidiNote(10, 38, 0.50, 0.1, t); }
+      if (s === 0 || s === 2 || s === 3 || s === 4 || s === 6 || s === 7) {
+        const t = atT(0.9); hitRide((s % 2 === 0 ? 0.15 : 0.10) * dScale, s === 3 || s === 7, t); sendMidiNote(10, 51, 0.45, 0.1, t);
+      }
+    } else if (ST.genreA === 'reggae') {
+      if (s === 4) { const t = atT(0.5); hitKick(0.34 * dScale, t); hitSnare(0.22 * dScale, true, t); sendMidiNote(10, 36, 0.8, 0.1, t); }
+      if (s % 2 === 1) hitRide(0.12 * dScale, false, atT(0.9));
+    } else if (ST.genreA === 'metal') {
+      if (s === 0 || s === 3 || s === 4 || s === 7) { const t = atT(0.3); hitKick(0.34 * dScale, t); sendMidiNote(10, 36, 0.85, 0.1, t); }
+      if (s === 2 || s === 6) { const t = atT(0.6); hitSnare(0.28 * dScale, false, t); sendMidiNote(10, 38, 0.80, 0.1, t); }
+      hitRide(0.12 * dScale, s === 7, atT(0.7));
+    } else {
+      if (s === 0 || s === 4) { const t = atT(0.5); hitKick(0.30 * dScale, t); sendMidiNote(10, 36, 0.75, 0.1, t); }
+      if (s === 2 || s === 6) { const t = atT(0.8); hitSnare(0.24 * dScale, false, t); sendMidiNote(10, 38, 0.70, 0.1, t); }
+      hitRide((s % 2 === 1 ? 0.12 : 0.07) * dScale, false, atT(0.9));
+    }
+  }
+
+  // 2. BASS (REAL SAMPLED ACOUSTIC UPRIGHT BASS WHEN LOADED + WEBMIDI CH 3!)
+  if (ST.inst.bass) {
+    const playBass = ST.sellout ? true : (ST.genreA === 'metal' ? true : (ST.genreA === 'reggae' ? (s === 0 || s === 3 || s === 5) : (s % 2 === 0)));
+    if (playBass) {
+      const now = atT(0.35);
+      const bNote = ch.walk[Math.floor(s / 2) % ch.walk.length];
+      sendMidiNote(3, bNote, 0.78, stepSec * 1.6, now);
+      if (ST.useSamples && !ST.jiPure && SF_BANKS.bass) {
+        try { SF_BANKS.bass.play(Math.round(bNote), now, { duration: stepSec * 1.75, gain: 1.55 }); } catch (e) {}
+      } else {
+        const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        o.type = (ST.genreA === 'jazz' || ST.genreA === 'reggae' || ST.jiPure) ? 'triangle' : 'sawtooth';
+        o.frequency.value = midiToHz(bNote);
+        f.type = 'lowpass'; f.frequency.value = (ST.genreA === 'jazz' || ST.genreA === 'reggae' ? 320 : 540);
+        g.gain.setValueAtTime(0.0005, now); g.gain.linearRampToValueAtTime(0.30, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0005, now + stepSec * (ST.genreA === 'metal' ? 0.92 : 1.85));
+        o.connect(f); f.connect(g); g.connect(bassBus); o.start(now); o.stop(now + stepSec * 1.95);
+      }
+    }
+  }
+
+  // 3. CHORDS / BIG-BAND BRASS / RHODES / ORGAN (WEBMIDI CH 2!)
+  if (ST.inst.chords) {
+    if (ST.genreA === 'jazz' && !ST.jiPure) {
+      if (s === 0) {
+        ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, stepSec * 3.8, 0.14, -0.35 + i * 0.22, 0, atT(0.4), chordsBus, 2));
+        if (ST.barIdx % 2 === 0 || isBurstBar) {
+          ch.chord.slice(0, 3).forEach((cn, i) => playSynthVoice('brass', cn, stepSec * 4.2, 0.11 * dynSwell, 0.28 - i * 0.24, 0, atT(0.5), chordsBus, 2));
+        }
+      } else if (s === 5) {
+        ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, stepSec * 1.6, 0.10, -0.30 + i * 0.20, 0, atT(0.7), chordsBus, 2));
+      }
+    } else if (ST.genreA === 'reggae' && !ST.jiPure && (s === 1 || s === 3 || s === 5 || s === 7)) {
+      ch.chord.forEach((cn, i) => playSynthVoice('rhodes', cn, 0.14, 0.14, -0.35 + i * 0.22, 0, atT(0.6), chordsBus, 2));
+    } else if (s === 0 || s === 4) {
+      const cInst = ST.jiPure ? 'bell' : (ST.genreA === 'classical' ? 'organ' : (ST.genreA === 'arcade' ? 'sid' : 'rhodes'));
+      ch.chord.forEach((cn, i) => playSynthVoice(cInst, cn, stepSec * 4.0, cInst === 'organ' ? 0.14 : 0.11, -0.35 + i * 0.22, 0, atT(0.4), chordsBus, 2));
+    }
+  }
+
+  // 4. AUTO LEAD (ANTI-LOOP DUAL CODEC + HIGHER-ORDER MOTIF TRANSFORMS + WEBMIDI CH 1!)
+  if (ST.inst.lead) {
+    const isAnswerBar = ST.qaMode && (ST.barIdx % 2 === 1);
+    const activeLeadProf = isAnswerBar ? gmB : gmA;
+    let activeSteps = ST.sellout ? [0, 1, 2, 4, 5, 6]
+      : (ST.motifAug || ST.jiPure || ST.arcMode === 'breathe' ? [0, 4]
+      : (ST.motifDim || ST.arcMode === 'build' ? [0, 1, 2, 3, 4, 5, 6, 7]
+      : (ST.nestMode !== 'off' ? [0, 2, 4, 6] : [0, 2, 3, 5, 6])));
+    if (!ST.sellout && ST.randomness > 0.35 && !activeSteps.includes(s) && Math.random() < ST.randomness * 0.35) {
+      activeSteps = activeSteps.concat([s]);
+    }
+    const fireProb = ST.sellout ? 1.0 : Math.max(0.45, Math.min(0.98, (ST.arcMode === 'breathe' ? 0.52 : 0.74) + activeLeadProf.density * 0.55 + (ST.arcMode === 'build' || ST.motifDim ? 0.22 : 0)));
+    if (activeSteps.includes(s) && Math.random() < fireProb) {
+      let nm = ST.lastMidi;
+      let iv = 0;
+      const themeProb = ST.themeLocked ? 0.78 : Math.max(0.02, (0.18 + 0.38 * ST.hit - 0.18 * ST.edgy - 0.20 * liveAmt) * (1.0 - 0.85 * ST.randomness));
+      if (ST.sellout) {
+        const sellHook = [0, 0, 7, -2, -5, 3, -3, 0];
+        nm = (s === 0) ? (ch.chord[0] + 12) : (ST.lastMidi + sellHook[s]);
+      } else if (ST.keySteer !== 'off' && ST.userPhraseFresh > 0 && ST.userPhrase.length >= 2) {
+        iv = ST.userPhrase[ST.userPhraseCursor % ST.userPhrase.length];
+        ST.userPhraseCursor++; ST.userPhraseFresh--;
+        nm = ST.lastMidi + (ST.motifInvert ? -iv : iv);
+      } else if (ST.motifRetro && ST.ivHist.length >= 6) {
+        // RETROGRADE higher-order transform: read recent motif backwards!
+        const revIdx = ST.ivHist.length - 1 - (ST.stepIdx % Math.min(8, ST.ivHist.length));
+        iv = -(ST.ivHist[revIdx] - 12);
+        nm = ST.lastMidi + (ST.motifInvert ? -iv : iv);
+      } else if (ST.motifSeq && ST.themeSeed.length >= 4) {
+        // MELODIC SEQUENCE higher-order transform: 4-note cell stepping sequentially (+2/+2/-2)!
+        iv = ST.themeSeed[s % 4] - 12;
+        if (ST.motifInvert) iv = -iv;
+        nm = ST.lastMidi + iv + (s === 0 ? ST.seqStepShift : 0);
+      } else if (ST.themeSeed.length >= 6 && (ST.themeLocked || ST.barIdx % 2 === 1) && Math.random() < themeProb) {
+        iv = ST.themeSeed[s % ST.themeSeed.length] - 12;
+        nm = ST.lastMidi + (ST.motifInvert ? -iv : iv);
+      } else {
+        const probs = dualCodecDistribution(activeLeadProf.weights, ST.lastMidi);
+        const metricBoost = (ST.metric === 'euclidean') ? 0.22 : 0.0;
+        const temp = Math.max(0.75, Math.min(2.15, 0.90 + 0.40 * ST.edgy + 0.14 * liveAmt + 0.78 * ST.randomness + metricBoost - 0.18 * ST.hit));
+        const effTemp = (ST.shard === 'pwm') ? (temp * 1.15) : ((ST.shard === 'kmer') ? (temp * 0.92) : temp);
+        let zSum = 0; const wP = new Float64Array(25);
+        for (let x = 0; x < 25; x++) {
+          let px = Math.pow(probs[x], 1.0 / effTemp);
+          // ANTI-LOOP PENALTY: downweight pitches that just repeated in the last 3 notes!
+          const candM = ST.lastMidi + (x - 12);
+          if (!ST.themeLocked && ST.recentPitches.slice(-3).includes(candM)) px *= (0.28 - 0.18 * ST.randomness);
+          wP[x] = Math.max(px, 1e-7); zSum += wP[x];
+        }
+        let r = Math.random() * zSum, acc = 0, pickX = 12;
+        for (let x = 0; x < 25; x++) { acc += wP[x]; if (r <= acc) { pickX = x; break; } }
+        iv = pickX - 12;
+        if (ST.shard === 'layercake' && ST.randomness < 0.75) iv = Math.max(-7, Math.min(7, iv));
+        if (ST.motifInvert) iv = -iv;
+        if (ST.qaMode && s >= 4) iv += (isAnswerBar ? -2 : 2);
+        nm = ST.lastMidi + iv;
+      }
+
+      if (ST.arcMode === 'build' && ST.arcBarsLeft <= 2 && s === 0) nm += 12;
+      const topCeil = Math.round(82 + 4 * liveAmt + (ST.arcMode === 'build' ? 4 : 0));
+      while (nm < 57) nm += 12;
+      while (nm > topCeil) nm -= 12;
+
+      if (ST.guard) {
+        const pc = ((nm % 12) + 12) % 12;
+        const clash = ch.chord.some(cn => { const d = ((pc - (cn % 12)) + 12) % 12; return d === 1 || d === 11; });
+        if (clash) {
+          let best = nm, bestD = 99;
+          for (let off = -2; off <= 2; off++) {
+            const cPc = (((nm + off) % 12) + 12) % 12;
+            if (ch.chord.some(cn => (cn % 12) === cPc) && Math.abs(off) < bestD) { best = nm + off; bestD = Math.abs(off); }
+          }
+          nm = best;
+        }
+      }
+
+      ST.recentPitches.push(nm);
+      if (ST.recentPitches.length > 10) ST.recentPitches.shift();
+
+      let defaultVoice = (ST.genreA === 'jazz') ? ((ST.barIdx % 4 < 2) ? 'guitar' : 'brass')
+        : (GENRE_PRESETS[ST.genreA] ? GENRE_PRESETS[ST.genreA].voiceA : mapVoice(gmA.pickPot.voice));
+      if (isAnswerBar) defaultVoice = GENRE_PRESETS[ST.genreB] ? GENRE_PRESETS[ST.genreB].voiceB : 'rhodes';
+      const lInst = ST.jiPure ? 'bell' : (ST.autoVoiceOverride !== 'auto' ? ST.autoVoiceOverride : defaultVoice);
+      const bend = (lInst === 'guitar' && (s === 0 || s === 4)) ? -1.5 : 0;
+      const durMult = ST.motifAug ? 2.4 : (ST.motifDim ? 0.65 : (ST.arcMode === 'breathe' ? 2.1 : (ST.nestMode !== 'off' ? 1.85 : 1.25)));
+      const hostDur = stepSec * durMult;
+      const panLead = ST.qaMode ? (isAnswerBar ? 0.42 : -0.42) : (s % 2 === 0 ? 0.16 : -0.16);
+      const noteT = atT(0.7);
+      playSynthVoice(lInst, nm, hostDur, Math.min(0.40, 0.28 * dynSwell), panLead, bend, noteT, leadBus, 1);
+      observeNoteAndCompress(nm, activeLeadProf.weights);
+      setTimeout(() => flashKey(nm, isAnswerBar ? 'nest' : 'band'), Math.max(0, Math.round((noteT - ctx.currentTime) * 1000)));
+
+      // ROW B NESTED INSIDE ROW A (WEBMIDI CH 4!)
+      const effNestDepth = Math.min(1.0, ST.nestDepth * (ST.arcMode === 'build' ? 1.25 : (ST.arcMode === 'breathe' ? 0.45 : 1.0)));
+      if (!ST.sellout && ST.nestMode !== 'off' && effNestDepth > 0.04 && gmB.sumW > 0.02) {
+        const isPocket = (s === 2 || s === 6) || (ST.barIdx % 2 === 1 && s >= 4);
+        const trig = (ST.nestMode === 'full')
+          ? (Math.random() < effNestDepth * 0.96)
+          : (isPocket && Math.random() < effNestDepth * 0.90);
+        if (trig) scheduleNestedBurstB(nm, hostDur, ch, gmB, ST.nestSubdiv, effNestDepth, noteT);
+      }
+    }
+  }
+
+  ST.stepIdx++;
+  if (ST.stepIdx % 8 === 0) {
+    ST.barIdx++;
+    advanceMarkovHarmony();
+    if (ST.motifSeq) ST.seqStepShift = [2, 2, -2, -2][ST.barIdx % 4];
+    if (ST.randomness > 0.20 && Math.random() < ST.randomness * 0.72) {
+      ST.chordStep += (1 + Math.floor(Math.random() * 3));
+    } else {
+      ST.chordStep += 1;
+    }
+    if (ST.userChordBarsLeft > 0) ST.userChordBarsLeft--;
+    if (ST.arcBarsLeft > 0) {
+      ST.arcBarsLeft--;
+      if (ST.arcBarsLeft === 0) {
+        ST.arcMode = 'normal';
+        document.getElementById("st-build").classList.remove("lit");
+        document.getElementById("st-breathe").classList.remove("lit-cyan");
+      }
+    }
+  }
+}
+
+function schedulerTick() {
+  if (!ctx || !ST.playing) return;
+  const stepSec = (60.0 / ST.bpm) * 0.5;
+  while (nextStepTime < ctx.currentTime + 0.11) {
+    scheduleStep(nextStepTime);
+    nextStepTime += stepSec;
+  }
+}
+
+function scheduleNestedBurstB(hostMidi, hostDurSec, ch, gmB, subdiv, depth, anchorTime = null) {
+  if (!initAudio()) return;
+  const subSec = Math.max(0.075, hostDurSec / subdiv);
+  const baseT = (anchorTime !== null ? anchorTime : ctx.currentTime) + 0.004;
+  const gVoice = ST.jiPure ? 'bell' : (GENRE_PRESETS[ST.genreB] ? GENRE_PRESETS[ST.genreB].voiceB : mapVoice(gmB.pickPot.voice));
+
+  let curM = hostMidi, prev1 = 12, prev2 = 12;
+  for (let k = 1; k < subdiv; k++) {
+    let sum = 0; const pArr = new Float64Array(25);
+    for (let x = 0; x < 25; x++) {
+      const iv = x - 12;
+      if (Math.abs(iv) > 7 || iv === 0) { pArr[x] = 1e-5; continue; }
+      const cand = curM + iv;
+      if (cand < 55 || cand > 86) { pArr[x] = 1e-6; continue; }
+      let pMix = 0;
+      for (let j = 0; j < gmB.weights.length; j++) if (gmB.weights[j] > 0.01) pMix += gmB.weights[j] * tableProb(CODEC.pots[j], x, prev1, prev2);
+      pArr[x] = Math.max(pMix, 1e-6); sum += pArr[x];
+    }
+    let r = Math.random() * sum, acc = 0, pickX = 14;
+    for (let x = 0; x < 25; x++) { acc += pArr[x]; if (r <= acc) { pickX = x; break; } }
+    let iv = pickX - 12;
+    if (ST.motifInvert) iv = -iv;
+    let nextM = curM + iv;
+    if (ST.guard) {
+      const pc = ((nextM % 12) + 12) % 12;
+      const clash = ch.chord.some(cn => { const d = ((pc - (cn % 12)) + 12) % 12; return d === 1 || d === 11; });
+      if (clash) {
+        let best = nextM, bestD = 99;
+        for (let off = -2; off <= 2; off++) {
+          const cPc = (((nextM + off) % 12) + 12) % 12;
+          if (ch.chord.some(cn => (cn % 12) === cPc) && Math.abs(off) < bestD) { best = nextM + off; bestD = Math.abs(off); }
+        }
+        nextM = best;
+      }
+    }
+    if (k === subdiv - 1 && Math.abs(nextM - hostMidi) > 9) nextM = hostMidi + Math.sign(nextM - hostMidi) * 5;
+    prev2 = prev1; prev1 = Math.max(-12, Math.min(12, nextM - curM)) + 12; curM = nextM;
+
+    const vel = (0.18 + 0.14 * depth) * (1.0 - 0.08 * k);
+    const startT = baseT + k * subSec;
+    playSynthVoice(gVoice, curM, subSec * 1.15, vel, (k % 2 === 1 ? -0.34 : 0.34), 0, startT, leadBus, 4);
+    setTimeout(() => flashKey(curM, 'nest'), Math.max(0, Math.round((startT - ctx.currentTime) * 1000)));
+    observeNoteAndCompress(curM, gmB.weights);
+  }
+}
+
+function restartBand() {
+  if (schedTimer) { clearInterval(schedTimer); schedTimer = null; }
+  if (ST.playing && ctx) {
+    nextStepTime = ctx.currentTime + 0.03;
+    schedTimer = setInterval(schedulerTick, 25);
+  }
+}
+
+function reseedTrajectory() {
+  if (!initAudio()) return;
+  resetCodecHistory();
+  ST.userPhrase = [];
+  ST.userPhraseFresh = 0;
+  ST.userChordBarsLeft = 0;
+  const ch = activeChord(mixProfileFromVec(ST.a));
+  const pickTone = ch.chord[Math.floor(Math.random() * ch.chord.length)];
+  ST.lastMidi = pickTone + (Math.random() < 0.45 ? 12 : 0);
+  ST.barIdx = (ST.barIdx + 1 + Math.floor(Math.random() * 3)) % 8;
+  ST.stepIdx = 0;
+  // Seed a fresh 2-interval kick so the next bar launches in a brand-new melodic direction!
+  const seedJump = [2, -2, 3, -3, 5, -5, 7, -4][Math.floor(Math.random() * 8)];
+  ST.ivHist.push(seedJump + 12);
+  playSynthVoice(ST.soloInst, ST.lastMidi, 0.35, 0.28, 0.0, 0);
+  flashKey(ST.lastMidi, 'solo');
+  setStatus(`↻ RESEEDED -> New Autoseed anchor ${NAMES[ST.lastMidi % 12]}${Math.floor(ST.lastMidi/12)-1} (fresh motif trajectory!)`);
+  updateMeters();
+}
+
+function setVision(vNum) {
+  if (!initAudio()) return;
+  if (ST.sellout) toggleSellout();
+  ST.vision = vNum;
+  [1, 2, 3].forEach(n => document.getElementById("vis-" + n).classList.toggle("lit-cyan", n === vNum));
+  if (vNum === 1) {
+    // Vision 1: Sober-Edgy (sparse borrowed chord, CoF ~2.4, warm lounge/guitar balance)
+    ST.jiPure = false;
+    document.getElementById("am-btn").classList.remove("lit-green");
+    SL_REFS.edgy(0.54, true); SL_REFS.hit(0.70, true);
+    setStatus("VISION 1 (SOBER-EDGY): Sparse borrowed chord · CoF ~2.4 · Σ⁻¹ balanced");
+  } else if (vNum === 2) {
+    // Vision 2: Cross-Layer Split (alien extended harmony + singable leaping upper hook!)
+    ST.jiPure = false;
+    document.getElementById("am-btn").classList.remove("lit-green");
+    SL_REFS.edgy(0.86, true); SL_REFS.hit(0.78, true);
+    setStatus("VISION 2 (CROSS-LAYER SPLIT): Alien #11/m7b5 harmony + singable leaping hook!");
+  } else {
+    // Vision 3: Pure Crystal (zero-noise Just-Intonation integer harmonics!)
+    ST.jiPure = true;
+    document.getElementById("am-btn").classList.add("lit-green");
+    SL_REFS.edgy(0.45, true); SL_REFS.hit(0.72, true);
+    setStatus("VISION 3 (PURE CRYSTAL): Zero-noise Just-Intonation harmonics & space!");
+  }
+  updateMeters();
+}
+
+function toggleBand() {
+  if (!initAudio()) return;
+  ST.playing = !ST.playing;
+  const b = document.getElementById("btn-play");
+  b.innerHTML = `<span class="led-lamp"></span>${ST.playing ? '■ AUTO BAND: ON' : '▶ AUTO BAND: OFF'}`;
+  b.classList.toggle("lit-green", ST.playing);
+  setStatus(ST.playing ? `PLAYING [${ST.genreA.toUpperCase()} ⊃ ${ST.genreB.toUpperCase()}] · BPM ${ST.bpm} · Lookahead Clock + Anti-Loop Markov!` : "STOPPED · Click ▶ AUTO BAND or play Guitar keys below");
+  restartBand();
+  if (ST.playing) schedulerTick();
+}
+
+function toggleSellout() {
+  if (!initAudio()) return;
+  ST.sellout = !ST.sellout;
+  const b = document.getElementById("btn-sellout");
+  b.classList.toggle("engaged", ST.sellout);
+  b.textContent = ST.sellout ? "⏏ SELLOUT ENGAGED!" : "⏏ TOTAL SELLOUT";
+  if (ST.sellout && !ST.playing) toggleBand();
+  setStatus(ST.sellout ? "⏏ TOTAL SELLOUT ENGAGED · Rank-1 Collapse (~1.0 b/note)!" : "SELLOUT DISENGAGED");
+  updateMeters();
+}
+
+function toggleInst(k) {
+  initAudio();
+  ST.inst[k] = !ST.inst[k];
+  const b = document.getElementById("inst-" + k);
+  if (k === 'lead') {
+    b.innerHTML = `<span class="led-lamp"></span>${ST.inst.lead ? 'Lead: FULL AUTO' : 'Lead: LEAVE FOR KEYS'}`;
+    b.classList.toggle("lit-green", ST.inst.lead); b.classList.toggle("lit", !ST.inst.lead);
+  } else { b.classList.toggle("lit", ST.inst[k]); }
+  setStatus(`${k.toUpperCase()}: ${ST.inst[k] ? 'ON' : 'MUTED'}`);
+}
+
+function setKeySteer(mode) {
+  initAudio(); ST.keySteer = mode;
+  ['off','motif','both'].forEach(k => document.getElementById("ks-" + k).classList.toggle("lit-cyan", k === mode));
+  if (mode === 'off') { ST.userChordBarsLeft = 0; ST.userPhraseFresh = 0; }
+  setStatus("KEY STEERING: " + mode.toUpperCase());
+}
+
+function setAutoVoice(v) {
+  initAudio(); ST.autoVoiceOverride = v;
+  ['auto','guitar','brass','organ'].forEach(k => document.getElementById("av-" + k).classList.toggle("lit", k === v));
+  setStatus("AUTO-LEAD VOICE: " + v.toUpperCase());
+}
+
+function setSoloInst(name) {
+  initAudio(); ST.soloInst = name;
+  ['guitar','brass','rhodes','organ','sid','harp','bell'].forEach(k => document.getElementById("si-" + k).classList.toggle("lit", k === name));
+  playSynthVoice(name, 64, 0.50, 0.36, 0.0, name === 'guitar' ? -1.5 : 0);
+  setStatus("SOLO VOICE: " + name.toUpperCase() + " (preview played — press keys A–K!)");
+}
+
+function setNestMode(mode) { initAudio(); ST.nestMode = mode; ['off','pocket','full'].forEach(k => document.getElementById("nm-" + k).classList.toggle("lit-cyan", k === mode)); updateMeters(); }
+function setNestSubdiv(sd) { initAudio(); ST.nestSubdiv = sd; [2, 3, 4].forEach(v => document.getElementById("ns-" + v).classList.toggle("lit-cyan", v === sd)); updateMeters(); }
+function setShard(sh) { initAudio(); ST.shard = sh; ['kmer','pwm','lc'].forEach((k, i) => document.getElementById("sh-" + k).classList.toggle("lit", ['kmer','pwm','layercake'][i] === sh)); }
+function setAlpha(a) { initAudio(); ST.alpha = a; [0, 0.5, 1].forEach((v, i) => document.getElementById("rp-" + i).classList.toggle("lit", v === a)); updateMeters(); }
+function toggleGuard() { initAudio(); ST.guard = !ST.guard; const b = document.getElementById("ng-btn"); b.textContent = ST.guard ? "Guard ON" : "Guard OFF"; b.classList.toggle("lit-green", ST.guard); updateMeters(); }
+function toggleMetric() { initAudio(); ST.metric = (ST.metric === 'riemannian') ? 'euclidean' : 'riemannian'; const b = document.getElementById("mt-btn"); b.textContent = (ST.metric === 'riemannian') ? "Σ⁻¹" : "EUC"; b.classList.toggle("lit", ST.metric === 'riemannian'); }
+function togglePureJI() { initAudio(); ST.jiPure = !ST.jiPure; document.getElementById("am-btn").classList.toggle("lit-green", ST.jiPure); updateMeters(); }
+
+function setGenreA(gName) {
+  if (!initAudio()) return;
+  ST.genreA = gName;
+  const gp = GENRE_PRESETS[gName];
+  ['jazz','rock','metal','classical','arcade','reggae'].forEach(k => document.getElementById("pa-" + k).classList.toggle("lit", k === gName));
+  gp.w.forEach((v, i) => SL_REFS["a" + i](v, false));
+  SL_REFS.bpm(gp.bpm, false); ST.bpm = gp.bpm;
+  if (ST.playing) restartBand();
+  setStatus(`ROW A (HOST) -> ${gp.label.toUpperCase()} (${gp.bpm} BPM) · Nested B stays ${GENRE_PRESETS[ST.genreB].label.toUpperCase()}!`);
+  updateMeters();
+}
+
+function setGenreB(gName) {
+  if (!initAudio()) return;
+  ST.genreB = gName;
+  const gp = GENRE_PRESETS[gName];
+  ['jazz','rock','metal','classical','arcade','reggae'].forEach(k => document.getElementById("pb-" + k).classList.toggle("lit-cyan", k === gName));
+  gp.w.forEach((v, i) => SL_REFS["b" + i](v, false));
+  if (ST.nestMode === 'off') setNestMode('pocket');
+  setStatus(`ROW B (NESTED) -> ${gp.label.toUpperCase()} inside Host ${GENRE_PRESETS[ST.genreA].label.toUpperCase()}!`);
+  updateMeters();
+}
+
+function loadScene(name) {
+  if (!initAudio()) return;
+  if (ST.sellout) toggleSellout();
+  ST.scene = name;
+  ['lounge','organ','shred','crystal'].forEach(k => document.getElementById("sc-" + k).classList.toggle("lit-cyan", k === name));
+  const S = {
+    lounge:  { gA:'jazz',      gB:'jazz',      nestMode:'pocket', nestDepth:0.52, nestSubdiv:3, hit:0.68, edgy:0.54, live:0.68, bpm:104, ji:false, autoV:'auto',   solo:'guitar', msg:"EX.1 EDGY LOUNGE: Big-Band Brass, Rhodes, Walking Bass & Hollowbody Guitar!" },
+    organ:   { gA:'classical', gB:'rock',      nestMode:'full',   nestDepth:0.82, nestSubdiv:3, hit:0.78, edgy:0.44, live:0.78, bpm:114, ji:false, autoV:'auto',   solo:'rhodes', msg:"EX.2 ORGAN ⊃ BOOGIE: Classical Pipe Organ Host (A) ⊃ Rock Triplet Runs (B)!" },
+    shred:   { gA:'rock',      gB:'metal',     nestMode:'pocket', nestDepth:0.80, nestSubdiv:4, hit:0.74, edgy:0.48, live:0.84, bpm:92,  ji:false, autoV:'guitar', solo:'guitar', msg:"EX.3 GUITAR ⊃ RUN: Rock Guitar Host (A) ⊃ Metal 32nd Runs (B)!" },
+    crystal: { gA:'classical', gB:'classical', nestMode:'pocket', nestDepth:0.55, nestSubdiv:3, hit:0.72, edgy:0.40, live:0.25, bpm:92,  ji:true,  autoV:'auto',   solo:'bell',   msg:"EX.4 PURE CRYSTAL: Zero-Noise Just-Intonation Cathedral Mode!" },
+  }[name];
+  setGenreA(S.gA); setGenreB(S.gB);
+  SL_REFS.nestDepth(S.nestDepth, false);
+  SL_REFS.hit(S.hit, false); SL_REFS.edgy(S.edgy, false); SL_REFS.live(S.live, false); SL_REFS.bpm(S.bpm, false);
+  ST.hit = S.hit; ST.edgy = S.edgy; ST.live = S.live; ST.bpm = S.bpm;
+  if (ST.jiPure !== S.ji) togglePureJI();
+  setAutoVoice(S.autoV); setNestMode(S.nestMode); setNestSubdiv(S.nestSubdiv);
+  ST.soloInst = S.solo;
+  ['guitar','brass','rhodes','organ','sid','harp','bell'].forEach(k => document.getElementById("si-" + k).classList.toggle("lit", k === S.solo));
+  resetCodecHistory();
+  if (!ST.playing) toggleBand(); else restartBand();
+  setStatus(S.msg); updateMeters();
+}
+
+function toggleRecord() {
+  if (!initAudio()) return;
+  if (!mediaDest || typeof MediaRecorder === "undefined") { setStatus("TAPE REC unavailable in this browser", true); return; }
+  const b = document.getElementById("btn-rec");
+  if (!ST.recording) {
+    recChunks = []; mediaRec = new MediaRecorder(mediaDest.stream);
+    mediaRec.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+    mediaRec.onstop = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(recChunks, { type: 'audio/webm' })); a.download = 'hypertone_mki_tape.webm'; a.click(); };
+    mediaRec.start(); ST.recording = true; b.textContent = "■ SAVE TAPE"; b.classList.add("lit");
+  } else { mediaRec.stop(); ST.recording = false; b.textContent = "● TAPE REC"; b.classList.remove("lit"); }
+}
+
+function toggleQA() {
+  initAudio();
+  ST.qaMode = !ST.qaMode;
+  document.getElementById("st-qa").classList.toggle("lit-cyan", ST.qaMode);
+  setStatus(ST.qaMode ? "Q ↔ A CALL & RESPONSE ON: Odd bars = Question (Row A, Left) · Even bars = Answer (Row B, Right)!" : "Q ↔ A OFF");
+}
+function toggleThemeLock() {
+  initAudio();
+  ST.themeLocked = !ST.themeLocked;
+  if (ST.themeLocked && ST.ivHist.length >= 6) ST.themeSeed = ST.ivHist.slice(-8);
+  const b = document.getElementById("st-theme");
+  b.classList.toggle("lit", ST.themeLocked);
+  b.textContent = ST.themeLocked ? "★ Theme Locked" : "★ Lock Theme";
+  setStatus(ST.themeLocked ? `★ THEME LOCKED (${ST.themeSeed.length}-step motif anchored!)` : "THEME UNLOCKED (free Autoseed evolution)");
+}
+function triggerBuild() {
+  initAudio();
+  ST.arcMode = 'build'; ST.arcBarsLeft = 4;
+  document.getElementById("st-build").classList.add("lit");
+  document.getElementById("st-breathe").classList.remove("lit-cyan");
+  setStatus("↗ 4-BAR BUILD CLIMAX: Lifting energy, brass swell, density & upper register!");
+}
+function triggerBreathe() {
+  initAudio();
+  ST.arcMode = 'breathe'; ST.arcBarsLeft = 4;
+  document.getElementById("st-breathe").classList.add("lit-cyan");
+  document.getElementById("st-build").classList.remove("lit");
+  setStatus("↘ 4-BAR BREATHE BREAKDOWN: Sparse phrasing & open hall space!");
+}
+function triggerModulate() {
+  initAudio();
+  const jumps = [2, 3, 5, 7];
+  const j = jumps[Math.floor(Math.random() * jumps.length)];
+  ST.transposeSemi = (ST.transposeSemi + j) % 12;
+  ST.chordStep += 1;
+  setStatus(`⟳ MODULATED +${j} semitones -> New key center (+${ST.transposeSemi}st from base)!`);
+}
+
+function updateTheoryReadout() {
+  const el = document.getElementById("theory-readout");
+  if (!el) return;
+  const mTags = [];
+  if (ST.motifInvert) mTags.push("INVERT");
+  if (ST.motifRetro) mTags.push("RETRO");
+  if (ST.motifAug) mTags.push("AUG 1/2");
+  if (ST.motifDim) mTags.push("DIM 2x");
+  if (ST.motifSeq) mTags.push("SEQ");
+  const hTag = ST.harmMode.toUpperCase() + (ST.pedalPoint ? "+PEDAL" : "");
+  el.textContent = `HARMONY: ${hTag} · MOTIF: ${mTags.length ? mTags.join("+") : "DIRECT"}`;
+}
+
+function setHarmMode(m) {
+  initAudio();
+  ST.harmMode = (ST.harmMode === m) ? 'markov' : m;
+  [['251','ht-251'],['tritone','ht-tritone'],['deceptive','ht-decept'],['borrow','ht-borrow']].forEach(([k, id]) => {
+    document.getElementById(id).classList.toggle("lit-cyan", ST.harmMode === k);
+  });
+  advanceMarkovHarmony();
+  updateTheoryReadout();
+  setStatus("HARMONIC GRAMMAR: " + ST.harmMode.toUpperCase());
+}
+
+document.getElementById("btn-sf").addEventListener("click", () => {
+  initAudio();
+  ST.useSamples = !ST.useSamples;
+  const b = document.getElementById("btn-sf");
+  b.textContent = ST.useSamples ? "🎻 SAMPLES: ON" : "🎛 SYNTH ONLY";
+  b.classList.toggle("lit-green", ST.useSamples);
+  if (ST.useSamples) loadStudioSoundFonts();
+  setStatus(ST.useSamples ? "ENGINE: REAL STUDIO SOUNDFONT SAMPLES" : "ENGINE: BUILT-IN KARPLUS-STRONG & ANALOG SYNTH");
+});
+document.getElementById("btn-midi").addEventListener("click", connectWebMIDI);
+document.getElementById("midi-port").addEventListener("change", e => {
+  if (!midiAccess) return;
+  midiOutPort = e.target.value ? midiAccess.outputs.get(e.target.value) : null;
+  document.getElementById("btn-midi").classList.toggle("lit-cyan", !!midiOutPort);
+  setStatus(midiOutPort ? `🎹 MIDI OUT -> ${midiOutPort.name}` : "MIDI OUT: OFF");
+});
+
+// Wire all 10 Music Theory & Higher-Order Motif buttons!
+document.getElementById("mt-invert").addEventListener("click", () => { initAudio(); ST.motifInvert = !ST.motifInvert; document.getElementById("mt-invert").classList.toggle("lit", ST.motifInvert); updateTheoryReadout(); setStatus("MOTIF INVERSION (iv -> -iv): " + (ST.motifInvert ? "ON" : "OFF")); });
+document.getElementById("mt-retro").addEventListener("click", () => { initAudio(); ST.motifRetro = !ST.motifRetro; document.getElementById("mt-retro").classList.toggle("lit", ST.motifRetro); updateTheoryReadout(); setStatus("MOTIF RETROGRADE (backwards): " + (ST.motifRetro ? "ON" : "OFF")); });
+document.getElementById("mt-aug").addEventListener("click", () => { initAudio(); ST.motifAug = !ST.motifAug; if (ST.motifAug) { ST.motifDim = false; document.getElementById("mt-dim").classList.remove("lit"); } document.getElementById("mt-aug").classList.toggle("lit", ST.motifAug); updateTheoryReadout(); setStatus("RHYTHMIC AUGMENTATION (1/2 time): " + (ST.motifAug ? "ON" : "OFF")); });
+document.getElementById("mt-dim").addEventListener("click", () => { initAudio(); ST.motifDim = !ST.motifDim; if (ST.motifDim) { ST.motifAug = false; document.getElementById("mt-aug").classList.remove("lit"); } document.getElementById("mt-dim").classList.toggle("lit", ST.motifDim); updateTheoryReadout(); setStatus("RHYTHMIC DIMINUTION (2x double-time): " + (ST.motifDim ? "ON" : "OFF")); });
+document.getElementById("mt-seq").addEventListener("click", () => { initAudio(); ST.motifSeq = !ST.motifSeq; document.getElementById("mt-seq").classList.toggle("lit", ST.motifSeq); updateTheoryReadout(); setStatus("MELODIC SEQUENCE (+2/+2/-2 cell steps): " + (ST.motifSeq ? "ON" : "OFF")); });
+document.getElementById("ht-251").addEventListener("click", () => setHarmMode('251'));
+document.getElementById("ht-tritone").addEventListener("click", () => setHarmMode('tritone'));
+document.getElementById("ht-decept").addEventListener("click", () => setHarmMode('deceptive'));
+document.getElementById("ht-borrow").addEventListener("click", () => setHarmMode('borrow'));
+document.getElementById("ht-pedal").addEventListener("click", () => { initAudio(); ST.pedalPoint = !ST.pedalPoint; document.getElementById("ht-pedal").classList.toggle("lit-cyan", ST.pedalPoint); updateTheoryReadout(); setStatus("PEDAL POINT BASS DRONE: " + (ST.pedalPoint ? "ON" : "OFF")); });
+
+document.getElementById("st-qa").addEventListener("click", toggleQA);
+document.getElementById("st-theme").addEventListener("click", toggleThemeLock);
+document.getElementById("st-build").addEventListener("click", triggerBuild);
+document.getElementById("st-breathe").addEventListener("click", triggerBreathe);
+document.getElementById("st-mod").addEventListener("click", triggerModulate);
+
+document.getElementById("btn-play").addEventListener("click", toggleBand);
+document.getElementById("btn-reseed").addEventListener("click", reseedTrajectory);
+document.getElementById("btn-sellout").addEventListener("click", toggleSellout);
+document.getElementById("btn-rec").addEventListener("click", toggleRecord);
+[1, 2, 3].forEach(n => document.getElementById("vis-" + n).addEventListener("click", () => setVision(n)));
+['jazz','rock','metal','classical','arcade','reggae'].forEach(g => {
+  document.getElementById("pa-" + g).addEventListener("click", () => setGenreA(g));
+  document.getElementById("pb-" + g).addEventListener("click", () => setGenreB(g));
+});
+['lounge','organ','shred','crystal'].forEach(k => document.getElementById("sc-" + k).addEventListener("click", () => loadScene(k)));
+['drums','bass','chords','lead'].forEach(k => document.getElementById("inst-" + k).addEventListener("click", () => toggleInst(k)));
+['off','motif','both'].forEach(k => document.getElementById("ks-" + k).addEventListener("click", () => setKeySteer(k)));
+['auto','guitar','brass','organ'].forEach(k => document.getElementById("av-" + k).addEventListener("click", () => setAutoVoice(k)));
+['guitar','brass','rhodes','organ','sid','harp','bell'].forEach(k => document.getElementById("si-" + k).addEventListener("click", () => setSoloInst(k)));
+['off','pocket','full'].forEach(k => document.getElementById("nm-" + k).addEventListener("click", () => setNestMode(k)));
+[2, 3, 4].forEach(v => document.getElementById("ns-" + v).addEventListener("click", () => setNestSubdiv(v)));
+document.getElementById("sh-kmer").addEventListener("click", () => setShard("kmer"));
+document.getElementById("sh-pwm").addEventListener("click", () => setShard("pwm"));
+document.getElementById("sh-lc").addEventListener("click", () => setShard("layercake"));
+document.getElementById("rp-0").addEventListener("click", () => setAlpha(0));
+document.getElementById("rp-1").addEventListener("click", () => setAlpha(0.5));
+document.getElementById("rp-2").addEventListener("click", () => setAlpha(1));
+document.getElementById("ng-btn").addEventListener("click", toggleGuard);
+document.getElementById("mt-btn").addEventListener("click", toggleMetric);
+document.getElementById("am-btn").addEventListener("click", togglePureJI);
+
+function setNeedle(id, norm01) {
+  const deg = -48 + Math.max(0, Math.min(1, norm01)) * 96;
+  document.getElementById(id).style.transform = `translateX(-50%) rotate(${deg.toFixed(1)}deg)`;
+}
+
+function updateMeters() {
+  const gmA = mixProfileFromVec(ST.a), gmB = mixProfileFromVec(ST.b);
+  const nr = document.getElementById("nest-readout");
+  if (nr) nr.textContent = (ST.nestMode === 'off') ? `FLAT: A:${gmA.domPot.pot_id} + B:${gmB.domPot.pot_id}` : `A:${gmA.domPot.pot_id} ⊃ B:${gmB.domPot.pot_id} [×${ST.nestSubdiv}]`;
+  let ent = 0; gmA.weights.forEach(p => { if (p > 1e-4) ent -= p * Math.log2(p); });
+  const mixRich = ent / Math.log2(GRAPH_POTS.length);
+  const nestBonus = (ST.nestMode === 'off') ? 0 : (ST.nestMode === 'full' ? 0.45 : 0.25) * ST.nestDepth;
+  const dEff = ST.sellout ? 1.02 : Math.min(3.9, Math.max(1.2, 1.75 + 0.80 * mixRich + nestBonus + 0.55 * ST.edgy + 0.25 * ST.live - 0.22 * ST.hit));
+  const pHit = ST.sellout ? 0.99 : Math.min(0.98, Math.max(0.10, 0.24 + 0.68 * ST.hit - (ST.guard ? 0 : 0.28) - (ST.edgy > 0.75 ? 0.14 : 0)));
+  document.getElementById("vu-deff").textContent = dEff.toFixed(2) + "D";
+  document.getElementById("vu-phit").textContent = pHit.toFixed(2);
+  document.getElementById("vu-bpn").textContent = ST.emaBpn.toFixed(2) + "b";
+  setNeedle("ndl-deff", (dEff - 0.8) / 3.0); setNeedle("ndl-phit", pHit); setNeedle("ndl-bpn", (ST.emaBpn - 0.8) / 4.2);
+}
+
+// ============================================================================
+// SEPARATE 25-KEY SOLO SYNTH KEYBOARD (PLAYS REAL KARPLUS-STRONG GUITAR!)
+// ============================================================================
+const KBD_EL = document.getElementById("kbdKeys");
+const KEY_DOM = {};
+const QWERTY = { a:52, w:53, s:54, e:55, d:56, f:57, t:58, g:59, y:60, h:61, u:62, j:63, k:64, o:65, l:66, p:67, ';':68 };
+const WHITE_PCS = new Set([0,2,4,5,7,9,11]);
+const NAMES = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
+const START_M = 52, END_M = 76;
+const whites = [];
+for (let m = START_M; m <= END_M; m++) if (WHITE_PCS.has(m % 12)) whites.push(m);
+
+function playSoloKey(m) {
+  if (!initAudio()) return;
+  const bend = (ST.soloInst === 'guitar') ? -1.0 : 0;
+  const hostDur = (60.0 / ST.bpm) * 1.15;
+  playSynthVoice(ST.soloInst, m, hostDur, 0.42, 0.0, bend);
+
+  const prevUserM = ST.userMotif.length > 0 ? ST.userMotif[ST.userMotif.length - 1] : m;
+  ST.userMotif.push(m); if (ST.userMotif.length > 16) ST.userMotif.shift();
+  const gmA = mixProfileFromVec(ST.a), gmB = mixProfileFromVec(ST.b);
+
+  if (ST.keySteer !== 'off') {
+    const uIv = Math.max(-7, Math.min(7, m - prevUserM));
+    ST.userPhrase.push(uIv); if (ST.userPhrase.length > 8) ST.userPhrase.shift();
+    ST.userPhraseCursor = 0; ST.userPhraseFresh = 12; ST.lastMidi = m;
+    if (ST.keySteer === 'both') {
+      ST.userChord = chordFromUserMidi(m);
+      ST.userChordBarsLeft = 2;
+      document.getElementById("chord-readout").textContent = `${ST.userChord.name} · STEERED`;
+      setStatus(`KEYS STEERING -> ${ST.userChord.name} + Developing your ${ST.userPhrase.length}-note motif!`);
+    }
+  }
+  observeNoteAndCompress(m, gmA.weights);
+  flashKey(m, 'solo');
+  if (ST.nestMode !== 'off' && ST.nestDepth > 0.05 && gmB.sumW > 0.02) {
+    scheduleNestedBurstB(m, hostDur, activeChord(gmA), gmB, ST.nestSubdiv, ST.nestDepth);
+  }
+}
+
+whites.forEach(m => {
+  const el = document.createElement("div"); el.className = "wkey";
+  const qk = Object.keys(QWERTY).find(k => QWERTY[k] === m) || "";
+  el.innerHTML = `<span style="font-size:8.5px;color:#786c54;">${qk.toUpperCase()}</span><span>${NAMES[m%12]}${Math.floor(m/12)-1}</span>`;
+  el.addEventListener("pointerdown", () => playSoloKey(m));
+  KBD_EL.appendChild(el); KEY_DOM[m] = el;
+});
+const wPct = 100.0 / whites.length;
+for (let m = START_M; m <= END_M; m++) {
+  if (!WHITE_PCS.has(m % 12)) {
+    const leftW = whites.filter(w => w < m).length;
+    const el = document.createElement("div"); el.className = "bkey";
+    el.style.left = `${(leftW * wPct) - 1.95}%`;
+    el.textContent = (Object.keys(QWERTY).find(k => QWERTY[k] === m) || "").toUpperCase();
+    el.addEventListener("pointerdown", e => { e.stopPropagation(); playSoloKey(m); });
+    KBD_EL.appendChild(el); KEY_DOM[m] = el;
+  }
+}
+
+function flashKey(midi, kind) {
+  let m = midi; while (m < START_M) m += 12; while (m > END_M) m -= 12;
+  const el = KEY_DOM[m]; if (!el) return;
+  const cls = (kind === 'nest') ? "nest-lit" : ((kind === 'band') ? "band-lit" : "active");
+  el.classList.add(cls); setTimeout(() => el.classList.remove(cls), kind === 'nest' ? 130 : 210);
+}
+
+window.addEventListener("keydown", e => {
+  if (e.repeat) return;
+  if (e.code === "Space") { e.preventDefault(); toggleBand(); return; }
+  const k = e.key.toLowerCase();
+  if (k in QWERTY) playSoloKey(QWERTY[k]);
+});
+
+updateMeters();
+})();
+</script>
+
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>

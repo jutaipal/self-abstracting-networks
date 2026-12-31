@@ -1,0 +1,18 @@
+{
+  "name": "HYPERTONE — Self-Abstracted Synthesizer",
+  "short_name": "HYPERTONE",
+  "description": "Self-abstracted 6-Pot manifold synthesizer with A⊃B nesting, Σ⁻¹ RELAX control, and live Dual Autoseed Codec.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111310",
+  "theme_color": "#242922",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
