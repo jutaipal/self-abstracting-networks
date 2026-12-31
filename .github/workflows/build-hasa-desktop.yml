@@ -23,7 +23,7 @@ jobs:
           - runner: windows-latest
             os_label: Windows-x64
             artifact_glob: "dist/HASA-Desktop-Windows-*.zip"
-          - runner: macos-14
+          - runner: macos-latest
             os_label: macOS-arm64
             artifact_glob: "dist/HASA-Desktop-macOS-*.dmg"
 
@@ -41,11 +41,11 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install numpy pywebview pyinstaller pytest
 
-      - name: Run SAN API contract & desktop GUI tests
+      - name: Run zero-torch SAN API contract & desktop GUI tests
         env:
           OMP_NUM_THREADS: "4"
         run: |
-          python -m pytest -v tests/test_hasa_desktop_and_api_contracts.py tests/test_san_session_and_advisers.py
+          python -m pytest -v tests/test_hasa_desktop_and_api_contracts.py tests/test_wave6_stress_fixes.py tests/test_reasoning_helper_adviser.py -k "not optuna_cpsat"
 
       - name: Build standalone H-ASA Desktop executable & run binary smoke test
         run: |
