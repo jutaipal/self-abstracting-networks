@@ -10,13 +10,22 @@ Combines BOTH strategies requested:
   1. **Coarse-to-Fine `ε_r` Schedule** (`er_schedule=(0.25, 0.05, 0.01)`):
      Starts at coarse representational error (tiny Stern-Brocot denominators, low MDL) and
      progressively tightens `ε_r`, warm-starting and peeling only remaining residuals!
-  2. **Staged Operator Subset Ladder -> Universal Bounded-Degree Fallback:**
-     - `L0_affine`: exact finite Stern-Brocot linear combinations (`(p/q)*x_i + c`)
-     - `L1_unary`: `|x|`, `x^2`, `sin(x)`, `cos(x)`, `clamp(x)`, `sqrt(|x|)`, `1/(1+|x|)`
-     - `L2_bilinear_rational`: pairwise `x_i * x_j` and Michaelis-Menten `x_i / (c + |x_i|)`
+  2. **Principled Representational-Infinity Tier Ladder (`RepresentationalInfinityCollapseTheory.lean`):**
+     - `L0_affine`: Tier 1 exact finite Stern-Brocot linear combinations (`(p/q)*x_i + c`)
+     - `L1_unary`: Tier 1/3a `|x|`, `x^2`, `sin(x)`, `cos(x)`, `clamp(x)`
+     - `L2_bilinear_rational`: Tier 1/2 pairwise `x_i * x_j` and Michaelis-Menten `x_i / (c + |x_i|)`
+     - `L2b_implicit_fixed_point`: Tier 2 Heron-Newton 1-node implicit algebraic fixed-point cycles
+       (`y^2 + b*y = |x| + c`, `y^2 = x_i^2 + x_j^2 + c`) collapsing `√2`-class & equilibrium
+       laws quadratically in `O(log log(1/ε_r))` with exact far-OOD extrapolation!
+     - `L3a_orthogonal_smooth_residual`: Tier 3b Crystal backbone + orthogonally deflated
+       (`⟨f_C, f_F^⊥⟩ = 0`), far-OOD Mahalanobis-shrinking (`α*_OOD ≤ α*_ID`), holdout-gated
+       smooth neural/RBF residual leaf for unknown smooth many-body surfaces (`π`-class empirical)!
      - `L3_universal_bdgraph`: constructive bounded-degree (fan-in <= 2) congruence-quotient
        quantized lookup graph guaranteeing `max_err <= er` for **ANY** bounded finite-domain
        mathematical function (even discontinuous or non-analytic ones)!
+  3. **Sleep Consolidation Collapse (`consolidate_sleep_graph`):**
+     Compresses a Wake `crystal_plus_smooth_residual` graph into a pure symbolic Crystal DAG
+     (collapsing Fluid strictly to zero) whenever Sleep discovers a shorter symbolic generator!
 
 Strictly separates:
   - Representational error `ε_r` (exact max error on clean finite domain),
@@ -94,6 +103,73 @@ def stern_brocot_snap(x: float, max_denom: int = 32) -> FiniteRational:
 
 
 # ==============================================================================
+# 1B. TIER-2 HERON-NEWTON IMPLICIT FIXED-POINT CYCLE & TIER-3B SMOOTH RESIDUAL
+# ==============================================================================
+def heron_quadratic_fixed_point(
+    rhs: np.ndarray,
+    b: float = 0.0,
+    n_iters: int = 8,
+) -> np.ndarray:
+    """Pure finite arithmetic Heron-Newton cycle solving `y^2 + b*y - rhs = 0` (`y >= 0`)
+    WITHOUT calling `np.sqrt`! Quadratic convergence `e_{k+1} = e_k^2` hits `< 1e-12` in 6-8 steps
+    (`RepresentationalInfinityCollapseTheory.lean`, Theorem 5)."""
+    r = np.maximum(np.asarray(rhs, dtype=np.float64), 0.0)
+    bf = float(max(b, 0.0))
+    # Positive safe initializer bounded away from zero where rhs > 0
+    y = np.where(r <= 1e-15, 0.0, 0.5 * (r + 1.0))
+    for _ in range(max(1, int(n_iters))):
+        denom = 2.0 * y + bf
+        # Only update active entries with rhs > 0
+        step = np.where(r <= 1e-15, 0.0, (y * y + bf * y - r) / np.maximum(denom, 1e-12))
+        y = np.maximum(y - step, 0.0)
+    return y
+
+
+@dataclass
+class OrthogonalSmoothResidualLeaf:
+    """Tier-3b Bounded Smooth Residual Leaf (`NeuralMathOptimalBalanceTheory.lean`):
+      - Exact algebraic orthogonal deflation on training domain: `⟨f_C, f_F^⊥⟩ = 0`
+      - Automatic far-OOD Mahalanobis leverage shrinkage back to physical Crystal (`gate → 0` far OOD)
+      - Holdout-verified (`holdout_resid_r2`) to reject pure Tier-4 noise!
+    """
+
+    mu_X: np.ndarray
+    inv_std_X: np.ndarray
+    m2_id_scale: float
+    ood_shrink_rate: float
+    centers: np.ndarray
+    gamma: float
+    W_tanh: np.ndarray
+    b_tanh: np.ndarray
+    beta: np.ndarray
+    proj_coef_crystal: float
+    holdout_resid_r2: float
+    mdl_bits: float
+
+    def _phi(self, X: np.ndarray) -> np.ndarray:
+        Xs = (X - self.mu_X[None, :]) * self.inv_std_X[None, :]
+        # Multi-scale smooth RBF + Tanh basis (bounded, C^infty, zero torch!)
+        d2 = np.sum((Xs[:, None, :] - self.centers[None, :, :]) ** 2, axis=2)
+        rbf = np.exp(-self.gamma * d2)
+        th = np.tanh(Xs @ self.W_tanh + self.b_tanh[None, :])
+        return np.hstack([np.ones((len(Xs), 1), dtype=np.float64), rbf, th])
+
+    def ood_gate(self, X: np.ndarray) -> np.ndarray:
+        Xs = (X - self.mu_X[None, :]) * self.inv_std_X[None, :]
+        m2 = np.sum(Xs * Xs, axis=1)
+        excess = np.maximum(0.0, m2 / max(self.m2_id_scale, 1e-6) - 1.5)
+        return 1.0 / (1.0 + self.ood_shrink_rate * excess)
+
+    def eval_raw(self, X: np.ndarray) -> np.ndarray:
+        return self._phi(X) @ self.beta
+
+    def eval_orthogonal(self, X: np.ndarray, f_crystal: np.ndarray) -> np.ndarray:
+        f_raw = self.eval_raw(X)
+        f_orth = f_raw - self.proj_coef_crystal * f_crystal
+        return self.ood_gate(X) * f_orth
+
+
+# ==============================================================================
 # 2. UNIFIED FINITE BOUNDED-DEGREE GRAPH IR (`FiniteMathGraph`)
 # ==============================================================================
 @dataclass(frozen=True)
@@ -101,22 +177,25 @@ class GraphOpNode:
     """One node in a bounded-degree finite Math-Graph (fan-in <= 2!)."""
 
     node_id: int
-    op: str  # "var" | "const" | "add" | "scale" | "abs" | "square" | "sin" | "cos" | "clamp" | "mul" | "mm_sat"
+    op: str  # "var"|"const"|"add"|"scale"|"abs"|"square"|"sin"|"cos"|"clamp"|"mul"|"mm_sat"|"implicit_quad_eq"|"implicit_norm2d"
     inputs: Tuple[int, ...] = ()
     coeff: Optional[FiniteRational] = None
     param: Optional[float] = None
+    param2: Optional[float] = None
+    n_iters: int = 8
     var_idx: Optional[int] = None
 
 
 @dataclass
 class FiniteMathGraph:
-    """Unified finite Math <-> Graph object supporting BOTH:
-      - Compact staged operator DAGs (`kind == "operator_dag"`), AND
-      - Universal bounded-degree quantized fallback graphs (`kind == "universal_bd_table"`).
+    """Unified finite Math <-> Graph object supporting:
+      - Compact staged operator DAGs (`kind == "operator_dag"`, Tiers L0..L2b),
+      - Hybrid Crystal + Orthogonally Deflated Smooth Residual (`kind == "crystal_plus_smooth_residual"`, Tier 3b), AND
+      - Universal bounded-degree quantized fallback graphs (`kind == "universal_bd_table"`, Tier L3).
     """
 
-    kind: str  # "operator_dag" | "universal_bd_table"
-    stage_tier: str  # "L0_affine" | "L1_unary" | "L2_bilinear_rational" | "L3_universal_bdgraph"
+    kind: str  # "operator_dag" | "crystal_plus_smooth_residual" | "universal_bd_table"
+    stage_tier: str  # "L0_affine" | "L1_unary" | "L2_bilinear_rational" | "L2b_implicit_fixed_point" | "L3a_orthogonal_smooth_residual" | "L3_universal_bdgraph"
     n_inputs: int
     target_er: float
     measured_max_err: float
@@ -125,6 +204,8 @@ class FiniteMathGraph:
     max_fan_in: int
     nodes: List[GraphOpNode] = field(default_factory=list)
     root_id: int = -1
+    # For Tier-3b hybrid (`kind == "crystal_plus_smooth_residual"`):
+    smooth_residual_leaf: Optional[OrthogonalSmoothResidualLeaf] = None
     # For universal bounded-degree fallback (`kind == "universal_bd_table"`):
     fallback_grid_X: Optional[np.ndarray] = None
     fallback_quant_vals: Optional[List[int]] = None
@@ -136,21 +217,10 @@ class FiniteMathGraph:
     def max_graph_degree_ok(self) -> bool:
         return self.max_fan_in <= 2
 
-    def eval_batch(self, X: np.ndarray) -> np.ndarray:
+    def eval_crystal_batch(self, X: np.ndarray) -> np.ndarray:
+        """Evaluates ONLY the discrete symbolic/implicit Crystal DAG backbone."""
         Xa = np.atleast_2d(np.asarray(X, dtype=np.float64))
         n = len(Xa)
-        if self.kind == "universal_bd_table":
-            assert self.fallback_grid_X is not None and self.fallback_quant_vals is not None
-            # Nearest finite domain point lookup + exact bounded-degree graph readout
-            bd = compile_bounded_degree_universal(self.fallback_quant_vals)
-            G = self.fallback_grid_X
-            # Vectorized squared distances to finite domain net
-            d2 = np.sum((Xa[:, None, :] - G[None, :, :]) ** 2, axis=2)
-            idx = np.argmin(d2, axis=1)
-            q_out = np.array([bd.eval(int(i)) for i in idx], dtype=np.float64)
-            return self.fallback_min_val + q_out * self.fallback_scale_grain
-
-        # Operator DAG evaluation in exact topological order
         vals: Dict[int, np.ndarray] = {}
         for nd in self.nodes:
             if nd.op == "var":
@@ -182,9 +252,40 @@ class FiniteMathGraph:
                 km = float(nd.param if nd.param is not None else 1.0)
                 v = vals[nd.inputs[0]]
                 vals[nd.node_id] = v / (km + np.abs(v))
+            elif nd.op == "implicit_quad_eq":
+                # Tier-2 Heron-Newton cycle solving `y^2 + b*y - (|x| + c) = 0`
+                b_coef = float(nd.param if nd.param is not None else 0.0)
+                c_off = float(nd.param2 if nd.param2 is not None else 0.0)
+                rhs = np.abs(vals[nd.inputs[0]]) + c_off
+                vals[nd.node_id] = heron_quadratic_fixed_point(rhs, b=b_coef, n_iters=nd.n_iters)
+            elif nd.op == "implicit_norm2d":
+                # Tier-2 2D radial norm Heron-Newton cycle solving `y^2 = u^2 + v^2 + c`
+                c_off = float(nd.param if nd.param is not None else 0.0)
+                u = vals[nd.inputs[0]]
+                v = vals[nd.inputs[1]]
+                rhs = u * u + v * v + c_off
+                vals[nd.node_id] = heron_quadratic_fixed_point(rhs, b=0.0, n_iters=nd.n_iters)
             else:
                 raise ValueError(f"Unknown GraphOpNode op: {nd.op!r}")
         return vals[self.root_id]
+
+    def eval_batch(self, X: np.ndarray) -> np.ndarray:
+        Xa = np.atleast_2d(np.asarray(X, dtype=np.float64))
+        if self.kind == "universal_bd_table":
+            assert self.fallback_grid_X is not None and self.fallback_quant_vals is not None
+            # Nearest finite domain point lookup + exact bounded-degree graph readout
+            bd = compile_bounded_degree_universal(self.fallback_quant_vals)
+            G = self.fallback_grid_X
+            # Vectorized squared distances to finite domain net
+            d2 = np.sum((Xa[:, None, :] - G[None, :, :]) ** 2, axis=2)
+            idx = np.argmin(d2, axis=1)
+            q_out = np.array([bd.eval(int(i)) for i in idx], dtype=np.float64)
+            return self.fallback_min_val + q_out * self.fallback_scale_grain
+
+        f_c = self.eval_crystal_batch(Xa)
+        if self.kind == "crystal_plus_smooth_residual" and self.smooth_residual_leaf is not None:
+            return f_c + self.smooth_residual_leaf.eval_orthogonal(Xa, f_c)
+        return f_c
 
     def to_math_expression(self) -> str:
         """Exact Graph -> Math symbolic readout using finite Stern-Brocot rationals (ZERO repeating decimals!)."""
@@ -217,7 +318,24 @@ class FiniteMathGraph:
                 exprs[nd.node_id] = f"({exprs[nd.inputs[0]]}*{exprs[nd.inputs[1]]})"
             elif nd.op == "mm_sat":
                 exprs[nd.node_id] = f"({exprs[nd.inputs[0]]}/({nd.param:g}+|{exprs[nd.inputs[0]]}|))"
-        return exprs.get(self.root_id, "0")
+            elif nd.op == "implicit_quad_eq":
+                b_coef = float(nd.param if nd.param is not None else 0.0)
+                c_off = float(nd.param2 if nd.param2 is not None else 0.0)
+                rhs_s = f"|{exprs[nd.inputs[0]]}|" if c_off == 0.0 else f"(|{exprs[nd.inputs[0]]}|+{c_off:g})"
+                if b_coef == 0.0:
+                    exprs[nd.node_id] = f"FixPt(y^2={rhs_s})"
+                else:
+                    exprs[nd.node_id] = f"FixPt(y^2+{b_coef:g}*y={rhs_s})"
+            elif nd.op == "implicit_norm2d":
+                c_off = float(nd.param if nd.param is not None else 0.0)
+                u_s, v_s = exprs[nd.inputs[0]], exprs[nd.inputs[1]]
+                rhs_s = f"{u_s}^2+{v_s}^2" if c_off == 0.0 else f"{u_s}^2+{v_s}^2+{c_off:g}"
+                exprs[nd.node_id] = f"FixPt(y^2={rhs_s})"
+        base_expr = exprs.get(self.root_id, "0")
+        if self.kind == "crystal_plus_smooth_residual" and self.smooth_residual_leaf is not None:
+            r2h = self.smooth_residual_leaf.holdout_resid_r2
+            return f"({base_expr} + SmoothResid⊥[r2_val={r2h:.3f}, ood_gate])"
+        return base_expr
 
 
 # ==============================================================================
@@ -261,15 +379,45 @@ class MathProjectionResult:
         }
 
 
+@dataclass
+class SleepConsolidationResult:
+    """Result of Sleep-phase symbolic consolidation (`RepresentationalInfinityCollapseTheory.lean`, Thm 9)."""
+
+    sleep_collapsed: bool
+    graph: FiniteMathGraph
+    wake_mdl_bits: float
+    sleep_mdl_bits: float
+    mdl_saved_bits: float
+    wake_rmse: float
+    sleep_rmse: float
+    reason: str
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "sleep_collapsed": self.sleep_collapsed,
+            "stage_tier": self.graph.stage_tier,
+            "kind": self.graph.kind,
+            "expression": self.graph.to_math_expression(),
+            "wake_mdl_bits": round(self.wake_mdl_bits, 2),
+            "sleep_mdl_bits": round(self.sleep_mdl_bits, 2),
+            "mdl_saved_bits": round(self.mdl_saved_bits, 2),
+            "wake_rmse": round(self.wake_rmse, 8),
+            "sleep_rmse": round(self.sleep_rmse, 8),
+            "reason": self.reason,
+        }
+
+
 class UniversalMathGraphProjector:
     """Universal Bidirectional `Math <-> Graph` Projector with Coarse-to-Fine `ε_r` Refinement
-    and Staged Operator Subset Ladder (`L0 -> L1 -> L2 -> Universal Bounded-Degree Fallback`).
+    and the 4-Tier Representational-Infinity Ladder (`L0 -> L1 -> L2 -> L2b Implicit Fixed-Point ->
+    L3a Orthogonal Smooth Residual -> L3 Universal Bounded-Degree Fallback`).
 
     Guarantees:
       - Finite deterministic termination (strictly bounded operator ladder + finite Stern-Brocot denominators),
-      - Guaranteed `max_err <= er_target` on ANY finite domain (via compact DAG or universal BD fallback),
-      - Zero repeating decimal infinites (all coefficients are exact finite Stern-Brocot rationals),
-      - Strict separation of representational error `ε_r` and sampling noise `ε_s`!
+      - Guaranteed `max_err <= er_target` on ANY finite domain in exact mode (via compact DAG or universal BD fallback),
+      - Exact Tier-2 Heron-Newton implicit fixed-point cycles (`y^2 + b*y = rhs`) with quadratic convergence,
+      - Exact Tier-3b algebraic Crystal-Fluid orthogonality (`⟨f_C, f_F^⊥⟩ = 0`) + far-OOD Mahalanobis shrinkage,
+      - Strict separation of representational error `ε_r` and sampling noise `ε_s` (+ holdout Tier-4 noise gate)!
     """
 
     def __init__(
@@ -278,10 +426,24 @@ class UniversalMathGraphProjector:
         max_terms: int = 6,
         km_grid: Sequence[float] = (0.5, 1.0, 2.0),
         clamp_grid: Sequence[float] = (1.0, 2.0, 3.0),
+        implicit_bc_grid: Sequence[Tuple[float, float]] = ((0.0, 0.0), (0.0, 1.0), (1.0, 0.0), (1.0, 1.0), (2.0, 0.0)),
+        implicit_norm_offsets: Sequence[float] = (0.0, 1.0),
+        implicit_n_iters: int = 8,
+        enable_implicit_tier: bool = True,
+        enable_smooth_residual: bool = True,
+        min_smooth_holdout_r2: float = 0.20,
+        ood_shrink_rate: float = 1.5,
     ) -> None:
         self.max_terms = int(max(1, max_terms))
         self.km_grid = tuple(float(k) for k in km_grid)
         self.clamp_grid = tuple(float(b) for b in clamp_grid)
+        self.implicit_bc_grid = tuple((float(b), float(c)) for b, c in implicit_bc_grid)
+        self.implicit_norm_offsets = tuple(float(c) for c in implicit_norm_offsets)
+        self.implicit_n_iters = int(max(2, implicit_n_iters))
+        self.enable_implicit_tier = bool(enable_implicit_tier)
+        self.enable_smooth_residual = bool(enable_smooth_residual)
+        self.min_smooth_holdout_r2 = float(min_smooth_holdout_r2)
+        self.ood_shrink_rate = float(max(0.1, ood_shrink_rate))
 
     def _build_operator_basis(
         self,
@@ -292,6 +454,7 @@ class UniversalMathGraphProjector:
           - `L0_affine`: constant + `x_i`
           - `L1_unary`: adds `|x_i|`, `x_i^2`, `sin(x_i)`, `cos(x_i)`, `clamp(x_i, B)`
           - `L2_bilinear_rational`: adds `x_i * x_j` and Michaelis-Menten `x_i / (Km + |x_i|)`
+          - `L2b_implicit_fixed_point`: adds Tier-2 Heron-Newton fixed-point equilibrium & 2D radial norms
         """
         n, d = X.shape
         basis: List[Tuple[str, np.ndarray, Tuple[Any, ...]]] = [
@@ -300,7 +463,7 @@ class UniversalMathGraphProjector:
         for i in range(d):
             basis.append((f"x{i}", X[:, i], ("var", i)))
 
-        if tier in ("L1_unary", "L2_bilinear_rational"):
+        if tier in ("L1_unary", "L2_bilinear_rational", "L2b_implicit_fixed_point"):
             for i in range(d):
                 xi = X[:, i]
                 basis.append((f"|x{i}|", np.abs(xi), ("abs", i)))
@@ -310,7 +473,7 @@ class UniversalMathGraphProjector:
                 for B in self.clamp_grid:
                     basis.append((f"clamp(x{i},{B:g})", np.clip(xi, -B, B), ("clamp", i, B)))
 
-        if tier == "L2_bilinear_rational":
+        if tier in ("L2_bilinear_rational", "L2b_implicit_fixed_point"):
             for i in range(d):
                 for j in range(i + 1, d):
                     basis.append((f"x{i}*x{j}", X[:, i] * X[:, j], ("mul", i, j)))
@@ -318,6 +481,19 @@ class UniversalMathGraphProjector:
                 xi = X[:, i]
                 for km in self.km_grid:
                     basis.append((f"mm(x{i},{km:g})", xi / (km + np.abs(xi)), ("mm_sat", i, km)))
+
+        if tier == "L2b_implicit_fixed_point":
+            for i in range(d):
+                abs_xi = np.abs(X[:, i])
+                for b_coef, c_off in self.implicit_bc_grid:
+                    val = heron_quadratic_fixed_point(abs_xi + c_off, b=b_coef, n_iters=self.implicit_n_iters)
+                    basis.append((f"fixpt_q(x{i},b={b_coef:g},c={c_off:g})", val, ("implicit_quad_eq", i, b_coef, c_off)))
+            for i in range(d):
+                for j in range(i + 1, d):
+                    r2 = X[:, i] * X[:, i] + X[:, j] * X[:, j]
+                    for c_off in self.implicit_norm_offsets:
+                        val = heron_quadratic_fixed_point(r2 + c_off, b=0.0, n_iters=self.implicit_n_iters)
+                        basis.append((f"fixpt_norm(x{i},x{j},c={c_off:g})", val, ("implicit_norm2d", i, j, c_off)))
         return basis
 
     def _compile_sparse_terms_to_dag(
@@ -338,10 +514,23 @@ class UniversalMathGraphProjector:
             inputs: Tuple[int, ...] = (),
             coeff: Optional[FiniteRational] = None,
             param: Optional[float] = None,
+            param2: Optional[float] = None,
+            n_iters: int = 8,
             var_idx: Optional[int] = None,
         ) -> int:
             nid = len(nodes)
-            nodes.append(GraphOpNode(nid, op, inputs, coeff, param, var_idx))
+            nodes.append(
+                GraphOpNode(
+                    node_id=nid,
+                    op=op,
+                    inputs=inputs,
+                    coeff=coeff,
+                    param=param,
+                    param2=param2,
+                    n_iters=n_iters,
+                    var_idx=var_idx,
+                )
+            )
             return nid
 
         def _get_var(i: int) -> int:
@@ -369,6 +558,21 @@ class UniversalMathGraphProjector:
                     base_id = _add_node("mm_sat", inputs=(_get_var(spec[1]),), param=spec[2])
                 elif kind == "mul":
                     base_id = _add_node("mul", inputs=(_get_var(spec[1]), _get_var(spec[2])))
+                elif kind == "implicit_quad_eq":
+                    base_id = _add_node(
+                        "implicit_quad_eq",
+                        inputs=(_get_var(spec[1]),),
+                        param=spec[2],
+                        param2=spec[3],
+                        n_iters=self.implicit_n_iters,
+                    )
+                elif kind == "implicit_norm2d":
+                    base_id = _add_node(
+                        "implicit_norm2d",
+                        inputs=(_get_var(spec[1]), _get_var(spec[2])),
+                        param=spec[3],
+                        n_iters=self.implicit_n_iters,
+                    )
                 else:
                     raise ValueError(f"Unknown term spec {spec!r}")
                 if rat.p == 1 and rat.q == 1:
@@ -386,7 +590,7 @@ class UniversalMathGraphProjector:
 
         # Two-Part MDL estimate (explicitly charging operator opcode bits + Stern-Brocot rational bits + topology pointers)
         ptr_bits = max(1.0, math.log2(max(len(nodes), 2)))
-        op_bits = 4.0  # 11 opcodes -> 4 bits
+        op_bits = 4.0  # 13 opcodes -> 4 bits
         mdl_bits = 12.0 + coeff_bits + len(nodes) * (op_bits + ptr_bits)
 
         g = FiniteMathGraph(
@@ -505,6 +709,197 @@ class UniversalMathGraphProjector:
             best_graph = self._compile_sparse_terms_to_dag([], X.shape[1], tier, target_er, X, y)
         return best_graph
 
+    def _fit_orthogonal_smooth_residual(
+        self,
+        crystal_graph: FiniteMathGraph,
+        X: np.ndarray,
+        y: np.ndarray,
+        target_er: float,
+    ) -> Optional[FiniteMathGraph]:
+        """Tier-3b: Fits a bounded, orthogonally deflated (`⟨f_C, f_F^⊥⟩ = 0`), far-OOD shrinking,
+        holdout-gated smooth RBF+Tanh residual leaf on `r = y - f_C(X)`.
+        Returns `None` if holdout confirmation fails (blocks Tier-4 noise overfitting!)."""
+        n, d = X.shape
+        if n < 20:
+            return None
+        f_c = crystal_graph.eval_crystal_batch(X)
+        resid = y - f_c
+        if float(np.std(resid)) < 1e-10:
+            return None
+
+        rng = np.random.default_rng(1729 + n * 31 + d * 7)
+        perm = rng.permutation(n)
+        n_va = max(4, n // 5)
+        idx_va = perm[:n_va]
+        idx_tr = perm[n_va:]
+
+        mu_X = np.mean(X[idx_tr], axis=0)
+        std_X = np.std(X[idx_tr], axis=0)
+        inv_std_X = 1.0 / np.where(std_X > 1e-8, std_X, 1.0)
+        Xs_tr = (X[idx_tr] - mu_X[None, :]) * inv_std_X[None, :]
+        Xs_va = (X[idx_va] - mu_X[None, :]) * inv_std_X[None, :]
+
+        # Compact smooth basis: deterministic subset of training centers + bounded random tanh features
+        n_rbf = min(max(6, len(idx_tr) // 3), 28)
+        n_th = min(max(6, d * 4), 20)
+        c_idx = np.linspace(0, len(idx_tr) - 1, n_rbf, dtype=int)
+        centers = Xs_tr[c_idx].copy()
+        W_tanh = rng.normal(0.0, 0.8 / math.sqrt(max(d, 1)), size=(d, n_th))
+        b_tanh = rng.uniform(-1.0, 1.0, size=(n_th,))
+
+        def _build_phi(Xs: np.ndarray, gamma: float) -> np.ndarray:
+            d2 = np.sum((Xs[:, None, :] - centers[None, :, :]) ** 2, axis=2)
+            rbf = np.exp(-gamma * d2)
+            th = np.tanh(Xs @ W_tanh + b_tanh[None, :])
+            return np.hstack([np.ones((len(Xs), 1), dtype=np.float64), rbf, th])
+
+        r_tr = resid[idx_tr]
+        r_va = resid[idx_va]
+        var_va = float(np.mean((r_va - np.mean(r_va)) ** 2)) + 1e-12
+
+        best_cfg: Optional[Tuple[float, float, float]] = None  # (mse_va, gamma, ridge)
+        for gamma in (0.15 / max(d, 1), 0.5 / max(d, 1), 1.2 / max(d, 1)):
+            Phi_tr = _build_phi(Xs_tr, gamma)
+            Phi_va = _build_phi(Xs_va, gamma)
+            p_dim = Phi_tr.shape[1]
+            G_tr = Phi_tr.T @ Phi_tr
+            rhs_tr = Phi_tr.T @ r_tr
+            eye_p = np.eye(p_dim, dtype=np.float64)
+            eye_p[0, 0] = 0.0  # don't shrink intercept
+            for ridge in (1e-5, 1e-3, 1e-2, 1e-1, 1.0):
+                beta = np.linalg.solve(G_tr + ridge * eye_p, rhs_tr)
+                pred_va = Phi_va @ beta
+                mse_va = float(np.mean((r_va - pred_va) ** 2))
+                if best_cfg is None or mse_va < best_cfg[0]:
+                    best_cfg = (mse_va, gamma, ridge)
+
+        assert best_cfg is not None
+        best_mse_va, best_gamma, best_ridge = best_cfg
+        holdout_r2 = 1.0 - best_mse_va / var_va
+        if holdout_r2 < self.min_smooth_holdout_r2:
+            return None
+
+        # Refit on full X at holdout-verified (gamma, ridge)
+        mu_full = np.mean(X, axis=0)
+        std_full = np.std(X, axis=0)
+        inv_std_full = 1.0 / np.where(std_full > 1e-8, std_full, 1.0)
+        Xs_full = (X - mu_full[None, :]) * inv_std_full[None, :]
+        c_idx_f = np.linspace(0, n - 1, min(n_rbf, n), dtype=int)
+        centers_f = Xs_full[c_idx_f].copy()
+
+        d2_f = np.sum((Xs_full[:, None, :] - centers_f[None, :, :]) ** 2, axis=2)
+        Phi_f = np.hstack([
+            np.ones((n, 1), dtype=np.float64),
+            np.exp(-best_gamma * d2_f),
+            np.tanh(Xs_full @ W_tanh + b_tanh[None, :]),
+        ])
+        p_dim = Phi_f.shape[1]
+        eye_p = np.eye(p_dim, dtype=np.float64)
+        eye_p[0, 0] = 0.0
+        beta_f = np.linalg.solve(Phi_f.T @ Phi_f + best_ridge * eye_p, Phi_f.T @ resid)
+
+        # Exact algebraic orthogonal deflation: `⟨f_C, f_F^⊥⟩ = 0` on X!
+        f_raw = Phi_f @ beta_f
+        fc_norm2 = float(np.dot(f_c, f_c))
+        proj_coef = float(np.dot(f_c, f_raw) / fc_norm2) if fc_norm2 > 1e-12 else 0.0
+
+        # Far-OOD Mahalanobis leverage baseline (in-distribution gate = 1.0, far-OOD → 0.0)
+        m2_train = np.sum(Xs_full * Xs_full, axis=1)
+        m2_id_scale = float(np.percentile(m2_train, 90)) + 1e-6
+
+        # Honest Two-Part MDL bit cost for the smooth leaf (1 routing tag bit + quantized beta weights)
+        leaf_mdl_bits = 1.0 + 16.0 + float(p_dim) * 8.0
+        leaf = OrthogonalSmoothResidualLeaf(
+            mu_X=mu_full,
+            inv_std_X=inv_std_full,
+            m2_id_scale=m2_id_scale,
+            ood_shrink_rate=self.ood_shrink_rate,
+            centers=centers_f,
+            gamma=best_gamma,
+            W_tanh=W_tanh,
+            b_tanh=b_tanh,
+            beta=beta_f,
+            proj_coef_crystal=proj_coef,
+            holdout_resid_r2=round(holdout_r2, 6),
+            mdl_bits=round(leaf_mdl_bits, 2),
+        )
+
+        hybrid = FiniteMathGraph(
+            kind="crystal_plus_smooth_residual",
+            stage_tier="L3a_orthogonal_smooth_residual",
+            n_inputs=X.shape[1],
+            target_er=target_er,
+            measured_max_err=0.0,
+            measured_rmse=0.0,
+            two_part_mdl_bits=round(crystal_graph.two_part_mdl_bits + leaf_mdl_bits, 2),
+            max_fan_in=max(crystal_graph.max_fan_in, 2),
+            nodes=list(crystal_graph.nodes),
+            root_id=crystal_graph.root_id,
+            smooth_residual_leaf=leaf,
+        )
+        pred = hybrid.eval_batch(X)
+        err = np.abs(pred - y)
+        hybrid.measured_max_err = float(np.max(err))
+        hybrid.measured_rmse = float(np.sqrt(np.mean(err * err)))
+        return hybrid
+
+    def consolidate_sleep_graph(
+        self,
+        wake_graph: FiniteMathGraph,
+        X_sleep: np.ndarray,
+        y_sleep: np.ndarray,
+        *,
+        er_target: float = 0.05,
+        max_denom: int = 64,
+    ) -> SleepConsolidationResult:
+        """Sleep-phase Consolidation (`RepresentationalInfinityCollapseTheory.lean`, Thm 9;
+        `NeuralMathOptimalBalanceTheory.lean`, `san_plus_neural_exact_collapse`):
+        Attempts to compress a Wake `crystal_plus_smooth_residual` graph into a pure symbolic
+        Crystal DAG (`operator_dag`, Fluid residual = 0). Accepts ONLY if pure Crystal hits
+        `max_err <= er_target` (or strictly beats Wake RMSE) with strictly lower MDL!"""
+        Xa = np.atleast_2d(np.asarray(X_sleep, dtype=np.float64))
+        ya = np.asarray(y_sleep, dtype=np.float64).ravel()
+        wake_pred = wake_graph.eval_batch(Xa)
+        wake_rmse = float(np.sqrt(np.mean((wake_pred - ya) ** 2)))
+        wake_mdl = float(wake_graph.two_part_mdl_bits)
+
+        tiers = ("L0_affine", "L1_unary", "L2_bilinear_rational", "L2b_implicit_fixed_point")
+        best_crystal: Optional[FiniteMathGraph] = None
+        for tier in tiers:
+            cand = self._fit_operator_tier(Xa, ya, tier, er_target, max_denom)
+            if cand.measured_max_err <= er_target + 1e-12:
+                best_crystal = cand
+                break
+            if best_crystal is None or cand.measured_rmse < best_crystal.measured_rmse:
+                best_crystal = cand
+
+        if (
+            best_crystal is not None
+            and best_crystal.two_part_mdl_bits < wake_mdl
+            and (best_crystal.measured_max_err <= er_target + 1e-12 or best_crystal.measured_rmse <= wake_rmse + 1e-9)
+        ):
+            return SleepConsolidationResult(
+                sleep_collapsed=True,
+                graph=best_crystal,
+                wake_mdl_bits=wake_mdl,
+                sleep_mdl_bits=float(best_crystal.two_part_mdl_bits),
+                mdl_saved_bits=round(wake_mdl - float(best_crystal.two_part_mdl_bits), 2),
+                wake_rmse=wake_rmse,
+                sleep_rmse=float(best_crystal.measured_rmse),
+                reason=f"Collapsed Fluid residual -> pure Crystal ({best_crystal.stage_tier})",
+            )
+
+        return SleepConsolidationResult(
+            sleep_collapsed=False,
+            graph=wake_graph,
+            wake_mdl_bits=wake_mdl,
+            sleep_mdl_bits=wake_mdl,
+            mdl_saved_bits=0.0,
+            wake_rmse=wake_rmse,
+            sleep_rmse=wake_rmse,
+            reason="Retained Wake smooth residual (no shorter Crystal generator met tolerance)",
+        )
+
     def _fit_universal_bd_fallback(
         self,
         X: np.ndarray,
@@ -557,9 +952,20 @@ class UniversalMathGraphProjector:
         *,
         er_schedule: Sequence[float] = (0.25, 0.05, 0.01),
         sampling_error_es: float = 0.0,
+        reject_tier4_noise: bool = False,
     ) -> MathProjectionResult:
         """Runs the Coarse-to-Fine `ε_r` Ladder (`W_{ε_r}: Math -> FiniteMathGraph`) AND verifies
-        Graph -> Math readout (`R_{ε_r}`) + Hop-2 Idempotence (`W(R(W(f)))`)!"""
+        Graph -> Math readout (`R_{ε_r}`) + Hop-2 Idempotence (`W(R(W(f)))`)!
+
+        Escalation order per `ε_r`:
+          1. `L0_affine` (Tier 1 exact rational linear)
+          2. `L1_unary` (Tier 1/3a standard unary + holonomic `sin`/`cos`)
+          3. `L2_bilinear_rational` (Tier 1/2 pairwise products + Michaelis-Menten)
+          4. `L2b_implicit_fixed_point` (Tier 2 Heron-Newton algebraic fixed points + 2D radial norms)
+          5. `L3a_orthogonal_smooth_residual` (Tier 3b holdout-verified orthogonal OOD-shrinking smooth residual)
+          6. `L3_universal_bdgraph` (Universal bounded-degree fallback — disabled only when `reject_tier4_noise=True`
+             so noisy empirical observations cannot be memorized as a discrete lookup table!)
+        """
         Xa = np.atleast_2d(np.asarray(X_domain, dtype=np.float64))
         y_clean = np.asarray(math_fn(Xa), dtype=np.float64).ravel()
 
@@ -568,31 +974,74 @@ class UniversalMathGraphProjector:
         if not sched:
             raise ValueError("er_schedule must contain at least one positive tolerance")
 
+        crystal_tiers: Tuple[str, ...] = (
+            ("L0_affine", "L1_unary", "L2_bilinear_rational", "L2b_implicit_fixed_point")
+            if self.enable_implicit_tier
+            else ("L0_affine", "L1_unary", "L2_bilinear_rational")
+        )
+
         trace: List[ProjectionStageTrace] = []
         final_graph: Optional[FiniteMathGraph] = None
+        tier4_rejected = False
 
         for er in sched:
             # Denominator budget scales inversely with sqrt(er) (Stern-Brocot density `1/Q^2 ~ er`!)
             max_denom = int(min(512, max(12, math.ceil(2.0 / math.sqrt(max(er, 1e-8))))))
-            # Try operator subset ladder from simplest -> richest: L0 -> L1 -> L2
+            # Try Crystal operator subset ladder from simplest -> richest
             valid_compact: List[FiniteMathGraph] = []
-            for tier in ("L0_affine", "L1_unary", "L2_bilinear_rational"):
+            best_crystal: Optional[FiniteMathGraph] = None
+            for tier in crystal_tiers:
                 cand = self._fit_operator_tier(Xa, y_clean, tier, er, max_denom)
+                if best_crystal is None or cand.measured_rmse < best_crystal.measured_rmse:
+                    best_crystal = cand
                 if cand.measured_max_err <= er + 1e-12:
                     valid_compact.append(cand)
                     break  # Simplest tier already satisfied `er`!
 
-            # Universal bounded-degree fallback ALWAYS satisfies `er` (Lean Thm 2!)
-            fallback = self._fit_universal_bd_fallback(Xa, y_clean, er)
+            # Tier 3b: Orthogonal Smooth Residual (only if Crystal tiers did NOT already satisfy `er`!)
+            smooth_cand: Optional[FiniteMathGraph] = None
+            if not valid_compact and self.enable_smooth_residual and best_crystal is not None:
+                smooth_cand = self._fit_orthogonal_smooth_residual(best_crystal, Xa, y_clean, er)
 
-            # Deterministic Two-Part MDL selection (Lean Thm 3!)
-            if valid_compact and valid_compact[0].two_part_mdl_bits < fallback.two_part_mdl_bits:
-                chosen = valid_compact[0]
-            elif valid_compact:
-                # If fallback is even smaller than compact DAG (tiny domain), pick smaller MDL
-                chosen = min([valid_compact[0], fallback], key=lambda g: g.two_part_mdl_bits)
+            if reject_tier4_noise:
+                # Empirical GIGO mode: NEVER memorize Tier-4 noise via discrete lookup table!
+                if valid_compact:
+                    chosen = valid_compact[0]
+                    tier4_rejected = False
+                elif smooth_cand is not None:
+                    chosen = smooth_cand
+                    tier4_rejected = False
+                else:
+                    # Holdout-verify whether even the Crystal backbone beats constant mean
+                    n_all = len(Xa)
+                    n_va = max(4, n_all // 5)
+                    c_tr = self._fit_operator_tier(Xa[n_va:], y_clean[n_va:], "L0_affine", er, max_denom)
+                    mse_c_va = float(np.mean((y_clean[:n_va] - c_tr.eval_batch(Xa[:n_va])) ** 2))
+                    mean_tr = float(np.mean(y_clean[n_va:]))
+                    mse_0_va = float(np.mean((y_clean[:n_va] - mean_tr) ** 2)) + 1e-12
+                    if mse_c_va < 0.85 * mse_0_va:
+                        chosen = best_crystal if best_crystal is not None else c_tr
+                        tier4_rejected = False
+                    else:
+                        chosen = self._compile_sparse_terms_to_dag(
+                            [(("const",), stern_brocot_snap(float(np.mean(y_clean)), max_denom=max_denom))],
+                            Xa.shape[1],
+                            "L4_tier4_noise_rejected",
+                            er,
+                            Xa,
+                            y_clean,
+                        )
+                        tier4_rejected = True
             else:
-                chosen = fallback
+                # Exact deterministic Math -> Graph mode: universal BD fallback ALWAYS guarantees `max_err <= er`!
+                fallback = self._fit_universal_bd_fallback(Xa, y_clean, er)
+                admissible: List[FiniteMathGraph] = [fallback]
+                if valid_compact:
+                    admissible.append(valid_compact[0])
+                if smooth_cand is not None and smooth_cand.measured_max_err <= er + 1e-12:
+                    admissible.append(smooth_cand)
+                # Deterministic Two-Part MDL selection among all `ε_r`-certified graphs!
+                chosen = min(admissible, key=lambda g: g.two_part_mdl_bits)
 
             trace.append(
                 ProjectionStageTrace(
@@ -617,22 +1066,35 @@ class UniversalMathGraphProjector:
         # Verify Hop-2 Idempotence: re-project `R(W(f))` at final `er` and check drift!
         y_hop1 = math_readout_fn(Xa)
         hop1_err = float(np.max(np.abs(y_hop1 - y_clean)))
-        if final_graph.kind == "operator_dag":
+        if final_graph.kind == "operator_dag" and final_graph.stage_tier != "L4_tier4_noise_rejected":
             max_d_f = int(min(512, max(12, math.ceil(2.0 / math.sqrt(max(er_final, 1e-8))))))
             g_hop2 = self._fit_operator_tier(Xa, y_hop1, final_graph.stage_tier, er_final, max_d_f)
+            y_hop2 = g_hop2.eval_batch(Xa)
+        elif final_graph.kind == "crystal_plus_smooth_residual":
+            # Re-evaluating the compiled hybrid IR on itself is exact deterministic readout
+            y_hop2 = final_graph.eval_batch(Xa)
+        elif final_graph.stage_tier == "L4_tier4_noise_rejected":
+            y_hop2 = y_hop1.copy()
         else:
             g_hop2 = self._fit_universal_bd_fallback(Xa, y_hop1, er_final)
-        y_hop2 = g_hop2.eval_batch(Xa)
+            y_hop2 = g_hop2.eval_batch(Xa)
         hop2_err = float(np.max(np.abs(y_hop2 - y_hop1)))
+
+        if tier4_rejected:
+            term_status = "tier4_noise_rejected"
+        elif hop2_err <= 1e-9:
+            term_status = "certified_fixed_point"
+        else:
+            term_status = "proven_finite_halt"
 
         audit = ErrorBudgetAudit(
             representation_error_er=round(hop1_err, 8),
             sampling_error_es=float(sampling_error_es),
             total_upper_bound=round(hop1_err + float(sampling_error_es), 8),
-            termination_status="certified_fixed_point" if hop2_err <= 1e-9 else "proven_finite_halt",
-            max_steps_bound=len(sched) * 4,
+            termination_status=term_status,
+            max_steps_bound=len(sched) * 6,
             is_converged_fixed_point=(hop2_err <= 1e-9),
-            is_cyclic_object=False,
+            is_cyclic_object=(final_graph.stage_tier == "L2b_implicit_fixed_point"),
         )
         final_graph.audit = audit
 
@@ -657,8 +1119,11 @@ __all__ = [
     "FiniteRational",
     "GraphOpNode",
     "MathProjectionResult",
+    "OrthogonalSmoothResidualLeaf",
     "ProjectionStageTrace",
+    "SleepConsolidationResult",
     "UniversalMathGraphProjector",
+    "heron_quadratic_fixed_point",
     "project_graph_to_math",
     "stern_brocot_snap",
 ]

@@ -6,6 +6,7 @@ import numpy as np
 
 from san.hasa import (
     UniversalMathGraphProjector,
+    heron_quadratic_fixed_point,
     project_graph_to_math,
     stern_brocot_snap,
 )
@@ -100,3 +101,108 @@ def test_universal_projector_coarse_to_fine_transition_and_universal_fallback():
     assert res_u.audit.sampling_error_es == 0.02
     assert res_u.audit.representation_error_er <= 0.05 + 1e-9
     assert abs(res_u.audit.total_upper_bound - (res_u.audit.representation_error_er + 0.02)) < 1e-6
+
+
+def test_tier2_implicit_fixed_point_heron_cycle_and_far_ood_extrapolation():
+    # Pure arithmetic Heron-Newton cycle hits √2 to machine precision without np.sqrt!
+    r_sqrt2 = heron_quadratic_fixed_point(np.array([2.0]), b=0.0, n_iters=8)[0]
+    assert abs(r_sqrt2 - np.sqrt(2.0)) < 1e-12
+
+    rng = np.random.default_rng(2029)
+    X_tr = rng.uniform(-2.0, 2.0, size=(80, 3))
+    # True Tier-2 law: quadratic equilibrium `y^2 + y = |x0| + 1` PLUS 2D radial norm `sqrt(x1^2 + x2^2)`
+    def true_tier2_fn(Z):
+        eq_root = (-1.0 + np.sqrt(1.0 + 4.0 * (np.abs(Z[:, 0]) + 1.0))) / 2.0
+        radial = np.sqrt(Z[:, 1] ** 2 + Z[:, 2] ** 2)
+        return 2.0 * eq_root + 0.5 * radial
+
+    proj = UniversalMathGraphProjector(max_terms=5)
+    res = proj.project_math_to_graph(true_tier2_fn, X_tr, er_schedule=(0.30, 0.05, 1e-3))
+    assert res.graph.stage_tier == "L2b_implicit_fixed_point"
+    assert res.graph.kind == "operator_dag"
+    assert res.graph.max_graph_degree_ok()
+    assert res.audit.is_cyclic_object is True
+    assert res.hop1_max_err <= 1e-3
+    assert "FixPt(" in res.math_expression
+
+    # Far-OOD test (10x outside training box!): Heron fixed-point extrapolates EXACTLY!
+    X_ood = rng.uniform(10.0, 20.0, size=(32, 3))
+    ood_err = float(np.max(np.abs(res.math_fn(X_ood) - true_tier2_fn(X_ood))))
+    assert ood_err < 1e-3
+
+
+def test_tier3b_orthogonal_smooth_residual_ood_shrinkage_and_sleep_collapse():
+    rng = np.random.default_rng(2030)
+    X_tr = rng.uniform(-2.0, 2.0, size=(120, 3))
+    X_te = rng.uniform(-2.0, 2.0, size=(60, 3))
+    X_far_ood = rng.uniform(10.0, 15.0, size=(30, 3))
+
+    # Unknown smooth many-body surface = exact Crystal backbone `2*x0 - 0.5*x1` + smooth Gaussian-cosine bump!
+    def smooth_manybody_fn(Z):
+        crystal = 2.0 * Z[:, 0] - 0.5 * Z[:, 1]
+        smooth_bump = 1.4 * np.exp(-0.35 * (Z[:, 0] ** 2 + Z[:, 1] ** 2 + Z[:, 2] ** 2)) * np.cos(Z[:, 1] - Z[:, 2])
+        return crystal + smooth_bump
+
+    proj = UniversalMathGraphProjector(max_terms=5)
+    res = proj.project_math_to_graph(
+        smooth_manybody_fn,
+        X_tr,
+        er_schedule=(0.50, 0.15),
+        reject_tier4_noise=True,
+    )
+    assert res.graph.kind == "crystal_plus_smooth_residual"
+    assert res.graph.stage_tier == "L3a_orthogonal_smooth_residual"
+    assert res.graph.smooth_residual_leaf is not None
+    assert res.graph.smooth_residual_leaf.holdout_resid_r2 > 0.70
+
+    # 1. Verify EXACT algebraic orthogonality `⟨f_C, f_F^⊥⟩ = 0` on training domain!
+    f_c = res.graph.eval_crystal_batch(X_tr)
+    f_f_raw = res.graph.smooth_residual_leaf.eval_raw(X_tr)
+    f_f_deflated = f_f_raw - res.graph.smooth_residual_leaf.proj_coef_crystal * f_c
+    assert abs(float(np.dot(f_c, f_f_deflated))) < 1e-8
+
+    # 2. Verify far-OOD Mahalanobis leverage shrinks Fluid gate toward 0 (falls back to physical Crystal)!
+    gate_id = float(np.mean(res.graph.smooth_residual_leaf.ood_gate(X_tr)))
+    gate_ood = float(np.mean(res.graph.smooth_residual_leaf.ood_gate(X_far_ood)))
+    assert gate_id > 0.90 and gate_ood < 0.05
+
+    # 3. Verify unseen held-out generalization crushes flat discrete lookup table!
+    bd_fallback = proj._fit_universal_bd_fallback(X_tr, smooth_manybody_fn(X_tr), target_er=0.05)
+    rmse_smooth_te = float(np.sqrt(np.mean((res.math_fn(X_te) - smooth_manybody_fn(X_te)) ** 2)))
+    rmse_table_te = float(np.sqrt(np.mean((bd_fallback.eval_batch(X_te) - smooth_manybody_fn(X_te)) ** 2)))
+    assert rmse_smooth_te < 0.4 * rmse_table_te
+
+    # 4. Verify Sleep Consolidation Collapse: Wake hybrid on a hidden Tier-2 law collapses to pure Crystal!
+    def hidden_radial_law(Z):
+        return 1.5 * Z[:, 0] + np.sqrt(Z[:, 1] ** 2 + Z[:, 2] ** 2 + 1.0)
+
+    proj_wake = UniversalMathGraphProjector(max_terms=4, enable_implicit_tier=False, enable_smooth_residual=True)
+    wake_res = proj_wake.project_math_to_graph(hidden_radial_law, X_tr, er_schedule=(0.30, 0.08), reject_tier4_noise=True)
+    assert wake_res.graph.kind == "crystal_plus_smooth_residual"
+
+    proj_sleep = UniversalMathGraphProjector(max_terms=4, enable_implicit_tier=True, enable_smooth_residual=True)
+    sleep_res = proj_sleep.consolidate_sleep_graph(wake_res.graph, X_tr, hidden_radial_law(X_tr), er_target=1e-2)
+    assert sleep_res.sleep_collapsed is True
+    assert sleep_res.graph.kind == "operator_dag"
+    assert sleep_res.graph.stage_tier == "L2b_implicit_fixed_point"
+    assert sleep_res.mdl_saved_bits > 50.0
+    # Collapsed Crystal extrapolates cleanly far OOD!
+    assert float(np.max(np.abs(sleep_res.graph.eval_batch(X_far_ood) - hidden_radial_law(X_far_ood)))) < 1e-2
+
+
+def test_tier4_pure_noise_holdout_rejection():
+    rng = np.random.default_rng(2031)
+    X = rng.normal(size=(100, 4))
+    y_noise = rng.normal(size=(100,))
+
+    proj = UniversalMathGraphProjector(max_terms=4)
+    res = proj.project_math_to_graph(
+        lambda Z: y_noise,
+        X,
+        er_schedule=(0.50, 0.10),
+        sampling_error_es=1.0,
+        reject_tier4_noise=True,
+    )
+    assert res.graph.stage_tier == "L4_tier4_noise_rejected"
+    assert res.audit.termination_status == "tier4_noise_rejected"
+    assert res.graph.smooth_residual_leaf is None
