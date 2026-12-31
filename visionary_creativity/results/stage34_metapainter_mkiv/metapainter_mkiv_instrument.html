@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>METAPAINTER STUDIO MK.IV — Self-Abstracted Morphogenesis, User-Style &amp; Σ⁻¹ Visual Instrument</title>
+<style>
+  :root {
+    --bg: #111310; --chassis: #242922; --panel: #1b1f1a;
+    --brass1: #e0be78; --brass2: #9b7a38; --ink: #e5e0d2; --silk: #c6c0b0; --dim: #8a8578;
+    --amber: #f59e0b; --cyan: #38bdf8; --green: #4ade80; --red: #ef4444; --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 12px; background: radial-gradient(circle at 50% 0%, #20251e 0%, #0d0f0c 72%);
+    color: var(--ink); font-family: "Courier New", Courier, monospace;
+    display: flex; justify-content: center; overflow-x: hidden;
+  }
+  .cabinet {
+    width: 100%; max-width: 1400px; display: grid; grid-template-columns: 18px minmax(0, 1fr) 18px;
+    border-radius: 10px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.88);
+    border: 1px solid #3c3a32;
+  }
+  .wood-cheek { background: repeating-linear-gradient(180deg, #4b2b14 0px, #3b200d 7px, #58341b 13px, #321a09 21px); }
+  .chassis { background: linear-gradient(180deg, #2b3129 0%, #1d211c 100%); padding: 12px 14px 14px; min-width: 0; }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    border-bottom: 2px solid #3b4238; padding-bottom: 9px; margin-bottom: 11px;
+  }
+  .brass-plate {
+    background: linear-gradient(135deg, #d7b670 0%, #9b7a38 50%, #e7ca88 100%);
+    color: #16140f; padding: 6px 14px; border-radius: 4px; border: 1px solid #6b5322;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 2px 6px rgba(0,0,0,0.5);
+  }
+  .brass-plate h1 { margin: 0; font-size: 16px; letter-spacing: 0.10em; font-weight: 900; }
+  .brass-plate .sub { font-size: 9.5px; font-weight: 700; opacity: 0.88; margin-top: 2px; }
+
+  .vu-bank { display: flex; gap: 8px; flex-wrap: wrap; }
+  .vu {
+    width: 118px; height: 64px; background: linear-gradient(180deg, #f3e4b4 0%, #dec480 100%);
+    border: 2px solid #484232; border-radius: 5px; position: relative; overflow: hidden;
+    box-shadow: inset 0 0 14px rgba(170,115,20,0.42), 0 2px 6px rgba(0,0,0,0.6); color: #1f1b13;
+  }
+  .vu-title { position: absolute; top: 3px; left: 6px; font-size: 8.5px; font-weight: 900; }
+  .vu-val { position: absolute; top: 3px; right: 6px; font-size: 10px; font-weight: 900; color: #7c2d12; }
+  .vu-arc { position: absolute; left: 12px; right: 12px; bottom: 8px; height: 32px; border-top: 2px solid #3c3424; border-radius: 50% 50% 0 0; opacity: 0.65; }
+  .vu-needle { position: absolute; bottom: 4px; left: 50%; width: 2px; height: 40px; background: #991b1b; transform-origin: bottom center; transform: rotate(0deg); transition: transform 0.12s ease-out; }
+  .vu-pivot { position: absolute; bottom: -4px; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: #1e1b16; }
+  .vu-sub { position: absolute; bottom: 2px; width: 100%; text-align: center; font-size: 7px; font-weight: 700; opacity: 0.72; }
+
+  .main-grid { display: grid; grid-template-columns: minmax(320px, 470px) minmax(0, 1fr); gap: 12px; align-items: start; }
+  @media (max-width: 980px) { .main-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .canvas-bay { min-width: 0; background: #141712; border: 2px solid #3b4238; border-radius: 7px; padding: 9px; }
+  .med-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 7px; flex-wrap: wrap; }
+  .canvas-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #0c0e0b; border: 1px solid #484f44; border-radius: 4px; overflow: hidden; }
+  #glCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  #neuralImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  .canvas-hint { display: flex; justify-content: space-between; gap: 6px; font-size: 9px; color: var(--dim); margin-top: 5px; flex-wrap: wrap; }
+
+  .transport { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .btn {
+    background: linear-gradient(180deg, #3a4136, #252a23); color: var(--ink);
+    border: 1px solid #596354; border-radius: 4px; padding: 5px 8px;
+    font-family: inherit; font-size: 10px; font-weight: 800; cursor: pointer;
+  }
+  .btn:hover { filter: brightness(1.14); }
+  .btn.active { background: linear-gradient(180deg, #166534, #14532d); border-color: var(--green); color: #fff; }
+  .btn.amber { background: linear-gradient(180deg, #b45309, #78350f); border-color: var(--amber); color: #fff; }
+  .btn.red { background: linear-gradient(180deg, #991b1b, #651212); border-color: var(--red); color: #fff; }
+  .btn.cyan { background: linear-gradient(180deg, #0369a1, #0c4a6e); border-color: var(--cyan); color: #fff; }
+  .btn.violet { background: linear-gradient(180deg, #6d28d9, #4c1d95); border-color: var(--violet); color: #fff; }
+
+  .rack { min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+  .module {
+    min-width: 0; background: var(--panel); border: 1px solid #383f34; border-radius: 7px; padding: 9px 10px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 3px 10px rgba(0,0,0,0.45);
+  }
+  .mod-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px;
+    border-bottom: 1px solid #32382f; padding-bottom: 5px; margin-bottom: 8px;
+  }
+  .mod-title { font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass1); }
+  .mod-badge { font-size: 9px; color: var(--dim); }
+
+  .pots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  @media (max-width: 680px) { .pots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pot-card { min-width: 0; background: #171a15; border: 1px solid #2e342b; border-radius: 5px; padding: 6px 7px; }
+  .pot-card.user-card { border-color: var(--violet); background: #1c1824; }
+  .pot-hdr { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1px; gap: 4px; }
+  .pot-id { font-size: 10.5px; font-weight: 900; color: var(--brass1); }
+  .pot-card.user-card .pot-id { color: var(--violet); }
+  .pot-meta { font-size: 8.5px; color: var(--dim); }
+  .pot-name { font-size: 10px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pot-sub { font-size: 8.3px; color: var(--dim); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .swatch-bar { display: flex; height: 4px; border-radius: 2px; overflow: hidden; margin-bottom: 4px; }
+  .swatch-bar span { flex: 1; }
+
+  .fader-row { display: flex; align-items: center; gap: 4px; margin-top: 3px; min-width: 0; }
+  .fader-lbl { font-size: 8.5px; font-weight: 900; width: 34px; flex-shrink: 0; }
+  .fader-lbl.host { color: var(--amber); }
+  .fader-lbl.nest { color: var(--cyan); }
+  .fader-val { font-size: 8.8px; width: 28px; flex-shrink: 0; text-align: right; color: var(--silk); }
+
+  input[type="range"].arp {
+    -webkit-appearance: none; appearance: none; flex: 1 1 0; min-width: 0; width: 100%; height: 6px;
+    background: #0c0e0b; border: 1px solid #3c4237; border-radius: 3px; outline: none; cursor: pointer;
+  }
+  input[type="range"].arp::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 12px; height: 16px; border-radius: 2px;
+    background: linear-gradient(90deg, #52584d, #2c3029 45%, #e5e0d2 48%, #e5e0d2 52%, #2c3029 55%, #52584d);
+    border: 1px solid #111; box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  }
+  input[type="range"].arp.host::-webkit-slider-thumb { border-top: 2px solid var(--amber); }
+  input[type="range"].arp.nest::-webkit-slider-thumb { border-top: 2px solid var(--cyan); }
+  input[type="range"].arp.live::-webkit-slider-thumb { border-top: 2px solid var(--green); }
+
+  .steer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+  .steer-item { min-width: 0; }
+  .steer-item label { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700; margin-bottom: 3px; color: var(--silk); gap: 4px; }
+  .ctrl-strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 7px; padding-top: 7px; border-top: 1px solid #2e342b; }
+  .pill-grp { display: inline-flex; border: 1px solid #485043; border-radius: 4px; overflow: hidden; }
+  .pill-btn { background: #171a15; color: var(--silk); border: none; padding: 4px 8px; font-family: inherit; font-size: 9.5px; font-weight: 700; cursor: pointer; }
+  .pill-btn.active { background: var(--brass2); color: #fff; }
+
+  .op-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+  @media (max-width: 680px) { .op-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .op-btn {
+    background: #171a15; border: 1px solid #3c4237; border-radius: 4px; padding: 5px 6px;
+    color: var(--ink); font-family: inherit; font-size: 9.2px; font-weight: 800; cursor: pointer; text-align: center;
+  }
+  .op-btn:hover { border-color: var(--brass1); }
+  .op-btn.active { background: #1e3a4c; border-color: var(--cyan); color: #fff; }
+
+  .presets-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .preset-btn {
+    min-width: 0; background: #171a15; border: 1px solid #3c4237; border-radius: 4px; padding: 6px 7px;
+    color: var(--ink); font-family: inherit; text-align: left; cursor: pointer;
+  }
+  .preset-btn:hover { border-color: var(--brass1); }
+  .preset-btn.active { border-color: var(--amber); background: #26231a; }
+  .preset-btn .pn { font-size: 10px; font-weight: 900; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .preset-btn .ps { font-size: 8.3px; color: var(--dim); display: block; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .telemetry { margin-top: 7px; padding: 6px 8px; background: #131612; border: 1px solid #2b3128; border-radius: 4px; font-size: 9.3px; color: var(--silk); line-height: 1.48; }
+  select.evo-sel, input.sync-url { background: #131612; color: var(--ink); border: 1px solid #485043; border-radius: 4px; padding: 3px 6px; font-family: inherit; font-size: 9.5px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="cabinet">
+  <div class="wood-cheek"></div>
+  <div class="chassis">
+    <div class="top-bar">
+      <div class="brass-plate">
+        <h1>METAPAINTER STUDIO MK.IV</h1>
+        <div class="sub">User-Artwork MDL Ingestion &middot; &Sigma;<sup>&minus;1</sup> Manifold Lock &middot; 8 Visual Counterpoint Ops &middot; Hypertone AV-Sync</div>
+      </div>
+      <div class="vu-bank">
+        <div class="vu"><div class="vu-title">D_eff</div><div class="vu-val" id="vuDeffVal">3.2D</div><div class="vu-arc"></div><div class="vu-needle" id="vuDeffNeedle"></div><div class="vu-pivot"></div><div class="vu-sub">1D RANK-1 &mdash; 6D</div></div>
+        <div class="vu"><div class="vu-title">P(VISION)</div><div class="vu-val" id="vuVisVal">86%</div><div class="vu-arc"></div><div class="vu-needle" id="vuVisNeedle"></div><div class="vu-pivot"></div><div class="vu-sub">STOCK &mdash; ESCAPE</div></div>
+        <div class="vu"><div class="vu-title">BITS/PATCH</div><div class="vu-val" id="vuBptVal">2.78</div><div class="vu-arc"></div><div class="vu-needle" id="vuBptNeedle"></div><div class="vu-pivot"></div><div class="vu-sub">BAND 2.2&ndash;3.7</div></div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="canvas-bay">
+        <div class="med-bar">
+          <span style="font-size:9.5px;font-weight:900;color:var(--brass1);">SYNTH ENGINE:</span>
+          <div class="pill-grp" id="engGrp">
+            <button class="pill-btn active" data-eng="webgl">GPU MORPHOGENESIS (60FPS)</button>
+            <button class="pill-btn" data-eng="neural">&#9889; STUDIO SERVER</button>
+          </div>
+          <span id="gpuStat" style="font-size:9px;color:var(--green);">WebGL2 Ready</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="glCanvas" width="512" height="512"></canvas>
+          <img id="neuralImg" alt="Live Studio Output" />
+        </div>
+        <div class="canvas-hint">
+          <span><strong>CATALYST BRUSH:</strong> Drag on canvas to inject living veins directly into fluid physics!</span>
+          <span id="seedReadout">SEED #3401</span>
+        </div>
+        <div class="transport">
+          <button class="btn active" id="btnEvolve">&#9208; FREEZE</button>
+          <button class="btn amber" id="btnSeed">&#127922; RESEED</button>
+          <button class="btn" id="btnClearRd">CLEAR VEINS</button>
+          <button class="btn cyan" id="btnNeuralSnap">&#9889; STUDIO SNAP</button>
+          <button class="btn" id="btnSavePng">&#11015; SAVE PNG</button>
+          <button class="btn red" id="btnEjectStock">&#9167; TOTAL STOCK</button>
+        </div>
+        <div class="telemetry" id="telemetryBox">Initializing METAPAINTER STUDIO MK.IV...</div>
+        <div class="telemetry" id="attribBox" style="margin-top:5px;border-color:#3a3548;color:#d6d0e4;">
+          <strong>Attribution Certificate (Stage 34A):</strong> Mean single-artwork |&Delta;b| = 0.30b (max 1.32%) &middot; Hierarchy MDL opt: K=3 (2.948 b/p) &middot; Nested 3&rarr;6: 2.951 b/p
+        </div>
+      </div>
+
+      <div class="rack">
+        <div class="module">
+          <div class="mod-head">
+            <span class="mod-title">I. 6 Unsupervised Visual Communities + Live User-Artwork Nodes (U1..Un)</span>
+            <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+              <input type="file" id="imgUpload" accept="image/*" style="display:none;" />
+              <button class="btn violet" id="btnLoadImg">&#128194; + LOAD IMAGE</button>
+              <button class="btn" id="btnMergeImg" title="Merge uploaded image into your active U-pool">&#8853; MERGE POOL</button>
+            </div>
+          </div>
+          <div class="pots-grid" id="potsGrid"></div>
+          <div id="ingestStatus" style="font-size:9px;color:var(--violet);margin-top:5px;">
+            Drop or click <strong>+ LOAD IMAGE</strong> to extract palette, 64-patch visual grammar &amp; exact MDL Novelty (&Delta;L<sub>MDL</sub> &lt; 0) &rarr; spawns live paired A&middot;HOST / B&middot;NEST faders!
+          </div>
+          <div class="ctrl-strip">
+            <span style="font-size:9.5px;font-weight:900;color:var(--cyan);">B &middot; RD GROWTH</span>
+            <input type="range" class="arp nest" id="sldNestAmt" min="0" max="100" value="82" style="max-width:130px;" />
+            <span id="valNestAmt" style="font-size:9.5px;width:30px;">82%</span>
+            <div class="pill-grp" id="modeGrp">
+              <button class="pill-btn" data-mode="flat">VEIL</button>
+              <button class="pill-btn active" data-mode="pocket">POCKET</button>
+              <button class="pill-btn" data-mode="unified">FULL 3D</button>
+            </div>
+            <div class="pill-grp" id="chemGrp">
+              <button class="pill-btn active" data-chem="coral">CORAL</button>
+              <button class="pill-btn" data-chem="veins">VEINS</button>
+              <button class="pill-btn" data-chem="cells">CELLS</button>
+              <button class="pill-btn" data-chem="silk">SILK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="module">
+          <div class="mod-head">
+            <span class="mod-title">II. &Sigma;<sup>&minus;1</sup> Orthogonal Manifold Bank &amp; 8 Visual Counterpoint Operators</span>
+            <span class="mod-badge" id="sigmaBadge">&Sigma;&minus;1 Stress Cut Active</span>
+          </div>
+          <div class="steer-grid">
+            <div class="steer-item"><label><span>VISIONARY R (WARP &amp; FRESNEL)</span><span id="valVisR">84%</span></label><input type="range" class="arp host" id="sldVisR" min="0" max="100" value="84" /></div>
+            <div class="steer-item"><label><span>SELL-OUT / STOCK PULL</span><span id="valStock">4%</span></label><input type="range" class="arp" id="sldStock" min="0" max="100" value="4" /></div>
+            <div class="steer-item"><label><span>MIST SUBTRACT &harr; 3D RELIEF PEAK</span><span id="valSubPeak">+35%</span></label><input type="range" class="arp nest" id="sldSubPeak" min="-100" max="100" value="35" /></div>
+            <div class="steer-item"><label><span style="color:var(--green);">HAND-MADE! (74.5&deg; ORTHO)</span><span id="valHandmade">65%</span></label><input type="range" class="arp live" id="sldHandmade" min="0" max="100" value="65" /></div>
+            <div class="steer-item" style="grid-column: 1 / -1;"><label><span style="color:var(--cyan);">MANIFOLD LOCK &harr; RELAX (0% = &Sigma;<sup>&minus;1</sup> ORTHOGONAL VIABLE &middot; 100% = RAW UNPROJECTED)</span><span id="valRelax">20%</span></label><input type="range" class="arp nest" id="sldRelax" min="0" max="100" value="20" /></div>
+          </div>
+          <div class="op-grid">
+            <button class="op-btn" id="opInvert">&#8597; VALUE INVERT</button>
+            <button class="op-btn" id="opSym">&#8644; SYM: ASYM</button>
+            <button class="op-btn" id="opMacro">&frac12; MACRO SCALE</button>
+            <button class="op-btn" id="opMicro">2&times; MICRO FRACTAL</button>
+            <button class="op-btn" id="opQA">Q &harr; A DIALOGUE</button>
+            <button class="op-btn" id="opHue">&#10227; PALETTE +45&deg;</button>
+            <button class="op-btn" id="opLockHost">&#9733; LOCK HOST</button>
+            <button class="op-btn" id="opResetOps">&#8634; RESET OPS</button>
+          </div>
+        </div>
+
+        <div class="module">
+          <div class="mod-head">
+            <span class="mod-title">III. Evolve Director &amp; Live HYPERTONE Audio-Visual Sync</span>
+            <span class="mod-badge">Steer Continuous Drift or Sync Live with HYPERTONE :8768</span>
+          </div>
+          <div class="steer-grid">
+            <div class="steer-item"><label><span>DRIFT: STOCK &larr;&rarr; VISIONARY</span><span id="valEvoVis">+20%</span></label><input type="range" class="arp host" id="sldEvoVis" min="-100" max="100" value="20" /></div>
+            <div class="steer-item"><label><span>DRIFT: MIST &larr;&rarr; 3D RELIEF</span><span id="valEvoSub">+10%</span></label><input type="range" class="arp nest" id="sldEvoSub" min="-100" max="100" value="10" /></div>
+            <div class="steer-item"><label><span style="color:var(--green);">DRIFT: SMOOTH &larr;&rarr; HAND-MADE</span><span id="valEvoHm">+10%</span></label><input type="range" class="arp live" id="sldEvoHm" min="-100" max="100" value="10" /></div>
+            <div class="steer-item"><label><span>EVOLVE SPEED</span><span id="valEvoSpd">1.0&times;</span></label><input type="range" class="arp" id="sldEvoSpd" min="2" max="30" value="10" /></div>
+          </div>
+          <div class="ctrl-strip">
+            <span style="font-size:9.5px;font-weight:900;color:var(--amber);">TARGET:</span>
+            <select class="evo-sel" id="selEvoTarget">
+              <option value="orbit" selected>Auto-Orbit G1&rarr;G6</option>
+              <option value="hold">Hold Current Pots</option>
+              <option value="0">Pull &rarr; G1 Chromatic</option>
+              <option value="1">Pull &rarr; G2 Asymmetric</option>
+              <option value="2">Pull &rarr; G3 Nocturne</option>
+              <option value="3">Pull &rarr; G4 Etched</option>
+              <option value="4">Pull &rarr; G5 Luminous Void</option>
+              <option value="5">Pull &rarr; G6 Warm Prism</option>
+            </select>
+            <button class="btn cyan" id="btnAudioSync">&#127925; HYPERTONE SYNC: OFF</button>
+            <input class="sync-url" id="inpHypertoneUrl" value="http://127.0.0.1:8768/api/state" style="width:195px;" title="HYPERTONE STUDIO /api/state endpoint (or ../hypertone/api/state)" />
+            <span id="syncStat" style="font-size:8.8px;color:var(--dim);">Idle</span>
+          </div>
+        </div>
+
+        <div class="module">
+          <div class="mod-head">
+            <span class="mod-title">IV. Post-Historical Morphogenetic Patch Bank</span>
+            <span class="mod-badge">Zero Pre-Baked Images &middot; Zero Geometric Clipart</span>
+          </div>
+          <div class="presets-grid" id="presetsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wood-cheek"></div>
+</div>
+
+<script>
+function bootMetapainterMK4() {
+try {
+  const GRAPH = {"n_images": 156, "K": 6, "graph_modularity_Q": 0.4663, "feature_names": ["fg_sharpness", "fg_mid_texture", "bg_calm_negspace", "bg_clutter_hf", "orient_coherence", "edge_anisotropy_ratio", "fg_bg_dof_db", "seam_mid_continuity", "tonal_dynamic_range", "shadow_mass_frac", "highlight_mass_frac", "chroma_saturation_mean", "chroma_purity", "warm_cool_balance", "micro_grain_jitter", "asym_composition_offset"], "pots": [{"pot_id": "G1", "name": "Chromatic Flux", "subtitle": "Dense Chroma \u00b7 Kinetic", "n_images": 22, "vision_share_pct": 18.2, "top_positive_dims": ["chroma_saturation_mean", "bg_clutter_hf", "fg_sharpness"], "top_negative_dims": ["chroma_purity", "warm_cool_balance"], "centroid_z": [0.723, 0.577, -0.328, 0.962, -0.51, -0.328, -0.787, 0.11, 0.626, 0.681, -0.291, 1.536, -1.538, -0.868, 0.713, -0.743], "exemplars": ["B_V04", "B_V05", "B_V06", "B_V08"]}, {"pot_id": "G2", "name": "Asymmetric Restraint", "subtitle": "Off-Center \u00b7 Pure Tone", "n_images": 32, "vision_share_pct": 68.8, "top_positive_dims": ["asym_composition_offset", "chroma_purity", "orient_coherence"], "top_negative_dims": ["chroma_saturation_mean", "shadow_mass_frac"], "centroid_z": [-0.402, -0.064, -0.152, -0.451, 0.494, 0.298, 0.209, -0.418, -0.334, -0.662, -0.257, -0.892, 0.636, -0.112, -0.415, 1.162], "exemplars": ["B_V03", "B_V14", "B_W02", "B_W23"]}, {"pot_id": "G3", "name": "Nocturne Shadow", "subtitle": "Deep Mass \u00b7 Crisp DoF", "n_images": 26, "vision_share_pct": 30.8, "top_positive_dims": ["shadow_mass_frac", "fg_bg_dof_db", "tonal_dynamic_range"], "top_negative_dims": ["micro_grain_jitter", "bg_clutter_hf"], "centroid_z": [-0.352, 0.672, -0.223, -0.624, -0.11, -0.548, 0.783, 0.214, 0.754, 0.903, -0.045, 0.053, 0.095, -0.097, -0.626, -0.011], "exemplars": ["B_V01", "B_V18", "B_V20", "B_W09"]}, {"pot_id": "G4", "name": "Etched Grain", "subtitle": "Micro-Tooth \u00b7 Sharp Ink", "n_images": 34, "vision_share_pct": 32.4, "top_positive_dims": ["micro_grain_jitter", "fg_sharpness", "bg_clutter_hf"], "top_negative_dims": ["fg_bg_dof_db", "chroma_saturation_mean"], "centroid_z": [1.166, 0.188, -0.067, 1.106, 0.654, 0.347, -0.617, 0.359, 0.474, 0.037, -0.128, -0.232, 0.008, 0.009, 1.189, -0.165], "exemplars": ["B_V02", "B_V07", "B_V12", "B_V17"]}, {"pot_id": "G5", "name": "Luminous Void", "subtitle": "93% Vis \u00b7 Calm Negative", "n_images": 15, "vision_share_pct": 93.3, "top_positive_dims": ["highlight_mass_frac", "fg_bg_dof_db", "bg_calm_negspace"], "top_negative_dims": ["shadow_mass_frac", "chroma_saturation_mean"], "centroid_z": [-0.39, 0.089, 0.939, -0.779, -0.689, 0.709, 1.067, -0.037, -0.381, -0.908, 2.41, -0.877, 0.227, -0.126, -0.804, -0.514], "exemplars": ["B_V10", "B_W20", "B_X16", "B_X22"]}, {"pot_id": "G6", "name": "Warm Prism", "subtitle": "Warm-Cool \u00b7 Facet Glow", "n_images": 27, "vision_share_pct": 11.1, "top_positive_dims": ["warm_cool_balance", "chroma_saturation_mean", "chroma_purity"], "top_negative_dims": ["fg_mid_texture", "tonal_dynamic_range"], "centroid_z": [-1.026, -1.328, 0.225, -0.609, -0.506, -0.389, -0.176, -0.233, -1.225, -0.182, -0.593, 0.534, 0.273, 0.991, -0.537, -0.268], "exemplars": ["B_V11", "B_V16", "B_W01", "B_W05"]}]};
+  const CODEC = {"A": 24, "K": 6, "beta": 0.55, "alpha_floor": 0.35, "tau": 14.0, "human_band": [2.2, 3.694], "global_uni": [0.0204, 0.0575, 0.0673, 0.0615, 0.0639, 0.0109, 0.011, 0.05, 0.1021, 0.1299, 0.0266, 0.0089, 0.0068, 0.0327, 0.0516, 0.069, 0.0172, 0.0056, 0.007, 0.0353, 0.0538, 0.0885, 0.0144, 0.008], "global_bi": [[0.5573, 0.0939, 0.0793, 0.011, 0.0012, 0.0012, 0.0402, 0.0159, 0.0159, 0.0061, 0.0012, 0.0012, 0.0354, 0.0061, 0.0402, 0.011, 0.0012, 0.0012, 0.0256, 0.0159, 0.0354, 0.0012, 0.0012, 0.0012], [0.0358, 0.6064, 0.0022, 0.087, 0.0004, 0.0004, 0.004, 0.0411, 0.0004, 0.0199, 0.0004, 0.0022, 0.0057, 0.0534, 0.011, 0.0393, 0.004, 0.0022, 0.0022, 0.0375, 0.011, 0.0322, 0.0004, 0.0004], [0.0228, 0.0093, 0.5795, 0.0392, 0.0496, 0.0034, 0.0049, 0.0004, 0.0481, 0.0093, 0.0108, 0.0004, 0.0078, 0.0049, 0.0884, 0.0198, 0.0228, 0.0004, 0.0019, 0.0049, 0.0541, 0.0108, 0.0063, 0.0004], [0.0004, 0.0542, 0.0428, 0.6399, 0.0167, 0.0249, 0.002, 0.0102, 0.0004, 0.0526, 0.002, 0.002, 0.002, 0.0118, 0.0086, 0.0542, 0.0004, 0.002, 0.0004, 0.0053, 0.0053, 0.0526, 0.0004, 0.0086], [0.0004, 0.0004, 0.0512, 0.0115, 0.6464, 0.0115, 0.0004, 0.0004, 0.0147, 0.0163, 0.0401, 0.0036, 0.0004, 0.0052, 0.0369, 0.0226, 0.0496, 0.0083, 0.0004, 0.002, 0.0131, 0.0083, 0.0448, 0.0115], [0.0022, 0.0022, 0.0199, 0.1527, 0.0553, 0.4978, 0.0022, 0.0022, 0.0199, 0.0553, 0.0111, 0.0376, 0.0022, 0.0022, 0.0111, 0.0376, 0.0199, 0.0199, 0.0022, 0.0022, 0.0022, 0.0376, 0.0022, 0.0022], [0.0113, 0.0023, 0.0023, 0.0113, 0.0023, 0.0023, 0.3716, 0.0563, 0.1914, 0.0293, 0.0023, 0.0023, 0.0653, 0.0203, 0.0293, 0.0113, 0.0113, 0.0023, 0.0563, 0.0113, 0.0833, 0.0203, 0.0023, 0.0023], [0.0046, 0.0496, 0.0046, 0.0026, 0.0005, 0.0005, 0.0087, 0.3707, 0.0189, 0.1887, 0.0026, 0.0005, 0.0046, 0.0864, 0.0066, 0.0496, 0.0005, 0.0005, 0.0026, 0.0782, 0.0128, 0.1048, 0.0005, 0.0005], [0.0022, 0.0002, 0.033, 0.0012, 0.0082, 0.0002, 0.0122, 0.0181, 0.5673, 0.0827, 0.0429, 0.0052, 0.0052, 0.0032, 0.0598, 0.0142, 0.0112, 0.0002, 0.0082, 0.0042, 0.0906, 0.0231, 0.0062, 0.0002], [0.001, 0.0072, 0.0033, 0.022, 0.0018, 0.0049, 0.0041, 0.0703, 0.0641, 0.5142, 0.0095, 0.0134, 0.0018, 0.0204, 0.0072, 0.0563, 0.0049, 0.0041, 0.0056, 0.0243, 0.0173, 0.1318, 0.0025, 0.008], [0.001, 0.0048, 0.0239, 0.001, 0.0773, 0.001, 0.001, 0.001, 0.1842, 0.0353, 0.3635, 0.0239, 0.0048, 0.0048, 0.0391, 0.0239, 0.0506, 0.001, 0.001, 0.0124, 0.0429, 0.0162, 0.0773, 0.0086], [0.0026, 0.0026, 0.0026, 0.0132, 0.0447, 0.0447, 0.0026, 0.0237, 0.0342, 0.2132, 0.0553, 0.2658, 0.0026, 0.0237, 0.0026, 0.0553, 0.0026, 0.0237, 0.0026, 0.0026, 0.0132, 0.0658, 0.0132, 0.0868], [0.1285, 0.0174, 0.0312, 0.0312, 0.0035, 0.0035, 0.059, 0.0035, 0.059, 0.0451, 0.0174, 0.0035, 0.1007, 0.0035, 0.1424, 0.0729, 0.0174, 0.0035, 0.1007, 0.0174, 0.059, 0.0312, 0.0312, 0.0174], [0.0159, 0.0886, 0.0129, 0.0068, 0.0038, 0.0038, 0.0008, 0.1492, 0.0098, 0.0432, 0.0038, 0.0008, 0.0038, 0.2341, 0.022, 0.1674, 0.0129, 0.0068, 0.0008, 0.125, 0.0189, 0.0614, 0.0068, 0.0008], [0.0217, 0.0178, 0.1219, 0.0101, 0.039, 0.0024, 0.014, 0.0063, 0.1199, 0.0178, 0.0217, 0.0043, 0.014, 0.0082, 0.2953, 0.039, 0.0409, 0.0005, 0.012, 0.0043, 0.1546, 0.0197, 0.012, 0.0024], [0.0062, 0.0455, 0.0178, 0.044, 0.0266, 0.0062, 0.0076, 0.0266, 0.0178, 0.1095, 0.0076, 0.012, 0.0062, 0.063, 0.0338, 0.2828, 0.0106, 0.0193, 0.0004, 0.0426, 0.0178, 0.1779, 0.0091, 0.0091], [0.0014, 0.0071, 0.0753, 0.0071, 0.1832, 0.0128, 0.0014, 0.0014, 0.0639, 0.0185, 0.0866, 0.0071, 0.0014, 0.0241, 0.0866, 0.0526, 0.1207, 0.0128, 0.0014, 0.0014, 0.0753, 0.0753, 0.0753, 0.0071], [0.0041, 0.0533, 0.0041, 0.0041, 0.1352, 0.0369, 0.0041, 0.0205, 0.0041, 0.0205, 0.0041, 0.0041, 0.0205, 0.0697, 0.0205, 0.2008, 0.0205, 0.1352, 0.0041, 0.0205, 0.0041, 0.0861, 0.0533, 0.0697], [0.0574, 0.0304, 0.0169, 0.0034, 0.0034, 0.0034, 0.1115, 0.0034, 0.1385, 0.0439, 0.0034, 0.0034, 0.125, 0.0034, 0.0709, 0.0034, 0.0169, 0.0034, 0.2061, 0.0439, 0.098, 0.0034, 0.0034, 0.0034], [0.0036, 0.0661, 0.0064, 0.0064, 0.0036, 0.0007, 0.0036, 0.1115, 0.0092, 0.103, 0.0007, 0.0007, 0.0007, 0.1229, 0.0064, 0.0916, 0.0036, 0.0036, 0.0036, 0.2308, 0.0121, 0.1854, 0.0092, 0.0149], [0.0116, 0.006, 0.0767, 0.006, 0.0265, 0.0023, 0.0116, 0.0042, 0.1696, 0.0209, 0.0265, 0.0042, 0.0098, 0.006, 0.1547, 0.0414, 0.0153, 0.0005, 0.0116, 0.0153, 0.2979, 0.0562, 0.0228, 0.0023], [0.0025, 0.0195, 0.0059, 0.0421, 0.0116, 0.0025, 0.0014, 0.0523, 0.0308, 0.2039, 0.0071, 0.0082, 0.0003, 0.0308, 0.0093, 0.1236, 0.0082, 0.0093, 0.0059, 0.0738, 0.0342, 0.2955, 0.0105, 0.0105], [0.0017, 0.0017, 0.0285, 0.0017, 0.1896, 0.0151, 0.0084, 0.0151, 0.0554, 0.0352, 0.1225, 0.0017, 0.0017, 0.0017, 0.0956, 0.0419, 0.0822, 0.0084, 0.0017, 0.0151, 0.0688, 0.0419, 0.1628, 0.0017], [0.0029, 0.0147, 0.0029, 0.0265, 0.0382, 0.0382, 0.0029, 0.0147, 0.0029, 0.1088, 0.0029, 0.0853, 0.0029, 0.0029, 0.0029, 0.0971, 0.0265, 0.0618, 0.0029, 0.0382, 0.0147, 0.1794, 0.0147, 0.2147]], "communities": [{"uni": [0.0002, 0.0214, 0.0051, 0.0058, 0.0002, 0.0009, 0.0016, 0.1508, 0.0051, 0.2371, 0.0016, 0.0094, 0.0002, 0.0808, 0.0016, 0.131, 0.003, 0.0037, 0.0009, 0.1063, 0.0037, 0.2244, 0.0009, 0.0044], "bi": [[0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417], [0.0069, 0.2292, 0.0069, 0.0625, 0.0069, 0.0069, 0.0069, 0.1181, 0.0069, 0.1181, 0.0069, 0.0069, 0.0069, 0.0625, 0.0069, 0.0625, 0.0069, 0.0069, 0.0069, 0.1181, 0.0069, 0.1181, 0.0069, 0.0069], [0.0192, 0.0192, 0.4038, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0962, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0962, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192], [0.0192, 0.0962, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0962, 0.0192, 0.0962, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0962, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.25, 0.0192, 0.0192], [0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417], [0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.1786, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357], [0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.1562, 0.1562, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312], [0.0012, 0.0342, 0.0012, 0.0059, 0.0012, 0.0012, 0.0012, 0.4163, 0.0012, 0.2182, 0.0012, 0.0012, 0.0012, 0.0719, 0.0012, 0.0531, 0.0012, 0.0012, 0.0059, 0.0625, 0.0059, 0.1097, 0.0012, 0.0012], [0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.1875, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.1875, 0.0208, 0.0208], [0.0007, 0.0037, 0.0007, 0.0127, 0.0007, 0.0007, 0.0007, 0.1381, 0.0037, 0.4216, 0.0037, 0.0187, 0.0007, 0.0366, 0.0007, 0.1052, 0.0037, 0.0037, 0.0007, 0.0276, 0.0037, 0.2067, 0.0007, 0.0037], [0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.1562, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.1562, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312], [0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0658, 0.0132, 0.3816, 0.0658, 0.1711, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0658, 0.0132, 0.0132], [0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417], [0.0021, 0.0104, 0.0021, 0.0021, 0.0021, 0.0021, 0.0021, 0.1854, 0.0021, 0.0604, 0.0021, 0.0021, 0.0021, 0.3021, 0.0104, 0.2021, 0.0021, 0.0021, 0.0021, 0.1271, 0.0021, 0.0688, 0.0021, 0.0021], [0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.1562, 0.1562, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312], [0.0013, 0.017, 0.0013, 0.0013, 0.0013, 0.0065, 0.0013, 0.0484, 0.0013, 0.1479, 0.0013, 0.0118, 0.0013, 0.1217, 0.0013, 0.2997, 0.0065, 0.0013, 0.0013, 0.0798, 0.0013, 0.2421, 0.0013, 0.0013], [0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.325, 0.025, 0.025, 0.025, 0.025, 0.025, 0.125, 0.025, 0.025], [0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.1136, 0.0227, 0.0227, 0.0227, 0.1136, 0.0227, 0.1136, 0.0227, 0.1136, 0.0227, 0.1136, 0.0227, 0.0227, 0.0227, 0.0227], [0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.1786, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357], [0.0016, 0.0214, 0.0016, 0.0016, 0.0016, 0.0016, 0.0016, 0.1201, 0.0016, 0.074, 0.0016, 0.0016, 0.0016, 0.0872, 0.0016, 0.074, 0.0016, 0.0016, 0.0016, 0.3372, 0.0016, 0.2451, 0.0016, 0.0148], [0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.225, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.225, 0.025, 0.025, 0.025], [0.0008, 0.0132, 0.0039, 0.0039, 0.0008, 0.0008, 0.0008, 0.0631, 0.0039, 0.25, 0.0008, 0.007, 0.0008, 0.035, 0.0008, 0.1129, 0.0039, 0.007, 0.0008, 0.1192, 0.0008, 0.359, 0.0039, 0.007], [0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.1786, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357], [0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.2708, 0.0208, 0.1042]]}, {"uni": [0.0215, 0.0181, 0.1798, 0.0347, 0.0712, 0.0006, 0.0225, 0.0123, 0.1968, 0.0449, 0.0517, 0.0011, 0.0079, 0.0128, 0.1053, 0.0386, 0.0274, 0.0006, 0.0021, 0.0079, 0.0975, 0.0274, 0.0152, 0.0021], "bi": [[0.445, 0.045, 0.225, 0.045, 0.005, 0.005, 0.025, 0.005, 0.005, 0.025, 0.005, 0.005, 0.025, 0.005, 0.025, 0.025, 0.005, 0.005, 0.005, 0.005, 0.045, 0.005, 0.005, 0.005], [0.0536, 0.2202, 0.006, 0.0536, 0.006, 0.006, 0.0298, 0.0298, 0.006, 0.0298, 0.006, 0.006, 0.0774, 0.1012, 0.1012, 0.0536, 0.0298, 0.006, 0.006, 0.0298, 0.1012, 0.0298, 0.006, 0.006], [0.0247, 0.0087, 0.637, 0.0274, 0.0515, 0.0007, 0.0087, 0.0007, 0.0434, 0.0007, 0.014, 0.0007, 0.006, 0.0007, 0.0702, 0.0167, 0.0221, 0.0007, 0.0033, 0.0033, 0.0434, 0.0087, 0.006, 0.0007], [0.0033, 0.0033, 0.1086, 0.4638, 0.0428, 0.0033, 0.0164, 0.0033, 0.0033, 0.0691, 0.0033, 0.0164, 0.0033, 0.0296, 0.0164, 0.1217, 0.0033, 0.0033, 0.0033, 0.0033, 0.0164, 0.0559, 0.0033, 0.0033], [0.0017, 0.0017, 0.135, 0.0083, 0.555, 0.0017, 0.0017, 0.0017, 0.0417, 0.0083, 0.055, 0.0017, 0.0017, 0.0083, 0.0417, 0.0017, 0.055, 0.0017, 0.0017, 0.0017, 0.0217, 0.0083, 0.035, 0.0083], [0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.1786, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357], [0.005, 0.005, 0.005, 0.025, 0.005, 0.005, 0.425, 0.065, 0.265, 0.005, 0.005, 0.005, 0.025, 0.005, 0.045, 0.005, 0.025, 0.005, 0.005, 0.005, 0.025, 0.025, 0.005, 0.005], [0.0086, 0.0776, 0.0431, 0.0086, 0.0086, 0.0086, 0.0776, 0.25, 0.0431, 0.1466, 0.0431, 0.0086, 0.0086, 0.0431, 0.0431, 0.0086, 0.0086, 0.0086, 0.0086, 0.0431, 0.0086, 0.0776, 0.0086, 0.0086], [0.0031, 0.0006, 0.0429, 0.0006, 0.018, 0.0006, 0.018, 0.0155, 0.6051, 0.0379, 0.0379, 0.0006, 0.0056, 0.0081, 0.0653, 0.0106, 0.0106, 0.0006, 0.0006, 0.0031, 0.0877, 0.018, 0.0081, 0.0006], [0.0026, 0.0026, 0.0026, 0.0232, 0.0232, 0.0026, 0.0335, 0.0232, 0.1778, 0.4253, 0.0129, 0.0026, 0.0026, 0.0232, 0.0232, 0.0644, 0.0232, 0.0026, 0.0026, 0.0232, 0.0129, 0.0541, 0.0026, 0.0335], [0.0023, 0.0023, 0.0304, 0.0023, 0.0397, 0.0023, 0.0023, 0.0023, 0.1986, 0.0304, 0.4977, 0.0117, 0.0023, 0.0023, 0.0397, 0.0304, 0.0023, 0.0023, 0.0023, 0.0023, 0.0397, 0.0023, 0.0491, 0.0023], [0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.1562, 0.1562, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312], [0.0119, 0.0595, 0.0595, 0.0119, 0.0119, 0.0119, 0.0595, 0.0119, 0.0595, 0.0119, 0.0119, 0.0119, 0.1548, 0.0119, 0.1548, 0.1071, 0.0119, 0.0119, 0.0595, 0.0119, 0.1071, 0.0119, 0.0119, 0.0119], [0.0391, 0.1953, 0.0391, 0.0078, 0.0078, 0.0078, 0.0078, 0.0703, 0.0391, 0.0391, 0.0391, 0.0078, 0.0078, 0.0703, 0.1016, 0.0703, 0.0391, 0.0078, 0.0078, 0.1016, 0.0391, 0.0391, 0.0078, 0.0078], [0.0101, 0.0282, 0.1273, 0.0056, 0.0282, 0.0011, 0.0236, 0.0056, 0.1363, 0.0056, 0.0101, 0.0011, 0.0056, 0.0101, 0.366, 0.0282, 0.0372, 0.0011, 0.0056, 0.0011, 0.1498, 0.0011, 0.0101, 0.0011], [0.0151, 0.0151, 0.0994, 0.1114, 0.0271, 0.0151, 0.0151, 0.003, 0.0392, 0.0271, 0.0392, 0.003, 0.003, 0.0512, 0.0633, 0.2319, 0.003, 0.0151, 0.003, 0.0151, 0.0633, 0.1235, 0.0151, 0.003], [0.0042, 0.0042, 0.1042, 0.0042, 0.1208, 0.0042, 0.0042, 0.0042, 0.0875, 0.0375, 0.0875, 0.0042, 0.0042, 0.0208, 0.1375, 0.0542, 0.1875, 0.0042, 0.0042, 0.0042, 0.0542, 0.0208, 0.0375, 0.0042], [0.0357, 0.0357, 0.0357, 0.0357, 0.1786, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357], [0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.1389, 0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.1389, 0.0278, 0.0278, 0.0278, 0.1389, 0.0278, 0.0278, 0.0278], [0.0114, 0.0568, 0.0568, 0.0568, 0.0114, 0.0114, 0.0114, 0.0568, 0.0114, 0.0114, 0.0114, 0.0114, 0.0114, 0.1477, 0.0114, 0.1023, 0.0114, 0.0114, 0.0568, 0.0568, 0.0568, 0.1932, 0.0114, 0.0114], [0.011, 0.0159, 0.0793, 0.0061, 0.0207, 0.0012, 0.0012, 0.0012, 0.1768, 0.011, 0.0354, 0.0012, 0.011, 0.0012, 0.1573, 0.0256, 0.0207, 0.0012, 0.0012, 0.0061, 0.3622, 0.0207, 0.0305, 0.0012], [0.0202, 0.0202, 0.0363, 0.1008, 0.004, 0.004, 0.004, 0.0202, 0.1169, 0.1169, 0.0202, 0.004, 0.004, 0.0202, 0.0363, 0.1331, 0.0363, 0.004, 0.004, 0.0363, 0.0847, 0.1492, 0.0202, 0.004], [0.0069, 0.0069, 0.0347, 0.0069, 0.1181, 0.0069, 0.0069, 0.0069, 0.0625, 0.0903, 0.0625, 0.0069, 0.0069, 0.0069, 0.1736, 0.0069, 0.0625, 0.0069, 0.0069, 0.0625, 0.1181, 0.0069, 0.1181, 0.0069], [0.0278, 0.0278, 0.0278, 0.0278, 0.1389, 0.0278, 0.0278, 0.0278, 0.0278, 0.1389, 0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.0278, 0.1389, 0.0278, 0.0278]]}, {"uni": [0.0774, 0.1792, 0.0744, 0.0175, 0.0343, 0.0055, 0.0067, 0.0361, 0.051, 0.066, 0.0157, 0.0175, 0.0109, 0.0415, 0.0493, 0.0798, 0.0133, 0.0115, 0.0109, 0.0379, 0.0564, 0.0738, 0.0169, 0.0163], "bi": [[0.6034, 0.1071, 0.0169, 0.0019, 0.0019, 0.0019, 0.032, 0.0244, 0.0169, 0.0019, 0.0019, 0.0019, 0.0395, 0.0094, 0.0395, 0.0019, 0.0019, 0.0019, 0.032, 0.0244, 0.032, 0.0019, 0.0019, 0.0019], [0.048, 0.681, 0.0042, 0.021, 0.0008, 0.0008, 0.0042, 0.0311, 0.0008, 0.0143, 0.0008, 0.0042, 0.0008, 0.0682, 0.0042, 0.048, 0.0042, 0.0008, 0.0008, 0.0311, 0.0008, 0.0278, 0.0008, 0.0008], [0.0258, 0.0179, 0.502, 0.0179, 0.0337, 0.002, 0.002, 0.002, 0.0496, 0.0258, 0.0099, 0.002, 0.0179, 0.0099, 0.0813, 0.0258, 0.0179, 0.002, 0.002, 0.0179, 0.1052, 0.0258, 0.002, 0.002], [0.0071, 0.0643, 0.0643, 0.2071, 0.0071, 0.0071, 0.0071, 0.0357, 0.0071, 0.1214, 0.0071, 0.0071, 0.0357, 0.0357, 0.0071, 0.0643, 0.0071, 0.0071, 0.0071, 0.0357, 0.0071, 0.15, 0.0071, 0.0929], [0.0042, 0.0042, 0.0542, 0.0042, 0.4042, 0.0042, 0.0042, 0.0042, 0.0042, 0.0375, 0.0208, 0.0208, 0.0042, 0.0042, 0.1208, 0.0375, 0.0542, 0.0208, 0.0042, 0.0042, 0.0042, 0.0542, 0.1042, 0.0208], [0.0167, 0.0167, 0.0167, 0.0167, 0.15, 0.0833, 0.0167, 0.0167, 0.0833, 0.15, 0.0833, 0.0167, 0.0167, 0.0167, 0.0833, 0.0833, 0.0167, 0.0167, 0.0167, 0.0167, 0.0167, 0.0167, 0.0167, 0.0167], [0.0781, 0.0156, 0.0156, 0.0156, 0.0156, 0.0156, 0.1406, 0.0781, 0.0781, 0.0781, 0.0156, 0.0156, 0.0156, 0.1406, 0.0781, 0.0156, 0.0156, 0.0156, 0.0156, 0.0156, 0.0781, 0.0156, 0.0156, 0.0156], [0.0341, 0.1098, 0.0038, 0.0038, 0.0038, 0.0038, 0.0189, 0.2765, 0.0341, 0.0947, 0.0038, 0.0038, 0.0189, 0.0947, 0.0038, 0.0795, 0.0038, 0.0038, 0.0038, 0.0795, 0.0189, 0.0947, 0.0038, 0.0038], [0.0028, 0.0028, 0.1039, 0.0028, 0.0028, 0.0028, 0.0028, 0.059, 0.3287, 0.0702, 0.0478, 0.014, 0.014, 0.0028, 0.0702, 0.0028, 0.014, 0.0028, 0.0253, 0.014, 0.1713, 0.0365, 0.0028, 0.0028], [0.011, 0.0373, 0.0197, 0.011, 0.0022, 0.011, 0.0022, 0.0548, 0.0811, 0.318, 0.011, 0.0197, 0.0022, 0.0197, 0.0285, 0.0636, 0.0022, 0.0022, 0.0197, 0.0724, 0.0373, 0.1425, 0.0022, 0.0285], [0.0078, 0.0391, 0.0703, 0.0078, 0.0391, 0.0078, 0.0078, 0.0078, 0.1016, 0.0391, 0.1328, 0.1016, 0.0391, 0.0391, 0.0078, 0.0391, 0.0391, 0.0078, 0.0078, 0.0078, 0.0391, 0.1016, 0.0391, 0.0703], [0.0071, 0.0071, 0.0071, 0.0071, 0.0643, 0.1214, 0.0071, 0.0357, 0.0071, 0.0643, 0.0643, 0.2643, 0.0071, 0.0643, 0.0071, 0.0643, 0.0071, 0.0643, 0.0071, 0.0071, 0.0357, 0.0643, 0.0071, 0.0071], [0.3021, 0.0104, 0.0104, 0.0521, 0.0104, 0.0104, 0.0104, 0.0104, 0.0521, 0.0104, 0.0521, 0.0104, 0.0104, 0.0104, 0.0938, 0.0521, 0.0521, 0.0104, 0.0104, 0.0104, 0.0521, 0.0521, 0.0521, 0.0521], [0.03, 0.23, 0.03, 0.0167, 0.0033, 0.0167, 0.0033, 0.0167, 0.03, 0.0167, 0.0033, 0.0033, 0.0167, 0.1367, 0.0433, 0.2033, 0.03, 0.0167, 0.0033, 0.0967, 0.0167, 0.0167, 0.0167, 0.0033], [0.0824, 0.0142, 0.1619, 0.0028, 0.071, 0.0028, 0.0028, 0.0142, 0.0597, 0.0369, 0.0256, 0.0256, 0.0256, 0.0028, 0.1278, 0.0256, 0.0483, 0.0028, 0.0256, 0.0028, 0.1619, 0.0483, 0.0142, 0.0142], [0.0091, 0.1612, 0.0018, 0.0236, 0.0091, 0.0018, 0.0163, 0.0236, 0.0091, 0.0598, 0.0018, 0.0308, 0.0163, 0.038, 0.038, 0.2699, 0.0018, 0.038, 0.0018, 0.038, 0.0163, 0.1322, 0.0236, 0.038], [0.0089, 0.0089, 0.0089, 0.0089, 0.0804, 0.0089, 0.0089, 0.0089, 0.0089, 0.0089, 0.0089, 0.0089, 0.0089, 0.0446, 0.1161, 0.0446, 0.0804, 0.0446, 0.0089, 0.0089, 0.1518, 0.1518, 0.1161, 0.0446], [0.0104, 0.0938, 0.0104, 0.0104, 0.0521, 0.0521, 0.0104, 0.0521, 0.0104, 0.0104, 0.0104, 0.0104, 0.0521, 0.0938, 0.0521, 0.1354, 0.0521, 0.0521, 0.0104, 0.0104, 0.0104, 0.0938, 0.0938, 0.0104], [0.1354, 0.0521, 0.0521, 0.0104, 0.0104, 0.0104, 0.0104, 0.0104, 0.0938, 0.0521, 0.0104, 0.0104, 0.0521, 0.0104, 0.0938, 0.0104, 0.0104, 0.0104, 0.1771, 0.0521, 0.0938, 0.0104, 0.0104, 0.0104], [0.0184, 0.1801, 0.0037, 0.0037, 0.0184, 0.0037, 0.0037, 0.0625, 0.0037, 0.1213, 0.0037, 0.0037, 0.0037, 0.1066, 0.0037, 0.1654, 0.0037, 0.0184, 0.0037, 0.1066, 0.0184, 0.0772, 0.0184, 0.0478], [0.0325, 0.0025, 0.1525, 0.0125, 0.0425, 0.0125, 0.0125, 0.0125, 0.1025, 0.0425, 0.0225, 0.0225, 0.0025, 0.0025, 0.1325, 0.0325, 0.0125, 0.0025, 0.0225, 0.0225, 0.2225, 0.0525, 0.0125, 0.0125], [0.0098, 0.041, 0.0176, 0.0488, 0.0254, 0.002, 0.002, 0.0254, 0.0723, 0.0957, 0.0176, 0.0254, 0.002, 0.0645, 0.0098, 0.1348, 0.002, 0.041, 0.0098, 0.0645, 0.0332, 0.1895, 0.0332, 0.0332], [0.0074, 0.0074, 0.0368, 0.0074, 0.1544, 0.0074, 0.0074, 0.0074, 0.0368, 0.0074, 0.1544, 0.0074, 0.0074, 0.0074, 0.125, 0.0956, 0.0368, 0.0368, 0.0074, 0.0074, 0.0956, 0.0368, 0.0956, 0.0074], [0.0076, 0.0379, 0.0076, 0.0076, 0.0379, 0.0076, 0.0076, 0.0379, 0.0076, 0.1288, 0.0076, 0.0076, 0.0076, 0.0076, 0.0076, 0.0985, 0.0682, 0.0379, 0.0076, 0.0985, 0.0076, 0.25, 0.0379, 0.0682]]}, {"uni": [0.0006, 0.0042, 0.0134, 0.0033, 0.0074, 0.0052, 0.0175, 0.0542, 0.1976, 0.2682, 0.0345, 0.012, 0.0088, 0.0217, 0.0519, 0.045, 0.0139, 0.0019, 0.0143, 0.0368, 0.0771, 0.0991, 0.0084, 0.0029], "bi": [[0.0357, 0.0357, 0.1786, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357], [0.0167, 0.15, 0.0167, 0.0833, 0.0167, 0.0167, 0.0167, 0.2167, 0.0167, 0.0833, 0.0167, 0.0167, 0.0167, 0.0167, 0.0167, 0.0833, 0.0167, 0.0167, 0.0167, 0.0833, 0.0167, 0.0167, 0.0167, 0.0167], [0.0357, 0.0071, 0.2929, 0.0071, 0.0357, 0.0071, 0.0071, 0.0071, 0.15, 0.0357, 0.0071, 0.0071, 0.0071, 0.0643, 0.15, 0.0357, 0.0357, 0.0071, 0.0071, 0.0071, 0.0643, 0.0071, 0.0071, 0.0071], [0.0192, 0.0192, 0.0962, 0.25, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0962, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0192, 0.0962, 0.0192, 0.0962], [0.0114, 0.0114, 0.1023, 0.0114, 0.1477, 0.0114, 0.0114, 0.0114, 0.1023, 0.0114, 0.0568, 0.0114, 0.0114, 0.0114, 0.1477, 0.0568, 0.0568, 0.0114, 0.0114, 0.0114, 0.1477, 0.0114, 0.0114, 0.0114], [0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.4265, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0735, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.0147, 0.1912, 0.0147, 0.0147], [0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.2917, 0.0298, 0.1488, 0.0536, 0.006, 0.006, 0.0774, 0.006, 0.006, 0.0298, 0.006, 0.006, 0.0536, 0.0298, 0.1726, 0.0298, 0.006, 0.006], [0.0021, 0.0187, 0.0021, 0.0021, 0.0021, 0.0021, 0.0104, 0.2938, 0.0437, 0.2521, 0.0021, 0.0021, 0.0104, 0.0354, 0.0104, 0.0437, 0.0021, 0.0021, 0.0021, 0.0938, 0.0271, 0.1354, 0.0021, 0.0021], [0.0006, 0.0006, 0.0099, 0.0006, 0.0029, 0.0006, 0.0122, 0.0168, 0.6015, 0.1189, 0.0377, 0.0099, 0.0052, 0.0006, 0.0447, 0.0168, 0.0052, 0.0006, 0.0145, 0.0052, 0.0748, 0.0191, 0.0006, 0.0006], [0.0004, 0.0022, 0.0039, 0.0022, 0.0004, 0.0022, 0.0039, 0.0521, 0.0779, 0.6545, 0.0125, 0.0108, 0.0022, 0.0142, 0.0039, 0.0176, 0.0039, 0.0022, 0.009, 0.0176, 0.0176, 0.0848, 0.0039, 0.0004], [0.0032, 0.0032, 0.0032, 0.0032, 0.0032, 0.0032, 0.0032, 0.0032, 0.237, 0.0162, 0.3929, 0.0292, 0.0032, 0.0032, 0.0812, 0.0162, 0.0422, 0.0032, 0.0032, 0.0292, 0.0682, 0.0032, 0.0422, 0.0032], [0.0078, 0.0078, 0.0078, 0.0078, 0.0078, 0.0078, 0.0078, 0.0078, 0.1016, 0.2578, 0.0078, 0.3516, 0.0078, 0.0078, 0.0078, 0.0703, 0.0078, 0.0078, 0.0078, 0.0078, 0.0078, 0.0391, 0.0078, 0.0391], [0.0104, 0.0104, 0.0104, 0.0104, 0.0104, 0.0104, 0.0938, 0.0104, 0.0938, 0.1354, 0.0104, 0.0104, 0.1354, 0.0104, 0.0938, 0.0938, 0.0104, 0.0104, 0.0521, 0.0104, 0.0521, 0.0521, 0.0521, 0.0104], [0.0048, 0.0048, 0.024, 0.0048, 0.0048, 0.0048, 0.0048, 0.1971, 0.0048, 0.0817, 0.0048, 0.0048, 0.0048, 0.1779, 0.0048, 0.101, 0.024, 0.024, 0.0048, 0.1394, 0.0817, 0.0625, 0.024, 0.0048], [0.0021, 0.0021, 0.036, 0.0021, 0.0106, 0.0021, 0.0191, 0.0021, 0.1716, 0.036, 0.036, 0.0021, 0.0191, 0.0021, 0.2733, 0.053, 0.0614, 0.0021, 0.0191, 0.0191, 0.1547, 0.053, 0.0191, 0.0021], [0.0024, 0.0024, 0.0024, 0.0024, 0.0121, 0.0024, 0.0218, 0.0218, 0.0704, 0.1675, 0.0218, 0.0121, 0.0121, 0.051, 0.0607, 0.1966, 0.0218, 0.0121, 0.0024, 0.0704, 0.0413, 0.1772, 0.0121, 0.0024], [0.0069, 0.0069, 0.0069, 0.0069, 0.0625, 0.0069, 0.0069, 0.0069, 0.0347, 0.0069, 0.1736, 0.0069, 0.0069, 0.0625, 0.1181, 0.0625, 0.1181, 0.0347, 0.0069, 0.0069, 0.0625, 0.0903, 0.0903, 0.0069], [0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.125, 0.025, 0.125, 0.025, 0.025, 0.025, 0.025, 0.025, 0.225, 0.025, 0.025], [0.0069, 0.0069, 0.0069, 0.0069, 0.0069, 0.0069, 0.0903, 0.0069, 0.2014, 0.0625, 0.0069, 0.0069, 0.0903, 0.0069, 0.0903, 0.0069, 0.0069, 0.0069, 0.2014, 0.0347, 0.1181, 0.0069, 0.0069, 0.0069], [0.0029, 0.0147, 0.0029, 0.0029, 0.0029, 0.0029, 0.0147, 0.1206, 0.0382, 0.1676, 0.0029, 0.0029, 0.0029, 0.1206, 0.0265, 0.0618, 0.0147, 0.0029, 0.0029, 0.1912, 0.0265, 0.1559, 0.0147, 0.0029], [0.0014, 0.0014, 0.0246, 0.0014, 0.0072, 0.0014, 0.0303, 0.0072, 0.198, 0.0188, 0.013, 0.0014, 0.0188, 0.013, 0.146, 0.0592, 0.0072, 0.0014, 0.0246, 0.013, 0.2847, 0.1113, 0.013, 0.0014], [0.0011, 0.0102, 0.0011, 0.0102, 0.0102, 0.0057, 0.0057, 0.0781, 0.0328, 0.2455, 0.0102, 0.0057, 0.0011, 0.0147, 0.0147, 0.0735, 0.0147, 0.0011, 0.0192, 0.069, 0.0735, 0.2952, 0.0057, 0.0011], [0.0104, 0.0104, 0.0104, 0.0104, 0.1354, 0.0521, 0.0521, 0.0104, 0.0521, 0.0521, 0.1354, 0.0104, 0.0104, 0.0104, 0.0104, 0.0521, 0.0521, 0.0104, 0.0104, 0.0104, 0.1354, 0.0938, 0.0521, 0.0104], [0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.1875, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.0208, 0.2708]]}, {"uni": [0.0023, 0.0044, 0.08, 0.0158, 0.404, 0.0334, 0.0003, 0.0065, 0.0634, 0.0437, 0.0562, 0.0065, 0.0003, 0.0054, 0.0458, 0.0417, 0.0562, 0.0106, 0.0003, 0.0044, 0.0272, 0.0241, 0.0634, 0.0044], "bi": [[0.1786, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357, 0.0357], [0.025, 0.025, 0.025, 0.225, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.125, 0.025, 0.025, 0.125, 0.025, 0.025, 0.025], [0.0152, 0.003, 0.503, 0.003, 0.0884, 0.003, 0.003, 0.003, 0.0518, 0.003, 0.0152, 0.003, 0.003, 0.003, 0.1616, 0.0152, 0.0396, 0.003, 0.003, 0.003, 0.0396, 0.003, 0.0274, 0.003], [0.0119, 0.0595, 0.0119, 0.1548, 0.1071, 0.0595, 0.0119, 0.0119, 0.0119, 0.0119, 0.0119, 0.0119, 0.0119, 0.0119, 0.1071, 0.25, 0.0119, 0.0119, 0.0119, 0.0119, 0.0119, 0.0595, 0.0119, 0.0119], [0.0006, 0.0006, 0.0161, 0.0006, 0.7403, 0.0135, 0.0006, 0.0006, 0.0032, 0.0161, 0.0393, 0.0032, 0.0006, 0.0032, 0.0161, 0.0238, 0.047, 0.011, 0.0006, 0.0006, 0.0058, 0.0032, 0.0445, 0.0084], [0.0069, 0.0069, 0.0069, 0.0069, 0.0625, 0.6181, 0.0069, 0.0069, 0.0069, 0.0069, 0.0069, 0.0625, 0.0069, 0.0069, 0.0069, 0.0625, 0.0625, 0.0069, 0.0069, 0.0069, 0.0069, 0.0069, 0.0069, 0.0069], [0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417], [0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.1042, 0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.1042, 0.1042, 0.0208, 0.0208], [0.0038, 0.0038, 0.0492, 0.0189, 0.0038, 0.0038, 0.0038, 0.0038, 0.4432, 0.0795, 0.125, 0.0038, 0.0038, 0.0038, 0.0341, 0.0189, 0.0644, 0.0038, 0.0038, 0.0038, 0.0644, 0.0189, 0.0341, 0.0038], [0.0052, 0.0052, 0.0052, 0.0052, 0.0052, 0.0469, 0.0052, 0.0469, 0.1927, 0.2552, 0.0469, 0.026, 0.0052, 0.0052, 0.026, 0.0469, 0.026, 0.0469, 0.0052, 0.0052, 0.0677, 0.0677, 0.026, 0.026], [0.0042, 0.0042, 0.0208, 0.0042, 0.2542, 0.0042, 0.0042, 0.0042, 0.1042, 0.0542, 0.1375, 0.0042, 0.0042, 0.0042, 0.0042, 0.0208, 0.1375, 0.0042, 0.0042, 0.0208, 0.0208, 0.0042, 0.1708, 0.0042], [0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.1042, 0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.1042, 0.0208], [0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417], [0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.1136, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.1136, 0.0227, 0.0227, 0.0227, 0.2045, 0.0227, 0.1136, 0.0227, 0.0227], [0.005, 0.025, 0.185, 0.045, 0.125, 0.005, 0.005, 0.005, 0.065, 0.025, 0.065, 0.005, 0.005, 0.005, 0.245, 0.025, 0.025, 0.005, 0.005, 0.005, 0.085, 0.005, 0.025, 0.005], [0.0054, 0.0054, 0.0489, 0.1141, 0.2446, 0.0054, 0.0054, 0.0272, 0.0054, 0.0707, 0.0054, 0.0054, 0.0054, 0.0489, 0.0272, 0.1359, 0.0489, 0.0707, 0.0054, 0.0054, 0.0054, 0.0707, 0.0272, 0.0054], [0.0042, 0.0208, 0.1208, 0.0042, 0.3542, 0.0375, 0.0042, 0.0042, 0.0708, 0.0042, 0.0708, 0.0208, 0.0042, 0.0042, 0.0042, 0.0042, 0.0542, 0.0042, 0.0042, 0.0042, 0.0542, 0.0542, 0.0875, 0.0042], [0.0156, 0.0781, 0.0156, 0.0156, 0.3906, 0.0156, 0.0156, 0.0156, 0.0156, 0.0156, 0.0156, 0.0156, 0.0156, 0.0156, 0.0156, 0.2031, 0.0156, 0.0156, 0.0156, 0.0156, 0.0156, 0.0156, 0.0156, 0.0156], [0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417, 0.0417], [0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.125, 0.025, 0.025, 0.025, 0.025, 0.025, 0.225, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.125, 0.025], [0.0083, 0.0083, 0.175, 0.0083, 0.175, 0.0083, 0.0083, 0.0083, 0.0083, 0.075, 0.075, 0.0083, 0.0083, 0.0417, 0.075, 0.0417, 0.075, 0.0083, 0.0083, 0.0083, 0.075, 0.0417, 0.0417, 0.0083], [0.0086, 0.0086, 0.0086, 0.0086, 0.1466, 0.0086, 0.0086, 0.0086, 0.0431, 0.1466, 0.0431, 0.0431, 0.0086, 0.0086, 0.0086, 0.0776, 0.0431, 0.0086, 0.0086, 0.0086, 0.0776, 0.181, 0.0776, 0.0086], [0.0037, 0.0037, 0.0336, 0.0037, 0.2127, 0.0037, 0.0037, 0.0336, 0.0485, 0.0187, 0.1231, 0.0037, 0.0037, 0.0037, 0.0634, 0.0187, 0.1231, 0.0037, 0.0037, 0.0037, 0.0037, 0.0336, 0.2425, 0.0037], [0.025, 0.025, 0.025, 0.225, 0.025, 0.025, 0.025, 0.025, 0.025, 0.125, 0.025, 0.025, 0.025, 0.025, 0.025, 0.125, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025]]}, {"uni": [0.0163, 0.1126, 0.0382, 0.2793, 0.0169, 0.0319, 0.0076, 0.0446, 0.0186, 0.0768, 0.0013, 0.0076, 0.0088, 0.0376, 0.0336, 0.089, 0.0036, 0.0099, 0.0094, 0.0226, 0.0255, 0.0861, 0.003, 0.0192], "bi": [[0.3516, 0.1016, 0.0703, 0.0078, 0.0078, 0.0078, 0.1016, 0.0078, 0.0391, 0.0078, 0.0078, 0.0078, 0.0391, 0.0078, 0.0703, 0.0391, 0.0078, 0.0078, 0.0391, 0.0078, 0.0391, 0.0078, 0.0078, 0.0078], [0.0217, 0.6237, 0.0013, 0.1849, 0.0013, 0.0013, 0.0013, 0.0319, 0.0013, 0.0064, 0.0013, 0.0013, 0.0013, 0.0217, 0.0064, 0.0166, 0.0013, 0.0013, 0.0064, 0.0319, 0.0064, 0.0268, 0.0013, 0.0013], [0.0179, 0.0179, 0.4464, 0.2036, 0.0321, 0.0321, 0.0036, 0.0036, 0.0036, 0.0321, 0.0036, 0.0036, 0.0179, 0.0036, 0.075, 0.0179, 0.0179, 0.0036, 0.0036, 0.0036, 0.0321, 0.0179, 0.0036, 0.0036], [0.0005, 0.0603, 0.0314, 0.7098, 0.0108, 0.0294, 0.0005, 0.0088, 0.0005, 0.0438, 0.0026, 0.0005, 0.0005, 0.0088, 0.0046, 0.0335, 0.0005, 0.0026, 0.0005, 0.0046, 0.0046, 0.0376, 0.0005, 0.0026], [0.0074, 0.0074, 0.0368, 0.1838, 0.3015, 0.0662, 0.0074, 0.0074, 0.0074, 0.0368, 0.0074, 0.0074, 0.0074, 0.0368, 0.0368, 0.0662, 0.0368, 0.0074, 0.0074, 0.0368, 0.0074, 0.0074, 0.0074, 0.0662], [0.0041, 0.0041, 0.0369, 0.2828, 0.0369, 0.4303, 0.0041, 0.0041, 0.0205, 0.0533, 0.0041, 0.0205, 0.0041, 0.0041, 0.0041, 0.0205, 0.0041, 0.0205, 0.0041, 0.0041, 0.0041, 0.0205, 0.0041, 0.0041], [0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.2763, 0.0132, 0.0658, 0.0132, 0.0132, 0.0132, 0.1711, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.2237, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132], [0.0031, 0.0781, 0.0156, 0.0031, 0.0031, 0.0031, 0.0031, 0.4156, 0.0031, 0.0781, 0.0031, 0.0031, 0.0031, 0.1906, 0.0031, 0.0406, 0.0031, 0.0031, 0.0031, 0.0906, 0.0031, 0.0406, 0.0031, 0.0031], [0.0338, 0.0068, 0.0068, 0.0068, 0.0068, 0.0068, 0.0068, 0.0068, 0.277, 0.1149, 0.0068, 0.0068, 0.0068, 0.0068, 0.1959, 0.0608, 0.0068, 0.0068, 0.0068, 0.0068, 0.1149, 0.0608, 0.0338, 0.0068], [0.0018, 0.0234, 0.0018, 0.1457, 0.0018, 0.0162, 0.0018, 0.0306, 0.009, 0.3615, 0.0018, 0.0162, 0.009, 0.0162, 0.009, 0.0881, 0.0018, 0.009, 0.0018, 0.0162, 0.0234, 0.196, 0.0018, 0.0162], [0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.0312, 0.1562, 0.1562, 0.0312], [0.0132, 0.0132, 0.0132, 0.0658, 0.0658, 0.0132, 0.0132, 0.0132, 0.0132, 0.0658, 0.0132, 0.1184, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0132, 0.0658, 0.0132, 0.3816], [0.1071, 0.0119, 0.0595, 0.0595, 0.0119, 0.0119, 0.0595, 0.0119, 0.0119, 0.0119, 0.0119, 0.0119, 0.0595, 0.0119, 0.1548, 0.0119, 0.0119, 0.0119, 0.25, 0.0595, 0.0119, 0.0119, 0.0119, 0.0119], [0.0321, 0.075, 0.0036, 0.0179, 0.0179, 0.0036, 0.0036, 0.1893, 0.0036, 0.0179, 0.0036, 0.0036, 0.0036, 0.2893, 0.0036, 0.1179, 0.0036, 0.0036, 0.0036, 0.1036, 0.0036, 0.0893, 0.0036, 0.0036], [0.0357, 0.0198, 0.131, 0.0357, 0.0198, 0.0198, 0.004, 0.0198, 0.0675, 0.004, 0.004, 0.004, 0.0357, 0.0198, 0.2579, 0.0833, 0.0198, 0.004, 0.0198, 0.004, 0.1786, 0.004, 0.004, 0.004], [0.0144, 0.0337, 0.0144, 0.0849, 0.0208, 0.0144, 0.0016, 0.0208, 0.008, 0.1106, 0.0016, 0.008, 0.008, 0.0272, 0.0401, 0.3542, 0.0144, 0.0208, 0.0016, 0.008, 0.008, 0.1747, 0.0016, 0.008], [0.0208, 0.0208, 0.0208, 0.1042, 0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.1042, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.0208, 0.1042, 0.0208, 0.0208, 0.0208, 0.1042, 0.1042, 0.0208, 0.0208], [0.0109, 0.0109, 0.0109, 0.0109, 0.0109, 0.0543, 0.0109, 0.0109, 0.0109, 0.0109, 0.0109, 0.0109, 0.0109, 0.0109, 0.0109, 0.1848, 0.0109, 0.2717, 0.0109, 0.0109, 0.0109, 0.0543, 0.0543, 0.1848], [0.0568, 0.0568, 0.0114, 0.0114, 0.0114, 0.0114, 0.1932, 0.0114, 0.0114, 0.0114, 0.0114, 0.0114, 0.2386, 0.0114, 0.0114, 0.0114, 0.0114, 0.0114, 0.1932, 0.0568, 0.0114, 0.0114, 0.0114, 0.0114], [0.0056, 0.1389, 0.0278, 0.0278, 0.0056, 0.0056, 0.0056, 0.1389, 0.0056, 0.05, 0.0056, 0.0056, 0.0056, 0.2278, 0.0056, 0.0278, 0.0056, 0.0056, 0.0056, 0.1389, 0.0056, 0.1389, 0.0056, 0.0056], [0.025, 0.005, 0.025, 0.025, 0.005, 0.005, 0.005, 0.005, 0.185, 0.005, 0.025, 0.005, 0.005, 0.005, 0.225, 0.065, 0.005, 0.005, 0.005, 0.065, 0.225, 0.025, 0.045, 0.005], [0.0016, 0.0343, 0.0016, 0.1454, 0.0082, 0.0082, 0.0016, 0.0343, 0.0147, 0.152, 0.0016, 0.0016, 0.0016, 0.0278, 0.0147, 0.1977, 0.0016, 0.0082, 0.0016, 0.0147, 0.0212, 0.2827, 0.0016, 0.0212], [0.0227, 0.0227, 0.0227, 0.0227, 0.2045, 0.1136, 0.0227, 0.0227, 0.1136, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.0227, 0.1136, 0.0227, 0.0227], [0.0064, 0.0064, 0.0064, 0.0064, 0.0321, 0.0833, 0.0064, 0.0064, 0.0064, 0.0064, 0.0064, 0.1859, 0.0064, 0.0064, 0.0064, 0.0833, 0.0064, 0.109, 0.0064, 0.0064, 0.0321, 0.0577, 0.0064, 0.3141]]}]};
+  const BENCH = {"n_images": 156, "n_tokens_per_image": 64, "alphabet_size": 24, "raw_uniform_bpt": 4.585, "zlib9_mean_bpt": 6.0385, "local_only_mean_bpt": 3.2023, "global_kn_mean_bpt": 2.957, "hierarchical_6pot_kn_mean_bpt": 2.9569, "compression_ratio_vs_raw": 1.551, "win_rate_vs_zlib9_pct": 100.0, "human_art_p10_bpt": 2.2, "human_art_p50_bpt": 2.954, "human_art_p90_bpt": 3.694};
+  const PRESETS = [{"id": "K1", "name": "Abyssal Coral \u2283 Iridescence", "sub": "G3 Nocturne \u00b7 Coral RD + Fresnel Sheen", "hostW": [0.12, 0.15, 0.92, 0.25, 0.08, 0.2], "nestW": [0.85, 0.1, 0.15, 0.7, 0.05, 0.45], "nestAmt": 0.82, "mode": "pocket", "visR": 0.84, "stock": 0.04, "subPeak": 0.35, "handmade": 0.65, "relax": 0.2, "chem": "coral", "rdF": 0.037, "rdK": 0.06, "seed": 3401}, {"id": "K2", "name": "Alabaster Veil \u2283 Gold Veins", "sub": "G5 Luminous Void \u00b7 Kintsugi Dendrites", "hostW": [0.04, 0.3, 0.08, 0.12, 0.95, 0.18], "nestW": [0.1, 0.2, 0.12, 0.92, 0.1, 0.75], "nestAmt": 0.76, "mode": "pocket", "visR": 0.78, "stock": 0.04, "subPeak": -0.35, "handmade": 0.72, "relax": 0.15, "chem": "veins", "rdF": 0.029, "rdK": 0.057, "seed": 3402}, {"id": "K3", "name": "Molten Silk \u2283 Curl Fluid", "sub": "G6 Warm Prism \u00b7 Domain-Warped Optics", "hostW": [0.28, 0.15, 0.2, 0.1, 0.12, 0.95], "nestW": [0.65, 0.15, 0.15, 0.25, 0.1, 0.92], "nestAmt": 0.86, "mode": "unified", "visR": 0.88, "stock": 0.03, "subPeak": 0.5, "handmade": 0.58, "relax": 0.3, "chem": "silk", "rdF": 0.046, "rdK": 0.063, "seed": 3403}, {"id": "K4", "name": "Obsidian Mycelium", "sub": "G4 Etched Grain \u00b7 Organic Labyrinth", "hostW": [0.06, 0.45, 0.65, 0.92, 0.18, 0.08], "nestW": [0.1, 0.3, 0.45, 0.95, 0.15, 0.2], "nestAmt": 0.9, "mode": "unified", "visR": 0.82, "stock": 0.05, "subPeak": 0.25, "handmade": 0.85, "relax": 0.25, "chem": "coral", "rdF": 0.039, "rdK": 0.058, "seed": 3404}, {"id": "K5", "name": "Glacial Mist \u2283 Cellular Bloom", "sub": "G2 Asymmetric \u00b7 Quiet Subsurface Glow", "hostW": [0.05, 0.92, 0.15, 0.1, 0.68, 0.15], "nestW": [0.35, 0.2, 0.1, 0.45, 0.35, 0.65], "nestAmt": 0.68, "mode": "pocket", "visR": 0.76, "stock": 0.04, "subPeak": -0.45, "handmade": 0.76, "relax": 0.1, "chem": "cells", "rdF": 0.025, "rdK": 0.059, "seed": 3405}, {"id": "K6", "name": "\u23cf Total Stock Collapse", "sub": "Rank-1 Generic Flat Homogeneity", "hostW": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3], "nestW": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05], "nestAmt": 0.02, "mode": "flat", "visR": 0.02, "stock": 0.98, "subPeak": 0.0, "handmade": 0.02, "relax": 1.0, "chem": "coral", "rdF": 0.055, "rdK": 0.062, "seed": 3406}];
+  const SIGMA_CAL = {"control_names": ["visR", "subPeak", "nestAmt", "handmade"], "center": [0.65, 0.0, 0.65, 0.55], "riemannian_gram_4x4": [[0.49547, 0.06892, 0.14917, -0.01278], [0.06892, 1.15188, 0.11819, -0.94263], [0.14917, 0.11819, 1.42235, 0.45101], [-0.01278, -0.94263, 0.45101, 3.93809]], "riemannian_corr_4x4": [[1.0, 0.0912, 0.1777, -0.0091], [0.0912, 1.0, 0.0923, -0.4426], [0.1777, 0.0923, 1.0, 0.1906], [-0.0091, -0.4426, 0.1906, 1.0]], "P_orth_4x4": [[1.47876, -0.04345, -0.09629, 0.00413], [-0.04345, 1.06824, -0.08828, 0.18226], [-0.09629, -0.08828, 0.89208, -0.08413], [0.00413, 0.18226, -0.08413, 0.56092]], "mahalanobis_radius_cap": 2.2, "mean_corner_stress_raw": 2.0902, "mean_corner_stress_proj": 1.3147, "mean_stress_reduction_factor": 1.59, "corner_audit": [{"name": "Mist Subtract + Max Nest + Max Vis", "raw_controls": [1.0, -1.0, 1.0, 0.9], "proj_controls": [0.98, -0.85, 0.95, 0.536], "mahalanobis_stress_raw": 2.542, "mahalanobis_stress_proj": 1.4337, "stress_cut_pct": 43.6}, {"name": "Max 3D Relief + Max Vis + Max HM", "raw_controls": [1.0, 1.0, 1.0, 1.0], "proj_controls": [0.98, 0.85, 0.802, 0.95], "mahalanobis_stress_raw": 1.6415, "mahalanobis_stress_proj": 1.5175, "stress_cut_pct": 7.6}, {"name": "Low Vis + Max Relief + Max Nest", "raw_controls": [0.05, 1.0, 1.0, 0.1], "proj_controls": [0.05, 0.85, 0.95, 0.448], "mahalanobis_stress_raw": 2.9387, "mahalanobis_stress_proj": 1.7665, "stress_cut_pct": 39.9}, {"name": "Max Subtract + Zero Nest + Max HM", "raw_controls": [0.9, -1.0, 0.0, 1.0], "proj_controls": [0.98, -0.85, 0.1, 0.676], "mahalanobis_stress_raw": 3.2336, "mahalanobis_stress_proj": 1.7691, "stress_cut_pct": 45.3}, {"name": "Balanced Atelier Sweet Spot", "raw_controls": [0.8, 0.2, 0.75, 0.65], "proj_controls": [0.854, 0.217, 0.699, 0.635], "mahalanobis_stress_raw": 0.0951, "mahalanobis_stress_proj": 0.0865, "stress_cut_pct": 9.0}]};
+  const ATTRIB = {"n_evaluated": 30, "single_artwork_mean_abs_delta_bits": 0.2997, "single_artwork_max_abs_delta_bits": 2.4958, "single_artwork_p95_abs_delta_bits": 2.3854, "single_artwork_max_share_of_total_pct": 1.319, "community_mean_delta_bits": 2.835, "community_p90_delta_bits": 7.52, "novelty_gate_real_artwork_mean_delta_bpt": 0.0267, "novelty_gate_real_artwork_pass_rate_pct": 36.7, "novelty_gate_generic_sample_mean_delta_bpt": 0.1971, "novelty_gate_generic_sample_pass_rate_pct": 0.0};
+  const HIER = {"mdl_optimal_K": 3, "mdl_optimal_bpt": 2.94751, "nested_3_to_6_bpt": 2.95123};
+  const CHEMS = {
+    coral: { f: 0.037, k: 0.060 },
+    veins: { f: 0.029, k: 0.057 },
+    cells: { f: 0.025, k: 0.059 },
+    silk:  { f: 0.046, k: 0.063 },
+  };
+
+  const BASE_PAL = {
+    deeps: [[18,22,42],[24,38,46],[8,12,22],[16,15,14],[172,164,148],[36,14,22]],
+    mids:  [[52,86,132],[116,154,162],[20,48,72],[72,68,62],[226,218,202],[186,78,42]],
+    his:   [[244,210,146],[236,244,242],[124,218,224],[232,224,206],[252,248,238],[252,218,144]],
+    veins: [[238,92,62],[66,158,166],[48,214,198],[218,174,84],[188,144,62],[248,194,82]],
+  };
+
+  const state = {
+    engine: "webgl",
+    hostW: [...PRESETS[0].hostW],
+    nestW: [...PRESETS[0].nestW],
+    userNodes: [], // { pot_id, name, subtitle, vision_share_pct, palette, uni, bi, mdl_novelty, hostW, nestW }
+    nestAmt: PRESETS[0].nestAmt,
+    mode: PRESETS[0].mode,
+    chem: "coral",
+    rdF: PRESETS[0].rdF,
+    rdK: PRESETS[0].rdK,
+    visR: PRESETS[0].visR,
+    stock: PRESETS[0].stock,
+    subPeak: PRESETS[0].subPeak,
+    handmade: PRESETS[0].handmade,
+    relax: PRESETS[0].relax,
+    seed: PRESETS[0].seed,
+    // 8 Visual Counterpoint Operators
+    invert: false,
+    symMode: 0, // 0=asym, 1=mirror, 2=counter-balance diagonal
+    scaleMul: 1.0,
+    qaMode: false,
+    hueRot: 0.0,
+    lockHost: false,
+    hostTime: 0.0,
+    activePreset: 0,
+    prevNonStock: null,
+    totalStockOn: false,
+    evolving: true,
+    time: 0,
+    evoTick: 0,
+    evoVis: 0.20,
+    evoSub: 0.10,
+    evoHm: 0.10,
+    evoSpeed: 1.0,
+    evoTarget: "orbit",
+    brushDown: false,
+    brushX: -1,
+    brushY: -1,
+    neuralBusy: false,
+    neuralDirty: false,
+    studioOnline: false,
+    apiBase: "./api",
+    lastNeuralEvoMs: 0,
+    neuralDebounce: null,
+    uploadMode: "node",
+    audioSyncOn: false,
+    audioSyncTimer: null,
+  };
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const normW = arr => {
+    const s = arr.reduce((a, b) => a + Math.max(0, b), 0);
+    return s > 1e-8 ? arr.map(v => Math.max(0, v) / s) : arr.map(() => 1 / Math.max(1, arr.length));
+  };
+  function mulberry32(a) {
+    return function() {
+      let t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // =========================================================================
+  // REAL EMPIRICAL RIEMANNIAN SIGMA^-1 ORTHOGONAL CONTROL PROJECTION
+  // =========================================================================
+  function projectControlsJS() {
+    const uRaw = [state.visR, state.subPeak, state.nestAmt, state.handmade];
+    const c = SIGMA_CAL.center;
+    const P = SIGMA_CAL.P_orth_4x4;
+    const G = SIGMA_CAL.riemannian_gram_4x4;
+    const du = [0,1,2,3].map(i => uRaw[i] - c[i]);
+    const quad = v => {
+      let s = 0;
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) s += v[i] * G[i][j] * v[j];
+      return Math.max(0, s);
+    };
+    const stressRaw = quad(du);
+    let duOrth = [0,1,2,3].map(i => P[i][0]*du[0] + P[i][1]*du[1] + P[i][2]*du[2] + P[i][3]*du[3]);
+    const sOrth = quad(duOrth);
+    const cap2 = Math.pow(SIGMA_CAL.mahalanobis_radius_cap || 2.2, 2);
+    if (sOrth > cap2) {
+      const sc = Math.sqrt(cap2 / sOrth);
+      duOrth = duOrth.map(v => v * sc);
+    }
+    const lo = [0.05, -0.85, 0.08, 0.04], hi = [0.98, 0.85, 0.96, 0.96];
+    const uLock = [0,1,2,3].map(i => clamp(c[i] + duOrth[i], lo[i], hi[i]));
+    const rlx = clamp(state.relax, 0, 1);
+    const uEff = [0,1,2,3].map(i => (1 - rlx) * uLock[i] + rlx * uRaw[i]);
+    const duEff = [0,1,2,3].map(i => uEff[i] - c[i]);
+    const stressEff = quad(duEff);
+    const cutPct = stressRaw > 1e-6 ? Math.max(0, 100 * (1 - stressEff / stressRaw)) : 0;
+    return { visR: uEff[0], subPeak: uEff[1], nestAmt: uEff[2], handmade: uEff[3], stressRaw, stressEff, cutPct };
+  }
+
+  function decodeDualCodec(visR, stock, seed) {
+    const A = CODEC.A, beta = CODEC.beta, aFloor = CODEC.alpha_floor, tau = CODEC.tau;
+    const rng = mulberry32(seed | 0);
+    const rawW = [...state.hostW, ...state.userNodes.map(u => u.hostW)];
+    const w = normW(rawW);
+    const pkU = new Float64Array(A);
+    const pkB = Array.from({length: A}, () => new Float64Array(A));
+    for (let k = 0; k < w.length; k++) {
+      if (w[k] <= 1e-6) continue;
+      const src = k < 6 ? CODEC.communities[k] : state.userNodes[k - 6];
+      if (!src || !src.uni) continue;
+      const cu = src.uni, cb = src.bi;
+      for (let i = 0; i < A; i++) { pkU[i] += w[k] * cu[i]; for (let j = 0; j < A; j++) pkB[i][j] += w[k] * cb[i][j]; }
+    }
+    const temp = Math.max(0.16, 0.36 + 0.34 * visR - 0.30 * stock);
+    const locU = new Float64Array(A).fill(0.35);
+    const locB = Array.from({length: A}, () => new Float64Array(A).fill(0.35));
+    const seq = []; let ll = Math.log2(w.length); const feats = [];
+    for (let t = 0; t < 64; t++) {
+      const wa = aFloor + (1 - aFloor) * Math.exp(-t / tau);
+      const pTrue = new Float64Array(A);
+      let sLocU = 0; for (let i = 0; i < A; i++) sLocU += locU[i];
+      let sLocB = 0; const prev = t > 0 ? seq[t - 1] : 0;
+      if (t > 0) for (let i = 0; i < A; i++) sLocB += locB[prev][i];
+      let pSum = 0;
+      for (let i = 0; i < A; i++) {
+        let pg, pk, pl;
+        if (t === 0) { pg = CODEC.global_uni[i]; pk = pkU[i]; pl = locU[i] / sLocU; }
+        else {
+          pg = 0.72 * CODEC.global_bi[prev][i] + 0.28 * CODEC.global_uni[i];
+          pk = 0.72 * pkB[prev][i] + 0.28 * pkU[i];
+          pl = 0.65 * (locB[prev][i] / sLocB) + 0.35 * (locU[i] / sLocU);
+        }
+        const v = Math.max(1e-9, wa * (beta * pk + (1 - beta) * pg) + (1 - wa) * pl);
+        pTrue[i] = v; pSum += v;
+      }
+      for (let i = 0; i < A; i++) pTrue[i] /= pSum;
+      let maxL = -1e9; const lgs = new Float64Array(A);
+      for (let i = 0; i < A; i++) { lgs[i] = Math.log(pTrue[i]) / temp; if (lgs[i] > maxL) maxL = lgs[i]; }
+      let eSum = 0; const ps = new Float64Array(A);
+      for (let i = 0; i < A; i++) { ps[i] = Math.exp(lgs[i] - maxL); eSum += ps[i]; }
+      let tok = 0;
+      if (stock > 0.88) {
+        let best = -1; for (let i = 0; i < A; i++) if (ps[i] > best) { best = ps[i]; tok = i; }
+      } else {
+        let u = rng() * eSum, acc = 0;
+        for (let i = 0; i < A; i++) { acc += ps[i]; if (acc >= u) { tok = i; break; } }
+      }
+      seq.push(tok); ll += -Math.log2(Math.max(1e-9, pTrue[tok]));
+      locU[tok] += 1; if (t > 0) locB[prev][tok] += 1;
+      const ob = Math.floor(tok / 6), tb = Math.floor((tok % 6) / 2), cb2 = tok % 2;
+      feats.push([ob === 0 ? 1 : 0, ob === 1 ? 1 : 0, ob === 2 ? 1 : 0, ob === 3 ? 1 : 0, tb / 2, cb2]);
+    }
+    const D = 6, mean = new Float64Array(D);
+    for (const f of feats) for (let d = 0; d < D; d++) mean[d] += f[d] / 64;
+    const cov = Array.from({length: D}, () => new Float64Array(D));
+    for (const f of feats) for (let a = 0; a < D; a++) for (let b = 0; b < D; b++) cov[a][b] += (f[a] - mean[a]) * (f[b] - mean[b]) / 63;
+    let tr = 0, fr = 0;
+    for (let a = 0; a < D; a++) { tr += cov[a][a]; for (let b = 0; b < D; b++) fr += cov[a][b] * cov[a][b]; }
+    const dEff = fr < 1e-10 ? 1.0 : Math.min(6.0, Math.max(1.0, (tr * tr) / fr));
+    return { bpt: ll / 64, dEff };
+  }
+
+  // =========================================================================
+  // PURE-CLIENT CANVAS IMAGE INGESTION + MDL NOVELTY GATE (OFFLINE FALLBACK!)
+  // =========================================================================
+  function scoreTokensJS(seq, pkU, pkB, hdrBits) {
+    const A = 24, locU = new Float64Array(A).fill(0.35);
+    const locB = Array.from({length: A}, () => new Float64Array(A).fill(0.35));
+    let ll = hdrBits;
+    for (let t = 0; t < seq.length; t++) {
+      const tok = seq[t], wa = 0.35 + 0.65 * Math.exp(-t / 14.0);
+      let sU = 0; for (let i = 0; i < A; i++) sU += locU[i];
+      let pMix = 1e-9;
+      if (t === 0) {
+        pMix = wa * (0.55 * pkU[tok] + 0.45 * CODEC.global_uni[tok]) + (1 - wa) * (locU[tok] / sU);
+      } else {
+        const prev = seq[t - 1];
+        let sB = 0; for (let i = 0; i < A; i++) sB += locB[prev][i];
+        const pg = 0.72 * CODEC.global_bi[prev][tok] + 0.28 * CODEC.global_uni[tok];
+        const pk = 0.72 * pkB[prev][tok] + 0.28 * pkU[tok];
+        const pl = 0.65 * (locB[prev][tok] / sB) + 0.35 * (locU[tok] / sU);
+        pMix = wa * (0.55 * pk + 0.45 * pg) + (1 - wa) * pl;
+      }
+      ll += -Math.log2(Math.max(1e-9, pMix));
+      locU[tok] += 1; if (t > 0) locB[seq[t - 1]][tok] += 1;
+    }
+    return ll / Math.max(1, seq.length);
+  }
+
+  function fitUniBiJS(seqs) {
+    const A = 24, uni = new Float64Array(A).fill(0.25);
+    const bi = Array.from({length: A}, () => new Float64Array(A).fill(0.25));
+    for (const s of seqs) for (let t = 0; t < s.length; t++) {
+      uni[s[t]] += 1; if (t > 0) bi[s[t - 1]][s[t]] += 1;
+    }
+    let su = 0; for (let i = 0; i < A; i++) su += uni[i];
+    const pU = Array.from(uni, v => v / su);
+    const pB = bi.map(row => { let sr = 0; for (let j = 0; j < A; j++) sr += row[j]; return Array.from(row, v => v / sr); });
+    return { uni: pU, bi: pB };
+  }
+
+  function ingestImageClientFallback(imgEl, filename, mode) {
+    const S = 96;
+    const c = document.createElement("canvas"); c.width = S; c.height = S;
+    const ctx = c.getContext("2d"); ctx.drawImage(imgEl, 0, 0, S, S);
+    const d = ctx.getImageData(0, 0, S, S).data;
+    const lum = new Float32Array(S * S), sat = new Float32Array(S * S);
+    const pix = [];
+    for (let i = 0; i < S * S; i++) {
+      const r = d[i*4]/255, g = d[i*4+1]/255, b = d[i*4+2]/255;
+      const l = 0.299*r + 0.587*g + 0.114*b;
+      const mx = Math.max(r,g,b), mn = Math.min(r,g,b);
+      lum[i] = l; sat[i] = (mx - mn) / (mx + 1e-5);
+      pix.push([d[i*4], d[i*4+1], d[i*4+2], l, sat[i]]);
+    }
+    const avgOf = arr => arr.length ? [0,1,2].map(k => Math.round(arr.reduce((a,p) => a + p[k], 0) / arr.length)) : [128,128,128];
+    const byL = [...pix].sort((a,b) => a[3] - b[3]);
+    const byS = [...pix].sort((a,b) => b[4] - a[4]);
+    const palette = {
+      deep: avgOf(byL.slice(0, Math.floor(byL.length * 0.18))),
+      mid:  avgOf(byL.slice(Math.floor(byL.length * 0.35), Math.floor(byL.length * 0.65))),
+      hi:   avgOf(byL.slice(Math.floor(byL.length * 0.84))),
+      vein: avgOf(byS.slice(0, Math.floor(byS.length * 0.16))),
+    };
+    const toks = []; const ps = S / 8;
+    for (let r = 0; r < 8; r++) {
+      for (let ci = 0; ci < 8; ci++) {
+        const col = (r % 2 === 0) ? ci : (7 - ci);
+        let gSum = 0, jxx = 0, jyy = 0, jxy = 0, lSum = 0, sSum = 0, n = 0;
+        for (let y = r*ps + 1; y < (r+1)*ps - 1; y++) for (let x = col*ps + 1; x < (col+1)*ps - 1; x++) {
+          const gx = 0.5 * (lum[y*S + x + 1] - lum[y*S + x - 1]);
+          const gy = 0.5 * (lum[(y+1)*S + x] - lum[(y-1)*S + x]);
+          gSum += Math.hypot(gx, gy); jxx += gx*gx; jyy += gy*gy; jxy += gx*gy;
+          lSum += lum[y*S + x]; sSum += sat[y*S + x]; n++;
+        }
+        const gm = gSum / Math.max(1, n);
+        let ob = 0;
+        if (gm >= 0.025) {
+          const ang = (0.5 * Math.atan2(2*jxy, jxx - jyy) + Math.PI) % Math.PI;
+          ob = (ang < Math.PI/6 || ang >= 5*Math.PI/6) ? 2 : (Math.abs(ang - Math.PI/2) < Math.PI/6 ? 1 : 3);
+        }
+        const lm = lSum / Math.max(1, n), sm = sSum / Math.max(1, n);
+        const tb = lm < 0.33 ? 0 : (lm < 0.67 ? 1 : 2);
+        const cb = sm >= 0.22 ? 1 : 0;
+        toks.push(ob * 6 + tb * 2 + cb);
+      }
+    }
+    const s1 = toks.slice(0, 32), s2 = toks.slice(32);
+    const KNow = 6 + state.userNodes.length;
+    let bestK = 0, bestBpt = 1e9;
+    for (let k = 0; k < 6; k++) {
+      const b = scoreTokensJS(s2, CODEC.communities[k].uni, CODEC.communities[k].bi, 0.5 * Math.log2(KNow));
+      if (b < bestBpt) { bestBpt = b; bestK = k; }
+    }
+    const fit1 = fitUniBiJS([s1]);
+    const newBpt = scoreTokensJS(s2, fit1.uni, fit1.bi, 0.5 * Math.log2(KNow + 1));
+    const deltaMdl = newBpt - bestBpt;
+    const fitFull = fitUniBiJS([toks]);
+    const cleanName = (filename || "artwork").replace(/\.[^.]+$/, "").slice(0, 16);
+    if (mode === "merge" && state.userNodes.length > 0) {
+      const tgt = state.userNodes[state.userNodes.length - 1];
+      tgt.n_images = (tgt.n_images || 1) + 1;
+      tgt._seqs.push(toks);
+      const fm = fitUniBiJS(tgt._seqs);
+      tgt.uni = fm.uni; tgt.bi = fm.bi;
+      for (const k of ["deep","mid","hi","vein"]) {
+        tgt.palette[k] = [0,1,2].map(i => Math.round((tgt.palette[k][i]*(tgt.n_images-1) + palette[k][i]) / tgt.n_images));
+      }
+      tgt.subtitle = `Pool (${tgt.n_images} works) · Δ${deltaMdl >= 0 ? '+' : ''}${deltaMdl.toFixed(2)}b`;
+      return { node: tgt, deltaMdl, nearest: `G${bestK+1}`, passed: deltaMdl < 0 };
+    }
+    const uid = `U${state.userNodes.length + 1}`;
+    const node = {
+      pot_id: uid, name: cleanName || uid,
+      subtitle: `${deltaMdl < 0 ? 'NEW MDL' : 'NEAR G'+(bestK+1)} · Δ${deltaMdl >= 0 ? '+' : ''}${deltaMdl.toFixed(2)}b`,
+      n_images: 1, vision_share_pct: 74.0, palette, uni: fitFull.uni, bi: fitFull.bi, _seqs: [toks],
+      hostW: 0.72, nestW: 0.65,
+      mdl_novelty: { delta_mdl_bpt: deltaMdl, passed_mdl_gate: deltaMdl < 0, nearest_community: `G${bestK+1}` },
+    };
+    state.userNodes.push(node);
+    return { node, deltaMdl, nearest: `G${bestK+1}`, passed: deltaMdl < 0 };
+  }
+
+  // =========================================================================
+  // REAL-TIME WEBGL2 PING-PONG GRAY-SCOTT MORPHOGENESIS + 8 COUNTERPOINT OPS
+  // =========================================================================
+  const canvas = document.getElementById("glCanvas");
+  const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true, antialias: false }) || canvas.getContext("webgl", { preserveDrawingBuffer: true });
+  if (!gl) throw new Error("WebGL not supported");
+
+  const VS = `
+    attribute vec2 aPos;
+    varying vec2 vUv;
+    void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }
+  `;
+
+  const FS_RD = `
+    precision highp float;
+    varying vec2 vUv;
+    uniform sampler2D uState;
+    uniform vec2 uTexel;
+    uniform float uF;
+    uniform float uK;
+    uniform float uTime;
+    uniform float uSeed;
+    uniform float uVisR;
+    uniform vec3 uBrush;
+
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float vnoise(vec2 p) {
+      vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+                 mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+    }
+    float fbm(vec2 p) {
+      float v = 0.0, a = 0.5; mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+      for (int i = 0; i < 4; i++) { v += a * vnoise(p); p = rot * p * 2.04 + vec2(1.7, 9.2); a *= 0.5; }
+      return v;
+    }
+
+    void main() {
+      vec2 st = texture2D(uState, vUv).rg;
+      float u = st.r, v = st.g;
+      vec2 lap = -st;
+      lap += 0.20 * texture2D(uState, vUv + vec2( uTexel.x, 0.0)).rg;
+      lap += 0.20 * texture2D(uState, vUv + vec2(-uTexel.x, 0.0)).rg;
+      lap += 0.20 * texture2D(uState, vUv + vec2(0.0,  uTexel.y)).rg;
+      lap += 0.20 * texture2D(uState, vUv + vec2(0.0, -uTexel.y)).rg;
+      lap += 0.05 * texture2D(uState, vUv + vec2( uTexel.x,  uTexel.y)).rg;
+      lap += 0.05 * texture2D(uState, vUv + vec2(-uTexel.x,  uTexel.y)).rg;
+      lap += 0.05 * texture2D(uState, vUv + vec2( uTexel.x, -uTexel.y)).rg;
+      lap += 0.05 * texture2D(uState, vUv + vec2(-uTexel.x, -uTexel.y)).rg;
+
+      float hC = fbm(vUv * 3.0 + vec2(uSeed * 0.13, uTime * 0.03));
+      float hX = fbm((vUv + vec2(uTexel.x * 4.0, 0.0)) * 3.0 + vec2(uSeed * 0.13, uTime * 0.03));
+      float hY = fbm((vUv + vec2(0.0, uTexel.y * 4.0)) * 3.0 + vec2(uSeed * 0.13, uTime * 0.03));
+      vec2 curl = vec2(-(hY - hC), (hX - hC));
+      vec2 stAdv = texture2D(uState, vUv - curl * 0.35).rg;
+      u = mix(u, stAdv.r, 0.18); v = mix(v, stAdv.g, 0.18);
+
+      float fLoc = uF + 0.008 * (hC - 0.5);
+      float kLoc = uK - 0.004 * (hC - 0.5);
+      float uvv = u * v * v;
+      u = clamp(u + 0.20 * lap.r - uvv + fLoc * (1.0 - u), 0.0, 1.0);
+      v = clamp(v + 0.10 * lap.g + uvv - (fLoc + kLoc) * v, 0.0, 1.0);
+
+      if (uBrush.z > 0.5) {
+        float d = length(vUv - uBrush.xy);
+        if (d < 0.045) {
+          float m = smoothstep(0.045, 0.005, d);
+          u = mix(u, 0.48, m); v = mix(v, 0.36, m);
+        }
+      }
+      gl_FragColor = vec4(u, v, 0.0, 1.0);
+    }
+  `;
+
+  const FS_RENDER = `
+    precision highp float;
+    varying vec2 vUv;
+    uniform sampler2D uState;
+    uniform vec2 uTexel;
+    uniform float uTime;
+    uniform float uHostTime;
+    uniform float uSeed;
+    uniform float uVisR;
+    uniform float uStock;
+    uniform float uSubPeak;
+    uniform float uHandmade;
+    uniform float uNestAmt;
+    uniform float uMode;
+    uniform float uInvert;
+    uniform float uSymMode;
+    uniform float uScaleMul;
+    uniform float uQAMode;
+    uniform float uHueRot;
+    uniform vec2 uFocal;
+    uniform vec3 uColDeep;
+    uniform vec3 uColMid;
+    uniform vec3 uColHi;
+    uniform vec3 uColVein;
+
+    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float vnoise(vec2 p) {
+      vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+                 mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+    }
+    float fbm(vec2 p) {
+      float v = 0.0, a = 0.54; mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+      for (int i = 0; i < 3; i++) { v += a * vnoise(p); p = rot * p * 1.95 + vec2(1.7, 9.2); a *= 0.48; }
+      return v;
+    }
+    vec3 hueRotateYIQ(vec3 c, float deg) {
+      float rad = deg * 0.0174532925;
+      float cs = cos(rad), sn = sin(rad);
+      float y = dot(c, vec3(0.299, 0.587, 0.114));
+      float i = dot(c, vec3(0.596, -0.274, -0.322));
+      float q = dot(c, vec3(0.211, -0.523, 0.312));
+      float i2 = i * cs - q * sn;
+      float q2 = i * sn + q * cs;
+      return clamp(vec3(y + 0.956*i2 + 0.621*q2, y - 0.272*i2 - 0.647*q2, y - 1.106*i2 + 1.703*q2), 0.0, 1.0);
+    }
+
+    vec4 hostFieldFlow(vec2 uv) {
+      vec2 p = (uv - 0.5) * (2.4 + 0.7 * uVisR) * uScaleMul + vec2(uSeed * 0.13, uSeed * 0.07);
+      vec2 q = vec2(fbm(p + vec2(0.0, uHostTime * 0.05)), fbm(p + vec2(3.7, -uHostTime * 0.04)));
+      float w1 = 0.95 + 1.05 * uVisR;
+      vec2 r = vec2(fbm(p + w1 * q + vec2(1.7, 5.2)), fbm(p - w1 * q.yx + vec2(6.3, 2.1)));
+      float hFlow = fbm(p + 1.15 * r);
+      float fineFlow = fbm(p * 2.3 + 1.65 * r + vec2(2.1, 4.7));
+      return vec4(hFlow, fineFlow, r.x, r.y);
+    }
+
+    void main() {
+      if (uStock > 0.85) {
+        vec2 g = abs(fract(vUv * 6.0) - 0.5);
+        float line = smoothstep(0.47, 0.49, max(g.x, g.y));
+        gl_FragColor = vec4(mix(vec3(0.85, 0.835, 0.805), vec3(0.66, 0.645, 0.615), line), 1.0);
+        return;
+      }
+
+      vec2 uv = vUv;
+      if (uSymMode > 0.5 && uSymMode < 1.5) {
+        uv.x = abs(uv.x - 0.5) * 2.0;
+      } else if (uSymMode > 1.5) {
+        if (uv.x + uv.y > 1.0) uv = vec2(1.0 - uv.y, 1.0 - uv.x);
+      }
+
+      vec4 hf0 = hostFieldFlow(uv);
+      float hFlow = clamp(hf0.x * 1.15 - 0.05, 0.0, 1.0);
+      float fineFlow = clamp(hf0.y * 1.15 - 0.05, 0.0, 1.0);
+      vec2 rWarp = hf0.zw - 0.5;
+      float distF = length((uv - uFocal) * vec2(1.10, 1.30));
+      float focal = exp(-distF * distF * 2.4);
+      float horizon = clamp(0.65 * focal + 0.35 * (1.0 - uv.y), 0.0, 1.0);
+      float hRaw = clamp(0.58 * hFlow + 0.18 * fineFlow + 0.24 * horizon, 0.0, 1.0);
+      float h0 = hRaw * hRaw * (3.0 - 2.0 * hRaw);
+
+      float hx = clamp(0.76 * hostFieldFlow(uv + vec2(uTexel.x * 3.0, 0.0)).x + 0.24 * horizon, 0.0, 1.0);
+      float hy = clamp(0.76 * hostFieldFlow(uv + vec2(0.0, uTexel.y * 3.0)).x + 0.24 * horizon, 0.0, 1.0);
+      float gHost = length(vec2(hx - h0, hy - h0)) / (uTexel.x * 3.0);
+
+      float pockMask = (uMode > 0.5 && uMode < 1.5) ? clamp(1.08 - gHost * 0.62, 0.08, 1.0) : (uMode < 0.5 ? 0.55 : 1.0);
+      if (uQAMode > 0.5) {
+        float qaGate = 1.0 / (1.0 + exp(-9.0 * (vUv.x * 0.82 + vUv.y * 0.18 - 0.50)));
+        pockMask = clamp(pockMask * (0.14 + 1.15 * qaGate), 0.04, 1.0);
+      }
+
+      vec2 rdUv = uv + 0.095 * rWarp;
+      float v0 = clamp(texture2D(uState, rdUv).g * 2.8, 0.0, 1.0);
+      float vx = clamp(texture2D(uState, rdUv + vec2(uTexel.x * 1.5, 0.0)).g * 2.8, 0.0, 1.0);
+      float vy = clamp(texture2D(uState, rdUv + vec2(0.0, uTexel.y * 1.5)).g * 2.8, 0.0, 1.0);
+      float vGrad = length(vec2(vx - v0, vy - v0)) * 6.5;
+      float vFiligree = clamp(vGrad + 0.42 * pow(v0, 1.6), 0.0, 1.0);
+
+      float nestH = 0.20 * uNestAmt * pockMask;
+      float dHx = (hx - h0) + nestH * (vx - v0);
+      float dHy = (hy - h0) + nestH * (vy - v0);
+      float bump = 7.5 + 7.0 * max(0.0, uSubPeak) + 4.5 * uVisR;
+      vec3 N = normalize(vec3(-dHx * bump, -dHy * bump, 1.0));
+      vec3 L = normalize(vec3(-0.58 + 0.18 * sin(uTime * 0.18), -0.48, 0.66));
+
+      float ndotl = clamp(dot(N, L), 0.0, 1.0);
+      float fresnel = pow(clamp(1.0 - N.z, 0.0, 1.0), 2.6);
+
+      float t1 = clamp((h0 - 0.14) / 0.48, 0.0, 1.0);
+      float t2 = clamp((h0 - 0.64) / 0.34, 0.0, 1.0);
+      vec3 rgb = mix(uColDeep, uColMid, t1);
+      rgb = mix(rgb, uColHi, 0.80 * t2);
+      rgb = rgb * (0.26 + 0.96 * pow(ndotl, 1.15)) + (0.14 * pow(focal, 2.2)) * uColHi;
+
+      float sw1 = sin(hFlow * 14.0 + rWarp.x * 3.4);
+      float sw2 = sin(fineFlow * 11.0 - rWarp.y * 2.6);
+      float silkRib = clamp(0.70 * exp(-(sw1 * sw1) * 22.0) + 0.45 * exp(-(sw2 * sw2) * 28.0), 0.0, 1.0) * (0.28 + 0.72 * focal);
+      vec3 ribCol = mix(uColHi, uColVein, 0.55) * (0.45 + 0.75 * ndotl);
+      rgb = mix(rgb, ribCol, clamp(0.58 * uVisR * silkRib, 0.0, 0.68));
+
+      float vBlur = 0.25 * (
+        clamp(texture2D(uState, rdUv + vec2( uTexel.x * 4.0, 0.0)).g * 2.8, 0.0, 1.0) +
+        clamp(texture2D(uState, rdUv + vec2(-uTexel.x * 4.0, 0.0)).g * 2.8, 0.0, 1.0) +
+        clamp(texture2D(uState, rdUv + vec2(0.0,  uTexel.y * 4.0)).g * 2.8, 0.0, 1.0) +
+        clamp(texture2D(uState, rdUv + vec2(0.0, -uTexel.y * 4.0)).g * 2.8, 0.0, 1.0)
+      );
+      float vBody = clamp(v0 * pockMask * uNestAmt, 0.0, 1.0);
+      float vEdge = clamp(vFiligree * pockMask * uNestAmt, 0.0, 1.0);
+      float vOccl = clamp((vBlur - v0) * pockMask, 0.0, 1.0);
+      rgb *= (1.0 - 0.62 * uNestAmt * vOccl);
+      vec3 veinCol = uColVein * (0.35 + 0.95 * ndotl);
+      rgb = mix(rgb, veinCol, 0.82 * vBody);
+      rgb += (0.28 * vEdge * vEdge * (0.4 + 0.6 * ndotl)) * uColHi + (0.16 * fresnel) * uColHi;
+
+      if (uSubPeak < -0.15) {
+        float mist = (-uSubPeak - 0.15) * 0.42 * clamp(1.0 - 0.90 * vBody - 0.55 * silkRib, 0.0, 1.0);
+        rgb = mix(rgb, mix(uColHi, uColMid, 0.25), clamp(mist, 0.0, 0.55));
+      }
+
+      float grain = (hash(floor(vUv * 512.0) + floor(uSeed)) - 0.5) * 0.030 * uHandmade;
+      rgb = pow(clamp(rgb + vec3(grain), 0.0, 1.0), vec3(1.18));
+      float luma = dot(rgb, vec3(0.299, 0.587, 0.114));
+      rgb = clamp(mix(vec3(luma), rgb, 1.24), 0.0, 1.0);
+      if (uInvert > 0.5) rgb = 1.0 - rgb;
+      if (abs(uHueRot) > 0.5) rgb = hueRotateYIQ(rgb, uHueRot);
+      float vig = clamp(1.0 - 0.36 * dot(vUv - 0.5, vUv - 0.5) * 2.2, 0.62, 1.0);
+      gl_FragColor = vec4(clamp(rgb * vig, 0.0, 1.0), 1.0);
+    }
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  function makeProg(vs, fs) {
+    const p = gl.createProgram(); gl.attachShader(p, compile(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  const progRD = makeProg(VS, FS_RD);
+  const progRender = makeProg(VS, FS_RENDER);
+  const quadBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+
+  const SIM = 256;
+  const isGL2 = (typeof WebGL2RenderingContext !== "undefined") && (gl instanceof WebGL2RenderingContext);
+  const extFloat = isGL2 ? gl.getExtension("EXT_color_buffer_float") : null;
+  let useFloatGPU = false, fbos = [], curFbo = 0;
+
+  if (isGL2 && extFloat) {
+    try {
+      const makeFloatFbo = () => {
+        const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, SIM, SIM, 0, gl.RGBA, gl.FLOAT, null);
+        const fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        return { tex, fbo, ok: gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE };
+      };
+      const a = makeFloatFbo(), b = makeFloatFbo();
+      if (a.ok && b.ok) { fbos = [a, b]; useFloatGPU = true; }
+    } catch (_) { useFloatGPU = false; }
+  }
+
+  const CSIM = 128;
+  let cpuU = new Float32Array(CSIM * CSIM), cpuV = new Float32Array(CSIM * CSIM);
+  let cpuU2 = new Float32Array(CSIM * CSIM), cpuV2 = new Float32Array(CSIM * CSIM);
+  let cpuRgba = new Uint8Array(CSIM * CSIM * 4);
+  if (!useFloatGPU) {
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, CSIM, CSIM, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    fbos = [{ tex, fbo: null }];
+  }
+
+  function uploadCpuRD() {
+    for (let i = 0; i < CSIM * CSIM; i++) {
+      cpuRgba[i*4] = clamp(Math.round(cpuU[i]*255), 0, 255);
+      cpuRgba[i*4+1] = clamp(Math.round(cpuV[i]*255), 0, 255);
+      cpuRgba[i*4+2] = 0; cpuRgba[i*4+3] = 255;
+    }
+    gl.bindTexture(gl.TEXTURE_2D, fbos[0].tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, CSIM, CSIM, 0, gl.RGBA, gl.UNSIGNED_BYTE, cpuRgba);
+  }
+
+  function seedMorphogenesis(seed, clearOnly = false) {
+    const rng = mulberry32(seed | 0);
+    const paintFilaments = (N, put) => {
+      if (clearOnly) return;
+      for (let s = 0; s < 16; s++) {
+        let px = 20 + rng() * (N - 40), py = 20 + rng() * (N - 40), ang = rng() * Math.PI * 2;
+        const steps = Math.floor(N * 0.24);
+        for (let t = 0; t < steps; t++) {
+          const ix = Math.floor(px) % N, iy = Math.floor(py) % N;
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++)
+            put((ix + dx + N) % N, (iy + dy + N) % N, 0.46, 0.27 + rng() * 0.08);
+          ang += (rng() - 0.5) * 0.35 + 0.06 * Math.sin(t * 0.25 + s);
+          px = (px + Math.cos(ang) * 1.45 + N) % N; py = (py + Math.sin(ang) * 1.45 + N) % N;
+        }
+      }
+    };
+    if (useFloatGPU) {
+      const data = new Float32Array(SIM * SIM * 4);
+      for (let i = 0; i < SIM * SIM; i++) { data[i*4] = 1.0; data[i*4+3] = 1.0; }
+      paintFilaments(SIM, (x, y, u, v) => { const idx = (y*SIM + x)*4; data[idx] = u; data[idx+1] = v; });
+      for (let k = 0; k < 2; k++) {
+        gl.bindTexture(gl.TEXTURE_2D, fbos[k].tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, SIM, SIM, 0, gl.RGBA, gl.FLOAT, data);
+      }
+    } else {
+      cpuU.fill(1.0); cpuV.fill(0.0);
+      paintFilaments(CSIM, (x, y, u, v) => { const idx = y*CSIM + x; cpuU[idx] = u; cpuV[idx] = v; });
+      uploadCpuRD();
+    }
+  }
+
+  function stepRD(nSteps) {
+    const eff = projectControlsJS();
+    if (useFloatGPU) {
+      gl.useProgram(progRD);
+      const locPos = gl.getAttribLocation(progRD, "aPos");
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); gl.enableVertexAttribArray(locPos); gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+      gl.viewport(0, 0, SIM, SIM);
+      gl.uniform2f(gl.getUniformLocation(progRD, "uTexel"), 1.0 / SIM, 1.0 / SIM);
+      gl.uniform1f(gl.getUniformLocation(progRD, "uF"), state.rdF);
+      gl.uniform1f(gl.getUniformLocation(progRD, "uK"), state.rdK);
+      gl.uniform1f(gl.getUniformLocation(progRD, "uTime"), state.time);
+      gl.uniform1f(gl.getUniformLocation(progRD, "uSeed"), state.seed);
+      gl.uniform1f(gl.getUniformLocation(progRD, "uVisR"), eff.visR);
+      gl.uniform3f(gl.getUniformLocation(progRD, "uBrush"), state.brushX, state.brushY, state.brushDown ? 1.0 : 0.0);
+      for (let s = 0; s < nSteps; s++) {
+        const src = fbos[curFbo], dst = fbos[1 - curFbo];
+        gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fbo);
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, src.tex);
+        gl.uniform1i(gl.getUniformLocation(progRD, "uState"), 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        curFbo = 1 - curFbo;
+      }
+    } else {
+      const F = state.rdF, K = state.rdK, N = CSIM;
+      for (let s = 0; s < nSteps; s++) {
+        for (let y = 0; y < N; y++) {
+          const ym = ((y - 1 + N) % N) * N, y0 = y * N, yp = ((y + 1) % N) * N;
+          for (let x = 0; x < N; x++) {
+            const xm = (x - 1 + N) % N, xp = (x + 1) % N, i = y0 + x;
+            const u = cpuU[i], v = cpuV[i];
+            const lu = -u + 0.2*(cpuU[y0+xm]+cpuU[y0+xp]+cpuU[ym+x]+cpuU[yp+x]) + 0.05*(cpuU[ym+xm]+cpuU[ym+xp]+cpuU[yp+xm]+cpuU[yp+xp]);
+            const lv = -v + 0.2*(cpuV[y0+xm]+cpuV[y0+xp]+cpuV[ym+x]+cpuV[yp+x]) + 0.05*(cpuV[ym+xm]+cpuV[ym+xp]+cpuV[yp+xm]+cpuV[yp+xp]);
+            const uvv = u * v * v;
+            cpuU2[i] = clamp(u + (0.16*lu - uvv + F*(1 - u)), 0, 1);
+            cpuV2[i] = clamp(v + (0.08*lv + uvv - (F + K)*v), 0, 1);
+          }
+        }
+        if (state.brushDown) {
+          const bx = Math.floor(state.brushX * N), by = Math.floor(state.brushY * N);
+          for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++)
+            if (dx*dx + dy*dy <= 25) { const idx = ((by+dy+N)%N)*N + ((bx+dx+N)%N); cpuU2[idx] = 0.48; cpuV2[idx] = 0.36; }
+        }
+        const tu = cpuU; cpuU = cpuU2; cpuU2 = tu; const tv = cpuV; cpuV = cpuV2; cpuV2 = tv;
+      }
+      uploadCpuRD();
+    }
+  }
+
+  function getPaletteUniforms() {
+    const hwAll = normW([...state.hostW, ...state.userNodes.map(u => u.hostW)]);
+    const nwAll = normW([...state.nestW, ...state.userNodes.map(u => u.nestW)]);
+    const deeps = [...BASE_PAL.deeps, ...state.userNodes.map(u => u.palette.deep)];
+    const mids  = [...BASE_PAL.mids,  ...state.userNodes.map(u => u.palette.mid)];
+    const his   = [...BASE_PAL.his,   ...state.userNodes.map(u => u.palette.hi)];
+    const veins = [...BASE_PAL.veins, ...state.userNodes.map(u => u.palette.vein)];
+    const blend = (w, tbl) => [0,1,2].map(c => w.reduce((acc, wk, k) => acc + wk * tbl[k][c], 0) / 255);
+    const hw6 = normW(state.hostW);
+    return {
+      deep: blend(hwAll, deeps), mid: blend(hwAll, mids), hi: blend(hwAll, his), vein: blend(nwAll, veins),
+      focal: [0.36 + 0.28 * (hw6[5] + hw6[0] - hw6[1]), 0.42 + 0.18 * (hw6[2] - hw6[4])],
+    };
+  }
+
+  function renderGL() {
+    const eff = projectControlsJS();
+    const pal = getPaletteUniforms();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.useProgram(progRender);
+    const locPos = gl.getAttribLocation(progRender, "aPos");
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); gl.enableVertexAttribArray(locPos); gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, fbos[useFloatGPU ? curFbo : 0].tex);
+    gl.uniform1i(gl.getUniformLocation(progRender, "uState"), 0);
+    const simRes = useFloatGPU ? SIM : CSIM;
+    gl.uniform2f(gl.getUniformLocation(progRender, "uTexel"), 1.0 / simRes, 1.0 / simRes);
+    gl.uniform1f(gl.getUniformLocation(progRender, "uTime"), state.time);
+    gl.uniform1f(gl.getUniformLocation(progRender, "uHostTime"), state.hostTime);
+    gl.uniform1f(gl.getUniformLocation(progRender, "uSeed"), state.seed);
+    gl.uniform1f(gl.getUniformLocation(progRender, "uVisR"), eff.visR);
+    gl.uniform1f(gl.getUniformLocation(progRender, "uStock"), state.stock);
+    gl.uniform1f(gl.getUniformLocation(progRender, "uSubPeak"), eff.subPeak);
+    gl.uniform1f(gl.getUniformLocation(progRender, "uHandmade"), eff.handmade);
+    gl.uniform1f(gl.getUniformLocation(progRender, "uNestAmt"), eff.nestAmt);
+    gl.uniform1f(gl.getUniformLocation(progRender, "uMode"), state.mode === "flat" ? 0.0 : (state.mode === "pocket" ? 1.0 : 2.0));
+    gl.uniform1f(gl.getUniformLocation(progRender, "uInvert"), state.invert ? 1.0 : 0.0);
+    gl.uniform1f(gl.getUniformLocation(progRender, "uSymMode"), state.symMode);
+    gl.uniform1f(gl.getUniformLocation(progRender, "uScaleMul"), state.scaleMul);
+    gl.uniform1f(gl.getUniformLocation(progRender, "uQAMode"), state.qaMode ? 1.0 : 0.0);
+    gl.uniform1f(gl.getUniformLocation(progRender, "uHueRot"), state.hueRot);
+    gl.uniform2fv(gl.getUniformLocation(progRender, "uFocal"), pal.focal);
+    gl.uniform3fv(gl.getUniformLocation(progRender, "uColDeep"), pal.deep);
+    gl.uniform3fv(gl.getUniformLocation(progRender, "uColMid"), pal.mid);
+    gl.uniform3fv(gl.getUniformLocation(progRender, "uColHi"), pal.hi);
+    gl.uniform3fv(gl.getUniformLocation(progRender, "uColVein"), pal.vein);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  }
+
+  function setNeedle(id, frac) {
+    document.getElementById(id).style.transform = `rotate(${(-48 + clamp(frac, 0, 1) * 96).toFixed(1)}deg)`;
+  }
+
+  function updateMeters() {
+    const eff = projectControlsJS();
+    const isSt = state.stock > 0.85;
+    const dec = decodeDualCodec(eff.visR, state.stock, state.seed);
+    const dEff = isSt ? 1.00 : dec.dEff;
+    const bpt = isSt ? 0.90 : dec.bpt;
+    const pVis = isSt ? 4 : Math.round(clamp(100 * (0.48 * eff.visR + 0.22 * (1 - state.stock) + 0.16 * eff.nestAmt + 0.14 * Math.min(1, dEff / 4.0)), 5, 99));
+    document.getElementById("vuDeffVal").textContent = `${dEff.toFixed(2)}D`;
+    document.getElementById("vuVisVal").textContent = `${pVis}%`;
+    document.getElementById("vuBptVal").textContent = `${bpt.toFixed(2)}`;
+    setNeedle("vuDeffNeedle", (dEff - 1.0) / 4.5);
+    setNeedle("vuVisNeedle", pVis / 100);
+    setNeedle("vuBptNeedle", (bpt - 0.5) / 4.2);
+    const inBand = bpt >= BENCH.human_art_p10_bpt && bpt <= BENCH.human_art_p90_bpt;
+    const reg = bpt < 1.5 ? "RANK-1 COLLAPSE" : (inBand ? "VIABLE ART BAND" : (bpt > 4.1 ? "HIGH ENTROPY" : "RESTRAINT"));
+    document.getElementById("seedReadout").textContent = `SEED #${state.seed}`;
+    document.getElementById("sigmaBadge").textContent = `Σ⁻¹ Stress: ${eff.stressRaw.toFixed(2)} → ${eff.stressEff.toFixed(2)} (-${eff.cutPct.toFixed(0)}%)`;
+    document.getElementById("telemetryBox").innerHTML =
+      `<strong>MDL:</strong> ${reg} (${bpt.toFixed(2)} b/p) &middot; <strong>&Sigma;<sup>&minus;1</sup> Eff:</strong> R=${Math.round(eff.visR*100)}% Sub=${Math.round(eff.subPeak*100)}% Nest=${Math.round(eff.nestAmt*100)}% &middot; ` +
+      `<strong>Nodes:</strong> 6 Graph + ${state.userNodes.length} User &middot; <strong>Engine:</strong> ${state.engine === "neural" ? "STUDIO SERVER" : "60FPS WEBGL2"}`;
+  }
+
+  async function requestLocalNeuralSnap() {
+    if (state.neuralBusy) { state.neuralDirty = true; return; }
+    state.neuralBusy = true; state.neuralDirty = false;
+    const stat = document.getElementById("gpuStat");
+    stat.textContent = "Synthesizing..."; stat.style.color = "#f59e0b";
+    try {
+      const resp = await fetch(`${state.apiBase}/synthesize`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          hostW: state.hostW, nestW: state.nestW,
+          userHostW: state.userNodes.map(u => u.hostW), userNestW: state.userNodes.map(u => u.nestW),
+          nestAmt: state.nestAmt, visR: state.visR, stock: state.stock, subPeak: state.subPeak,
+          handmade: state.handmade, relax: state.relax, seed: state.seed, chem: state.chem,
+          invert: state.invert, symMode: state.symMode, scaleMul: state.scaleMul,
+          qaMode: state.qaMode, hueRot: state.hueRot, lockHost: state.lockHost,
+        }),
+      });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const j = await resp.json();
+      const img = document.getElementById("neuralImg");
+      img.src = j.image_data_url; img.style.display = "block";
+      state.engine = "neural"; state.studioOnline = true;
+      document.querySelectorAll("#engGrp .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.eng === "neural"));
+      stat.textContent = `STUDIO (${j.device} · ${j.elapsed_ms}ms · R=${j.effective_R})`;
+      stat.style.color = "#4ade80";
+    } catch (e) {
+      stat.textContent = "Start metapainter_studio_server.py"; stat.style.color = "#ef4444";
+      state.engine = "webgl"; document.getElementById("neuralImg").style.display = "none";
+      document.querySelectorAll("#engGrp .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.eng === "webgl"));
+    } finally {
+      state.neuralBusy = false; updateMeters();
+      if (state.neuralDirty && state.engine === "neural") { state.neuralDirty = false; requestLocalNeuralSnap(); }
+    }
+  }
+  function scheduleNeuralIfActive() {
+    if (state.engine !== "neural") return;
+    if (state.neuralDebounce) clearTimeout(state.neuralDebounce);
+    state.neuralDebounce = setTimeout(() => requestLocalNeuralSnap(), 160);
+  }
+
+  async function detectStudioBackend() {
+    const isFileOrPreview = location.protocol === "file:" || location.hostname.includes("htmlpreview");
+    const candidates = isFileOrPreview ? ["http://127.0.0.1:8769/api"] : ["./api"];
+    for (const base of candidates) {
+      try {
+        const r = await fetch(`${base}/health`, { method: "GET" });
+        if (r.ok) {
+          const j = await r.json();
+          if (j && j.ok) {
+            state.apiBase = base; state.studioOnline = true;
+            document.getElementById("gpuStat").textContent = `Studio Ready (${j.device})`;
+            return;
+          }
+        }
+      } catch (_) {}
+    }
+  }
+
+  function renderPotsGrid() {
+    const potsGrid = document.getElementById("potsGrid");
+    potsGrid.innerHTML = "";
+    GRAPH.pots.forEach((p, idx) => {
+      const card = document.createElement("div"); card.className = "pot-card";
+      const sw = [BASE_PAL.deeps[idx], BASE_PAL.mids[idx], BASE_PAL.his[idx], BASE_PAL.veins[idx]];
+      card.innerHTML = `
+        <div class="pot-hdr"><span class="pot-id">${p.pot_id}</span><span class="pot-meta">${p.vision_share_pct}% vis</span></div>
+        <div class="pot-name">${p.name}</div>
+        <div class="pot-sub">${p.subtitle}</div>
+        <div class="swatch-bar">${sw.map(c => `<span style="background:rgb(${c.join(',')})"></span>`).join('')}</div>
+        <div class="fader-row"><span class="fader-lbl host">A&middot;HOST</span><input type="range" class="arp host" id="hPot${idx}" min="0" max="100" value="${Math.round(state.hostW[idx]*100)}" /><span class="fader-val" id="hVal${idx}">${Math.round(state.hostW[idx]*100)}%</span></div>
+        <div class="fader-row"><span class="fader-lbl nest">B&middot;NEST</span><input type="range" class="arp nest" id="nPot${idx}" min="0" max="100" value="${Math.round(state.nestW[idx]*100)}" /><span class="fader-val" id="nVal${idx}">${Math.round(state.nestW[idx]*100)}%</span></div>`;
+      potsGrid.appendChild(card);
+      document.getElementById(`hPot${idx}`).addEventListener("input", e => { state.hostW[idx] = e.target.value / 100; document.getElementById(`hVal${idx}`).textContent = `${e.target.value}%`; renderGL(); updateMeters(); scheduleNeuralIfActive(); });
+      document.getElementById(`nPot${idx}`).addEventListener("input", e => { state.nestW[idx] = e.target.value / 100; document.getElementById(`nVal${idx}`).textContent = `${e.target.value}%`; renderGL(); updateMeters(); scheduleNeuralIfActive(); });
+    });
+    state.userNodes.forEach((u, ui) => {
+      const card = document.createElement("div"); card.className = "pot-card user-card";
+      const sw = [u.palette.deep, u.palette.mid, u.palette.hi, u.palette.vein];
+      card.innerHTML = `
+        <div class="pot-hdr"><span class="pot-id">${u.pot_id}</span><button class="btn" style="padding:1px 5px;font-size:8px;" data-rm="${ui}">&times;</button></div>
+        <div class="pot-name">${u.name}</div>
+        <div class="pot-sub">${u.subtitle}</div>
+        <div class="swatch-bar">${sw.map(c => `<span style="background:rgb(${c.join(',')})"></span>`).join('')}</div>
+        <div class="fader-row"><span class="fader-lbl host">A&middot;HOST</span><input type="range" class="arp host" id="uhPot${ui}" min="0" max="100" value="${Math.round(u.hostW*100)}" /><span class="fader-val" id="uhVal${ui}">${Math.round(u.hostW*100)}%</span></div>
+        <div class="fader-row"><span class="fader-lbl nest">B&middot;NEST</span><input type="range" class="arp nest" id="unPot${ui}" min="0" max="100" value="${Math.round(u.nestW*100)}" /><span class="fader-val" id="unVal${ui}">${Math.round(u.nestW*100)}%</span></div>`;
+      potsGrid.appendChild(card);
+      document.getElementById(`uhPot${ui}`).addEventListener("input", e => { u.hostW = e.target.value / 100; document.getElementById(`uhVal${ui}`).textContent = `${e.target.value}%`; renderGL(); updateMeters(); scheduleNeuralIfActive(); });
+      document.getElementById(`unPot${ui}`).addEventListener("input", e => { u.nestW = e.target.value / 100; document.getElementById(`unVal${ui}`).textContent = `${e.target.value}%`; renderGL(); updateMeters(); scheduleNeuralIfActive(); });
+      card.querySelector("[data-rm]").addEventListener("click", () => { state.userNodes.splice(ui, 1); renderPotsGrid(); renderGL(); updateMeters(); });
+    });
+  }
+  renderPotsGrid();
+
+  // Live User-Artwork Ingestion (Studio API + Offline Canvas Fallback!)
+  const imgInput = document.getElementById("imgUpload");
+  document.getElementById("btnLoadImg").addEventListener("click", () => { state.uploadMode = "node"; imgInput.click(); });
+  document.getElementById("btnMergeImg").addEventListener("click", () => { state.uploadMode = "merge"; imgInput.click(); });
+  imgInput.addEventListener("change", async ev => {
+    const file = ev.target.files && ev.target.files[0]; if (!file) return;
+    const statusEl = document.getElementById("ingestStatus");
+    statusEl.textContent = `Analyzing ${file.name} via Dual Visual Codec...`;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const dataUrl = reader.result;
+      if (state.studioOnline) {
+        try {
+          const r = await fetch(`${state.apiBase}/ingest_image`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ filename: file.name, image_base64: dataUrl, mode: state.uploadMode }),
+          });
+          if (r.ok) {
+            const j = await r.json();
+            const n = j.node;
+            if (state.uploadMode === "merge" && state.userNodes.length > 0) {
+              Object.assign(state.userNodes[state.userNodes.length - 1], n);
+            } else {
+              state.userNodes.push({ ...n, hostW: 0.72, nestW: 0.65 });
+            }
+            const m = j.mdl_novelty;
+            statusEl.innerHTML = `<strong>${n.pot_id} (${n.name})</strong> ingested via Studio! &Delta;MDL = <strong>${m.delta_mdl_bpt >= 0 ? '+' : ''}${m.delta_mdl_bpt.toFixed(3)} b/p</strong> (${m.passed_mdl_gate ? 'PASSED NOVELTY GATE' : 'NEAR ' + m.nearest_community})`;
+            renderPotsGrid(); renderGL(); updateMeters(); scheduleNeuralIfActive();
+            imgInput.value = ""; return;
+          }
+        } catch (_) {}
+      }
+      const im = new Image();
+      im.onload = () => {
+        const res = ingestImageClientFallback(im, file.name, state.uploadMode);
+        statusEl.innerHTML = `<strong>${res.node.pot_id} (${res.node.name})</strong> ingested in browser! &Delta;MDL = <strong>${res.deltaMdl >= 0 ? '+' : ''}${res.deltaMdl.toFixed(3)} b/p</strong> (${res.passed ? 'PASSED NOVELTY GATE' : 'NEAR ' + res.nearest})`;
+        renderPotsGrid(); renderGL(); updateMeters();
+        imgInput.value = "";
+      };
+      im.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function syncSliders() {
+    GRAPH.pots.forEach((_, idx) => {
+      const hv = Math.round(state.hostW[idx] * 100), nv = Math.round(state.nestW[idx] * 100);
+      const hp = document.getElementById(`hPot${idx}`), np = document.getElementById(`nPot${idx}`);
+      if (hp) { hp.value = hv; document.getElementById(`hVal${idx}`).textContent = `${hv}%`; }
+      if (np) { np.value = nv; document.getElementById(`nVal${idx}`).textContent = `${nv}%`; }
+    });
+    const na = Math.round(state.nestAmt * 100); document.getElementById("sldNestAmt").value = na; document.getElementById("valNestAmt").textContent = `${na}%`;
+    const vr = Math.round(state.visR * 100); document.getElementById("sldVisR").value = vr; document.getElementById("valVisR").textContent = `${vr}%`;
+    const sk = Math.round(state.stock * 100); document.getElementById("sldStock").value = sk; document.getElementById("valStock").textContent = `${sk}%`;
+    const sp = Math.round(state.subPeak * 100); document.getElementById("sldSubPeak").value = sp; document.getElementById("valSubPeak").textContent = `${sp > 0 ? '+' : ''}${sp}%`;
+    const hm = Math.round(state.handmade * 100); document.getElementById("sldHandmade").value = hm; document.getElementById("valHandmade").textContent = `${hm}%`;
+    const rx = Math.round(state.relax * 100); document.getElementById("sldRelax").value = rx; document.getElementById("valRelax").textContent = `${rx}%`;
+    document.querySelectorAll("#modeGrp .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === state.mode));
+    document.querySelectorAll("#chemGrp .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.chem === state.chem));
+    syncOpButtons();
+  }
+
+  function syncOpButtons() {
+    document.getElementById("opInvert").classList.toggle("active", state.invert);
+    const symLabels = ["⇄ SYM: ASYM", "⇄ SYM: MIRROR", "⇄ SYM: DIAG"];
+    const symBtn = document.getElementById("opSym"); symBtn.textContent = symLabels[state.symMode]; symBtn.classList.toggle("active", state.symMode > 0);
+    document.getElementById("opMacro").classList.toggle("active", state.scaleMul < 0.8);
+    document.getElementById("opMicro").classList.toggle("active", state.scaleMul > 1.3);
+    document.getElementById("opQA").classList.toggle("active", state.qaMode);
+    const hueBtn = document.getElementById("opHue"); hueBtn.textContent = `⟳ PALETTE +${Math.round(state.hueRot)}°`; hueBtn.classList.toggle("active", Math.abs(state.hueRot) > 0.5);
+    document.getElementById("opLockHost").classList.toggle("active", state.lockHost);
+  }
+
+  // Wire all 8 Visual Counterpoint Operators!
+  document.getElementById("opInvert").addEventListener("click", () => { state.invert = !state.invert; syncOpButtons(); renderGL(); scheduleNeuralIfActive(); });
+  document.getElementById("opSym").addEventListener("click", () => { state.symMode = (state.symMode + 1) % 3; syncOpButtons(); renderGL(); scheduleNeuralIfActive(); });
+  document.getElementById("opMacro").addEventListener("click", () => { state.scaleMul = state.scaleMul < 0.8 ? 1.0 : 0.58; syncOpButtons(); renderGL(); scheduleNeuralIfActive(); });
+  document.getElementById("opMicro").addEventListener("click", () => { state.scaleMul = state.scaleMul > 1.3 ? 1.0 : 1.75; syncOpButtons(); renderGL(); scheduleNeuralIfActive(); });
+  document.getElementById("opQA").addEventListener("click", () => { state.qaMode = !state.qaMode; syncOpButtons(); renderGL(); scheduleNeuralIfActive(); });
+  document.getElementById("opHue").addEventListener("click", () => { state.hueRot = (state.hueRot + 45) % 360; syncOpButtons(); renderGL(); scheduleNeuralIfActive(); });
+  document.getElementById("opLockHost").addEventListener("click", () => { state.lockHost = !state.lockHost; syncOpButtons(); });
+  document.getElementById("opResetOps").addEventListener("click", () => {
+    state.invert = false; state.symMode = 0; state.scaleMul = 1.0; state.qaMode = false; state.hueRot = 0.0; state.lockHost = false;
+    syncOpButtons(); renderGL(); scheduleNeuralIfActive();
+  });
+
+  // 1-Click HYPERTONE STUDIO Audio-Visual Sync Bridge!
+  const btnAudioSync = document.getElementById("btnAudioSync");
+  async function pollHypertoneOnce() {
+    const url = document.getElementById("inpHypertoneUrl").value.trim();
+    const stat = document.getElementById("syncStat");
+    try {
+      const r = await fetch(url, { method: "GET" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      const s = j.state || j;
+      if (Array.isArray(s.hostW) && s.hostW.length >= 6) state.hostW = s.hostW.slice(0, 6);
+      if (Array.isArray(s.nestW) && s.nestW.length >= 6) state.nestW = s.nestW.slice(0, 6);
+      if (typeof s.nestAmt === "number") state.nestAmt = clamp(s.nestAmt, 0, 1);
+      if (typeof s.hit === "number" || typeof s.edgy === "number") {
+        const hit = s.hit || 0.1, edgy = s.edgy || 0.75;
+        state.visR = clamp(0.35 + 0.65 * edgy - 0.55 * hit, 0.05, 1.0);
+        state.stock = clamp(0.92 * hit * (1 - 0.5 * edgy), 0, 0.96);
+      }
+      if (typeof s.live === "number") state.handmade = clamp(s.live, 0, 1);
+      if (typeof s.relax === "number") state.relax = clamp(s.relax, 0, 1);
+      if (typeof s.bpm === "number") state.evoSpeed = clamp(s.bpm / 110, 0.4, 2.5);
+      stat.textContent = `HYPERTONE LIVE (${Math.round(s.bpm || 112)} BPM)`;
+      stat.style.color = "#4ade80";
+      syncSliders(); renderGL(); updateMeters();
+    } catch (_) {
+      stat.textContent = "Waiting for HYPERTONE...";
+      stat.style.color = "#f59e0b";
+    }
+  }
+  btnAudioSync.addEventListener("click", () => {
+    state.audioSyncOn = !state.audioSyncOn;
+    btnAudioSync.classList.toggle("active", state.audioSyncOn);
+    btnAudioSync.innerHTML = state.audioSyncOn ? "&#127925; HYPERTONE SYNC: ON" : "&#127925; HYPERTONE SYNC: OFF";
+    if (state.audioSyncTimer) { clearInterval(state.audioSyncTimer); state.audioSyncTimer = null; }
+    if (state.audioSyncOn) {
+      pollHypertoneOnce();
+      state.audioSyncTimer = setInterval(pollHypertoneOnce, 300);
+    } else {
+      document.getElementById("syncStat").textContent = "Idle";
+      document.getElementById("syncStat").style.color = "#8a8578";
+    }
+  });
+
+  const btnEject = document.getElementById("btnEjectStock");
+  function snapshot() {
+    return { hostW:[...state.hostW], nestW:[...state.nestW], nestAmt:state.nestAmt, mode:state.mode, chem:state.chem, rdF:state.rdF, rdK:state.rdK, visR:state.visR, stock:state.stock, subPeak:state.subPeak, handmade:state.handmade, relax:state.relax, seed:state.seed, activePreset:state.activePreset };
+  }
+  function applySnap(s) {
+    state.hostW=[...s.hostW]; state.nestW=[...s.nestW]; state.nestAmt=s.nestAmt; state.mode=s.mode;
+    state.chem=s.chem||"coral"; state.rdF=s.rdF||0.037; state.rdK=s.rdK||0.060;
+    state.visR=s.visR; state.stock=s.stock; state.subPeak=s.subPeak; state.handmade=s.handmade; state.relax=s.relax!==undefined?s.relax:0.20; state.seed=s.seed; state.activePreset=s.activePreset;
+  }
+  function updateStockUI() {
+    const on = state.totalStockOn || state.stock > 0.85;
+    state.totalStockOn = on;
+    btnEject.innerHTML = on ? "&#9167; EXIT TOTAL STOCK" : "&#9167; TOTAL STOCK";
+    btnEject.style.boxShadow = on ? "0 0 14px rgba(239,68,68,0.85)" : "";
+    document.querySelectorAll(".preset-btn").forEach((el, j) => el.classList.toggle("active", j === state.activePreset));
+  }
+  function toggleTotalStock() {
+    if (state.totalStockOn || state.stock > 0.85) { applySnap(state.prevNonStock || { ...PRESETS[0], activePreset: 0 }); state.totalStockOn = false; }
+    else { state.prevNonStock = snapshot(); applySnap({ ...PRESETS[PRESETS.length - 1], activePreset: PRESETS.length - 1 }); state.totalStockOn = true; }
+    syncSliders(); updateStockUI(); renderGL(); updateMeters(); scheduleNeuralIfActive();
+  }
+
+  const presetsGrid = document.getElementById("presetsGrid");
+  PRESETS.forEach((p, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "preset-btn" + (idx === 0 ? " active" : "");
+    btn.innerHTML = `<span class="pn">${p.name}</span><span class="ps">${p.sub}</span>`;
+    btn.addEventListener("click", () => {
+      if (idx === PRESETS.length - 1) { toggleTotalStock(); return; }
+      state.totalStockOn = false; applySnap({ ...p, activePreset: idx }); state.prevNonStock = snapshot();
+      seedMorphogenesis(state.seed); stepRD(useFloatGPU ? 520 : 180);
+      syncSliders(); updateStockUI(); renderGL(); updateMeters(); scheduleNeuralIfActive();
+    });
+    presetsGrid.appendChild(btn);
+  });
+
+  document.querySelectorAll("#engGrp .pill-btn").forEach(b => b.addEventListener("click", () => {
+    state.engine = b.dataset.eng;
+    document.querySelectorAll("#engGrp .pill-btn").forEach(x => x.classList.toggle("active", x.dataset.eng === state.engine));
+    if (state.engine === "neural") { requestLocalNeuralSnap(); }
+    else { document.getElementById("neuralImg").style.display = "none"; document.getElementById("gpuStat").textContent = "WebGL2 60fps"; document.getElementById("gpuStat").style.color = "#4ade80"; updateMeters(); }
+  }));
+  document.querySelectorAll("#modeGrp .pill-btn").forEach(b => b.addEventListener("click", () => { state.mode = b.dataset.mode; syncSliders(); renderGL(); scheduleNeuralIfActive(); }));
+  document.querySelectorAll("#chemGrp .pill-btn").forEach(b => b.addEventListener("click", () => { state.chem = b.dataset.chem; state.rdF = CHEMS[state.chem].f; state.rdK = CHEMS[state.chem].k; syncSliders(); updateMeters(); scheduleNeuralIfActive(); }));
+  document.getElementById("sldNestAmt").addEventListener("input", e => { state.nestAmt = e.target.value / 100; document.getElementById("valNestAmt").textContent = `${e.target.value}%`; renderGL(); updateMeters(); scheduleNeuralIfActive(); });
+  document.getElementById("sldVisR").addEventListener("input", e => { state.visR = e.target.value / 100; document.getElementById("valVisR").textContent = `${e.target.value}%`; if (state.totalStockOn && state.visR > 0.15) { state.stock = 0.06; state.totalStockOn = false; syncSliders(); updateStockUI(); } renderGL(); updateMeters(); scheduleNeuralIfActive(); });
+  document.getElementById("sldStock").addEventListener("input", e => { state.stock = e.target.value / 100; document.getElementById("valStock").textContent = `${e.target.value}%`; state.totalStockOn = state.stock > 0.85; updateStockUI(); renderGL(); updateMeters(); scheduleNeuralIfActive(); });
+  document.getElementById("sldSubPeak").addEventListener("input", e => { state.subPeak = e.target.value / 100; document.getElementById("valSubPeak").textContent = `${e.target.value > 0 ? '+' : ''}${e.target.value}%`; renderGL(); updateMeters(); scheduleNeuralIfActive(); });
+  document.getElementById("sldHandmade").addEventListener("input", e => { state.handmade = e.target.value / 100; document.getElementById("valHandmade").textContent = `${e.target.value}%`; renderGL(); updateMeters(); scheduleNeuralIfActive(); });
+  // RELAX NOW ACTIVELY PROJECTS BOTH WEBGL2 & STUDIO SERVER LIVE!
+  document.getElementById("sldRelax").addEventListener("input", e => { state.relax = e.target.value / 100; document.getElementById("valRelax").textContent = `${e.target.value}%`; renderGL(); updateMeters(); scheduleNeuralIfActive(); });
+
+  document.getElementById("sldEvoVis").addEventListener("input", e => { state.evoVis = e.target.value / 100; document.getElementById("valEvoVis").textContent = `${e.target.value > 0 ? '+' : ''}${e.target.value}%`; });
+  document.getElementById("sldEvoSub").addEventListener("input", e => { state.evoSub = e.target.value / 100; document.getElementById("valEvoSub").textContent = `${e.target.value > 0 ? '+' : ''}${e.target.value}%`; });
+  document.getElementById("sldEvoHm").addEventListener("input", e => { state.evoHm = e.target.value / 100; document.getElementById("valEvoHm").textContent = `${e.target.value > 0 ? '+' : ''}${e.target.value}%`; });
+  document.getElementById("sldEvoSpd").addEventListener("input", e => { state.evoSpeed = e.target.value / 10; document.getElementById("valEvoSpd").textContent = `${state.evoSpeed.toFixed(1)}×`; });
+  document.getElementById("selEvoTarget").addEventListener("change", e => { state.evoTarget = e.target.value; });
+
+  const btnEvolve = document.getElementById("btnEvolve");
+  btnEvolve.addEventListener("click", () => { state.evolving = !state.evolving; btnEvolve.classList.toggle("active", state.evolving); btnEvolve.innerHTML = state.evolving ? "&#9208; FREEZE" : "&#9654; EVOLVE LIVE"; });
+  document.getElementById("btnSeed").addEventListener("click", () => { state.seed = Math.floor(1000 + Math.random() * 8999); seedMorphogenesis(state.seed); stepRD(80); renderGL(); updateMeters(); scheduleNeuralIfActive(); });
+  document.getElementById("btnClearRd").addEventListener("click", () => { seedMorphogenesis(state.seed, true); renderGL(); });
+  document.getElementById("btnNeuralSnap").addEventListener("click", requestLocalNeuralSnap);
+  document.getElementById("btnSavePng").addEventListener("click", () => {
+    const a = document.createElement("a"); a.download = `metapainter_mkiv_seed_${state.seed}.png`;
+    a.href = (state.engine === "neural" && document.getElementById("neuralImg").src) ? document.getElementById("neuralImg").src : canvas.toDataURL("image/png");
+    a.click();
+  });
+  btnEject.addEventListener("click", toggleTotalStock);
+
+  function setBrush(ev) {
+    const rect = canvas.getBoundingClientRect();
+    const cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+    const cy = (ev.touches ? ev.touches[0].clientY : ev.clientY) - rect.top;
+    state.brushX = clamp(cx / rect.width, 0, 1); state.brushY = clamp(1.0 - cy / rect.height, 0, 1);
+  }
+  canvas.addEventListener("mousedown", ev => { state.brushDown = true; setBrush(ev); stepRD(3); renderGL(); });
+  window.addEventListener("mousemove", ev => { if (!state.brushDown) return; setBrush(ev); if (!state.evolving) { stepRD(3); renderGL(); } });
+  window.addEventListener("mouseup", () => { state.brushDown = false; });
+
+  seedMorphogenesis(state.seed);
+  stepRD(useFloatGPU ? 560 : 200);
+  document.getElementById("gpuStat").textContent = useFloatGPU ? "WebGL2 Float16 60fps" : "WebGL Float32-CPU 60fps";
+  syncSliders(); updateStockUI(); renderGL(); updateMeters(); detectStudioBackend();
+
+  function frameLoop() {
+    if (state.evolving) {
+      const dt = 0.008 * state.evoSpeed;
+      state.time += 0.014 * state.evoSpeed;
+      if (!state.lockHost) state.hostTime += 0.014 * state.evoSpeed;
+      state.evoTick += 1;
+      if (!state.totalStockOn && !state.audioSyncOn) {
+        state.visR = clamp(state.visR + state.evoVis * dt * 0.22, 0.04, 1.0);
+        state.stock = clamp(state.stock - state.evoVis * dt * 0.18, 0.0, 0.82);
+        state.subPeak = clamp(state.subPeak + state.evoSub * dt * 0.25, -1.0, 1.0);
+        state.handmade = clamp(state.handmade + state.evoHm * dt * 0.22, 0.0, 1.0);
+        if (state.evoTarget === "orbit") {
+          const ang = state.time * 0.28;
+          for (let k = 0; k < 6; k++) {
+            if (!state.lockHost) state.hostW[k] += (0.06 + 0.90 * Math.pow(0.5 + 0.5 * Math.cos(ang - k * Math.PI / 3), 2.2) - state.hostW[k]) * dt * 0.9;
+            state.nestW[k] += (0.06 + 0.90 * Math.pow(0.5 + 0.5 * Math.cos(ang + Math.PI - k * Math.PI / 3), 2.2) - state.nestW[k]) * dt * 0.9;
+          }
+        } else if (state.evoTarget !== "hold") {
+          const tgt = parseInt(state.evoTarget, 10), opp = (tgt + 3) % 6;
+          for (let k = 0; k < 6; k++) {
+            if (!state.lockHost) state.hostW[k] += (((k === tgt) ? 0.96 : 0.04) - state.hostW[k]) * dt * 0.9;
+            state.nestW[k] += (((k === opp) ? 0.92 : 0.06) - state.nestW[k]) * dt * 0.9;
+          }
+        }
+        if (state.evoTick % 12 === 0) { syncSliders(); updateMeters(); }
+      }
+      if (state.engine === "webgl") { stepRD(Math.max(1, Math.round(2 * state.evoSpeed))); renderGL(); }
+      else if (state.engine === "neural" && !state.neuralBusy) {
+        const now = performance.now();
+        if (now - state.lastNeuralEvoMs > Math.max(950, 2200 / Math.max(0.4, state.evoSpeed))) {
+          state.lastNeuralEvoMs = now; requestLocalNeuralSnap();
+        }
+      }
+    }
+    requestAnimationFrame(frameLoop);
+  }
+  requestAnimationFrame(frameLoop);
+} catch (err) {
+  const tb = document.getElementById("telemetryBox");
+  if (tb) tb.textContent = "WEBGL INIT ERROR: " + (err && err.message ? err.message : String(err));
+}
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootMetapainterMK4);
+else bootMetapainterMK4();
+</script>
+</body>
+</html>
