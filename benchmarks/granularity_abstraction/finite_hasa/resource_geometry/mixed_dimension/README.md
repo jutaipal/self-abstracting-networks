@@ -5,6 +5,8 @@
 
 **Recommendation.** Keep the polygon as a diagnostic of how covering cost grows with sample size. For SAN, estimate local geometry at several scales and keep competing assignments of points to objects. A small estimate is insufficient reason to prune a direction. A point from a sparse high-dimensional population may be surrounded almost entirely by a denser low-dimensional population.
 
+**Follow-up.** [Reversible spectral extraction and block membership](residual_pilot/README.md) tests the nested case, disjoint objects and equal-covariance controls using Autoseed and Layer Cake ablations.
+
 ## What worked and what failed
 
 We tested whether polygon length could replace other estimators in a mixture of objects with latent dimensions 2, 8 and 32 in 1,024 measured coordinates. The anticipated difficulty was fitting a slope close to one. A larger problem in this construction was deciding which points belonged together.

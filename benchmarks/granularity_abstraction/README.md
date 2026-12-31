@@ -4,6 +4,8 @@
 **Human-readable 4-page brief:** [SAN_Granularity_Abstraction_Report.pdf](SAN_Granularity_Abstraction_Report.pdf)  
 **Scoreboard:** [LEADERBOARD.tsv](LEADERBOARD.tsv) · **Open walls:** [OPEN_WALLS.md](OPEN_WALLS.md)
 
+**Research direction.** [Graph writing as programming in a learned language](GRAPH_PROGRAM_SYNTHESIS.md) explores GPU batching, reusable subgraphs and tests that distinguish competing programs.
+
 ## 1. Scientific Question
 
 Can SAN:

@@ -1,0 +1,82 @@
+case    method     exact  ±25%     ?  exact by latent dimension (%)
+nested  gap2+mix/prefix  91.7  91.7   0.0 100.0  75.0 100.0
+nested  gap2+mix/reuse  91.7  91.7   0.0 100.0  75.0 100.0
+nested  gap2+mix/refit  91.7  91.7   0.0 100.0  75.0 100.0
+nested  peaks+mix/prefix 100.0 100.0   0.0 100.0 100.0 100.0
+nested  peaks+mix/reuse 100.0 100.0   0.0 100.0 100.0 100.0
+nested  peaks+mix/refit  95.8 100.0   0.0 100.0 100.0  87.5
+nested  both+mix/prefix 100.0 100.0   0.0 100.0 100.0 100.0
+nested  both+mix/reuse 100.0 100.0   0.0 100.0 100.0 100.0
+nested  both+mix/refit  95.8 100.0   0.0 100.0 100.0  87.5
+reverse gap2+mix/prefix  45.8  45.8   0.0  37.5   0.0 100.0
+reverse gap2+mix/reuse  45.8  45.8   0.0  37.5   0.0 100.0
+reverse gap2+mix/refit  45.8  45.8   0.0  37.5   0.0 100.0
+reverse peaks+mix/prefix  82.1  82.1   0.0  96.5  49.8 100.0
+reverse peaks+mix/reuse  82.1  82.1   0.0  96.5  49.8 100.0
+reverse peaks+mix/refit  82.1  82.1   0.0  96.5  49.8 100.0
+reverse both+mix/prefix  82.1  82.1   0.0  96.5  49.8 100.0
+reverse both+mix/reuse  82.1  82.1   0.0  96.5  49.8 100.0
+reverse both+mix/refit  82.1  82.1   0.0  96.5  49.8 100.0
+jitter  gap2+mix/prefix  75.3  75.3  14.7  62.3  64.8  98.6
+jitter  gap2+mix/reuse  75.3  75.3  14.7  62.3  64.8  98.6
+jitter  gap2+mix/refit   0.0   0.0  14.7   0.0   0.0   0.0
+jitter  peaks+mix/prefix  82.3  82.3  14.7  62.3  85.9  98.6
+jitter  peaks+mix/reuse  82.3  82.3  14.7  62.3  85.9  98.6
+jitter  peaks+mix/refit   0.0   4.2  14.7   0.0   0.0   0.0
+jitter  both+mix/prefix  82.3  82.3  14.7  62.3  85.9  98.6
+jitter  both+mix/reuse  82.3  82.3  14.7  62.3  85.9  98.6
+jitter  both+mix/refit   0.0   4.2  14.7   0.0   0.0   0.0
+thin    gap2+mix/prefix  66.7  66.7   0.0 100.0   0.0 100.0
+thin    gap2+mix/reuse  66.7  66.7   0.0 100.0   0.0 100.0
+thin    gap2+mix/refit  43.7  45.2   0.0   0.0  31.1 100.0
+thin    peaks+mix/prefix  66.7  66.7   0.0 100.0   0.0 100.0
+thin    peaks+mix/reuse  66.7  66.7   0.0 100.0   0.0 100.0
+thin    peaks+mix/refit  43.7  45.2   0.0   0.0  31.1 100.0
+thin    both+mix/prefix  66.7  66.7   0.0 100.0   0.0 100.0
+thin    both+mix/reuse  66.7  66.7   0.0 100.0   0.0 100.0
+thin    both+mix/refit  43.7  45.2   0.0   0.0  31.1 100.0
+rare    gap2+mix/prefix  66.7  67.2  32.8 100.0 100.0   0.0
+rare    gap2+mix/reuse  66.7  67.2  32.8 100.0 100.0   0.0
+rare    gap2+mix/refit  66.7  67.2  32.8 100.0 100.0   0.0
+rare    peaks+mix/prefix  66.7  67.2  32.8 100.0 100.0   0.0
+rare    peaks+mix/reuse  66.7  67.2  32.8 100.0 100.0   0.0
+rare    peaks+mix/refit  66.7  67.2  32.8 100.0 100.0   0.0
+rare    both+mix/prefix  66.7  67.2  32.8 100.0 100.0   0.0
+rare    both+mix/reuse  66.7  67.2  32.8 100.0 100.0   0.0
+rare    both+mix/refit  66.7  67.2  32.8 100.0 100.0   0.0
+cross   gap2+mix/prefix  33.3  33.3   0.0 100.0   0.0   0.0
+cross   gap2+mix/reuse  33.3  66.7   0.0 100.0   0.0   0.0
+cross   gap2+mix/refit  33.3  66.7   0.0 100.0   0.0   0.0
+cross   peaks+mix/prefix  33.3  54.2   0.0 100.0   0.0   0.0
+cross   peaks+mix/reuse  75.0  87.5   0.0 100.0  62.5  62.5
+cross   peaks+mix/refit  75.0  87.5   0.0 100.0  62.5  62.5
+cross   both+mix/prefix  33.3  54.2   0.0 100.0   0.0   0.0
+cross   both+mix/reuse  75.0  87.5   0.0 100.0  62.5  62.5
+cross   both+mix/refit  75.0  87.5   0.0 100.0  62.5  62.5
+single  gap2+mix/prefix 100.0 100.0   0.0 100.0
+single  gap2+mix/reuse 100.0 100.0   0.0 100.0
+single  gap2+mix/refit 100.0 100.0   0.0 100.0
+single  peaks+mix/prefix 100.0 100.0   0.0 100.0
+single  peaks+mix/reuse 100.0 100.0   0.0 100.0
+single  peaks+mix/refit 100.0 100.0   0.0 100.0
+single  both+mix/prefix 100.0 100.0   0.0 100.0
+single  both+mix/reuse 100.0 100.0   0.0 100.0
+single  both+mix/refit 100.0 100.0   0.0 100.0
+matched gap2+mix/prefix 100.0 100.0   0.0 100.0
+matched gap2+mix/reuse 100.0 100.0   0.0 100.0
+matched gap2+mix/refit 100.0 100.0   0.0 100.0
+matched peaks+mix/prefix 100.0 100.0   0.0 100.0
+matched peaks+mix/reuse 100.0 100.0   0.0 100.0
+matched peaks+mix/refit 100.0 100.0   0.0 100.0
+matched both+mix/prefix 100.0 100.0   0.0 100.0
+matched both+mix/reuse 100.0 100.0   0.0 100.0
+matched both+mix/refit 100.0 100.0   0.0 100.0
+white   gap2+mix/prefix   0.0   0.0 100.0   0.0
+white   gap2+mix/reuse   0.0   0.0 100.0   0.0
+white   gap2+mix/refit   0.0   0.0 100.0   0.0
+white   peaks+mix/prefix   0.0   0.0 100.0   0.0
+white   peaks+mix/reuse   0.0   0.0 100.0   0.0
+white   peaks+mix/refit   0.0   0.0 100.0   0.0
+white   both+mix/prefix   0.0   0.0 100.0   0.0
+white   both+mix/reuse   0.0   0.0 100.0   0.0
+white   both+mix/refit   0.0   0.0 100.0   0.0
