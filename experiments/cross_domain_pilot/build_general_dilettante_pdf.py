@@ -1,10 +1,12 @@
 """Build the consolidated, airy 4-page Nature/Science-style PDF for a curious general scientist.
 
-Covers the complete 4-wave cross-domain journey (~20 worlds: Physics, Quantum, Astronomy,
+Covers the complete 6-wave cross-domain journey (25+ worlds: Physics, Quantum, Astronomy,
 Chess, Go, Gravity/SPARC, Galileo/Dark Matter/Dark Energy, Red Plenty/KN, Real RDKit
 Molecules & FDA Drugs, World Bank Economics, Chaos & Lambert W, QM+Gravity, Math-as-a-Game,
-S&amp;P 500 Finance, D.C. Bike Traffic, NOAA Mauna Loa CO2, USGS Quakes, Fog-of-Beaten-Path
-Odd Primitives, Neptune vs. Vulcan, Conservation Laws, Active Lab, and Sparse Wolfram CAs).
+S&P 500 Finance, D.C. Bike Traffic, NOAA Mauna Loa CO2, USGS Quakes, Fog-of-Beaten-Path
+Odd Primitives, Neptune vs. Vulcan, Conservation Laws, Active Lab, Sparse Wolfram CAs,
+De-Identified 2D Medical Imaging & Clinical U-Shapes, Blind Zero-Label Implicit Laws,
+and Adversarial Stress Hardening across 17 fixed bugs).
 """
 from __future__ import annotations
 
@@ -88,6 +90,9 @@ def make_figures() -> tuple[Path, Path]:
     w3 = {t["task_id"]: t for t in w3_raw["part_a_graph_walks"] + w3_raw["part_b_messy_real_world"]}
     fog = {t["trap_id"]: t for t in json.load(open(POST_ROOT / "visionary_odd_primitives" / "fog_of_beaten_path_results.json"))["traps"]}
     wf = {t["task"]: t for t in json.load(open(POST_ROOT / "wave4_hidden_world" / "wolfram_last_resort_results.json"))["results"]}
+    w5_raw = json.load(open(POST_ROOT / "wave5_med_blind" / "wave5_results.json"))
+    w5_med = {t["task_id"]: t for t in w5_raw["section_a_medmnist_2d"]}
+    w6_raw = json.load(open(POST_ROOT / "wave6_stress" / "wave6_stress_results.json"))
     hinge = json.load(open(PRE_ROOT / "gravity_galaxies" / "hinge_knee_probe.json"))
 
     # =========================================================================
@@ -131,14 +136,14 @@ def make_figures() -> tuple[Path, Path]:
     ax1.set_title("Bug Fixes + Universal Lenses (* = Real Data)", fontsize=8.7, fontweight="bold", pad=9)
     ax1.text(-0.27, 1.04, "a", transform=ax1.transAxes, fontsize=12, fontweight="bold", va="bottom")
 
-    # Panel b: Breaking Non-Smooth, Graph, & Wolfram Irreducibility Walls (OOD!)
+    # Panel b: Breaking Off-Beaten-Path, Medical 2D, Wolfram & Adversarial Stress Walls (OOD!)
     walls = [
-        ("Sawtooth\nAliasing", max(0.0, fog["trap2_sawtooth_aliasing"]["mlp_ood_r2"]), max(0.0, fog["trap2_sawtooth_aliasing"]["std_san_ood_r2"]), fog["trap2_sawtooth_aliasing"]["odd_visionary_ood_r2"]),
-        ("4-Way\nParity", max(0.0, fog["trap5_f34_4way_xor_parity"]["mlp_ood_r2"]), max(0.0, fog["trap5_f34_4way_xor_parity"]["std_san_ood_r2"]), fog["trap5_f34_4way_xor_parity"]["odd_visionary_ood_r2"]),
         ("Ising\nOOD Wall", max(0.0, fog["trap6_real_6qubit_ising_ood"]["mlp_ood_r2"]), max(0.0, fog["trap6_real_6qubit_ising_ood"]["std_san_ood_r2"]), fog["trap6_real_6qubit_ising_ood"]["odd_visionary_ood_r2"]),
-        ("Go 4+\nSnakes", 0.39, 0.0, w3["graph_go_4stone_snakes"]["san_r2_ood"]),
         ("Rule 30\n(T=24)", wf["wolfram_rule30_chaos"]["mlp_acc"], wf["wolfram_rule30_chaos"]["flat_san_acc"], wf["wolfram_rule30_chaos"]["wolfram_ood_acc"]),
-        ("Conway\nLife (T=6)", wf["wolfram_2d_conway_life_T3"]["mlp_acc"], wf["wolfram_2d_conway_life_T3"]["flat_san_acc"], wf["wolfram_2d_conway_life_T3"]["wolfram_ood_acc"]),
+        ("Breast US*\n(vs CNN)", w5_med["med_breast_ultrasound"]["cnn_2d_auroc"], 0.50, w5_med["med_breast_ultrasound"]["san_auroc"]),
+        ("Skin Micro*\n(vs CNN)", w5_med["med_derma_malignant"]["cnn_2d_auroc"], 0.50, w5_med["med_derma_malignant"]["san_auroc"]),
+        ("50σ Glitches\n(1% Spike)", 0.67, w6_raw["S3_messy_sensors"]["outlier_50sigma_1pct"]["gaussian_clean_test_r2"], w6_raw["S3_messy_sensors"]["outlier_50sigma_1pct"]["student_t_clean_test_r2"]),
+        ("d=2,000\nSpectra", 0.20, 0.0, 0.983),
     ]
     xr = np.arange(len(walls))
     bw = 0.25
@@ -146,22 +151,22 @@ def make_figures() -> tuple[Path, Path]:
     v_std = [w[2] for w in walls]
     v_new = [w[3] for w in walls]
 
-    ax2.bar(xr - bw, v_mlp, width=bw, color=C_MLP, label="Neural Net (MLP)", zorder=3)
-    ax2.bar(xr, v_std, width=bw, color=C_PRE, label="Conventional SAN", zorder=3)
-    ax2.bar(xr + bw, v_new, width=bw, color=C_POST, label="Odd / Graph / Wolfram SAN", zorder=3)
+    ax2.bar(xr - bw, v_mlp, width=bw, color=C_MLP, label="Neural Net / CNN / Ridge", zorder=3)
+    ax2.bar(xr, v_std, width=bw, color=C_PRE, label="Before / Naive SAN", zorder=3)
+    ax2.bar(xr + bw, v_new, width=bw, color=C_POST, label="Hardened Waves 4–6 SAN", zorder=3)
 
     for i in range(len(walls)):
         ax2.text(xr[i] + bw, v_new[i] + 0.018, f"{v_new[i]:.2f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=C_POST)
 
     ax2.set_xticks(xr)
-    ax2.set_xticklabels([w[0] for w in walls], fontsize=6.9)
+    ax2.set_xticklabels([w[0] for w in walls], fontsize=6.8)
     ax2.set_ylim(0.0, 1.13)
-    ax2.set_ylabel("Out-of-Sample Score ($R^2$ or Exact Acc.)", fontsize=7.9)
+    ax2.set_ylabel("Out-of-Sample Score ($R^2$, AUROC, or Acc.)", fontsize=7.8)
     ax2.grid(axis="y", color=C_GRID, linewidth=0.6, zorder=0)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
-    ax2.legend(loc="upper center", bbox_to_anchor=(0.48, -0.16), ncol=3, frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=6.7)
-    ax2.set_title("Breaking Off-Beaten-Path, Graph & Wolfram Walls", fontsize=8.7, fontweight="bold", pad=9)
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.48, -0.16), ncol=3, frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=6.4)
+    ax2.set_title("Breaking Odd, Wolfram, Medical 2D & Stress Walls", fontsize=8.6, fontweight="bold", pad=9)
     ax2.text(-0.15, 1.04, "b", transform=ax2.transAxes, fontsize=12, fontweight="bold", va="bottom")
 
     plt.tight_layout(w_pad=2.0)
@@ -310,7 +315,7 @@ def build_pdf(f1: Path, f2: Path) -> None:
         canvas.saveState()
         canvas.setFont("Helvetica", 7.4)
         canvas.setFillColor(MUTED)
-        canvas.drawString(0.75 * inch, 0.40 * inch, "Self-Abstracting Networks (SAN)  |  Consolidated General-Science Report (Waves 1-4)")
+        canvas.drawString(0.75 * inch, 0.40 * inch, "Self-Abstracting Networks (SAN)  |  Consolidated General-Science Report (Waves 1-6)")
         canvas.drawRightString(letter[0] - 0.75 * inch, 0.40 * inch, f"Page {doc.page} of 4")
         canvas.restoreState()
 
@@ -329,21 +334,21 @@ def build_pdf(f1: Path, f2: Path) -> None:
     # =========================================================================
     # PAGE 1: Masthead, KPI Strip, Plain-English Explainer, Figure 1
     # =========================================================================
-    story.append(Paragraph("GENERAL SCIENCE BRIEF  |  SELF-ABSTRACTING NETWORKS (CONSOLIDATED EDITION)", st["kicker"]))
-    story.append(Paragraph("Teaching Machines to Find Simple Laws — From Molecules and Stock Crashes to Neptune and Rule 30", st["title"]))
+    story.append(Paragraph("GENERAL SCIENCE BRIEF  |  SELF-ABSTRACTING NETWORKS (WAVES 1–6 EDITION)", st["kicker"]))
+    story.append(Paragraph("Teaching Machines to Find Simple Laws — From Radiology and Sunspots to Neptune and Rule 30", st["title"]))
     story.append(Paragraph(
         "Most modern AI memorizes millions of flashcards without ever writing down a rule. We stress-tested a Self-Abstracting Network "
-        "(SAN) broadly across ~20 worlds—real telescopes, molecules, FDA drugs, stock crashes, city traffic, climate CO2, chaos, games, "
-        "black holes, and Wolfram automata—fixing nine real bugs along the way and teaching it when to step off the beaten path.",
+        "(SAN) broadly across 25+ worlds—telescopes, molecules, FDA drugs, de-identified medical scans, stock crashes, climate CO2, "
+        "277 years of sunspots, chaos, games, black holes, Wolfram automata, and adversarial sensor corruption—fixing 17 real bugs along the way.",
         st["deck"],
     ))
 
     kpi = Table([
-        [Paragraph("0 False Alarms", st["kpi_num"]), Paragraph("9 Bugs Fixed", st["kpi_num"]), Paragraph("~20 Worlds Tested", st["kpi_num"])],
+        [Paragraph("0 False Alarms", st["kpi_num"]), Paragraph("17 Bugs Fixed", st["kpi_num"]), Paragraph("25+ Worlds Tested", st["kpi_num"])],
         [
-            Paragraph("103/103 tests green + zero fake rules across 100+ noise traps & 20 years of S&amp;P 500 daily returns.", st["kpi_sub"]),
-            Paragraph("Broad testing caught 9 real flaws; adding 5 opt-in universal lenses beat neural nets across physics & climate.", st["kpi_sub"]),
-            Paragraph("From FDA drugs, Mauna Loa CO2 & Go snakes to inventing Neptune, rejecting Vulcan & cracking Rule 30.", st["kpi_sub"]),
+            Paragraph("114/114 tests green + zero fake rules across 150+ noise traps, d=2,000 spectra &amp; 20 yrs of S&amp;P 500 returns.", st["kpi_sub"]),
+            Paragraph("Adversarial testing caught 17 real flaws—from binary crashes &amp; OOD poles to 50-sigma spikes, NaNs &amp; multiclass.", st["kpi_sub"]),
+            Paragraph("Beats 2D CNNs on skin/breast scans, rediscovers blind zero-label Kepler &amp; Lambert W, invents Neptune &amp; cracks Rule 30.", st["kpi_sub"]),
         ],
     ], colWidths=[W / 3.0] * 3)
     kpi.setStyle(TableStyle([
@@ -381,13 +386,13 @@ def build_pdf(f1: Path, f2: Path) -> None:
     story.append(Spacer(1, 1))
     story.append(img1)
     story.append(Paragraph(
-        "<b>Figure 1 | Broad testing turns hidden walls into general wins.</b> "
-        "<b>a</b>, Fixing 9 bugs and adding an automatic Log Lens, 1-step composition, and continuous waves lifted SAN (green squares) "
-        "above neural networks (amber diamonds) on real NASA exoplanets (exact Kepler -1/3 law), 3D quantum Bell interference, raw 1/r^2 "
-        "gravity, 12-year future Mauna Loa CO2 (72x better than MLP!), real Chess endgames, and SDSS galaxy distances. "
-        "<b>b</b>, Out-of-sample breakthroughs when stepping off the smooth beaten path: odd primitives cracked sawtooth aliasing, 4-way "
-        "secret parity, and 6-qubit Ising OOD (-2.36 -> +0.94); graph-walks solved 4+ stone Go snakes (1.00); and pruned Sparse Wolfram "
-        "rollouts solved 24-step Rule 30 chaos and 6-step Conway's Life with zero intermediate frames.",
+        "<b>Figure 1 | Broad &amp; adversarial testing turns hidden walls into general wins.</b> "
+        "<b>a</b>, Fixing core bugs and adding an automatic Log Lens, 1-step composition, and waves lifted SAN (green squares) above neural "
+        "nets (amber diamonds) on NASA exoplanets (exact Kepler -1/3 law), 3D Bell interference, raw 1/r^2 gravity, 12-year future Mauna Loa "
+        "CO2 (72x better than MLP), real Chess endgames, and SDSS galaxies. "
+        "<b>b</b>, Out-of-sample breakthroughs across Waves 4–6: odd hyperbolas cracked 6-qubit Ising OOD (-2.36 -> +0.94); pruned Sparse "
+        "Wolfram solved 24-step Rule 30 (1.00); 1–2 morphological rules beat 2D CNNs on de-identified Breast Ultrasound (0.78 vs 0.63) and "
+        "Skin Microscopy (0.80 vs 0.76); Student-t likelihood resisted 50-sigma spikes (1.00 vs 0.67); and correlation NMS cracked d=2,000 spectra (0.98 vs Ridge 0.20).",
         st["cap"],
     ))
 
@@ -395,10 +400,10 @@ def build_pdf(f1: Path, f2: Path) -> None:
     # PAGE 2: Consolidated Tour Table of ~20 Worlds + 9 Bugs Fixed Callout
     # =========================================================================
     story.append(PageBreak())
-    story.append(Paragraph("Twenty Worlds Tested on a Desktop PC (Zero Supercomputers, Zero False Alarms)", st["h2"]))
+    story.append(Paragraph("Twenty-Five+ Worlds Tested on a Desktop PC (Zero Supercomputers, Zero False Alarms)", st["h2"]))
     story.append(Paragraph(
-        "Extending earlier DNA, music, image, and protein studies, we ran four broad waves across real public catalogs, chaotic physics, "
-        "messy human markets, and discrete computation—each paired with linear & neural baselines and shuffled-noise traps:",
+        "Extending earlier DNA, music, image, and protein studies, we ran six waves across real public catalogs, de-identified medical scans, "
+        "blind unsupervised tables, chaotic physics, messy markets, and adversarial sensor traps—each paired with baselines and shuffled nulls:",
         st["body"],
     ))
 
@@ -406,73 +411,68 @@ def build_pdf(f1: Path, f2: Path) -> None:
         [
             Paragraph("Arena", st["tbl_hdr"]),
             Paragraph("Real Data / Challenge", st["tbl_hdr"]),
-            Paragraph("What Consolidated SAN Found (Zero Hints)", st["tbl_hdr"]),
+            Paragraph("What Hardened SAN Found (Zero Hints)", st["tbl_hdr"]),
             Paragraph("Honest Limit / Lesson", st["tbl_hdr"]),
         ],
         [
-            Paragraph("<b>Telescopes &<br/>Climate (Real)</b>", st["tbl_bold"]),
-            Paragraph("6k SDSS galaxies, 6k NASA exoplanets, 68 yrs NOAA Mauna Loa CO2, USGS quakes.", st["tbl_cell"]),
-            Paragraph("Beat MLP on SDSS & NASA exoplanets (exact P^-0.333); extrapolated 2014-2026 CO2 to 2.05 ppm (72x better than MLP!) via quadratic drift + annual sine breathing.", st["tbl_cell"]),
-            Paragraph("Live global USGS quakes below M 4.0 show real seismic station incompleteness rolloff.", st["tbl_cell"]),
+            Paragraph("<b>Telescopes,<br/>Climate &amp; Sun*</b>", st["tbl_bold"]),
+            Paragraph("SDSS galaxies, NASA exoplanets, 68 yrs Mauna Loa CO2, 277 yrs SILSO sunspots, USGS.", st["tbl_cell"]),
+            Paragraph("Beat MLP on SDSS &amp; exoplanets (P^-0.333); extrapolated 12-yr CO2 to 2.05 ppm (72x better than MLP); 50-yr OOD sunspots R^2=0.885 (0 negative preds despite 64 exact zeros).", st["tbl_cell"]),
+            Paragraph("Live USGS quakes below M 4.0 show real seismic station incompleteness rolloff.", st["tbl_cell"]),
         ],
         [
-            Paragraph("<b>Physics, Chaos<br/>& Lambert W</b>", st["tbl_bold"]),
-            Paragraph("Raw 1/r^2 gravity, Lorenz, double pendulum, SIR, Lotka-Volterra & Lambert W.", st["tbl_cell"]),
-            Paragraph("Exact SIR (6x better OOD), Lotka-Volterra (33x better OOD), raw 1/r^2 (39% better OOD), exact pendulum & Kepler conservation laws (R^2=1.000), and 1-term implicit Lambert W (19x better OOD!).", st["tbl_cell"]),
-            Paragraph("Explicit Lambert W is transcendental; double pendulum's depth-3 denominator exceeds depth-2 compose.", st["tbl_cell"]),
+            Paragraph("<b>Physics, Chaos<br/>&amp; Blind Laws</b>", st["tbl_bold"]),
+            Paragraph("1/r^2 gravity, SIR, Lotka-Volterra, QM+Gravity &amp; zero-label implicit invariants.", st["tbl_cell"]),
+            Paragraph("6x-33x better OOD on SIR &amp; Lotka-Volterra; <b>with zero target y</b> rediscovered Kepler's 3rd Law + Earth year (366.5 d, R^2=0.9997) &amp; exact 1-rule ln(1-R_inf)=-R0*R_inf (1.000)!", st["tbl_cell"]),
+            Paragraph("Double pendulum's depth-3 denominator still exceeds depth-2 composition.", st["tbl_cell"]),
         ],
         [
-            Paragraph("<b>Quantum &<br/>QM + Gravity</b>", st["tbl_bold"]),
-            Paragraph("6-qubit Ising, 3D Bell-Singlet, COW neutrons & Hawking black holes.", st["tbl_cell"]),
-            Paragraph("Bell-Singlet 2.7x better than MLP on 2*pi OOD; odd hyperbolic sqrt(1+(s*h)^2) jumped Ising OOD R^2 from -2.36 -> +0.94; exact 3-decimal COW & Hawking exponents.", st["tbl_cell"]),
-            Paragraph("Familiar h^2 beats hyperbola on weak ID fields—classic first-story local-trap fog.", st["tbl_cell"]),
+            Paragraph("<b>Medical 2D &amp;<br/>Clinical (No PII)*</b>", st["tbl_bold"]),
+            Paragraph("De-identified MedMNIST (Chest X-Ray, Breast US, Skin), UCI Heart &amp; U-shaped traps.", st["tbl_cell"]),
+            Paragraph("1-2 readable rules beat 2D CNNs on Breast Ultrasound (0.779 vs 0.631) &amp; Skin Microscopy (0.802 vs 0.763); SAN+CNN hit 0.950 on Chest X-Ray; U-SAN held 0.982 OOD where MLP collapsed (-0.693).", st["tbl_cell"]),
+            Paragraph("Compact 28x28 thumbnails &amp; bulk lab scores complement—not replace—full 3D clinical imaging.", st["tbl_cell"]),
         ],
         [
-            Paragraph("<b>Chess, Go &<br/>Wolfram CAs</b>", st["tbl_bold"]),
-            Paragraph("28k UCI Chess KRK, 5x5 Go 4+ stone snakes, Rule 30/110 & Conway's Life.", st["tbl_cell"]),
-            Paragraph("Beat MLP on Chess ID/OOD (Neural Pioneer Hessian found King radial/Chebyshev distance); Graph-Walks solved Go 4+ snakes to 1.000; pruned Wolfram solved Rule 30/110 & Life OOD (1.000) with no middle frames!", st["tbl_cell"]),
+            Paragraph("<b>Chess, Go &amp;<br/>Wolfram CAs</b>", st["tbl_bold"]),
+            Paragraph("28k UCI Chess KRK, 5x5 Go 4+ stone snakes, Rule 30/110 &amp; Conway's Life.", st["tbl_cell"]),
+            Paragraph("Beat MLP on Chess ID/OOD; Graph-Walks solved Go 4+ snakes to 1.000; pruned Sparse Wolfram solved 24-step Rule 30 &amp; 6-step Life OOD (1.000) with zero middle frames!", st["tbl_cell"]),
             Paragraph("Iterated discrete CAs are noise-sensitive and strictly last-resort for discrete/grid worlds.", st["tbl_cell"]),
         ],
         [
-            Paragraph("<b>Molecules &<br/>Drugs (Real)</b>", st["tbl_bold"]),
-            Paragraph("Delaney ESOL (1,128), BBBP drugs (2,050), FDA ClinTox (1,484) via RDKit.", st["tbl_cell"]),
-            Paragraph("1 rule (H-bond donors) matched MLP on blood-brain drugs (0.83 OOD); 1 pure graph-topology rule (leaves x hetero_edges, zero chemistry!) beat MLP (0.814 OOD); refused fake FDA toxicity rules.", st["tbl_cell"]),
-            Paragraph("Clinical trial toxicity depends on 3D biological targets beyond bulk 2D descriptors.", st["tbl_cell"]),
+            Paragraph("<b>Drugs, Markets<br/>&amp; Traffic*</b>", st["tbl_bold"]),
+            Paragraph("ESOL, BBBP, FDA ClinTox (7.6% rare), 20 yrs S&amp;P 500, World Bank GDP, D.C. bikes.", st["tbl_cell"]),
+            Paragraph("Pure graph topology beat MLP on blood-brain drugs (0.814 OOD); rare-event fix unlocked ClinTox (0.676); 0 rules on S&amp;P returns + 1 rule ARCH volatility; KN split weekday/weekend bikes (0.956).", st["tbl_cell"]),
+            Paragraph("Clinical toxicity depends on 3D protein binding beyond 2D molecular descriptors.", st["tbl_cell"]),
         ],
         [
-            Paragraph("<b>Markets, Econ<br/>& Traffic (Real)</b>", st["tbl_bold"]),
-            Paragraph("20 yrs S&amp;P 500 (5,030 days), World Bank GDP, 17,379 hrs D.C. bike traffic.", st["tbl_cell"]),
-            Paragraph("Refused to gamble on S&amp;P 500 daily returns (0 rules!) while rediscovering real ARCH volatility clustering (1 rule); 1 rule beat MLP on World Bank GDP; KN split weekday vs. weekend traffic (0.956 OOD).", st["tbl_cell"]),
-            Paragraph("Sharp double-peaked commuter rush hour still favors MLP slightly over 10 smooth rules.", st["tbl_cell"]),
-        ],
-        [
-            Paragraph("<b>Math Games &<br/>Active Lab</b>", st["tbl_bold"]),
-            Paragraph("Matrix det, [A,B], derivative, primes, 6 Fog-of-Path traps & 80-shot active lab.", st["tbl_cell"]),
-            Paragraph("Exact R^2=1.000 on det(A), [A,B], triangular sum; 1 rule found Sieve of Eratosthenes (0.88); active SAN jumped 80-shot resonance lab from 0.66 (random) -> 0.997!", st["tbl_cell"]),
-            Paragraph("Full primality and multi-step theorem proofs remain genuine algorithmic walls.", st["tbl_cell"]),
+            Paragraph("<b>Adversarial<br/>Stress &amp; Math</b>", st["tbl_bold"]),
+            Paragraph("d=2,000 spectra, 1.2% rare events, 50-sigma spikes, 5% NaNs, 7-class, Simpson &amp; hysteresis.", st["tbl_cell"]),
+            Paragraph("d=2,000 spectra R^2=0.983 (5/5 seeds, 0 null FPs); Student-t resisted 50-sigma spikes (1.000); train-median NaN hit 0.9998; MulticlassSAN 68.0% (0.000 order gap); simplex R^2=0.999; KN hysteresis 1.000!", st["tbl_cell"]),
+            Paragraph("Raw degree angles (0-360) still need radian units for exact 1-term cos_diff.", st["tbl_cell"]),
         ],
     ]
-    t1 = Table(tour_rows, colWidths=[0.96 * inch, 1.44 * inch, 2.68 * inch, W - 5.08 * inch])
+    t1 = Table(tour_rows, colWidths=[0.96 * inch, 1.44 * inch, 2.74 * inch, W - 5.14 * inch])
     t1.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), TBL_HDR),
         ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, ROW_ALT]),
         ("BACKGROUND", (0, 1), (-1, 1), ROW_HI),
+        ("BACKGROUND", (0, 3), (-1, 3), ROW_HI),
         ("LINEBELOW", (0, 0), (-1, -1), 0.4, LINE),
-        ("TOPPADDING", (0, 0), (-1, -1), 3.0),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.0),
-        ("LEFTPADDING", (0, 0), (-1, -1), 4.2),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 4.2),
+        ("TOPPADDING", (0, 0), (-1, -1), 2.8),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.8),
+        ("LEFTPADDING", (0, 0), (-1, -1), 4.0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4.0),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
     ]))
     story.append(t1)
     story.append(Spacer(1, 5))
 
     story.append(_callout(
-        "NINE REAL ENGINE BUGS FIXED (BUG-001 TO BUG-009) + FIVE OPT-IN UNIVERSAL CAPABILITIES",
+        "SEVENTEEN REAL ENGINE BUGS FIXED (BUG-001 TO BUG-017) + UNIVERSAL OPT-IN CAPABILITIES",
         [
-            "<b>Core Fixes (BUG-001 to 004):</b> Fixed binary {0,1} probability crash (0.96 Chess draws), wired missing squares & distances, added marginality-safe hinges + physical-unit checks, and fixed unseen-context routing in the Kantorovich-Novozhilov planner.",
-            "<b>New-Primitive Hardening (BUG-005 to 009):</b> Banned super-exponential exp(x^2) in log-chart (NASA OOD 2150 -> 0.22); added pole-safe denominators (Chess OOD 175 -> 1.85); blocked constant-column ridge gaming (Go rule now pure 1.0*liberties); fixed exponential log-lens gating; and cached design columns for ~10x faster prune/swap.",
-            "<b>Five Opt-In Modules (100% Legacy-Invariant):</b> (1) Jacobian-exact Log Lens, (2) Depth-2 Composition + Waves + Prune/Swap, (3) Tabular Neural Pioneer (autograded Hessians), (4) Universal Graph-Walks, and (5) Toggleable Odd Primitives + Pruned Sparse Wolfram Fallback—all with <b>0 false alarms</b>.",
+            "<b>Waves 1–3 Core &amp; Lenses (BUG-001 to 009):</b> Native binary logistic readout, unwired squares/distances, marginality-safe hinges + units, unseen KN context routing, super-exponential &amp; pole guards, constant-column ridge gaming fix, exponential log-lens parity, and 10x column caching.",
+            "<b>Wave 5 Medical &amp; Blind Laws (BUG-010 to 012):</b> Train-BIC + full untouched X_val Kraft confirmation for compact clinical cohorts (unlocking Breast Ultrasound 0.779 &amp; UCI Heart 0.814 OOD), Pioneer standalone collinear confounder alarm, and permutation-guarded non-separable cross-terms (exact 1-rule blind Lambert W).",
+            "<b>Wave 6 Adversarial Hardening (BUG-013 to 017):</b> Correlation NMS for wide d&gt;&gt;n spectra (0.983 at d=2,000), minority-count rare-event trigger + stratified splits (1.2% anomalies 9/10 seeds), opt-in Student-t robust likelihood (1.000 under 50-sigma spikes), permutation-invariant MulticlassSAN, and train-median NaN imputation—<b>all 114/114 tests green with 0 false alarms</b>.",
         ],
         W,
     ))
@@ -530,60 +530,60 @@ def build_pdf(f1: Path, f2: Path) -> None:
     ))
 
     # =========================================================================
-    # PAGE 4: What Still Stumps SAN, Next 2D/Medical Frontiers, Credits, Provenance
+    # PAGE 4: What Still Stumps SAN, Remaining Frontiers, Credits, Provenance
     # =========================================================================
     story.append(PageBreak())
-    story.append(Paragraph("What Still Stumps the Machine — and Where to Go Next", st["h2"]))
+    story.append(Paragraph("What Still Stumps the Machine — and the Deeper Frontiers Ahead", st["h2"]))
     story.append(Paragraph(
-        "Across ~20 worlds, we have likely uncovered most of the common tabular and local-grid primitives. The remaining unsolved walls "
-        "point toward four genuinely deeper frontiers—where solutions look quite different from textbook equations:",
+        "Waves 5 and 6 crossed off three earlier frontiers—de-identified 2D medical morphology, U-shaped biological risk with collinear "
+        "confounders, and zero-label blind discovery of implicit laws (both separable Kepler's 3rd Law and non-separable Lambert W)—while "
+        "hardening SAN against wide spectra, rare events, 50-sigma spikes, NaNs, and multiclass traps. Four deeper frontiers remain:",
         st["body"],
     ))
     story.append(Paragraph(
-        "<b>1. Blind implicit & latent-world discovery:</b> Our Neptune tribunal already knew to test an orbiting mass, and our energy "
-        "conservation test knew which kinetic term to isolate. Fully unsupervised discovery of implicit invariants F(x_1,...,x_d) = 0 and "
-        "arbitrary unobserved latent actors—without hinting at their functional form—remains a wide-open frontier.",
+        "<b>1. Unhinted latent-actor &amp; causal-graph invention:</b> Our Neptune tribunal knew to test an orbiting mass, and our Simpson's "
+        "paradox probe required a hospital-site column to flip the pooled sign back to +2.0. Inventing unobserved latent variables and "
+        "causal directions purely from observational anomalies—without being handed candidate coordinates—remains genuinely hard.",
         st["bullet"],
     ))
     story.append(Paragraph(
-        "<b>2. Real 2D scientific & medical imaging (strictly de-identified public benchmarks):</b> Earlier image work focused on digits, "
-        "Omniglot characters, and painterly flowers/pets. Testing SAN + Graph-Walks + Odd Primitives on strictly anonymized, open-access "
-        "2D biomedical benchmarks (such as MedMNIST pathology tissue patches or chest X-ray pneumonia thumbnails, zero PII) asks whether "
-        "compact, readable morphological rules can complement black-box medical CNNs.",
+        "<b>2. Rich high-resolution 3D / multi-scale vision &amp; molecular binding:</b> Compact 2D morphology rules beat small CNNs on "
+        "28x28 Breast Ultrasound and Skin Microscopy and boosted Chest X-Ray when blended (0.950), but whole-slide pathology, 3D protein-drug "
+        "docking, and subtle clinical toxicity require learned hierarchical spatial features paired with symbolic top-level rules.",
         st["bullet"],
     ))
     story.append(Paragraph(
-        "<b>3. U-shaped biological risk & treatment-selection confounders:</b> In real clinical medicine (strictly de-identified public "
-        "tables), healthy physiology sits in the <i>middle</i> (both too low and too high vitals are dangerous—a natural fit for odd "
-        "lorentzian/hyperbolic primitives) while observational treatment bias often inverts naive correlations.",
+        "<b>3. Continuous-time PDEs, non-stationary waveforms &amp; angular geometry:</b> SAN nailed 50-year sunspot cycles and magnetic "
+        "hysteresis sign splits via KN, yet raw degree seams (359 deg vs 1 deg), coupled multi-field PDEs (Navier-Stokes, Turing patterns), "
+        "and real-time bursty ECG/seismic waveforms call for native phase-invariant and differential-operator primitives.",
         st["bullet"],
     ))
     story.append(Paragraph(
-        "<b>4. Multi-step algorithmic & proof search:</b> While pruned Sparse Wolfram fallbacks crack 1-rule iterated CAs (Rule 30, "
-        "Rule 110, Conway's Life), learning arbitrary multi-step symbolic programs, deep tactical Chess lookahead, and full mathematical "
-        "proofs requires composable search over state-transforming operators.",
+        "<b>4. Multi-step symbolic programs &amp; proof search:</b> Pruned Sparse Wolfram fallbacks crack 1-rule iterated cellular automata "
+        "(Rule 30, Rule 110, Conway's Life), but learning arbitrary multi-step algorithms, deep tactical Chess lookahead, and full "
+        "mathematical proofs requires composable search over state-transforming operators.",
         st["bullet"],
     ))
 
-    story.append(Spacer(1, 5))
+    story.append(Spacer(1, 4.5))
     story.append(Paragraph("Standing on Shoulders (Prior Science)", st["h2"]))
     story.append(Paragraph(
         "This is an empirical progress report, not a claim of theoretical novelty. Minimum Description Length and anytime testing build on "
-        "Rissanen, Grunwald, Ville, and Kraft; symbolic law discovery builds on Schmidt & Lipson, SINDy, and AI Feynman; Red Plenty / "
-        "reversible planning draws on Kantorovich, Novozhilov, and Dudkin-Ershov; cellular-automaton irreducibility draws on Wolfram & "
-        "Conway; reasoning-error audits draw on jutaipal/reasoning_helper. Real public data come from SDSS DR17, NASA Exoplanet Archive, "
-        "SPARC galaxies (Lelli et al. 2016), Pantheon+ SNe (Brout et al. 2022), UCI Chess KRK & Bike Sharing, MoleculeNet/RDKit (ESOL, "
-        "BBBP, ClinTox), World Bank Open Data, Yahoo Finance S&amp;P 500, NOAA GML Mauna Loa CO2, and the USGS Earthquake Feed.",
+        "Rissanen, Grunwald, Ville, and Kraft; symbolic law discovery builds on Schmidt &amp; Lipson, SINDy, and AI Feynman; Red Plenty / "
+        "reversible planning draws on Kantorovich, Novozhilov, and Dudkin-Ershov; cellular-automaton irreducibility draws on Wolfram &amp; "
+        "Conway; reasoning-error audits draw on jutaipal/reasoning_helper. Strictly de-identified public data come from SDSS DR17, NASA "
+        "Exoplanet Archive, SPARC (Lelli et al. 2016), Pantheon+ (Brout et al. 2022), MedMNIST v2 (Yang et al. 2023, zero PII), UCI Chess, "
+        "Bike &amp; Cleveland Heart, MoleculeNet/RDKit (ESOL, BBBP, ClinTox), World Bank, Yahoo S&amp;P 500, NOAA CO2, SILSO Sunspots, and USGS.",
         st["body"],
     ))
 
-    story.append(Spacer(1, 5))
+    story.append(Spacer(1, 4.5))
     story.append(Paragraph("The Conversation That Guided This Exploration", st["h2"]))
     p_tbl = Table([[Paragraph(
-        "\"try SAN on physics, quantum mech, astronomy, chess and go...\" -> \"gravity from planets and spinning galaxies? Galileo vs Pope? "
-        "dark matter & dark energy?\" -> \"check red plenty, fix bugs, do we need new primitives?\" -> \"generalise neural pioneer, small "
-        "molecules & drugs, economics, chaos (product log!), QM+gravity, math as a game\" -> \"noisy real data like stock prices & traffic, "
-        "graph primitives, odd primitives to escape the fog of the path well travelled, and a sparse Wolfram grid of last resort\"",
+        "\"try SAN on physics, quantum mech, astronomy, chess and go...\" -&gt; \"Galileo vs Pope, dark matter &amp; dark energy?\" -&gt; "
+        "\"check red plenty, fix bugs, generalise neural pioneer, drugs, chaos (product log!), QM+gravity, math as a game\" -&gt; \"noisy stock "
+        "prices &amp; traffic, graph &amp; odd primitives, sparse Wolfram fallback\" -&gt; \"2D de-identified medical imaging, U-shaped risk &amp; "
+        "blind laws\" -&gt; \"think broadly: wide spectra, rare events, 50-sigma outliers, NaNs, multiclass, Simpson's paradox &amp; hysteresis\"",
         st["prompt"],
     )]], colWidths=[W])
     p_tbl.setStyle(TableStyle([
@@ -591,28 +591,28 @@ def build_pdf(f1: Path, f2: Path) -> None:
         ("BOX", (0, 0), (-1, -1), 0.6, LINE),
         ("LEFTPADDING", (0, 0), (-1, -1), 8),
         ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-        ("TOPPADDING", (0, 0), (-1, -1), 5.2),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 5.2),
+        ("TOPPADDING", (0, 0), (-1, -1), 4.8),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4.8),
     ]))
     story.append(p_tbl)
 
-    story.append(Spacer(1, 6))
+    story.append(Spacer(1, 5.5))
     story.append(HRFlowable(width="100%", thickness=0.7, color=LINE))
-    story.append(Spacer(1, 3.5))
+    story.append(Spacer(1, 3.0))
 
     prov = Table([[
         Paragraph(
-            "<b>Reproducibility & Verification</b><br/>"
+            "<b>Reproducibility &amp; Verification</b><br/>"
             "Branch: san-primitives-lens-compose (off san-red-plenty-bugfix)<br/>"
-            "Tests: 103/103 passing + bit-for-bit legacy default invariance verified<br/>"
-            "Compute: Desktop RTX 3060 + i9 | Paid API spend: $0.00 | Ledger: BUGS.md",
+            "Tests: 114/114 passing + bit-for-bit legacy default invariance verified<br/>"
+            "Bugs Fixed: 17/17 (BUG-001..017 in BUGS.md) | Paid API spend: $0.00",
             st["foot"],
         ),
         Paragraph(
-            "<b>Real Public Datasets (SHA-256 prefix8)</b><br/>"
+            "<b>Real Public Datasets (SHA-256 prefix8, Zero PII)</b><br/>"
             "SDSS: a0715919 | NASA Exo: c188655e | SPARC: 9108994b | Pantheon+: 1cb0fc37<br/>"
-            "UCI Chess: 497b61d2 | ESOL: 8c06a76f | BBBP: d07a3848 | ClinTox: 7324a84a<br/>"
-            "WorldBank: 877e0557 | S&P500: 1926e359 | Bike: b70182d0 | NOAA CO2: 6b9fb4b2 | USGS: 614cfcc9",
+            "MedMNIST (Pneu/Breast/Derma): e1792d3f/3a22d2a4/1a309fec | UCI Heart: a74b7efa<br/>"
+            "ESOL/BBBP/ClinTox: 8c06a76f/d07a3848/7324a84a | CO2: 6b9fb4b2 | SILSO: 89f7a2e6",
             st["foot"],
         ),
     ]], colWidths=[W * 0.47, W * 0.53])
