@@ -1,0 +1,8 @@
+arm	setup_work_F	mean_online_work_c	solve_rate_all	solve_rate_non_null	null_fd_rate	catastrophic_rate	mean_nrmse_non_null	mean_r2_non_null	pref_remedy_acc	mean_wall_ms
+Fixed_Level0_1x	0.0	3957.7	0.5	0.4286	0.0	0.275	0.5767	0.5496	0.375	86.552
+Fixed_Level0_4x_Enum	0.0	71995.8	0.5	0.4286	0.0	0.275	0.5678	0.562	0.125	434.111
+Fixed_Recursive_L2_Always	556528.0	50293.2	0.625	0.5714	0.0	0.15	0.4467	0.6755	0.125	437.476
+Fixed_Memory_Always	0.0	46059.2	0.625	0.5714	0.0	0.15	0.4556	0.6521	0.125	366.409
+Fixed_Neural_Always	0.0	20637.7	0.625	0.5714	0.0	0.275	0.5192	0.5939	0.125	369.959
+HASA_Adaptive_Director	2034698.0	27410.1	0.925	0.9143	0.0	0.025	0.2299	0.8446	0.725	346.664
+Oracle_Best_Action	0.0	24154.8	0.925	0.9143	0.0	0.025	0.2296	0.8447	0.875	258.892
