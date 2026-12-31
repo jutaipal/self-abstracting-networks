@@ -134,3 +134,54 @@
 - **Location:** `san/session/engine.py` (`_screen_active_compositions` denominator eligibility & floor)
 - **Observed Symptom:** On `chess_a_krk_depth` seed `137`, `pair_prod_0_1` happened to stay positive on the training White-King files `a..d`, so `compose_ratio_pos(neg_part_prod_5_1, pair_prod_0_1)` passed train/val screening (`ID RMSE = 1.3832`) and then hit a pole (`OOD RMSE = 175.26`) when unseen OOD White-King files crossed `0`.
 - **Root Cause & Fix:** Added `_is_safe_pos_denom` restricting `ratio_pos`/`inv_pos`/`inv_sum_sq` denominators to structurally non-negative or positive continuous features strictly bounded away from zero (`min > 0.1 * std`), with a pole-safe `0.5 * min_train` floor.
+
+---
+
+## `BUG-007` — Constant columns (`std == 0`) form `pair_prod(const, x)` and game L2 ridge penalty to beat `linear(x)`
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`019edf7`)
+- **Severity:** `P1-Silent-Misattribution`
+- **Status:** `FIXED` (on `san-primitives-lens-compose`, verified `99/99` pytest green)
+- **Fix Summary:** Filtered zero-variance columns out of pairwise screening, skipped redundant `abs(x)` on strictly non-negative columns, and made `_fit_ridge` uniformly scale-invariant across all columns. Verified `X = [4.0, x], y = x` now selects cleanly `[('linear_1', 1.0)]` (`test_bug007_constant_column_never_games_ridge_and_bug008_log_lens_recovers_exponential`).
+- **Location:** `san/session/engine.py` (`_screen_interactions_equivariant` missing zero-variance filter + `_fit_ridge` unstandardized L2 penalty when feature stds are within `[0.05, 15]`)
+- **Minimal Reproducer:**
+  ```python
+  import numpy as np
+  from san.session import SANSession, SessionBudget
+  rng = np.random.default_rng(0)
+  x = rng.uniform(0, 6, 800)
+  X = np.column_stack([np.full(800, 4.0), x])
+  sess = SANSession(X[:400], x[:400], X[400:], x[400:], strategy={"interaction_order": 2}, budget=SessionBudget(max_rounds=4), seed=42)
+  sess.run()
+  print([(sp.feature_id, round(w, 4)) for sp, w in zip(sess.active_features, sess.weights_)])
+  # Output: [('pair_prod_0_1', 0.25)] instead of [('linear_1', 1.0)]!
+  ```
+- **Observed Symptom:** On `graph_go_4stone_snakes`, SAN selected `pair_prod(walk_seed_deg, walk_boundary_state_0)` (`w = +0.25`, `8` bits) instead of `linear(walk_boundary_state_0)` (`w = +1.0`, `4` bits) because `walk_seed_deg = 4.0` was constant and multiplying `x` by `4` cut unstandardized L2 ridge shrinkage 16× on near-zero-noise data.
+- **Suggested Fix:** Exclude zero-variance (`std <= 1e-8`) columns from pairwise interaction screening AND apply scale-invariant ridge uniformly across all feature columns so multiplying a column by a constant `c` never changes ridge shrinkage.
+
+---
+
+## `BUG-008` — Automatic Log Lens (`_try_automatic_log_lens`) vetoes true exponential/power-law laws via unweighted raw-$y$ RMSE & penalizes `linear` inside `log` chart
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`019edf7`)
+- **Severity:** `P2-Numeric/API`
+- **Status:** `FIXED` (on `san-primitives-lens-compose`, verified `99/99` pytest green)
+- **Fix Summary:** Put `linear` (`exp(a*x)`) and `log_pos` (`x^a`) on equal 4-bit footing inside `target_chart='log'`, removed premature raw-MSE shortcut when log-RMSE > `0.04`, and gated `_try_automatic_log_lens` on Jacobian-exact NLL bits plus multi-scale log-RMSE improvement (`OOD R² > 0.99` on exponential Gutenberg–Richter decay; also confirmed real live USGS `M 2.5..4.5` catalog has genuine sub-`M 4.0` seismic completeness rolloff).
+- **Location:** `san/session/engine.py` (`_try_automatic_log_lens` line `delta_cf_rmse < 0.0` + `_generate_autonomous_candidates` `lin_sb = 6.0` inside `target_chart == "log"`)
+- **Observed Symptom:** On real USGS global earthquakes (`earth_usgs_gutenberg_richter`, true exponential Gutenberg–Richter $\log N = a - b M$) and real World Bank GDP (`econ_wb_cobb_douglas`), unweighted raw-$y$ RMSE is dominated by the top 1% largest values (`N ~ 1,500` or US/China GDP), vetoing the Log Lens even when exact Jacobian-corrected raw-$y$ NLL improves; meanwhile charging `linear` 6 bits vs. `log_pos` 4 bits inside `target_chart='log'` biased USGS toward `log(M)` instead of exact `linear(M)` (`exp(-b M)`).
+- **Suggested Fix:** Inside `target_chart='log'`, charge `linear` and `log_pos` equally (`4.0` bits each, representing exact exponential vs. power-law scaling), and gate `_try_automatic_log_lens` strictly on Jacobian-exact raw-$y$ NLL bits + log-space RMSE (or relative error) rather than unweighted raw-$y$ RMSE.
+
+---
+
+## `BUG-009` — `enable_prune_replace=True` recomputes `eval_feature_spec` in an uncached inner loop (10× slowdown on large $N$)
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`019edf7`)
+- **Severity:** `P2-Performance`
+- **Status:** `FIXED` (on `san-primitives-lens-compose`, verified `99/99` pytest green)
+- **Fix Summary:** Added train/val evaluated-column memoization (`_col_cache_tr`, `_col_cache_va`) inside `SANSession._build_design` (cleared on state restore), eliminating redundant `eval_feature_spec` passes inside prune/swap loops.
+- **Location:** `san/session/engine.py` (`_try_backward_prune`, `_try_one_for_one_swap`, `_build_design`)
+- **Observed Symptom:** On `traffic_uci_bike_hourly` (`N = 17,379`, `10` active features), Wave-3 took `196s` (mostly in `_try_backward_prune` + `_try_one_for_one_swap` calling `_build_design` without caching evaluated train/val feature columns).
+- **Suggested Fix:** Memoize evaluated `(X_train, X_val)` columns by `feature_id` inside `SANSession` so repeated ridge/prune/swap evaluations simply stack cached 1D arrays in microseconds.

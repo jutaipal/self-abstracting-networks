@@ -431,6 +431,8 @@ class SANSession:
                         )
                     )
         self._feature_scales: Dict[str, float] = {}
+        self._col_cache_tr: Dict[str, np.ndarray] = {}
+        self._col_cache_va: Dict[str, np.ndarray] = {}
         self.weights_: np.ndarray = np.zeros(0, dtype=np.float64)
         self.bias_: float = 0.0
         self.resid_std_: float = 1.0
@@ -569,11 +571,17 @@ class SANSession:
         triples_out: List[Dict[str, Any]] = []
 
         if include_pairs and d >= 2:
-            # For d <= 96, scan ALL d columns exactly in vectorized BLAS (< 2 ms)!
-            cols_p = self._select_equivariant_coord_subset(r_tr - float(np.mean(r_tr)), max_coords=96)
+            # Exclude constant (zero-variance) columns from pairwise screens so `pair_prod(const, x)`
+            # can never impersonate `linear(x)` or game ridge regularization (BUG-007 fix!).
+            nonconst_mask = np.std(self.X_train, axis=0) > 1e-8
+            if int(np.sum(nonconst_mask)) >= 2:
+                cols_p = self._select_equivariant_coord_subset(r_tr - float(np.mean(r_tr)), max_coords=96)
+                cols_p = cols_p[nonconst_mask[cols_p]]
+            else:
+                cols_p = np.zeros(0, dtype=np.int64)
             Xp = X_scr[:, cols_p]
             m = len(cols_p)
-            iu, ju = np.triu_indices(m, k=1)
+            iu, ju = np.triu_indices(m, k=1) if m >= 2 else (np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.int64))
 
             def _scan_pair_kind(M_mat: np.ndarray, kind_name: str) -> None:
                 # Vectorized exact centered correlation for all m*(m-1)/2 pairs!
@@ -834,10 +842,21 @@ class SANSession:
         n = len(X)
         if not features:
             return np.ones((n, 1), dtype=np.float64)
+        cache = None
+        if X is self.X_train:
+            cache = self._col_cache_tr
+        elif X is self.X_val:
+            cache = self._col_cache_va
         cols = []
         for sp in features:
-            sc = self._compute_train_scale(sp)
-            cols.append(eval_feature_spec(sp, X, train_stats={"scale": sc})[:, None])
+            if cache is not None and sp.feature_id in cache:
+                col_v = cache[sp.feature_id]
+            else:
+                sc = self._compute_train_scale(sp)
+                col_v = eval_feature_spec(sp, X, train_stats={"scale": sc})
+                if cache is not None:
+                    cache[sp.feature_id] = col_v
+            cols.append(col_v[:, None])
         cols.append(np.ones((n, 1), dtype=np.float64))
         return np.concatenate(cols, axis=1)
 
@@ -927,15 +946,10 @@ class SANSession:
         A = self._build_design(self.X_train, features)
         p = A.shape[1]
         k = p - 1
-        # Scale-invariant ridge via exact affine standardization S when heterogeneous feature scales
-        # exist (e.g. raw physical units spanning 10^-2..10^4) or log chart is active!
-        use_scale_inv = (self.target_chart == "log")
-        if not use_scale_inv and k >= 1:
-            col_stds = np.std(A[:, :k], axis=0)
-            pos_stds = col_stds[col_stds > 1e-8]
-            if len(pos_stds) >= 1 and (float(np.max(pos_stds)) > 15.0 or float(np.min(pos_stds)) < 0.05):
-                use_scale_inv = True
-        if use_scale_inv and k >= 1:
+        # Uniformly scale-invariant ridge via exact affine standardization S (BUG-007 fix!):
+        # prevents multiplying a column by a constant `c` from gaming the L2 penalty AND keeps
+        # heterogeneous raw physical units (10^-4..10^4) numerically well-conditioned!
+        if k >= 1:
             means = np.mean(A[:, :k], axis=0)
             stds = np.std(A[:, :k], axis=0)
             stds = np.where(stds < 1e-8, 1.0, stds)
@@ -947,8 +961,6 @@ class SANSession:
             G_std = A_std.T @ A_std + reg
             coef_std = np.linalg.solve(G_std, A_std.T @ y_fit)
             cov_inv_std = np.linalg.inv(G_std + 1e-9 * np.eye(p))
-            # Map standardized coefficients & covariance exactly back to original A coordinates:
-            # A_std = A @ S  =>  coef_orig = S @ coef_std, cov_inv_orig = S @ cov_inv_std @ S.T
             S = np.zeros((p, p), dtype=np.float64)
             for j in range(k):
                 S[j, j] = 1.0 / stds[j]
@@ -1473,9 +1485,10 @@ class SANSession:
             lin_scores.append((round(sc, 6), j))
         lin_scores.sort(key=lambda t: t[0], reverse=True)
         n_lin_budget = min(self.n_features, max_c if (order == 1 and warp < 2) else max(4, max_c // 2))
-        lin_sb = 6.0 if self.target_chart == "log" else 4.0
+        # Equal 4-bit footing for `linear` (exact exponential exp(a*x)) and `log_pos` (exact power law x^a)
+        # inside target_chart='log' (BUG-008 fix: prevents biasing Gutenberg-Richter exp(-b*M) toward M^-a!)
         for _sc, j in lin_scores[:n_lin_budget]:
-            _add(make_feature_spec("linear", [j], origin="autonomous", struct_bits=lin_sb))
+            _add(make_feature_spec("linear", [j], origin="autonomous", struct_bits=4.0))
 
         # 2b. Univariate nonlinear screen: `square`, `abs`, continuous `hinge_pos`, plus
         #     optional `log_pos`/`inv_pos` (Log Lens) and `sin`/`cos` (Periodic) when enabled!
@@ -1492,9 +1505,9 @@ class SANSession:
                 continue
             # Log-chart stability theorem: inside target_chart='log' (y_hat = exp(z_hat)),
             # prohibit super-exponential `square` (exp(x^2) explodes OOD!); prefer exact power laws `log_pos`!
-            uni_ops: List[Tuple[str, np.ndarray, Optional[Dict[str, Any]]]] = [
-                ("abs", np.abs(xj), None),
-            ]
+            uni_ops: List[Tuple[str, np.ndarray, Optional[Dict[str, Any]]]] = []
+            if float(np.min(xj)) < 0.0:
+                uni_ops.append(("abs", np.abs(xj), None))
             if self.target_chart != "log":
                 uni_ops.insert(0, ("square", xj ** 2, None))
             if want_log_uni and self._train_pos_floors[j] is not None and self._train_is_continuous[j]:
@@ -2231,10 +2244,8 @@ class SANSession:
         cur_splits = self._evaluate_mdl_splits(
             self.active_features, self.weights_, self.bias_, self.resid_std_, self.cov_inv_
         )
-        # Skip if raw chart already achieves near-exact fit (< 0.5% unexplained variance on val_screen)
-        y_sc_var = float(np.var(self.y_val[self._val_screen_idx])) + 1e-12
-        if (cur_splits["val_screen_rmse"] ** 2) / y_sc_var < 0.005:
-            return False
+        # Always let the isolated log-chart sibling compete fairly on untouched val_confirm
+        # (even if a complicated multi-term raw polynomial approximated a 1-term log/exp law!)
 
         sib_strat = dict(self.strategy)
         sib_strat["enable_log_lens"] = False  # prevent nested recursion
@@ -2278,7 +2289,17 @@ class SANSession:
         req_bits = kraft_warp_margin_bits(k_out=1, warp_idx=self._kraft_eval_step, alpha_warp=self.kraft_alpha)
         delta_cf_mdl = sib_splits["val_confirm_mdl_bits"] - cur_splits["val_confirm_mdl_bits"]
         delta_cf_rmse = sib_splits["val_confirm_rmse"] - cur_splits["val_confirm_rmse"]
-        accepted = bool((delta_cf_mdl < -req_bits) and (delta_cf_rmse < 0.0))
+        # Multi-scale relative/log-RMSE check (BUG-008 fix!): when y spans >= 5x dynamic range
+        # (e.g. earthquakes 1500..5 or GDP $0.5B..$20,000B), unweighted raw MSE is dominated 99%
+        # by the largest 1% of points; allow exact Jacobian NLL bits + log-space RMSE improvement!
+        y_cf = self.y_val[self._val_confirm_idx]
+        dyn_ratio = float(np.max(y_cf)) / max(float(np.min(y_cf)), 1e-12)
+        p_raw_cf = np.maximum(self.predict(self.X_val[self._val_confirm_idx]).mean, 1e-12)
+        p_sib_cf = np.maximum(sib.predict(self.X_val[self._val_confirm_idx]).mean, 1e-12)
+        log_rmse_raw = float(math.sqrt(float(np.mean((np.log(y_cf) - np.log(p_raw_cf)) ** 2))))
+        log_rmse_sib = float(math.sqrt(float(np.mean((np.log(y_cf) - np.log(p_sib_cf)) ** 2))))
+        err_improved = (delta_cf_rmse < 0.0) or (dyn_ratio >= 5.0 and log_rmse_sib < log_rmse_raw * 0.90)
+        accepted = bool((delta_cf_mdl < -req_bits) and err_improved)
         self.revision_history.append(
             RevisionRecord(
                 step=self.round_idx,
@@ -2417,6 +2438,8 @@ class SANSession:
         self.eki_candidates = [FeatureSpec.from_dict(d) for d in st["eki_candidates"]]
         self.active_features = [FeatureSpec.from_dict(d) for d in st["active_features"]]
         self._feature_scales = {str(k): float(v) for k, v in st["feature_scales"].items()}
+        self._col_cache_tr = {}
+        self._col_cache_va = {}
         self.weights_ = np.asarray(st["weights"], dtype=np.float64)
         self.bias_ = float(st["bias"])
         self.resid_std_ = float(st["resid_std"])
