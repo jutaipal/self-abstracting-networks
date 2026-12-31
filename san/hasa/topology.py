@@ -1006,11 +1006,14 @@ class NeuralTopologyProbe:
 
         r2_oof = np.where(active, r2_oof, 0.0)
         self.feature_r2_ = r2_oof
-        # Finite-sample Bonferroni-scaled floor so pure noise max-over-d peers never trips GIGO!
-        dyn_thresh = max(self.r2_thresh, 2.2 * math.log(max(d, 4)) / max(len(va), 20))
+        # Finite-sample Bonferroni-scaled floor over 2*d*(d-1) peer-target regressions so pure noise never trips GIGO!
+        dyn_thresh = max(self.r2_thresh, 2.0 * math.log(max(2 * d * max(d - 1, 1), 8)) / max(len(va), 20))
         mask = active & (r2_oof >= dyn_thresh)
         self.mask_ = mask
         gigo_noise = int(np.sum(mask)) < 2
+        if gigo_noise:
+            self.mask_ = np.zeros(d, dtype=bool)
+            mask = self.mask_
 
         W = rng.normal(0.0, 1.0 / math.sqrt(max(int(np.sum(mask)), 1)), size=(d, self.hidden_dim))
         b = rng.uniform(-0.8, 0.8, size=self.hidden_dim)

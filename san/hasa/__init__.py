@@ -154,6 +154,11 @@ from .tabular_pioneer import (
     TabularNeuralPioneerAdviser,
     TabularPioneerAudit,
 )
+from .topological_adviser import (
+    TopologicalAdviserAudit,
+    TopologicalPeelerAdviser,
+    build_topological_peeler_pillar,
+)
 from .topology import (
     BettiScalePoint,
     FeaturePatternPrefilter,
@@ -213,7 +218,10 @@ __all__ = [
     "NeuralTopologyProbe",
     "NeuralTopologyReport",
     "PeeledManifold",
+    "TopologicalAdviserAudit",
     "TopologicalPeeler",
+    "TopologicalPeelerAdviser",
+    "build_topological_peeler_pillar",
     "ExperimentalDirectionHead",
     "ExperimentalPlan",
     "ExternalEKIPillar",
