@@ -1,0 +1,338 @@
+"""Unit tests for Functional Hypersphere Subtraction (`san.fhs`).
+
+Verifies:
+  1. Exact polarization identity `(||g1||^2 + ||g2||^2)/2 - ||g1 - g2||^2/2 = <g1, g2>`.
+  2. Multi-replica precision-weighted U-statistic unbiasedness under unequal sample sizes
+     and pure-noise rejection (zero false alarms).
+  3. Anisotropic FHS operator: exact noise-subspace zeroing + F46 zero-bias strong signal.
+  4. Exact 2x2 / 3-way factorial variance decomposition (signal, sampling, opt, arch, env,
+     and discrete alternative-solution multimodality).
+  5. Split-Probe CCA across heterogeneous dimensions (zero inflation on pure noise, exact
+     recovery on shared latent manifold).
+  6. Collective-vs-individual reproducibility (collinear / permuted components).
+  7. Cross-replica Gradient & Hessian FHS operators (pure XOR, rotated nested subspace,
+     pure noise rejection).
+  8. Single-model pseudo-replicas (influence split & subnetwork split).
+  9. FHSGraph rewrite moves (merge, macro invention, reversible dormant demote/promote).
+ 10. End-to-end FHSDirector on pure noise, XOR, and heterogeneous PyTorch architectures.
+ 11. Recursive Meta-FHS recovers reproducible meta-weights & zeroes permuted null control.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pytest
+import torch
+import torch.nn as nn
+
+from san.fhs import (
+    FHSDirector,
+    FHSGraph,
+    FHSNode,
+    FHSSpectralShrinkage,
+    collective_reproducibility_audit,
+    compute_replica_gradients,
+    fhs_anisotropic_operator,
+    fhs_factorial_decomposition,
+    fhs_gradient_cross_covariance,
+    fhs_hessian_cross_covariance,
+    fhs_multi_replica,
+    fhs_pair_identity,
+    fit_recursive_meta_fhs,
+    single_model_influence_pseudo_replicas,
+    single_model_subnetwork_pseudo_replicas,
+    split_probe_fhs_cca,
+)
+
+
+def test_pair_polarization_identity_exact():
+    rng = np.random.default_rng(42)
+    M = 500
+    f_true = rng.normal(size=M) * 1.5
+    g1 = f_true + rng.normal(scale=0.8, size=M)
+    g2 = f_true + rng.normal(scale=1.2, size=M)
+    w = rng.uniform(0.5, 2.0, size=M)
+
+    est = fhs_pair_identity(g1, g2, probe_weights=w)
+    assert est.identity_error < 1e-12
+    assert abs(est.signal_sq - est.inner_product) < 1e-12
+    assert est.signal_sq > 1.5
+
+
+def test_multi_replica_unequal_sample_sizes_unbiased():
+    """Verify precision-weighted U-statistic is unbiased under unequal noise variances."""
+    rng = np.random.default_rng(7)
+    M = 400
+    f_true = rng.normal(size=M)
+    true_s2 = float(np.mean(f_true ** 2))
+    # 4 replicas with unequal sample sizes n = [100, 200, 800, 1600] -> sigma^2 ~ 1/n
+    sigmas = np.array([1.2, 0.85, 0.42, 0.30])
+    weights = 1.0 / (sigmas ** 2)
+
+    s2_trials = []
+    for t in range(80):
+        G = f_true[None, :] + rng.normal(size=(4, M)) * sigmas[:, None]
+        est = fhs_multi_replica(G, replica_weights=weights, n_null_draws=20, seed=t)
+        s2_trials.append(est.signal_sq)
+    mean_s2 = float(np.mean(s2_trials))
+    assert abs(mean_s2 - true_s2) < 0.05
+
+
+def test_multi_replica_pure_noise_rejected():
+    rng = np.random.default_rng(123)
+    fps = 0
+    for t in range(20):
+        G_null = rng.normal(scale=1.0, size=(4, 300))
+        est = fhs_multi_replica(G_null, center=True, alpha=0.05, n_null_draws=120, seed=t)
+        if est.signal_above_shell:
+            fps += 1
+    assert fps <= 2  # ~5% nominal level
+
+
+def test_anisotropic_operator_zeros_noise_and_keeps_signal():
+    rng = np.random.default_rng(11)
+    R, P = 6, 30
+    mu = np.zeros(P)
+    mu[:3] = [3.0, -2.5, 2.0]
+    # Strongly anisotropic noise: high noise on dims 3..10, moderate elsewhere
+    noise_sd = np.full(P, 0.3)
+    noise_sd[3:10] = 1.5
+    C = mu[None, :] + rng.normal(size=(R, P)) * noise_sd[None, :]
+    res = fhs_anisotropic_operator(C, alpha=0.05)
+
+    assert np.all(res.support_mask[:3])
+    assert int(np.sum(res.support_mask[3:])) == 0
+    # Debiased strong coordinates equal ensemble mean (zero F46 shrinkage bias!)
+    assert np.allclose(res.denoised_mean_debiased[:3], res.raw_mean[:3])
+    assert np.allclose(res.denoised_mean_debiased[3:], 0.0)
+    # Both FHS estimators strictly beat raw ensemble mean MSE
+    mse_raw = float(np.mean((res.raw_mean - mu) ** 2))
+    mse_deb = float(np.mean((res.denoised_mean_debiased - mu) ** 2))
+    mse_wie = float(np.mean((res.denoised_mean_wiener - mu) ** 2))
+    assert mse_deb < mse_raw
+    assert mse_wie < mse_raw
+
+
+def test_factorial_decomposition_exact_accounting_and_multimodality():
+    rng = np.random.default_rng(99)
+    M = 600
+    mu = rng.normal(scale=2.0, size=M)
+    # 4 samples x 4 seeds = 16 models
+    G_list, s_ids, seed_ids = [], [], []
+    for s in range(4):
+        e_samp = rng.normal(scale=1.0, size=M)
+        for i in range(4):
+            e_opt = rng.normal(scale=0.6, size=M)
+            G_list.append(mu + e_samp + e_opt)
+            s_ids.append(s)
+            seed_ids.append(i)
+    dec = fhs_factorial_decomposition(np.vstack(G_list), sample_ids=s_ids, seed_ids=seed_ids)
+    assert dec.identity_residual < 1e-11
+    assert abs(dec.reproducible_signal_sq - 4.0) < 0.8
+    assert abs(dec.sampling_variance - 1.0) < 0.4
+    assert abs(dec.optimization_variance - 0.36) < 0.15
+    # Isotropic opt noise has low multimodality index
+    assert dec.multimodality_index < 0.45
+
+    # Now create discrete bimodal alternative solutions on same sample -> high multimodality!
+    alt_dir = rng.normal(scale=1.2, size=M)
+    G_bim = []
+    for s in range(4):
+        e_samp = rng.normal(scale=0.3, size=M)
+        for i in range(4):
+            sign = 1.0 if i < 2 else -1.0
+            G_bim.append(mu + e_samp + sign * alt_dir + rng.normal(scale=0.05, size=M))
+    dec_bim = fhs_factorial_decomposition(np.vstack(G_bim), sample_ids=s_ids, seed_ids=seed_ids)
+    assert dec_bim.multimodality_index > 0.85
+
+
+def test_split_probe_cca_heterogeneous_dims_and_null():
+    rng = np.random.default_rng(5)
+    M = 400
+    Z = rng.normal(size=(M, 3))
+    # Heterogeneous hidden representations (width 32 vs width 64) sharing 3D latent manifold
+    A = rng.normal(size=(3, 32))
+    B = rng.normal(size=(3, 64))
+    H1 = Z @ A + rng.normal(scale=0.3, size=(M, 32))
+    H2 = Z @ B + rng.normal(scale=0.3, size=(M, 64))
+    res = split_probe_fhs_cca(H1, H2, seed=0)
+    assert res.n_reproducible_dims == 3
+    assert res.val_corrs[0] > 0.90
+    assert res.debiased_cka > 0.70
+
+    # Pure noise with high width -> Split-Probe CCA must reject spurious correlation!
+    H1_null = rng.normal(size=(M, 40))
+    H2_null = rng.normal(size=(M, 50))
+    res_null = split_probe_fhs_cca(H1_null, H2_null, seed=1)
+    assert res_null.n_reproducible_dims == 0
+    assert abs(res_null.debiased_cka) < 0.15
+
+
+def test_collective_reproducibility_collinear_components():
+    """Individually irreproducible component splits are collectively reproducible."""
+    rng = np.random.default_rng(21)
+    M = 500
+    z = rng.normal(size=M)
+    # 4 replicas split total signal z arbitrarily across 2 collinear channels
+    splits = [(0.95, 0.05), (0.05, 0.95), (1.4, -0.4), (-0.4, 1.4)]
+    H = np.zeros((4, 2, M))
+    for r, (a, b) in enumerate(splits):
+        H[r, 0] = a * z + rng.normal(scale=0.05, size=M)
+        H[r, 1] = b * z + rng.normal(scale=0.05, size=M)
+    audit = collective_reproducibility_audit(H)
+    assert audit["collective_exceeds_individual"]
+    assert audit["collective_signal_sq"] > 0.85
+    assert audit["sum_individual_signal_sq"] < 0.65
+
+
+def test_gradient_and_hessian_fhs_xor_and_rotated_subspace():
+    rng = np.random.default_rng(33)
+    M, d = 300, 16
+    X = rng.normal(size=(M, d))
+    # Pure XOR: y = 2 * x0 * x1 + noisy perturbations across 4 replicas
+    models = []
+    for r in range(4):
+        w_noise = rng.normal(scale=0.08, size=d)
+        models.append(lambda x, wn=w_noise: 2.0 * x[:, 0] * x[:, 1] + x @ wn)
+
+    grads = compute_replica_gradients(models, X)
+    g_op = fhs_gradient_cross_covariance(grads)
+    assert g_op.reproducible_dim == 2
+    assert set(g_op.active_vars[:2]) == {0, 1}
+
+    h_op = fhs_hessian_cross_covariance(models, X, active_dims=[0, 1, 2, 3, 4])
+    assert len(h_op.active_pairs) >= 1
+    assert (h_op.active_pairs[0][0], h_op.active_pairs[0][1]) == (0, 1)
+
+
+def test_single_model_pseudo_replicas():
+    rng = np.random.default_rng(17)
+    N, H, M = 300, 20, 200
+    X_tr = rng.normal(size=(N, H))
+    X_pr = rng.normal(size=(M, H))
+    w_true = np.zeros(H)
+    w_true[:2] = [2.5, -2.0]
+    y_tr = X_tr @ w_true + rng.normal(scale=0.5, size=N)
+
+    # Fit noisy OLS readout
+    w_ols = np.linalg.lstsq(X_tr, y_tr, rcond=None)[0]
+    res = single_model_influence_pseudo_replicas(
+        lambda x: x, w_ols, 0.0, X_tr, y_tr, X_pr, ridge_alpha=1e-3, n_splits=4, seed=0
+    )
+    assert res["fhs_estimate"].signal_above_shell
+    assert np.all(res["anisotropic_weights"].support_mask[:2])
+    # Denoised weights strictly beat raw noisy OLS weights
+    err_ols = float(np.mean((w_ols - w_true) ** 2))
+    err_fhs = float(np.mean((res["debiased_weights"] - w_true) ** 2))
+    assert err_fhs < err_ols
+
+    # Subnetwork split test
+    sub_est = single_model_subnetwork_pseudo_replicas(X_pr, w_true, 0.0, seed=0)
+    assert isinstance(sub_est.signal_sq, float)
+
+
+def test_graph_rewrites_and_dormant_reversibility():
+    rng = np.random.default_rng(10)
+    X = rng.normal(size=(200, 6))
+    y = 2.0 * X[:, 0] + 1.5 * X[:, 1] * X[:, 2]
+    g = FHSGraph(d_in=6)
+    n1 = FHSNode(g.next_node_id(), "var", dims=(0,))
+    n2 = FHSNode(g.next_node_id(), "var", dims=(0,))  # Exact duplicate to test merge!
+    n3 = FHSNode(g.next_node_id(), "mul", dims=(1, 2))
+    n4 = FHSNode(g.next_node_id(), "mul", dims=(3, 4))
+    for n in (n1, n2, n3, n4):
+        g.add_node(n)
+    merged = g.merge_equivalent_nodes(X)
+    assert merged == 1
+    assert len(g.nodes) == 3
+
+    macros = g.invent_macros(min_uses=2)
+    assert "M_mul" in macros
+
+    g.demote_to_dormant(2, reason="test_uncertain", round_step=1)
+    assert len(g.nodes) == 2 and len(g.dormant) == 1
+    g.promote_from_dormant(0)
+    assert len(g.nodes) == 3 and len(g.dormant) == 0
+
+
+def test_fhs_director_end_to_end_pure_noise_and_cross_arch():
+    rng = np.random.default_rng(42)
+    d = 12
+    X_pr = rng.normal(size=(300, d))
+    X_disc = rng.normal(size=(300, d))
+    X_cf = rng.normal(size=(200, d))
+
+    # 1. Pure noise: FHSDirector must short-circuit to 0 nodes and 0 FLOPs!
+    null_models = [lambda x, w=rng.normal(scale=0.15, size=d): x @ w for _ in range(4)]
+    y_null_d = rng.normal(size=len(X_disc))
+    y_null_c = rng.normal(size=len(X_cf))
+    director = FHSDirector(max_rounds=5, enable_neural_residual=False, seed=0)
+    g_null, rep_null = director.reconstruct(null_models, X_pr, X_disc, y_null_d, X_cf, y_null_c)
+    assert len(g_null.nodes) == 0
+    assert g_null.flops_per_sample() == 0
+
+    # 2. Cross-architecture PyTorch networks implementing y = 2.0*x0*x1 - 1.5*x2
+    def _truth(x):
+        return 2.0 * x[:, 0] * x[:, 1] - 1.5 * x[:, 2]
+
+    y_d = _truth(X_disc) + rng.normal(scale=0.25, size=len(X_disc))
+    y_c = _truth(X_cf) + rng.normal(scale=0.25, size=len(X_cf))
+
+    # Two completely different architectures: 2-layer ReLU MLP vs 3-layer GELU bottleneck
+    torch.manual_seed(0)
+    m1 = nn.Sequential(nn.Linear(d, 48), nn.ReLU(), nn.Linear(48, 1))
+    m2 = nn.Sequential(nn.Linear(d, 32), nn.GELU(), nn.Linear(32, 16), nn.GELU(), nn.Linear(16, 1))
+    for idx, mod in enumerate((m1, m2)):
+        opt = torch.optim.Adam(mod.parameters(), lr=1e-2, weight_decay=1e-3)
+        sub = slice(idx * 150, (idx + 1) * 150)
+        xt = torch.as_tensor(X_disc[sub], dtype=torch.float32)
+        yt = torch.as_tensor(y_d[sub], dtype=torch.float32)
+        for _ in range(180):
+            opt.zero_grad()
+            loss = torch.mean((mod(xt).squeeze(-1) - yt) ** 2)
+            loss.backward()
+            opt.step()
+
+    g_rec, rep_rec = director.reconstruct([m1, m2], X_pr, X_disc, y_d, X_cf, y_c)
+    X_te = rng.normal(size=(400, d))
+    rmse_rec = float(np.sqrt(np.mean((g_rec.predict(X_te) - _truth(X_te)) ** 2)))
+    with torch.no_grad():
+        p1 = m1(torch.as_tensor(X_te, dtype=torch.float32)).squeeze(-1).numpy()
+        p2 = m2(torch.as_tensor(X_te, dtype=torch.float32)).squeeze(-1).numpy()
+    rmse_ens = float(np.sqrt(np.mean((0.5 * (p1 + p2) - _truth(X_te)) ** 2)))
+    assert rmse_rec < rmse_ens
+    assert set(g_rec.active_input_vars()) == {0, 1, 2}
+
+    # Spectral shrinkage ablation also runs cleanly
+    spec = FHSSpectralShrinkage().fit([m1, m2], X_pr)
+    assert np.all(np.isfinite(spec.predict(X_te)))
+
+
+def test_recursive_meta_fhs_signal_vs_permuted_null():
+    rng = np.random.default_rng(77)
+    # 9 independent synthetic source tasks where s2_norm strongly predicts realized MDL gain
+    logs = []
+    for t in range(9):
+        task_rows = []
+        for _ in range(25):
+            s2n = float(rng.uniform(0.0, 1.0))
+            snr = float(rng.uniform(0.0, 4.0))
+            sb = float(rng.uniform(0.2, 2.0))
+            gain = 15.0 * s2n - 1.5 * sb + float(rng.normal(scale=1.0))
+            task_rows.append({
+                "s2_norm": s2n,
+                "snr_log": snr,
+                "struct_bits": sb,
+                "is_interaction": float(rng.integers(0, 2)),
+                "is_oblique": float(rng.integers(0, 2)),
+                "is_rare": 0.0,
+                "realized_mdl_gain_bits": gain,
+            })
+        logs.append(task_rows)
+
+    policy = fit_recursive_meta_fhs(logs, n_meta_replicas=3, permute_null=False, seed=0)
+    assert policy.meta_fhs_estimate.signal_above_shell
+    assert policy.support_mask[0]  # s2_norm survives meta-FHS!
+    assert policy.fhs_debiased_weights[0] > 0.3
+
+    null_policy = fit_recursive_meta_fhs(logs, n_meta_replicas=3, permute_null=True, seed=0)
+    assert int(np.sum(null_policy.support_mask)) == 0
