@@ -1,0 +1,6 @@
+arm	total_solved_60	classic_30	unfamiliar_25	null_fp_5	mean_signal_rmse	mean_cat_rate	mean_evals	mean_wall_ms
+HASA_L0_Flat	35	20	10	0	5.1159	0.1891	199.4	940.1
+HASA_L1_SingleLevel	50	30	15	0	0.1713	0.0376	494.2	1791.8
+HASA_L2_Recursive_Full	60	30	25	0	0.0002	0.0	597.9	2372.6
+Ablate_NoAdversarialCritic	38	18	15	0	3.8306	0.1322	597.9	2365.1
+Ablate_NoRedPlentyPrune	50	25	20	0	0.3217	0.0593	1325.9	2843.4

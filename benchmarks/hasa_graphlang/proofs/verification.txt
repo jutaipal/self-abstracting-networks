@@ -1,0 +1,10 @@
+'HASAGraphLang.subst0_preserves_type' depends on axioms: [propext, Quot.sound]
+'HASAGraphLang.expandTop_preserves_type' depends on axioms: [propext, Quot.sound]
+'HASAGraphLang.src_permutation_equivariant' depends on axioms: [propext]
+'HASAGraphLang.gsum_swap_invariant' depends on axioms: [propext, Quot.sound]
+'HASAGraphLang.symmetric_edge_diff_cancels' depends on axioms: [propext, Quot.sound]
+'HASAGraphLang.bellman_relax_monotone' depends on axioms: [propext, Quot.sound]
+'HASAGraphLang.pair_wave_inflationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HASAGraphLang.hasa_recursive_g11_compression' does not depend on any axioms
+'HASAGraphLang.hasa_recursive_g12_compression' does not depend on any axioms
+'HASAGraphLang.red_plenty_pruning_strictly_shrinks_frontier' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,12 @@
+import GraphLangSoundness
+
+#print axioms HASAGraphLang.subst0_preserves_type
+#print axioms HASAGraphLang.expandTop_preserves_type
+#print axioms HASAGraphLang.src_permutation_equivariant
+#print axioms HASAGraphLang.gsum_swap_invariant
+#print axioms HASAGraphLang.symmetric_edge_diff_cancels
+#print axioms HASAGraphLang.bellman_relax_monotone
+#print axioms HASAGraphLang.pair_wave_inflationary
+#print axioms HASAGraphLang.hasa_recursive_g11_compression
+#print axioms HASAGraphLang.hasa_recursive_g12_compression
+#print axioms HASAGraphLang.red_plenty_pruning_strictly_shrinks_frontier
