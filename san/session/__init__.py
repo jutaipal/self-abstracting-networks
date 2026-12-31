@@ -6,6 +6,7 @@ consultation, checkpoint/rollback, and exact deterministic continuation.
 from __future__ import annotations
 
 from .engine import SANSession, SESSION_SCHEMA_VERSION, eval_feature_spec, make_feature_spec
+from .multiclass import MulticlassSAN
 from .types import (
     FeatureSpec,
     InterventionRecord,
@@ -17,6 +18,7 @@ from .types import (
 __all__ = [
     "FeatureSpec",
     "InterventionRecord",
+    "MulticlassSAN",
     "RoundReport",
     "SANSession",
     "SESSION_SCHEMA_VERSION",

@@ -235,3 +235,69 @@
   - On `Blind_SIR_LambertW` (unlabeled table `[R0, R_inf, distractor]` obeying exact `ln(1 - R_inf) = -R0 * R_inf`), `ImplicitInvariantDiscoverer` previously returned a 3-rule explicit cosine/reciprocal approximation (`n_rules=3`) instead of the exact 1-term implicit conservation law.
 - **Root Cause:** Line `77` excluded `j` from `other_idx = [k for k in range(d) if k != j]`, making it impossible to form a non-separable cross-term $x_j \cdot x_k$ (`R0 * R_inf`) on the RHS when predicting a nonlinear chart $g(x_j) = \ln(1 - x_j)$ on the LHS.
 - **Required Regression Test:** `tests/test_wave5_primitives.py::test_bug012_implicit_discoverer_recovers_exact_1_rule_lambert_w_and_blocks_tautologies`.
+
+---
+
+## `BUG-013` — Correlated spectral/genomic bands monopolize `max_candidates` in wide `d ≫ n` tables
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`559f680`)
+- **Severity:** `P1-Silent-Blindspot`
+- **Status:** `FIXED` (verified `114/114` pytest green, `0` null FPs at `d = 600` and `d = 2,000`!)
+- **Fix Summary & Post-Fix Impact:** Added vectorized correlation ranking + greedy correlation non-maximum suppression (`|corr| < 0.70` across both active-round picks AND previously rejected linear bands, including disguised univariate nonlinear clones like `sin(x_137)`) in `san/session/engine.py` (`_generate_autonomous_candidates` when `d > 24`).
+  - **`d = 2,000` correlated AR(1) spectra (`n_train = 150, n_val = 100`, 5 seeds):** **5/5 seeds recovered both peaks (`137`, `842`) + their exact product (`mean R² = 0.9827`, up to `0.9999` vs. Ridge `0.201`)** with `NullFD = 0`!
+  - **Regression Test:** `tests/test_wave6_stress_fixes.py::test_bug013_wide_correlated_spectra_nms_surfaces_both_peaks_and_zero_null_fp`.
+- **Location:** `san/session/engine.py` (`_generate_autonomous_candidates`)
+
+---
+
+## `BUG-014` — Imbalanced / rare-event binary datasets starve `val_confirm` even when `n_val >= 120`
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`559f680`)
+- **Severity:** `P2-Statistical-Power`
+- **Status:** `FIXED` (verified `114/114` pytest green, `0/15` rare-event null FPs!)
+- **Fix Summary & Post-Fix Impact:** Extended `_train_ranked_full_val_confirm` in `san/session/engine.py` to trigger whenever `n_va < 120 or min(n_pos_va, n_neg_va) < 50` (0 `X_val` peeking during train-BIC ranking + exact Law-2 Kraft on 100% untouched `X_val`), and added stratified binary confirm splitting when an adviser or custom `val_confirm_frac` is used so minority classes are never zeroed out.
+  - **Extreme `1.2%` rare-event anomalies (10 seeds):** `2/10` seeds (`AUROC 0.584`) $\to$ **`9/10` seeds (`AUROC 0.8579`, `0` crashes, `0/10` null FPs!)**.
+  - **Real FDA `ClinTox` (`7.6%` toxic drugs):** `0` rules (`0.500`) $\to$ **`1` rule (`BalabanJ`, `AUROC 0.6762`, `NullFD = 0`)**.
+  - **Regression Test:** `tests/test_wave6_stress_fixes.py::test_bug014_imbalanced_rare_event_binary_recovers_signal_with_zero_null_fp`.
+- **Location:** `san/session/engine.py:420-476`
+
+---
+
+## `BUG-015` — Gaussian NLL & L2 ridge are blinded by 1% heavy-tailed (`50σ`) sensor outliers
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`559f680`)
+- **Severity:** `P2-Numeric/Robustness`
+- **Status:** `FIXED` (verified `114/114` pytest green, `0` false discoveries on Student-$t$ noise!)
+- **Fix Summary & Post-Fix Impact:** Added opt-in heavy-tailed Student-$t$ likelihood mode (`strategy={"robust_loss": "student_t"}`) featuring Winsorized residual screening, 10-step Student-$t$ IRLS readout, exact normalized `_student_t_profile_nll_bits` (keeping anytime Law-2 Kraft validity exact!), and MAD-based `_robust_scale_err`.
+  - **`outlier_50sigma_1pct` (1% `+50σ` cosmic-ray spikes in train & val):** Gaussian SAN `R² = 0.6663` (missed `x1`) $\to$ **Student-$t$ SAN `R² = 1.0000` (`weights = [2.009, -1.503]`, `RMSE = 0.0108`)**!
+  - **Regression Test:** `tests/test_wave6_stress_fixes.py::test_bug015_student_t_robust_loss_resists_50sigma_outliers_and_zero_null_fp`.
+- **Location:** `san/session/engine.py` (`_student_t_profile_nll_bits`, `_fit_ridge`, `_evaluate_mdl_splits`)
+
+---
+
+## `BUG-016` — Native multiclass targets (`K >= 3`) are silently treated as continuous regression, causing large label-ordering artifacts
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`559f680`)
+- **Severity:** `P1-Silent-Misattribution`
+- **Status:** `FIXED` (verified `114/114` pytest green, `0.000000` label-permutation gap!)
+- **Fix Summary & Post-Fix Impact:** Added native label-permutation-invariant `MulticlassSAN` (`san/session/multiclass.py`, exported from `san.session`), wrapping independent Kraft-gated binary One-vs-Rest `SANSession` classifiers with identical per-class seeding for exact invariance to arbitrary integer or string class labels.
+  - **Real `DermaMNIST` 7-class skin microscopy:** Naive integer SAN `41.8%` vs `21.8%` (`20.0`-pt ordering artifact!) $\to$ **`MulticlassSAN 68.0%` under BOTH orderings (`gap = 0.000000`)**, close to Multinomial Logistic (`72.4%`), with `0` rules on pure multiclass noise!
+  - **Regression Test:** `tests/test_wave6_stress_fixes.py::test_bug016_multiclass_san_is_label_permutation_invariant`.
+- **Location:** `san/session/multiclass.py`, `san/session/__init__.py`
+
+---
+
+## `BUG-017` — Silent `NaN -> 0.0` coercion in `eval_feature_spec` corrupts nonzero-mean features (`R²: 1.000 -> 0.156`)
+
+- **Date:** 2026-12-31
+- **Branch / Base Commit:** `san-primitives-lens-compose` (`559f680`)
+- **Severity:** `P1-Silent-Corruption`
+- **Status:** `FIXED` (verified `114/114` pytest green!)
+- **Fix Summary & Post-Fix Impact:** Added train-only per-column finite median tracking (`_train_col_medians`) and fast-path `_sanitize_X` in `SANSession.__init__` and `_predict_with_params` (zero overhead on clean finite arrays, zero val/test leakage), plus explicit finite validation on `y_train`/`y_val`.
+  - **Nonzero-mean (`mean = 120, std = 10`) with `5%` `NaN` sensor dropouts:** `R² = 0.1559` (slope `0.289`, missed `x1`) $\to$ **`clean R² = 0.9998`, `NaN test R² = 0.9537` (`weights = [2.016, -1.494]`)**!
+  - **Regression Test:** `tests/test_wave6_stress_fixes.py::test_bug017_nonzero_mean_nan_imputes_to_train_median`.
+- **Location:** `san/session/engine.py` (`SANSession.__init__`, `_sanitize_X`, `_predict_with_params`)

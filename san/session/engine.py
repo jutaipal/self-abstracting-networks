@@ -327,6 +327,41 @@ def _gaussian_profile_nll_bits(y: np.ndarray, mu: np.ndarray) -> float:
     return float(0.5 * len(y) * math.log2(2.0 * math.pi * math.e * mse))
 
 
+def _student_t_profile_nll_bits(y: np.ndarray, mu: np.ndarray, df: float = 3.0) -> float:
+    """Exact Student-t(df) profile NLL in bits for heavy-tailed / outlier-contaminated data (BUG-015 fix).
+
+    Uses a proper normalized Student-t density so anytime Law-2 Kraft likelihood ratios remain
+    strictly valid, while extreme 50-sigma sensor glitches contribute only O(log r) instead of r^2.
+    """
+    r = np.asarray(y, dtype=np.float64) - np.asarray(mu, dtype=np.float64)
+    n = len(r)
+    if n == 0:
+        return 0.0
+    nu = max(float(df), 1.5)
+    mad = float(np.median(np.abs(r - float(np.median(r)))))
+    s = max(1.4826 * mad, 1e-6)
+    s2 = s * s
+    # 4 fast EM scale updates for exact Student-t MLE scale `s`
+    for _ in range(4):
+        w = (nu + 1.0) / (nu + (r * r) / max(s2, 1e-12))
+        s2 = max(float(np.mean(w * r * r)), 1e-12)
+    s = math.sqrt(s2)
+    c_const = (
+        math.log(s)
+        + 0.5 * math.log(math.pi * nu)
+        + math.lgamma(0.5 * nu)
+        - math.lgamma(0.5 * (nu + 1.0))
+    )
+    nll_nats = n * c_const + 0.5 * (nu + 1.0) * float(np.sum(np.log1p((r * r) / (nu * s2))))
+    return float(nll_nats / math.log(2.0))
+
+
+def _robust_scale_err(y: np.ndarray, mu: np.ndarray) -> float:
+    """Outlier-resistant scale error (1.4826 * median(|r|)) paired with Student-t likelihood."""
+    r = np.abs(np.asarray(y, dtype=np.float64) - np.asarray(mu, dtype=np.float64))
+    return float(1.4826 * float(np.median(r))) if len(r) else 0.0
+
+
 def _sigmoid_clip(z: np.ndarray) -> np.ndarray:
     p = 1.0 / (1.0 + np.exp(-np.clip(z, -24.0, 24.0)))
     return np.clip(p, 1e-6, 1.0 - 1e-6)
@@ -368,18 +403,31 @@ class SANSession:
         session_id: Optional[str] = None,
         seed: int = 42,
     ) -> None:
-        self.X_train = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
+        Xtr_raw = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
         self.y_train = np.asarray(y_train, dtype=np.float64).ravel()
-        self.X_val = np.atleast_2d(np.asarray(X_val, dtype=np.float64))
+        Xva_raw = np.atleast_2d(np.asarray(X_val, dtype=np.float64))
         self.y_val = np.asarray(y_val, dtype=np.float64).ravel()
-        if len(self.X_train) != len(self.y_train):
+        if len(Xtr_raw) != len(self.y_train):
             raise ValueError("X_train and y_train must have identical length")
-        if len(self.X_val) != len(self.y_val):
+        if len(Xva_raw) != len(self.y_val):
             raise ValueError("X_val and y_val must have identical length")
-        if self.X_train.shape[1] != self.X_val.shape[1]:
+        if Xtr_raw.shape[1] != Xva_raw.shape[1]:
             raise ValueError("X_train and X_val must have the same number of features")
+        if not (np.all(np.isfinite(self.y_train)) and np.all(np.isfinite(self.y_val))):
+            raise ValueError("y_train and y_val must contain only finite values")
 
-        self.n_features = int(self.X_train.shape[1])
+        self.n_features = int(Xtr_raw.shape[1])
+        # BUG-017 fix: compute train-only per-column finite medians so missing/NaN sensor readings
+        # impute to train column medians (zero val/test leakage!) instead of silently coercing to 0.0.
+        self._train_col_medians = np.zeros(self.n_features, dtype=np.float64)
+        if not (np.all(np.isfinite(Xtr_raw)) and np.all(np.isfinite(Xva_raw))):
+            for j in range(self.n_features):
+                fin = Xtr_raw[:, j][np.isfinite(Xtr_raw[:, j])]
+                self._train_col_medians[j] = float(np.median(fin)) if len(fin) else 0.0
+        else:
+            self._train_col_medians = np.median(Xtr_raw, axis=0) if len(Xtr_raw) else np.zeros(self.n_features, dtype=np.float64)
+        self.X_train = self._sanitize_X(Xtr_raw)
+        self.X_val = self._sanitize_X(Xva_raw)
         self.session_id = str(session_id or f"san_sess_{uuid.uuid4().hex[:10]}")
         self.seed = int(seed)
         self.rng = np.random.default_rng(self.seed)
@@ -409,14 +457,20 @@ class SANSession:
         # Anti-adaptive-leakage validation split (supports group-disjoint splits via `val_groups`!):
         #   - val_screen  : candidate ranking, residual diagnostics & adviser ask/tell feedback
         #   - val_confirm : independent final acceptance gate (NEVER shown to advisers!)
-        # BUG-010 fix: compact binary `{0, 1}` datasets (`n_va < 120`, no adviser) have <= 1 bit/row
-        # max entropy, so splitting `X_val` starves confirmation (e.g., 19 rows on UCI Heart).
-        # Instead, rank candidates strictly on `X_train` penalized BIC (ZERO `X_val` peeking!)
+        # BUG-010 & BUG-014 fix: compact OR rare-event imbalanced binary `{0, 1}` datasets
+        # (`n_va < 120` OR minority-class count `min(n_pos, n_neg) < 50`, no adviser) have low
+        # total Bernoulli entropy, so splitting `X_val` starves confirmation (e.g., 8 toxic drugs
+        # on ClinTox, 19 rows on UCI Heart). Rank strictly on `X_train` penalized BIC (0 peeking!)
         # and confirm the single `K_out = 1` winner on 100% untouched `X_val` under exact Law-2 Kraft!
         n_va = len(self.y_val)
+        n_min_va = (
+            min(int(np.sum(self.y_val > 0.5)), int(np.sum(self.y_val <= 0.5)))
+            if self._is_binary_target
+            else n_va
+        )
         self._train_ranked_full_val_confirm: bool = bool(
             self._is_binary_target
-            and n_va < 120
+            and (n_va < 120 or n_min_va < 50)
             and self.adviser is None
             and val_groups is None
             and abs(self.val_confirm_frac - 0.35) < 1e-9
@@ -442,11 +496,20 @@ class SANSession:
                 self._val_confirm_idx = np.arange(n_va)
                 self._val_screen_idx = np.arange(n_va)
         elif self.val_confirm_frac > 0.0 and n_va >= 20:
-            perm = perm_rng.permutation(n_va)
-            n_conf = max(8, int(round(n_va * self.val_confirm_frac)))
-            n_conf = min(n_conf, n_va - 10)
-            self._val_confirm_idx = np.sort(perm[:n_conf])
-            self._val_screen_idx = np.sort(perm[n_conf:])
+            if self._is_binary_target and n_min_va >= 2:
+                # Stratified binary confirm split so rare minority classes are never zeroed out!
+                pos_idx = perm_rng.permutation(np.flatnonzero(self.y_val > 0.5))
+                neg_idx = perm_rng.permutation(np.flatnonzero(self.y_val <= 0.5))
+                n_p_cf = max(1, min(len(pos_idx) - 1, int(round(len(pos_idx) * self.val_confirm_frac))))
+                n_n_cf = max(1, min(len(neg_idx) - 1, int(round(len(neg_idx) * self.val_confirm_frac))))
+                self._val_confirm_idx = np.sort(np.concatenate([pos_idx[:n_p_cf], neg_idx[:n_n_cf]]))
+                self._val_screen_idx = np.sort(np.concatenate([pos_idx[n_p_cf:], neg_idx[n_n_cf:]]))
+            else:
+                perm = perm_rng.permutation(n_va)
+                n_conf = max(8, int(round(n_va * self.val_confirm_frac)))
+                n_conf = min(n_conf, n_va - 10)
+                self._val_confirm_idx = np.sort(perm[:n_conf])
+                self._val_screen_idx = np.sort(perm[n_conf:])
         else:
             self._val_confirm_idx = np.arange(n_va)
             self._val_screen_idx = np.arange(n_va)
@@ -468,6 +531,7 @@ class SANSession:
             "enable_odd_primitives": False,
             "enable_prune_replace": False,
             "rich_primitives": False,
+            "robust_loss": None,
         }
         if self.prior.interaction_order is not None:
             self.strategy["interaction_order"] = int(np.clip(self.prior.interaction_order, 1, 3))
@@ -898,6 +962,20 @@ class SANSession:
         self._feature_scales[spec.feature_id] = sc
         return sc
 
+    def _sanitize_X(self, X: np.ndarray) -> np.ndarray:
+        """Replace NaN/inf inputs with train-only per-column medians (BUG-017 fix, zero leakage!)."""
+        X2 = np.atleast_2d(np.asarray(X, dtype=np.float64))
+        if np.all(np.isfinite(X2)):
+            return X2
+        out = X2.copy()
+        bad = ~np.isfinite(out)
+        if out.shape[1] == len(self._train_col_medians):
+            _, cols = np.nonzero(bad)
+            out[bad] = self._train_col_medians[cols]
+        else:
+            out[bad] = 0.0
+        return out
+
     def _build_design(self, X: np.ndarray, features: Sequence[FeatureSpec]) -> np.ndarray:
         n = len(X)
         if not features:
@@ -1146,6 +1224,8 @@ class SANSession:
         # Uniformly scale-invariant ridge via exact affine standardization S (BUG-007 fix!):
         # prevents multiplying a column by a constant `c` from gaming the L2 penalty AND keeps
         # heterogeneous raw physical units (10^-4..10^4) numerically well-conditioned!
+        robust = self.strategy.get("robust_loss") in ("student_t", "huber")
+        nu = float(self.strategy.get("robust_df", 3.0))
         if k >= 1:
             means = np.mean(A[:, :k], axis=0)
             stds = np.std(A[:, :k], axis=0)
@@ -1155,9 +1235,22 @@ class SANSession:
             A_std[:, -1] = 1.0
             reg = lam * np.eye(p, dtype=np.float64)
             reg[-1, -1] = 0.0
-            G_std = A_std.T @ A_std + reg
-            coef_std = np.linalg.solve(G_std, A_std.T @ y_fit)
-            cov_inv_std = np.linalg.inv(G_std + 1e-9 * np.eye(p))
+            if robust:
+                # Heavy-tailed Student-t IRLS readout (BUG-015 fix: immune to 50-sigma spikes!)
+                coef_std = np.zeros(p, dtype=np.float64)
+                coef_std[-1] = float(np.median(y_fit))
+                G_std = A_std.T @ A_std + reg
+                for _ in range(10):
+                    r_cur = y_fit - A_std @ coef_std
+                    mad = max(1.4826 * float(np.median(np.abs(r_cur - float(np.median(r_cur))))), 1e-4)
+                    w_i = (nu + 1.0) / (nu + (r_cur / mad) ** 2)
+                    G_std = (A_std.T * w_i[None, :]) @ A_std + reg + 1e-9 * np.eye(p)
+                    coef_std = np.linalg.solve(G_std, A_std.T @ (w_i * y_fit))
+                cov_inv_std = np.linalg.inv(G_std + 1e-9 * np.eye(p))
+            else:
+                G_std = A_std.T @ A_std + reg
+                coef_std = np.linalg.solve(G_std, A_std.T @ y_fit)
+                cov_inv_std = np.linalg.inv(G_std + 1e-9 * np.eye(p))
             S = np.zeros((p, p), dtype=np.float64)
             for j in range(k):
                 S[j, j] = 1.0 / stds[j]
@@ -1169,10 +1262,20 @@ class SANSession:
         else:
             reg = lam * np.eye(p, dtype=np.float64)
             reg[-1, -1] = 0.0  # never penalize intercept
-            G = A.T @ A + reg
-            coef = np.linalg.solve(G, A.T @ y_fit)
-            resid_tr = y_fit - A @ coef
-            cov_inv = np.linalg.inv(G + 1e-9 * np.eye(p))
+            if robust:
+                med_y = float(np.median(y_fit))
+                coef = np.array([med_y], dtype=np.float64)
+                resid_tr = y_fit - med_y
+                G = A.T @ A + reg
+                cov_inv = np.linalg.inv(G + 1e-9 * np.eye(p))
+            else:
+                G = A.T @ A + reg
+                coef = np.linalg.solve(G, A.T @ y_fit)
+                resid_tr = y_fit - A @ coef
+                cov_inv = np.linalg.inv(G + 1e-9 * np.eye(p))
+        if robust:
+            mad_tr = max(1.4826 * float(np.median(np.abs(resid_tr - float(np.median(resid_tr))))), 1e-4)
+            return coef[:-1], float(coef[-1]), mad_tr, cov_inv
         dof = max(1, len(y_fit) - p)
         s2 = float(np.sum(resid_tr ** 2) / dof)
         return coef[:-1], float(coef[-1]), math.sqrt(max(s2, 1e-8)), cov_inv
@@ -1193,7 +1296,7 @@ class SANSession:
         resid_std: float,
         cov_inv: np.ndarray,
     ) -> Prediction:
-        X2 = np.atleast_2d(np.asarray(X, dtype=np.float64))
+        X2 = self._sanitize_X(X)
         A = self._build_design(X2, features)
         coef = np.concatenate([weights, np.array([bias], dtype=np.float64)])
         raw = A @ coef
@@ -1261,6 +1364,7 @@ class SANSession:
         m_bits = self._model_bits(features)
         y_sc, p_sc = self.y_val[self._val_screen_idx], pred_va[self._val_screen_idx]
         y_cf, p_cf = self.y_val[self._val_confirm_idx], pred_va[self._val_confirm_idx]
+        robust = (self.strategy.get("robust_loss") in ("student_t", "huber")) and (not self._is_binary_target) and (self.target_chart == "raw")
         if self._is_binary_target:
             nll_sc = _bernoulli_nll_bits(y_sc, p_sc)
             nll_cf = _bernoulli_nll_bits(y_cf, p_cf)
@@ -1269,6 +1373,11 @@ class SANSession:
             nll_sc = _log_normal_raw_y_nll_bits(y_sc, raw_va[self._val_screen_idx])
             nll_cf = _log_normal_raw_y_nll_bits(y_cf, raw_va[self._val_confirm_idx])
             nll_all = _log_normal_raw_y_nll_bits(self.y_val, raw_va)
+        elif robust:
+            nu = float(self.strategy.get("robust_df", 3.0))
+            nll_sc = _student_t_profile_nll_bits(y_sc, p_sc, df=nu)
+            nll_cf = _student_t_profile_nll_bits(y_cf, p_cf, df=nu)
+            nll_all = _student_t_profile_nll_bits(self.y_val, pred_va, df=nu)
         else:
             nll_sc = _gaussian_profile_nll_bits(y_sc, p_sc)
             nll_cf = _gaussian_profile_nll_bits(y_cf, p_cf)
@@ -1278,9 +1387,9 @@ class SANSession:
             "val_screen_mdl_bits": m_bits + nll_sc,
             "val_confirm_mdl_bits": m_bits + nll_cf,
             "val_all_mdl_bits": m_bits + nll_all,
-            "val_screen_rmse": float(math.sqrt(float(np.mean((y_sc - p_sc) ** 2)))),
-            "val_confirm_rmse": float(math.sqrt(float(np.mean((y_cf - p_cf) ** 2)))),
-            "val_all_rmse": float(math.sqrt(float(np.mean((self.y_val - pred_va) ** 2)))),
+            "val_screen_rmse": _robust_scale_err(y_sc, p_sc) if robust else float(math.sqrt(float(np.mean((y_sc - p_sc) ** 2)))),
+            "val_confirm_rmse": _robust_scale_err(y_cf, p_cf) if robust else float(math.sqrt(float(np.mean((y_cf - p_cf) ** 2)))),
+            "val_all_rmse": _robust_scale_err(self.y_val, pred_va) if robust else float(math.sqrt(float(np.mean((self.y_val - pred_va) ** 2)))),
         }
 
     # ------------------------------------------------------------------
@@ -1673,22 +1782,63 @@ class SANSession:
 
         # 2. Rank ALL linear features by exact correlation with X_train working residual
         r_tr = self._working_residual_train()
+        if self.strategy.get("robust_loss") in ("student_t", "huber") and (not self._is_binary_target):
+            med_r = float(np.median(r_tr))
+            mad_r = max(1.4826 * float(np.median(np.abs(r_tr - med_r))), 1e-6)
+            r_tr = np.clip(r_tr - med_r, -4.0 * mad_r, 4.0 * mad_r)
         r_c = r_tr - np.mean(r_tr)
         r_n = float(np.linalg.norm(r_c)) + 1e-8
-        lin_scores = []
-        for j in range(self.n_features):
-            col = self.X_train[:, j] - np.mean(self.X_train[:, j])
-            sc = abs(float(np.dot(col, r_c) / ((np.linalg.norm(col) + 1e-8) * r_n)))
-            lin_scores.append((round(sc, 6), j))
+        X_c = self.X_train - np.mean(self.X_train, axis=0, keepdims=True)
+        X_norms = np.linalg.norm(X_c, axis=0) + 1e-8
+        corrs_vec = np.abs((X_c.T @ r_c) / (X_norms * r_n))
+        lin_scores = [(round(float(corrs_vec[j]), 6), j) for j in range(self.n_features)]
         lin_scores.sort(key=lambda t: t[0], reverse=True)
         n_lin_budget = min(self.n_features, max_c if (order == 1 and warp < 2) else max(4, max_c // 2))
         # Equal 4-bit footing for `linear` (exact exponential exp(a*x)) and `log_pos` (exact power law x^a)
-        # inside target_chart='log' (BUG-008 fix: prevents biasing Gutenberg-Richter exp(-b*M) toward M^-a!)
-        for _sc, j in lin_scores[:n_lin_budget]:
-            _add(make_feature_spec("linear", [j], origin="autonomous", struct_bits=4.0))
+        # inside target_chart='log' (BUG-008 fix). For wide tables (`d > 24`, BUG-013 fix), apply
+        # greedy correlation non-maximum suppression (|corr| < 0.85) so correlated spectral/genomic
+        # neighbors never monopolize all candidate slots and crowd out secondary independent peaks!
+        if self.n_features > 24:
+            picked_j: List[int] = []
+            picked_vecs: List[np.ndarray] = []
+            # Also track recently rejected linear coordinates so SAN explores distinct peaks
+            # instead of repeatedly testing 80%-correlated neighbors of a just-rejected band!
+            rej_lin_vecs: List[np.ndarray] = []
+            for fid_r in self._rejected_ids:
+                if fid_r.startswith("linear_"):
+                    try:
+                        rj = int(fid_r.split("_", 1)[1])
+                        if 0 <= rj < self.n_features:
+                            rej_lin_vecs.append(X_c[:, rj] / X_norms[rj])
+                    except ValueError:
+                        pass
+            skipped_j: List[int] = []
+            for _sc, j in lin_scores:
+                fid_j = f"linear_{j}"
+                if fid_j in seen or fid_j in self._rejected_ids:
+                    continue
+                vj = X_c[:, j] / X_norms[j]
+                if (
+                    all(abs(float(np.dot(vj, vk))) < 0.70 for vk in picked_vecs)
+                    and all(abs(float(np.dot(vj, vr))) < 0.70 for vr in rej_lin_vecs)
+                ):
+                    picked_j.append(j)
+                    picked_vecs.append(vj)
+                    if len(picked_j) >= n_lin_budget:
+                        break
+                else:
+                    skipped_j.append(j)
+            if len(picked_j) < n_lin_budget:
+                picked_j.extend(skipped_j[: n_lin_budget - len(picked_j)])
+            for j in picked_j:
+                _add(make_feature_spec("linear", [j], origin="autonomous", struct_bits=4.0))
+        else:
+            for _sc, j in lin_scores[:n_lin_budget]:
+                _add(make_feature_spec("linear", [j], origin="autonomous", struct_bits=4.0))
 
         # 2b. Univariate nonlinear screen: `square`, `abs`, continuous `hinge_pos`, plus
         #     optional `log_pos`/`inv_pos` (Log Lens) and `sin`/`cos` (Periodic) when enabled!
+        rej_lin_vecs_nl = rej_lin_vecs if self.n_features > 24 else []
         active_linear_cols = {
             sp.indices[0] for sp in self.active_features if sp.kind == "linear" and len(sp.indices) == 1
         }
@@ -1721,6 +1871,8 @@ class SANSession:
                 if vn > 1e-8:
                     sc_u = abs(float(np.dot(vc, r_c) / (vn * r_n)))
                     if sc_u >= uni_floor:
+                        if rej_lin_vecs_nl and any(abs(float(np.dot(vc / vn, vr))) >= 0.70 for vr in rej_lin_vecs_nl):
+                            continue
                         uni_nl_scores.append((round(sc_u, 6), kind_u, j, p_u))
             # Marginality principle: only propose 1D slope-break `hinge_pos(j, knot)` AFTER
             # `linear(j)` is already active, so a hinge refines slope rather than replacing

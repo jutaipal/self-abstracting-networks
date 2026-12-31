@@ -1,0 +1,181 @@
+{
+  "S1_wide_d2000_n150": {
+    "d": 2000,
+    "n_train": 150,
+    "init_wall_s": 0.505,
+    "run_wall_s": 1.846,
+    "san_test_r2": -0.0302,
+    "ridge_test_r2": 0.201,
+    "san_rules": [],
+    "null_fd_d2000": 0,
+    "null_rules": [],
+    "wall_s": 4.67,
+    "status": "OK"
+  },
+  "S2_rare_events": {
+    "extreme_1p2pct": {
+      "n_seeds_run": 10,
+      "crashes": 0,
+      "zero_positive_val_confirm_splits": 0,
+      "seeds_with_rules": 9,
+      "mean_test_auroc": 0.8579,
+      "null_fps": 0
+    },
+    "real_fda_clintox": {
+      "n_total": 1480,
+      "pos_rate": 0.0757,
+      "val_confirm_positives": 21,
+      "h0_logistic_auroc": 0.7846,
+      "san_auroc": 0.6762,
+      "san_rules": [
+        "linear_9"
+      ],
+      "null_fd": 0
+    },
+    "wall_s": 2.341,
+    "status": "OK"
+  },
+  "S3_messy_sensors": {
+    "real_silso_sunspots": {
+      "n_months": 3203,
+      "n_exact_zeros_in_y": 64,
+      "target_chart": "raw",
+      "ood_50yr_r2": 0.8846,
+      "ood_50yr_rmse": 23.55,
+      "n_negative_predictions": 0,
+      "min_pred": 5.06,
+      "rules": [
+        "linear_0",
+        "linear_1"
+      ]
+    },
+    "outlier_50sigma_1pct": {
+      "gaussian_san_rules": [
+        "linear_0"
+      ],
+      "gaussian_clean_test_r2": 0.6663,
+      "student_t_san_rules": [
+        "linear_0",
+        "linear_1"
+      ],
+      "student_t_san_weights": [
+        2.009,
+        -1.503
+      ],
+      "student_t_clean_test_r2": 1.0,
+      "student_t_clean_test_rmse": 0.0108
+    },
+    "nan_sensor_5pct_nonzero_mean": {
+      "n_rules": 2,
+      "rules": [
+        [
+          "linear_0",
+          2.016
+        ],
+        [
+          "linear_1",
+          -1.494
+        ]
+      ],
+      "weights_all_finite": true,
+      "pred_nan_frac": 0.0,
+      "clean_test_r2": 0.9998,
+      "nan_test_r2": 0.9537,
+      "wall_s": 0.017,
+      "status": "OK"
+    },
+    "wall_s": 0.378,
+    "status": "OK"
+  },
+  "S4_multiclass": {
+    "real_derma_7class": {
+      "naive_integer_san_acc_order1": 0.4175,
+      "naive_integer_san_acc_order2": 0.2175,
+      "naive_order_artifact_gap": 0.2,
+      "multiclass_san_acc_order1": 0.68,
+      "multiclass_san_acc_order2": 0.68,
+      "multiclass_san_order_gap": 0.0,
+      "multiclass_san_rules_per_class": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0
+      ],
+      "multinomial_logistic_acc": 0.7238
+    },
+    "synthetic_3class_symmetry": {
+      "naive_integer_san_acc_order1": 0.99,
+      "naive_integer_san_acc_order2": 0.99,
+      "ovr_binary_san_acc": 0.9967
+    },
+    "wall_s": 8.987,
+    "status": "OK"
+  },
+  "S5_geometry": {
+    "circular_angle_seam": {
+      "raw_degrees_test_r2": 0.9061,
+      "raw_degrees_rules": [
+        "abs_diff_0_1",
+        "sq_diff_0_1"
+      ],
+      "radians_test_r2": 0.9944,
+      "radians_rules": [
+        "cos_diff_0_1"
+      ]
+    },
+    "compositional_simplex": {
+      "test_r2": 0.9988,
+      "rules": [
+        "log_pos_1",
+        "log_pos_0"
+      ],
+      "cov_inv_finite": true,
+      "null_fd": 0
+    },
+    "wall_s": 0.273,
+    "status": "OK"
+  },
+  "S6_causal_hysteresis": {
+    "simpsons_paradox": {
+      "true_within_site_slope": 2.0,
+      "pooled_san_dose_weight": -1.769,
+      "pooled_san_sign_flipped": true,
+      "site_aware_san_rules": [
+        [
+          "linear_2",
+          -6.006
+        ],
+        [
+          "linear_0",
+          2.008
+        ]
+      ],
+      "val_groups_unseen_sites_rules": [
+        [
+          "abs_0",
+          -1.524
+        ]
+      ]
+    },
+    "ferromagnetic_hysteresis": {
+      "memoryless_san_r2": 0.7167,
+      "memoryless_rules": [
+        "linear_0"
+      ],
+      "branch_aware_san_r2": 0.8557,
+      "branch_aware_rules": [
+        "linear_0",
+        "linear_1",
+        "sin_0"
+      ],
+      "kn_context_split_clusters": 2,
+      "kn_hysteresis_sign_auroc": 1.0
+    },
+    "wall_s": 0.24,
+    "status": "OK"
+  },
+  "total_wall_s": 16.89
+}
