@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import base64
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import inspect
 import io
 import json
 import math
@@ -34,6 +35,13 @@ import threading
 import time
 from typing import Any, Dict, List, Optional, Tuple
 import urllib.request
+
+MAX_POST_BYTES = 25 * 1024 * 1024  # 25 MB safety cap against oversized/malformed uploads
+
+
+class ReusableThreadingHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
 
 import numpy as np
 from PIL import Image
@@ -316,17 +324,21 @@ class MetapainterStudioEngine:
 
                 if dev in ("cuda", "mps"):
                     print(f"[METAPAINTER STUDIO] Loading SD-Turbo on {dev} (fp16)...", flush=True)
+                    # Future-proof diffusers>=1.0 (`dtype=`) with automatic fallback to `torch_dtype=` on older diffusers
+                    def _load_pipe(local_only: bool):
+                        kw = dict(variant="fp16", local_files_only=local_only)
+                        try:
+                            return AutoPipelineForText2Image.from_pretrained("stabilityai/sd-turbo", dtype=torch.float16, **kw)
+                        except TypeError:
+                            return AutoPipelineForText2Image.from_pretrained("stabilityai/sd-turbo", torch_dtype=torch.float16, **kw)
+
                     try:
-                        self.pipe = AutoPipelineForText2Image.from_pretrained(
-                            "stabilityai/sd-turbo", torch_dtype=torch.float16, variant="fp16", local_files_only=True
-                        ).to(dev)
+                        self.pipe = _load_pipe(local_only=True).to(dev)
                     except Exception:
                         if offline:
                             raise
                         print("[METAPAINTER STUDIO] Downloading stabilityai/sd-turbo weights once...", flush=True)
-                        self.pipe = AutoPipelineForText2Image.from_pretrained(
-                            "stabilityai/sd-turbo", torch_dtype=torch.float16, variant="fp16", local_files_only=False
-                        ).to(dev)
+                        self.pipe = _load_pipe(local_only=False).to(dev)
                     # Apple Silicon MPS NaN/black-frame guard: keep VAE decode in float32!
                     if dev == "mps":
                         self.pipe.vae.to(dtype=torch.float32)
@@ -420,6 +432,13 @@ class MetapainterStudioEngine:
                         round(w_old * tgt["palette"][key][c] + w_new * info["palette"][key][c], 1) for c in range(3)
                     ]
                 tgt["subtitle"] = f"Pool ({tgt['n_images']} works) · Δ{delta_mdl:+.2f}b"
+                if self.pipe is not None:
+                    new_emb = self._enc_fn(self.pipe, info["prompt_desc"])[0].float().cpu().numpy()
+                    uid = tgt["pot_id"]
+                    if uid in self.user_clip_embeds:
+                        self.user_clip_embeds[uid] = (w_old * self.user_clip_embeds[uid] + w_new * new_emb).astype(np.float32)
+                    else:
+                        self.user_clip_embeds[uid] = new_emb
                 node_out = {k: v for k, v in tgt.items() if k != "seqs"}
             else:
                 uid = f"U{len(self.user_nodes) + 1}"
@@ -754,6 +773,22 @@ class MetapainterStudioEngine:
             user_nodes_active=len(self.user_nodes),
         )
 
+    def remove_user_node(self, pot_id: Optional[str] = None, index: Optional[int] = None) -> Dict[str, Any]:
+        """Removes a user artwork node cleanly and keeps server + client node indices synchronized."""
+        with self.lock:
+            removed = None
+            if pot_id:
+                for i, n in enumerate(self.user_nodes):
+                    if n["pot_id"] == pot_id:
+                        removed = self.user_nodes.pop(i)
+                        break
+            elif index is not None and 0 <= int(index) < len(self.user_nodes):
+                removed = self.user_nodes.pop(int(index))
+            if removed is not None:
+                self.user_clip_embeds.pop(removed["pot_id"], None)
+            remaining = [{k: v for k, v in n.items() if k != "seqs"} for n in self.user_nodes]
+        return dict(ok=True, removed=(removed["pot_id"] if removed else None), user_nodes=remaining)
+
     def map_hypertone_audio_sync(self, audio_state: Dict[str, Any]) -> Dict[str, Any]:
         """Maps a live HYPERTONE STUDIO state vector (`hostW`, `nestW`, `nestAmt`, `hit`, `live`, `relax`, `bpm`)
         onto METAPAINTER STUDIO's shared `A⊃B + Vision + HAND-MADE! + RELAX` manifold state."""
@@ -837,6 +872,7 @@ def make_handler(engine: MetapainterStudioEngine):
                 self.send_response(200)
                 self._cors()
                 self.send_header("Content-Type", ctype)
+                self.send_header("Cache-Control", "no-cache" if fname in ("sw.js", "manifest.webmanifest") else "public, max-age=86400")
                 self.send_header("Content-Length", str(len(body)))
                 if fname == "sw.js":
                     self.send_header("Service-Worker-Allowed", "./")
@@ -844,7 +880,7 @@ def make_handler(engine: MetapainterStudioEngine):
                 self.wfile.write(body)
                 return
 
-            if path in ("/api/health", "/health"):
+            if path in ("/api/health", "/health") or path.endswith("/api/health"):
                 self._send_json(dict(
                     ok=True,
                     version="METAPAINTER-STUDIO-MK.IV",
@@ -856,12 +892,12 @@ def make_handler(engine: MetapainterStudioEngine):
                 ))
                 return
 
-            if path == "/api/state":
+            if path == "/api/state" or path.endswith("/api/state"):
                 nodes = [{k: v for k, v in n.items() if k != "seqs"} for n in engine.user_nodes]
                 self._send_json(dict(ok=True, state=engine.last_state, user_nodes=nodes))
                 return
 
-            if path == "/api/audio_sync":
+            if path == "/api/audio_sync" or path.endswith("/api/audio_sync"):
                 if engine.hypertone_url:
                     try:
                         with urllib.request.urlopen(engine.hypertone_url, timeout=1.5) as resp:
@@ -880,30 +916,50 @@ def make_handler(engine: MetapainterStudioEngine):
             path = self.path.split("?", 1)[0]
             try:
                 n = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                self._send_json({"error": "Invalid Content-Length"}, 400)
+                return
+            if n < 0 or n > MAX_POST_BYTES:
+                self._send_json({"error": f"Payload exceeds {MAX_POST_BYTES // (1024 * 1024)} MB limit"}, 413)
+                return
+            try:
                 raw = self.rfile.read(n) if n > 0 else b"{}"
                 payload = json.loads(raw.decode("utf-8"))
+                if not isinstance(payload, dict):
+                    raise ValueError("JSON root must be an object")
             except Exception as exc:
                 self._send_json({"error": f"Invalid JSON payload: {exc}"}, 400)
                 return
 
             try:
-                if path in ("/api/synthesize", "/synthesize"):
+                if path in ("/api/synthesize", "/synthesize") or path.endswith("/api/synthesize"):
                     self._send_json(engine.synthesize(payload))
                     return
-                if path == "/api/ingest_image":
+                if path == "/api/ingest_image" or path.endswith("/api/ingest_image"):
                     b64 = str(payload.get("image_base64", ""))
                     if "," in b64:
                         b64 = b64.split(",", 1)[1]
-                    raw_img = base64.b64decode(b64)
-                    out = engine.ingest_image(
-                        raw_img,
-                        filename=str(payload.get("filename", "upload.png")),
-                        mode=str(payload.get("mode", "node")),
-                        target_id=payload.get("target_id"),
-                    )
+                    try:
+                        raw_img = base64.b64decode(b64, validate=True)
+                    except Exception as exc:
+                        self._send_json({"error": f"Invalid base64 image data: {exc}"}, 400)
+                        return
+                    try:
+                        out = engine.ingest_image(
+                            raw_img,
+                            filename=str(payload.get("filename", "upload.png")),
+                            mode=str(payload.get("mode", "node")),
+                            target_id=payload.get("target_id"),
+                        )
+                    except Exception as exc:
+                        self._send_json({"error": f"Unreadable image file: {exc}"}, 400)
+                        return
                     self._send_json(out)
                     return
-                if path == "/api/audio_sync":
+                if path == "/api/remove_node" or path.endswith("/api/remove_node"):
+                    self._send_json(engine.remove_user_node(pot_id=payload.get("pot_id"), index=payload.get("index")))
+                    return
+                if path == "/api/audio_sync" or path.endswith("/api/audio_sync"):
                     self._send_json(engine.map_hypertone_audio_sync(payload))
                     return
                 self._send_json({"error": f"Unknown POST endpoint: {path}"}, 404)
@@ -927,7 +983,7 @@ def main():
     args = ap.parse_args()
 
     engine = MetapainterStudioEngine(use_gpu=(not args.no_gpu), device=args.device, hypertone_url=args.hypertone_url, offline=args.offline)
-    srv = ThreadingHTTPServer((args.host, args.port), make_handler(engine))
+    srv = ReusableThreadingHTTPServer((args.host, args.port), make_handler(engine))
     print(f"[METAPAINTER STUDIO MK.IV] Serving UI & API at http://{args.host}:{args.port}/ (device={engine.device})", flush=True)
     try:
         srv.serve_forever()

@@ -56,11 +56,15 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 Mount next to `/hypertone/` (`8768`) in nginx:
 
 ```nginx
+location = /metapainter {
+    return 301 /metapainter/;
+}
 location /metapainter/ {
     proxy_pass http://127.0.0.1:8769/;
     proxy_http_version 1.1;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
+    client_max_body_size 25M;
     proxy_read_timeout 60s;
 }
 ```

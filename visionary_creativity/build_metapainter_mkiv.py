@@ -600,6 +600,7 @@ try {{
   }};
 
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const escHtml = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({{ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }}[c]));
   const normW = arr => {{
     const s = arr.reduce((a, b) => a + Math.max(0, b), 0);
     return s > 1e-8 ? arr.map(v => Math.max(0, v) / s) : arr.map(() => 1 / Math.max(1, arr.length));
@@ -1326,9 +1327,14 @@ try {{
     const inp = document.getElementById("inpGpuUrl");
     if (inp && !customBase && saved) inp.value = saved;
     const isFileOrPreview = location.protocol === "file:" || location.hostname.includes("htmlpreview");
-    const candidates = customBase
-      ? [normalizeApiBase(customBase)]
-      : (saved ? [normalizeApiBase(saved)] : (isFileOrPreview ? ["http://127.0.0.1:8769/api"] : ["./api"]));
+    const candidates = [];
+    if (customBase) {{
+      candidates.push(normalizeApiBase(customBase));
+    }} else {{
+      if (saved) candidates.push(normalizeApiBase(saved));
+      const fallback = isFileOrPreview ? "http://127.0.0.1:8769/api" : "./api";
+      if (!candidates.includes(fallback)) candidates.push(fallback);
+    }}
     const stat = document.getElementById("gpuStat");
     for (const base of candidates) {{
       try {{
@@ -1340,6 +1346,17 @@ try {{
             if (inp && !inp.value) inp.value = base;
             stat.textContent = `Studio Ready (${{j.device}})`;
             stat.style.color = "#4ade80";
+            // Hydrate existing server user nodes so page refreshes & mobile PWA stay synced!
+            try {{
+              const sr = await fetch(`${{base}}/state`, {{ method: "GET" }});
+              if (sr.ok) {{
+                const sj = await sr.json();
+                if (Array.isArray(sj.user_nodes) && sj.user_nodes.length > 0 && state.userNodes.length === 0) {{
+                  state.userNodes = sj.user_nodes.map(n => ({{ ...n, hostW: 0.65, nestW: 0.60 }}));
+                  renderPotsGrid(); renderGL(); updateMeters();
+                }}
+              }}
+            }} catch (_) {{}}
             if (customBase) requestLocalNeuralSnap();
             return true;
           }}
@@ -1387,16 +1404,29 @@ try {{
       const card = document.createElement("div"); card.className = "pot-card user-card";
       const sw = [u.palette.deep, u.palette.mid, u.palette.hi, u.palette.vein];
       card.innerHTML = `
-        <div class="pot-hdr"><span class="pot-id">${{u.pot_id}}</span><button class="btn" style="padding:1px 5px;font-size:8px;" data-rm="${{ui}}">&times;</button></div>
-        <div class="pot-name">${{u.name}}</div>
-        <div class="pot-sub">${{u.subtitle}}</div>
+        <div class="pot-hdr"><span class="pot-id">${{escHtml(u.pot_id)}}</span><button class="btn" style="padding:1px 5px;font-size:8px;" data-rm="${{ui}}">&times;</button></div>
+        <div class="pot-name">${{escHtml(u.name)}}</div>
+        <div class="pot-sub">${{escHtml(u.subtitle)}}</div>
         <div class="swatch-bar">${{sw.map(c => `<span style="background:rgb(${{c.join(',')}})"></span>`).join('')}}</div>
         <div class="fader-row"><span class="fader-lbl host">A&middot;HOST</span><input type="range" class="arp host" id="uhPot${{ui}}" min="0" max="100" value="${{Math.round(u.hostW*100)}}" /><span class="fader-val" id="uhVal${{ui}}">${{Math.round(u.hostW*100)}}%</span></div>
         <div class="fader-row"><span class="fader-lbl nest">B&middot;NEST</span><input type="range" class="arp nest" id="unPot${{ui}}" min="0" max="100" value="${{Math.round(u.nestW*100)}}" /><span class="fader-val" id="unVal${{ui}}">${{Math.round(u.nestW*100)}}%</span></div>`;
       potsGrid.appendChild(card);
       document.getElementById(`uhPot${{ui}}`).addEventListener("input", e => {{ u.hostW = e.target.value / 100; document.getElementById(`uhVal${{ui}}`).textContent = `${{e.target.value}}%`; renderGL(); updateMeters(); scheduleNeuralIfActive(); }});
       document.getElementById(`unPot${{ui}}`).addEventListener("input", e => {{ u.nestW = e.target.value / 100; document.getElementById(`unVal${{ui}}`).textContent = `${{e.target.value}}%`; renderGL(); updateMeters(); scheduleNeuralIfActive(); }});
-      card.querySelector("[data-rm]").addEventListener("click", () => {{ state.userNodes.splice(ui, 1); renderPotsGrid(); renderGL(); updateMeters(); }});
+      card.querySelector("[data-rm]").addEventListener("click", async () => {{
+        const pid = u.pot_id;
+        state.userNodes.splice(ui, 1);
+        renderPotsGrid(); renderGL(); updateMeters();
+        if (state.studioOnline) {{
+          try {{
+            await fetch(`${{state.apiBase}}/remove_node`, {{
+              method: "POST", headers: {{ "Content-Type": "application/json" }},
+              body: JSON.stringify({{ pot_id: pid }}),
+            }});
+          }} catch (_) {{}}
+        }}
+        scheduleNeuralIfActive();
+      }});
     }});
   }}
   renderPotsGrid();
@@ -1427,7 +1457,7 @@ try {{
               state.userNodes.push({{ ...n, hostW: 0.72, nestW: 0.65 }});
             }}
             const m = j.mdl_novelty;
-            statusEl.innerHTML = `<strong>${{n.pot_id}} (${{n.name}})</strong> ingested via Studio! &Delta;MDL = <strong>${{m.delta_mdl_bpt >= 0 ? '+' : ''}}${{m.delta_mdl_bpt.toFixed(3)}} b/p</strong> (${{m.passed_mdl_gate ? 'PASSED NOVELTY GATE' : 'NEAR ' + m.nearest_community}})`;
+            statusEl.innerHTML = `<strong>${{escHtml(n.pot_id)}} (${{escHtml(n.name)}})</strong> ingested via Studio! &Delta;MDL = <strong>${{m.delta_mdl_bpt >= 0 ? '+' : ''}}${{m.delta_mdl_bpt.toFixed(3)}} b/p</strong> (${{m.passed_mdl_gate ? 'PASSED NOVELTY GATE' : 'NEAR ' + escHtml(m.nearest_community)}})`;
             renderPotsGrid(); renderGL(); updateMeters(); scheduleNeuralIfActive();
             imgInput.value = ""; return;
           }}
@@ -1436,12 +1466,14 @@ try {{
       const im = new Image();
       im.onload = () => {{
         const res = ingestImageClientFallback(im, file.name, state.uploadMode);
-        statusEl.innerHTML = `<strong>${{res.node.pot_id}} (${{res.node.name}})</strong> ingested in browser! &Delta;MDL = <strong>${{res.deltaMdl >= 0 ? '+' : ''}}${{res.deltaMdl.toFixed(3)}} b/p</strong> (${{res.passed ? 'PASSED NOVELTY GATE' : 'NEAR ' + res.nearest}})`;
+        statusEl.innerHTML = `<strong>${{escHtml(res.node.pot_id)}} (${{escHtml(res.node.name)}})</strong> ingested in browser! &Delta;MDL = <strong>${{res.deltaMdl >= 0 ? '+' : ''}}${{res.deltaMdl.toFixed(3)}} b/p</strong> (${{res.passed ? 'PASSED NOVELTY GATE' : 'NEAR ' + escHtml(res.nearest)}})`;
         renderPotsGrid(); renderGL(); updateMeters();
         imgInput.value = "";
       }};
+      im.onerror = () => {{ statusEl.textContent = "Could not decode image file."; imgInput.value = ""; }};
       im.src = dataUrl;
     }};
+    reader.onerror = () => {{ statusEl.textContent = "Could not read file."; imgInput.value = ""; }};
     reader.readAsDataURL(file);
   }});
 
@@ -1612,6 +1644,13 @@ try {{
   canvas.addEventListener("touchstart", ev => {{ state.brushDown = true; setBrush(ev); stepRD(3); renderGL(); ev.preventDefault(); }}, {{passive: false}});
   canvas.addEventListener("touchmove", ev => {{ if (!state.brushDown) return; setBrush(ev); if (!state.evolving) {{ stepRD(3); renderGL(); }} ev.preventDefault(); }}, {{passive: false}});
   window.addEventListener("touchend", () => {{ state.brushDown = false; }});
+  // iOS/Android PWA backgrounding resilience: recover gracefully if OS reclaims WebGL context
+  canvas.addEventListener("webglcontextlost", ev => {{
+    ev.preventDefault();
+    state.evolving = false;
+    document.getElementById("gpuStat").textContent = "WebGL paused — tap reload if blank";
+  }}, false);
+  canvas.addEventListener("webglcontextrestored", () => {{ location.reload(); }}, false);
 
   seedMorphogenesis(state.seed);
   stepRD(useFloatGPU ? 560 : 200);
@@ -1703,7 +1742,7 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (url.pathname.includes("/api/") || e.request.method !== "GET") return;
+  if (url.origin !== self.location.origin || url.pathname.includes("/api/") || e.request.method !== "GET") return;
   e.respondWith(
     fetch(e.request).then(resp => {
       const copy = resp.clone();

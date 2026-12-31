@@ -10,7 +10,7 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (url.pathname.includes("/api/") || e.request.method !== "GET") return;
+  if (url.origin !== self.location.origin || url.pathname.includes("/api/") || e.request.method !== "GET") return;
   e.respondWith(
     fetch(e.request).then(resp => {
       const copy = resp.clone();
