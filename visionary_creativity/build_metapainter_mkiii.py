@@ -597,6 +597,7 @@ def build_mk3_webgl2_html() -> str:
             <div class="steer-item"><label><span>SELL-OUT / STOCK PULL</span><span id="valStock">4%</span></label><input type="range" class="arp" id="sldStock" min="0" max="100" value="4" /></div>
             <div class="steer-item"><label><span>MIST SUBTRACT &harr; 3D RELIEF PEAK</span><span id="valSubPeak">+35%</span></label><input type="range" class="arp nest" id="sldSubPeak" min="-100" max="100" value="35" /></div>
             <div class="steer-item"><label><span style="color:var(--green);">HAND-MADE! (ORGANIC GRAIN)</span><span id="valHandmade">65%</span></label><input type="range" class="arp live" id="sldHandmade" min="0" max="100" value="65" /></div>
+            <div class="steer-item" style="grid-column: 1 / -1;"><label><span style="color:var(--cyan);">MANIFOLD LOCK &harr; RELAX (0% = &Sigma;<sup>&minus;1</sup> SAFE SWEET SPOT &middot; 100% = RAW FAR-HORIZON)</span><span id="valRelax">25%</span></label><input type="range" class="arp nest" id="sldRelax" min="0" max="100" value="25" /></div>
           </div>
         </div>
 
@@ -671,6 +672,7 @@ try {{
     stock: PRESETS[0].stock,
     subPeak: PRESETS[0].subPeak,
     handmade: PRESETS[0].handmade,
+    relax: 0.25,
     seed: PRESETS[0].seed,
     activePreset: 0,
     prevNonStock: null,
@@ -688,6 +690,11 @@ try {{
     brushX: -1,
     brushY: -1,
     neuralBusy: false,
+    neuralDirty: false,
+    studioOnline: false,
+    apiBase: "./api",
+    lastNeuralEvoMs: 0,
+    neuralDebounce: null,
   }};
 
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -1223,21 +1230,22 @@ try {{
       `<strong>Engine:</strong> ${{state.engine === "neural" ? "LOCAL RTX-3060 SD-TURBO" : "60FPS WEBGL2 GPU"}}`;
   }}
 
-  // Optional Live Local RTX 3060 SD-Turbo Synthesis (`http://localhost:8765/synthesize`)
+  // Same-origin relative Studio API (`./api/synthesize`, reverse-proxy & /www ready!)
   async function requestLocalNeuralSnap() {{
-    if (state.neuralBusy) return;
+    if (state.neuralBusy) {{ state.neuralDirty = true; return; }}
     state.neuralBusy = true;
+    state.neuralDirty = false;
     const stat = document.getElementById("gpuStat");
-    stat.textContent = "Synthesizing on local SD-Turbo...";
+    stat.textContent = "Synthesizing SD-Turbo...";
     stat.style.color = "#f59e0b";
     try {{
-      const resp = await fetch("http://localhost:8765/synthesize", {{
+      const resp = await fetch(`${{state.apiBase}}/synthesize`, {{
         method: "POST",
         headers: {{ "Content-Type": "application/json" }},
         body: JSON.stringify({{
           hostW: state.hostW, nestW: state.nestW, nestAmt: state.nestAmt,
           visR: state.visR, stock: state.stock, subPeak: state.subPeak,
-          handmade: state.handmade, seed: state.seed, chem: state.chem,
+          handmade: state.handmade, relax: state.relax, seed: state.seed, chem: state.chem,
         }}),
       }});
       if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -1246,11 +1254,12 @@ try {{
       img.src = j.image_data_url;
       img.style.display = "block";
       state.engine = "neural";
+      state.studioOnline = true;
       document.querySelectorAll("#engGrp .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.eng === "neural"));
-      stat.textContent = `SD-Turbo OK (${{j.elapsed_ms}}ms)`;
+      stat.textContent = `STUDIO SD-Turbo (${{j.elapsed_ms}}ms · R=${{j.effective_R}})`;
       stat.style.color = "#4ade80";
     }} catch (e) {{
-      stat.textContent = "Run metapainter_neural_server.py locally";
+      stat.textContent = "Start metapainter_studio_server.py";
       stat.style.color = "#ef4444";
       state.engine = "webgl";
       document.getElementById("neuralImg").style.display = "none";
@@ -1258,6 +1267,37 @@ try {{
     }} finally {{
       state.neuralBusy = false;
       updateMeters();
+      if (state.neuralDirty && state.engine === "neural") {{
+        state.neuralDirty = false;
+        requestLocalNeuralSnap();
+      }}
+    }}
+  }}
+
+  function scheduleNeuralIfActive() {{
+    if (state.engine !== "neural") return;
+    if (state.neuralDebounce) clearTimeout(state.neuralDebounce);
+    state.neuralDebounce = setTimeout(() => requestLocalNeuralSnap(), 160);
+  }}
+
+  async function detectStudioBackend() {{
+    const isFileOrPreview = location.protocol === "file:" || location.hostname.includes("htmlpreview");
+    const candidates = isFileOrPreview ? ["http://127.0.0.1:8769/api"] : ["./api"];
+    for (const base of candidates) {{
+      try {{
+        const r = await fetch(`${{base}}/health`, {{ method: "GET" }});
+        if (r.ok) {{
+          const j = await r.json();
+          if (j && j.ok) {{
+            state.apiBase = base;
+            state.studioOnline = true;
+            state.engine = "neural";
+            document.querySelectorAll("#engGrp .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.eng === "neural"));
+            requestLocalNeuralSnap();
+            return;
+          }}
+        }}
+      }} catch (_) {{}}
     }}
   }}
 
@@ -1273,8 +1313,8 @@ try {{
       <div class="fader-row"><span class="fader-lbl host">A&middot;HOST</span><input type="range" class="arp host" id="hPot${{idx}}" min="0" max="100" value="${{Math.round(state.hostW[idx]*100)}}" /><span class="fader-val" id="hVal${{idx}}">${{Math.round(state.hostW[idx]*100)}}%</span></div>
       <div class="fader-row"><span class="fader-lbl nest">B&middot;NEST</span><input type="range" class="arp nest" id="nPot${{idx}}" min="0" max="100" value="${{Math.round(state.nestW[idx]*100)}}" /><span class="fader-val" id="nVal${{idx}}">${{Math.round(state.nestW[idx]*100)}}%</span></div>`;
     potsGrid.appendChild(card);
-    document.getElementById(`hPot${{idx}}`).addEventListener("input", e => {{ state.hostW[idx] = e.target.value / 100; document.getElementById(`hVal${{idx}}`).textContent = `${{e.target.value}}%`; renderGL(); updateMeters(); }});
-    document.getElementById(`nPot${{idx}}`).addEventListener("input", e => {{ state.nestW[idx] = e.target.value / 100; document.getElementById(`nVal${{idx}}`).textContent = `${{e.target.value}}%`; renderGL(); updateMeters(); }});
+    document.getElementById(`hPot${{idx}}`).addEventListener("input", e => {{ state.hostW[idx] = e.target.value / 100; document.getElementById(`hVal${{idx}}`).textContent = `${{e.target.value}}%`; renderGL(); updateMeters(); scheduleNeuralIfActive(); }});
+    document.getElementById(`nPot${{idx}}`).addEventListener("input", e => {{ state.nestW[idx] = e.target.value / 100; document.getElementById(`nVal${{idx}}`).textContent = `${{e.target.value}}%`; renderGL(); updateMeters(); scheduleNeuralIfActive(); }});
   }});
 
   function syncSliders() {{
@@ -1318,7 +1358,7 @@ try {{
       applySnap({{ ...PRESETS[PRESETS.length - 1], activePreset: PRESETS.length - 1 }});
       state.totalStockOn = true;
     }}
-    syncSliders(); updateStockUI(); renderGL(); updateMeters();
+    syncSliders(); updateStockUI(); renderGL(); updateMeters(); scheduleNeuralIfActive();
   }}
 
   const presetsGrid = document.getElementById("presetsGrid");
@@ -1333,7 +1373,7 @@ try {{
       state.prevNonStock = snapshot();
       seedMorphogenesis(state.seed);
       stepRD(useFloatGPU ? 520 : 180);
-      syncSliders(); updateStockUI(); renderGL(); updateMeters();
+      syncSliders(); updateStockUI(); renderGL(); updateMeters(); scheduleNeuralIfActive();
     }});
     presetsGrid.appendChild(btn);
   }});
@@ -1344,23 +1384,24 @@ try {{
     if (state.engine === "neural") {{ requestLocalNeuralSnap(); }}
     else {{ document.getElementById("neuralImg").style.display = "none"; document.getElementById("gpuStat").textContent = "WebGL2 60fps"; document.getElementById("gpuStat").style.color = "#4ade80"; updateMeters(); }}
   }}));
-  document.querySelectorAll("#modeGrp .pill-btn").forEach(b => b.addEventListener("click", () => {{ state.mode = b.dataset.mode; syncSliders(); renderGL(); }}));
+  document.querySelectorAll("#modeGrp .pill-btn").forEach(b => b.addEventListener("click", () => {{ state.mode = b.dataset.mode; syncSliders(); renderGL(); scheduleNeuralIfActive(); }}));
   document.querySelectorAll("#chemGrp .pill-btn").forEach(b => b.addEventListener("click", () => {{
     state.chem = b.dataset.chem; state.rdF = CHEMS[state.chem].f; state.rdK = CHEMS[state.chem].k;
-    syncSliders(); updateMeters();
+    syncSliders(); updateMeters(); scheduleNeuralIfActive();
   }}));
-  document.getElementById("sldNestAmt").addEventListener("input", e => {{ state.nestAmt = e.target.value / 100; document.getElementById("valNestAmt").textContent = `${{e.target.value}}%`; renderGL(); updateMeters(); }});
+  document.getElementById("sldNestAmt").addEventListener("input", e => {{ state.nestAmt = e.target.value / 100; document.getElementById("valNestAmt").textContent = `${{e.target.value}}%`; renderGL(); updateMeters(); scheduleNeuralIfActive(); }});
   document.getElementById("sldVisR").addEventListener("input", e => {{
     state.visR = e.target.value / 100; document.getElementById("valVisR").textContent = `${{e.target.value}}%`;
     if (state.totalStockOn && state.visR > 0.15) {{ state.stock = 0.06; state.totalStockOn = false; syncSliders(); updateStockUI(); }}
-    renderGL(); updateMeters();
+    renderGL(); updateMeters(); scheduleNeuralIfActive();
   }});
   document.getElementById("sldStock").addEventListener("input", e => {{
     state.stock = e.target.value / 100; document.getElementById("valStock").textContent = `${{e.target.value}}%`;
-    state.totalStockOn = state.stock > 0.85; updateStockUI(); renderGL(); updateMeters();
+    state.totalStockOn = state.stock > 0.85; updateStockUI(); renderGL(); updateMeters(); scheduleNeuralIfActive();
   }});
-  document.getElementById("sldSubPeak").addEventListener("input", e => {{ state.subPeak = e.target.value / 100; document.getElementById("valSubPeak").textContent = `${{e.target.value > 0 ? '+' : ''}}${{e.target.value}}%`; renderGL(); }});
-  document.getElementById("sldHandmade").addEventListener("input", e => {{ state.handmade = e.target.value / 100; document.getElementById("valHandmade").textContent = `${{e.target.value}}%`; renderGL(); }});
+  document.getElementById("sldSubPeak").addEventListener("input", e => {{ state.subPeak = e.target.value / 100; document.getElementById("valSubPeak").textContent = `${{e.target.value > 0 ? '+' : ''}}${{e.target.value}}%`; renderGL(); scheduleNeuralIfActive(); }});
+  document.getElementById("sldHandmade").addEventListener("input", e => {{ state.handmade = e.target.value / 100; document.getElementById("valHandmade").textContent = `${{e.target.value}}%`; renderGL(); scheduleNeuralIfActive(); }});
+  document.getElementById("sldRelax").addEventListener("input", e => {{ state.relax = e.target.value / 100; document.getElementById("valRelax").textContent = `${{e.target.value}}%`; scheduleNeuralIfActive(); }});
 
   document.getElementById("sldEvoVis").addEventListener("input", e => {{ state.evoVis = e.target.value / 100; document.getElementById("valEvoVis").textContent = `${{e.target.value > 0 ? '+' : ''}}${{e.target.value}}%`; }});
   document.getElementById("sldEvoSub").addEventListener("input", e => {{ state.evoSub = e.target.value / 100; document.getElementById("valEvoSub").textContent = `${{e.target.value > 0 ? '+' : ''}}${{e.target.value}}%`; }});
@@ -1380,7 +1421,7 @@ try {{
   }});
   document.getElementById("btnSeed").addEventListener("click", () => {{
     state.seed = Math.floor(1000 + Math.random() * 8999);
-    seedMorphogenesis(state.seed); stepRD(80); renderGL(); updateMeters();
+    seedMorphogenesis(state.seed); stepRD(80); renderGL(); updateMeters(); scheduleNeuralIfActive();
   }});
   document.getElementById("btnClearRd").addEventListener("click", () => {{ seedMorphogenesis(state.seed, true); renderGL(); }});
   document.getElementById("btnNeuralSnap").addEventListener("click", requestLocalNeuralSnap);
@@ -1415,9 +1456,10 @@ try {{
   updateStockUI();
   renderGL();
   updateMeters();
+  detectStudioBackend();
 
   function frameLoop() {{
-    if (state.evolving && state.engine === "webgl") {{
+    if (state.evolving) {{
       const dt = 0.008 * state.evoSpeed;
       state.time += 0.014 * state.evoSpeed;
       state.evoTick += 1;
@@ -1450,8 +1492,17 @@ try {{
         }}
         if (state.evoTick % 12 === 0) {{ syncSliders(); updateMeters(); }}
       }}
-      stepRD(Math.max(1, Math.round(2 * state.evoSpeed)));
-      renderGL();
+      if (state.engine === "webgl") {{
+        stepRD(Math.max(1, Math.round(2 * state.evoSpeed)));
+        renderGL();
+      }} else if (state.engine === "neural" && !state.neuralBusy) {{
+        const now = performance.now();
+        const cadenceMs = Math.max(950, 2200 / Math.max(0.4, state.evoSpeed));
+        if (now - state.lastNeuralEvoMs > cadenceMs) {{
+          state.lastNeuralEvoMs = now;
+          requestLocalNeuralSnap();
+        }}
+      }}
     }}
     requestAnimationFrame(frameLoop);
   }}
