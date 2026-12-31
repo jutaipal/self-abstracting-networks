@@ -84,7 +84,10 @@ def _load_omp_c_lib() -> Optional[ctypes.CDLL]:
 # TorchScript Fallback
 # ---------------------------------------------------------------------------
 
-@torch.jit.script
+_jit_script = getattr(torch.jit, "script", lambda fn: fn)
+
+
+@_jit_script
 def _dp1d_fwd_jit(E_T: torch.Tensor, w: int) -> Tuple[torch.Tensor, torch.Tensor]:
     n_starts = E_T.shape[0]
     N = E_T.shape[1]
@@ -101,7 +104,7 @@ def _dp1d_fwd_jit(E_T: torch.Tensor, w: int) -> Tuple[torch.Tensor, torch.Tensor
     return alpha_T, beta_T
 
 
-@torch.jit.script
+@_jit_script
 def _dp1d_bwd_jit(
     E_T: torch.Tensor,
     alpha_T: torch.Tensor,
@@ -134,7 +137,7 @@ def _dp1d_bwd_jit(
     return gE_T
 
 
-@torch.jit.script
+@_jit_script
 def _joint_dp_fwd_jit(
     E_tf_T: torch.Tensor, E_nuc_T: torch.Tensor, w_tf: int, w_nuc: int
 ) -> Tuple[torch.Tensor, torch.Tensor]:
@@ -161,7 +164,7 @@ def _joint_dp_fwd_jit(
     return alpha_T, beta_T
 
 
-@torch.jit.script
+@_jit_script
 def _joint_dp_bwd_jit(
     E_tf_T: torch.Tensor,
     E_nuc_T: torch.Tensor,

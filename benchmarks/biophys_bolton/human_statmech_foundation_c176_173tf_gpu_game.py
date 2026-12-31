@@ -278,9 +278,10 @@ def train_foundation_c176_173tf(
     epochs: int = 12,
     bs: int = 256,
     bs_pair: int = 64,
-    lr: float = 3e-3,
-    pair_lam: float = 0.10,
-    c0_lam: float = 0.02,
+    lr: float = 2e-3,
+    pair_lam: float = 0.05,
+    pair_warmup_epochs: int = 9,
+    c0_lam: float = 0.0,
     device: torch.device = torch.device("cuda"),
 ) -> Tuple[float, List[Dict]]:
     t0 = time.perf_counter()
@@ -325,7 +326,9 @@ def train_foundation_c176_173tf(
     for ep in range(1, epochs + 1):
         model.train()
         perm = torch.randperm(n_tr)
-        if ep >= 3:
+        pair_active = (pair_lam > 0.0) and (n_pair >= bs_pair) and (ep > pair_warmup_epochs)
+        s1_val, s23_val = None, None
+        if ep >= 3 and n_tr >= 4:
             p_probe = perm[: min(512, n_tr)]
             s1, s23 = measure_split_batch_snr(
                 model,
@@ -336,7 +339,7 @@ def train_foundation_c176_173tf(
                 amp,
             )
             l1_scale = float(np.clip((s1 + 0.05) / (s23 + 0.05), 0.25, 1.0))
-            snr_log.append({"epoch": ep, "snr_l1": round(s1, 4), "snr_l23": round(s23, 4), "l1_scale": round(l1_scale, 3)})
+            s1_val, s23_val = round(s1, 4), round(s23, 4)
 
         for s in range(0, n_tr, bs):
             idx = perm[s : s + bs]
@@ -351,13 +354,13 @@ def train_foundation_c176_173tf(
 
                 # Pre-BN Stem-Only Cycle-0 Null-Background Silence (zero BN calls!)
                 if c0_lam > 0.0:
-                    x_null = sample_gc_matched_null_dna(xb[:64, :4, :])
+                    x_null = sample_gc_matched_null_dna(xb[: min(64, len(xb)), :4, :])
                     s_inv_null, _ = model.stem.scan_motifs(x_null)
                     loss_c0 = F.relu(s_inv_null.float()).pow(2).mean()
                     loss = loss + c0_lam * loss_c0
 
-                # BN-Safe Paired Δ(K562 - HepG2) Supervision (train-only folds 1..8, BN running stats frozen!)
-                if pair_lam > 0.0 and n_pair >= bs_pair:
+                # BN-Safe Paired Δ(K562 - HepG2) Supervision: activated only after BN running stats stabilize!
+                if pair_active:
                     p_idx = torch.randint(0, n_pair, (bs_pair,))
                     xp = x7_pair_tr[p_idx].to(device, non_blocking=True)
                     bp = bio_pair_tr[p_idx].to(device, non_blocking=True)
@@ -383,9 +386,17 @@ def train_foundation_c176_173tf(
         if va_mse < best_va:
             best_va = va_mse
             best_st = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+        snr_log.append({
+            "epoch": ep,
+            "val_mse": round(va_mse, 5),
+            "pair_active": pair_active,
+            "snr_l1": s1_val,
+            "snr_l23": s23_val,
+            "l1_scale": round(l1_scale, 3),
+        })
         print(
             f"    ep {ep:2d}/{epochs} | val_MSE={va_mse:.4f} (best={best_va:.4f}) | "
-            f"l1_scale={l1_scale:.2f} | {time.perf_counter()-t0:.1f}s",
+            f"pair={'ON' if pair_active else 'OFF'} | l1_scale={l1_scale:.2f} | {time.perf_counter()-t0:.1f}s",
             flush=True,
         )
 
@@ -581,9 +592,25 @@ def main() -> None:
     ap.add_argument("--batch-size", type=int, default=256)
     ap.add_argument("--channels", type=int, default=176)
     ap.add_argument("--blocks", type=int, default=4)
-    ap.add_argument("--pair-lam", type=float, default=0.10)
-    ap.add_argument("--c0-lam", type=float, default=0.02)
+    ap.add_argument("--lr", type=float, default=2e-3)
+    ap.add_argument("--pair-lam", type=float, default=0.05)
+    ap.add_argument("--pair-warmup-epochs", type=int, default=9)
+    ap.add_argument("--c0-lam", type=float, default=0.0)
+    ap.add_argument(
+        "--isolate-c176-only",
+        action="store_true",
+        help="1-variable isolation vs flagship c=128: forces pair_lam=0.0, c0_lam=0.0, lr=2e-3",
+    )
+    ap.add_argument(
+        "--out-json",
+        type=Path,
+        default=THIS_DIR / "results" / "human_statmech_foundation_c176_173tf_latepair_gpu_game.json",
+    )
     args = ap.parse_args()
+    if args.isolate_c176_only:
+        args.pair_lam = 0.0
+        args.c0_lam = 0.0
+        args.lr = 2e-3
 
     seeds = [int(s) for s in args.seeds.split(",")]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -672,14 +699,19 @@ def main() -> None:
     models_cpu = []
 
     for sd in seeds:
-        print(f"\n--- Seed {sd}: JointCondStatMech173TF (c={args.channels}, 173 TFs, pair_lam={args.pair_lam}, c0_lam={args.c0_lam}) ---", flush=True)
+        print(
+            f"\n--- Seed {sd}: JointCondStatMech173TF (c={args.channels}, 173 TFs, lr={args.lr}, "
+            f"pair_lam={args.pair_lam} [ep>{args.pair_warmup_epochs}], c0_lam={args.c0_lam}) ---",
+            flush=True,
+        )
         set_seed(sd)
         ms = JointCondStatMech173TF(n_cells=2, bio_dim=20, channels=args.channels, n_blocks=args.blocks, n_denovo=32)
         dt_s, snr_log = train_foundation_c176_173tf(
             ms, x7_tr, bio_tr, c_tr_t, y_tr_t, x7_va, bio_va, c_va_t, y_va_t,
             x7_pair_tr, bio_pair_tr, dy_pair_tr_t,
-            epochs=args.epochs, bs=args.batch_size, lr=3e-3,
-            pair_lam=args.pair_lam, c0_lam=args.c0_lam, device=device,
+            epochs=args.epochs, bs=args.batch_size, lr=args.lr,
+            pair_lam=args.pair_lam, pair_warmup_epochs=args.pair_warmup_epochs,
+            c0_lam=args.c0_lam, device=device,
         )
         pre_st = {k: v.detach().cpu().clone() for k, v in ms.state_dict().items()}
 
@@ -797,11 +829,13 @@ def main() -> None:
         srv.shutdown()
         srv.server_close()
 
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(
+    out_json = args.out_json
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    cfg_dict = {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(args).items()}
+    out_json.write_text(
         json.dumps(
             {
-                "config": vars(args) | {"seeds": seeds, "params_per_model": n_params, "device": str(device)},
+                "config": cfg_dict | {"seeds": seeds, "params_per_model": n_params, "device": str(device)},
                 "locked_references": {
                     "3x_single_cell_specialists_986k": {"k562_r2": 0.6546, "hepg2_r2": 0.5994, "delta_kh_r2": 0.3221, "delta_kh_r": 0.5961, "cagi5_all_r": 0.4405, "cagi5_m12_r": 0.4836, "cagi5_sig_r": 0.5233},
                     "3x_pure_legnet_c128": {"k562_r2": 0.6440, "hepg2_r2": 0.6133, "delta_kh_r2": 0.4369, "delta_kh_r": 0.6635, "cagi5_all_r": 0.4367, "cagi5_m12_r": 0.4724, "cagi5_sig_r": 0.5260},
@@ -815,7 +849,7 @@ def main() -> None:
             indent=2,
         )
     )
-    print(f"Saved -> {OUT_JSON}", flush=True)
+    print(f"Saved -> {out_json}", flush=True)
 
 
 if __name__ == "__main__":
