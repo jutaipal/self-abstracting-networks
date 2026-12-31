@@ -1,0 +1,171 @@
+task_id	split_group	true_g	arm	ood_rmse	ood_r2	cat_rate	evals	dormant_woke	active_queries	used_rec	expr
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	SAN_Learned_Retention	0.00000	1.00000	0.00000	15	0	1	1	+1.0000*sum(mul(Fix[A2](seed, eq_seed, eq_seed), feat(0)))
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	Immediate_MDL_Only	1.71216	0.68150	0.21667	43	0	1	0	+1.2326*sum(mul(damp_mix(seed, nbr_mean(I4(seed, eq_seed)); gamma), feat(0))) -0.4110*sum(mul(sub(damp_mix(seed, nbr_mean(I4(seed, eq_seed)); gamma), mul(nbr_mean(I1(damp_mix(seed, nbr_mean(I4(seed, eq_seed)); gamma), seed, eq_seed)), eq_seed)), feat(0))) -0.0044 {gamma=0.4387}
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	Heuristic_DarkBonus_Legacy	0.00000	1.00000	0.00000	15	0	1	1	+1.0000*sum(mul(Fix[H3](seed, eq_seed, eq_seed), feat(0)))
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	Keep_All_Bloat	0.00000	1.00000	0.00000	15	0	1	1	+1.0000*sum(mul(Fix[B2](seed, eq_seed, eq_seed), feat(0)))
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	Fixed_Fine_g1_Matched	2.65077	0.23660	0.42778	29	0	1	0	+1.8013*at_seed(nbr_mean(nbr_mean(mul(feat(0), eq_seed)))) -0.0013
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	Fixed_Coarse_Whole_Corrected	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(W2_1(seed, eq_seed, eq_seed, feat(0)))
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	Fixed_Coarse_Whole_Legacy	1.50404	0.75420	0.18889	15	0	0	0	+1.0000*sum(mul(W2(seed, eq_seed, eq_seed, eq_seed), feat(0)))
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	No_Equiv_Disambig	0.00000	1.00000	0.00000	15	0	0	1	+1.0000*sum(mul(Fix[A2](seed, eq_seed, eq_seed), feat(0)))
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	MPNN_GNN_3L	2.72618	0.19260	0.46111	90	0	0	0	MPNN(3L,h=48)
+G1_tree_z2_parity_weighted	transfer_dark_cross	5	MPNN_GNN_6L	2.67956	0.21990	0.43333	90	0	0	0	MPNN(6L,h=48)
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	SAN_Learned_Retention	1.16037	0.68400	0.08889	71	1	1	1	+0.4306*sum(mul(nbr_any(and_not(Fix[A7](seed, eq_seed), seed)), eq_seed)) -1.4491*mean(or(seed, D1(D1(D1(seed, eq_seed), neq_seed), eq_seed))) +0.9925
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	Immediate_MDL_Only	1.10288	0.71450	0.07778	43	0	1	1	+0.4530*sum(or(seed, mul(nbr_any(and_not(mul(Fix[I1](seed, seed, eq_seed), eq_seed), seed)), eq_seed))) +0.5738
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	Heuristic_DarkBonus_Legacy	1.12031	0.70550	0.10000	43	0	1	1	+0.4406*sum(or(seed, mul(Fix[H1](seed, seed, eq_seed), eq_seed))) +0.5470*sum(mul(H4(H3(seed, eq_seed, eq_seed), H3(seed, eq_seed, eq_seed)), eq_seed)) -0.1058
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	Keep_All_Bloat	1.10596	0.71300	0.07222	43	0	1	1	+0.4141*sum(mul(nbr_any(and_not(Fix[B33](seed, eq_seed), seed)), eq_seed)) -0.8688*sum(mul(B22(seed, eq_seed), eq_seed)) -0.0539*sum(and_not(nbr_any(and_not(B31(nbr_any(and_not(Fix[B33](seed, eq_seed), seed)), neq_seed), nbr_any(and_not(Fix[B33](seed, eq_seed), seed)))), and_not(B31(nbr_any(and_not(Fix[B33](seed, eq_seed), seed)), neq_seed), nbr_any(and_not(Fix[B33](seed, eq_seed), seed))))) +0.9677
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	Fixed_Fine_g1_Matched	3.92761	-2.62020	0.73333	43	0	1	0	+1.1083*sum(or(seed, mul(nbr_any(mul(nbr_any(seed), eq_seed)), eq_seed))) +5.8499*mean(and_not(mul(nbr_any(mul(nbr_any(nbr_any(mul(nbr_any(seed), eq_seed))), eq_seed)), eq_seed), nbr_any(mul(nbr_any(seed), eq_seed)))) -0.1785
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	Fixed_Coarse_Whole_Corrected	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(W2_1(seed, eq_seed, eq_seed, ones))
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	Fixed_Coarse_Whole_Legacy	1.75594	0.27640	0.14444	15	0	0	0	+1.0000*sum(W2(seed, eq_seed, eq_seed, eq_seed))
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	No_Equiv_Disambig	1.37264	0.55780	0.13333	71	1	0	1	+0.4125*sum(mul(nbr_any(and_not(Fix[A7](seed, eq_seed), seed)), eq_seed)) +0.8121
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	MPNN_GNN_3L	2.57526	-0.55640	0.40556	90	0	0	0	MPNN(3L,h=48)
+G2_bipartite_z2_parity_cnt	transfer_dark_cross	5	MPNN_GNN_6L	2.08887	-0.02400	0.35556	90	0	0	0	MPNN(6L,h=48)
+G3_ws_bridge_121_large	transfer_dark_cross	5	SAN_Learned_Retention	0.00000	1.00000	0.00000	15	0	1	1	+1.0000*sum(mul(Fix[A2](seed, eq(2), eq_seed), feat(0)))
+G3_ws_bridge_121_large	transfer_dark_cross	5	Immediate_MDL_Only	2.11925	0.54220	0.32222	43	0	1	0	+0.8268*sum(mul(or(seed, mul(I1(nbr_any(seed), seed, eq(2)), eq_seed)), feat(0))) +0.4260*sum(mul(and_not(or(or(seed, mul(I1(nbr_any(seed), seed, eq(2)), eq_seed)), mul(I1(nbr_any(or(seed, mul(I1(nbr_any(seed), seed, eq(2)), eq_seed))), or(seed, mul(I1(nbr_any(seed), seed, eq(2)), eq_seed)), eq(2)), eq_seed)), or(seed, mul(I1(nbr_any(seed), seed, eq(2)), eq_seed))), feat(0))) +0.0393
+G3_ws_bridge_121_large	transfer_dark_cross	5	Heuristic_DarkBonus_Legacy	0.00000	1.00000	0.00000	15	0	1	1	+1.0000*sum(mul(Fix[H3](seed, eq(2), eq_seed), feat(0)))
+G3_ws_bridge_121_large	transfer_dark_cross	5	Keep_All_Bloat	0.00000	1.00000	0.00000	15	0	1	1	+1.0000*sum(mul(Fix[B2](seed, eq(2), eq_seed), feat(0)))
+G3_ws_bridge_121_large	transfer_dark_cross	5	Fixed_Fine_g1_Matched	2.23903	0.48900	0.37778	29	0	1	0	+8.5498*mean(mul(feat(0), eq_seed)) +0.0435
+G3_ws_bridge_121_large	transfer_dark_cross	5	Fixed_Coarse_Whole_Corrected	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(W2_1(seed, eq(2), eq_seed, feat(0)))
+G3_ws_bridge_121_large	transfer_dark_cross	5	Fixed_Coarse_Whole_Legacy	1.96872	0.60500	0.27778	29	0	0	0	+0.7529*sum(mul(W2(seed, neq_seed, eq_seed, eq_seed), feat(0))) +0.0665
+G3_ws_bridge_121_large	transfer_dark_cross	5	No_Equiv_Disambig	0.00000	1.00000	0.00000	15	0	0	1	+1.0000*sum(mul(Fix[A2](seed, eq(2), eq_seed), feat(0)))
+G3_ws_bridge_121_large	transfer_dark_cross	5	MPNN_GNN_3L	1.49899	0.77100	0.17778	90	0	0	0	MPNN(3L,h=48)
+G3_ws_bridge_121_large	transfer_dark_cross	5	MPNN_GNN_6L	1.48788	0.77440	0.16111	90	0	0	0	MPNN(6L,h=48)
+G4_ba_bridge_capped1	transfer_no_rec	5	SAN_Learned_Retention	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(mul(A2(seed, eq(2), eq_seed), feat(0)))
+G4_ba_bridge_capped1	transfer_no_rec	5	Immediate_MDL_Only	0.48336	0.95240	0.00556	43	0	1	0	+0.9056*sum(mul(or(seed, mul(I1(nbr_any(seed), seed, eq(2)), eq_seed)), feat(0))) -1.6444*sum(mul(I4(seed, eq_seed), feat(0))) -0.0482
+G4_ba_bridge_capped1	transfer_no_rec	5	Heuristic_DarkBonus_Legacy	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(mul(H3(seed, eq(2), eq_seed), feat(0)))
+G4_ba_bridge_capped1	transfer_no_rec	5	Keep_All_Bloat	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(mul(B2(seed, eq(2), eq_seed), feat(0)))
+G4_ba_bridge_capped1	transfer_no_rec	5	Fixed_Fine_g1_Matched	1.11679	0.74610	0.08889	43	0	1	0	+1.9167*sum(mul(sub(nbr_mean(mul(nbr_any(seed), eq(2))), mul(nbr_mean(mul(nbr_any(seed), eq(2))), eq(0))), feat(0))) -0.1386
+G4_ba_bridge_capped1	transfer_no_rec	5	Fixed_Coarse_Whole_Corrected	2.14584	0.06260	0.36111	15	0	0	0	+1.0000*sum(W2_1(seed, eq(2), eq_seed, feat(0)))
+G4_ba_bridge_capped1	transfer_no_rec	5	Fixed_Coarse_Whole_Legacy	1.41942	0.58980	0.14444	29	0	0	1	+0.7808*sum(mul(or(seed, mul(Fix[M_disc_8](nbr_any(seed), seed, eq(2)), eq_seed)), feat(0))) -0.0203
+G4_ba_bridge_capped1	transfer_no_rec	5	No_Equiv_Disambig	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(mul(A2(seed, eq(2), eq_seed), feat(0)))
+G4_ba_bridge_capped1	transfer_no_rec	5	MPNN_GNN_3L	1.89640	0.26780	0.26667	90	0	0	0	MPNN(3L,h=48)
+G4_ba_bridge_capped1	transfer_no_rec	5	MPNN_GNN_6L	1.92205	0.24790	0.30000	90	0	0	0	MPNN(6L,h=48)
+G5_go_7x7_free_raw	transfer_granularity	3	SAN_Learned_Retention	0.00000	1.00000	0.00000	15	0	1	1	+1.0000*sum(mul(Fix[A1](nbr_any(seed), seed, eq_seed), eq(0)))
+G5_go_7x7_free_raw	transfer_granularity	3	Immediate_MDL_Only	6.40714	-2.05610	0.76667	43	0	1	0	+1.0026*sum(mul(I1(nbr_any(seed), seed, eq_seed), eq(0))) +0.1326
+G5_go_7x7_free_raw	transfer_granularity	3	Heuristic_DarkBonus_Legacy	5.22654	-1.03360	0.63333	43	0	1	0	+0.9835*sum(mul(H1(nbr_any(seed), seed, eq_seed), eq(0))) +37.4485*mean(mul(nbr_any(and_not(H3(seed, eq_seed, eq_seed), seed)), eq(0))) +0.0158
+G5_go_7x7_free_raw	transfer_granularity	3	Keep_All_Bloat	0.00000	1.00000	0.00000	15	0	1	1	+1.0000*sum(mul(Fix[B1](nbr_any(seed), seed, eq_seed), eq(0)))
+G5_go_7x7_free_raw	transfer_granularity	3	Fixed_Fine_g1_Matched	6.14196	-1.80830	0.77778	43	0	1	0	-3.0959*at_seed(nbr_mean(mul(nbr_any(seed), eq(-1)))) +14.3721*mean(mul(nbr_any(nbr_any(seed)), eq(0))) +2.7368
+G5_go_7x7_free_raw	transfer_granularity	3	Fixed_Coarse_Whole_Corrected	0.00000	1.00000	0.00000	15	0	1	0	+1.0000*sum(W1_1(seed, eq_seed, eq(0)))
+G5_go_7x7_free_raw	transfer_granularity	3	Fixed_Coarse_Whole_Legacy	5.34997	-1.13080	0.60000	15	0	0	0	+1.0000*sum(W1(seed, eq_seed, eq(0)))
+G5_go_7x7_free_raw	transfer_granularity	3	No_Equiv_Disambig	5.34997	-1.13080	0.60000	15	0	0	0	+1.0000*sum(A6(seed, eq_seed, eq(0)))
+G5_go_7x7_free_raw	transfer_granularity	3	MPNN_GNN_3L	5.60570	-1.33930	0.73333	90	0	0	0	MPNN(3L,h=48)
+G5_go_7x7_free_raw	transfer_granularity	3	MPNN_GNN_6L	5.37672	-1.15210	0.68889	90	0	0	0	MPNN(6L,h=48)
+G6_hex_laplacian_L2	transfer_no_rec	2	SAN_Learned_Retention	0.00000	1.00000	0.00000	29	0	0	0	+1.0000*at_seed(sub(sub(feat(0), nbr_mean(feat(0))), nbr_mean(sub(feat(0), nbr_mean(feat(0))))))
+G6_hex_laplacian_L2	transfer_no_rec	2	Immediate_MDL_Only	0.00000	1.00000	0.00000	29	0	0	0	+1.0000*at_seed(sub(sub(feat(0), nbr_mean(feat(0))), nbr_mean(sub(feat(0), nbr_mean(feat(0))))))
+G6_hex_laplacian_L2	transfer_no_rec	2	Heuristic_DarkBonus_Legacy	0.00000	1.00000	0.00000	29	0	0	0	+1.0000*at_seed(sub(sub(feat(0), nbr_mean(feat(0))), nbr_mean(sub(feat(0), nbr_mean(feat(0))))))
+G6_hex_laplacian_L2	transfer_no_rec	2	Keep_All_Bloat	1.02850	0.40610	0.12222	29	0	1	1	+82.2667*sum(mul(nbr_sum(sub(Fix[B6](nbr_mean(nbr_mean(seed)), seed), damp_mix(seed, nbr_mean(nbr_mean(nbr_mean(seed))); gamma))), feat(0))) -0.0640 {gamma=0.0208}
+G6_hex_laplacian_L2	transfer_no_rec	2	Fixed_Fine_g1_Matched	0.00000	1.00000	0.00000	29	0	0	0	+1.0000*at_seed(sub(sub(feat(0), nbr_mean(feat(0))), nbr_mean(sub(feat(0), nbr_mean(feat(0))))))
+G6_hex_laplacian_L2	transfer_no_rec	2	Fixed_Coarse_Whole_Corrected	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*at_seed(W3_1(feat(0)))
+G6_hex_laplacian_L2	transfer_no_rec	2	Fixed_Coarse_Whole_Legacy	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*at_seed(W3(feat(0)))
+G6_hex_laplacian_L2	transfer_no_rec	2	No_Equiv_Disambig	0.00000	1.00000	0.00000	29	0	0	0	+1.0000*at_seed(sub(sub(feat(0), nbr_mean(feat(0))), nbr_mean(sub(feat(0), nbr_mean(feat(0))))))
+G6_hex_laplacian_L2	transfer_no_rec	2	MPNN_GNN_3L	1.49757	-0.25910	0.34444	90	0	0	0	MPNN(3L,h=48)
+G6_hex_laplacian_L2	transfer_no_rec	2	MPNN_GNN_6L	1.42104	-0.13370	0.27778	90	0	0	0	MPNN(6L,h=48)
+G7_ba_laplacian_L1_split	transfer_granularity	2	SAN_Learned_Retention	1.25639	-0.00250	0.23889	29	1	0	0	const(-0.0930)
+G7_ba_laplacian_L1_split	transfer_granularity	2	Immediate_MDL_Only	1.25639	-0.00250	0.23889	15	0	0	0	const(-0.0930)
+G7_ba_laplacian_L1_split	transfer_granularity	2	Heuristic_DarkBonus_Legacy	1.25639	-0.00250	0.23889	15	0	0	0	const(-0.0930)
+G7_ba_laplacian_L1_split	transfer_granularity	2	Keep_All_Bloat	1.25639	-0.00250	0.23889	15	0	0	0	const(-0.0930)
+G7_ba_laplacian_L1_split	transfer_granularity	2	Fixed_Fine_g1_Matched	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*at_seed(sub(feat(0), nbr_mean(feat(0))))
+G7_ba_laplacian_L1_split	transfer_granularity	2	Fixed_Coarse_Whole_Corrected	0.31431	0.93730	0.00000	29	0	0	0	+0.6594*at_seed(W3_1(feat(0))) -0.0088
+G7_ba_laplacian_L1_split	transfer_granularity	2	Fixed_Coarse_Whole_Legacy	0.12135	0.99060	0.00000	43	0	0	0	+0.9993*at_seed(W3(feat(0))) +0.6187*at_seed(nbr_mean(W3(feat(0)))) -0.0035
+G7_ba_laplacian_L1_split	transfer_granularity	2	No_Equiv_Disambig	1.25639	-0.00250	0.23889	29	1	0	0	const(-0.0930)
+G7_ba_laplacian_L1_split	transfer_granularity	2	MPNN_GNN_3L	1.36062	-0.17580	0.25000	90	0	0	0	MPNN(3L,h=48)
+G7_ba_laplacian_L1_split	transfer_granularity	2	MPNN_GNN_6L	1.34674	-0.15190	0.26667	90	0	0	0	MPNN(6L,h=48)
+G8_tree_weighted_subtree	transfer_granularity	3	SAN_Learned_Retention	0.00000	1.00000	0.00000	15	0	1	1	+1.0000*sum(mul(Fix[A7](seed, eq_seed), feat(0)))
+G8_tree_weighted_subtree	transfer_granularity	3	Immediate_MDL_Only	0.00000	1.00000	0.00000	15	0	1	1	+1.0000*sum(mul(Fix[M_disc_5](seed, seed, eq_seed), feat(0)))
+G8_tree_weighted_subtree	transfer_granularity	3	Heuristic_DarkBonus_Legacy	0.00000	1.00000	0.00000	15	0	1	1	+1.0000*sum(mul(Fix[M_disc_6](seed, seed, eq_seed), feat(0)))
+G8_tree_weighted_subtree	transfer_granularity	3	Keep_All_Bloat	0.00000	1.00000	0.00000	15	0	1	1	+1.0000*sum(mul(Fix[M_disc_41](seed, seed, eq_seed), feat(0)))
+G8_tree_weighted_subtree	transfer_granularity	3	Fixed_Fine_g1_Matched	0.00000	1.00000	0.00000	29	0	1	1	+1.0000*sum(mul(Fix[M_disc_1](seed, eq_seed), feat(0)))
+G8_tree_weighted_subtree	transfer_granularity	3	Fixed_Coarse_Whole_Corrected	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(mul(or(seed, W1_1(seed, eq_seed, eq_seed)), feat(0)))
+G8_tree_weighted_subtree	transfer_granularity	3	Fixed_Coarse_Whole_Legacy	4.13374	0.09820	0.37778	15	0	0	0	+1.0000*sum(mul(or(seed, W1(seed, eq_seed, eq_seed)), feat(0)))
+G8_tree_weighted_subtree	transfer_granularity	3	No_Equiv_Disambig	0.00000	1.00000	0.00000	15	0	0	1	+1.0000*sum(mul(Fix[A7](seed, eq_seed), feat(0)))
+G8_tree_weighted_subtree	transfer_granularity	3	MPNN_GNN_3L	6.25868	-1.06730	0.83889	90	0	0	0	MPNN(3L,h=48)
+G8_tree_weighted_subtree	transfer_granularity	3	MPNN_GNN_6L	5.42687	-0.55430	0.76667	90	0	0	0	MPNN(6L,h=48)
+G9_ws_noisy_ppr_g075	transfer_granularity	2	SAN_Learned_Retention	0.00716	0.99990	0.00000	43	0	1	1	+2.4967*sum(mul(Fix[A4](seed, seed), feat(0))) -0.0161*at_seed(mul(Fix[A1](seed, seed, eq(0)), eq(1))) -0.7918 {gamma=0.7499}
+G9_ws_noisy_ppr_g075	transfer_granularity	2	Immediate_MDL_Only	0.00168	1.00000	0.00000	43	0	1	1	+2.4938*sum(mul(Fix[I2](seed, seed), feat(0))) -0.7932 {gamma=0.7494}
+G9_ws_noisy_ppr_g075	transfer_granularity	2	Heuristic_DarkBonus_Legacy	0.00168	1.00000	0.00000	43	0	1	1	+2.4938*sum(mul(Fix[H2](seed, seed), feat(0))) -0.7932 {gamma=0.7494}
+G9_ws_noisy_ppr_g075	transfer_granularity	2	Keep_All_Bloat	0.00168	1.00000	0.00000	43	0	1	1	+2.4938*sum(mul(Fix[B6](seed, seed), feat(0))) -0.7932 {gamma=0.7494}
+G9_ws_noisy_ppr_g075	transfer_granularity	2	Fixed_Fine_g1_Matched	0.22369	0.88460	0.26111	29	0	1	0	+1.9004*sum(mul(damp_mix(seed, nbr_mean(seed); gamma), feat(0))) -0.1530 {gamma=0.5881}
+G9_ws_noisy_ppr_g075	transfer_granularity	2	Fixed_Coarse_Whole_Corrected	0.00168	1.00000	0.00000	43	0	1	0	+2.4938*sum(W4_1(seed, feat(0))) -0.7932 {gamma=0.7494}
+G9_ws_noisy_ppr_g075	transfer_granularity	2	Fixed_Coarse_Whole_Legacy	0.62614	0.09600	0.82778	43	0	0	0	+22.3210*mean(mul(nbr_mean(seed), feat(0))) +0.7829*at_seed(feat(0)) -0.1515
+G9_ws_noisy_ppr_g075	transfer_granularity	2	No_Equiv_Disambig	0.00168	1.00000	0.00000	43	0	0	1	+2.4938*sum(mul(Fix[A4](seed, seed), feat(0))) -0.7932 {gamma=0.7494}
+G9_ws_noisy_ppr_g075	transfer_granularity	2	MPNN_GNN_3L	0.77507	-0.38510	0.81667	90	0	0	0	MPNN(3L,h=48)
+G9_ws_noisy_ppr_g075	transfer_granularity	2	MPNN_GNN_6L	0.92369	-0.96720	0.86667	90	0	0	0	MPNN(6L,h=48)
+G10_null_noise_dark	transfer_null	0	SAN_Learned_Retention	1.03263	-0.03730	0.00625	29	1	0	0	const(-0.0599)
+G10_null_noise_dark	transfer_null	0	Immediate_MDL_Only	1.03263	-0.03730	0.00625	15	0	0	0	const(-0.0599)
+G10_null_noise_dark	transfer_null	0	Heuristic_DarkBonus_Legacy	1.03263	-0.03730	0.00625	15	0	0	0	const(-0.0599)
+G10_null_noise_dark	transfer_null	0	Keep_All_Bloat	1.03263	-0.03730	0.00625	15	0	0	0	const(-0.0599)
+G10_null_noise_dark	transfer_null	0	Fixed_Fine_g1_Matched	1.03263	-0.03730	0.00625	15	0	0	0	const(-0.0599)
+G10_null_noise_dark	transfer_null	0	Fixed_Coarse_Whole_Corrected	1.03263	-0.03730	0.00625	15	0	0	0	const(-0.0599)
+G10_null_noise_dark	transfer_null	0	Fixed_Coarse_Whole_Legacy	1.03263	-0.03730	0.00625	15	0	0	0	const(-0.0599)
+G10_null_noise_dark	transfer_null	0	No_Equiv_Disambig	1.03263	-0.03730	0.00625	29	1	0	0	const(-0.0599)
+G10_null_noise_dark	transfer_null	0	MPNN_GNN_3L	1.15702	-0.30230	0.02500	90	0	0	0	MPNN(3L,h=48)
+G10_null_noise_dark	transfer_null	0	MPNN_GNN_6L	1.32249	-0.70140	0.04375	90	0	0	0	MPNN(6L,h=48)
+G11_wall_oddcycle_parity	transfer_hard_wall	13	SAN_Learned_Retention	0.00000	1.00000	0.00000	71	1	1	1	+1.0000*sum(mul(fst(Fix[HP_D2](pair(seed, zeros), eq_seed)), feat(0)))
+G11_wall_oddcycle_parity	transfer_hard_wall	13	Immediate_MDL_Only	1.47358	0.79760	0.17778	43	0	1	0	+14.4092*mean(mul(and_not(or(eq_seed, mul(seed, eq_seed)), I1(seed, seed, eq_seed)), feat(0))) +0.1024
+G11_wall_oddcycle_parity	transfer_hard_wall	13	Heuristic_DarkBonus_Legacy	1.35391	0.82910	0.15556	43	0	1	0	+0.6266*sum(mul(H3(seed, eq_seed, eq_seed), feat(0))) -9.3906*mean(mul(sub(mul(nbr_any(seed), eq_seed), nbr_mean(mul(nbr_any(seed), eq_seed))), feat(0))) -0.0727
+G11_wall_oddcycle_parity	transfer_hard_wall	13	Keep_All_Bloat	1.32266	0.83690	0.12222	43	0	1	0	+14.9392*mean(mul(B38(seed, eq_seed), feat(0))) +0.0866
+G11_wall_oddcycle_parity	transfer_hard_wall	13	Fixed_Fine_g1_Matched	1.40493	0.81600	0.15556	43	0	1	0	+14.5901*mean(mul(and_not(nbr_any(nbr_any(seed)), nbr_any(seed)), feat(0))) -13.6582*mean(mul(and_not(mul(nbr_any(and_not(nbr_any(nbr_any(seed)), nbr_any(seed))), neq_seed), nbr_any(seed)), feat(0))) +0.0603
+G11_wall_oddcycle_parity	transfer_hard_wall	13	Fixed_Coarse_Whole_Corrected	1.47552	0.79700	0.19444	43	0	1	0	+14.5570*mean(mul(and_not(W6_1(seed, eq_seed, eq_seed), nbr_any(seed)), feat(0))) +0.1041
+G11_wall_oddcycle_parity	transfer_hard_wall	13	Fixed_Coarse_Whole_Legacy	1.53698	0.77980	0.18333	43	0	0	0	+10.8341*mean(mul(feat(0), eq_seed)) -2.4706*at_seed(sub(mul(feat(0), eq_seed), W3(mul(feat(0), eq_seed)))) +0.0117
+G11_wall_oddcycle_parity	transfer_hard_wall	13	No_Equiv_Disambig	0.00000	1.00000	0.00000	71	1	0	1	+1.0000*sum(mul(fst(Fix[HP_D2](pair(seed, zeros), eq_seed)), feat(0)))
+G11_wall_oddcycle_parity	transfer_hard_wall	13	MPNN_GNN_3L	2.49303	0.42060	0.37778	90	0	0	0	MPNN(3L,h=48)
+G11_wall_oddcycle_parity	transfer_hard_wall	13	MPNN_GNN_6L	2.67580	0.33250	0.44444	90	0	0	0	MPNN(6L,h=48)
+G12_wall_3hop_double_dark	transfer_hard_wall	7	SAN_Learned_Retention	0.00000	1.00000	0.00000	71	1	1	1	+1.0000*sum(mul(Fix[H3_D1](seed, eq(2), eq(3), eq_seed), feat(0)))
+G12_wall_3hop_double_dark	transfer_hard_wall	7	Immediate_MDL_Only	1.53174	0.43740	0.18889	43	0	1	0	+0.9828*at_seed(feat(0)) +2.5126*sum(mul(nbr_mean(nbr_mean(mul(I4(seed, neq_seed), eq_seed))), feat(0))) -0.0078
+G12_wall_3hop_double_dark	transfer_hard_wall	7	Heuristic_DarkBonus_Legacy	1.54327	0.42890	0.20556	43	0	1	0	+0.9799*at_seed(feat(0)) +1.1276*sum(mul(sub(mul(H5(seed, neq_seed), eq_seed), nbr_mean(mul(H5(seed, neq_seed), eq_seed))), feat(0))) -0.0015
+G12_wall_3hop_double_dark	transfer_hard_wall	7	Keep_All_Bloat	1.24185	0.63020	0.08889	43	0	1	0	+0.9661*sum(mul(or(seed, mul(nbr_any(B3(seed, eq(2), neq_seed)), eq_seed)), feat(0))) -35.1004*mean(mul(sub(mul(B19(seed, eq(2)), eq_seed), nbr_mean(mul(B19(seed, eq(2)), eq_seed))), feat(0))) -0.0071
+G12_wall_3hop_double_dark	transfer_hard_wall	7	Fixed_Fine_g1_Matched	1.67925	0.32390	0.21667	29	0	1	0	+0.9841*at_seed(feat(0)) -0.0397
+G12_wall_3hop_double_dark	transfer_hard_wall	7	Fixed_Coarse_Whole_Corrected	1.53326	0.43630	0.18889	43	0	1	0	+0.9843*at_seed(feat(0)) +2.7316*sum(mul(nbr_mean(nbr_mean(mul(nbr_mean(nbr_mean(nbr_mean(mul(nbr_mean(mul(nbr_any(seed), neq_seed)), neq_seed)))), eq_seed))), feat(0))) +0.0006
+G12_wall_3hop_double_dark	transfer_hard_wall	7	Fixed_Coarse_Whole_Legacy	1.67925	0.32390	0.21667	29	0	0	0	+0.9841*at_seed(feat(0)) -0.0397
+G12_wall_3hop_double_dark	transfer_hard_wall	7	No_Equiv_Disambig	0.00000	1.00000	0.00000	71	1	0	1	+1.0000*sum(mul(Fix[H3_D1](seed, eq(2), eq(3), eq_seed), feat(0)))
+G12_wall_3hop_double_dark	transfer_hard_wall	7	MPNN_GNN_3L	1.33514	0.57260	0.12778	90	0	0	0	MPNN(3L,h=48)
+G12_wall_3hop_double_dark	transfer_hard_wall	7	MPNN_GNN_6L	1.37183	0.54880	0.12778	90	0	0	0	MPNN(6L,h=48)
+U1_exact_2hop_shell	unfamiliar_shell	4	SAN_Learned_Retention	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(and_not(nbr_any(A1(seed, seed, eq_seed)), A1(seed, seed, eq_seed))) -1.0000
+U1_exact_2hop_shell	unfamiliar_shell	4	Immediate_MDL_Only	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(and_not(nbr_any(I1(seed, seed, eq_seed)), I1(seed, seed, eq_seed))) -1.0000
+U1_exact_2hop_shell	unfamiliar_shell	4	Heuristic_DarkBonus_Legacy	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(and_not(nbr_any(H1(seed, seed, eq_seed)), H1(seed, seed, eq_seed))) -1.0000
+U1_exact_2hop_shell	unfamiliar_shell	4	Keep_All_Bloat	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(B39(seed)) -1.0000
+U1_exact_2hop_shell	unfamiliar_shell	4	Fixed_Fine_g1_Matched	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(and_not(nbr_any(nbr_any(seed)), nbr_any(seed))) -1.0000
+U1_exact_2hop_shell	unfamiliar_shell	4	Fixed_Coarse_Whole_Corrected	9.48476	-1.56650	0.80000	29	0	0	0	const(+5.7400)
+U1_exact_2hop_shell	unfamiliar_shell	4	Fixed_Coarse_Whole_Legacy	9.48476	-1.56650	0.80000	15	0	0	0	const(+5.7400)
+U1_exact_2hop_shell	unfamiliar_shell	4	No_Equiv_Disambig	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(and_not(nbr_any(A1(seed, seed, eq_seed)), A1(seed, seed, eq_seed))) -1.0000
+U1_exact_2hop_shell	unfamiliar_shell	4	MPNN_GNN_3L	3.86145	0.57460	0.53750	90	0	0	0	MPNN(3L,h=48)
+U1_exact_2hop_shell	unfamiliar_shell	4	MPNN_GNN_6L	4.41763	0.44330	0.67500	90	0	0	0	MPNN(6L,h=48)
+U2_alternating_ab_chain	unfamiliar_chain	6	SAN_Learned_Retention	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(mul(nbr_any(A3(seed, eq(2), eq_seed)), eq(2)))
+U2_alternating_ab_chain	unfamiliar_chain	6	Immediate_MDL_Only	4.77325	-0.80490	0.83750	43	0	1	0	+13.5596*mean(mul(nbr_mean(I1(nbr_any(seed), seed, eq(2))), eq(2))) -0.3261
+U2_alternating_ab_chain	unfamiliar_chain	6	Heuristic_DarkBonus_Legacy	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(mul(nbr_any(H3(seed, eq(2), eq_seed)), eq(2)))
+U2_alternating_ab_chain	unfamiliar_chain	6	Keep_All_Bloat	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(mul(nbr_any(B3(seed, eq(2), eq_seed)), eq(2)))
+U2_alternating_ab_chain	unfamiliar_chain	6	Fixed_Fine_g1_Matched	2.20924	0.61340	0.31250	29	0	1	0	+0.4839*sum(nbr_any(mul(nbr_any(seed), eq(2)))) +0.3436
+U2_alternating_ab_chain	unfamiliar_chain	6	Fixed_Coarse_Whole_Corrected	2.42265	0.53510	0.45000	43	0	1	0	+0.6071*sum(mul(nbr_any(nbr_any(W1_1(seed, eq(2), eq(2)))), eq(2))) +8.4072*mean(mul(nbr_mean(W2_1(seed, neq_seed, eq_seed, ones)), eq(2))) -0.7107
+U2_alternating_ab_chain	unfamiliar_chain	6	Fixed_Coarse_Whole_Legacy	5.52992	-1.42240	0.77500	15	0	0	0	const(+3.3000)
+U2_alternating_ab_chain	unfamiliar_chain	6	No_Equiv_Disambig	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(mul(nbr_any(A3(seed, eq(2), eq_seed)), eq(2)))
+U2_alternating_ab_chain	unfamiliar_chain	6	MPNN_GNN_3L	5.41506	-1.32290	0.81250	90	0	0	0	MPNN(3L,h=48)
+U2_alternating_ab_chain	unfamiliar_chain	6	MPNN_GNN_6L	3.93384	-0.22590	0.71250	90	0	0	0	MPNN(6L,h=48)
+U3_triangle_odd_parity	unfamiliar_parity	13	SAN_Learned_Retention	0.00000	1.00000	0.00000	71	1	0	1	+1.0000*sum(mul(snd(Fix[HP_D2](pair(seed, zeros), eq_seed)), feat(0)))
+U3_triangle_odd_parity	unfamiliar_parity	13	Immediate_MDL_Only	1.18831	0.79750	0.12500	43	0	1	1	+0.8675*at_seed(nbr_sum(feat(0))) -8.4268*sum(mul(sub(mul(Fix[I2](seed, seed), neq_seed), nbr_mean(mul(Fix[I2](seed, seed), neq_seed))), feat(0))) +0.0912 {gamma=0.7078}
+U3_triangle_odd_parity	unfamiliar_parity	13	Heuristic_DarkBonus_Legacy	1.18831	0.79750	0.12500	43	0	1	1	+0.8675*at_seed(nbr_sum(feat(0))) -8.4268*sum(mul(sub(mul(Fix[H2](seed, seed), neq_seed), nbr_mean(mul(Fix[H2](seed, seed), neq_seed))), feat(0))) +0.0912 {gamma=0.7078}
+U3_triangle_odd_parity	unfamiliar_parity	13	Keep_All_Bloat	1.24532	0.77760	0.11250	43	0	1	0	+12.9788*mean(mul(or(B5(seed, eq_seed), B38(B5(seed, eq_seed), eq_seed)), feat(0))) +0.1067
+U3_triangle_odd_parity	unfamiliar_parity	13	Fixed_Fine_g1_Matched	1.48303	0.68460	0.15000	29	0	1	0	+0.8265*at_seed(nbr_sum(feat(0))) +0.1315
+U3_triangle_odd_parity	unfamiliar_parity	13	Fixed_Coarse_Whole_Corrected	1.00806	0.85430	0.06250	43	0	1	0	+1.0853*at_seed(nbr_sum(mul(feat(0), eq_seed))) +0.1287
+U3_triangle_odd_parity	unfamiliar_parity	13	Fixed_Coarse_Whole_Legacy	1.48303	0.68460	0.15000	29	0	0	0	+0.8265*at_seed(nbr_sum(feat(0))) +0.1315
+U3_triangle_odd_parity	unfamiliar_parity	13	No_Equiv_Disambig	0.00000	1.00000	0.00000	71	1	0	1	+1.0000*sum(mul(snd(Fix[HP_D2](pair(seed, zeros), eq_seed)), feat(0)))
+U3_triangle_odd_parity	unfamiliar_parity	13	MPNN_GNN_3L	2.09352	0.37150	0.33750	90	0	0	0	MPNN(3L,h=48)
+U3_triangle_odd_parity	unfamiliar_parity	13	MPNN_GNN_6L	3.57339	-0.83120	0.46250	90	0	0	0	MPNN(6L,h=48)
+U4_high_arity_4slot_gated	unfamiliar_high_arity	6	SAN_Learned_Retention	0.00000	1.00000	0.00000	43	0	0	1	+1.0000*sum(mul(mul(Fix[A1](nbr_any(seed), seed, eq_seed), eq(2)), feat(0))) +0.0000*sum(mul(nbr_any(mul(and_not(Fix[A1](nbr_any(seed), seed, eq_seed), A6(seed, eq_seed, eq(2))), eq(2))), feat(0)))
+U4_high_arity_4slot_gated	unfamiliar_high_arity	6	Immediate_MDL_Only	0.81454	0.95900	0.02500	43	0	0	1	+0.9201*sum(mul(or(seed, mul(Fix[I1](seed, seed, eq_seed), eq(2))), feat(0))) -0.9538
+U4_high_arity_4slot_gated	unfamiliar_high_arity	6	Heuristic_DarkBonus_Legacy	0.81454	0.95900	0.02500	43	0	0	1	+0.9201*sum(mul(or(seed, mul(Fix[H1](seed, seed, eq_seed), eq(2))), feat(0))) -0.9538
+U4_high_arity_4slot_gated	unfamiliar_high_arity	6	Keep_All_Bloat	0.00000	1.00000	0.00000	43	0	0	1	+1.0000*sum(mul(mul(Fix[B1](nbr_any(seed), seed, eq_seed), eq(2)), feat(0)))
+U4_high_arity_4slot_gated	unfamiliar_high_arity	6	Fixed_Fine_g1_Matched	3.02829	0.43390	0.55000	29	0	1	0	+0.7563*sum(mul(nbr_mean(nbr_mean(feat(0))), eq(2))) +0.4527
+U4_high_arity_4slot_gated	unfamiliar_high_arity	6	Fixed_Coarse_Whole_Corrected	0.00000	1.00000	0.00000	15	0	0	0	+1.0000*sum(mul(W1_1(seed, eq_seed, eq(2)), feat(0)))
+U4_high_arity_4slot_gated	unfamiliar_high_arity	6	Fixed_Coarse_Whole_Legacy	0.00000	1.00000	0.00000	29	0	0	1	+1.0000*sum(mul(mul(Fix[M_disc_8](nbr_any(seed), seed, eq_seed), eq(2)), feat(0)))
+U4_high_arity_4slot_gated	unfamiliar_high_arity	6	No_Equiv_Disambig	0.00000	1.00000	0.00000	43	0	0	1	+1.0000*sum(mul(mul(Fix[A1](nbr_any(seed), seed, eq_seed), eq(2)), feat(0))) +0.0000*sum(mul(nbr_any(mul(and_not(Fix[A1](nbr_any(seed), seed, eq_seed), A6(seed, eq_seed, eq(2))), eq(2))), feat(0)))
+U4_high_arity_4slot_gated	unfamiliar_high_arity	6	MPNN_GNN_3L	2.57684	0.59010	0.38750	90	0	0	0	MPNN(3L,h=48)
+U4_high_arity_4slot_gated	unfamiliar_high_arity	6	MPNN_GNN_6L	4.05004	-0.01250	0.50000	90	0	0	0	MPNN(6L,h=48)
+U5_oscillation_noise_null	unfamiliar_null	0	SAN_Learned_Retention	3.14588	-0.04450	0.40000	29	1	0	0	const(+0.2151)
+U5_oscillation_noise_null	unfamiliar_null	0	Immediate_MDL_Only	3.14588	-0.04450	0.40000	15	0	0	0	const(+0.2151)
+U5_oscillation_noise_null	unfamiliar_null	0	Heuristic_DarkBonus_Legacy	3.14588	-0.04450	0.40000	15	0	0	0	const(+0.2151)
+U5_oscillation_noise_null	unfamiliar_null	0	Keep_All_Bloat	3.14588	-0.04450	0.40000	15	0	0	0	const(+0.2151)
+U5_oscillation_noise_null	unfamiliar_null	0	Fixed_Fine_g1_Matched	3.14588	-0.04450	0.40000	15	0	0	0	const(+0.2151)
+U5_oscillation_noise_null	unfamiliar_null	0	Fixed_Coarse_Whole_Corrected	3.14588	-0.04450	0.40000	15	0	0	0	const(+0.2151)
+U5_oscillation_noise_null	unfamiliar_null	0	Fixed_Coarse_Whole_Legacy	3.14588	-0.04450	0.40000	15	0	0	0	const(+0.2151)
+U5_oscillation_noise_null	unfamiliar_null	0	No_Equiv_Disambig	3.14588	-0.04450	0.40000	29	1	0	0	const(+0.2151)
+U5_oscillation_noise_null	unfamiliar_null	0	MPNN_GNN_3L	3.17528	-0.06410	0.38750	90	0	0	0	MPNN(3L,h=48)
+U5_oscillation_noise_null	unfamiliar_null	0	MPNN_GNN_6L	3.07837	-0.00010	0.35000	90	0	0	0	MPNN(6L,h=48)
