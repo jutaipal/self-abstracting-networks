@@ -1,0 +1,562 @@
+{
+  "seeds": [
+    42,
+    137,
+    2026
+  ],
+  "tasks": [
+    {
+      "task_id": "phys_b_gravity",
+      "title": "2-Body Newtonian Gravity (Raw Cartesian 1/r^2)",
+      "data_source": "exact_simulation",
+      "prev_san_id_rmse": 0.89912,
+      "prev_san_id_r2": 0.58445,
+      "prev_san_ood_rmse": 2.8052,
+      "prev_san_ood_r2": 0.36466,
+      "mlp_id_rmse": 0.43629,
+      "mlp_id_r2": 0.90191,
+      "mlp_ood_rmse": 2.08433,
+      "mlp_ood_r2": 0.6484,
+      "rich_san_id_rmse": 0.30197,
+      "rich_san_id_r2": 0.9516,
+      "rich_san_ood_rmse": 1.26545,
+      "rich_san_ood_r2": 0.8701,
+      "rich_san_null_fd": 0,
+      "rich_san_null_total": 3,
+      "charts": [
+        "raw"
+      ],
+      "mean_n_rules": 10.67,
+      "runs": [
+        {
+          "seed": 42,
+          "target_chart": "raw",
+          "n_rules": 12,
+          "rules": [
+            "pair_prod_0_1 (w=+0.187)",
+            "cos_diff_2_4 (w=-0.047)",
+            "cos_diff_3_5 (w=-0.042)",
+            "compose_prod(cos_diff_2_4,cos_diff_3_5) (w=+0.190)",
+            "compose_prod(compose_prod(cos_diff_2_4,cos_diff_3_5),pair_prod_0_1) (w=+0.302)",
+            "compose_cos(compose_prod(cos_diff_2_4,cos_diff_3_5)) (w=-1.232)",
+            "compose_prod(cos_diff_3_5,pair_prod_0_1) (w=+0.142)",
+            "compose_prod(cos_diff_2_4,pair_prod_0_1) (w=+0.155)",
+            "compose_prod(compose_prod(cos_diff_2_4,cos_diff_3_5),compose_prod(cos_diff_3_5,pair_prod_0_1)) (w=+0.310)",
+            "compose_prod(compose_prod(cos_diff_2_4,cos_diff_3_5),compose_prod(cos_diff_2_4,pair_prod_0_1)) (w=+0.331)",
+            "compose_square(compose_prod(cos_diff_2_4,pair_prod_0_1)) (w=+0.017)",
+            "compose_prod(compose_prod(cos_diff_3_5,pair_prod_0_1),cos_diff_3_5) (w=+0.099)"
+          ],
+          "id_rmse": 0.25609578784075004,
+          "id_r2": 0.9662878802882153,
+          "ood_rmse": 1.3699366902609234,
+          "ood_r2": 0.8484770158443719,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.871
+        },
+        {
+          "seed": 137,
+          "target_chart": "raw",
+          "n_rules": 8,
+          "rules": [
+            "pair_prod_0_1 (w=+0.272)",
+            "cos_diff_3_5 (w=-0.264)",
+            "cos_diff_2_4 (w=-0.295)",
+            "compose_prod(cos_diff_2_4,cos_diff_3_5) (w=+0.717)",
+            "compose_prod(compose_prod(cos_diff_2_4,cos_diff_3_5),pair_prod_0_1) (w=+0.300)",
+            "compose_cos(compose_prod(cos_diff_2_4,cos_diff_3_5)) (w=-3.720)",
+            "compose_prod(cos_diff_3_5,pair_prod_0_1) (w=+0.286)",
+            "compose_prod(cos_diff_2_4,pair_prod_0_1) (w=+0.295)"
+          ],
+          "id_rmse": 0.3794783794186664,
+          "id_r2": 0.9259789461265544,
+          "ood_rmse": 1.2732850421269126,
+          "ood_r2": 0.8691032707630516,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.581
+        },
+        {
+          "seed": 2026,
+          "target_chart": "raw",
+          "n_rules": 12,
+          "rules": [
+            "pair_prod_0_1 (w=+0.245)",
+            "cos_diff_2_4 (w=-0.079)",
+            "cos_diff_3_5 (w=+0.115)",
+            "compose_prod(cos_diff_2_4,cos_diff_3_5) (w=+0.294)",
+            "compose_prod(compose_prod(cos_diff_2_4,cos_diff_3_5),pair_prod_0_1) (w=+0.262)",
+            "compose_cos(compose_prod(cos_diff_2_4,cos_diff_3_5)) (w=-1.838)",
+            "compose_prod(cos_diff_3_5,pair_prod_0_1) (w=+0.127)",
+            "compose_prod(cos_diff_2_4,pair_prod_0_1) (w=+0.153)",
+            "compose_prod(compose_prod(cos_diff_2_4,cos_diff_3_5),compose_prod(cos_diff_3_5,pair_prod_0_1)) (w=+0.352)",
+            "compose_prod(compose_prod(cos_diff_2_4,cos_diff_3_5),compose_prod(cos_diff_2_4,pair_prod_0_1)) (w=+0.334)",
+            "compose_sin(compose_prod(cos_diff_3_5,pair_prod_0_1)) (w=-0.136)",
+            "compose_square(compose_prod(cos_diff_2_4,pair_prod_0_1)) (w=+0.011)"
+          ],
+          "id_rmse": 0.27034927987051344,
+          "id_r2": 0.9624308279867057,
+          "ood_rmse": 1.1531235219187972,
+          "ood_r2": 0.8926432927739119,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.887
+        }
+      ]
+    },
+    {
+      "task_id": "astro_b_exoplanet_eqt",
+      "title": "NASA Exoplanet Archive T_eq (Host-Disjoint)",
+      "data_source": "real_public",
+      "prev_san_id_rmse": 0.21583,
+      "prev_san_id_r2": 0.74724,
+      "prev_san_ood_rmse": 0.27634,
+      "prev_san_ood_r2": 0.76474,
+      "mlp_id_rmse": 0.17543,
+      "mlp_id_r2": 0.8329,
+      "mlp_ood_rmse": 0.26891,
+      "mlp_ood_r2": 0.77714,
+      "rich_san_id_rmse": 0.0783,
+      "rich_san_id_r2": 0.9667,
+      "rich_san_ood_rmse": 0.21937,
+      "rich_san_ood_r2": 0.8513,
+      "rich_san_null_fd": 0,
+      "rich_san_null_total": 3,
+      "charts": [
+        "log"
+      ],
+      "mean_n_rules": 4.0,
+      "runs": [
+        {
+          "seed": 42,
+          "target_chart": "log",
+          "n_rules": 4,
+          "rules": [
+            "log_pos_0 (w=-0.333)",
+            "log_pos_6 (w=+0.465)",
+            "linear_5 (w=+0.000)",
+            "linear_0 (w=+0.000)"
+          ],
+          "id_rmse": 0.07799982142911394,
+          "id_r2": 0.9669889107900951,
+          "ood_rmse": 0.20608809278546947,
+          "ood_r2": 0.8691482762898445,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.964
+        },
+        {
+          "seed": 137,
+          "target_chart": "log",
+          "n_rules": 5,
+          "rules": [
+            "log_pos_0 (w=-0.337)",
+            "log_pos_6 (w=+0.460)",
+            "linear_5 (w=+0.000)",
+            "linear_0 (w=+0.000)",
+            "xor2_4_9 (w=+0.023)"
+          ],
+          "id_rmse": 0.07704382220461588,
+          "id_r2": 0.96779314796394,
+          "ood_rmse": 0.2343317069104406,
+          "ood_r2": 0.830825165726012,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 1.055
+        },
+        {
+          "seed": 2026,
+          "target_chart": "log",
+          "n_rules": 3,
+          "rules": [
+            "log_pos_0 (w=-0.322)",
+            "log_pos_6 (w=+0.457)",
+            "linear_5 (w=+0.000)"
+          ],
+          "id_rmse": 0.07985393747691973,
+          "id_r2": 0.9654008596707764,
+          "ood_rmse": 0.2176976584874682,
+          "ood_r2": 0.8539904832883377,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.825
+        }
+      ]
+    },
+    {
+      "task_id": "qm_b_bell_interference",
+      "title": "2-Qubit Entangled Bell-Singlet Born Correlation",
+      "data_source": "exact_simulation",
+      "prev_san_id_rmse": 0.24654,
+      "prev_san_id_r2": 0.64435,
+      "prev_san_ood_rmse": 0.31527,
+      "prev_san_ood_r2": 0.63929,
+      "mlp_id_rmse": 0.0837,
+      "mlp_id_r2": 0.95862,
+      "mlp_ood_rmse": 0.17748,
+      "mlp_ood_r2": 0.88642,
+      "rich_san_id_rmse": 0.06503,
+      "rich_san_id_r2": 0.9753,
+      "rich_san_ood_rmse": 0.0661,
+      "rich_san_ood_r2": 0.9843,
+      "rich_san_null_fd": 0,
+      "rich_san_null_total": 3,
+      "charts": [
+        "raw"
+      ],
+      "mean_n_rules": 8.0,
+      "runs": [
+        {
+          "seed": 42,
+          "target_chart": "raw",
+          "n_rules": 8,
+          "rules": [
+            "abs_diff_1_2 (w=-0.004)",
+            "cos_diff_3_4 (w=-0.429)",
+            "cos_prod_1_2 (w=-0.011)",
+            "compose_prod(cos_prod_1_2,linear_0) (w=-0.980)",
+            "compose_prod(abs_diff_1_2,cos_diff_3_4) (w=+0.406)",
+            "compose_prod(cos_diff_3_4,cos_prod_1_2) (w=+0.519)",
+            "compose_prod(cos_diff_3_4,linear_0) (w=-0.476)",
+            "compose_prod(compose_prod(cos_diff_3_4,cos_prod_1_2),compose_prod(cos_prod_1_2,linear_0)) (w=+0.291)"
+          ],
+          "id_rmse": 0.06503223226776038,
+          "id_r2": 0.9752572339840635,
+          "ood_rmse": 0.06609631661103293,
+          "ood_r2": 0.9842713773718801,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.443
+        },
+        {
+          "seed": 137,
+          "target_chart": "raw",
+          "n_rules": 8,
+          "rules": [
+            "abs_diff_1_2 (w=-0.004)",
+            "cos_diff_3_4 (w=-0.429)",
+            "cos_prod_1_2 (w=-0.011)",
+            "compose_prod(cos_prod_1_2,linear_0) (w=-0.980)",
+            "compose_prod(abs_diff_1_2,cos_diff_3_4) (w=+0.406)",
+            "compose_prod(cos_diff_3_4,cos_prod_1_2) (w=+0.519)",
+            "compose_prod(cos_diff_3_4,linear_0) (w=-0.476)",
+            "compose_prod(compose_prod(cos_diff_3_4,cos_prod_1_2),compose_prod(cos_prod_1_2,linear_0)) (w=+0.291)"
+          ],
+          "id_rmse": 0.06503223226776038,
+          "id_r2": 0.9752572339840635,
+          "ood_rmse": 0.06609631661103293,
+          "ood_r2": 0.9842713773718801,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.445
+        },
+        {
+          "seed": 2026,
+          "target_chart": "raw",
+          "n_rules": 8,
+          "rules": [
+            "abs_diff_1_2 (w=-0.004)",
+            "cos_diff_3_4 (w=-0.429)",
+            "cos_prod_1_2 (w=-0.011)",
+            "compose_prod(cos_prod_1_2,linear_0) (w=-0.980)",
+            "compose_prod(abs_diff_1_2,cos_diff_3_4) (w=+0.406)",
+            "compose_prod(cos_diff_3_4,cos_prod_1_2) (w=+0.519)",
+            "compose_prod(cos_diff_3_4,linear_0) (w=-0.476)",
+            "compose_prod(compose_prod(cos_diff_3_4,cos_prod_1_2),compose_prod(cos_prod_1_2,linear_0)) (w=+0.291)"
+          ],
+          "id_rmse": 0.06503223226776038,
+          "id_r2": 0.9752572339840635,
+          "ood_rmse": 0.06609631661103293,
+          "ood_r2": 0.9842713773718801,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.466
+        }
+      ]
+    },
+    {
+      "task_id": "qm_a_ising_gs",
+      "title": "6-Qubit Transverse-Field Ising Ground Energy",
+      "data_source": "exact_simulation",
+      "prev_san_id_rmse": 0.08172,
+      "prev_san_id_r2": 0.94513,
+      "prev_san_ood_rmse": 0.73391,
+      "prev_san_ood_r2": -2.52405,
+      "mlp_id_rmse": 0.04695,
+      "mlp_id_r2": 0.98188,
+      "mlp_ood_rmse": 0.07354,
+      "mlp_ood_r2": 0.96061,
+      "rich_san_id_rmse": 0.08376,
+      "rich_san_id_r2": 0.9424,
+      "rich_san_ood_rmse": 0.73,
+      "rich_san_ood_r2": -2.4868,
+      "rich_san_null_fd": 0,
+      "rich_san_null_total": 3,
+      "charts": [
+        "raw"
+      ],
+      "mean_n_rules": 8.33,
+      "runs": [
+        {
+          "seed": 42,
+          "target_chart": "raw",
+          "n_rules": 8,
+          "rules": [
+            "square_5 (w=-0.392)",
+            "cos_6 (w=+1.037)",
+            "cos_prod_1_4 (w=+0.182)",
+            "cos_prod_2_3 (w=+0.179)",
+            "abs_0 (w=-0.084)",
+            "pair_and_1_2 (w=-0.070)",
+            "linear_0 (w=-0.026)",
+            "linear_4 (w=-0.030)"
+          ],
+          "id_rmse": 0.08505411937726294,
+          "id_r2": 0.9405795466143583,
+          "ood_rmse": 0.7275172472671474,
+          "ood_r2": -2.462960541969142,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.577
+        },
+        {
+          "seed": 137,
+          "target_chart": "raw",
+          "n_rules": 9,
+          "rules": [
+            "square_5 (w=-0.392)",
+            "cos_6 (w=+1.044)",
+            "cos_prod_1_3 (w=+0.191)",
+            "cos_prod_2_4 (w=+0.173)",
+            "abs_0 (w=-0.082)",
+            "pair_and_1_2 (w=-0.072)",
+            "linear_4 (w=-0.028)",
+            "linear_0 (w=-0.026)",
+            "linear_3 (w=-0.021)"
+          ],
+          "id_rmse": 0.08164786148816823,
+          "id_r2": 0.9452436003171609,
+          "ood_rmse": 0.7357390388997433,
+          "ood_r2": -2.5416737876422393,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.712
+        },
+        {
+          "seed": 2026,
+          "target_chart": "raw",
+          "n_rules": 8,
+          "rules": [
+            "square_5 (w=-0.391)",
+            "cos_6 (w=+1.037)",
+            "cos_prod_1_4 (w=+0.182)",
+            "cos_prod_2_3 (w=+0.179)",
+            "cos_0 (w=+0.128)",
+            "pair_and_1_2 (w=-0.069)",
+            "linear_4 (w=-0.030)",
+            "linear_0 (w=-0.026)"
+          ],
+          "id_rmse": 0.08458418765769336,
+          "id_r2": 0.941234339490997,
+          "ood_rmse": 0.7267504613739272,
+          "ood_r2": -2.455664632587482,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.58
+        }
+      ]
+    },
+    {
+      "task_id": "chess_a_krk_depth",
+      "title": "UCI Chess KRK Endgame Exact Depth-to-Mate",
+      "data_source": "real_public",
+      "prev_san_id_rmse": 1.42702,
+      "prev_san_id_r2": 0.7263,
+      "prev_san_ood_rmse": 1.86934,
+      "prev_san_ood_r2": 0.54947,
+      "mlp_id_rmse": 1.54471,
+      "mlp_id_r2": 0.67889,
+      "mlp_ood_rmse": 2.53106,
+      "mlp_ood_r2": 0.17336,
+      "rich_san_id_rmse": 1.41289,
+      "rich_san_id_r2": 0.7316,
+      "rich_san_ood_rmse": 59.65166,
+      "rich_san_ood_r2": -1318.9711,
+      "rich_san_null_fd": 0,
+      "rich_san_null_total": 3,
+      "charts": [
+        "raw"
+      ],
+      "mean_n_rules": 8.0,
+      "runs": [
+        {
+          "seed": 42,
+          "target_chart": "raw",
+          "n_rules": 8,
+          "rules": [
+            "xor2_1_5 (w=+0.152)",
+            "pair_prod_0_1 (w=+2.165)",
+            "abs_4 (w=-2.310)",
+            "abs_5 (w=-3.634)",
+            "linear_5 (w=+2.459)",
+            "neg_part_prod_5_4 (w=+2.776)",
+            "pos_part_prod_4_5 (w=+0.878)",
+            "abs_3 (w=+0.508)"
+          ],
+          "id_rmse": 1.4117968775686345,
+          "id_r2": 0.7321286527932177,
+          "ood_rmse": 1.8401205762818398,
+          "ood_r2": 0.5635641148056694,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.485
+        },
+        {
+          "seed": 137,
+          "target_chart": "raw",
+          "n_rules": 9,
+          "rules": [
+            "xor2_1_5 (w=+0.205)",
+            "pair_prod_0_1 (w=+1.758)",
+            "abs_4 (w=-1.498)",
+            "linear_4 (w=+0.125)",
+            "neg_part_prod_5_1 (w=+1.113)",
+            "compose_ratio_pos(neg_part_prod_5_1,pair_prod_0_1) (w=+2.777)",
+            "compose_prod(compose_ratio_pos(neg_part_prod_5_1,pair_prod_0_1),linear_4) (w=-1.336)",
+            "abs_3 (w=+0.530)",
+            "sq_diff_4_5 (w=-0.253)"
+          ],
+          "id_rmse": 1.3832478915564839,
+          "id_r2": 0.7428527633888329,
+          "ood_rmse": 175.25911215768255,
+          "ood_r2": -3958.0328358078964,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.655
+        },
+        {
+          "seed": 2026,
+          "target_chart": "raw",
+          "n_rules": 7,
+          "rules": [
+            "xor2_1_5 (w=+0.152)",
+            "pair_prod_0_1 (w=+2.147)",
+            "abs_5 (w=-3.668)",
+            "linear_5 (w=+2.448)",
+            "abs_4 (w=-2.315)",
+            "neg_part_prod_5_4 (w=+2.769)",
+            "pos_part_prod_4_5 (w=+0.875)"
+          ],
+          "id_rmse": 1.4436230684477436,
+          "id_r2": 0.7199152556347319,
+          "ood_rmse": 1.855761320369205,
+          "ood_r2": 0.5561133066012132,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.444
+        }
+      ]
+    },
+    {
+      "task_id": "astro_a_sdss_photoz",
+      "title": "SDSS DR17 Photo-z from Raw (u,g,r,i,z) Magnitudes",
+      "data_source": "real_public",
+      "prev_san_id_rmse": 0.02379,
+      "prev_san_id_r2": 0.74451,
+      "prev_san_ood_rmse": 0.06135,
+      "prev_san_ood_r2": 0.19284,
+      "mlp_id_rmse": 0.0345,
+      "mlp_id_r2": 0.44134,
+      "mlp_ood_rmse": 0.06907,
+      "mlp_ood_r2": -0.04132,
+      "rich_san_id_rmse": 0.02398,
+      "rich_san_id_r2": 0.7405,
+      "rich_san_ood_rmse": 0.05198,
+      "rich_san_ood_r2": 0.4247,
+      "rich_san_null_fd": 0,
+      "rich_san_null_total": 3,
+      "charts": [
+        "raw"
+      ],
+      "mean_n_rules": 5.33,
+      "runs": [
+        {
+          "seed": 42,
+          "target_chart": "raw",
+          "n_rules": 6,
+          "rules": [
+            "pair_prod_0_1 (w=+0.001)",
+            "cos_diff_1_2 (w=-0.180)",
+            "cos_diff_0_1 (w=+0.077)",
+            "compose_prod(cos_diff_0_1,linear_6) (w=-0.014)",
+            "linear_7 (w=-0.091)",
+            "cos_prod_1_6 (w=-0.011)"
+          ],
+          "id_rmse": 0.023537202861573746,
+          "id_r2": 0.7500014630111274,
+          "ood_rmse": 0.049355078132854543,
+          "ood_r2": 0.48377619447034526,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.798
+        },
+        {
+          "seed": 137,
+          "target_chart": "raw",
+          "n_rules": 5,
+          "rules": [
+            "pair_prod_0_1 (w=-0.000)",
+            "cos_diff_1_2 (w=-0.224)",
+            "abs_diff_0_5 (w=-0.016)",
+            "linear_4 (w=+0.027)",
+            "linear_7 (w=-0.090)"
+          ],
+          "id_rmse": 0.024364329828898707,
+          "id_r2": 0.7321222105616834,
+          "ood_rmse": 0.049479356082128334,
+          "ood_r2": 0.4811731792994576,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.763
+        },
+        {
+          "seed": 2026,
+          "target_chart": "raw",
+          "n_rules": 5,
+          "rules": [
+            "abs_diff_1_3 (w=+0.189)",
+            "linear_4 (w=+0.064)",
+            "linear_0 (w=-0.042)",
+            "sin_diff_0_1 (w=-0.059)",
+            "ratio_pos_7_6 (w=-0.203)"
+          ],
+          "id_rmse": 0.02403324449585307,
+          "id_r2": 0.7393530930518728,
+          "ood_rmse": 0.05709709490916348,
+          "ood_r2": 0.3091204075411882,
+          "null_fd": 0,
+          "null_n_rules": 0,
+          "null_chart": "raw",
+          "wall_s": 0.617
+        }
+      ]
+    }
+  ]
+}

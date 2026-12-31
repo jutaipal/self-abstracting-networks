@@ -40,6 +40,7 @@ from san.advisers.protocol import (
     AdviceAction,
     Adviser,
     Question,
+    VALID_COMPOSE_OPS,
     VALID_FEATURE_KINDS,
     validate_advice_safety,
 )
@@ -61,19 +62,36 @@ from .types import FeatureSpec, InterventionRecord, RoundReport, SessionBudget
 SESSION_SCHEMA_VERSION = "0.1"
 
 
-def _default_struct_bits(kind: str, indices: Sequence[int]) -> float:
+def _feature_depth(spec: FeatureSpec) -> int:
+    if spec.kind != "compose":
+        return 0
+    children = spec.params.get("children", [])
+    if not children:
+        return 1
+    return 1 + max(_feature_depth(FeatureSpec.from_dict(c)) for c in children)
+
+
+def _default_struct_bits(kind: str, indices: Sequence[int], params: Optional[Dict[str, Any]] = None) -> float:
     if kind == "linear":
         return 4.0
-    if kind in ("square", "abs", "threshold"):
+    if kind in ("square", "abs", "threshold", "log_pos", "inv_pos", "sin", "cos"):
         return 6.0
     if kind == "hinge_pos":
         return 7.0
-    if kind in ("pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "xor2", "pos_part_prod", "neg_part_prod"):
+    if kind in (
+        "pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "sq_diff",
+        "ratio_pos", "cos_diff", "sin_diff", "cos_prod", "sin_prod",
+        "xor2", "pos_part_prod", "neg_part_prod",
+    ):
         return 8.0
     if kind == "xor3":
         return 12.0
     if kind == "eki_product":
         return float(4.0 * max(1, len(indices)))
+    if kind == "compose":
+        children = (params or {}).get("children", [])
+        c_bits = sum(float(c.get("struct_bits", 6.0)) for c in children)
+        return float(min(24.0, c_bits + 4.0))
     return 8.0
 
 
@@ -90,10 +108,38 @@ def make_feature_spec(
         raise ValueError(f"Unsupported declarative feature kind={kind!r}")
     # Canonicalize indices for permutation equivariance (symmetric ops & linear-sign-absorbable corr_diff)
     idx_list = [int(i) for i in indices]
-    if kind in ("pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "xor2", "xor3", "eki_product"):
+    if kind in (
+        "pair_prod", "pair_and", "corr_diff", "corr_sum", "abs_diff", "sq_diff",
+        "cos_diff", "cos_prod", "sin_prod", "xor2", "xor3", "eki_product",
+    ):
         idx_list = sorted(idx_list)
-    idx_t = tuple(idx_list)
     p = dict(params or {})
+    if kind == "compose":
+        c_op = str(p.get("op", ""))
+        if c_op not in VALID_COMPOSE_OPS:
+            raise ValueError(f"Unsupported compose op={c_op!r}")
+        raw_children = p.get("children", [])
+        if not isinstance(raw_children, list) or not (1 <= len(raw_children) <= 2):
+            raise ValueError("compose requires 1 or 2 child FeatureSpec dicts in params['children']")
+        norm_children: List[Dict[str, Any]] = []
+        leaf_indices: List[int] = []
+        for ch in raw_children:
+            ch_sp = ch if isinstance(ch, FeatureSpec) else FeatureSpec.from_dict(ch)
+            norm_children.append(ch_sp.to_dict())
+            leaf_indices.extend(int(ii) for ii in ch_sp.indices)
+        # Canonicalize child order for commutative binary compose ops
+        if len(norm_children) == 2 and c_op in ("prod", "max", "min", "l2_norm", "sum_sq", "log_sum_sq", "inv_sum_sq"):
+            norm_children.sort(key=lambda d: str(d.get("feature_id", "")))
+        p["children"] = norm_children
+        idx_t = tuple(sorted(set(leaf_indices))) if leaf_indices else tuple(idx_list)
+        if feature_id is None:
+            ch_ids = ",".join(str(c["feature_id"]) for c in norm_children)
+            fid = f"compose_{c_op}({ch_ids})"
+        else:
+            fid = str(feature_id)
+        sb = _default_struct_bits(kind, idx_t, p) if struct_bits is None else float(struct_bits)
+        return FeatureSpec(feature_id=fid, kind=kind, indices=idx_t, params=p, struct_bits=sb, origin=origin)
+    idx_t = tuple(idx_list)
     if feature_id is None:
         if kind in ("threshold", "hinge_pos"):
             thr = round(float(p.get("threshold", 0.0)), 3)
@@ -102,7 +148,7 @@ def make_feature_spec(
             fid = f"{kind}_{'_'.join(str(i) for i in idx_t)}"
     else:
         fid = str(feature_id)
-    sb = _default_struct_bits(kind, idx_t) if struct_bits is None else float(struct_bits)
+    sb = _default_struct_bits(kind, idx_t, p) if struct_bits is None else float(struct_bits)
     return FeatureSpec(feature_id=fid, kind=kind, indices=idx_t, params=p, struct_bits=sb, origin=origin)
 
 
@@ -128,6 +174,16 @@ def eval_feature_spec(
     elif k == "hinge_pos":
         thr = float(spec.params.get("threshold", 0.0))
         out = np.maximum(0.0, X2[:, idx[0]] - thr)
+    elif k == "log_pos":
+        fl = max(float(spec.params.get("floor", 1e-6)), 1e-12)
+        out = np.log(np.maximum(X2[:, idx[0]], fl))
+    elif k == "inv_pos":
+        fl = max(float(spec.params.get("floor", 1e-6)), 1e-12)
+        out = 1.0 / np.maximum(X2[:, idx[0]], fl)
+    elif k == "sin":
+        out = np.sin(X2[:, idx[0]])
+    elif k == "cos":
+        out = np.cos(X2[:, idx[0]])
     elif k == "pair_prod":
         out = X2[:, idx[0]] * X2[:, idx[1]]
     elif k == "pair_and":
@@ -142,6 +198,19 @@ def eval_feature_spec(
         out = raw / max(scale, 1e-6)
     elif k == "abs_diff":
         out = np.abs(X2[:, idx[0]] - X2[:, idx[1]])
+    elif k == "sq_diff":
+        out = (X2[:, idx[0]] - X2[:, idx[1]]) ** 2
+    elif k == "ratio_pos":
+        fl = max(float(spec.params.get("floor", 1e-6)), 1e-12)
+        out = X2[:, idx[0]] / np.maximum(X2[:, idx[1]], fl)
+    elif k == "cos_diff":
+        out = np.cos(X2[:, idx[0]] - X2[:, idx[1]])
+    elif k == "sin_diff":
+        out = np.sin(X2[:, idx[0]] - X2[:, idx[1]])
+    elif k == "cos_prod":
+        out = np.cos(X2[:, idx[0]]) * np.cos(X2[:, idx[1]])
+    elif k == "sin_prod":
+        out = np.sin(X2[:, idx[0]]) * np.sin(X2[:, idx[1]])
     elif k == "xor2":
         s0 = np.where(X2[:, idx[0]] > 0.0, 1.0, -1.0)
         s1 = np.where(X2[:, idx[1]] > 0.0, 1.0, -1.0)
@@ -159,9 +228,53 @@ def eval_feature_spec(
         out = np.ones(len(X2), dtype=np.float64)
         for j in idx:
             out = out * X2[:, j]
+    elif k == "compose":
+        c_op = str(spec.params.get("op", ""))
+        ch_dicts = spec.params.get("children", [])
+        vals = [eval_feature_spec(FeatureSpec.from_dict(c), X2, train_stats=None) for c in ch_dicts]
+        fl = max(float(spec.params.get("floor", 1e-6)), 1e-12)
+        if c_op == "log_pos":
+            out = np.log(np.maximum(vals[0], fl))
+        elif c_op == "inv_pos":
+            out = 1.0 / np.maximum(vals[0], fl)
+        elif c_op == "sqrt_pos":
+            out = np.sqrt(np.maximum(vals[0], 0.0))
+        elif c_op == "square":
+            out = vals[0] ** 2
+        elif c_op == "cos":
+            out = np.cos(vals[0])
+        elif c_op == "sin":
+            out = np.sin(vals[0])
+        elif c_op == "prod":
+            out = vals[0] * vals[1]
+        elif c_op == "max":
+            out = np.maximum(vals[0], vals[1])
+        elif c_op == "min":
+            out = np.minimum(vals[0], vals[1])
+        elif c_op == "l2_norm":
+            out = np.sqrt(vals[0] ** 2 + vals[1] ** 2)
+        elif c_op == "sum_sq":
+            out = vals[0] ** 2 + vals[1] ** 2
+        elif c_op == "log_sum_sq":
+            out = np.log(np.maximum(vals[0] ** 2 + vals[1] ** 2, fl))
+        elif c_op == "inv_sum_sq":
+            out = 1.0 / np.maximum(vals[0] ** 2 + vals[1] ** 2, fl)
+        elif c_op == "ratio_pos":
+            out = vals[0] / np.maximum(vals[1], fl)
+        else:
+            raise ValueError(f"Unknown compose op={c_op!r}")
     else:
         raise ValueError(f"Unknown feature kind={k!r}")
     return np.nan_to_num(out.astype(np.float64), nan=0.0, posinf=0.0, neginf=0.0)
+
+
+def _log_normal_raw_y_nll_bits(y_raw: np.ndarray, z_pred: np.ndarray) -> float:
+    """Exact Jacobian-corrected NLL in bits on raw positive target y > 0 under z = log(y) ~ N(z_pred, sigma^2)."""
+    y_pos = np.maximum(np.asarray(y_raw, dtype=np.float64), 1e-12)
+    z_true = np.log(y_pos)
+    nll_z = _gaussian_profile_nll_bits(z_true, z_pred)
+    jacobian_bits = float(np.sum(np.log2(y_pos)))
+    return float(nll_z + jacobian_bits)
 
 
 def _gaussian_profile_nll_bits(y: np.ndarray, mu: np.ndarray) -> float:
@@ -203,6 +316,7 @@ class SANSession:
         val_groups: Optional[Sequence[Any]] = None,
         feature_names: Optional[Sequence[str]] = None,
         feature_units: Optional[Sequence[Optional[str]]] = None,
+        target_chart: str = "raw",
         initial_features: Optional[Sequence[Any]] = None,
         cat_threshold: float = 1.5,
         consult_every: int = 1,
@@ -285,6 +399,10 @@ class SANSession:
             "max_accept_per_round": 1,
             "gate_mode": "kraft",
             "max_stall_rounds": 4,
+            "enable_log_lens": False,
+            "enable_composition": False,
+            "enable_periodic": False,
+            "rich_primitives": False,
         }
         if self.prior.interaction_order is not None:
             self.strategy["interaction_order"] = int(np.clip(self.prior.interaction_order, 1, 3))
@@ -334,6 +452,26 @@ class SANSession:
         self._is_binary_target: bool = bool(
             len(_uniq_y) == 2 and all(float(u) in (0.0, 1.0) for u in _uniq_y)
         )
+        if target_chart not in ("raw", "log"):
+            raise ValueError(f"target_chart must be 'raw' or 'log', got {target_chart!r}")
+        if target_chart == "log":
+            if self._is_binary_target:
+                raise ValueError("target_chart='log' is not valid for binary {0, 1} targets")
+            if float(np.min(self.y_train)) <= 0.0 or float(np.min(self.y_val)) <= 0.0:
+                raise ValueError("target_chart='log' requires strictly positive y_train and y_val")
+        self.target_chart: str = str(target_chart)
+        # Train-only strictly-positive floors & continuous-column flags (zero val/test leakage!)
+        self._train_pos_floors: List[Optional[float]] = []
+        self._train_is_continuous: List[bool] = []
+        for j in range(self.n_features):
+            col_j = self.X_train[:, j]
+            mn = float(np.min(col_j))
+            n_uniq = int(len(np.unique(np.round(col_j, 6))))
+            self._train_is_continuous.append(n_uniq > 12)
+            if mn > 0.0 and float(np.std(col_j)) > 1e-8:
+                self._train_pos_floors.append(max(1e-12, 0.01 * mn))
+            else:
+                self._train_pos_floors.append(None)
         # Train-only scale-invariant quantile knots for continuous 1D hinge proposals (zero val/test leakage!)
         self._train_hinge_knots: List[Tuple[float, ...]] = []
         for j in range(self.n_features):
@@ -460,7 +598,8 @@ class SANSession:
                         "corr": round(float(corrs[h_idx]), 6),
                     })
 
-            _scan_pair_kind(Xp, "pair_prod")
+            if self.target_chart != "log":
+                _scan_pair_kind(Xp, "pair_prod")
             B_bin = (Xp > 0.5).astype(np.float64)
             _scan_pair_kind(B_bin, "pair_and")
             S_sgn = np.where(Xp > 0.0, 1.0, -1.0)
@@ -497,33 +636,102 @@ class SANSession:
 
             # Screen symmetric pairwise `abs_diff(x_i, x_j)` = |x_i - x_j| (BUG-002 fix)
             if m <= 48:
+                want_comp_pairs = self._rich_flag_active("enable_composition")
+                want_periodic_pairs = self._rich_flag_active("enable_periodic") and (self.target_chart != "log")
+                in_log_chart = (self.target_chart == "log")
                 for a_loc in range(m - 1):
-                    D_abs = np.abs(Xp[:, a_loc : a_loc + 1] - Xp[:, a_loc + 1 :])  # (n, m - a_loc - 1)
-                    Dc = D_abs - np.mean(D_abs, axis=0, keepdims=True)
-                    d_norm = np.linalg.norm(Dc, axis=0)
-                    valid = d_norm > 1e-8
-                    if not np.any(valid):
-                        continue
-                    corrs = np.zeros(m - a_loc - 1, dtype=np.float64)
-                    corrs[valid] = np.abs((r_unit @ Dc[:, valid]) / d_norm[valid])
-                    hits = np.flatnonzero(corrs >= pair_corr_floor)
-                    for off in hits:
-                        b_loc = a_loc + 1 + int(off)
-                        ci, cj = int(cols_p[a_loc]), int(cols_p[b_loc])
-                        # Unit-compatibility guard: when feature_units is declared, never take
-                        # |x_i - x_j| across incompatible physical units (e.g. luminosity - Hubble_T)!
-                        if self.feature_units is not None:
-                            ui, uj = self.feature_units[ci], self.feature_units[cj]
-                            if ui is None or uj is None or ui != uj:
+                    ci_a = int(cols_p[a_loc])
+                    diff_mat = Xp[:, a_loc : a_loc + 1] - Xp[:, a_loc + 1 :]  # (n, m - a_loc - 1)
+                    pair_ops: List[Tuple[str, np.ndarray, bool, bool]] = [
+                        ("abs_diff", np.abs(diff_mat), True, False),
+                    ]
+                    if want_comp_pairs and not in_log_chart:
+                        pair_ops.append(("sq_diff", diff_mat ** 2, True, False))
+                    if want_periodic_pairs and self._train_is_continuous[ci_a]:
+                        pair_ops.append(("cos_diff", np.cos(diff_mat), True, True))
+                        pair_ops.append(("sin_diff", np.sin(diff_mat), True, True))
+                    for op_name, M_op, need_unit_match, need_cont in pair_ops:
+                        Dc = M_op - np.mean(M_op, axis=0, keepdims=True)
+                        d_norm = np.linalg.norm(Dc, axis=0)
+                        valid = d_norm > 1e-8
+                        if not np.any(valid):
+                            continue
+                        corrs = np.zeros(m - a_loc - 1, dtype=np.float64)
+                        corrs[valid] = np.abs((r_unit @ Dc[:, valid]) / d_norm[valid])
+                        hits = np.flatnonzero(corrs >= pair_corr_floor)
+                        for off in hits:
+                            b_loc = a_loc + 1 + int(off)
+                            ci, cj = ci_a, int(cols_p[b_loc])
+                            if need_cont and not (self._train_is_continuous[ci] and self._train_is_continuous[cj]):
                                 continue
-                        i_c, j_c = (ci, cj) if ci < cj else (cj, ci)
-                        pairs_out.append({
-                            "i": i_c,
-                            "j": j_c,
-                            "kind": "abs_diff",
-                            "score": round(float(corrs[off]) * 5.0, 6),
-                            "corr": round(float(corrs[off]), 6),
-                        })
+                            if need_unit_match and self.feature_units is not None:
+                                ui, uj = self.feature_units[ci], self.feature_units[cj]
+                                if ui is None or uj is None or ui != uj:
+                                    continue
+                            i_c, j_c = (ci, cj) if (ci < cj or op_name == "sin_diff") else (cj, ci)
+                            pairs_out.append({
+                                "i": i_c,
+                                "j": j_c,
+                                "kind": op_name,
+                                "score": round(float(corrs[off]) * 5.0, 6),
+                                "corr": round(float(corrs[off]), 6),
+                            })
+                if want_periodic_pairs:
+                    cont_mask = np.array([self._train_is_continuous[int(c)] for c in cols_p], dtype=bool)
+                    if int(np.sum(cont_mask)) >= 2:
+                        Xp_c = Xp[:, cont_mask]
+                        cols_c = cols_p[cont_mask]
+                        mc = len(cols_c)
+                        iu_c, ju_c = np.triu_indices(mc, k=1)
+                        for M_tr, k_tr in ((np.cos(Xp_c), "cos_prod"), (np.sin(Xp_c), "sin_prod")):
+                            P = M_tr[:, iu_c] * M_tr[:, ju_c]
+                            Pc = P - np.mean(P, axis=0, keepdims=True)
+                            pn = np.linalg.norm(Pc, axis=0)
+                            valid = pn > 1e-8
+                            corrs = np.zeros(len(iu_c), dtype=np.float64)
+                            corrs[valid] = np.abs((r_unit @ Pc[:, valid]) / pn[valid])
+                            hits = np.flatnonzero(corrs >= pair_corr_floor)
+                            order_h = hits[np.argsort(corrs[hits])[::-1][:max_pairs]]
+                            for h_idx in order_h:
+                                ci, cj = int(cols_c[iu_c[h_idx]]), int(cols_c[ju_c[h_idx]])
+                                i_c, j_c = (ci, cj) if ci < cj else (cj, ci)
+                                pairs_out.append({
+                                    "i": i_c,
+                                    "j": j_c,
+                                    "kind": k_tr,
+                                    "score": round(float(corrs[h_idx]) * 5.0, 6),
+                                    "corr": round(float(corrs[h_idx]), 6),
+                                })
+                if want_comp_pairs and not in_log_chart:
+                    # Ordered ratios x_i / x_j for strictly positive continuous denominator columns x_j
+                    for b_loc in range(m):
+                        cj = int(cols_p[b_loc])
+                        fl_j = self._train_pos_floors[cj]
+                        if fl_j is None or not self._train_is_continuous[cj]:
+                            continue
+                        inv_col = 1.0 / np.maximum(Xp[:, b_loc], fl_j)
+                        R_mat = Xp * inv_col[:, None]  # (n, m)
+                        Rc = R_mat - np.mean(R_mat, axis=0, keepdims=True)
+                        rn = np.linalg.norm(Rc, axis=0)
+                        valid = rn > 1e-8
+                        valid[b_loc] = False
+                        if not np.any(valid):
+                            continue
+                        corrs = np.zeros(m, dtype=np.float64)
+                        corrs[valid] = np.abs((r_unit @ Rc[:, valid]) / rn[valid])
+                        hits = np.flatnonzero(corrs >= pair_corr_floor)
+                        for a_loc in hits:
+                            ci = int(cols_p[a_loc])
+                            if not self._train_is_continuous[ci]:
+                                continue
+                            pairs_out.append({
+                                "i": ci,
+                                "j": cj,
+                                "kind": "ratio_pos",
+                                "floor": fl_j,
+                                "score": round(float(corrs[a_loc]) * 5.0, 6),
+                                "corr": round(float(corrs[a_loc]), 6),
+                            })
 
             # Also score correlated-pair orthogonal differences directly!
             for p_info in self._correlated_pairs_cache:
@@ -674,6 +882,38 @@ class SANSession:
             cov_inv = np.linalg.pinv(H)
         return coef[:-1], float(coef[-1]), brier_std, cov_inv
 
+    def _rich_flag_active(self, key: str) -> bool:
+        """Check whether a rich-primitive family (`enable_log_lens`, `enable_composition`,
+        `enable_periodic`) is explicitly enabled OR awakened on-demand via `rich_primitives`."""
+        if bool(self.strategy.get(key, False)):
+            return True
+        rp = self.strategy.get("rich_primitives", False)
+        if rp is True:
+            return True
+        if rp == "on_demand":
+            # Wake up automatically once base search stalls or residual variance remains substantial!
+            if self.stall_streak >= 1 or self.round_idx >= 2:
+                y_fit = self._fit_target_train()
+                r_fit = self._working_residual_train()
+                var_y = float(np.var(y_fit)) + 1e-12
+                if (float(np.var(r_fit)) / var_y) > 0.04 or self.stall_streak >= 1:
+                    return True
+        return False
+
+    def _fit_target_train(self) -> np.ndarray:
+        if self.target_chart == "log":
+            return np.log(np.maximum(self.y_train, 1e-12))
+        return self.y_train
+
+    def _working_residual_train(self) -> np.ndarray:
+        """Residual in the active chart's working space (log-space for `log`, raw space for `raw`)."""
+        if self.target_chart == "log":
+            A = self._build_design(self.X_train, self.active_features)
+            coef = np.concatenate([self.weights_, np.array([self.bias_], dtype=np.float64)])
+            z_hat = A @ coef
+            return np.log(np.maximum(self.y_train, 1e-12)) - z_hat
+        return self.y_train - self.predict(self.X_train).mean
+
     def _fit_ridge(
         self,
         features: Sequence[FeatureSpec],
@@ -682,16 +922,49 @@ class SANSession:
         if self._is_binary_target:
             return self._fit_logistic_readout(features, ridge_alpha=ridge_alpha)
         lam = float(self.strategy.get("ridge_alpha", 1e-2) if ridge_alpha is None else ridge_alpha)
+        y_fit = self._fit_target_train()
         A = self._build_design(self.X_train, features)
         p = A.shape[1]
-        reg = lam * np.eye(p, dtype=np.float64)
-        reg[-1, -1] = 0.0  # never penalize intercept
-        G = A.T @ A + reg
-        coef = np.linalg.solve(G, A.T @ self.y_train)
-        resid_tr = self.y_train - A @ coef
-        dof = max(1, len(self.y_train) - p)
+        k = p - 1
+        # Scale-invariant ridge via exact affine standardization S when heterogeneous feature scales
+        # exist (e.g. raw physical units spanning 10^-2..10^4) or log chart is active!
+        use_scale_inv = (self.target_chart == "log")
+        if not use_scale_inv and k >= 1:
+            col_stds = np.std(A[:, :k], axis=0)
+            pos_stds = col_stds[col_stds > 1e-8]
+            if len(pos_stds) >= 1 and (float(np.max(pos_stds)) > 15.0 or float(np.min(pos_stds)) < 0.05):
+                use_scale_inv = True
+        if use_scale_inv and k >= 1:
+            means = np.mean(A[:, :k], axis=0)
+            stds = np.std(A[:, :k], axis=0)
+            stds = np.where(stds < 1e-8, 1.0, stds)
+            A_std = np.empty_like(A)
+            A_std[:, :k] = (A[:, :k] - means[None, :]) / stds[None, :]
+            A_std[:, -1] = 1.0
+            reg = lam * np.eye(p, dtype=np.float64)
+            reg[-1, -1] = 0.0
+            G_std = A_std.T @ A_std + reg
+            coef_std = np.linalg.solve(G_std, A_std.T @ y_fit)
+            cov_inv_std = np.linalg.inv(G_std + 1e-9 * np.eye(p))
+            # Map standardized coefficients & covariance exactly back to original A coordinates:
+            # A_std = A @ S  =>  coef_orig = S @ coef_std, cov_inv_orig = S @ cov_inv_std @ S.T
+            S = np.zeros((p, p), dtype=np.float64)
+            for j in range(k):
+                S[j, j] = 1.0 / stds[j]
+                S[-1, j] = -means[j] / stds[j]
+            S[-1, -1] = 1.0
+            coef = S @ coef_std
+            cov_inv = S @ cov_inv_std @ S.T
+            resid_tr = y_fit - A_std @ coef_std
+        else:
+            reg = lam * np.eye(p, dtype=np.float64)
+            reg[-1, -1] = 0.0  # never penalize intercept
+            G = A.T @ A + reg
+            coef = np.linalg.solve(G, A.T @ y_fit)
+            resid_tr = y_fit - A @ coef
+            cov_inv = np.linalg.inv(G + 1e-9 * np.eye(p))
+        dof = max(1, len(y_fit) - p)
         s2 = float(np.sum(resid_tr ** 2) / dof)
-        cov_inv = np.linalg.inv(G + 1e-9 * np.eye(p))
         return coef[:-1], float(coef[-1]), math.sqrt(max(s2, 1e-8)), cov_inv
 
     def _refit_model(self) -> None:
@@ -722,6 +995,23 @@ class SANSession:
                 probs=probs,
                 uncertainty=UncertaintyEstimate(total_std=np.sqrt(aleat), aleatoric_var=aleat),
             )
+        if self.target_chart == "log":
+            z_hat = raw
+            aleat_z = np.full(len(X2), resid_std ** 2, dtype=np.float64)
+            param_z = np.maximum(0.0, (resid_std ** 2) * np.einsum("ij,jk,ik->i", A, cov_inv, A))
+            tot_var_z = np.minimum(aleat_z + param_z, 16.0)
+            mean = np.exp(np.clip(z_hat + 0.5 * aleat_z, -30.0, 30.0))
+            tot_var_y = (mean ** 2) * np.maximum(np.exp(tot_var_z) - 1.0, 1e-10)
+            aleat_y = (mean ** 2) * np.maximum(np.exp(np.minimum(aleat_z, 16.0)) - 1.0, 1e-10)
+            param_y = np.maximum(0.0, tot_var_y - aleat_y)
+            return Prediction(
+                mean=mean,
+                uncertainty=UncertaintyEstimate(
+                    total_std=np.sqrt(tot_var_y),
+                    aleatoric_var=aleat_y,
+                    parameter_var=param_y,
+                ),
+            )
         mean = raw
         aleat = np.full(len(X2), resid_std ** 2, dtype=np.float64)
         # Exact predictive parameter variance: sigma^2 * a^T (A^T A + lam I)^{-1} a
@@ -737,8 +1027,9 @@ class SANSession:
         )
 
     def _model_bits(self, features: Sequence[FeatureSpec]) -> float:
-        # Structural bits + 4 bits per fitted scalar coefficient
-        return float(sum(sp.struct_bits + 4.0 for sp in features))
+        # Structural bits + 4 bits per fitted scalar coefficient (+4 bits chart overhead for log lens)
+        chart_bits = 4.0 if self.target_chart == "log" else 0.0
+        return float(chart_bits + sum(sp.struct_bits + 4.0 for sp in features))
 
     def _evaluate_mdl_splits(
         self,
@@ -751,7 +1042,12 @@ class SANSession:
         A_va = self._build_design(self.X_val, features)
         coef = np.concatenate([weights, np.array([bias], dtype=np.float64)])
         raw_va = A_va @ coef
-        pred_va = _sigmoid_clip(raw_va) if self._is_binary_target else raw_va
+        if self._is_binary_target:
+            pred_va = _sigmoid_clip(raw_va)
+        elif self.target_chart == "log":
+            pred_va = np.exp(np.clip(raw_va + 0.5 * (resid_std ** 2), -30.0, 30.0))
+        else:
+            pred_va = raw_va
         m_bits = self._model_bits(features)
         y_sc, p_sc = self.y_val[self._val_screen_idx], pred_va[self._val_screen_idx]
         y_cf, p_cf = self.y_val[self._val_confirm_idx], pred_va[self._val_confirm_idx]
@@ -759,6 +1055,10 @@ class SANSession:
             nll_sc = _bernoulli_nll_bits(y_sc, p_sc)
             nll_cf = _bernoulli_nll_bits(y_cf, p_cf)
             nll_all = _bernoulli_nll_bits(self.y_val, pred_va)
+        elif self.target_chart == "log":
+            nll_sc = _log_normal_raw_y_nll_bits(y_sc, raw_va[self._val_screen_idx])
+            nll_cf = _log_normal_raw_y_nll_bits(y_cf, raw_va[self._val_confirm_idx])
+            nll_all = _log_normal_raw_y_nll_bits(self.y_val, raw_va)
         else:
             nll_sc = _gaussian_profile_nll_bits(y_sc, p_sc)
             nll_cf = _gaussian_profile_nll_bits(y_cf, p_cf)
@@ -806,16 +1106,22 @@ class SANSession:
         return out
 
     def description_length(self, data: Any = None) -> DescriptionLength:
-        sb = float(sum(sp.struct_bits for sp in self.active_features))
+        chart_bits = 4.0 if self.target_chart == "log" else 0.0
+        sb = float(chart_bits + sum(sp.struct_bits for sp in self.active_features))
         pb = float(4.0 * len(self.active_features))
         nll = None
         if data is not None and isinstance(data, tuple) and len(data) == 2:
             Xd, yd = data
             yd_arr = np.asarray(yd, dtype=np.float64).ravel()
-            pred = self.predict(Xd)
             if self._is_binary_target:
+                pred = self.predict(Xd)
                 nll = _bernoulli_nll_bits(yd_arr, pred.probs if pred.probs is not None else pred.mean)
+            elif self.target_chart == "log":
+                A = self._build_design(np.atleast_2d(np.asarray(Xd, dtype=np.float64)), self.active_features)
+                coef = np.concatenate([self.weights_, np.array([self.bias_], dtype=np.float64)])
+                nll = _log_normal_raw_y_nll_bits(yd_arr, A @ coef)
             else:
+                pred = self.predict(Xd)
                 nll = _gaussian_profile_nll_bits(yd_arr, pred.mean)
         return DescriptionLength(struct_bits=sb, param_bits=pb, data_nll_bits=nll)
 
@@ -844,6 +1150,8 @@ class SANSession:
             "stage", "warp", "warp_type", "interaction_order",
             "ridge_alpha", "max_candidates", "max_accept_per_round",
             "gate_mode", "max_stall_rounds", "pair_corr_floor", "enable_hinge_pairs",
+            "enable_log_lens", "enable_composition", "enable_periodic",
+            "rich_primitives", "univariate_nl_corr_floor",
         }
         for k, v in kwargs.items():
             if k not in allowed_keys:
@@ -1153,8 +1461,8 @@ class SANSession:
         for sp in self.eki_candidates:
             _add(sp)
 
-        # 2. Rank ALL linear features by exact correlation with X_train residual
-        r_tr = self.y_train - self.predict(self.X_train).mean
+        # 2. Rank ALL linear features by exact correlation with X_train working residual
+        r_tr = self._working_residual_train()
         r_c = r_tr - np.mean(r_tr)
         r_n = float(np.linalg.norm(r_c)) + 1e-8
         lin_scores = []
@@ -1164,31 +1472,45 @@ class SANSession:
             lin_scores.append((round(sc, 6), j))
         lin_scores.sort(key=lambda t: t[0], reverse=True)
         n_lin_budget = min(self.n_features, max_c if (order == 1 and warp < 2) else max(4, max_c // 2))
+        lin_sb = 6.0 if self.target_chart == "log" else 4.0
         for _sc, j in lin_scores[:n_lin_budget]:
-            _add(make_feature_spec("linear", [j], origin="autonomous"))
+            _add(make_feature_spec("linear", [j], origin="autonomous", struct_bits=lin_sb))
 
-        # 2b. Univariate nonlinear screen: `square`, `abs`, and continuous `hinge_pos` (BUG-002 & BUG-003 fixes!)
-        #     Ranked strictly by residual correlation on X_train independent of linear correlation
-        #     so even-symmetric targets (e.g., Ising, Galileo t^2) and regime knees (a_0) are never missed!
+        # 2b. Univariate nonlinear screen: `square`, `abs`, continuous `hinge_pos`, plus
+        #     optional `log_pos`/`inv_pos` (Log Lens) and `sin`/`cos` (Periodic) when enabled!
         active_linear_cols = {
             sp.indices[0] for sp in self.active_features if sp.kind == "linear" and len(sp.indices) == 1
         }
-        uni_nl_scores: List[Tuple[float, str, int, Optional[float]]] = []
+        want_log_uni = self._rich_flag_active("enable_log_lens") or (self.target_chart == "log")
+        want_per_uni = self._rich_flag_active("enable_periodic") and (self.target_chart != "log")
+        uni_nl_scores: List[Tuple[float, str, int, Optional[Dict[str, Any]]]] = []
         uni_floor = float(self.strategy.get("univariate_nl_corr_floor", 0.08))
         for j in range(self.n_features):
             xj = self.X_train[:, j]
             if float(np.std(xj)) <= 1e-8:
                 continue
-            for kind_u, vec_u, thr_u in (
-                ("square", xj ** 2, None),
+            # Log-chart stability theorem: inside target_chart='log' (y_hat = exp(z_hat)),
+            # prohibit super-exponential `square` (exp(x^2) explodes OOD!); prefer exact power laws `log_pos`!
+            uni_ops: List[Tuple[str, np.ndarray, Optional[Dict[str, Any]]]] = [
                 ("abs", np.abs(xj), None),
-            ):
+            ]
+            if self.target_chart != "log":
+                uni_ops.insert(0, ("square", xj ** 2, None))
+            if want_log_uni and self._train_pos_floors[j] is not None and self._train_is_continuous[j]:
+                fl_j = self._train_pos_floors[j]
+                uni_ops.append(("log_pos", np.log(np.maximum(xj, fl_j)), {"floor": fl_j}))
+                if self.target_chart != "log":
+                    uni_ops.append(("inv_pos", 1.0 / np.maximum(xj, fl_j), {"floor": fl_j}))
+            if want_per_uni and self._train_is_continuous[j]:
+                uni_ops.append(("sin", np.sin(xj), None))
+                uni_ops.append(("cos", np.cos(xj), None))
+            for kind_u, vec_u, p_u in uni_ops:
                 vc = vec_u - float(np.mean(vec_u))
                 vn = float(np.linalg.norm(vc))
                 if vn > 1e-8:
                     sc_u = abs(float(np.dot(vc, r_c) / (vn * r_n)))
                     if sc_u >= uni_floor:
-                        uni_nl_scores.append((round(sc_u, 6), kind_u, j, thr_u))
+                        uni_nl_scores.append((round(sc_u, 6), kind_u, j, p_u))
             # Marginality principle: only propose 1D slope-break `hinge_pos(j, knot)` AFTER
             # `linear(j)` is already active, so a hinge refines slope rather than replacing
             # the global linear trend and flat-lining on left-tail OOD extrapolation!
@@ -1200,12 +1522,18 @@ class SANSession:
                     if hn > 1e-8:
                         sc_h = abs(float(np.dot(hc, r_c) / (hn * r_n)))
                         if sc_h >= uni_floor:
-                            uni_nl_scores.append((round(sc_h, 6), "hinge_pos", j, knot))
+                            uni_nl_scores.append((round(sc_h, 6), "hinge_pos", j, {"threshold": knot}))
         uni_nl_scores.sort(key=lambda t: t[0], reverse=True)
-        n_uni_budget = max(4, max_c // 4)
-        for _sc, kind_u, j, thr_u in uni_nl_scores[:n_uni_budget]:
-            params_u = {"threshold": thr_u} if thr_u is not None else None
-            _add(make_feature_spec(kind_u, [j], params=params_u, origin="autonomous"))
+        n_uni_budget = max(6, max_c // 3) if (want_log_uni or want_per_uni) else max(4, max_c // 4)
+        for _sc, kind_u, j, params_u in uni_nl_scores[:n_uni_budget]:
+            sb_u = 4.0 if (kind_u == "log_pos" and self.target_chart == "log") else None
+            _add(make_feature_spec(kind_u, [j], params=params_u, origin="autonomous", struct_bits=sb_u))
+
+        # 2c. 1-Step Declarative Composition over ALREADY-ACCEPTED features (bounded depth <= 2!)
+        if self._rich_flag_active("enable_composition") and self.active_features:
+            comp_cands = self._screen_active_compositions(r_c, r_n, corr_floor=uni_floor)
+            for sp_c in comp_cands[: max(6, max_c // 3)]:
+                _add(sp_c)
 
         # 3 & 4. Permutation-equivariant pairwise & 3-way (zero-marginal!) screens across ALL d columns!
         want_pairs = (order >= 2 or warp >= 2)
@@ -1217,7 +1545,7 @@ class SANSession:
                 include_pairs=want_pairs,
                 include_triples=want_triples,
                 include_hinge_pairs=bool(self.strategy.get("enable_hinge_pairs", False)),
-                max_pairs=max(6, max_c // 2),
+                max_pairs=max(8, max_c // 2),
                 max_triples=4,
                 pair_corr_floor=p_floor_a,
                 triple_corr_floor=0.16,
@@ -1226,11 +1554,172 @@ class SANSession:
                 k_name = str(item["kind"])
                 if k_name in ("pair_and", "corr_diff", "xor2") and (order < 2 and warp < 2):
                     continue
-                _add(make_feature_spec(k_name, [item["i"], item["j"]], origin="autonomous"))
+                p_item = {"floor": item["floor"]} if "floor" in item else None
+                _add(make_feature_spec(k_name, [item["i"], item["j"]], params=p_item, origin="autonomous"))
             for item in eq_triples:
                 _add(make_feature_spec("xor3", [item["i"], item["j"], item["k"]], origin="autonomous"))
 
         return cands[:max_c]
+
+    def _feature_unit_label(self, sp: FeatureSpec) -> Optional[str]:
+        """Infer a homogeneous physical unit label for `sp` when `self.feature_units` is declared."""
+        if self.feature_units is None or not sp.indices:
+            return None
+        if sp.kind in ("linear", "abs", "hinge_pos", "abs_diff", "corr_diff", "corr_sum"):
+            units = {self.feature_units[i] for i in sp.indices}
+            if len(units) == 1:
+                u = next(iter(units))
+                return u
+            return None
+        if sp.kind in ("square", "sq_diff"):
+            units = {self.feature_units[i] for i in sp.indices}
+            if len(units) == 1:
+                u = next(iter(units))
+                return None if u is None else f"({u})^2"
+            return None
+        if sp.kind == "compose":
+            op = str(sp.params.get("op", ""))
+            chs = [FeatureSpec.from_dict(c) for c in sp.params.get("children", [])]
+            if op in ("max", "min", "l2_norm") and len(chs) == 2:
+                u0, u1 = self._feature_unit_label(chs[0]), self._feature_unit_label(chs[1])
+                return u0 if (u0 is not None and u0 == u1) else None
+            if op == "sum_sq" and len(chs) == 2:
+                u0, u1 = self._feature_unit_label(chs[0]), self._feature_unit_label(chs[1])
+                return f"({u0})^2" if (u0 is not None and u0 == u1) else None
+        return None
+
+    def _screen_active_compositions(
+        self,
+        r_c: np.ndarray,
+        r_n: float,
+        *,
+        corr_floor: float = 0.08,
+    ) -> List[FeatureSpec]:
+        """Propose 1-step declarative compositions strictly over already-accepted features (depth <= 2)."""
+        eligible = [sp for sp in self.active_features if _feature_depth(sp) <= 1][:10]
+        if not eligible:
+            return []
+        vals_tr: List[np.ndarray] = []
+        for sp in eligible:
+            sc = self._compute_train_scale(sp)
+            vals_tr.append(eval_feature_spec(sp, self.X_train, train_stats={"scale": sc}))
+        want_per = self._rich_flag_active("enable_periodic") and (self.target_chart != "log")
+        scored: List[Tuple[float, FeatureSpec]] = []
+
+        def _score_vec(vec: np.ndarray) -> float:
+            if not np.all(np.isfinite(vec)):
+                return 0.0
+            vc = vec - float(np.mean(vec))
+            vn = float(np.linalg.norm(vc))
+            if vn <= 1e-8:
+                return 0.0
+            return abs(float(np.dot(vc, r_c) / (vn * r_n)))
+
+        # 1. Unary compositions on already-accepted nonlinear/compound features
+        in_log_chart = (self.target_chart == "log")
+        for idx_a, sp_a in enumerate(eligible):
+            va = vals_tr[idx_a]
+            mn_a = float(np.min(va))
+            u_ops: List[Tuple[str, np.ndarray, Optional[float]]] = []
+            if mn_a > 0.0 and sp_a.kind not in ("linear", "log_pos"):
+                fl = max(1e-12, 0.01 * mn_a)
+                u_ops.append(("log_pos", np.log(np.maximum(va, fl)), fl))
+                if not in_log_chart and sp_a.kind != "inv_pos":
+                    u_ops.append(("inv_pos", 1.0 / np.maximum(va, fl), fl))
+            if mn_a >= 0.0 and sp_a.kind not in ("linear", "abs", "abs_diff"):
+                u_ops.append(("sqrt_pos", np.sqrt(np.maximum(va, 0.0)), None))
+            if not in_log_chart and sp_a.kind not in ("linear", "square", "sq_diff"):
+                u_ops.append(("square", va ** 2, None))
+            if want_per and sp_a.kind not in ("linear", "sin", "cos", "cos_diff", "sin_diff", "cos_prod", "sin_prod"):
+                u_ops.append(("cos", np.cos(va), None))
+                u_ops.append(("sin", np.sin(va), None))
+            for op_name, v_cand, fl_opt in u_ops:
+                sc = _score_vec(v_cand)
+                if sc >= corr_floor:
+                    pr: Dict[str, Any] = {"op": op_name, "children": [sp_a.to_dict()]}
+                    if fl_opt is not None:
+                        pr["floor"] = fl_opt
+                    sp_new = make_feature_spec("compose", sp_a.indices, params=pr, origin="autonomous")
+                    scored.append((round(sc, 6), sp_new))
+
+        # 2b. Zero-marginal modulation: `active_f * linear(j)` (only in raw chart, avoiding exp(x*y) blow-up!)
+        if not in_log_chart and self.n_features <= 64:
+            X_tr_c = self.X_train
+            for idx_a, sp_a in enumerate(eligible):
+                if sp_a.kind == "linear":
+                    continue  # linear * linear is already covered by pair_prod
+                va = vals_tr[idx_a]
+                P_mod = va[:, None] * X_tr_c  # (n, d)
+                Pc = P_mod - np.mean(P_mod, axis=0, keepdims=True)
+                pn = np.linalg.norm(Pc, axis=0)
+                valid = pn > 1e-8
+                if not np.any(valid):
+                    continue
+                corrs = np.zeros(self.n_features, dtype=np.float64)
+                corrs[valid] = np.abs((r_c @ Pc[:, valid]) / (pn[valid] * r_n))
+                hits = np.flatnonzero(corrs >= corr_floor)
+                for j in hits:
+                    j_i = int(j)
+                    if j_i in sp_a.indices and sp_a.kind in ("square", "abs"):
+                        continue
+                    sp_lin = make_feature_spec("linear", [j_i], origin="autonomous")
+                    pr = {"op": "prod", "children": [sp_a.to_dict(), sp_lin.to_dict()]}
+                    leaf_idx = sorted(set(sp_a.indices) | {j_i})
+                    sp_new = make_feature_spec("compose", leaf_idx, params=pr, origin="autonomous")
+                    scored.append((round(float(corrs[j_i]), 6), sp_new))
+
+        # 2. Binary compositions on pairs of already-accepted features
+        m_e = len(eligible)
+        for a in range(m_e):
+            sp_a, va = eligible[a], vals_tr[a]
+            ua = self._feature_unit_label(sp_a)
+            for b in range(a + 1, m_e):
+                sp_b, vb = eligible[b], vals_tr[b]
+                ub = self._feature_unit_label(sp_b)
+                same_unit_ok = (self.feature_units is None) or (ua is not None and ub is not None and ua == ub)
+                b_ops: List[Tuple[str, np.ndarray, Optional[float], List[Dict[str, Any]]]] = []
+                if not in_log_chart:
+                    b_ops.append(("prod", va * vb, None, [sp_a.to_dict(), sp_b.to_dict()]))
+                    # Ordered ratios a/b and b/a when denominator is strictly positive
+                    mn_b = float(np.min(vb))
+                    if mn_b > 0.0:
+                        fl_b = max(1e-12, 0.01 * mn_b)
+                        b_ops.append(("ratio_pos", va / np.maximum(vb, fl_b), fl_b, [sp_a.to_dict(), sp_b.to_dict()]))
+                    mn_a = float(np.min(va))
+                    if mn_a > 0.0:
+                        fl_a = max(1e-12, 0.01 * mn_a)
+                        b_ops.append(("ratio_pos", vb / np.maximum(va, fl_a), fl_a, [sp_b.to_dict(), sp_a.to_dict()]))
+                if same_unit_ok:
+                    s2 = va ** 2 + vb ** 2
+                    mn_s2 = float(np.min(s2))
+                    b_ops.append(("max", np.maximum(va, vb), None, [sp_a.to_dict(), sp_b.to_dict()]))
+                    b_ops.append(("min", np.minimum(va, vb), None, [sp_a.to_dict(), sp_b.to_dict()]))
+                    b_ops.append(("l2_norm", np.sqrt(s2), None, [sp_a.to_dict(), sp_b.to_dict()]))
+                    if not in_log_chart:
+                        b_ops.append(("sum_sq", s2, None, [sp_a.to_dict(), sp_b.to_dict()]))
+                    if mn_s2 > 1e-12:
+                        fl_s = max(1e-12, 0.01 * mn_s2)
+                        b_ops.append(("log_sum_sq", np.log(np.maximum(s2, fl_s)), fl_s, [sp_a.to_dict(), sp_b.to_dict()]))
+                        if not in_log_chart:
+                            b_ops.append(("inv_sum_sq", 1.0 / np.maximum(s2, fl_s), fl_s, [sp_a.to_dict(), sp_b.to_dict()]))
+                for op_name, v_cand, fl_opt, ch_pair in b_ops:
+                    sc = _score_vec(v_cand)
+                    if sc >= corr_floor:
+                        pr = {"op": op_name, "children": ch_pair}
+                        if fl_opt is not None:
+                            pr["floor"] = fl_opt
+                        leaf_idx = sorted(set(sp_a.indices) | set(sp_b.indices))
+                        sp_new = make_feature_spec("compose", leaf_idx, params=pr, origin="autonomous")
+                        scored.append((round(sc, 6), sp_new))
+
+        scored.sort(key=lambda t: t[0], reverse=True)
+        out: List[FeatureSpec] = []
+        seen_c: set = set()
+        for _sc, sp_c in scored:
+            if sp_c.feature_id not in seen_c:
+                out.append(sp_c)
+                seen_c.add(sp_c.feature_id)
+        return out
 
     # ------------------------------------------------------------------
     # Core Single Round Execution (`step()`) & Continuous Loop (`run()`)
@@ -1620,6 +2109,96 @@ class SANSession:
         self.round_history.append(rep)
         return rep
 
+    def _try_automatic_log_lens(self, *, max_rounds: int) -> bool:
+        """Strictly val_confirm-gated Jacobian-exact Log Lens competition for strictly positive targets.
+
+        Fits an isolated sibling `SANSession` in `target_chart='log'` on the exact same
+        `train / val_screen / val_confirm` split, and adopts it ONLY if:
+          1. It discovers >= 1 active feature (never switches on shuffled positive noise!),
+          2. Untouched `val_confirm` Jacobian-corrected raw-y NLL improves by > Law-2 Kraft margin, AND
+          3. Untouched `val_confirm` raw-y RMSE strictly improves!
+        """
+        if (
+            self.target_chart != "raw"
+            or self._is_binary_target
+            or float(np.min(self.y_train)) <= 0.0
+            or float(np.min(self.y_val)) <= 0.0
+        ):
+            return False
+        cur_splits = self._evaluate_mdl_splits(
+            self.active_features, self.weights_, self.bias_, self.resid_std_, self.cov_inv_
+        )
+        # Skip if raw chart already achieves near-exact fit (< 0.5% unexplained variance on val_screen)
+        y_sc_var = float(np.var(self.y_val[self._val_screen_idx])) + 1e-12
+        if (cur_splits["val_screen_rmse"] ** 2) / y_sc_var < 0.005:
+            return False
+
+        sib_strat = dict(self.strategy)
+        sib_strat["enable_log_lens"] = False  # prevent nested recursion
+        if sib_strat.get("rich_primitives") == "on_demand":
+            sib_strat["rich_primitives"] = True
+            sib_strat["enable_composition"] = True
+        sib_budget = SessionBudget(
+            max_rounds=max(4, int(max_rounds)),
+            max_wall_seconds=self.budget.max_wall_seconds,
+            max_total_candidates=self.budget.max_total_candidates,
+        )
+        sib = SANSession(
+            self.X_train,
+            self.y_train,
+            self.X_val,
+            self.y_val,
+            prior=self.prior.to_dict() if not self.prior.is_empty() else None,
+            budget=sib_budget,
+            strategy=sib_strat,
+            kraft_alpha=self.kraft_alpha,
+            val_confirm_frac=self.val_confirm_frac,
+            feature_names=self.feature_names,
+            feature_units=self.feature_units,
+            target_chart="log",
+            cat_threshold=self.cat_threshold,
+            seed=self.seed,
+        )
+        # Guarantee identical val_screen / val_confirm split (including val_groups!)
+        sib._val_screen_idx = self._val_screen_idx.copy()
+        sib._val_confirm_idx = self._val_confirm_idx.copy()
+        sib._refit_model()
+        sib.run(max_rounds=max(4, int(max_rounds)))
+
+        if not sib.active_features:
+            return False
+
+        sib_splits = sib._evaluate_mdl_splits(
+            sib.active_features, sib.weights_, sib.bias_, sib.resid_std_, sib.cov_inv_
+        )
+        self._kraft_eval_step += 1
+        req_bits = kraft_warp_margin_bits(k_out=1, warp_idx=self._kraft_eval_step, alpha_warp=self.kraft_alpha)
+        delta_cf_mdl = sib_splits["val_confirm_mdl_bits"] - cur_splits["val_confirm_mdl_bits"]
+        delta_cf_rmse = sib_splits["val_confirm_rmse"] - cur_splits["val_confirm_rmse"]
+        accepted = bool((delta_cf_mdl < -req_bits) and (delta_cf_rmse < 0.0))
+        self.revision_history.append(
+            RevisionRecord(
+                step=self.round_idx,
+                op="switch_target_chart_log",
+                accepted=accepted,
+                added_ids=tuple(sp.feature_id for sp in sib.active_features) if accepted else (),
+                delta_mdl_bits=float(delta_cf_mdl),
+                gate_name="session_val_confirm_log_lens_jacobian",
+                reason=f"delta_confirm_mdl={delta_cf_mdl:.2f}b, req={req_bits:.2f}b, delta_rmse={delta_cf_rmse:+.5f}",
+            )
+        )
+        if accepted:
+            self.checkpoint("pre_log_lens")
+            self.target_chart = "log"
+            self.active_features = list(sib.active_features)
+            self._feature_scales = dict(sib._feature_scales)
+            self.weights_ = sib.weights_.copy()
+            self.bias_ = float(sib.bias_)
+            self.resid_std_ = float(sib.resid_std_)
+            self.cov_inv_ = sib.cov_inv_.copy()
+            self.cumulative_candidates_tested += sib.cumulative_candidates_tested
+        return accepted
+
     def run(self, *, max_rounds: Optional[int] = None, X_pool: Optional[Any] = None) -> List[RoundReport]:
         """Execute continuously until completion, budget limit, `PAUSED`, or `AWAITING_HUMAN`."""
         executed: List[RoundReport] = []
@@ -1634,6 +2213,16 @@ class SANSession:
             executed.append(rep)
             if rep.status in ("PAUSED", "AWAITING_HUMAN", "COMPLETED", "STOPPED_BUDGET"):
                 break
+        # Automatic Jacobian-exact Log Lens competition when enabled & session finished cleanly
+        if (
+            self.status not in ("PAUSED", "AWAITING_HUMAN")
+            and self.target_chart == "raw"
+            and (
+                bool(self.strategy.get("enable_log_lens", False))
+                or bool(self.strategy.get("rich_primitives", False))
+            )
+        ):
+            self._try_automatic_log_lens(max_rounds=limit)
         return executed
 
     # ------------------------------------------------------------------
@@ -1665,6 +2254,7 @@ class SANSession:
             "active_features": [sp.to_dict() for sp in self.active_features],
             "feature_scales": dict(self._feature_scales),
             "feature_units": None if self.feature_units is None else list(self.feature_units),
+            "target_chart": self.target_chart,
             "weights": self.weights_.tolist(),
             "bias": float(self.bias_),
             "resid_std": float(self.resid_std_),
@@ -1699,6 +2289,8 @@ class SANSession:
         if "feature_units" in st:
             fu = st["feature_units"]
             self.feature_units = None if fu is None else [None if u is None else str(u) for u in fu]
+        if "target_chart" in st:
+            self.target_chart = str(st["target_chart"])
         self.status = str(st["status"])
         self.round_idx = int(st["round_idx"])
         self._kraft_eval_step = max(old_kraft_step, int(st.get("kraft_eval_step", self.round_idx)))

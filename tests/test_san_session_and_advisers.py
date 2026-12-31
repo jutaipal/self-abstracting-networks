@@ -613,5 +613,172 @@ def test_feature_units_prevents_cross_unit_abs_diff_and_persists(tmp_path):
     assert loaded.feature_units == units
 
 
+def test_automatic_log_lens_recovers_power_law_and_persists_with_zero_null_fp(tmp_path):
+    """Automatic Jacobian-exact Log Lens recovers exact multiplicative power laws
+    (like T_eq ~ T_star * sqrt(R_star / a)) in raw heterogeneous physical units,
+    persists cleanly to JSON, and rejects skewed positive noise with 0 false discoveries."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(901)
+    # Heterogeneous physical units spanning 5 orders of magnitude!
+    def _sample(n, *, ood=False):
+        teff = rng.uniform(6000.0, 9000.0, n) if ood else rng.uniform(3000.0, 6000.0, n)
+        rad = rng.uniform(0.5, 2.5, n)
+        a_au = rng.uniform(0.02, 2.0, n)
+        d1 = rng.uniform(0.1, 10.0, n)
+        X = np.column_stack([teff, rad, a_au, d1])
+        y = 0.0005 * teff * np.sqrt(rad / a_au) * np.exp(rng.normal(0.0, 0.02, n))
+        return X, y
+
+    X_tr, y_tr = _sample(700)
+    X_va, y_va = _sample(350)
+    X_ood, y_ood = _sample(300, ood=True)
+
+    sess = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        feature_names=["T_eff", "R_star", "a_AU", "distr"],
+        strategy={"interaction_order": 2, "enable_log_lens": True},
+        budget=SessionBudget(max_rounds=10),
+        seed=901,
+    )
+    sess.run()
+    assert sess.target_chart == "log"
+    assert sess.evaluate_test(X_ood, y_ood)["r2"] > 0.98
+
+    # JSON save/load exact round-trip of target_chart='log'
+    p = tmp_path / "log_lens.json"
+    sess.save(p)
+    loaded = SANSession.load(p, X_train=X_tr, y_train=y_tr, X_val=X_va, y_val=y_va)
+    assert loaded.target_chart == "log"
+    np.testing.assert_allclose(sess.predict(X_ood).mean, loaded.predict(X_ood).mean, rtol=1e-9, atol=1e-9)
+
+    # Skewed positive permuted null must NOT trigger false discoveries or spurious chart switch
+    y_null_tr = rng.permutation(y_tr)
+    y_null_va = rng.permutation(y_va)
+    sn = SANSession(
+        X_tr, y_null_tr, X_va, y_null_va,
+        strategy={"interaction_order": 2, "enable_log_lens": True},
+        budget=SessionBudget(max_rounds=6),
+        seed=902,
+    )
+    sn.run()
+    assert len(sn.active_features) == 0
+    assert sn.target_chart == "raw"
+
+
+def test_composition_recovers_chebyshev_max_and_respects_feature_units(tmp_path):
+    """1-step composition discovers Chebyshev king distance max(|f1-f2|, |r1-r2|)
+    autonomously, persists cleanly to JSON, and enforces feature_units compatibility."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(903)
+    X_tr = rng.integers(0, 8, size=(800, 5)).astype(np.float64)
+    X_va = rng.integers(0, 8, size=(400, 5)).astype(np.float64)
+    X_te = rng.integers(0, 8, size=(300, 5)).astype(np.float64)
+    fn = lambda X: np.maximum(np.abs(X[:, 0] - X[:, 2]), np.abs(X[:, 1] - X[:, 3]))
+    units = ["board", "board", "board", "board", "other"]
+
+    sess = SANSession(
+        X_tr, fn(X_tr) + rng.normal(0.0, 0.05, len(X_tr)),
+        X_va, fn(X_va) + rng.normal(0.0, 0.05, len(X_va)),
+        feature_units=units,
+        strategy={"interaction_order": 2, "enable_composition": True},
+        budget=SessionBudget(max_rounds=10),
+        seed=903,
+    )
+    sess.run()
+    # Either max(a, b) directly or the exact algebraic identity a + b - min(a, b) == max(a, b)
+    assert any(sp.kind == "compose" and sp.params.get("op") in ("max", "min") for sp in sess.active_features)
+    assert sess.evaluate_test(X_te, fn(X_te))["r2"] > 0.99
+
+    p = tmp_path / "compose_sess.json"
+    sess.save(p)
+    loaded = SANSession.load(p, X_train=X_tr, y_train=fn(X_tr), X_val=X_va, y_val=fn(X_va))
+    np.testing.assert_allclose(sess.predict(X_te).mean, loaded.predict(X_te).mean, rtol=1e-9, atol=1e-9)
+
+
+def test_periodic_and_composition_recover_bell_singlet_ood():
+    """Periodic primitives + 1-step composition recover exact Bell-singlet interference
+    E = -V * cos(phi_a - phi_b) and generalize to shifted 2*pi-periodic OOD angles."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(904)
+    def _sample(n, *, ood=False):
+        V = rng.uniform(0.3, 1.0, n)
+        pa = rng.uniform(np.pi, 3.0 * np.pi, n) if ood else rng.uniform(-np.pi, np.pi, n)
+        pb = rng.uniform(np.pi, 3.0 * np.pi, n) if ood else rng.uniform(-np.pi, np.pi, n)
+        d1 = rng.normal(0.0, 1.0, n)
+        X = np.column_stack([V, pa, pb, d1])
+        y = -V * np.cos(pa - pb) + rng.normal(0.0, 0.03, n)
+        return X, y
+
+    X_tr, y_tr = _sample(700)
+    X_va, y_va = _sample(350)
+    X_ood, y_ood = _sample(300, ood=True)
+
+    sess = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        feature_units=["vis", "rad", "rad", "noise"],
+        strategy={"interaction_order": 2, "enable_periodic": True, "enable_composition": True},
+        budget=SessionBudget(max_rounds=10),
+        seed=904,
+    )
+    sess.run()
+    assert sess.evaluate_test(X_ood, y_ood)["r2"] > 0.99
+
+
+def test_rich_primitives_on_demand_recovers_raw_cartesian_gravity_and_stays_silent_on_null():
+    """On-demand `rich_primitives='on_demand'` wakes up Log Lens + 1-step composition
+    to recover exact inverse-square 2-body gravity F = m1*m2 / ((x1-x2)^2 + (y1-y2)^2)
+    from raw Cartesian coordinates (OOD R^2 > 0.97) with 0 false discoveries on null."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(905)
+    def _sample(n, *, ood=False):
+        xs, ys = [], []
+        while len(ys) < n:
+            b = n * 2
+            m1 = rng.uniform(2.5, 4.5, b) if ood else rng.uniform(0.5, 3.0, b)
+            m2 = rng.uniform(2.5, 4.5, b) if ood else rng.uniform(0.5, 3.0, b)
+            x1, y1 = rng.uniform(-2.0, 2.0, b), rng.uniform(-2.0, 2.0, b)
+            x2, y2 = rng.uniform(-2.0, 2.0, b), rng.uniform(-2.0, 2.0, b)
+            r2 = (x1 - x2) ** 2 + (y1 - y2) ** 2
+            keep = (r2 >= 0.64) & (r2 <= 12.0)
+            m1, m2, x1, y1, x2, y2, r2 = m1[keep], m2[keep], x1[keep], y1[keep], x2[keep], y2[keep], r2[keep]
+            d1 = rng.normal(0.0, 1.0, len(m1))
+            F = (m1 * m2) / r2 * np.exp(rng.normal(0.0, 0.02, len(m1)))
+            xs.append(np.column_stack([m1, m2, x1, y1, x2, y2, d1]))
+            ys.append(F)
+        return np.vstack(xs)[:n], np.concatenate(ys)[:n]
+
+    X_tr, y_tr = _sample(900)
+    X_va, y_va = _sample(450)
+    X_ood, y_ood = _sample(400, ood=True)
+
+    sess = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        feature_units=["mass", "mass", "len", "len", "len", "len", "noise"],
+        strategy={"interaction_order": 2, "rich_primitives": "on_demand"},
+        budget=SessionBudget(max_rounds=12),
+        seed=905,
+    )
+    sess.run()
+    assert sess.target_chart == "log"
+    assert sess.evaluate_test(X_ood, y_ood)["r2"] > 0.97
+
+    # Pure Gaussian noise null -> 0 false discoveries!
+    sn = SANSession(
+        X_tr, rng.normal(0.0, 1.0, len(X_tr)),
+        X_va, rng.normal(0.0, 1.0, len(X_va)),
+        feature_units=["mass", "mass", "len", "len", "len", "len", "noise"],
+        strategy={"interaction_order": 2, "rich_primitives": "on_demand"},
+        budget=SessionBudget(max_rounds=8),
+        seed=906,
+    )
+    sn.run()
+    assert len(sn.active_features) == 0
+
+
+
 
 
