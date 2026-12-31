@@ -461,3 +461,154 @@ def test_val_groups_isolation_and_asymmetric_hinge_features(tmp_path):
     assert "stalled" in ctx and "active_feature_indices" in ctx and "last_advice_rejected" in ctx
 
 
+
+
+def test_bug001_san_session_binary_01_targets_lifecycle_and_null_fwer(tmp_path):
+    """Regression test for BUG-001: native binary {0, 1} targets in SANSession must not crash,
+    must emit calibrated probabilities in (0, 1), persist across save/load, and keep 0 null FPs."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(701)
+    X_tr = rng.normal(0.0, 1.0, size=(500, 8))
+    X_va = rng.normal(0.0, 1.0, size=(240, 8))
+    X_te = rng.normal(0.0, 1.0, size=(200, 8))
+
+    def _bin_y(X):
+        logits = 2.2 * X[:, 0] - 1.8 * X[:, 1]
+        p = 1.0 / (1.0 + np.exp(-logits))
+        return (rng.random(len(X)) < p).astype(np.float64)
+
+    y_tr, y_va, y_te = _bin_y(X_tr), _bin_y(X_va), _bin_y(X_te)
+    sess = SANSession(X_tr, y_tr, X_va, y_va, budget=SessionBudget(max_rounds=6), seed=701)
+    assert sess._is_binary_target is True
+    sess.run()
+
+    pred = sess.predict(X_te)
+    assert pred.probs is not None
+    assert float(np.min(pred.probs)) > 0.0 and float(np.max(pred.probs)) < 1.0
+    m = sess.evaluate_test(X_te, y_te)
+    assert m["task"] == "binary" and m["auroc"] > 0.85
+
+    p_file = tmp_path / "binary_session.json"
+    sess.save(p_file)
+    loaded = SANSession.load(p_file, X_train=X_tr, y_train=y_tr, X_val=X_va, y_val=y_va)
+    assert loaded._is_binary_target is True
+    assert float(np.max(np.abs(loaded.predict(X_te).probs - pred.probs))) < 1e-12
+
+    null_sess = SANSession(
+        X_tr, rng.permutation(y_tr), X_va, rng.permutation(y_va),
+        budget=SessionBudget(max_rounds=5), seed=702,
+    )
+    null_sess.run()
+    assert len(null_sess.active_features) == 0
+
+
+def test_bug002_autonomous_even_quadratic_and_abs_diff():
+    """Regression test for BUG-002: SANSession autonomously discovers pure even quadratic laws
+    (zero linear marginals, e.g. Ising / Galileo t^2) and relational `abs_diff` distances."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(703)
+    X_tr = rng.uniform(-2.0, 2.0, size=(500, 6))
+    X_va = rng.uniform(-2.0, 2.0, size=(240, 6))
+    X_te = rng.uniform(-2.0, 2.0, size=(200, 6))
+
+    fn_sq = lambda X: -1.5 * (X[:, 0] ** 2) - 1.0 * (X[:, 1] ** 2)
+    s_sq = SANSession(
+        X_tr, fn_sq(X_tr) + rng.normal(0, 0.1, len(X_tr)),
+        X_va, fn_sq(X_va) + rng.normal(0, 0.1, len(X_va)),
+        prior=None, strategy={"interaction_order": 2}, budget=SessionBudget(max_rounds=8), seed=703,
+    )
+    s_sq.run()
+    fids_sq = {sp.feature_id for sp in s_sq.active_features}
+    assert "square_0" in fids_sq and "square_1" in fids_sq
+    assert s_sq.evaluate_test(X_te, fn_sq(X_te))["r2"] > 0.95
+
+    fn_ad = lambda X: 2.0 * np.abs(X[:, 0] - X[:, 1])
+    s_ad = SANSession(
+        X_tr, fn_ad(X_tr) + rng.normal(0, 0.1, len(X_tr)),
+        X_va, fn_ad(X_va) + rng.normal(0, 0.1, len(X_va)),
+        prior=None, strategy={"interaction_order": 2}, budget=SessionBudget(max_rounds=8), seed=704,
+    )
+    s_ad.run()
+    fids_ad = {sp.feature_id for sp in s_ad.active_features}
+    assert "abs_diff_0_1" in fids_ad
+    assert s_ad.evaluate_test(X_te, fn_ad(X_te))["r2"] > 0.95
+
+
+def test_bug003_autonomous_abs_cusp_and_continuous_hinge_knee():
+    """Regression test for BUG-003: SANSession autonomously discovers asymptotically linear
+    cusps (`abs`) and continuous regime-break knees (`hinge_pos`) that extrapolate OOD."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(705)
+    X_tr = rng.uniform(-2.0, 2.0, size=(500, 5))
+    X_va = rng.uniform(-2.0, 2.0, size=(240, 5))
+    X_ood = rng.uniform(-4.5, 4.5, size=(200, 5))
+
+    fn_abs = lambda X: -2.0 * np.abs(X[:, 0])
+    s_abs = SANSession(
+        X_tr, fn_abs(X_tr) + rng.normal(0, 0.08, len(X_tr)),
+        X_va, fn_abs(X_va) + rng.normal(0, 0.08, len(X_va)),
+        prior=None, budget=SessionBudget(max_rounds=6), seed=705,
+    )
+    s_abs.run()
+    assert "abs_0" in {sp.feature_id for sp in s_abs.active_features}
+    assert s_abs.evaluate_test(X_ood, fn_abs(X_ood))["r2"] > 0.98
+
+    fn_knee = lambda X: 0.5 * X[:, 0] + 0.5 * np.maximum(0.0, X[:, 0])
+    s_kn = SANSession(
+        X_tr, fn_knee(X_tr) + rng.normal(0, 0.05, len(X_tr)),
+        X_va, fn_knee(X_va) + rng.normal(0, 0.05, len(X_va)),
+        prior=None, budget=SessionBudget(max_rounds=6), seed=706,
+    )
+    s_kn.run()
+    assert any(sp.kind in ("hinge_pos", "abs") for sp in s_kn.active_features)
+    assert s_kn.evaluate_test(X_ood, fn_knee(X_ood))["r2"] > 0.97
+
+    n_null_fp = 0
+    for sd in range(10):
+        sn = SANSession(
+            X_tr, rng.normal(0, 1.0, len(X_tr)),
+            X_va, rng.normal(0, 1.0, len(X_va)),
+            prior=None, strategy={"interaction_order": 2}, budget=SessionBudget(max_rounds=5), seed=800 + sd,
+        )
+        sn.run()
+        if len(sn.active_features) > 0:
+            n_null_fp += 1
+    assert n_null_fp <= 1
+
+
+def test_feature_units_prevents_cross_unit_abs_diff_and_persists(tmp_path):
+    """Verify optional `feature_units` blocks nonsensical cross-unit `abs_diff` while allowing
+    same-unit physical differences (e.g. optical colors |g-r| or board file distances)."""
+    from san.session import SANSession, SessionBudget
+
+    rng = np.random.default_rng(709)
+    X_tr = rng.uniform(-2.0, 2.0, size=(500, 4))
+    X_va = rng.uniform(-2.0, 2.0, size=(240, 4))
+    X_te = rng.uniform(-2.0, 2.0, size=(200, 4))
+    fn = lambda X: 2.0 * np.abs(X[:, 0] - X[:, 1]) + 1.2 * X[:, 2]
+    units = ["mag", "mag", "kpc", "morph"]
+
+    sess = SANSession(
+        X_tr, fn(X_tr) + rng.normal(0, 0.08, len(X_tr)),
+        X_va, fn(X_va) + rng.normal(0, 0.08, len(X_va)),
+        feature_names=["g", "r", "R_kpc", "Hubble_T"],
+        feature_units=units,
+        strategy={"interaction_order": 2},
+        budget=SessionBudget(max_rounds=6),
+        seed=709,
+    )
+    sess.run()
+    fids = {sp.feature_id for sp in sess.active_features}
+    assert "abs_diff_0_1" in fids
+    for sp in sess.active_features:
+        if sp.kind == "abs_diff":
+            assert units[sp.indices[0]] == units[sp.indices[1]]
+    assert sess.evaluate_test(X_te, fn(X_te))["r2"] > 0.95
+
+    p = tmp_path / "units_sess.json"
+    sess.save(p)
+    loaded = SANSession.load(p, X_train=X_tr, y_train=fn(X_tr), X_val=X_va, y_val=fn(X_va))
+    assert loaded.feature_units == units

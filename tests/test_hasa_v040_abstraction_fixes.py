@@ -398,3 +398,39 @@ def test_hypersphere_artifact_gigo_safe_and_reverses_negative_transfer():
     mae_naive = float(np.mean(np.abs(y_ood - pred_naive_ood)))
     mae_nf = float(np.mean(np.abs(y_ood - pred_nf_ood)))
     assert mae_nf < 0.35 * mae_naive, f"Expected NuisanceFactorized ({mae_nf:.4f}) << naive ({mae_naive:.4f}) on OOD assay!"
+
+
+def test_continuous_kantorovich_group_mixer_and_tier3_integration():
+    """Verify Red Plenty continuous-regression Kantorovich mixer protects worst-case groups,
+    rejects harmful priors, preserves exact 0.000 symmetry, and integrates cleanly in Tier 3."""
+    from san.hasa import (
+        apply_kantorovich_continuous_mixer,
+        fit_kantorovich_continuous_mixer,
+    )
+
+    rng = np.random.default_rng(707)
+    # 6 groups: secondary pillar improves ALL groups slightly (orthogonal noise reduction)
+    groups = np.repeat(np.arange(6), 60)
+    y = rng.normal(0.0, 1.5, size=len(groups))
+    p_fluid = y + rng.normal(0.0, 0.55, size=len(groups))
+    p_crys = y + rng.normal(0.0, 0.65, size=len(groups))
+    mix = fit_kantorovich_continuous_mixer(p_fluid, p_crys, y, groups=groups)
+    assert not mix.prior_rejected
+    assert 0.15 <= mix.alpha_star <= 0.70
+    assert mix.mixed_obj_mse < mix.primary_obj_mse
+
+    # Harmful / inverted secondary pillar on worst group must be rejected (alpha_star -> 0)
+    p_poison = y.copy()
+    p_poison[groups == 5] = -y[groups == 5] + 4.0  # destroys worst cluster!
+    mix_bad = fit_kantorovich_continuous_mixer(p_fluid, p_poison, y, groups=groups, worst_group_weight=0.5)
+    assert mix_bad.alpha_star < 0.25
+
+    # Tier-3 CrystalFluidConsolidator proposes HASA_CrystalFluid_KantorovichGroup when groups_screen is passed
+    z_self = np.zeros(len(y), dtype=np.float64)
+    fl_prop = PillarProposal("Fluid", "2B_parallel_eki_scout", p_fluid, p_fluid, pred_self_mutation=z_self)
+    cr_prop = PillarProposal("Crystal", "2A_symbolic_asa", p_crys, p_crys, pred_self_mutation=z_self)
+    cons_props, _ = CrystalFluidConsolidator().consolidate(cr_prop, fl_prop, y, cycle_idx=2, groups_screen=groups)
+    k_props = [p for p in cons_props if "KantorovichGroup" in p.name]
+    assert len(k_props) == 1
+    assert k_props[0].pred_self_mutation is not None and float(np.max(np.abs(k_props[0].pred_self_mutation))) == 0.0
+    assert np.allclose(k_props[0].pred_screen, apply_kantorovich_continuous_mixer(mix, p_fluid, p_crys))

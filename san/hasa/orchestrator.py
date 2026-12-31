@@ -39,6 +39,10 @@ from .gates import (
     check_parallel_eki_orthogonality,
     fit_convex_or_contrast_fusion,
 )
+from .red_plenty import (
+    apply_kantorovich_continuous_mixer,
+    fit_kantorovich_continuous_mixer,
+)
 from .router import StrategicMetaAuditor
 from .types import (
     CandidateEvaluation,
@@ -748,6 +752,7 @@ class CrystalFluidConsolidator:
         *,
         cycle_idx: int,
         echo_corr_threshold: float = 0.995,
+        groups_screen: Optional[np.ndarray] = None,
     ) -> Tuple[List[PillarProposal], ParallelEKIOrthogonalityReport]:
         y_sc = np.asarray(y_screen, dtype=np.float64).ravel()
         orth = check_parallel_eki_orthogonality(
@@ -786,6 +791,17 @@ class CrystalFluidConsolidator:
                 f_sc_sh = w_sh[0] * fluid.pred_screen + w_sh[1] * crystal.pred_screen
                 f_cf_sh = w_sh[0] * fluid.pred_confirm + w_sh[1] * crystal.pred_confirm
                 cand_specs.append(("convex_damped", "DampedConvex", 3.0, f_sc_sh, f_cf_sh, w_sh, 0.0))
+
+        # Red Plenty group-robust continuous Kantorovich mixer (protects worst-case unseen groups!)
+        if groups_screen is not None:
+            kmix = fit_kantorovich_continuous_mixer(
+                fluid.pred_screen, crystal.pred_screen, y_sc, groups=groups_screen
+            )
+            if not kmix.prior_rejected and 0.0 < float(kmix.alpha_star) < 1.0:
+                w_k = np.array([1.0 - float(kmix.alpha_star), float(kmix.alpha_star)], dtype=np.float64)
+                f_sc_k = apply_kantorovich_continuous_mixer(kmix, fluid.pred_screen, crystal.pred_screen)
+                f_cf_k = apply_kantorovich_continuous_mixer(kmix, fluid.pred_confirm, crystal.pred_confirm)
+                cand_specs.append(("kantorovich_group", "KantorovichGroup", 3.0, f_sc_k, f_cf_k, w_k, 0.0))
 
         n_cands = max(1, len(cand_specs))
         for mode, suffix, extra_bits, f_sc, f_cf, w_fc, b0 in cand_specs:
@@ -864,6 +880,7 @@ class HASAOrchestrator:
         y_screen: np.ndarray,
         X_confirm: np.ndarray,
         y_confirm: np.ndarray,
+        groups_screen: Optional[np.ndarray] = None,
         groups_confirm: Optional[np.ndarray] = None,
         familiarity_mask_confirm: Optional[np.ndarray] = None,
         asa_worker: Optional[SymbolicASAWorker] = None,
@@ -882,6 +899,7 @@ class HASAOrchestrator:
         self.y_screen = np.asarray(y_screen, dtype=np.float64).ravel()
         self.X_confirm = np.atleast_2d(np.asarray(X_confirm, dtype=np.float64))
         self.y_confirm = np.asarray(y_confirm, dtype=np.float64).ravel()
+        self.groups_screen = None if groups_screen is None else np.asarray(groups_screen).ravel()
 
         self.gatekeeper = Tier0Gatekeeper(
             mission,
@@ -1022,6 +1040,7 @@ class HASAOrchestrator:
                         self.y_screen,
                         cycle_idx=cyc,
                         echo_corr_threshold=self.mission.echo_corr_threshold,
+                        groups_screen=self.groups_screen,
                     )
                     self._orth_audits.append(orth)
                     proposals_this_cycle.extend(c_props)

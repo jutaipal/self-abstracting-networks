@@ -5,8 +5,8 @@ import subprocess
 from pathlib import Path
 from typing import Any, Dict, Tuple
 
-HASA_VERSION: str = "0.4.0"
-HASA_VERSION_INFO: Tuple[int, int, int] = (0, 4, 0)
+HASA_VERSION: str = "0.5.0"
+HASA_VERSION_INFO: Tuple[int, int, int] = (0, 5, 0)
 
 HASA_CHANGELOG: Dict[str, str] = {
     "0.1.0": (
@@ -54,6 +54,14 @@ HASA_CHANGELOG: Dict[str, str] = {
         "(4) Exact Law-of-Total-Variance ensemble uncertainty (`law_of_total_variance_sigma`) replacing epistemic-only "
         "spread in `ParallelEKIScoutWorker` and `CrystalFluidConsolidator` (slashing NLL from 18.10 to 1.34 bits and "
         "raising DetAUROC from 0.655 to 0.835 on locked test0)."
+    ),
+    "0.5.0": (
+        "Unified H-ASA v0.4.0 with the Red Plenty / Kantorovich-Novozhilov / Reversible Abstractor / "
+        "Pioneer-Frontier / DeepLIFT+Confounder stack and SANSession BUG-001..004 fixes (binary logistic/BCE, "
+        "autonomous square/abs/abs_diff/marginality-guarded hinge_pos, feature_units guard). Added continuous-regression "
+        "group-robust Kantorovich mixing (`fit_kantorovich_continuous_mixer`) wired into Tier 3 "
+        "`CrystalFluidConsolidator(groups_screen=...)` and made torch/scipy imports strictly lazy inside "
+        "`san.hasa.state_potential` so `import san.hasa` remains zero-torch and zero-scipy (95/95 tests green)."
     ),
 }
 

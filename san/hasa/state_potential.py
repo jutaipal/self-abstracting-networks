@@ -30,22 +30,29 @@ import math
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import numpy as np
-from scipy.optimize import minimize
-from scipy.special import log_ndtr
-
-try:
-    import torch
-    import torch.nn as nn
-    import torch.nn.functional as F
-    _HAS_TORCH = True
-except Exception:  # pragma: no cover
-    torch = None  # type: ignore
-    nn = None  # type: ignore
-    F = None  # type: ignore
-    _HAS_TORCH = False
 
 
 _LOG_SQRT_2PI = 0.5 * math.log(2.0 * math.pi)
+
+
+def _lazy_log_ndtr(z: np.ndarray) -> np.ndarray:
+    """Lazily import `scipy.special.log_ndtr` so `import san.hasa` stays strictly zero-scipy/zero-torch."""
+    from scipy.special import log_ndtr
+    return np.asarray(log_ndtr(z), dtype=np.float64)
+
+
+def _lazy_minimize(*args: Any, **kwargs: Any) -> Any:
+    """Lazily import `scipy.optimize.minimize` on first Tobit L-BFGS call."""
+    from scipy.optimize import minimize
+    return minimize(*args, **kwargs)
+
+
+def _lazy_torch() -> Tuple[Any, Any, Any]:
+    """Lazily import `(torch, nn, F)` only when `NeuralStatePotential` is actually instantiated/fitted."""
+    import torch
+    import torch.nn as nn
+    import torch.nn.functional as F
+    return torch, nn, F
 
 
 # ---------------------------------------------------------------------------
@@ -229,7 +236,7 @@ def _inv_mills_ratio(z: np.ndarray) -> np.ndarray:
     if np.any(~deep):
         zn = zv[~deep]
         log_phi = -0.5 * zn * zn - _LOG_SQRT_2PI
-        log_Phi = log_ndtr(zn)
+        log_Phi = _lazy_log_ndtr(zn)
         out[~deep] = np.exp(log_phi - log_Phi)
     return out
 
@@ -269,7 +276,7 @@ def tobit_nll_and_grad(
     if np.any(ml):
         zl = (yv[ml] - m[ml]) / sig[ml]
         imr = _inv_mills_ratio(zl)
-        nll[ml] = -log_ndtr(zl)
+        nll[ml] = -_lazy_log_ndtr(zl)
         d_mu[ml] = imr / sig[ml]
         d_log_sig[ml] = imr * zl
 
@@ -277,7 +284,7 @@ def tobit_nll_and_grad(
     if np.any(mr):
         zr = (m[mr] - yv[mr]) / sig[mr]
         imr = _inv_mills_ratio(zr)
-        nll[mr] = -log_ndtr(zr)
+        nll[mr] = -_lazy_log_ndtr(zr)
         d_mu[mr] = -imr / sig[mr]
         d_log_sig[mr] = imr * zr
 
@@ -486,7 +493,7 @@ class SymbolicStatePotential:
                 g_th = (D.T @ g_mu) + l2_coef * th
                 return nll_val + reg_val, np.concatenate([g_th, np.array([g_lsig], dtype=np.float64)])
 
-            res = minimize(_obj, x0, method="L-BFGS-B", jac=True, options={"maxiter": 120, "ftol": 1e-7})
+            res = _lazy_minimize(_obj, x0, method="L-BFGS-B", jac=True, options={"maxiter": 120, "ftol": 1e-7})
             self.theta_ = res.x[:-1].astype(np.float64)
             self.sigma_hom_ = float(math.exp(float(np.clip(res.x[-1], -4.0, 3.0))))
             tobit_used = True
@@ -574,11 +581,14 @@ class SymbolicStatePotential:
 # 3. Neural Fluid State Potential Ensemble (PyTorch GPU/CPU, Exact Antisymmetry + Tobit + LTV)
 # ---------------------------------------------------------------------------
 
-if _HAS_TORCH:
+def _build_state_potential_net(d_ctx: int, d_state: int, hidden_dim: int = 128, dropout: float = 0.1) -> Any:
+    """Lazily construct the PyTorch residual state potential network without eager `import torch`."""
+    torch, nn, F = _lazy_torch()
+
     class _StatePotentialNet(nn.Module):
         """WT-identity-free residual neural state potential E_theta(c_i, s(i, a)) + symmetric log-var head."""
 
-        def __init__(self, d_ctx: int, d_state: int, hidden_dim: int = 128, dropout: float = 0.1) -> None:
+        def __init__(self) -> None:
             super().__init__()
             d_in = d_ctx + d_state
             self.in_proj = nn.Sequential(
@@ -604,8 +614,6 @@ if _HAS_TORCH:
             )
             self.head = nn.Linear(hidden_dim, 1)
             self.energy_lin = nn.Linear(d_state, 1, bias=False)
-            # Symmetric aleatoric log-variance head taking (c_i, |s_B - s_A|, 0.5*(s_A + s_B), |mu|)
-            # Strictly symmetric under A <-> B since |-mu| == |mu|!
             self.logvar_net = nn.Sequential(
                 nn.Linear(d_ctx + 2 * d_state + 1, hidden_dim // 2),
                 nn.LayerNorm(hidden_dim // 2),
@@ -615,45 +623,41 @@ if _HAS_TORCH:
                 nn.Linear(hidden_dim // 4, 1),
             )
 
-        def state_energy(self, c: "torch.Tensor", s: "torch.Tensor") -> "torch.Tensor":
+        def state_energy(self, c: Any, s: Any) -> Any:
             h = self.in_proj(torch.cat([c, s], dim=-1))
             h = F.silu(h + self.res_block1(h))
             h = F.silu(h + self.res_block2(h))
             return (self.head(h) + self.energy_lin(s)).squeeze(-1)
 
-        def forward(
-            self, c: "torch.Tensor", sa: "torch.Tensor", sb: "torch.Tensor"
-        ) -> Tuple["torch.Tensor", "torch.Tensor"]:
+        def forward(self, c: Any, sa: Any, sb: Any) -> Tuple[Any, Any]:
             mu = self.state_energy(c, sb) - self.state_energy(c, sa)
             abs_mu = torch.abs(mu.detach()).unsqueeze(-1)
-            # Strictly symmetric in (sa, sb)!
             u_in = torch.cat([c, torch.abs(sb - sa), 0.5 * (sa + sb), abs_mu], dim=-1)
             log_var = torch.clamp(self.logvar_net(u_in).squeeze(-1), min=-5.0, max=3.5)
             return mu, log_var
 
+    return _StatePotentialNet()
 
-    def _tobit_heteroscedastic_nll_torch(
-        mu: "torch.Tensor",
-        log_var: "torch.Tensor",
-        y: "torch.Tensor",
-        censor: "torch.Tensor",
-        sample_weight: "torch.Tensor",
-        is_mutant_pair: Optional["torch.Tensor"] = None,
-    ) -> "torch.Tensor":
-        # Mutant-mutant cycle pairs (y_k - y_j) carry exact 2*sigma^2 observation variance!
-        eff_lv = log_var + (math.log(2.0) * is_mutant_pair.float() if is_mutant_pair is not None else 0.0)
-        sigma = torch.exp(0.5 * eff_lv).clamp(min=1e-3)
-        # Uncensored Gaussian NLL
-        nll_unc = 0.5 * eff_lv + 0.5 * ((y - mu) / sigma) ** 2 + _LOG_SQRT_2PI
-        # Left-censored (c < 0): -log Phi((y - mu)/sigma)
-        z_left = (y - mu) / sigma
-        nll_left = -torch.special.log_ndtr(z_left)
-        # Right-censored (c > 0): -log Phi((mu - y)/sigma)
-        z_right = (mu - y) / sigma
-        nll_right = -torch.special.log_ndtr(z_right)
 
-        nll = torch.where(censor < 0, nll_left, torch.where(censor > 0, nll_right, nll_unc))
-        return torch.sum(sample_weight * nll) / torch.clamp(torch.sum(sample_weight), min=1e-8)
+def _tobit_heteroscedastic_nll_torch(
+    mu: Any,
+    log_var: Any,
+    y: Any,
+    censor: Any,
+    sample_weight: Any,
+    is_mutant_pair: Optional[Any] = None,
+) -> Any:
+    torch, _, _ = _lazy_torch()
+    # Mutant-mutant cycle pairs (y_k - y_j) carry exact 2*sigma^2 observation variance!
+    eff_lv = log_var + (math.log(2.0) * is_mutant_pair.float() if is_mutant_pair is not None else 0.0)
+    sigma = torch.exp(0.5 * eff_lv).clamp(min=1e-3)
+    nll_unc = 0.5 * eff_lv + 0.5 * ((y - mu) / sigma) ** 2 + _LOG_SQRT_2PI
+    z_left = (y - mu) / sigma
+    nll_left = -torch.special.log_ndtr(z_left)
+    z_right = (mu - y) / sigma
+    nll_right = -torch.special.log_ndtr(z_right)
+    nll = torch.where(censor < 0, nll_left, torch.where(censor > 0, nll_right, nll_unc))
+    return torch.sum(sample_weight * nll) / torch.clamp(torch.sum(sample_weight), min=1e-8)
 
 
 class NeuralStatePotential:
@@ -693,10 +697,8 @@ class NeuralStatePotential:
         self.max_mutant_pairs_per_site = int(max_mutant_pairs_per_site)
         self.mutant_pair_weight = float(mutant_pair_weight)
         self.seed = int(seed)
-        if device is None:
-            self.device = "cuda" if (_HAS_TORCH and torch.cuda.is_available()) else "cpu"
-        else:
-            self.device = str(device)
+        self._device_arg = device
+        self.device = str(device) if device is not None else "auto"
 
         self.ctx_mean_: Optional[np.ndarray] = None
         self.ctx_std_: Optional[np.ndarray] = None
@@ -727,8 +729,11 @@ class NeuralStatePotential:
         censor: Optional[np.ndarray] = None,
         val_screen: Optional[Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = None,
     ) -> "NeuralStatePotential":
-        if not _HAS_TORCH:
-            raise RuntimeError("PyTorch is required for NeuralStatePotential.")
+        torch, _, _ = _lazy_torch()
+        if self._device_arg is None:
+            self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        else:
+            self.device = str(self._device_arg)
 
         C = np.atleast_2d(np.asarray(ctx, dtype=np.float64))
         Sa = np.atleast_2d(np.asarray(state_a, dtype=np.float64))
@@ -800,7 +805,7 @@ class NeuralStatePotential:
             torch.manual_seed(seed_s)
             if dev.type == "cuda":
                 torch.cuda.manual_seed_all(seed_s)
-            net = _StatePotentialNet(d_ctx, d_state, hidden_dim=self.hidden_dim, dropout=self.dropout).to(dev)
+            net = _build_state_potential_net(d_ctx, d_state, hidden_dim=self.hidden_dim, dropout=self.dropout).to(dev)
             opt = torch.optim.AdamW(net.parameters(), lr=self.lr, weight_decay=self.weight_decay)
             sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=self.epochs)
 
@@ -861,6 +866,7 @@ class NeuralStatePotential:
     def _predict_raw(
         self, ctx: np.ndarray, state_a: np.ndarray, state_b: np.ndarray
     ) -> Tuple[np.ndarray, np.ndarray]:
+        torch, _, _ = _lazy_torch()
         C = np.atleast_2d(np.asarray(ctx, dtype=np.float64))
         Sa = np.atleast_2d(np.asarray(state_a, dtype=np.float64))
         Sb = np.atleast_2d(np.asarray(state_b, dtype=np.float64))
