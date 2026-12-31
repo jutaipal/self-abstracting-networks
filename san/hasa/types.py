@@ -281,6 +281,13 @@ class HASARunReport:
     future_directions: Optional[Dict[str, Any]] = None
     prior_independent_shadow_name: Optional[str] = None
     active_doubt_events: List[Dict[str, Any]] = field(default_factory=list)
+    # Paired Crystal + Composite delivery metadata & GPU headroom status
+    delivery_mode: str = "both"                     # "both" | "crystal_only" | "composite"
+    crystal_eval: Optional[CandidateEvaluation] = None
+    composite_eval: Optional[CandidateEvaluation] = None
+    gpu_status: Optional[Dict[str, Any]] = None
+    warnings: List[str] = field(default_factory=list)
+    neural_residue_report: Optional[Dict[str, Any]] = None
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -296,6 +303,12 @@ class HASARunReport:
             "fluid_name": self.fluid_name,
             "prior_independent_shadow_name": self.prior_independent_shadow_name,
             "active_doubt_events": list(self.active_doubt_events),
+            "delivery_mode": self.delivery_mode,
+            "crystal_eval": None if self.crystal_eval is None else self.crystal_eval.to_dict(),
+            "composite_eval": None if self.composite_eval is None else self.composite_eval.to_dict(),
+            "gpu_status": self.gpu_status,
+            "warnings": list(self.warnings),
+            "neural_residue_report": self.neural_residue_report,
             "stop_reason": self.stop_reason,
             "directives": [d.to_dict() for d in self.directives],
             "evaluations": [e.to_dict() for e in self.evaluations],

@@ -55,7 +55,7 @@ jobs:
         env:
           OMP_NUM_THREADS: "4"
         run: |
-          python -m pytest -v tests/test_hasa_desktop_and_api_contracts.py tests/test_hasa_desktop_security_packaging.py tests/test_wave6_stress_fixes.py tests/test_reasoning_helper_adviser.py -k "not optuna_cpsat"
+          python -m pytest -v tests/test_hasa_desktop_and_api_contracts.py tests/test_hasa_desktop_security_packaging.py tests/test_paired_neural_residue_gpu_ladder.py tests/test_wave6_stress_fixes.py tests/test_reasoning_helper_adviser.py -k "not optuna_cpsat"
 
       - name: Build standalone H-ASA Desktop executable & run webview + smoke tests
         run: |

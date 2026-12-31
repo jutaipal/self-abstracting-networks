@@ -145,9 +145,28 @@
     <select id="engineMode">
       <option value="auto">Auto (SANSession / MulticlassSAN)</option>
       <option value="san_session">SANSession (Interactive Symbolic)</option>
-      <option value="hasa_orchestrator">HASAOrchestrator (Tier 0–3 + GIGO)</option>
+      <option value="hasa_orchestrator">HASAOrchestrator (Tier 0–3 + Paired Neural Residue)</option>
       <option value="multiclass">MulticlassSAN (One-vs-Rest)</option>
     </select>
+
+    <div class="row">
+      <div>
+        <label for="deliveryMode">Model Delivery</label>
+        <select id="deliveryMode">
+          <option value="both">Both: Crystal + Composite (Default)</option>
+          <option value="crystal_only">Interpretable Crystal Only</option>
+          <option value="composite">Composite Only</option>
+        </select>
+      </div>
+      <div>
+        <label for="neuralResidueMode">Neural Residue</label>
+        <select id="neuralResidueMode">
+          <option value="auto">Auto (GPU if free, else Crystal)</option>
+          <option value="always">Force On (GPU/CPU)</option>
+          <option value="off">Off (Crystal Only)</option>
+        </select>
+      </div>
+    </div>
 
     <div class="row">
       <div><label for="maxRounds">Max Rounds</label><input type="number" id="maxRounds" value="10" min="1" max="40" /></div>
@@ -175,6 +194,7 @@
     </div>
 
     <label class="chk"><input type="checkbox" id="useRH" checked /> ReasoningHelperAdviser (auto F44 heavy-tail)</label>
+    <label class="chk"><input type="checkbox" id="progLadder" checked /> Staged neural-residue primitive ladder (L0→L3)</label>
     <label class="chk"><input type="checkbox" id="useVis" /> VisionaryAdviser (sparse escape on stall)</label>
     <label class="chk"><input type="checkbox" id="richPrim" /> Rich primitives (periodic / ratio / log)</label>
     <label class="chk"><input type="checkbox" id="pruneRep" /> Prune-and-replace simplification</label>
@@ -203,6 +223,12 @@
         <h2>Discovered Symbolic Law</h2>
         <div class="equation" id="eqBox">No model fitted yet.</div>
         <div class="metrics-grid" id="metricsGrid"></div>
+      </div>
+
+      <div class="card hidden" id="pairedCard">
+        <h2>Paired Delivery: Interpretable Crystal vs. Composite (Crystal + &alpha;* Fluid)</h2>
+        <div class="metrics-grid" id="pairedGrid"></div>
+        <pre id="ladderTraceBox" class="equation hidden" style="margin-top:10px; font-size:12px;"></pre>
       </div>
 
       <div class="row" style="align-items:flex-start; flex-wrap:wrap;">
@@ -386,6 +412,9 @@ function updateDatasetBadges(ds) {
 function readConfig() {
   return {
     engine_mode: document.getElementById("engineMode").value,
+    delivery_mode: document.getElementById("deliveryMode").value,
+    neural_residue_mode: document.getElementById("neuralResidueMode").value,
+    progressive_primitive_ladder: document.getElementById("progLadder").checked,
     max_rounds: parseInt(document.getElementById("maxRounds").value, 10),
     interaction_order: parseInt(document.getElementById("interOrder").value, 10),
     kraft_alpha: parseFloat(document.getElementById("kraftAlpha").value),
@@ -429,8 +458,50 @@ function renderResults(res) {
     (res.checkpoints || []).map(c => ({ value: c, label: c }))
   );
 
+  const warnEl = document.getElementById("csvWarnBanner");
+  const runWarns = res.warnings || [];
+  if (runWarns.length > 0) {
+    warnEl.textContent = "H-ASA Notice: " + runWarns.join(" | ");
+    warnEl.classList.remove("hidden");
+  }
+
+  const pairedCard = document.getElementById("pairedCard");
+  const pairedGrid = document.getElementById("pairedGrid");
+  const ladderBox = document.getElementById("ladderTraceBox");
+  if (res.crystal_metrics) {
+    const cm = res.crystal_metrics;
+    const covPct = res.neural_residue_summary && res.neural_residue_summary.final_interpretable_coverage_var != null
+      ? (Number(res.neural_residue_summary.final_interpretable_coverage_var) * 100).toFixed(1) + "%"
+      : (res.fluid_retained ? "paired" : "100.0%");
+    pairedCard.classList.remove("hidden");
+    pairedGrid.innerHTML =
+      `<div class="metric-box"><div class="k">Delivery Mode</div><div class="v" style="font-size:14px;">${esc(res.delivery_mode || "both")}</div></div>` +
+      `<div class="metric-box"><div class="k">Crystal R&sup2;</div><div class="v">${esc(cm.r2 !== undefined ? Number(cm.r2).toFixed(4) : "n/a")}</div></div>` +
+      `<div class="metric-box"><div class="k">Crystal RMSE</div><div class="v">${esc(cm.rmse !== undefined ? Number(cm.rmse).toFixed(4) : "n/a")}</div></div>` +
+      `<div class="metric-box"><div class="k">Composite R&sup2;</div><div class="v">${esc(tm.r2 !== undefined ? Number(tm.r2).toFixed(4) : "n/a")}</div></div>` +
+      `<div class="metric-box"><div class="k">Fluid &alpha;*</div><div class="v">${esc(Number(res.fluid_alpha || 0).toFixed(3))}</div></div>` +
+      `<div class="metric-box"><div class="k">Crystal Share</div><div class="v">${esc(covPct)}</div></div>`;
+    const trace = res.neural_residue_summary && res.neural_residue_summary.round_trace;
+    if (Array.isArray(trace) && trace.length > 0) {
+      ladderBox.textContent = "Staged Neural-Residue Compression Trace (Stage L0..L3 & Adaptive Width):\n" +
+        trace.map(t =>
+          `  Round ${t.round} [Stage L${t.stage}] hidden=${t.hidden_dim} | Crystal R2=${Number(t.crystal_r2).toFixed(3)} -> Joint R2=${Number(t.joint_r2).toFixed(3)} | alpha*=${Number(t.alpha).toFixed(3)}` +
+          (t.gpu_mb != null ? ` | GPU=${Number(t.gpu_mb).toFixed(1)} MB` : "")
+        ).join("\n");
+      ladderBox.classList.remove("hidden");
+    } else {
+      ladderBox.classList.add("hidden");
+    }
+  } else {
+    pairedCard.classList.add("hidden");
+    ladderBox.classList.add("hidden");
+  }
+
   document.getElementById("auditOut").textContent = JSON.stringify({
     engine_mode: res.engine_mode,
+    delivery_mode: res.delivery_mode || null,
+    gpu_status: res.gpu_status || null,
+    warnings: res.warnings || [],
     strategy: res.strategy,
     capabilities: res.capabilities,
     hasa_report: res.hasa_report || null,
