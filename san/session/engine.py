@@ -402,6 +402,7 @@ class SANSession:
             "enable_log_lens": False,
             "enable_composition": False,
             "enable_periodic": False,
+            "enable_prune_replace": False,
             "rich_primitives": False,
         }
         if self.prior.interaction_order is not None:
@@ -1157,7 +1158,7 @@ class SANSession:
             "ridge_alpha", "max_candidates", "max_accept_per_round",
             "gate_mode", "max_stall_rounds", "pair_corr_floor", "enable_hinge_pairs",
             "enable_log_lens", "enable_composition", "enable_periodic",
-            "rich_primitives", "univariate_nl_corr_floor",
+            "enable_prune_replace", "rich_primitives", "univariate_nl_corr_floor",
         }
         for k, v in kwargs.items():
             if k not in allowed_keys:
@@ -2171,10 +2172,20 @@ class SANSession:
                 accepted_ids.append(best_sp.feature_id)
                 self.stall_streak = 0
                 cur_splits = best_splits
+                if bool(self.strategy.get("enable_prune_replace", False)) and len(self.active_features) >= 2:
+                    cur_splits = self._try_backward_prune(cur_splits)
             else:
-                rejected_ids.append(best_sp.feature_id)
-                self._rejected_ids.add(best_sp.feature_id)
-                self.stall_streak += 1
+                # Optional MDL 1-for-1 swap: if adding failed, check if replacing an earlier greedy
+                # feature with a screened candidate improves BOTH val_screen & untouched val_confirm!
+                swapped = False
+                if bool(self.strategy.get("enable_prune_replace", False)) and self.active_features and screened:
+                    swapped, cur_splits = self._try_one_for_one_swap(screened[:4], cur_splits, kraft_margin)
+                if swapped:
+                    self.stall_streak = 0
+                else:
+                    rejected_ids.append(best_sp.feature_id)
+                    self._rejected_ids.add(best_sp.feature_id)
+                    self.stall_streak += 1
 
             if best_adv is not None:
                 advised_outcome_map[best_adv.advice_id] = (accepted, delta_nll_cf, delta_rmse)
@@ -2269,6 +2280,83 @@ class SANSession:
         )
         self.round_history.append(rep)
         return rep
+
+    def _try_backward_prune(self, cur_splits: Dict[str, float]) -> Dict[str, float]:
+        """Strictly val_confirm-gated MDL backward pruning: drop any redundant active feature
+        whose removal lowers BOTH `val_screen_mdl_bits` and untouched `val_confirm_mdl_bits`."""
+        while len(self.active_features) >= 2:
+            best_drop = None
+            for idx_d in range(len(self.active_features)):
+                trial = [sp for k, sp in enumerate(self.active_features) if k != idx_d]
+                fp = self._fit_ridge(trial)
+                sp_s = self._evaluate_mdl_splits(trial, *fp)
+                d_sc = sp_s["val_screen_mdl_bits"] - cur_splits["val_screen_mdl_bits"]
+                if d_sc < -0.5 and (best_drop is None or d_sc < best_drop[0]):
+                    best_drop = (d_sc, idx_d, trial, fp, sp_s)
+            if best_drop is None:
+                break
+            _d_sc, idx_d, trial, fp, sp_s = best_drop
+            d_cf = sp_s["val_confirm_mdl_bits"] - cur_splits["val_confirm_mdl_bits"]
+            if d_cf < -0.5:
+                removed_sp = self.active_features[idx_d]
+                self.active_features = trial
+                self.weights_, self.bias_, self.resid_std_, self.cov_inv_ = fp
+                cur_splits = sp_s
+                self.revision_history.append(
+                    RevisionRecord(
+                        step=self.round_idx,
+                        op="prune_redundant",
+                        accepted=True,
+                        removed_ids=(removed_sp.feature_id,),
+                        delta_mdl_bits=float(d_cf),
+                        gate_name="session_val_confirm_backward_prune",
+                        reason=f"pruned redundant {removed_sp.feature_id}, delta_confirm_mdl={d_cf:.2f}b",
+                    )
+                )
+            else:
+                break
+        return cur_splits
+
+    def _try_one_for_one_swap(
+        self,
+        top_screened: Sequence[Tuple[float, FeatureSpec, Optional[Advice], Any, Dict[str, float]]],
+        cur_splits: Dict[str, float],
+        kraft_margin: float,
+    ) -> Tuple[bool, Dict[str, float]]:
+        """Strictly val_confirm-gated 1-for-1 swap: trade an earlier greedy feature for a cleaner
+        replacement if BOTH `val_screen_mdl_bits` and untouched `val_confirm` improve!"""
+        best_swap = None
+        for _dsc, cand_sp, _adv, _fp, _sp_s in top_screened:
+            for idx_old in range(len(self.active_features)):
+                trial = [cand_sp if k == idx_old else sp for k, sp in enumerate(self.active_features)]
+                fp = self._fit_ridge(trial)
+                sp_s = self._evaluate_mdl_splits(trial, *fp)
+                d_sc = sp_s["val_screen_mdl_bits"] - cur_splits["val_screen_mdl_bits"]
+                if d_sc < -1.0 and (best_swap is None or d_sc < best_swap[0]):
+                    best_swap = (d_sc, idx_old, cand_sp, trial, fp, sp_s)
+        if best_swap is None:
+            return False, cur_splits
+        _dsc, idx_old, cand_sp, trial, fp, sp_s = best_swap
+        d_cf_mdl = sp_s["val_confirm_mdl_bits"] - cur_splits["val_confirm_mdl_bits"]
+        d_cf_rmse = sp_s["val_confirm_rmse"] - cur_splits["val_confirm_rmse"]
+        if (d_cf_mdl < -kraft_margin) and (d_cf_rmse < 0.0):
+            old_sp = self.active_features[idx_old]
+            self.active_features = trial
+            self.weights_, self.bias_, self.resid_std_, self.cov_inv_ = fp
+            self.revision_history.append(
+                RevisionRecord(
+                    step=self.round_idx,
+                    op=f"swap_{old_sp.kind}_to_{cand_sp.kind}",
+                    accepted=True,
+                    added_ids=(cand_sp.feature_id,),
+                    removed_ids=(old_sp.feature_id,),
+                    delta_mdl_bits=float(d_cf_mdl),
+                    gate_name="session_val_confirm_swap_kraft",
+                    reason=f"swapped {old_sp.feature_id} -> {cand_sp.feature_id}, delta_confirm_mdl={d_cf_mdl:.2f}b",
+                )
+            )
+            return True, sp_s
+        return False, cur_splits
 
     def _try_automatic_log_lens(self, *, max_rounds: int) -> bool:
         """Strictly val_confirm-gated Jacobian-exact Log Lens competition for strictly positive targets.

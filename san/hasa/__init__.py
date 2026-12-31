@@ -86,6 +86,12 @@ from .pioneer_frontier import (
     is_shift_shadow,
     synthesize_symbolic_frontier_probes,
 )
+from .graph_primitives import (
+    extract_seed_walk_features,
+    extract_whole_graph_features,
+    grid_to_graph,
+    smiles_to_graph,
+)
 from .red_plenty import (
     ContinuousKantorovichMixResult,
     RedPlentyMixResult,
@@ -240,12 +246,15 @@ __all__ = [
     "estimate_empirical_projection_detailed",
     "estimate_nonlinear_residual_rbb",
     "extract_director_features",
+    "extract_seed_walk_features",
+    "extract_whole_graph_features",
     "fisher_information_speedup",
     "fit_convex_or_contrast_fusion",
     "fit_kantorovich_continuous_mixer",
     "fit_kantorovich_oof_mixer",
     "fit_scoped_feature_abstractor",
     "golshtein_tretyakov_proximal_step",
+    "grid_to_graph",
     "hasa_version_banner",
     "infer_tobit_censor_flags",
     "is_shift_shadow",
@@ -259,6 +268,7 @@ __all__ = [
     "project_manifold_preserving",
     "rank_horizon_opportunities",
     "run_policy_arm",
+    "smiles_to_graph",
     "synthesize_symbolic_frontier_probes",
     "tobit_nll_and_grad",
 ]

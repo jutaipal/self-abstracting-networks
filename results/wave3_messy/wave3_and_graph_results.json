@@ -1,0 +1,187 @@
+{
+  "wall_seconds": 196.57,
+  "part_a_graph_walks": [
+    {
+      "task_id": "graph_go_4stone_snakes",
+      "title": "5x5 Go Chain Liberties (1-3 Stones -> Unseen 4-6 Stone Snakes!)",
+      "metric": "rmse",
+      "h0_id": 0.0,
+      "h0_ood": 5e-05,
+      "mlp_id": 0.18034,
+      "mlp_ood": 1.12222,
+      "san_id": 0.0,
+      "san_ood": 0.0,
+      "san_r2_id": 1.0,
+      "san_r2_ood": 1.0,
+      "target_chart": "raw",
+      "n_rules": 1,
+      "rules": [
+        "pair_prod_walk_seed_deg_walk_boundary_state_0 (+0.2500)"
+      ],
+      "null_fd": 0,
+      "wall_s": 27.61
+    },
+    {
+      "task_id": "graph_esol_pure_topo",
+      "title": "Real ESOL Solubility from PURE Molecular Graph Topology (Zero Chem Formulas!)",
+      "metric": "rmse",
+      "h0_id": 1.33645,
+      "h0_ood": 3.10006,
+      "mlp_id": 1.32049,
+      "mlp_ood": 4.42212,
+      "san_id": 1.43972,
+      "san_ood": 3.59064,
+      "san_r2_id": 0.4532,
+      "san_r2_ood": -2.7997,
+      "target_chart": "raw",
+      "n_rules": 2,
+      "rules": [
+        "pair_prod_g_mean_path_g_max_homog_comp (-0.0894)",
+        "sin_g_hetero_edges (+0.6469)"
+      ],
+      "null_fd": 0,
+      "wall_s": 0.93
+    },
+    {
+      "task_id": "graph_bbbp_pure_topo",
+      "title": "Real BBBP Drugs from PURE Molecular Graph Topology (2,050 drugs)",
+      "metric": "auroc",
+      "h0_id": 0.72887,
+      "h0_ood": 0.78741,
+      "mlp_id": 0.6964,
+      "mlp_ood": 0.80619,
+      "san_id": 0.6906,
+      "san_ood": 0.81371,
+      "san_r2_id": 0.6906,
+      "san_r2_ood": 0.8137,
+      "target_chart": "raw",
+      "n_rules": 1,
+      "rules": [
+        "pair_prod_g_n_leaves_g_hetero_edges (-0.0294)"
+      ],
+      "null_fd": 0,
+      "wall_s": 0.7
+    }
+  ],
+  "part_b_messy_real_world": [
+    {
+      "task_id": "fin_sp500_return_dir",
+      "title": "Real S&P 500 Next-Day Direction (20yr, 5,004 days \u2014 Honesty Test!)",
+      "metric": "auroc",
+      "h0_id": 0.48189,
+      "h0_ood": 0.5072,
+      "mlp_id": 0.48482,
+      "mlp_ood": 0.52657,
+      "san_id": 0.5,
+      "san_ood": 0.5,
+      "san_r2_id": 0.5,
+      "san_r2_ood": 0.5,
+      "target_chart": "raw",
+      "n_rules": 0,
+      "rules": [],
+      "null_fd": 0,
+      "wall_s": 0.31
+    },
+    {
+      "task_id": "fin_sp500_volatility",
+      "title": "Real S&P 500 Next-Day Volatility |r_{t+1}| (ARCH/GARCH Clustering!)",
+      "metric": "rmse",
+      "h0_id": 0.77568,
+      "h0_ood": 0.64928,
+      "mlp_id": 0.86985,
+      "mlp_ood": 0.64501,
+      "san_id": 0.78985,
+      "san_ood": 0.69541,
+      "san_r2_id": 0.0494,
+      "san_r2_ood": 0.0436,
+      "target_chart": "raw",
+      "n_rules": 1,
+      "rules": [
+        "linear_vol_5d (+0.6263)"
+      ],
+      "null_fd": 0,
+      "wall_s": 0.84
+    },
+    {
+      "task_id": "traffic_uci_bike_hourly",
+      "title": "Real D.C. Hourly Bike Traffic (17,379 hrs; 2011 -> 2012 OOD)",
+      "metric": "rmse",
+      "h0_id": 103.35531,
+      "h0_ood": 193.29277,
+      "mlp_id": 51.44197,
+      "mlp_ood": 135.54709,
+      "san_id": 65.92628,
+      "san_ood": 149.26374,
+      "san_r2_id": 0.7573,
+      "san_r2_ood": 0.4895,
+      "target_chart": "raw",
+      "n_rules": 10,
+      "rules": [
+        "pair_prod_hr_rad_temp (+200.7507)",
+        "compose_prod(linear_0,pair_prod_hr_rad_4) (-26.6619)",
+        "sin_prod_hr_rad_temp (-71.5765)",
+        "compose_prod(linear_2,sin_prod_hr_rad_1) (+116.6047)",
+        "compose_square(compose_prod(linear_2,sin_prod_hr_rad_1)) (+145.3024)",
+        "pair_and_hr_workingday (-37.2093)",
+        "linear_mnth_rad (+9.2150)",
+        "cos_prod_temp_hum (+162.4293)",
+        "cos_hr (+17.5880)",
+        "cos_prod_hr_rad_hr (+19.9688)"
+      ],
+      "null_fd": 0,
+      "wall_s": 35.83
+    },
+    {
+      "task_id": "traffic_kn_weekday_split",
+      "title": "Real Bike Traffic Weekday vs. Weekend Regime Split (KN Reversible Planner)",
+      "metric": "auroc",
+      "kn_clusters": 2,
+      "ood_2012_weekday_auroc": 0.8493,
+      "ood_2012_weekend_auroc": 0.9564
+    },
+    {
+      "task_id": "climate_noaa_keeling_co2",
+      "title": "Real NOAA Mauna Loa CO2 Keeling Curve (1958-2013 -> 2014-2026 OOD!)",
+      "metric": "rmse",
+      "h0_id": 3.38803,
+      "h0_ood": 14.09424,
+      "mlp_id": 55.91,
+      "mlp_ood": 148.01326,
+      "san_id": 0.87216,
+      "san_ood": 2.05105,
+      "san_r2_id": 0.9987,
+      "san_r2_ood": 0.9548,
+      "target_chart": "raw",
+      "n_rules": 5,
+      "rules": [
+        "pair_prod_years_since_1958_season_rad (+0.0001)",
+        "square_years_since_1958 (+0.0119)",
+        "sin_season_rad (+2.5492)",
+        "cos_season_rad (-0.9720)",
+        "compose_square(sin_1) (-1.3811)"
+      ],
+      "null_fd": 0,
+      "wall_s": 2.69
+    },
+    {
+      "task_id": "earth_usgs_gutenberg_richter",
+      "title": "Real USGS Earthquakes Gutenberg-Richter (2293 quakes, M>=4.5 OOD!)",
+      "metric": "rmse",
+      "h0_id": 143.66619,
+      "h0_ood": 237.38752,
+      "mlp_id": 939.39168,
+      "mlp_ood": 124.32808,
+      "san_id": 55.98528,
+      "san_ood": 231.63388,
+      "san_r2_id": 0.9826,
+      "san_r2_ood": -3.6837,
+      "target_chart": "raw",
+      "n_rules": 1,
+      "rules": [
+        "compose_square(inv_pos_0) (+14850.4451)"
+      ],
+      "null_fd": 0,
+      "wall_s": 0.61
+    }
+  ]
+}
