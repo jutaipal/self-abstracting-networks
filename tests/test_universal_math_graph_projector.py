@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from san.hasa import (
+    SelfAbstractingFrameConsolidator,
     UniversalMathGraphProjector,
     heron_quadratic_fixed_point,
     project_graph_to_math,
@@ -206,3 +207,100 @@ def test_tier4_pure_noise_holdout_rejection():
     assert res.graph.stage_tier == "L4_tier4_noise_rejected"
     assert res.audit.termination_status == "tier4_noise_rejected"
     assert res.graph.smooth_residual_leaf is None
+
+
+def test_pole3_global_parity_switch_4way_cis_regulatory_logic():
+    """Pole-3 (`Π`) test: 4-way combinatorial XOR/parity switch where BOTH flat Crystal (`L0..L2b`)
+    AND smooth local Fluid (`L3a`) fail, yet `L2c_global_parity_switch` solves in `fan-in <= 2`
+    with exact unseen & far-OOD generalization!"""
+    rng = np.random.default_rng(2033)
+    X_tr = rng.uniform(-2.0, 2.0, size=(160, 5))
+    X_te = rng.uniform(-2.0, 2.0, size=(80, 5))
+    X_ood = rng.uniform(5.0, 15.0, size=(40, 5)) * rng.choice([-1.0, 1.0], size=(40, 5))
+
+    def parity4_fn(Z):
+        return 2.5 * np.sign(Z[:, 0]) * np.sign(Z[:, 1]) * np.sign(Z[:, 2]) * np.sign(Z[:, 3]) - 0.5
+
+    proj = UniversalMathGraphProjector(max_terms=5)
+    res = proj.project_math_to_graph(parity4_fn, X_tr, er_schedule=(0.50, 0.05))
+    assert res.graph.stage_tier == "L2c_global_parity_switch"
+    assert res.graph.max_graph_degree_ok()  # strictly fan-in <= 2 binary mul tree!
+    assert res.hop1_max_err <= 1e-6
+    assert res.hop2_idempotent_err <= 1e-6
+    assert "sgn(x0)" in res.math_expression and "sgn(x3)" in res.math_expression
+    # Exact unseen & far-OOD generalization (impossible for lookup table OR smooth RBF!)
+    assert float(np.max(np.abs(res.math_fn(X_te) - parity4_fn(X_te)))) <= 1e-6
+    assert float(np.max(np.abs(res.math_fn(X_ood) - parity4_fn(X_ood)))) <= 1e-6
+
+
+def test_fit_empirical_noisy_three_poles_and_pure_noise_rejection():
+    """Real noisy empirical data (`fit_empirical`): recovers exact Tier-1/2/3c/3b laws
+    under Gaussian observation noise via Holdout Two-Part MDL, and rejects pure Tier-4 noise!"""
+    rng = np.random.default_rng(2034)
+    X = rng.uniform(-2.0, 2.0, size=(200, 4))
+    eps = rng.normal(0.0, 0.15, size=(200,))
+    proj = UniversalMathGraphProjector(max_terms=5)
+
+    # 1. Noisy Tier-2 radial law (`1.5*x0 + sqrt(x1^2 + x2^2 + 1) + noise`)
+    y_rad = 1.5 * X[:, 0] + np.sqrt(X[:, 1] ** 2 + X[:, 2] ** 2 + 1.0) + eps
+    e_rad = proj.fit_empirical(X, y_rad)
+    assert e_rad.selected_tier == "L2b_implicit_fixed_point"
+    assert e_rad.holdout_r2 > 0.95
+    assert 0.08 <= e_rad.estimated_noise_es <= 0.30
+
+    # 2. Noisy Pole-3 4-way combinatorial switch (`2*sgn(x0)*sgn(x1)*sgn(x2)*sgn(x3) + noise`)
+    y_par = 2.0 * np.sign(X[:, 0]) * np.sign(X[:, 1]) * np.sign(X[:, 2]) * np.sign(X[:, 3]) + eps
+    e_par = proj.fit_empirical(X, y_par)
+    assert e_par.selected_tier == "L2c_global_parity_switch"
+    assert e_par.holdout_r2 > 0.95
+
+    # 3. Noisy Pole-2 Crystal + genuine non-additive 3D off-center smooth binding pocket
+    y_sm = (
+        2.0 * X[:, 0]
+        + 3.0 * np.exp(-0.6 * ((X[:, 0] - 0.7) ** 2 + (X[:, 1] + 0.6) ** 2 + (X[:, 2] - 0.5) ** 2))
+        + eps
+    )
+    e_sm = proj.fit_empirical(X, y_sm)
+    assert e_sm.selected_tier == "L3a_orthogonal_smooth_residual"
+    assert e_sm.holdout_r2 > 0.98
+
+    # 4. Pure Gaussian Tier-4 noise -> REJECTED cleanly on holdout MDL!
+    y_null = rng.normal(0.0, 1.0, size=(200,))
+    e_null = proj.fit_empirical(X, y_null)
+    assert e_null.selected_tier == "L4_tier4_noise_rejected"
+    assert e_null.audit.termination_status == "tier4_noise_rejected"
+
+
+def test_project_portfolio_directly_feeds_frame_consolidator():
+    """End-to-end integration: `UniversalMathGraphProjector.project_portfolio` feeds
+    multiple mechanisms directly into `SelfAbstractingFrameConsolidator`!"""
+    rng = np.random.default_rng(2035)
+    X = rng.uniform(-2.0, 2.0, size=(120, 4))
+    proj = UniversalMathGraphProjector(max_terms=5)
+
+    p_crys, _ = proj.project_portfolio(lambda Z: (1.0 / 9.0) * Z[:, 0] + 2.0 * Z[:, 1], X, "m_crystal", er_target=0.05)
+    p_fluid, _ = proj.project_portfolio(
+        lambda Z: 2.0 * Z[:, 0] + 1.4 * np.exp(-0.35 * (Z[:, 0] ** 2 + Z[:, 1] ** 2 + Z[:, 2] ** 2)) * np.cos(Z[:, 1] - Z[:, 2]),
+        X,
+        "m_fluid",
+        er_target=0.50,
+    )
+    p_pi, _ = proj.project_portfolio(
+        lambda Z: 2.0 * np.sign(Z[:, 0]) * np.sign(Z[:, 1]) * np.sign(Z[:, 2]) * np.sign(Z[:, 3]),
+        X,
+        "m_parity_pi",
+        er_target=0.05,
+    )
+
+    # Crystal + Fluid alone -> 2 frames (bipartite: `discrete_exact=True` vs `False`)!
+    cons = SelfAbstractingFrameConsolidator()
+    rep2 = cons.consolidate([p_crys, p_fluid], er_max=0.50)
+    assert rep2.n_frames_required == 2
+    assert rep2.odd_cycle_certificate is None
+
+    # Adding Pole-3 (`m_parity_pi`: `global_parity_pi=True, smooth_local=False`) alongside
+    # Crystal (`discrete_exact=True, global_parity_pi=False`) + Fluid (`discrete_exact=False, smooth_local=True`)
+    # forms a REAL 3-mechanism conflict triangle -> consolidator certifies 3 frames!
+    rep3 = cons.consolidate([p_crys, p_fluid, p_pi], er_max=0.50)
+    assert rep3.n_frames_required == 3
+    assert rep3.odd_cycle_certificate is not None and len(rep3.odd_cycle_certificate) == 3

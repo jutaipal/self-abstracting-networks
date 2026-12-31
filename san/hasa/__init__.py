@@ -109,6 +109,7 @@ from .kantorovich_novozhilov import (
     novozhilov_feedback_cost_partition,
 )
 from .math_graph_projector import (
+    EmpiricalProjectionResult,
     FiniteMathGraph,
     FiniteRational,
     GraphOpNode,
@@ -310,6 +311,7 @@ __all__ = [
     "TopologyDirectedFeatures",
     "TwoPartMDLReport",
     "UniversalMathGraphProjector",
+    "EmpiricalProjectionResult",
     "analyze_two_part_graph_mdl",
     "build_cross_modal_pillar",
     "build_topological_peeler_pillar",

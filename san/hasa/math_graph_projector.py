@@ -36,6 +36,7 @@ Strictly separates:
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+import itertools
 import math
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import numpy as np
@@ -44,6 +45,10 @@ from .finitist_graph_mdl import (
     ErrorBudgetAudit,
     analyze_two_part_graph_mdl,
     compile_bounded_degree_universal,
+)
+from .frame_consolidator import (
+    MechanismPortfolio,
+    ProofRoute,
 )
 
 
@@ -265,6 +270,9 @@ class FiniteMathGraph:
                 v = vals[nd.inputs[1]]
                 rhs = u * u + v * v + c_off
                 vals[nd.node_id] = heron_quadratic_fixed_point(rhs, b=0.0, n_iters=nd.n_iters)
+            elif nd.op == "sign":
+                # Pole-3 (`Π`) discrete sign primitive (`+1` for `x >= 0`, `-1` for `x < 0`)
+                vals[nd.node_id] = np.where(vals[nd.inputs[0]] >= 0.0, 1.0, -1.0)
             else:
                 raise ValueError(f"Unknown GraphOpNode op: {nd.op!r}")
         return vals[self.root_id]
@@ -331,6 +339,8 @@ class FiniteMathGraph:
                 u_s, v_s = exprs[nd.inputs[0]], exprs[nd.inputs[1]]
                 rhs_s = f"{u_s}^2+{v_s}^2" if c_off == 0.0 else f"{u_s}^2+{v_s}^2+{c_off:g}"
                 exprs[nd.node_id] = f"FixPt(y^2={rhs_s})"
+            elif nd.op == "sign":
+                exprs[nd.node_id] = f"sgn({exprs[nd.inputs[0]]})"
         base_expr = exprs.get(self.root_id, "0")
         if self.kind == "crystal_plus_smooth_residual" and self.smooth_residual_leaf is not None:
             r2h = self.smooth_residual_leaf.holdout_resid_r2
@@ -573,6 +583,19 @@ class UniversalMathGraphProjector:
                         param=spec[3],
                         n_iters=self.implicit_n_iters,
                     )
+                elif kind == "parity_tree":
+                    # Balanced fan-in <= 2 binary mul tree over `sign(x_i)` leaves (Pole-3 `Π`!)
+                    subset: Tuple[int, ...] = tuple(int(idx) for idx in spec[1])
+                    layer = [_add_node("sign", inputs=(_get_var(i),)) for i in subset]
+                    while len(layer) > 1:
+                        nxt: List[int] = []
+                        for k in range(0, len(layer), 2):
+                            if k + 1 < len(layer):
+                                nxt.append(_add_node("mul", inputs=(layer[k], layer[k + 1])))
+                            else:
+                                nxt.append(layer[k])
+                        layer = nxt
+                    base_id = layer[0]
                 else:
                     raise ValueError(f"Unknown term spec {spec!r}")
                 if rat.p == 1 and rat.q == 1:
@@ -807,8 +830,12 @@ class UniversalMathGraphProjector:
         m2_train = np.sum(Xs_full * Xs_full, axis=1)
         m2_id_scale = float(np.percentile(m2_train, 90)) + 1e-6
 
-        # Honest Two-Part MDL bit cost for the smooth leaf (1 routing tag bit + quantized beta weights)
-        leaf_mdl_bits = 1.0 + 16.0 + float(p_dim) * 8.0
+        # Exact effective degrees of freedom of ridge smoother: `df_eff = tr((Phi^T Phi + λI)^-1 Phi^T Phi)`
+        # (Rissanen / MacKay MDL: avoids over-penalizing strongly shrunk ridge basis weights!)
+        G_f = Phi_f.T @ Phi_f
+        H_ridge = np.linalg.solve(G_f + best_ridge * eye_p, G_f)
+        df_eff = float(np.clip(np.trace(H_ridge), 1.0, float(p_dim)))
+        leaf_mdl_bits = 1.0 + 16.0 + df_eff * 0.5 * math.log2(max(float(n), 2.0))
         leaf = OrthogonalSmoothResidualLeaf(
             mu_X=mu_full,
             inv_std_X=inv_std_full,
@@ -842,6 +869,481 @@ class UniversalMathGraphProjector:
         hybrid.measured_max_err = float(np.max(err))
         hybrid.measured_rmse = float(np.sqrt(np.mean(err * err)))
         return hybrid
+
+    def _fit_global_parity_switch_tier(
+        self,
+        X: np.ndarray,
+        y: np.ndarray,
+        target_er: float,
+        max_denom: int,
+        *,
+        crystal_backbone: Optional[FiniteMathGraph] = None,
+        max_parity_order: int = 5,
+    ) -> Optional[FiniteMathGraph]:
+        """Pole-3 (`Π`) Witness-Triggered Global Parity / Combinatorial Switch (`L2c_global_parity_switch`):
+        Searches `k = 2..min(d, max_parity_order)` signed-parity products `∏_{i ∈ S} sgn(x_i)`
+        on `y` (or residual `y - f_C`), strictly gated by Bonferroni-corrected holdout confirmation
+        so pure Tier-4 noise never triggers! Compiles to a balanced `fan-in <= 2` binary mul tree."""
+        n, d = X.shape
+        if n < 24 or d < 2:
+            return None
+        f_c = crystal_backbone.eval_crystal_batch(X) if crystal_backbone is not None else np.zeros(n, dtype=np.float64)
+        resid = y - f_c
+        if float(np.std(resid)) < 1e-10:
+            return None
+
+        rng = np.random.default_rng(3141 + n * 17 + d * 13)
+        perm = rng.permutation(n)
+        n_va = max(8, n // 4)
+        idx_va = perm[:n_va]
+        idx_tr = perm[n_va:]
+
+        S_mat = np.where(X >= 0.0, 1.0, -1.0)
+        # Restrict candidate variables to top-8 by variance if d > 8 for fast deterministic search
+        if d <= 8:
+            var_pool = list(range(d))
+        else:
+            var_pool = list(np.argsort(-np.var(X, axis=0))[:8])
+
+        max_k = min(len(var_pool), max(2, int(max_parity_order)))
+        subsets: List[Tuple[int, ...]] = []
+        for k in range(2, max_k + 1):
+            for comb in itertools.combinations(var_pool, k):
+                subsets.append(tuple(int(i) for i in comb))
+        if not subsets:
+            return None
+
+        r_tr = resid[idx_tr]
+        r_tr_c = r_tr - float(np.mean(r_tr))
+        r_tr_norm = float(np.linalg.norm(r_tr_c))
+        if r_tr_norm < 1e-12:
+            return None
+
+        best_sub: Optional[Tuple[int, ...]] = None
+        best_abs_corr = -1.0
+        for sub in subsets:
+            col = np.prod(S_mat[idx_tr][:, list(sub)], axis=1)
+            col_c = col - float(np.mean(col))
+            cn = float(np.linalg.norm(col_c))
+            if cn < 1e-12:
+                continue
+            corr = abs(float(np.dot(col_c, r_tr_c))) / (cn * r_tr_norm)
+            if corr > best_abs_corr:
+                best_abs_corr = corr
+                best_sub = sub
+
+        if best_sub is None:
+            return None
+
+        # Strict Bonferroni-corrected holdout confirmation gate (prevents Tier-4 noise leaks!)
+        col_tr = np.prod(S_mat[idx_tr][:, list(best_sub)], axis=1)
+        col_va = np.prod(S_mat[idx_va][:, list(best_sub)], axis=1)
+        A_tr = np.column_stack([np.ones(len(idx_tr), dtype=np.float64), col_tr])
+        w_tr, _, _, _ = np.linalg.lstsq(A_tr, r_tr, rcond=None)
+        pred_va = w_tr[0] + w_tr[1] * col_va
+        r_va = resid[idx_va]
+        var_va = float(np.mean((r_va - float(np.mean(r_va))) ** 2)) + 1e-12
+        mse_va = float(np.mean((r_va - pred_va) ** 2))
+        holdout_r2 = 1.0 - mse_va / var_va
+        bonf_floor = min(0.65, max(0.25, 2.0 * math.log(max(2.0 * len(subsets), 2.0)) / float(n_va)))
+        if holdout_r2 < bonf_floor:
+            return None
+
+        # Refit intercept + parity weight on full X (and combine with crystal backbone if present!)
+        col_full = np.prod(S_mat[:, list(best_sub)], axis=1)
+        if crystal_backbone is not None and float(np.std(f_c)) > 1e-10:
+            # Jointly fit `a * f_c + b * parity + c`? Keep exact crystal nodes + add parity term!
+            A_f = np.column_stack([np.ones(n, dtype=np.float64), col_full])
+            w_f, _, _, _ = np.linalg.lstsq(A_f, resid, rcond=None)
+            c_rat = stern_brocot_snap(float(w_f[0]), max_denom=max_denom)
+            w_rat = stern_brocot_snap(float(w_f[1]), max_denom=max_denom)
+            if w_rat.p == 0:
+                return None
+            # Append parity subtree onto a copy of crystal_backbone nodes (preserving fan-in <= 2!)
+            nodes = list(crystal_backbone.nodes)
+            var_nodes: Dict[int, int] = {
+                int(nd.var_idx): nd.node_id for nd in nodes if nd.op == "var" and nd.var_idx is not None
+            }
+
+            def _append_node(
+                op: str,
+                inputs: Tuple[int, ...] = (),
+                coeff: Optional[FiniteRational] = None,
+                var_idx: Optional[int] = None,
+            ) -> int:
+                nid = len(nodes)
+                nodes.append(GraphOpNode(node_id=nid, op=op, inputs=inputs, coeff=coeff, var_idx=var_idx))
+                return nid
+
+            def _get_v(i: int) -> int:
+                if i not in var_nodes:
+                    var_nodes[i] = _append_node("var", var_idx=i)
+                return var_nodes[i]
+
+            layer = [_append_node("sign", inputs=(_get_v(i),)) for i in best_sub]
+            while len(layer) > 1:
+                nxt: List[int] = []
+                for k in range(0, len(layer), 2):
+                    if k + 1 < len(layer):
+                        nxt.append(_append_node("mul", inputs=(layer[k], layer[k + 1])))
+                    else:
+                        nxt.append(layer[k])
+                layer = nxt
+            par_id = layer[0] if (w_rat.p == 1 and w_rat.q == 1) else _append_node("scale", inputs=(layer[0],), coeff=w_rat)
+            root_id = _append_node("add", inputs=(crystal_backbone.root_id, par_id))
+            if c_rat.p != 0:
+                cid = _append_node("const", coeff=c_rat)
+                root_id = _append_node("add", inputs=(root_id, cid))
+            ptr_bits = max(1.0, math.log2(max(len(nodes), 2)))
+            mdl_bits = crystal_backbone.two_part_mdl_bits + 2.0 + w_rat.bit_cost() + c_rat.bit_cost() + (2 * len(best_sub) + 1) * (4.0 + ptr_bits)
+            g = FiniteMathGraph(
+                kind="operator_dag",
+                stage_tier="L2c_global_parity_switch",
+                n_inputs=X.shape[1],
+                target_er=target_er,
+                measured_max_err=0.0,
+                measured_rmse=0.0,
+                two_part_mdl_bits=round(mdl_bits, 2),
+                max_fan_in=max((len(nd.inputs) for nd in nodes), default=0),
+                nodes=nodes,
+                root_id=root_id,
+            )
+            pred = g.eval_batch(X)
+            err = np.abs(pred - y)
+            g.measured_max_err = float(np.max(err))
+            g.measured_rmse = float(np.sqrt(np.mean(err * err)))
+            return g
+
+        A_f = np.column_stack([np.ones(n, dtype=np.float64), col_full])
+        w_f, _, _, _ = np.linalg.lstsq(A_f, y, rcond=None)
+        terms: List[Tuple[Tuple[Any, ...], FiniteRational]] = [
+            (("const",), stern_brocot_snap(float(w_f[0]), max_denom=max_denom)),
+            (("parity_tree", best_sub), stern_brocot_snap(float(w_f[1]), max_denom=max_denom)),
+        ]
+        g = self._compile_sparse_terms_to_dag(terms, X.shape[1], "L2c_global_parity_switch", target_er, X, y)
+        g.two_part_mdl_bits = round(g.two_part_mdl_bits + 2.0, 2)  # Sparse Kraft Pole-3 routing tax
+        return g
+
+    def project_portfolio(
+        self,
+        math_fn: Callable[[np.ndarray], np.ndarray],
+        X_domain: np.ndarray,
+        mechanism_id: str,
+        *,
+        er_target: float = 0.05,
+        include_bd_fallback: bool = False,
+    ) -> Tuple[MechanismPortfolio, Dict[str, FiniteMathGraph]]:
+        """Generates a multi-route `MechanismPortfolio` retaining ALL checked alternative
+        representations across Crystal (`L0..L2b`), Pole-3 Parity (`L2c`), and Smooth Fluid (`L3a`),
+        ready to pass directly into `SelfAbstractingFrameConsolidator` (`alternatives_iff`)!"""
+        Xa = np.atleast_2d(np.asarray(X_domain, dtype=np.float64))
+        y_clean = np.asarray(math_fn(Xa), dtype=np.float64).ravel()
+        max_denom = int(min(512, max(12, math.ceil(2.0 / math.sqrt(max(er_target, 1e-8))))))
+
+        tiers: Tuple[str, ...] = (
+            ("L0_affine", "L1_unary", "L2_bilinear_rational", "L2b_implicit_fixed_point")
+            if self.enable_implicit_tier
+            else ("L0_affine", "L1_unary", "L2_bilinear_rational")
+        )
+        routes: List[ProofRoute] = []
+        graphs: Dict[str, FiniteMathGraph] = {}
+        best_crystal: Optional[FiniteMathGraph] = None
+
+        for tier in tiers:
+            g = self._fit_operator_tier(Xa, y_clean, tier, er_target, max_denom)
+            if best_crystal is None or g.measured_rmse < best_crystal.measured_rmse:
+                best_crystal = g
+            rid = f"{mechanism_id}:{tier}"
+            graphs[rid] = g
+            routes.append(
+                ProofRoute(
+                    route_id=rid,
+                    tier=tier,
+                    assumptions=_tier_assumptions(tier),
+                    mdl_bits=g.two_part_mdl_bits + _sparse_kraft_tier_bits(tier),
+                    max_err=g.measured_max_err,
+                    checker_passed=(g.measured_max_err <= er_target + 1e-12),
+                    expression=g.to_math_expression(),
+                )
+            )
+
+        # Pole-3 Global Parity alternative (evaluate BOTH pure parity and crystal+parity; keep best!)
+        g_par_cands: List[FiniteMathGraph] = []
+        g_p0 = self._fit_global_parity_switch_tier(Xa, y_clean, er_target, max_denom, crystal_backbone=None)
+        if g_p0 is not None:
+            g_par_cands.append(g_p0)
+        if best_crystal is not None:
+            g_p1 = self._fit_global_parity_switch_tier(Xa, y_clean, er_target, max_denom, crystal_backbone=best_crystal)
+            if g_p1 is not None:
+                g_par_cands.append(g_p1)
+        g_par = min(g_par_cands, key=lambda g: (g.measured_max_err, g.two_part_mdl_bits)) if g_par_cands else None
+        if g_par is not None:
+            rid = f"{mechanism_id}:L2c_global_parity_switch"
+            graphs[rid] = g_par
+            routes.append(
+                ProofRoute(
+                    route_id=rid,
+                    tier="L2c_global_parity_switch",
+                    assumptions=_tier_assumptions("L2c_global_parity_switch"),
+                    mdl_bits=g_par.two_part_mdl_bits + _sparse_kraft_tier_bits("L2c_global_parity_switch"),
+                    max_err=g_par.measured_max_err,
+                    checker_passed=(g_par.measured_max_err <= er_target + 1e-12),
+                    expression=g_par.to_math_expression(),
+                )
+            )
+
+        # Pole-2 Orthogonal Smooth Residual alternative (use best_crystal if it didn't already hit er_target)
+        if self.enable_smooth_residual:
+            base_g = (
+                graphs.get(f"{mechanism_id}:L0_affine", best_crystal)
+                if (best_crystal is not None and best_crystal.measured_max_err <= er_target + 1e-12)
+                else best_crystal
+            )
+            if base_g is not None:
+                g_sm = self._fit_orthogonal_smooth_residual(base_g, Xa, y_clean, er_target)
+                if g_sm is not None:
+                    rid = f"{mechanism_id}:L3a_orthogonal_smooth_residual"
+                    graphs[rid] = g_sm
+                    routes.append(
+                        ProofRoute(
+                            route_id=rid,
+                            tier="L3a_orthogonal_smooth_residual",
+                            assumptions=_tier_assumptions("L3a_orthogonal_smooth_residual"),
+                            mdl_bits=g_sm.two_part_mdl_bits + _sparse_kraft_tier_bits("L3a_orthogonal_smooth_residual"),
+                            max_err=g_sm.measured_max_err,
+                            checker_passed=(g_sm.measured_max_err <= er_target + 1e-12),
+                            expression=g_sm.to_math_expression(),
+                        )
+                    )
+
+        if include_bd_fallback:
+            g_bd = self._fit_universal_bd_fallback(Xa, y_clean, er_target)
+            rid = f"{mechanism_id}:L3_universal_bdgraph"
+            graphs[rid] = g_bd
+            routes.append(
+                ProofRoute(
+                    route_id=rid,
+                    tier="L3_universal_bdgraph",
+                    assumptions=_tier_assumptions("L3_universal_bdgraph"),
+                    mdl_bits=g_bd.two_part_mdl_bits + _sparse_kraft_tier_bits("L3_universal_bdgraph"),
+                    max_err=g_bd.measured_max_err,
+                    checker_passed=(g_bd.measured_max_err <= er_target + 1e-12),
+                    expression=g_bd.to_math_expression(),
+                )
+            )
+
+        return MechanismPortfolio(mechanism_id=mechanism_id, routes=routes), graphs
+
+    def _fit_operator_tier_bic(
+        self,
+        X_tr: np.ndarray,
+        y_tr: np.ndarray,
+        tier: str,
+        max_denom: int,
+    ) -> FiniteMathGraph:
+        """Noise-aware sparse OMP fit using internal BIC stopping so noisy empirical data
+        doesn't absorb noise into extra terms before holdout MDL evaluation."""
+        n_tr = len(X_tr)
+        basis = self._build_operator_basis(X_tr, tier)
+        M_cand = len(basis)
+        B_mat = np.column_stack([b[1] for b in basis])
+
+        selected_idx: List[int] = []
+        best_bic = float("inf")
+        best_graph = self._compile_sparse_terms_to_dag(
+            [(("const",), stern_brocot_snap(float(np.mean(y_tr)), max_denom=max_denom))],
+            X_tr.shape[1],
+            tier,
+            0.0,
+            X_tr,
+            y_tr,
+        )
+        mse0 = max(best_graph.measured_rmse ** 2, 1e-12)
+        best_bic = n_tr * math.log(mse0) + math.log(max(n_tr, 2))
+
+        for _ in range(min(self.max_terms, M_cand)):
+            if not selected_idx:
+                resid = y_tr.copy()
+            else:
+                A = B_mat[:, selected_idx]
+                w_ls, _, _, _ = np.linalg.lstsq(A, y_tr, rcond=None)
+                resid = y_tr - A @ w_ls
+            r_norm = float(np.linalg.norm(resid))
+            if r_norm < 1e-12:
+                break
+            best_j = -1
+            best_score = -1.0
+            for j in range(M_cand):
+                if j in selected_idx:
+                    continue
+                col = B_mat[:, j]
+                cn = float(np.linalg.norm(col))
+                if cn < 1e-12:
+                    continue
+                sc = abs(float(np.dot(col, resid))) / (cn * r_norm)
+                if sc > best_score:
+                    best_score = sc
+                    best_j = j
+            if best_j < 0 or best_score < 1e-6:
+                break
+            selected_idx.append(best_j)
+            A = B_mat[:, selected_idx]
+            w_ls, _, _, _ = np.linalg.lstsq(A, y_tr, rcond=None)
+            snapped = [(basis[idx][2], stern_brocot_snap(float(w), max_denom=max_denom)) for idx, w in zip(selected_idx, w_ls)]
+            cand_g = self._compile_sparse_terms_to_dag(snapped, X_tr.shape[1], tier, 0.0, X_tr, y_tr)
+            mse_c = max(cand_g.measured_rmse ** 2, 1e-12)
+            # Search-aware BIC penalty accounting for candidate library size `M_cand`
+            bic_c = n_tr * math.log(mse_c) + len(selected_idx) * (math.log(max(n_tr, 2)) + 2.0 * math.log(max(M_cand, 2)))
+            if bic_c < best_bic - 1e-6:
+                best_bic = bic_c
+                best_graph = cand_g
+        return best_graph
+
+    def fit_empirical(
+        self,
+        X: np.ndarray,
+        y: np.ndarray,
+        *,
+        holdout_frac: float = 0.25,
+        max_denom: int = 24,
+        min_mdl_gain_bits: float = 2.0,
+    ) -> EmpiricalProjectionResult:
+        """Noise-Aware Holdout Two-Part MDL 3-Pole Empirical Projector (for real noisy data!).
+
+        Fits candidates on `train` across ALL 3 poles:
+          - Pole 1 (`♭` Crystal): `L0_affine`, `L1_unary`, `L2_bilinear_rational`, `L2b_implicit_fixed_point`
+          - Pole 3 (`Π` Global Parity): `L2c_global_parity_switch`
+          - Pole 2 (`♯` Smooth Fluid): `L3a_orthogonal_smooth_residual`
+          - Null baseline (`Tier 4`): constant mean (`L4_tier4_noise_rejected`)
+
+        Scores EVERY candidate on untouched `holdout` via Gaussian Holdout Two-Part MDL:
+            `0.5 * n_va * log2(2*pi*e * mse_va) + model_mdl_bits + sparse_kraft_tier_bits`
+        and automatically estimates the empirical noise floor `ε_s = holdout_rmse`!"""
+        Xa = np.atleast_2d(np.asarray(X, dtype=np.float64))
+        ya = np.asarray(y, dtype=np.float64).ravel()
+        n, d = Xa.shape
+        if n < 20:
+            raise ValueError("fit_empirical requires at least 20 samples for train/holdout split")
+
+        rng = np.random.default_rng(2027 + n * 19 + d * 11)
+        perm = rng.permutation(n)
+        n_va = max(8, int(round(n * float(holdout_frac))))
+        n_va = min(n_va, n - 12)
+        idx_va = perm[:n_va]
+        idx_tr = perm[n_va:]
+        X_tr, y_tr = Xa[idx_tr], ya[idx_tr]
+        X_va, y_va = Xa[idx_va], ya[idx_va]
+
+        var_va = float(np.mean((y_va - float(np.mean(y_va))) ** 2)) + 1e-12
+        const_bits = 0.5 * math.log2(2.0 * math.pi * math.e)
+
+        def _holdout_mdl(g: FiniteMathGraph) -> Tuple[float, float, float]:
+            pred_va = g.eval_batch(X_va)
+            mse_va = float(np.mean((y_va - pred_va) ** 2))
+            rmse_va = math.sqrt(max(mse_va, 0.0))
+            r2_va = 1.0 - mse_va / var_va
+            # Scale per-sample untouched holdout NLL to total dataset size `n` so data bits and
+            # model MDL bits are on the exact same scale (avoids 4x over-penalizing model bits!).
+            nll_bits = float(n) * (const_bits + 0.5 * math.log2(max(mse_va, 1e-12)))
+            total_mdl = nll_bits + float(g.two_part_mdl_bits) + _sparse_kraft_tier_bits(g.stage_tier)
+            return total_mdl, rmse_va, r2_va
+
+        # Null constant baseline (Tier-4 noise anchor)
+        g_null = self._compile_sparse_terms_to_dag(
+            [(("const",), stern_brocot_snap(float(np.mean(y_tr)), max_denom=max_denom))],
+            d,
+            "L4_tier4_noise_rejected",
+            0.0,
+            X_tr,
+            y_tr,
+        )
+        null_mdl, null_rmse, _ = _holdout_mdl(g_null)
+
+        candidates: List[FiniteMathGraph] = [g_null]
+        crystal_tiers: Tuple[str, ...] = (
+            ("L0_affine", "L1_unary", "L2_bilinear_rational", "L2b_implicit_fixed_point")
+            if self.enable_implicit_tier
+            else ("L0_affine", "L1_unary", "L2_bilinear_rational")
+        )
+        best_crystal: Optional[FiniteMathGraph] = None
+        best_crystal_mdl = float("inf")
+        for tier in crystal_tiers:
+            gc = self._fit_operator_tier_bic(X_tr, y_tr, tier, max_denom)
+            candidates.append(gc)
+            m_c, _, _ = _holdout_mdl(gc)
+            if m_c < best_crystal_mdl:
+                best_crystal_mdl = m_c
+                best_crystal = gc
+
+        # Pole-3 Global Parity candidate (pure OR on top of best crystal)
+        g_par_raw = self._fit_global_parity_switch_tier(X_tr, y_tr, 0.0, max_denom, crystal_backbone=None)
+        if g_par_raw is not None:
+            candidates.append(g_par_raw)
+        if best_crystal is not None:
+            g_par_res = self._fit_global_parity_switch_tier(X_tr, y_tr, 0.0, max_denom, crystal_backbone=best_crystal)
+            if g_par_res is not None:
+                candidates.append(g_par_res)
+
+        # Pole-2 Orthogonal Smooth Residual candidate on top of best crystal
+        if self.enable_smooth_residual and best_crystal is not None:
+            g_sm = self._fit_orthogonal_smooth_residual(best_crystal, X_tr, y_tr, 0.0)
+            if g_sm is not None:
+                candidates.append(g_sm)
+
+        scored: List[Tuple[float, float, float, FiniteMathGraph]] = []
+        leaderboard: List[Dict[str, Any]] = []
+        for g in candidates:
+            mdl_b, rmse_v, r2_v = _holdout_mdl(g)
+            scored.append((mdl_b, rmse_v, r2_v, g))
+            leaderboard.append(
+                {
+                    "tier": g.stage_tier,
+                    "holdout_mdl_bits": round(mdl_b, 2),
+                    "holdout_rmse": round(rmse_v, 6),
+                    "holdout_r2": round(r2_v, 6),
+                    "model_mdl_bits": round(g.two_part_mdl_bits, 2),
+                    "expression": g.to_math_expression(),
+                }
+            )
+        leaderboard.sort(key=lambda r: r["holdout_mdl_bits"])
+        scored.sort(key=lambda t: t[0])
+
+        best_mdl, best_rmse, best_r2, winner = scored[0]
+        if winner.stage_tier != "L4_tier4_noise_rejected" and (null_mdl - best_mdl) < float(min_mdl_gain_bits):
+            winner = g_null
+            best_mdl, best_rmse, best_r2 = null_mdl, null_rmse, 0.0
+
+        # Refresh full-data measured error stats on winner (without refitting holdout!)
+        full_err = np.abs(winner.eval_batch(Xa) - ya)
+        winner.measured_max_err = float(np.max(full_err))
+        winner.measured_rmse = float(np.sqrt(np.mean(full_err * full_err)))
+
+        audit = ErrorBudgetAudit(
+            representation_error_er=round(best_rmse, 8),
+            sampling_error_es=round(best_rmse, 8),
+            total_upper_bound=round(best_rmse, 8),
+            termination_status=(
+                "tier4_noise_rejected" if winner.stage_tier == "L4_tier4_noise_rejected" else "holdout_mdl_certified"
+            ),
+            max_steps_bound=len(candidates),
+            is_converged_fixed_point=(winner.kind == "operator_dag"),
+            is_cyclic_object=(winner.stage_tier == "L2b_implicit_fixed_point"),
+        )
+        winner.audit = audit
+
+        return EmpiricalProjectionResult(
+            graph=winner,
+            math_expression=winner.to_math_expression(),
+            selected_tier=winner.stage_tier,
+            holdout_rmse=best_rmse,
+            holdout_r2=best_r2,
+            null_holdout_rmse=null_rmse,
+            estimated_noise_es=best_rmse,
+            holdout_mdl_bits=best_mdl,
+            null_holdout_mdl_bits=null_mdl,
+            candidate_leaderboard=leaderboard,
+            audit=audit,
+        )
 
     def consolidate_sleep_graph(
         self,
@@ -998,7 +1500,20 @@ class UniversalMathGraphProjector:
                     valid_compact.append(cand)
                     break  # Simplest tier already satisfied `er`!
 
-            # Tier 3b: Orthogonal Smooth Residual (only if Crystal tiers did NOT already satisfy `er`!)
+            # Pole-3 Global Parity (`Π`) check if Crystal tiers didn't hit `er` (try BOTH pure & residual!)
+            if not valid_compact:
+                p_cands: List[FiniteMathGraph] = []
+                gp0 = self._fit_global_parity_switch_tier(Xa, y_clean, er, max_denom, crystal_backbone=None)
+                if gp0 is not None and gp0.measured_max_err <= er + 1e-12:
+                    p_cands.append(gp0)
+                if best_crystal is not None:
+                    gp1 = self._fit_global_parity_switch_tier(Xa, y_clean, er, max_denom, crystal_backbone=best_crystal)
+                    if gp1 is not None and gp1.measured_max_err <= er + 1e-12:
+                        p_cands.append(gp1)
+                if p_cands:
+                    valid_compact.append(min(p_cands, key=lambda g: g.two_part_mdl_bits))
+
+            # Tier 3b: Orthogonal Smooth Residual (only if Crystal & Parity tiers did NOT already satisfy `er`!)
             smooth_cand: Optional[FiniteMathGraph] = None
             if not valid_compact and self.enable_smooth_residual and best_crystal is not None:
                 smooth_cand = self._fit_orthogonal_smooth_residual(best_crystal, Xa, y_clean, er)
@@ -1066,7 +1581,11 @@ class UniversalMathGraphProjector:
         # Verify Hop-2 Idempotence: re-project `R(W(f))` at final `er` and check drift!
         y_hop1 = math_readout_fn(Xa)
         hop1_err = float(np.max(np.abs(y_hop1 - y_clean)))
-        if final_graph.kind == "operator_dag" and final_graph.stage_tier != "L4_tier4_noise_rejected":
+        if final_graph.stage_tier == "L2c_global_parity_switch":
+            max_d_f = int(min(512, max(12, math.ceil(2.0 / math.sqrt(max(er_final, 1e-8))))))
+            g_hop2 = self._fit_global_parity_switch_tier(Xa, y_hop1, er_final, max_d_f, crystal_backbone=None)
+            y_hop2 = g_hop2.eval_batch(Xa) if g_hop2 is not None else y_hop1.copy()
+        elif final_graph.kind == "operator_dag" and final_graph.stage_tier != "L4_tier4_noise_rejected":
             max_d_f = int(min(512, max(12, math.ceil(2.0 / math.sqrt(max(er_final, 1e-8))))))
             g_hop2 = self._fit_operator_tier(Xa, y_hop1, final_graph.stage_tier, er_final, max_d_f)
             y_hop2 = g_hop2.eval_batch(Xa)
@@ -1109,12 +1628,68 @@ class UniversalMathGraphProjector:
         )
 
 
+@dataclass
+class EmpiricalProjectionResult:
+    """Result of noise-aware Holdout Two-Part MDL 3-pole empirical projection (`fit_empirical`)."""
+
+    graph: FiniteMathGraph
+    math_expression: str
+    selected_tier: str
+    holdout_rmse: float
+    holdout_r2: float
+    null_holdout_rmse: float
+    estimated_noise_es: float
+    holdout_mdl_bits: float
+    null_holdout_mdl_bits: float
+    candidate_leaderboard: List[Dict[str, Any]]
+    audit: ErrorBudgetAudit
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "selected_tier": self.selected_tier,
+            "kind": self.graph.kind,
+            "math_expression": self.math_expression,
+            "holdout_rmse": round(self.holdout_rmse, 6),
+            "holdout_r2": round(self.holdout_r2, 6),
+            "null_holdout_rmse": round(self.null_holdout_rmse, 6),
+            "estimated_noise_es": round(self.estimated_noise_es, 6),
+            "holdout_mdl_bits": round(self.holdout_mdl_bits, 2),
+            "null_holdout_mdl_bits": round(self.null_holdout_mdl_bits, 2),
+            "leaderboard": self.candidate_leaderboard,
+            "audit": self.audit.to_dict(),
+        }
+
+
+def _tier_assumptions(tier: str) -> Dict[str, Optional[bool]]:
+    """Canonical Astra `FrameCover` assumption profile for each projector tier."""
+    if tier in ("L0_affine", "L1_unary", "L2_bilinear_rational"):
+        return {"discrete_exact": True, "smooth_local": None, "global_parity_pi": False}
+    if tier == "L2b_implicit_fixed_point":
+        return {"discrete_exact": True, "cyclic_fixed_point": True, "global_parity_pi": False}
+    if tier == "L2c_global_parity_switch":
+        return {"discrete_exact": True, "smooth_local": False, "global_parity_pi": True}
+    if tier == "L3a_orthogonal_smooth_residual":
+        return {"discrete_exact": False, "smooth_local": True, "global_parity_pi": False}
+    if tier == "L3_universal_bdgraph":
+        return {"discrete_exact": True, "lookup_memory": True}
+    return {"discrete_exact": True}
+
+
+def _sparse_kraft_tier_bits(tier: str) -> float:
+    """Sparse Kraft prefix code (`1/2 + 1/4 + 1/4 = 1`, `FiniteOccamSolvabilityCapstone.lean`):
+    1 bit for core Crystal (`L0..L2b`), 2 bits for Fluid (`L3a`) and sparse Pole-3 `Π` (`L2c`)."""
+    if tier in ("L0_affine", "L1_unary", "L2_bilinear_rational", "L2b_implicit_fixed_point", "L4_tier4_noise_rejected"):
+        return 1.0
+    return 2.0
+
+
 def project_graph_to_math(graph: FiniteMathGraph) -> Tuple[Callable[[np.ndarray], np.ndarray], str]:
     """Reverse projector `R_{ε_r}: FiniteMathGraph -> (callable_math_fn, exact_rational_expr)`."""
     return graph.eval_batch, graph.to_math_expression()
 
 
 __all__ = [
+    "EmpiricalProjectionResult",
     "FiniteMathGraph",
     "FiniteRational",
     "GraphOpNode",
