@@ -1,0 +1,83 @@
+"""Unit tests for `san.hasa.topology` (FeaturePatternPrefilter, Betti homology & GeodesicLinearHybrid)."""
+import numpy as np
+
+from san.hasa import (
+    FeaturePatternPrefilter,
+    GeodesicLinearHybrid,
+    audit_manifold_topology,
+)
+
+
+def _make_linked_rings(n_per: int = 100, noise_dims: int = 60, seed: int = 11):
+    rng = np.random.default_rng(seed)
+    t1 = rng.uniform(0, 2 * np.pi, n_per)
+    t2 = rng.uniform(0, 2 * np.pi, n_per)
+    r1 = np.column_stack([2.4 * np.cos(t1), 2.4 * np.sin(t1), rng.normal(0, 0.16, n_per), rng.normal(0, 0.16, n_per)])
+    r2 = np.column_stack([2.4 + 2.4 * np.cos(t2), rng.normal(0, 0.16, n_per), 2.4 * np.sin(t2), rng.normal(0, 0.16, n_per)])
+    X_sig = np.vstack([r1, r2])
+    y = np.array([0] * n_per + [1] * n_per)
+    if noise_dims > 0:
+        X = np.hstack([X_sig, rng.normal(0, 1.0, (2 * n_per, noise_dims))])
+    else:
+        X = X_sig
+    return X, y
+
+
+def test_feature_pattern_prefilter_recovers_ring_and_rejects_noise():
+    X, _ = _make_linked_rings(n_per=120, noise_dims=80, seed=7)
+    # Add two constant zero-variance columns to ensure zero division warnings
+    X = np.hstack([X, np.zeros((len(X), 2))])
+    pf = FeaturePatternPrefilter(z_thresh=3.5).fit(X)
+    rep = pf.report_
+    assert rep is not None
+    # True ring dims 0..2 have strong ring/coherent structure; >=3 of 4 signal dims recovered
+    assert sum(1 for i in range(4) if pf.mask_[i]) >= 3
+    # Vast majority of the 80 pure Gaussian noise dims + 2 constant dims rejected
+    assert sum(1 for i in range(4, 84) if pf.mask_[i]) <= 8
+    assert pf.feature_types_[-1] == "constant" and not pf.mask_[-1]
+    assert "ring_curved" in pf.feature_types_[:4] or "bimodal_shard" in pf.feature_types_[:4]
+
+
+def test_topology_audit_detects_circle_hole_and_splintered_shards():
+    rng = np.random.default_rng(19)
+    # 1. Pure circle S^1 -> beta_0 == 1, beta_1 == 1, hollow shell!
+    th = np.linspace(0, 2 * np.pi, 90, endpoint=False)
+    X_circle = np.column_stack([2.0 * np.cos(th), 2.0 * np.sin(th), rng.normal(0, 0.05, 90)])
+    rep_c = audit_manifold_topology(X_circle, prefilter=False, quantiles=(0.12, 0.18, 0.25))
+    assert rep_c.meso_beta_0 == 1
+    assert rep_c.meso_beta_1 >= 1
+    assert rep_c.is_hollow_shell is True
+
+    # 2. Three well-separated shards -> beta_0 == 3!
+    X_shards = np.vstack([
+        rng.normal([0, 0, 0], 0.25, (40, 3)),
+        rng.normal([6, 0, 0], 0.25, (40, 3)),
+        rng.normal([0, 6, 0], 0.25, (40, 3)),
+    ])
+    rep_s = audit_manifold_topology(X_shards, prefilter=False, quantiles=(0.12, 0.18, 0.25))
+    assert rep_s.meso_beta_0 == 3
+    assert "splintered" in rep_s.topological_form
+
+
+def test_geodesic_linear_hybrid_beats_linear_on_noisy_rings_and_is_safe_on_gaussian():
+    # A. Noisy linked rings (64D) -> prefilter + geodesic hybrid crushes pure linear!
+    X, y = _make_linked_rings(n_per=120, noise_dims=60, seed=21)
+    rng = np.random.default_rng(21)
+    perm = rng.permutation(len(y))
+    tr, te = perm[:180], perm[180:]
+
+    lin_only = GeodesicLinearHybrid(alpha=0.0, use_prefilter=False).fit(X[tr], y[tr])
+    hyb = GeodesicLinearHybrid(alpha=None, use_prefilter=True, z_thresh=3.4).fit(X[tr], y[tr])
+    acc_lin = float(np.mean(lin_only.predict(X[te]) == y[te]))
+    acc_hyb = float(np.mean(hyb.predict(X[te]) == y[te]))
+    assert hyb.alpha_ >= 0.45
+    assert acc_hyb >= acc_lin + 0.20, f"Expected hybrid ({acc_hyb:.3f}) >> linear ({acc_lin:.3f})"
+
+    # B. Pure convex Gaussian ball (10D) -> hybrid stays safe (matches linear accuracy within margin)
+    Xg = np.vstack([rng.normal(0, 1.0, (120, 10)), rng.normal(0, 1.0, (120, 10)) + np.array([1.2, 0.8, 0, 0, 0, 0, 0, 0, 0, 0])])
+    yg = np.array([0] * 120 + [1] * 120)
+    pg = rng.permutation(len(yg))
+    gtr, gte = pg[:180], pg[180:]
+    lin_g = GeodesicLinearHybrid(alpha=0.0, use_prefilter=False).fit(Xg[gtr], yg[gtr])
+    hyb_g = GeodesicLinearHybrid(alpha=None, use_prefilter=False).fit(Xg[gtr], yg[gtr])
+    assert float(np.mean(hyb_g.predict(Xg[gte]) == yg[gte])) >= float(np.mean(lin_g.predict(Xg[gte]) == yg[gte])) - 0.05

@@ -154,6 +154,14 @@ from .tabular_pioneer import (
     TabularNeuralPioneerAdviser,
     TabularPioneerAudit,
 )
+from .topology import (
+    BettiScalePoint,
+    FeaturePatternPrefilter,
+    FeaturePatternReport,
+    GeodesicLinearHybrid,
+    ManifoldTopologyReport,
+    audit_manifold_topology,
+)
 from .types import (
     CandidateEvaluation,
     DiagnosticState,
@@ -168,6 +176,7 @@ __all__ = [
     "AdaptiveAcquisitionTrace",
     "AdaptiveExplorationController",
     "AllPairsDataset",
+    "BettiScalePoint",
     "BitAttributionCertificate",
     "CandidateEvaluation",
     "ContextAbstractionState",
@@ -188,6 +197,10 @@ __all__ = [
     "EmpiricalProjectionReport",
     "EpisodeOutcome",
     "ExperimentalAllocation",
+    "FeaturePatternPrefilter",
+    "FeaturePatternReport",
+    "GeodesicLinearHybrid",
+    "ManifoldTopologyReport",
     "ExperimentalDirectionHead",
     "ExperimentalPlan",
     "ExternalEKIPillar",
@@ -244,6 +257,7 @@ __all__ = [
     "apply_kantorovich_continuous_mixer",
     "apply_kantorovich_mixer",
     "apply_scoped_feature_abstractor",
+    "audit_manifold_topology",
     "audit_trajectory_manifold",
     "build_all_pairs_site_dataset",
     "check_parallel_eki_orthogonality",
