@@ -828,6 +828,7 @@ class HypertoneStudioEngine:
 
         user_keys = eff.get("userKeys") or []
         key_steer = eff.get("keySteer", "both")
+        key_target = str(eff.get("keyTarget", "main"))
         semi = int(eff.get("transposeSemi", 0)) % 12
         genre_a = eff.get("genreA", "jazz")
         harm_mode = eff.get("harmMode", "markov")
@@ -839,8 +840,13 @@ class HypertoneStudioEngine:
 
         chords = []
         for b in range(n_bars):
-            if b < min(2, n_bars) and key_steer == "both" and len(user_keys) > 0:
-                um = int(user_keys[-(b + 1)] if len(user_keys) >= b + 1 else user_keys[-1])
+            use_key_chords = (
+                key_steer == "both"
+                and len(user_keys) > 0
+                and ((key_target == "macro") or (key_target == "main" and b < min(2, n_bars)))
+            )
+            if use_key_chords:
+                um = int(user_keys[-(b % len(user_keys) + 1)])
                 pc = um % 12
                 rb = 36 + pc
                 if rb > 47:
@@ -932,15 +938,23 @@ class HypertoneStudioEngine:
 
         eff, m_audit = project_orthogonal_musical_controls(raw_params)
         n_bars = max(1, min(4, int(raw_params.get("phraseBars", 4))))
+        key_target = str(raw_params.get("keyTarget", "main"))
+        if key_target not in ("main", "nest", "macro"):
+            key_target = "main"
+        eff["keyTarget"] = key_target
         user_events = raw_params.get("userEvents") or []
         phrase_inf = self._infer_user_phrase_abstraction(user_events, eff) if (len(user_events) >= 2 and eff.get("keySteer", "both") != "off") else {}
 
-        # Apply inverse Dual-Codec inference from live L1 keyboard playing (smoothly without breaking Σ⁻¹!)
-        if phrase_inf:
+        if phrase_inf and key_target != "nest":
             eff["edgy"] = float(np.clip(0.75 * eff["edgy"] + 0.25 * phrase_inf["chromatic"], 0.02, 0.98))
             eff["live"] = float(np.clip(0.75 * eff["live"] + 0.25 * min(1.0, phrase_inf["ioi_cv"]), 0.02, 0.98))
+        if phrase_inf and key_target == "macro":
+            if phrase_inf["mean_dt_ms"] < 210.0:
+                eff["arcMode"] = "build"
+            elif phrase_inf["mean_dt_ms"] > 520.0:
+                eff["arcMode"] = "breathe"
 
-        bpm = float(eff["bpm"])
+        bpm = float(eff.get("bpm", 104.0))
         beat_s = 60.0 / bpm
         phrase_s = float(n_bars * 4.0) * beat_s  # Exact 1-, 2-, or 4-bar gapless boundary!
         tail_s = 0.65
@@ -952,9 +966,14 @@ class HypertoneStudioEngine:
         lead_b = FastStereoBus(n_total)
 
         a_vec = np.array(eff.get("a", [0.7, 0.5, 0.1, 0.2, 0.4, 0.3]), dtype=np.float64)
-        if phrase_inf and phrase_inf["best_community_idx"] < len(a_vec):
-            a_vec[phrase_inf["best_community_idx"]] = min(1.0, a_vec[phrase_inf["best_community_idx"]] + 0.28)
         b_vec = np.array(eff.get("b", [0.2, 0.3, 0.2, 0.6, 0.5, 0.4]), dtype=np.float64)
+        if phrase_inf and phrase_inf["best_community_idx"] < len(a_vec):
+            if key_target == "nest":
+                b_vec[phrase_inf["best_community_idx"]] = min(1.0, b_vec[phrase_inf["best_community_idx"]] + 0.42)
+            elif key_target == "macro":
+                a_vec[phrase_inf["best_community_idx"]] = min(1.0, a_vec[phrase_inf["best_community_idx"]] + 0.45)
+            else:
+                a_vec[phrase_inf["best_community_idx"]] = min(1.0, a_vec[phrase_inf["best_community_idx"]] + 0.28)
         wA = (a_vec / max(a_vec.sum(), 1e-6)).tolist()
         wB = (b_vec / max(b_vec.sum(), 1e-6)).tolist()
 
@@ -967,13 +986,28 @@ class HypertoneStudioEngine:
         rand = eff["randomness"]
         vision_on = bool(eff.get("visionEnabled", True))
         ji_pure = bool(eff.get("jiPure", False) or (vision_on and int(eff.get("vision", 1)) == 3))
+
+        # Optional INDEPENDENT Keys/Lead Vision & Hit layer (`keySplit=True` -> Cross-Layer Band vs. Keys!)
+        key_split = bool(raw_params.get("keySplit", False))
+        if key_split:
+            k_vis_on = bool(raw_params.get("keyVisionEnabled", True))
+            k_vis = int(raw_params.get("keyVision", 2))
+            k_hit = float(np.clip(raw_params.get("keyHit", 0.25), 0.0, 1.0))
+            k_edgy = float(np.clip(raw_params.get("keyEdgy", 0.85), 0.0, 1.0))
+        else:
+            k_vis_on = vision_on
+            k_vis = int(eff.get("vision", 1))
+            k_hit = hit
+            k_edgy = edgy
+        guard = bool(eff.get("guard", True))
+        k_ji_pure = bool(k_vis_on and k_vis == 3)
+        k_guard = bool(guard and not (k_vis_on and k_edgy >= 0.78))
         sellout = bool(eff.get("sellout", False))
         nest_mode = eff.get("nestMode", "pocket")
-        nest_depth = eff["nestDepth"]
-        subdiv = eff["nestSubdiv"]
+        nest_depth = float(eff.get("nestDepth", 0.35))
+        subdiv = int(eff.get("nestSubdiv", 4))
         qa_mode = bool(eff.get("qaMode", False))
         arc = eff.get("arcMode", "normal")
-        guard = bool(eff["guard"])
         mix = eff.get("mix", {"drums": 0.78, "bass": 0.82, "chords": 0.76, "lead": 0.88, "reverb": 0.34, "tone": 0.75})
         inst_on = eff.get("inst", {"drums": True, "bass": True, "chords": True, "lead": True})
 
@@ -1004,12 +1038,20 @@ class HypertoneStudioEngine:
         melody_notes: List[Tuple[float, int]] = []
         prev1, prev2 = 12, 12
         user_keys = eff.get("userKeys") or []
+        user_nest_intervals: List[int] = []
         if phrase_inf and phrase_inf.get("intervals"):
-            self.theme_intervals = list(phrase_inf["intervals"])
-            self.last_midi = int(user_keys[-1]) if user_keys else self.last_midi
+            if key_target == "nest":
+                user_nest_intervals = list(phrase_inf["intervals"])
+            elif key_target == "main":
+                self.theme_intervals = list(phrase_inf["intervals"])
+                self.last_midi = int(user_keys[-1]) if user_keys else self.last_midi
         elif len(user_keys) >= 2 and eff.get("keySteer", "both") != "off":
-            self.theme_intervals = [int(np.clip(user_keys[i] - user_keys[i - 1], -7, 7)) for i in range(1, len(user_keys))][-8:]
-            self.last_midi = int(user_keys[-1])
+            ivs_u = [int(np.clip(user_keys[i] - user_keys[i - 1], -7, 7)) for i in range(1, len(user_keys))][-8:]
+            if key_target == "nest":
+                user_nest_intervals = ivs_u
+            elif key_target == "main":
+                self.theme_intervals = ivs_u
+                self.last_midi = int(user_keys[-1])
 
         for bar in range(n_bars):
             ch = chords4[bar]
@@ -1096,20 +1138,20 @@ class HypertoneStudioEngine:
                     elif eff.get("motifSeq") and len(self.theme_intervals) >= 4:
                         iv = self.theme_intervals[ni % 4]
                         nm = self.last_midi + (-iv if eff.get("motifInvert") else iv) + (2 if (ni == 0 and bar in (1, 2)) else (-2 if (ni == 0 and bar == 3) else 0))
-                    elif (eff.get("themeLocked") or (bar == 2 and self.rng.random() < hit * 0.65)) and len(self.theme_intervals) >= 4:
+                    elif (eff.get("themeLocked") or (bar == 2 and self.rng.random() < k_hit * 0.72)) and len(self.theme_intervals) >= 4:
                         iv = self.theme_intervals[ni % len(self.theme_intervals)]
                         nm = self.last_midi + (-iv if eff.get("motifInvert") else iv)
                     else:
-                        temp = 0.85 + 0.42 * edgy + 0.68 * rand - 0.18 * hit
-                        iv = self._sample_autoseed_interval(w_lead, prev1, prev2, temp, self.last_midi)
+                        temp = 0.82 + 0.48 * k_edgy + 0.65 * rand - 0.22 * k_hit + (0.18 if k_vis_on else -0.06)
+                        iv = self._sample_autoseed_interval(w_lead, prev1, prev2, max(0.35, temp), self.last_midi)
                         if eff.get("motifInvert"):
                             iv = -iv
-                        # Cadential resolution target on Bar 4 final note (real phrase closure!)
-                        if bar == 3 and ni == len(beats_bar) - 1:
+                        # Cadential resolution target on final bar final note (real phrase closure!)
+                        if bar == (n_bars - 1) and ni == len(beats_bar) - 1:
                             nm = ch["chord"][-1]
                         else:
                             nm = self.last_midi + iv
-                    nm = self._guard_note(nm, ch["chord"], guard)
+                    nm = self._guard_note(nm, ch["chord"], k_guard)
                     real_iv = int(np.clip(nm - self.last_midi, -12, 12)) + 12
                     prev2, prev1 = prev1, real_iv
                     self.last_midi = nm
@@ -1118,9 +1160,9 @@ class HypertoneStudioEngine:
                         self.recent_pitches.pop(0)
                     melody_notes.append((bar * 4.0 + bo, nm))
 
-                    # Choose studio lead instrument
+                    # Choose studio lead instrument (obeys independent Key Vision when Split!)
                     over_v = eff.get("autoVoiceOverride", "auto")
-                    if ji_pure:
+                    if k_ji_pure:
                         v_use = "bell"
                     elif over_v != "auto":
                         v_use = over_v
@@ -1129,29 +1171,37 @@ class HypertoneStudioEngine:
                     else:
                         v_use = {"jazz": ("guitar" if bar in (0, 1) else "brass"), "rock": "guitar", "metal": "guitar", "classical": "harp", "arcade": "sid", "reggae": "guitar"}.get(genre_a, "guitar")
 
-                    is_drive = (genre_a == "metal" or (genre_a == "rock" and edgy > 0.55))
+                    is_drive = (genre_a == "metal" or (genre_a == "rock" and k_edgy > 0.55) or (k_vis_on and k_vis == 1 and k_edgy > 0.72))
                     bend = -1.5 if (v_use == "guitar" and ni in (0, 2)) else 0.0
                     t_note = jit(bo, 0.7)
                     pan_l = (0.38 if is_ans else -0.38) if qa_mode else (0.14 if ni % 2 == 0 else -0.14)
-                    sig_l = self._render_voice(v_use, nm, dur_b * beat_s, 0.85 * swell, is_drive, bend, edgy, bar * 31 + ni)
+                    sig_l = self._render_voice(v_use, nm, dur_b * beat_s, 0.85 * swell, is_drive, bend, k_edgy, bar * 31 + ni)
                     lead_b.add(sig_l, t_note, pan=pan_l)
 
                     # ROW B HIERARCHICAL NESTING (A ⊃ B) INSIDE HOST SUSTAIN POCKETS!
-                    if not sellout and nest_mode != "off" and nest_depth > 0.05 and dur_b >= 0.75:
-                        trig = (nest_mode == "full" and self.rng.random() < nest_depth * 0.90) or (
+                    force_user_nest = (key_target == "nest" and len(user_nest_intervals) >= 1 and dur_b >= 0.65)
+                    if not sellout and ((nest_mode != "off" and nest_depth > 0.05 and dur_b >= 0.75) or force_user_nest):
+                        trig = force_user_nest or (nest_mode == "full" and self.rng.random() < nest_depth * 0.90) or (
                             nest_mode == "pocket" and (ni == len(beats_bar) - 1 or bar in (1, 3)) and self.rng.random() < nest_depth * 0.88
                         )
                         if trig:
                             sub_s = (dur_b * beat_s) / max(2, subdiv)
-                            v_nest = "bell" if ji_pure else {"jazz": "rhodes", "rock": "guitar", "metal": "guitar", "classical": "harp", "arcade": "sid", "reggae": "bell"}.get(genre_b, "rhodes")
+                            v_nest = "bell" if (k_ji_pure if force_user_nest else ji_pure) else {"jazz": "rhodes", "rock": "guitar", "metal": "guitar", "classical": "harp", "arcade": "sid", "reggae": "bell"}.get(genre_b, "rhodes")
                             cm = nm
                             for k in range(1, subdiv):
-                                niv = self._sample_autoseed_interval(wB, prev1, prev2, 0.95 + 0.3 * edgy, cm)
-                                niv = int(np.clip(niv, -5, 5))
+                                if force_user_nest:
+                                    niv = user_nest_intervals[(bar * subdiv + k - 1) % len(user_nest_intervals)]
+                                else:
+                                    niv = self._sample_autoseed_interval(wB, prev1, prev2, 0.95 + 0.3 * edgy, cm)
+                                    niv = int(np.clip(niv, -5, 5))
                                 if eff.get("motifInvert"):
                                     niv = -niv
-                                cm = self._guard_note(cm + niv, ch["chord"], guard)
-                                s_n = self._render_voice(v_nest, cm, sub_s * 1.12, (0.58 + 0.25 * nest_depth) * swell, genre_b == "metal", 0.0, edgy, bar * 101 + ni * 7 + k)
+                                cm = self._guard_note(cm + niv, ch["chord"], k_guard if force_user_nest else guard)
+                                s_n = self._render_voice(
+                                    v_nest, cm, sub_s * 1.12, (0.62 + 0.25 * nest_depth) * swell,
+                                    (genre_b == "metal") or (force_user_nest and k_vis_on and k_edgy > 0.68),
+                                    0.0, k_edgy if force_user_nest else edgy, bar * 101 + ni * 7 + k,
+                                )
                                 lead_b.add(s_n, t_note + k * sub_s, pan=(-0.34 if k % 2 == 1 else 0.34))
                                 melody_notes.append((bar * 4.0 + bo + k * (dur_b / subdiv), cm))
 
@@ -1210,6 +1260,12 @@ class HypertoneStudioEngine:
             "chords": [c["name"] for c in chords4],
             "n_notes": len(melody_notes),
             "phrase_inference": phrase_inf,
+            "split_state": {
+                "key_split": key_split,
+                "key_target": key_target,
+                "band_hit": round(hit, 2), "band_vision_on": vision_on, "band_vision": int(eff.get("vision", 1)),
+                "keys_hit": round(k_hit, 2), "keys_edgy": round(k_edgy, 2), "keys_vision_on": k_vis_on, "keys_vision": k_vis,
+            },
             "metrics": {
                 "d_eff": d_eff,
                 "p_hit": p_hit,
@@ -1458,6 +1514,26 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
           <span class="mk">KEYS A–K / W–P</span>
         </div>
       </div>
+      <div class="row" style="align-items:center;margin-bottom:6px;padding:4px 6px;background:#121611;border:1px solid #2d352a;border-radius:4px;">
+        <span style="font-size:9px;color:#e0be78;font-weight:900;">INJECT:</span>
+        <div class="abs-sw" id="targetSwitch" title="Where your keyboard phrases inject: Main Lead, Nested B inside Host A pockets, or Higher-Level Macro A chords/arc!">
+          <button type="button" class="abs-btn active" data-tgt="main">MAIN</button>
+          <button type="button" class="abs-btn" data-tgt="nest">&sup; NEST (B)</button>
+          <button type="button" class="abs-btn" data-tgt="macro">&#9650; MACRO (A)</button>
+        </div>
+        <button type="button" class="vbtn sm" id="ks-split" title="LINKED: Keys &amp; Band share Vision/Hit · SPLIT: Keys run independent Vision/Hit from Band!">KEYS: LINKED</button>
+        <button type="button" class="vbtn sm" id="sp-hit-vis" title="Band lays down a catchy Hit groove while Keys explore Visionary space!">BAND=HIT &middot; KEYS=VIS</button>
+        <button type="button" class="vbtn sm" id="sp-vis-hit" title="Band weaves an alien Visionary soundscape while Keys play a singable Hit hook!">BAND=VIS &middot; KEYS=HIT</button>
+        <span id="keySplitCtrls" style="display:none;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto;">
+          <button type="button" class="vbtn sm lit-green" id="kvis-tog">KEY VIS: ON</button>
+          <button type="button" class="vbtn sm" id="kvis-1">V1</button>
+          <button type="button" class="vbtn sm lit-cyan" id="kvis-2">V2</button>
+          <button type="button" class="vbtn sm" id="kvis-3">V3</button>
+          <span style="font-size:9px;color:#cbd5e1;font-weight:800;">KEY HIT&harr;VIS</span>
+          <input type="range" class="vslider cyan" id="sl-key-vis" min="0" max="1" step="0.01" value="0.80" style="width:88px;" />
+          <span class="val" id="vl-key-vis" style="font-size:9px;">80%V</span>
+        </span>
+      </div>
       <div class="kbd-wrap"><div class="kbd" id="kbd"></div></div>
     </div>
   </div>
@@ -1485,7 +1561,8 @@ const ST = {{
   relax:0.15, hit:0.68, edgy:0.52, live:0.65, randomness:0.30, bpm:104,
   visionEnabled:true, vision:1, sellout:false, jiPure:false, guard:true,
   inst:{{ drums:true, bass:true, chords:true, lead:true }},
-  keySteer:'both', absLevel:1, phraseBars:2, userKeys:[], userEvents:[], qaMode:false, themeLocked:false, arcMode:'normal',
+  keySteer:'both', absLevel:1, phraseBars:2, keyTarget:'main', keySplit:false, keyVisionEnabled:true, keyVision:2, keyHit:0.20, keyEdgy:0.80,
+  userKeys:[], userEvents:[], qaMode:false, themeLocked:false, arcMode:'normal',
   transposeSemi:0, motifInvert:false, motifRetro:false, motifAug:false, motifDim:false, motifSeq:false,
   harmMode:'markov', pedalPoint:false, pendingReseed:false,
 }};
@@ -1792,13 +1869,54 @@ const L2_BLACK_OPS = [
   {{ lbl:"WARP11",  vis:true, fn:() => triggerWarp11() }},
 ];
 
+function syncKeySplitUI() {{
+  const sb = document.getElementById("ks-split");
+  sb.textContent = ST.keySplit ? "KEYS LAYER: SPLIT" : "KEYS LAYER: LINKED";
+  sb.classList.toggle("lit-cyan", ST.keySplit);
+  document.getElementById("keySplitCtrls").style.display = ST.keySplit ? "inline-flex" : "none";
+  const kt = document.getElementById("kvis-tog");
+  kt.textContent = ST.keyVisionEnabled ? "KEY VIS: ON" : "KEY VIS: OFF";
+  kt.classList.toggle("lit-green", ST.keyVisionEnabled);
+  [1,2,3].forEach(k => document.getElementById("kvis-"+k).classList.toggle("lit-cyan", ST.keyVisionEnabled && ST.keyVision===k));
+  const sl = document.getElementById("sl-key-vis");
+  sl.value = ST.keyEdgy.toFixed(2);
+  document.getElementById("vl-key-vis").textContent = ST.keyEdgy >= 0.5 ? `${{Math.round(ST.keyEdgy*100)}}%V` : `${{Math.round((1-ST.keyEdgy)*100)}}%H`;
+}}
+document.getElementById("ks-split").addEventListener("click", () => {{
+  ST.keySplit = !ST.keySplit;
+  syncKeySplitUI();
+  setSt(ST.keySplit ? "KEYS SPLIT ON: Keys now run independent Vision/Hit from the Auto Band!" : "KEYS LINKED: Keys and Band share one Vision/Hit state.");
+}});
+document.getElementById("sp-hit-vis").addEventListener("click", () => {{
+  ST.keySplit = true; ST.visionEnabled = false; ST.jiPure = false; SL.hit(0.84); SL.edgy(0.24);
+  ST.keyVisionEnabled = true; ST.keyVision = 2; ST.keyEdgy = 0.88; ST.keyHit = 0.14;
+  syncVisionUI(); syncKeySplitUI();
+  setSt("SPLIT PRESET -> AUTO BAND = RADIO HIT (84%) · KEYS = VISIONARY V2 (88% Edgy)!");
+}});
+document.getElementById("sp-vis-hit").addEventListener("click", () => {{
+  ST.keySplit = true; ST.visionEnabled = true; ST.vision = 2; ST.jiPure = false; SL.hit(0.18); SL.edgy(0.88);
+  ST.keyVisionEnabled = false; ST.keyEdgy = 0.16; ST.keyHit = 0.86;
+  syncVisionUI(); syncKeySplitUI();
+  setSt("SPLIT PRESET -> AUTO BAND = VISIONARY V2 (88%) · KEYS = SINGABLE HIT HOOK (86%)!");
+}});
+document.getElementById("kvis-tog").addEventListener("click", () => {{ ST.keyVisionEnabled = !ST.keyVisionEnabled; syncKeySplitUI(); }});
+[1,2,3].forEach(v => document.getElementById("kvis-"+v).addEventListener("click", () => {{ ST.keyVisionEnabled = true; ST.keyVision = v; syncKeySplitUI(); }}));
+document.getElementById("sl-key-vis").addEventListener("input", e => {{
+  ST.keyEdgy = Number(e.target.value); ST.keyHit = Number((1.0 - ST.keyEdgy).toFixed(2)); syncKeySplitUI();
+}});
+syncKeySplitUI();
+
 function pulseAudioTone(m, dur=0.55) {{
   initCtx();
   const hz = 440 * Math.pow(2, (m - 69) / 12), now = ctx.currentTime + 0.004;
-  [[1,0.55],[2,0.22],[3,0.08]].forEach(([mul,wt]) => {{
+  const kvOn = ST.keySplit ? ST.keyVisionEnabled : ST.visionEnabled;
+  const kv = ST.keySplit ? ST.keyVision : ST.vision;
+  const partials = (kvOn && kv === 3) ? [[1,0.65],[2,0.22],[3,0.10]] : ((kvOn && kv === 2) ? [[1,0.50],[1.5,0.24],[2,0.18]] : [[1,0.55],[2,0.22],[3,0.08]]);
+  const wave = (kvOn && kv === 1) ? 'sawtooth' : ((kvOn && kv === 3) ? 'sine' : 'triangle');
+  partials.forEach(([mul,wt]) => {{
     const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = 'triangle'; o.frequency.value = hz * mul;
-    g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.20 * wt, now + 0.008);
+    o.type = wave; o.frequency.value = hz * mul;
+    g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.18 * wt, now + 0.008);
     g.gain.exponentialRampToValueAtTime(0.0005, now + dur);
     o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + dur + 0.03);
   }});
@@ -1831,13 +1949,13 @@ function applyL3ManifoldKey(m) {{
       pulseAudioTone(64 + ni * 3, 0.35);
       setSt(`L3 NEST B CHORD: [${{l3ChordWin.nest.map(k => "G"+(k+1)).join(" + ")}}] inside Host A!`);
     }} else if (wi === 13) {{
-      SL.hit(Math.max(0.05, ST.hit - 0.14)); SL.edgy(Math.min(0.95, ST.edgy + 0.10));
+      if (ST.keySplit) {{ ST.keyHit = Math.max(0.05, ST.keyHit - 0.14); ST.keyEdgy = Math.min(0.96, ST.keyEdgy + 0.14); syncKeySplitUI(); setSt(`L3 KEYS -> HIT↓ (${{pct(ST.keyHit)}}) / VISIONARY↑`); }}
+      else {{ SL.hit(Math.max(0.05, ST.hit - 0.14)); SL.edgy(Math.min(0.95, ST.edgy + 0.10)); setSt(`L3 BAND+KEYS -> HIT↓ (${{pct(ST.hit)}}) / EDGY↑ (${{pct(ST.edgy)}})`); }}
       pulseAudioTone(70, 0.25);
-      setSt(`L3 MANIFOLD -> HIT↓ (${{pct(ST.hit)}}) / EDGY↑ (${{pct(ST.edgy)}})`);
     }} else if (wi === 14) {{
-      SL.hit(Math.min(0.98, ST.hit + 0.14)); SL.edgy(Math.max(0.05, ST.edgy - 0.10));
+      if (ST.keySplit) {{ ST.keyHit = Math.min(0.96, ST.keyHit + 0.14); ST.keyEdgy = Math.max(0.05, ST.keyEdgy - 0.14); syncKeySplitUI(); setSt(`L3 KEYS -> HIT↑ (${{pct(ST.keyHit)}}) / GROUNDED`); }}
+      else {{ SL.hit(Math.min(0.98, ST.hit + 0.14)); SL.edgy(Math.max(0.05, ST.edgy - 0.10)); setSt(`L3 BAND+KEYS -> HIT↑ (${{pct(ST.hit)}}) / EDGY↓ (${{pct(ST.edgy)}})`); }}
       pulseAudioTone(76, 0.25);
-      setSt(`L3 MANIFOLD -> HIT↑ (${{pct(ST.hit)}}) / EDGY↓ (${{pct(ST.edgy)}})`);
     }}
   }} else if (bi >= 0) {{
     if (bi === 0) document.getElementById("nm-off").click();
@@ -1845,11 +1963,14 @@ function applyL3ManifoldKey(m) {{
     else if (bi === 2) document.getElementById("nm-full").click();
     else if (bi === 3) {{ ST.nestDepth = Math.max(0, ST.nestDepth - 0.15); slNest.value = ST.nestDepth; vlNest.textContent = pct(ST.nestDepth); }}
     else if (bi === 4) {{ ST.nestDepth = Math.min(1, ST.nestDepth + 0.15); slNest.value = ST.nestDepth; vlNest.textContent = pct(ST.nestDepth); }}
-    else if (bi === 5) document.getElementById("vis-toggle").click();
-    else if (bi === 6) document.getElementById("vis-1").click();
-    else if (bi === 7) document.getElementById("vis-2").click();
-    else if (bi === 8) document.getElementById("vis-3").click();
-    else if (bi === 9) triggerWarp11();
+    else if (bi === 5) document.getElementById(ST.keySplit ? "kvis-tog" : "vis-toggle").click();
+    else if (bi === 6) document.getElementById(ST.keySplit ? "kvis-1" : "vis-1").click();
+    else if (bi === 7) document.getElementById(ST.keySplit ? "kvis-2" : "vis-2").click();
+    else if (bi === 8) document.getElementById(ST.keySplit ? "kvis-3" : "vis-3").click();
+    else if (bi === 9) {{
+      if (ST.keySplit) {{ ST.keyVisionEnabled = true; ST.keyVision = 2; ST.keyEdgy = 0.96; ST.keyHit = 0.06; syncKeySplitUI(); setSt("⚡ KEYS WARP 11! Keys leap into far-horizon Visionary while Band stays locked!"); }}
+      else triggerWarp11();
+    }}
     pulseAudioTone(bi >= 5 ? 73 + (bi - 5) * 2 : 54 + bi * 2, 0.22);
   }}
 }}
@@ -1929,6 +2050,16 @@ bs.forEach(m => {{
   el.addEventListener("pointerdown", e => {{ e.stopPropagation(); playKey(m); }}); kbd.appendChild(el); KDOM[m] = el;
 }});
 
+document.querySelectorAll("#targetSwitch .abs-btn").forEach(btn => btn.addEventListener("click", () => {{
+  ST.keyTarget = btn.dataset.tgt;
+  document.querySelectorAll("#targetSwitch .abs-btn").forEach(b => b.classList.toggle("active", b === btn));
+  const msg = ST.keyTarget === "nest"
+    ? "KEY INJECT -> ⊃ NEST (B): Band Host A stays intact while your played phrases inject into open structural pockets!"
+    : (ST.keyTarget === "macro"
+      ? "KEY INJECT -> ▲ MACRO (A): Your keys steer the higher-level multi-bar chord progression, arc & macro style!"
+      : "KEY INJECT -> MAIN: Your played phrases steer the main lead melody & opening harmony!");
+  setSt(msg);
+}}));
 document.querySelectorAll("#absSwitch .abs-btn").forEach(btn => btn.addEventListener("click", () => {{
   ST.absLevel = parseInt(btn.dataset.lvl, 10);
   ST.keySteer = (ST.absLevel === 0) ? "off" : "both";
