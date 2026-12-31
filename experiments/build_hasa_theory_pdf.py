@@ -122,8 +122,8 @@ def _styles() -> dict[str, ParagraphStyle]:
             textColor=C_BODY,
         ),
         "ref": ParagraphStyle(
-            "ref", fontName="DV", fontSize=6.45, leading=8.2,
-            textColor=C_SLATE, spaceAfter=1.2,
+            "ref", fontName="DV", fontSize=5.3, leading=6.4,
+            textColor=C_SLATE, spaceAfter=0.55,
         ),
         "footer": ParagraphStyle(
             "footer", fontName="DV", fontSize=6.9, leading=9.2,
@@ -236,10 +236,10 @@ def build_pdf() -> Path:
     story.append(Paragraph("1. First Principles: Autoseed &amp; Sparse Deconvolution (Nitta et al., 2015)", st["h2"]))
     story.append(Paragraph(
         "The base layer of Self-Abstracting Networks starts from <b>Autoseed</b> (Nitta et al., 2015, <i>eLife</i>; "
-        "from principled string algorithms with Esko Ukkonen). Any true motif generates a <b>point-spread function "
-        "(PSF)</b> of collateral 1-step shifts and 1-edit mutants with zero causal effect. Autoseed deconvolves this PSF "
-        "in one pass without clustering thresholds by keeping only <b>strict local maxima in Huddinge distance 1</b> "
-        "(1 edit or 1 shift) measured in <b>background-corrected excess counts</b> — never enrichment ratios, which "
+        "rooted in principled q-gram string algorithms with Esko Ukkonen, 1992). Any true motif generates a <b>point-spread "
+        "function (PSF)</b> of collateral 1-step shifts and 1-edit mutants with zero causal effect. Autoseed deconvolves "
+        "this PSF in one pass without clustering thresholds by keeping only <b>strict local maxima in Huddinge distance "
+        "1</b> (1 edit or 1 shift) measured in <b>background-corrected excess counts</b> — never enrichment ratios, which "
         "invert on rare flanks.",
         st["body"],
     ))
@@ -259,10 +259,10 @@ def build_pdf() -> Path:
         "Across genomics, music, and vision, a sharp primitive tradeoff emerges: <b>exact discrete k-mers / shards</b> "
         "stay sparse and preserve fine long-range correlations, while <b>fuzzy continuous PWMs / Graph-PWMs</b> rescue "
         "degenerate motifs under continuous warps — yet early PWM over-abstraction can mask subtle downstream "
-        "correlations. <b>Conformal Hypersphere Subtraction</b> (\"pushing out noise\" in 1-edit count space) strips "
-        "clutter first, while <b>Layer-1 Crystal + Fluid Duality</b> proves local discrete counts miss global periodicity "
-        "and radial distances miss chiral SE(2) sign — so Layer 1 pairs discrete <b>Crystal</b> primitives (Autoseed "
-        "seeds, PWMs, log-lenses, graph walks) with continuous <b>Fluid</b> geometry.",
+        "correlations. <b>Conformal Hypersphere Subtraction</b> (\"pushing out noise\" in 1-edit count space, grounded "
+        "in exchangeable conformal calibration; Vovk, Gammerman &amp; Shafer, 2005) strips clutter first, while <b>Layer-1 "
+        "Crystal + Fluid Duality</b> proves local counts miss global periodicity and radial distances miss chiral SE(2) "
+        "sign — pairing discrete <b>Crystal</b> primitives (Autoseed, PWMs, log-lenses) with continuous <b>Fluid</b> geometry.",
         st["body"],
     ))
 
@@ -317,13 +317,13 @@ def build_pdf() -> Path:
 
     story.append(Paragraph("4. Bidirectional MDL, Feature-Injection Wormholes &amp; Generative Residuals", st["h2"]))
     story.append(Paragraph(
-        "Classical <b>Minimum Description Length (MDL)</b> (Rissanen, 1978; Barron, Rissanen &amp; Yu, 1998) balances "
-        "model bits against residual bits, while <b>pigeonhole incompressibility</b> (Li &amp; Vitányi, 2008) shows "
-        "compressibility is a physical law of structured worlds rather than a tautology. Formalizing <b>Adversarial "
-        "Self-Abstraction (ASA)</b> reveals three exact failure walls of one-way compression: <i>Additive Bloat</i> "
-        "(zero residual does not mean minimal code length; abstraction must run bidirectionally via <b>Expand → Rewrite → "
-        "Contract</b>), <i>Adversary Blindness</i> (weak critics see zero correlation on XOR residuals), and <i>Greedy "
-        "Reachability Traps</i> (Kolmogorov local minima in the multi-objective model-size landscape).",
+        "Classical <b>algorithmic information theory</b> (Shannon, 1948; Solomonoff, 1964; Kolmogorov, 1965; Li &amp; "
+        "Vitányi, 2008) and <b>Minimum Description Length (MDL)</b> (Rissanen, 1978; Barron, Rissanen &amp; Yu, 1998) "
+        "balance theory bits against residual bits, while finite program spaces connect to Wolfram (2002). Pairing MDL "
+        "with <b>adversarial learning</b> (Schmidhuber, 1992; Goodfellow et al., 2014) yields <b>Adversarial "
+        "Self-Abstraction (ASA)</b>, whose theory exposes three walls of one-way compression: <i>Additive Bloat</i> "
+        "(requiring bidirectional <b>Expand → Rewrite → Contract</b>), <i>Adversary Blindness</i> (weak critics miss XOR "
+        "residuals), and <i>Greedy Reachability Traps</i> (Kolmogorov local minima in the model-size landscape).",
         st["body"],
     ))
     story.append(Paragraph(
@@ -396,16 +396,16 @@ def build_pdf() -> Path:
         st["body"],
     ))
 
-    story.append(Paragraph("6. The Finite-Resource Value of Directing &amp; Two-World Impossibility", st["h2"]))
+    story.append(Paragraph("6. Auftragstaktik, The Value of Directing &amp; Two-World Impossibility", st["h2"]))
     story.append(Paragraph(
-        "Hierarchy only pays off under finite compute if directing search outweighs its own coordination cost. Extending "
-        "decision-theoretic Value of Information (Howard, 1966), H-ASA proves an exact necessary-and-sufficient law: a "
-        "director with routing regret ε(π) and overhead c_dir beats the best fixed strategy <b>if and only if</b> "
-        "c_dir + ε(π) &lt; V, where V is the ideal <b>Value of Directing</b> across heterogeneous regimes. When one "
-        "strategy dominates everywhere (V = 0), hierarchy is strictly worse. Furthermore, a <b>Two-World Impossibility "
-        "Theorem</b> proves that a world driven by an unobserved external variable Z and a world of pure noise share "
-        "identical observed (X, Y) marginals — so no critic inspecting only the current feature table can distinguish a "
-        "representation wall from irreducible noise without probing external signals or matched decoys.",
+        "The external hierarchy applies <b>Auftragstaktik</b> (mission command): rooted in the Prussian staff reforms of "
+        "Scharnhorst and Gneisenau, philosophically framed by <b>Clausewitz</b> (1832, <i>fog of war</i> and <i>friction</i>), "
+        "and operationalized by <b>Helmuth von Moltke the Elder</b> (1869: delegate intent and resources downwards, grant "
+        "subordinate initiative, never over-prescribe beyond first contact; cf. Simon, 1962, on nearly decomposable "
+        "hierarchies). Extending Value of Information (Howard, 1966), H-ASA proves a sharp finite-resource law: a "
+        "director with regret ε(π) and overhead c_dir beats fixed search <b>iff</b> c_dir + ε(π) &lt; V (heterogeneity). "
+        "A <b>Two-World Impossibility Theorem</b> further proves no critic reading only (X, Y) can distinguish an "
+        "unobserved external variable Z from pure noise without probing external signals or matched decoys.",
         st["body"],
     ))
 
@@ -420,12 +420,13 @@ def build_pdf() -> Path:
     ))
 
     story.append(_prompt_box(
-        "KEY CATALYZING PROMPTS — PARALLEL EKI &amp; EXTERNAL H-ASA",
+        "KEY CATALYZING PROMPTS — PARALLEL EKI, FOG OF WAR &amp; AUFTRAGSTAKTIK",
         [
             "\"first, the one we used to learn is 'parallel EKI' approach, check if it is theoretically better and when, "
-            "prove in lean4. commit if you find something, then do the H-ASA, call it H-ASA so that the hierarchical is "
-            "separate, that is outside of the self-abstraction loop\"",
-            "\"Can the model recognise that its current abstraction is inadequate before observing the correct answer?\"",
+            "prove in lean4... then do the H-ASA, call it H-ASA so that the hierarchical is separate, that is outside of "
+            "the self-abstraction loop\"",
+            "\"can we write instructions that will help future tools that we do not know. it is the same problem as fog "
+            "of war\"  |  \"OK, but we do need references, some quotes are clearly moltke etc. so add scientific style references\"",
         ],
         st, content_w,
     ))
@@ -459,25 +460,23 @@ def build_pdf() -> Path:
 
     story.append(Paragraph("8. Oblique Information, GIGO Skepticism &amp; Optimal-Planning Economics", st["h2"]))
     story.append(Paragraph(
-        "<b>Goal-Oriented Oblique Information &amp; Soft Priors (GIGO Respect):</b> Ingesting an existing dataset is "
-        "mathematically equivalent to completing an experiment whose measurements project <i>obliquely</i> across latent "
-        "physical axes. Extending Bayesian experimental design (Lindley, 1956; Chaloner &amp; Verdinelli, 1995) with "
-        "linear <b>goal-oriented target operators</b> (Attia, Alexanderian &amp; Saibaba, 2018) proves that non-orthogonal "
-        "auxiliary datasets carry decisive marginal value whenever they project onto the target subspace, while collinear "
-        "repeats saturate rapidly. To respect Garbage-In, Garbage-Out (GIGO), meta-learning theorems contrast <b>rigid "
-        "priors</b> (unbounded catastrophe when wrong) against <b>soft, skepticism-taxed priors</b> anchored to a "
-        "prior-independent shadow (strictly beating blank-slate learning when valid while capping regret when misled).",
+        "<b>Goal-Oriented Oblique Information, Shannon Return &amp; Popper vs. Wide Search:</b> Ingesting an existing "
+        "dataset acts like an experiment projecting <i>obliquely</i> onto latent axes. Combining Bayesian design "
+        "(Lindley, 1956; Chaloner &amp; Verdinelli, 1995), Shannon channel-width calibration (Shannon, 1948; 50/50 "
+        "maximum-entropy queries), and linear <b>goal-oriented target operators</b> (Attia, Alexanderian &amp; Saibaba, "
+        "2018) clarifies <b>Popper's demarcation</b> (Popper, 1934/1959): falsification is essential as a <i>verification "
+        "gate</i>, whereas narrow one-hypothesis-per-cycle wedges lose linearly in cycles to wide oblique screening. "
+        "To respect GIGO, soft skepticism-taxed priors anchored to a prior-independent shadow cap worst-case regret.",
         st["body"],
     ))
     story.append(Paragraph(
-        "<b>Kantorovich–Novozhilov Optimal Planning:</b> Finite-sample abstraction obeys the same duality as mathematical "
-        "economic planning under shadow prices (Kantorovich, 1939, 1959; Novozhilov, 1967; Dudkin &amp; Ershov, 1965; "
-        "Gol'shtein &amp; Tret'yakov, 1974). <b>Kantorovich variance–bias mixing</b> adds inverse variance and inverse "
-        "bias precision so combined risk strictly beats both extremes (echoing James &amp; Stein, 1961), while active "
-        "laws earn a live <b>capacity rental price</b>. <b>Dudkin–Ershov Iterative Aggregation–Disaggregation (IAD)</b> "
-        "prevents irreversible \"8.888... = 9\" over-abstraction by splitting clusters whose fine discrepancies fail to "
-        "contract; <b>Novozhilov feedback costs</b> price inter-context interference; and <b>Gol'shtein–Tret'yakov "
-        "proximal steps</b> stabilize flat plateaus without oscillation.",
+        "<b>Kantorovich–Novozhilov Optimal Planning (\"Red Plenty\" Economics):</b> Finite-sample abstraction obeys the "
+        "same duality as mathematical economic planning under shadow prices (Kantorovich, 1939, 1959; Novozhilov, 1967; "
+        "Dudkin &amp; Ershov, 1965; Gol'shtein &amp; Tret'yakov, 1974; popularized historically in Spufford, 2010). "
+        "<b>Kantorovich variance–bias mixing</b> adds inverse variance and inverse bias precision so combined risk "
+        "strictly beats both extremes (echoing James &amp; Stein, 1961), while active laws earn a live <b>capacity rental "
+        "price</b>. <b>Dudkin–Ershov IAD</b> prevents irreversible \"8.888... = 9\" over-abstraction; <b>Novozhilov "
+        "feedback costs</b> price inter-context interference; and <b>Gol'shtein–Tret'yakov proximal steps</b> stabilize plateaus.",
         st["body"],
     ))
 
@@ -521,12 +520,12 @@ def build_pdf() -> Path:
         [Paragraph("<b>Hierarchical Layer Cake &amp; Unmasking</b>", st["td"]),
          Paragraph("Alternating Autoseed lifting, residual subtraction (SNR × (1−R₁²)⁻¹, zero bleed), confounder removal, backtracking &amp; 1-bit Crystal/Fluid MDL gating.", st["td"]),
          Paragraph("<i>WormholeTheory</i> &amp; <i>autoseed_graph/THEORY.md</i>", st["td"])],
-        [Paragraph("<b>Bidirectional MDL, Wormholes &amp; Gen. Residuals</b>", st["td"]),
-         Paragraph("Expand→Rewrite→Contract escapes bloat &amp; local basins; feature injection tunnels through stiff MDL minima; generative critics require two-sided signed real-data gates.", st["td"]),
-         Paragraph("Rissanen (1978); Barron et al. (1998); Gutmann &amp; Hyvärinen (2010) · <i>ASA/Gen</i> (27)", st["td"])],
-        [Paragraph("<b>Parallel EKI Ambiguity &amp; Value of Directing</b>", st["td"]),
-         Paragraph("Diverse pillars beat both parents and solve contrasts; hierarchy wins iff heterogeneity V &gt; c_dir + ε(π); X-only critics cannot separate missing Z from noise.", st["td"]),
-         Paragraph("Krogh &amp; Vedelsby (1995); Howard (1966) · <i>ParallelEKI/Directing</i> (25)", st["td"])],
+        [Paragraph("<b>Bidirectional MDL, Adversarial &amp; Gen. Residuals</b>", st["td"]),
+         Paragraph("Expand→Rewrite→Contract escapes bloat &amp; local basins; feature injection tunnels through stiff MDL minima; adversarial critics need two-sided real-data gates.", st["td"]),
+         Paragraph("Rissanen (1978); Schmidhuber (1992); Goodfellow et al. (2014); Gutmann &amp; Hyvärinen (2010) · <i>ASA/Gen</i> (27)", st["td"])],
+        [Paragraph("<b>Parallel EKI, Auftragstaktik &amp; Value of Directing</b>", st["td"]),
+         Paragraph("Diverse pillars beat both parents; mission command (Clausewitz/Moltke) beats fixed search iff V &gt; c_dir + ε(π); X-only critics cannot tell missing Z from noise.", st["td"]),
+         Paragraph("Krogh &amp; Vedelsby (1995); Clausewitz (1832); Moltke (1869); Howard (1966) · <i>ParallelEKI/Dir.</i> (25)", st["td"])],
         [Paragraph("<b>Visionary Vector, Warp &amp; Weitzman Search</b>", st["td"]),
          Paragraph("Signed holes &amp; PMI-negative combinations avoid muddy fog; warp homotopy flattens barriers; reversible option value &amp; reservation prices justify rare long shots.", st["td"]),
          Paragraph("Weitzman (1979); Allgower &amp; Georg (1990); Heaps (1978) · <i>Horizon</i> (10)", st["td"])],
@@ -540,13 +539,13 @@ def build_pdf() -> Path:
         ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, C_TBL_ALT]),
         ("LINEBELOW", (0, 0), (-1, -1), 0.5, C_TBL_RULE),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("TOPPADDING", (0, 0), (-1, -1), 1.9),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 1.9),
-        ("LEFTPADDING", (0, 0), (-1, -1), 3.6),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 3.6),
+        ("TOPPADDING", (0, 0), (-1, -1), 1.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+        ("LEFTPADDING", (0, 0), (-1, -1), 3.4),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 3.4),
     ]))
     story.append(syn_tbl)
-    story.append(Spacer(1, 3))
+    story.append(Spacer(1, 2))
 
     story.append(Paragraph("Open Theoretical Walls (Honest Boundaries of What Is Proven)", st["h2"]))
     story.append(Paragraph(
@@ -571,24 +570,37 @@ def build_pdf() -> Path:
     story.append(Spacer(1, 3))
     story.append(Paragraph("Primary Literature Cited", st["h2"]))
     refs = [
-        "Allgower, E. L. &amp; Georg, K. (1990). <i>Numerical Continuation Methods: An Introduction.</i> Springer.",
-        "Attia, A., Alexanderian, A. &amp; Saibaba, A. K. (2018). Goal-oriented optimal design of experiments for large-scale Bayesian linear inverse problems. <i>SIAM J. Sci. Comput.</i> 40(4), A2096–A2122.",
+        "Allgower, E. L. &amp; Georg, K. (1990). <i>Numerical Continuation Methods.</i> Springer.",
+        "Attia, A., Alexanderian, A. &amp; Saibaba, A. K. (2018). Goal-oriented OED for Bayesian linear inverse problems. <i>SIAM J. Sci. Comput.</i> 40(4), A2096–A2122.",
         "Barron, A., Rissanen, J. &amp; Yu, B. (1998). The Minimum Description Length principle in coding and modeling. <i>IEEE Trans. Inf. Theory</i> 44(6), 2743–2760.",
         "Chaloner, K. &amp; Verdinelli, I. (1995). Bayesian experimental design: A review. <i>Statist. Sci.</i> 10(3), 273–304.",
-        "Dudkin, L. M. &amp; Ershov, E. B. (1965). Interindustry balance and material balances of individual products (Iterative Aggregation–Disaggregation). <i>Planovoe Khozyaistvo</i> 5, 59–64.",
+        "Clausewitz, C. von (1832). <i>Vom Kriege</i> (<i>On War</i>). Berlin: Ferdinand Dümmler. [Fog of war &amp; friction.]",
+        "Dudkin, L. M. &amp; Ershov, E. B. (1965). Interindustry balance &amp; Iterative Aggregation–Disaggregation. <i>Planovoe Khozyaistvo</i> 5, 59–64.",
         "Gol'shtein, E. G. &amp; Tret'yakov, N. V. (1974/1989). <i>Modified Lagrangians and Monotone Maps in Optimization.</i> Nauka / Wiley.",
-        "Gutmann, M. &amp; Hyvärinen, A. (2010). Noise-contrastive estimation: A new estimation principle for unnormalized statistical models. <i>AISTATS</i>, 297–304.",
+        "Goodfellow, I., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., Courville, A. &amp; Bengio, Y. (2014). Generative adversarial nets. <i>NeurIPS</i> 27, 2672–2680.",
+        "Gutmann, M. &amp; Hyvärinen, A. (2010). Noise-contrastive estimation for unnormalized statistical models. <i>AISTATS</i>, 297–304.",
         "Heaps, H. S. (1978). <i>Information Retrieval: Computational and Theoretical Aspects.</i> Academic Press.",
         "Howard, R. A. (1966). Information value theory. <i>IEEE Trans. Syst. Sci. Cybern.</i> 2(1), 22–26.",
-        "James, W. &amp; Stein, C. (1961). Estimation with quadratic loss. <i>Proc. 4th Berkeley Symp. Math. Statist. Probab.</i> 1, 361–379.",
-        "Kantorovich, L. V. (1939/1959). <i>Mathematical Methods of Organizing and Planning Production</i>; <i>The Best Use of Economic Resources.</i> USSR Acad. Sci. / Pergamon.",
+        "James, W. &amp; Stein, C. (1961). Estimation with quadratic loss. <i>Proc. 4th Berkeley Symp.</i> 1, 361–379.",
+        "Kantorovich, L. V. (1939/1959). <i>The Best Use of Economic Resources.</i> USSR Acad. Sci. / Pergamon.",
+        "Kolmogorov, A. N. (1965). Three approaches to the quantitative definition of information. <i>Probl. Peredachi Inf.</i> 1(1), 3–11.",
         "Krogh, A. &amp; Vedelsby, J. (1995). Neural network ensembles, cross validation, and active learning. <i>NeurIPS</i> 7, 231–238.",
         "Li, M. &amp; Vitányi, P. (2008). <i>An Introduction to Kolmogorov Complexity and Its Applications</i> (3rd ed.). Springer.",
         "Lindley, D. V. (1956). On a measure of the information provided by an experiment. <i>Ann. Math. Statist.</i> 27(4), 986–1005.",
-        "Nitta, K. R., Jolma, A., Yin, Y., Morgunova, E., Kivioja, T., ... &amp; Taipale, J. (2015). Conservation of transcription factor binding specificities across 600 million years of bilateria evolution (Autoseed). <i>eLife</i> 4, e04837.",
+        "Moltke, H. von (1869). <i>Verordnungen für die höheren Truppenführer</i> (<i>Instructions for Large Unit Commanders</i>). Berlin. [Auftragstaktik; staff roots in Scharnhorst &amp; Gneisenau, 1806–1815.]",
+        "Nitta, K. R., Jolma, A., Yin, Y., ... &amp; Taipale, J. (2015). Conservation of TF binding specificities (Autoseed). <i>eLife</i> 4, e04837.",
         "Novozhilov, V. V. (1967). <i>Problems of Measuring Outlays and Results under Optimal Planning (Затраты обратной связи).</i> Ekonomika.",
+        "Popper, K. R. (1934/1959). <i>Logik der Forschung</i> (<i>The Logic of Scientific Discovery</i>). Springer / Hutchinson.",
         "Rissanen, J. (1978). Modeling by shortest data description. <i>Automatica</i> 14(5), 465–471.",
+        "Schmidhuber, J. (1992). Learning factorial codes by predictability minimization. <i>Neural Comput.</i> 4(6), 863–879.",
+        "Shannon, C. E. (1948). A mathematical theory of communication. <i>Bell Syst. Tech. J.</i> 27, 379–423 &amp; 623–656.",
+        "Simon, H. A. (1962). The architecture of complexity. <i>Proc. Am. Philos. Soc.</i> 106(6), 467–482.",
+        "Solomonoff, R. J. (1964). A formal theory of inductive inference. <i>Inf. Control</i> 7(1–2), 1–22 &amp; 224–254.",
+        "Spufford, F. (2010). <i>Red Plenty.</i> Faber &amp; Faber. [Historical narrative of Kantorovich–Novozhilov planning.]",
+        "Ukkonen, E. (1992). Approximate string-matching with q-grams and maximal matches. <i>Theor. Comput. Sci.</i> 92(1), 191–211.",
+        "Vovk, V., Gammerman, A. &amp; Shafer, G. (2005). <i>Algorithmic Learning in a Random World.</i> Springer. [Conformal calibration.]",
         "Weitzman, M. L. (1979). Optimal search for the best alternative (Pandora's Box). <i>Econometrica</i> 47(3), 641–654.",
+        "Wolfram, S. (2002). <i>A New Kind of Science.</i> Wolfram Media. [Finite-quotient program enumeration.]",
     ]
     half = (len(refs) + 1) // 2
     ref_left = [Paragraph(r, st["ref"]) for r in refs[:half]]
@@ -604,21 +616,20 @@ def build_pdf() -> Path:
     ]))
     story.append(ref_tbl)
 
-    story.append(Spacer(1, 4))
+    story.append(Spacer(1, 2.5))
     story.append(_prompt_box(
         "RELEVANT USER PROMPTS (THIS REPORT)",
         [
             "\"write another one on theoretical foundations, and include key prompts if relevant. not very deep into "
             "practical, name the ideas and describe in words, cite relevant articles. add images where needed\"",
-            "\"can you explain these, and refer to Nitta? and spend bit more time on the primitives also, so the 'first "
-            "principles bit' use 5 pages if needed. for prompts, layer cake, feature injection and visionary vector, "
-            "check the music and picture threads\"",
+            "\"for the theoretical foundations, we should also include Moltke or Clausewitz, or Gneisenau, who? for the "
+            "auftragstaktik. Think also if some other ref is missing, search the prompt logs also\"  |  \"also, adversarial learning, do we cite?\"",
         ],
         st, content_w,
     ))
 
-    story.append(Spacer(1, 5))
-    story.append(HRFlowable(width="100%", thickness=0.75, color=C_TBL_RULE, spaceAfter=3.5))
+    story.append(Spacer(1, 3.5))
+    story.append(HRFlowable(width="100%", thickness=0.75, color=C_TBL_RULE, spaceAfter=2.5))
     prov_left = Paragraph(
         "<b>Formal Verification Provenance</b><br/>"
         "Repository: <font name='DV-Mono' size='6.5'>jutaipal/self-abstracting-networks</font> · "
