@@ -1,0 +1,193 @@
+{
+  "contrast": {
+    "M": [
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        1,
+        -1,
+        0
+      ]
+    ],
+    "attempts": 481,
+    "expr": [
+      "add",
+      [
+        "p012"
+      ],
+      [
+        "sub",
+        [
+          "p201"
+        ],
+        [
+          "p102"
+        ]
+      ]
+    ],
+    "packet": "11101001100010101010100110100100"
+  },
+  "scales": {
+    "clock": {
+      "plan": {
+        "base": "field",
+        "conflicts": [
+          {
+            "axis": "timescale",
+            "concept_a": "field",
+            "concept_b": "clock",
+            "resolution_rule": "Nested two-speed hierarchy: 'field' anchors the slow macro cadence while 'clock' fires in fast micro-bursts strictly inside residual/turnaround windows.",
+            "value_a": "slow_macro",
+            "value_b": "fast_micro"
+          }
+        ],
+        "context_gates": [
+          "Active gate: share one length scale across both components"
+        ],
+        "credits": [],
+        "gigo_coherence_checks": [
+          "Target intelligibility: output MUST remain natively coherent as 'science' (zero word-salad / random noise).",
+          "Orthogonality check: every source concept must remain individually recognizable on its assigned scale without cancelling another source.",
+          "Crystal preservation check: stripping the injected micro-motifs must still leave the intact macro skeleton of 'field'."
+        ],
+        "guarantee_summary": "Cross-domain semantic composition: structural orthogonality & conflict nesting audited; NO statistical FWER/MDL guarantee (no numeric target y).",
+        "guarantee_tier": "structural_heuristic_no_fwer",
+        "has_formal_guarantee": false,
+        "injected": [
+          "clock"
+        ],
+        "inspiration_associations": [],
+        "instruction": "nested_inject(['field', 'clock'] -> science)",
+        "kintsugi_shift_7d": null,
+        "kintsugi_vector_applied": false,
+        "locked_crystal_invariants": [],
+        "masterpiece_shift_7d": null,
+        "masterpiece_vector_applied": false,
+        "max_duration_s": null,
+        "mode": "nested_inject",
+        "nested_injection_rules": [],
+        "orthogonality_score": 0.7418,
+        "redundant_warning": false,
+        "rendered_output": null,
+        "target_medium": "science",
+        "target_projections": [
+          "[field -> science] Map granularity=hierarchical, timescale=slow_macro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'.",
+          "[clock -> science] Map granularity=discrete_atomic, timescale=fast_micro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'."
+        ],
+        "target_vector_7d": [
+          0.0,
+          -1.0,
+          -0.5,
+          -0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "title": null
+      },
+      "translation": {
+        "attempts": 169,
+        "expr": [
+          "over",
+          [
+            "square",
+            [
+              "c"
+            ]
+          ],
+          [
+            "g"
+          ]
+        ],
+        "packet": "11100011100100100001100000",
+        "stages": 1
+      }
+    },
+    "motion": {
+      "plan": {
+        "base": "field",
+        "conflicts": [
+          {
+            "axis": "timescale",
+            "concept_a": "field",
+            "concept_b": "motion",
+            "resolution_rule": "Nested two-speed hierarchy: 'field' anchors the slow macro cadence while 'motion' fires in fast micro-bursts strictly inside residual/turnaround windows.",
+            "value_a": "slow_macro",
+            "value_b": "fast_micro"
+          }
+        ],
+        "context_gates": [
+          "Active gate: share one length scale across both components"
+        ],
+        "credits": [],
+        "gigo_coherence_checks": [
+          "Target intelligibility: output MUST remain natively coherent as 'science' (zero word-salad / random noise).",
+          "Orthogonality check: every source concept must remain individually recognizable on its assigned scale without cancelling another source.",
+          "Crystal preservation check: stripping the injected micro-motifs must still leave the intact macro skeleton of 'field'."
+        ],
+        "guarantee_summary": "Cross-domain semantic composition: structural orthogonality & conflict nesting audited; NO statistical FWER/MDL guarantee (no numeric target y).",
+        "guarantee_tier": "structural_heuristic_no_fwer",
+        "has_formal_guarantee": false,
+        "injected": [
+          "motion"
+        ],
+        "inspiration_associations": [],
+        "instruction": "nested_inject(['field', 'motion'] -> science)",
+        "kintsugi_shift_7d": null,
+        "kintsugi_vector_applied": false,
+        "locked_crystal_invariants": [],
+        "masterpiece_shift_7d": null,
+        "masterpiece_vector_applied": false,
+        "max_duration_s": null,
+        "mode": "nested_inject",
+        "nested_injection_rules": [],
+        "orthogonality_score": 0.7418,
+        "redundant_warning": false,
+        "rendered_output": null,
+        "target_medium": "science",
+        "target_projections": [
+          "[field -> science] Map granularity=hierarchical, timescale=slow_macro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'.",
+          "[motion -> science] Map granularity=discrete_atomic, timescale=fast_micro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'."
+        ],
+        "target_vector_7d": [
+          0.0,
+          -1.0,
+          -0.5,
+          -0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "title": null
+      },
+      "translation": {
+        "attempts": 1446,
+        "expr": [
+          "cbrt",
+          [
+            "over",
+            [
+              "square",
+              [
+                "D"
+              ]
+            ],
+            [
+              "g"
+            ]
+          ]
+        ],
+        "packet": "11100111100011100100100001100000",
+        "stages": 1
+      }
+    }
+  }
+}
