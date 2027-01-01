@@ -1,0 +1,17 @@
+policy	mode	n	correct	wrong	ambiguous	incompatible
+designed	real	1024	1024	0	0	0
+designed	wire	1024	1024	0	0	0
+short	real	1024	1024	0	0	0
+short	wire	1024	1024	0	0	0
+random	real	1024	627	0	397	0
+random	wire	1024	381	0	643	0
+static	real	1024	0	0	1024	0
+static	wire	1024	0	0	1024	0
+no_push	real	1024	0	0	1024	0
+no_push	wire	1024	0	0	1024	0
+drift	real	1024	370	41	0	613
+drift	wire	1024	536	96	0	392
+reversed	real	1024	0	1024	0	0
+reversed	wire	1024	0	1024	0	0
+off_grid	real	256	0	0	0	256
+off_grid	wire	256	0	0	0	256
