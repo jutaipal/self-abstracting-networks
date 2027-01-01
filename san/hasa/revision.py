@@ -148,6 +148,8 @@ class Experiment:
     kind: str
     considered: int
     score: float
+    radius: float | None = None
+    guaranteed_split: bool = False
 
 
 class RevisionSession:
@@ -244,6 +246,23 @@ class RevisionSession:
         radius = float(radius)
         if not math.isfinite(radius) or radius<0:
             raise ValueError("invalid measurement radius")
+        return self._propose(radius, feasible, None)
+
+    def propose_ladder(self, radii, *, feasible=None):
+        """Prefer the coarsest radius giving guaranteed progress on the sampled settings.
+
+        A sorted adjacent gap > 2r prevents any reading from keeping both sides.
+        If even the finest instrument has no such gap, report a heuristic proposal
+        at that radius. Use the finest instrument for the final falsification.
+        """
+        levels = sorted({float(x) for x in radii},reverse=True)
+        if not levels or not all(math.isfinite(e) and e>=0 for e in levels):
+            raise ValueError("invalid precision ladder")
+        if self.random_design:
+            raise ValueError("precision selection requires scored settings")
+        return self._propose(levels[-1], feasible, levels)
+
+    def _propose(self, radius, feasible, levels):
         if self.pending is not None:
             raise ValueError("record the pending result first")
         if self.status not in ("ambiguous","provisional"):
@@ -259,6 +278,8 @@ class RevisionSession:
         if not len(points):
             return None
         kind = "challenge" if len(self.pool)==1 else "separate"
+        considered = len(points)
+        guaranteed = False
         if self.random_design:
             points = points[:1]
             scores = np.zeros(1)
@@ -266,14 +287,24 @@ class RevisionSession:
             scores = self._challenge(points)
             self.evaluations += 2*len(points)
         else:
-            scores = self._separation(self.predictions(points),radius)
-            self.evaluations += len(points)*len(self.pool)
+            pred = self.predictions(points)
+            self.evaluations += pred.size
+            if levels is not None:
+                largest = np.diff(np.sort(pred,axis=1),axis=1).max(axis=1)
+                for e in levels:
+                    ok = largest>2*e
+                    if ok.any():
+                        radius,guaranteed = e,True
+                        pred,points = pred[ok],points[ok]
+                        break
+            scores = self._separation(pred,radius)
         if not np.isfinite(scores).all():
             raise ArithmeticError("invalid design score")
         j = int(np.argmax(scores))
         if not self.random_design and scores[j]<=0:
             return None
-        self.pending = Experiment(tuple(map(float,points[j])),kind,len(points),float(scores[j]))
+        self.pending = Experiment(tuple(map(float,points[j])),kind,1 if self.random_design else considered,
+                                  float(scores[j]),radius if levels is not None else None,guaranteed)
         return self.pending
 
     def record(self, settings, value, radius):
@@ -285,6 +316,8 @@ class RevisionSession:
         pending = self.pending
         if pending is not None and not np.array_equal(point[0],pending.settings):
             raise ValueError("observation does not match proposal")
+        if pending is not None and pending.radius is not None and e!=pending.radius:
+            raise ValueError("observation radius does not match the precision request")
         if not self.pool:
             raise ValueError("no candidates for another observation")
         yhat = self.predictions(point)[0]

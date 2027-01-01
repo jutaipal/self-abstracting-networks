@@ -70,6 +70,25 @@ class RevisionTests(unittest.TestCase):
         a.record([1,.5],.5,.01)
         self.assertIsNone(a.propose(.01))
 
+    def test_resolution_request(self):
+        s = RevisionSession(self.d,[(1,1),(.5,.5)],mode="old")
+        q = s.propose_ladder([.01,.125,.1])
+        self.assertEqual(q.radius,.1)  # .5 - .25 = .25, touching is not enough
+        self.assertTrue(q.guaranteed_split)
+        with self.assertRaises(ValueError):
+            s.record(q.settings,.25,.125)
+        self.assertEqual(s.record(q.settings,.25,.1),"provisional")
+        p = RevisionSession(self.d,self.box,mode="old")
+        p.record([1,.5],.5,.01)
+        self.assertEqual(p.propose_ladder([.1,.01]).radius,.01)
+        a = RevisionSession(self.d,self.box)
+        for ladder in ([],[np.nan],[1.,-.1]):
+            with self.assertRaises(ValueError):
+                a.propose_ladder(ladder)
+        q = a.propose_ladder([3.,4.])
+        self.assertFalse(q.guaranteed_split)
+        self.assertEqual(q.radius,3.)
+
     def test_repeat(self):
         a,b = [RevisionSession(self.d,self.box,seed=42) for _ in range(2)]
         self.assertEqual(a.propose(.025),b.propose(.025))

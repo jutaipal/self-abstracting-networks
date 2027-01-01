@@ -1,0 +1,7 @@
+# Exploratory resolution policy, 1 January 2027
+
+The primary [scoreboard](out/summary.tsv) at 94f32da leaves 18/20 previous errors ambiguous in the learned language. This analysis follows inspection of those outcomes. Keep that scoreboard fixed.
+
+Hypothesis: a single quadratic gate and two tied weaker gates are too close to distinguish by the old noiseless protocol for those 18. Check the gap analytically on the whole domain and verify the two remaining programs by replay. Resume the 18 original records, allowing two additional queries. Separately restart all cases from the old first observation with a maximum of six follow-ups. For each separation the learner may request a radius from 0.025000001 divided by 1, 2, 4, 8, 16 or 32. Prefer the coarsest level with a gap guaranteeing elimination of at least one rival, then the previous design score. Use the finest level for a final independent challenge, also for fallback if no robust split exists. Extra precision is a resource. Do not assume that instruments with these capabilities exist.
+
+Run on the original curved, adversarial and plain cases plus fresh nested and unseen cases. Test independent uniform errors within the requested bound on the curved set. As a negative control, permute the follow-up actuator wiring consistently within seed (exchange both active columns for inactive ones), keeping the original panels and first answer untouched. This deliberately breaks the measurement link. Check for spurious confirmations. No tuning on the new follow-up outcomes.
