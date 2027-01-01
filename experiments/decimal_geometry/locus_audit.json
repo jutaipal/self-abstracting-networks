@@ -1,0 +1,114 @@
+{
+  "source": "646824921f298161c613b24a3df92fa55cf53e2e/benchmarks/biophys_bolton/results/human_lentimpra_3seed_cagi5_rigor_gpu_game.json",
+  "delta_r": {
+    "BCL11A": -0.0192,
+    "F9": 0.0309,
+    "GP1BA": 0.0171,
+    "HBB": -0.0001,
+    "HBG1": 0.0164,
+    "LDLR": 0.0879,
+    "PKLR-48h": 0.0067,
+    "SORT1": 0.0048
+  },
+  "equal_locus": {
+    "n": 8,
+    "mean_delta": 0.0180625,
+    "wins": 6,
+    "flips": 256,
+    "two_sided_fraction": 0.109375,
+    "conservative_rounding_bounds": [
+      0.09375,
+      0.109375
+    ]
+  },
+  "omit_one": {
+    "BCL11A": {
+      "n": 7,
+      "mean_delta": 0.023385714285714287,
+      "wins": 6,
+      "flips": 128,
+      "two_sided_fraction": 0.03125,
+      "conservative_rounding_bounds": [
+        0.0,
+        0.03125
+      ]
+    },
+    "F9": {
+      "n": 7,
+      "mean_delta": 0.01622857142857143,
+      "wins": 5,
+      "flips": 128,
+      "two_sided_fraction": 0.21875,
+      "conservative_rounding_bounds": [
+        0.1875,
+        0.21875
+      ]
+    },
+    "GP1BA": {
+      "n": 7,
+      "mean_delta": 0.0182,
+      "wins": 5,
+      "flips": 128,
+      "two_sided_fraction": 0.1875,
+      "conservative_rounding_bounds": [
+        0.15625,
+        0.1875
+      ]
+    },
+    "HBB": {
+      "n": 7,
+      "mean_delta": 0.02065714285714286,
+      "wins": 6,
+      "flips": 128,
+      "two_sided_fraction": 0.109375,
+      "conservative_rounding_bounds": [
+        0.09375,
+        0.109375
+      ]
+    },
+    "HBG1": {
+      "n": 7,
+      "mean_delta": 0.0183,
+      "wins": 5,
+      "flips": 128,
+      "two_sided_fraction": 0.1875,
+      "conservative_rounding_bounds": [
+        0.15625,
+        0.1875
+      ]
+    },
+    "LDLR": {
+      "n": 7,
+      "mean_delta": 0.008085714285714286,
+      "wins": 5,
+      "flips": 128,
+      "two_sided_fraction": 0.21875,
+      "conservative_rounding_bounds": [
+        0.1875,
+        0.21875
+      ]
+    },
+    "PKLR-48h": {
+      "n": 7,
+      "mean_delta": 0.019685714285714286,
+      "wins": 5,
+      "flips": 128,
+      "two_sided_fraction": 0.15625,
+      "conservative_rounding_bounds": [
+        0.125,
+        0.15625
+      ]
+    },
+    "SORT1": {
+      "n": 7,
+      "mean_delta": 0.019957142857142857,
+      "wins": 5,
+      "flips": 128,
+      "two_sided_fraction": 0.15625,
+      "conservative_rounding_bounds": [
+        0.125,
+        0.15625
+      ]
+    }
+  }
+}
