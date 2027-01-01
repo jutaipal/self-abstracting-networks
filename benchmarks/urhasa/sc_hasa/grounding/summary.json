@@ -1,0 +1,168 @@
+{
+  "markers": {
+    "abstain_blank": 24,
+    "abstain_off": 24,
+    "bits": {
+      "19": 24
+    },
+    "different_marker": 288,
+    "different_vector": 0,
+    "errors": 0,
+    "first_split": {
+      "1": 10,
+      "2": 10,
+      "5": 4
+    },
+    "fits": 24,
+    "identical_singletons": 24,
+    "masks": 1536,
+    "opposite": 24,
+    "pulses": {
+      "6": 24
+    },
+    "random_full": 0,
+    "random_schedules": 1536,
+    "random_split": 1142,
+    "reverse_missing": 24
+  },
+  "reference_executor": {
+    "bits": {
+      "34": 24
+    },
+    "controls": {
+      "bad_all_changed_everywhere": 24,
+      "bad_target_reversed": 24,
+      "localised": 24,
+      "no_write": 24,
+      "opposite_constants": 24,
+      "toggle": 24
+    },
+    "depths": {
+      "4": 96,
+      "8": 96
+    },
+    "distinct_syntax": 96,
+    "first_wrong": {
+      "all_steps": 0,
+      "final_only": 172,
+      "wrong_steps": 3728
+    },
+    "fits": 24,
+    "fixed": {
+      "all_steps": 96,
+      "final_only": 96,
+      "wrong_steps": 6160
+    },
+    "inverted": {
+      "all_steps": 0,
+      "final_only": 0,
+      "wrong_steps": 12320
+    },
+    "joint_remaining": {
+      "1": 24
+    },
+    "learned": {
+      "all_steps": 192,
+      "final_only": 192,
+      "wrong_steps": 0
+    },
+    "repeated_key": 188,
+    "single_state_remaining": {
+      "64": 48
+    },
+    "starts": 1536,
+    "states": [
+      0,
+      7
+    ],
+    "transitions": 12320,
+    "trees": 192,
+    "writes": 1540
+  },
+  "rekey": {
+    "designed_both_lost": {
+      "abstain": 24,
+      "correct": 0,
+      "n": 24
+    },
+    "designed_clean": {
+      "abstain": 0,
+      "correct": 24,
+      "n": 24
+    },
+    "designed_single_loss": {
+      "abstain": 0,
+      "correct": 144,
+      "n": 144
+    },
+    "first_singleton_both_lost": {
+      "abstain": 24,
+      "correct": 0,
+      "n": 24
+    },
+    "first_singleton_clean": {
+      "abstain": 0,
+      "correct": 24,
+      "n": 24
+    },
+    "first_singleton_single_loss": {
+      "abstain": 24,
+      "correct": 120,
+      "n": 144
+    },
+    "mask_sizes": {
+      "2": 12
+    }
+  },
+  "satisfiable": {
+    "conflicted_nodes": 1440,
+    "decisions": 2058,
+    "depths": {
+      "3": 96,
+      "5": 96,
+      "7": 96
+    },
+    "fixed": 144,
+    "inverted": 0,
+    "learned": 288,
+    "matching_actions": 288,
+    "nodes": 1770,
+    "one_wrong": 0,
+    "trees": 288
+  },
+  "shared_keys": {
+    "depths": {
+      "2": 192,
+      "4": 192,
+      "6": 192
+    },
+    "fixed": {
+      "correct_conflict": 576,
+      "correct_nodes": 1975,
+      "correct_trees": 288,
+      "equal_worlds": 502
+    },
+    "impossible": {
+      "2": 58,
+      "4": 178,
+      "6": 192
+    },
+    "inverted": {
+      "correct_conflict": 576,
+      "correct_nodes": 0,
+      "correct_trees": 0,
+      "equal_worlds": 428
+    },
+    "learned": {
+      "correct_conflict": 576,
+      "correct_nodes": 3950,
+      "correct_trees": 576,
+      "equal_worlds": 576
+    },
+    "nodes": 3950,
+    "positives": 1975,
+    "read_errors": 0,
+    "reads": 2304,
+    "trees": 576
+  }
+}
