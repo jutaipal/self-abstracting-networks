@@ -61,3 +61,20 @@ theorem errorCap (xs : List Nat) (cap : Nat) :
 theorem unrestricted (estimate : List Nat → Nat) (xs : List Nat) :
     ∃ future : Nat, estimate xs < future := ⟨_,Nat.lt_succ_self _⟩
 end Stability
+
+namespace Stability
+theorem shiftCost (xs : List Nat) (c : Nat) :
+    cost (xs.map (fun x => x+c)) = cost xs + xs.length*c := by
+  induction xs with
+  | nil => simp [cost]
+  | cons x xs ih =>
+    simp only [List.map, cost, List.length_cons, Nat.succ_mul, ih]
+    omega
+
+-- Nonnegative offsets let us use least on signed differences to a fixed reference.
+theorem offsetInvariant (xs : List Nat) (m c : Nat) :
+    premium (xs.map (fun x => x+c)) (m+c) = premium xs m := by
+  unfold premium
+  rw [List.length_map, shiftCost, Nat.mul_add]
+  omega
+end Stability

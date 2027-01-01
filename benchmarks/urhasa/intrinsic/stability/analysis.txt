@@ -1,0 +1,106 @@
+results 16
+raw worker CPU median 1.035
+views worker CPU median 1.801
+co2_10103_0 last 0.4895 e 0.5653 [('raw_native', 'raw', 0.5968, 21, False), ('views_mean', 'raw', 0.5968, 21, False), ('views_robust', 'raw', 0.5968, 21, False)]
+co2_11213_0 last 0.4895 e 0.5653 [('raw_native', 'raw', 0.5968, 21, False), ('views_mean', 'raw', 0.5968, 21, False), ('views_robust', 'raw', 0.5968, 21, False)]
+co2_12323_0 last 0.4895 e 0.5653 [('raw_native', 'raw', 0.5446, 22, False), ('views_mean', 'raw', 0.5968, 21, False), ('views_robust', 'raw', 0.5968, 21, False)]
+elnino_10103_0 last 1.1356 e 0.4908 [('raw_native', 'raw', 0.5588, 28, False), ('views_mean', 'raw', 0.5588, 28, False), ('views_robust', 'raw', 0.5588, 28, False)]
+elnino_11213_0 last 1.1356 e 0.4908 [('raw_native', 'raw', 0.5588, 28, False), ('views_mean', 'raw', 0.5588, 28, False), ('views_robust', 'raw', 0.5588, 28, False)]
+elnino_12323_0 last 1.1356 e 0.4908 [('raw_native', 'raw', 0.5588, 28, False), ('views_mean', 'raw', 0.5588, 28, False), ('views_robust', 'raw', 0.5588, 28, False)]
+seattle_10103_0 last 0.5696 e 0.4456 [('raw_native', 'raw', 0.2655, 128, False), ('views_mean', 'raw', 0.2655, 128, False), ('views_robust', 'raw', 0.2655, 128, False)]
+seattle_11213_0 last 0.5696 e 0.4456 [('raw_native', 'raw', 0.2655, 128, False), ('views_mean', 'raw', 0.2655, 128, False), ('views_robust', 'raw', 0.2655, 128, False)]
+seattle_12323_0 last 0.5696 e 0.4456 [('raw_native', 'raw', 0.2655, 128, False), ('views_mean', 'raw', 0.2655, 128, False), ('views_robust', 'raw', 0.2655, 128, False)]
+sf_10103_0 last 0.8857 e 0.4699 [('raw_native', 'raw', 0.3905, 154, True), ('views_mean', 'raw', 0.3905, 154, True), ('views_robust', 'raw', 0.3905, 154, True)]
+sf_11213_0 last 0.8857 e 0.5061 [('raw_native', 'raw', 0.3905, 154, True), ('views_mean', 'raw', 0.3924, 101, True), ('views_robust', 'raw', 0.3924, 101, True)]
+sf_12323_0 last 0.8857 e 0.4699 [('raw_native', 'raw', 0.3905, 154, True), ('views_mean', 'raw', 0.3905, 154, True), ('views_robust', 'raw', 0.3905, 154, True)]
+0.95 raw_native {'absent': 11, 'pass': 1, 'under_e': 1, 'beats_last': 1, 'large': 0, 'changes': 0, 'T': 1}
+0.95 raw_robust {'absent': 11, 'pass': 1, 'under_e': 1, 'beats_last': 1, 'large': 0, 'changes': 0, 'T': 1}
+0.95 views_native {'absent': 9, 'pass': 0, 'under_e': 0, 'beats_last': 3, 'large': 0, 'base absent': 3}
+0.95 views_mean {'absent': 9, 'pass': 0, 'under_e': 0, 'beats_last': 3, 'large': 0, 'base absent': 3}
+0.95 views_half {'absent': 9, 'pass': 0, 'under_e': 0, 'beats_last': 3, 'large': 0, 'base absent': 3}
+0.95 views_robust {'absent': 9, 'pass': 0, 'under_e': 0, 'beats_last': 3, 'large': 0, 'base absent': 3}
+0.95 views_strict {'absent': 12}
+0.95 premium vs mean {'absent': 9, 'pass': 0, 'under_e': 0, 'beats_last': 3, 'large': 0, 'changes': 0, 'T': 3}
+1.0 raw_native {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.0 raw_robust {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.0 views_native {'pass': 6, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 7, 'W': 4, 'T': 6, 'L': 2}
+1.0 views_mean {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 2, 'T': 10, 'L': 2}
+1.0 views_half {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 2, 'T': 10, 'L': 2}
+1.0 views_robust {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 2, 'T': 10, 'L': 2}
+1.0 views_strict {'pass': 3, 'under_e': 3, 'beats_last': 3, 'large': 0, 'changes': 2, 'T': 4, 'L': 2, 'absent': 6}
+1.0 premium vs mean {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.05 raw_native {'pass': 3, 'under_e': 7, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.05 raw_robust {'pass': 3, 'under_e': 7, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.05 views_native {'pass': 6, 'under_e': 9, 'beats_last': 9, 'large': 0, 'changes': 7, 'W': 4, 'T': 6, 'L': 2}
+1.05 views_mean {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 2, 'T': 10, 'L': 2}
+1.05 views_half {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 2, 'T': 10, 'L': 2}
+1.05 views_robust {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 2, 'T': 10, 'L': 2}
+1.05 views_strict {'pass': 3, 'under_e': 3, 'beats_last': 3, 'large': 0, 'changes': 2, 'T': 4, 'L': 2, 'absent': 6}
+1.05 premium vs mean {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.2 raw_native {'pass': 3, 'under_e': 12, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.2 raw_robust {'pass': 3, 'under_e': 12, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.2 views_native {'pass': 6, 'under_e': 11, 'beats_last': 9, 'large': 0, 'changes': 7, 'W': 4, 'T': 6, 'L': 2}
+1.2 views_mean {'pass': 3, 'under_e': 12, 'beats_last': 9, 'large': 0, 'changes': 2, 'T': 10, 'L': 2}
+1.2 views_half {'pass': 3, 'under_e': 12, 'beats_last': 9, 'large': 0, 'changes': 2, 'T': 10, 'L': 2}
+1.2 views_robust {'pass': 3, 'under_e': 12, 'beats_last': 9, 'large': 0, 'changes': 2, 'T': 10, 'L': 2}
+1.2 views_strict {'pass': 3, 'under_e': 6, 'beats_last': 3, 'large': 0, 'changes': 2, 'T': 4, 'L': 2, 'absent': 6}
+1.2 premium vs mean {'pass': 3, 'under_e': 12, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+shift control views_robust {'pass': 1, 'under_e': 3, 'beats_last': 2, 'large': 1308, 'changes': 2, 'T': 2, 'W': 1, 'L': 1}
+rejections Counter({'overfit_hard_block': 9})
+shift control raw_native {'pass': 0, 'under_e': 3, 'beats_last': 1, 'large': 1310, 'changes': 0, 'T': 4}
+rejections Counter({'overfit_hard_block': 9})
+exact 16
+raw worker CPU median 0.871
+views worker CPU median 1.64
+co2_13513_0 last 0.4895 e 0.5653 [('raw_native', 'raw', 0.5446, 22, False), ('views_mean', 'raw', 0.5968, 21, False), ('views_robust', 'raw', 0.5968, 21, False)]
+co2_14717_0 last 0.4895 e 0.5653 [('raw_native', 'raw', 0.5446, 22, False), ('views_mean', 'raw', 0.5968, 21, False), ('views_robust', 'raw', 0.5968, 21, False)]
+co2_15919_0 last 0.4895 e 0.5653 [('raw_native', 'raw', 0.5968, 21, False), ('views_mean', 'raw', 0.5968, 21, False), ('views_robust', 'raw', 0.5968, 21, False)]
+elnino_13513_0 last 1.1356 e 0.4908 [('raw_native', 'raw', 0.5588, 28, False), ('views_mean', 'raw', 0.5588, 28, False), ('views_robust', 'raw', 0.5588, 28, False)]
+elnino_14717_0 last 1.1356 e 0.4908 [('raw_native', 'raw', 0.5588, 28, False), ('views_mean', 'raw', 0.5588, 28, False), ('views_robust', 'raw', 0.5588, 28, False)]
+elnino_15919_0 last 1.1356 e 0.4908 [('raw_native', 'raw', 0.5588, 28, False), ('views_mean', 'raw', 0.5588, 28, False), ('views_robust', 'raw', 0.5588, 28, False)]
+seattle_13513_0 last 0.5696 e 0.5187 [('raw_native', 'raw', 0.3287, 176, False), ('views_mean', 'raw', 0.3287, 176, False), ('views_robust', 'raw', 0.3287, 176, False)]
+seattle_14717_0 last 0.5696 e 0.5187 [('raw_native', 'raw', 0.3287, 176, False), ('views_mean', 'raw', 0.3287, 176, False), ('views_robust', 'raw', 0.3287, 176, False)]
+seattle_15919_0 last 0.5696 e 0.5187 [('raw_native', 'raw', 0.3287, 176, False), ('views_mean', 'raw', 0.3287, 176, False), ('views_robust', 'raw', 0.3287, 176, False)]
+sf_13513_0 last 0.8857 e 0.6209 [('raw_native', 'raw', 0.4067, 41, True), ('views_mean', 'iteration', 0.4066, 33, True), ('views_robust', 'iteration', 0.4066, 33, True)]
+sf_14717_0 last 0.8857 e 0.6209 [('raw_native', 'raw', 0.4067, 41, True), ('views_mean', 'iteration', 0.4066, 33, True), ('views_robust', 'iteration', 0.4066, 33, True)]
+sf_15919_0 last 0.8857 e 0.6209 [('raw_native', 'raw', 0.4067, 41, True), ('views_mean', 'iteration', 0.4066, 33, True), ('views_robust', 'iteration', 0.4066, 33, True)]
+0.95 raw_native {'absent': 12}
+0.95 raw_robust {'absent': 12}
+0.95 views_native {'absent': 9, 'pass': 0, 'under_e': 0, 'beats_last': 3, 'large': 0, 'base absent': 3}
+0.95 views_mean {'absent': 9, 'pass': 0, 'under_e': 0, 'beats_last': 3, 'large': 0, 'base absent': 3}
+0.95 views_half {'absent': 9, 'pass': 0, 'under_e': 0, 'beats_last': 3, 'large': 0, 'base absent': 3}
+0.95 views_robust {'absent': 9, 'pass': 0, 'under_e': 0, 'beats_last': 3, 'large': 0, 'base absent': 3}
+0.95 views_strict {'absent': 12}
+0.95 premium vs mean {'absent': 9, 'pass': 0, 'under_e': 0, 'beats_last': 3, 'large': 0, 'changes': 0, 'T': 3}
+1.0 raw_native {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.0 raw_robust {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.0 views_native {'pass': 5, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 9, 'T': 5, 'W': 7}
+1.0 views_mean {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 5, 'L': 2, 'T': 7, 'W': 3}
+1.0 views_half {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 5, 'L': 2, 'T': 7, 'W': 3}
+1.0 views_robust {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 5, 'L': 2, 'T': 7, 'W': 3}
+1.0 views_strict {'pass': 3, 'under_e': 3, 'beats_last': 3, 'large': 0, 'changes': 5, 'L': 2, 'T': 1, 'absent': 6, 'W': 3}
+1.0 premium vs mean {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.05 raw_native {'pass': 3, 'under_e': 8, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.05 raw_robust {'pass': 3, 'under_e': 8, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.05 views_native {'pass': 5, 'under_e': 9, 'beats_last': 9, 'large': 0, 'changes': 9, 'T': 5, 'W': 7}
+1.05 views_mean {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 5, 'L': 2, 'T': 7, 'W': 3}
+1.05 views_half {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 5, 'L': 2, 'T': 7, 'W': 3}
+1.05 views_robust {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 5, 'L': 2, 'T': 7, 'W': 3}
+1.05 views_strict {'pass': 3, 'under_e': 3, 'beats_last': 3, 'large': 0, 'changes': 5, 'L': 2, 'T': 1, 'absent': 6, 'W': 3}
+1.05 premium vs mean {'pass': 3, 'under_e': 6, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.2 raw_native {'pass': 3, 'under_e': 12, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.2 raw_robust {'pass': 3, 'under_e': 12, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+1.2 views_native {'pass': 5, 'under_e': 12, 'beats_last': 9, 'large': 0, 'changes': 9, 'T': 5, 'W': 7}
+1.2 views_mean {'pass': 3, 'under_e': 12, 'beats_last': 9, 'large': 0, 'changes': 5, 'L': 2, 'T': 7, 'W': 3}
+1.2 views_half {'pass': 3, 'under_e': 12, 'beats_last': 9, 'large': 0, 'changes': 5, 'L': 2, 'T': 7, 'W': 3}
+1.2 views_robust {'pass': 3, 'under_e': 12, 'beats_last': 9, 'large': 0, 'changes': 5, 'L': 2, 'T': 7, 'W': 3}
+1.2 views_strict {'pass': 3, 'under_e': 9, 'beats_last': 6, 'large': 0, 'changes': 5, 'L': 2, 'T': 4, 'absent': 3, 'W': 3}
+1.2 premium vs mean {'pass': 3, 'under_e': 12, 'beats_last': 9, 'large': 0, 'changes': 0, 'T': 12}
+shift control views_robust {'pass': 0, 'under_e': 3, 'beats_last': 1, 'large': 1349, 'changes': 1, 'T': 3, 'L': 1}
+rejections Counter({'overfit_hard_block': 9})
+shift control raw_native {'pass': 0, 'under_e': 3, 'beats_last': 1, 'large': 1310, 'changes': 0, 'T': 4}
+rejections Counter({'overfit_hard_block': 9})
+results relative vs native views {'pass': 6, 'under_e': 9, 'beats_last': 9, 'large': 0, 'changes': 2, 'T': 10, 'L': 2}
+results premium vs native views {'pass': 6, 'under_e': 9, 'beats_last': 9, 'large': 0, 'changes': 2, 'T': 10, 'L': 2}
+exact relative vs native views {'pass': 4, 'under_e': 9, 'beats_last': 9, 'large': 0, 'changes': 4, 'T': 9, 'L': 3}
+exact premium vs native views {'pass': 5, 'under_e': 9, 'beats_last': 9, 'large': 0, 'changes': 5, 'L': 4, 'T': 7, 'W': 1}
