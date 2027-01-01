@@ -1,0 +1,78 @@
+shift False cases 9 left 63 unique 63
+layers_macro promoted 1 W/T/L 0 9 0 large 535 work 2 2 rmse [  0.3875   0.7253   0.6943  60.4252  63.6184  55.0685 210.689  204.1326
+ 154.6656]
+forward_macro promoted 3 W/T/L 2 6 1 large 534 work 6 6 rmse [  0.3875   0.7253   0.6943  52.7932  50.4379  55.0685 210.689  204.1326
+ 165.5432]
+withdraw_macro promoted 0 W/T/L 0 8 1 large 537 work 0 0 rmse [  0.3875   0.7253   0.6943  60.4252  63.6184  55.0685 210.689  204.1326
+ 206.6428]
+expr_short_macro promoted 2 W/T/L 2 6 1 large 534 work 4 4 rmse [  0.3875   0.7253   0.6943  52.7932  50.4379  55.0685 210.689  204.1326
+ 206.6428]
+pair_macro promoted 3 W/T/L 2 6 1 large 534 work 6 6 rmse [  0.3875   0.7253   0.6943  52.7932  50.4379  55.0685 210.689  204.1326
+ 165.5432]
+exhaustive_macro promoted 4 W/T/L 2 5 2 large 538 work 8 6 rmse [  0.4082   0.7253   0.6943  52.7932  50.4379  55.0685 210.689  204.1326
+ 157.4906]
+layers_live promoted 2 W/T/L 1 8 0 large 532 work 3 2 rmse [  0.3875   0.7253   0.6943  60.4252  56.7733  55.0685 210.689  204.1326
+ 154.6656]
+forward_live promoted 3 W/T/L 2 6 1 large 534 work 6 4 rmse [  0.3875   0.7253   0.6943  52.7932  56.7733  55.0685 210.689  204.1326
+ 165.5432]
+withdraw_live promoted 3 W/T/L 1 6 2 large 555 work 15 8 rmse [  0.6364   0.7253   0.6943  52.7932  63.6184  55.0685 210.689  204.1326
+ 165.7933]
+expr_short_live promoted 2 W/T/L 2 6 1 large 534 work 4 4 rmse [  0.3875   0.7253   0.6943  52.7932  50.4379  55.0685 210.689  204.1326
+ 206.6428]
+pair_live promoted 3 W/T/L 2 6 1 large 534 work 6 6 rmse [  0.3875   0.7253   0.6943  52.7932  50.4379  55.0685 210.689  204.1326
+ 165.5432]
+exhaustive_live promoted 4 W/T/L 2 5 2 large 538 work 8 6 rmse [  0.4082   0.7253   0.6943  52.7932  50.4379  55.0685 210.689  204.1326
+ 157.4906]
+layers_weights promoted 1 W/T/L 1 7 1 large 532 work 4 0 rmse [  0.3875   0.7253   0.6943  60.4252  55.782   55.0685 210.689  204.1326
+ 206.6428]
+forward_weights promoted 1 W/T/L 1 7 1 large 532 work 2 1 rmse [  0.3875   0.7253   0.6943  60.4252  54.3389  55.0685 210.689  204.1326
+ 206.6428]
+withdraw_weights promoted 1 W/T/L 1 7 1 large 532 work 5 0 rmse [  0.3875   0.7253   0.6943  60.4252  55.782   55.0685 210.689  204.1326
+ 206.6428]
+expr_short_weights promoted 1 W/T/L 1 7 1 large 532 work 1 1 rmse [  0.3875   0.7253   0.6943  60.4252  54.3389  55.0685 210.689  204.1326
+ 206.6428]
+pair_weights promoted 1 W/T/L 1 7 1 large 532 work 1 1 rmse [  0.3875   0.7253   0.6943  60.4252  54.3389  55.0685 210.689  204.1326
+ 206.6428]
+exhaustive_weights promoted 2 W/T/L 1 6 2 large 536 work 6 0 rmse [  0.4082   0.7253   0.6943  60.4252  55.782   55.0685 210.689  204.1326
+ 206.6428]
+Q test % [  0.   -23.4    0.    -4.34 -10.76   0.    -2.15   0.    -0.26] all stages better 2
+H test % [  0.     0.     0.     0.   -10.76   0.     0.     0.   -28.45] all stages better 2
+radius test % [  0.     0.     0.     0.   -10.76   0.     0.     0.   -28.45] all stages better 2
+excess test % [  0.     0.     0.     0.   -10.76   0.     0.     0.     0.  ] all stages better 1
+L test % [ -7.     0.     0.    -5.41 -14.59   0.     2.79   0.     0.  ] all stages better 1
+F test % [  0.     0.   -17.42   1.46 -20.25   0.     2.59   0.    -0.45] all stages better 3
+G test % [  0.    -0.67   0.     0.   -10.76   0.     0.     0.    -4.53] all stages better 2
+T test % [  0.     0.73   0.   -12.63 -11.16   0.     0.     0.     0.78] all stages better 2
+HG test % [  0.     0.     0.     0.     0.     0.     0.     0.   -25.05] all stages better 1
+HGT test % [  0.     0.     0.     0.    12.56   0.     0.     0.   -27.18] all stages better 1
+allH test % [  0.     0.     0.    20.21   9.43   0.     0.     0.   -19.32] all stages better 1
+allG test % [0. 0. 0. 0. 0. 0. 0. 0. 0.] all stages better 0
+allT test % [ 0.   -0.15  0.    2.85  0.    0.    0.    0.    0.  ] all stages better 0
+all test % [ -7.     0.05 -12.43  -2.72 -12.32   0.     0.23   0.   -19.52] all stages better 3
+Q W/T/L 45 151 92 range % [-25.    64.24] all stages better 15
+H W/T/L 57 218 13 range % [-28.45  30.81] all stages better 40
+Hradius W/T/L 59 219 10 range % [-28.45  12.56] all stages better 40
+Hexcess W/T/L 5 281 2 range % [-25.    11.89] all stages better 1
+L W/T/L 121 127 40 range % [-43.37  31.  ] all stages better 41
+F W/T/L 51 184 53 range % [-25.    64.24] all stages better 40
+G W/T/L 26 250 12 range % [-10.76  31.  ] all stages better 13
+T W/T/L 88 177 23 range % [-25.    55.89] all stages better 50
+shift True cases 6 left 10 unique 10
+layers_macro promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+forward_macro promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+withdraw_macro promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+expr_short_macro promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+pair_macro promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+exhaustive_macro promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+layers_live promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+forward_live promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+withdraw_live promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+expr_short_live promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+pair_live promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+exhaustive_live promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+layers_weights promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+forward_weights promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+withdraw_weights promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+expr_short_weights promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+pair_weights promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
+exhaustive_weights promoted 0 W/T/L 0 6 0 large 339 work 0 0 rmse [  0.6991   0.6964  52.383   50.8057 226.2212 221.5282]
