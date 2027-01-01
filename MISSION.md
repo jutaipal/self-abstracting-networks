@@ -53,3 +53,7 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 ## Active critic diagnostic
 
 [Critic capacity and visibility](adversarial_self_abstractor/particular/critics/README.md) links the [model-size investigation](adversarial_self_abstractor/particular/landscape/README.md) to the [adversarial branch](https://github.com/jutaipal/self-abstracting-networks/tree/adversarial-self-abstractor/adversarial_self_abstractor). Require a way to challenge every hard feature grouping with a joint view. Use fresh evidence before accepting a repair. Reserve the word unidentifiable for alternatives with an actual indistinguishability argument.
+
+## Voice diagnostic
+
+[Reversible acoustic controls](signed_recursive_autoseed/reversible_voice/README.md) on `singer-reversible-primitives` tests whether a representation preserves distinct pronunciations. The parent `signed-recursive-autoseed` contains the v4 baseline. Acoustic separation is measurable here. Recognition by listeners remains untested.

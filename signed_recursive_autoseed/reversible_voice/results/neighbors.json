@@ -1,0 +1,688 @@
+{
+  "onset": [
+    {
+      "item": "flite/slt/lid.wav",
+      "neighbor": "flite/rms/main.wav",
+      "xcorr": 0.622997803707206,
+      "highpass_xcorr": 0.0825922946813801,
+      "strongest_Hz": [
+        167.0,
+        169.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/slt/lock.wav",
+      "neighbor": "flite/rms/make.wav",
+      "xcorr": 0.6221097402578579,
+      "highpass_xcorr": 0.0733899385775295,
+      "strongest_Hz": [
+        171.0,
+        170.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/slt/wid.wav",
+      "neighbor": "flite/rms/led.wav",
+      "xcorr": 0.5400675779003871,
+      "highpass_xcorr": 0.12785921569065178,
+      "strongest_Hz": [
+        176.0,
+        169.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/slt/rid.wav",
+      "neighbor": "flite/rms/late.wav",
+      "xcorr": 0.4710441004208003,
+      "highpass_xcorr": 0.07694784007030285,
+      "strongest_Hz": [
+        157.0,
+        169.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/slt/mid.wav",
+      "neighbor": "flite/rms/late.wav",
+      "xcorr": 0.42883078607398056,
+      "highpass_xcorr": 0.12007945614095718,
+      "strongest_Hz": [
+        158.0,
+        169.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/slt/light.wav",
+      "neighbor": "flite/rms/me.wav",
+      "xcorr": 0.408392233652492,
+      "highpass_xcorr": 0.05821147977761702,
+      "strongest_Hz": [
+        178.0,
+        169.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/slt/right.wav",
+      "neighbor": "flite/rms/me.wav",
+      "xcorr": 0.40601142134001694,
+      "highpass_xcorr": 0.06095260339854843,
+      "strongest_Hz": [
+        174.0,
+        169.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/slt/law.wav",
+      "neighbor": "flite/rms/mate.wav",
+      "xcorr": 0.40319232526335036,
+      "highpass_xcorr": 0.03523003459729916,
+      "strongest_Hz": [
+        196.0,
+        165.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/slt/white.wav",
+      "neighbor": "flite/rms/me.wav",
+      "xcorr": 0.39172442529124196,
+      "highpass_xcorr": 0.06573420464769085,
+      "strongest_Hz": [
+        182.0,
+        169.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/slt/raw.wav",
+      "neighbor": "flite/rms/mate.wav",
+      "xcorr": 0.3847555999973006,
+      "highpass_xcorr": 0.03676762052388838,
+      "strongest_Hz": [
+        197.0,
+        165.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/slt/rock.wav",
+      "neighbor": "flite/rms/mate.wav",
+      "xcorr": 0.3585503580428688,
+      "highpass_xcorr": 0.07560690836614552,
+      "strongest_Hz": [
+        190.0,
+        165.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/slt/wah.wav",
+      "neighbor": "flite/rms/mate.wav",
+      "xcorr": 0.33516954903458973,
+      "highpass_xcorr": 0.06316409938200511,
+      "strongest_Hz": [
+        189.0,
+        165.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/slt/might.wav",
+      "neighbor": "flite/rms/meef.wav",
+      "xcorr": 0.3195321041174744,
+      "highpass_xcorr": 0.0729249715768945,
+      "strongest_Hz": [
+        184.0,
+        170.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/slt/ma.wav",
+      "neighbor": "flite/rms/mate.wav",
+      "xcorr": 0.2818592861951887,
+      "highpass_xcorr": 0.06586962466317457,
+      "strongest_Hz": [
+        191.0,
+        165.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/kal16/mid.wav",
+      "neighbor": "flite/awb/moon.wav",
+      "xcorr": 0.25662744433301626,
+      "highpass_xcorr": 0.12191489970287699,
+      "strongest_Hz": [
+        211.0,
+        227.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/kal16/wid.wav",
+      "neighbor": "flite/awb/re.wav",
+      "xcorr": 0.2412176904246564,
+      "highpass_xcorr": 0.0921541519882158,
+      "strongest_Hz": [
+        425.0,
+        141.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/kal16/lid.wav",
+      "neighbor": "flite/awb/moon.wav",
+      "xcorr": 0.23817786769702737,
+      "highpass_xcorr": 0.11902661808756484,
+      "strongest_Hz": [
+        211.0,
+        227.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/slt/wok.wav",
+      "neighbor": "flite/rms/me.wav",
+      "xcorr": 0.19100442269015103,
+      "highpass_xcorr": 0.04096575969927586,
+      "strongest_Hz": [
+        185.0,
+        169.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/kal16/rid.wav",
+      "neighbor": "flite/awb/rate.wav",
+      "xcorr": 0.1888999026988853,
+      "highpass_xcorr": 0.08940360492661355,
+      "strongest_Hz": [
+        485.0,
+        241.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/kal16/rock.wav",
+      "neighbor": "flite/awb/lie.wav",
+      "xcorr": 0.16686120814685038,
+      "highpass_xcorr": 0.2609738808747206,
+      "strongest_Hz": [
+        739.0,
+        128.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/kal16/ma.wav",
+      "neighbor": "flite/awb/moon.wav",
+      "xcorr": 0.14896446393993143,
+      "highpass_xcorr": 0.05160904689874215,
+      "strongest_Hz": [
+        727.0,
+        227.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/kal16/right.wav",
+      "neighbor": "flite/rms/wed.wav",
+      "xcorr": 0.14670159097153906,
+      "highpass_xcorr": 0.1261227086975055,
+      "strongest_Hz": [
+        631.0,
+        169.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/kal16/raw.wav",
+      "neighbor": "flite/awb/med.wav",
+      "xcorr": 0.1395313174601166,
+      "highpass_xcorr": 0.04153105705163417,
+      "strongest_Hz": [
+        625.0,
+        133.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "flite/kal16/wok.wav",
+      "neighbor": "flite/awb/lie.wav",
+      "xcorr": 0.13667356818628104,
+      "highpass_xcorr": 0.2257074646225133,
+      "strongest_Hz": [
+        738.0,
+        128.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/kal16/wah.wav",
+      "neighbor": "flite/awb/why.wav",
+      "xcorr": 0.13345249021546857,
+      "highpass_xcorr": 0.1701326649773424,
+      "strongest_Hz": [
+        723.0,
+        129.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/slt/mock.wav",
+      "neighbor": "flite/awb/loom.wav",
+      "xcorr": 0.13238959372956804,
+      "highpass_xcorr": 0.05644994758998801,
+      "strongest_Hz": [
+        191.0,
+        143.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/kal16/lock.wav",
+      "neighbor": "flite/awb/lie.wav",
+      "xcorr": 0.13077256148760136,
+      "highpass_xcorr": 0.21010303259514831,
+      "strongest_Hz": [
+        657.0,
+        128.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/kal16/white.wav",
+      "neighbor": "flite/awb/wed.wav",
+      "xcorr": 0.12443853384198256,
+      "highpass_xcorr": 0.10659235159292546,
+      "strongest_Hz": [
+        603.0,
+        237.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/kal16/light.wav",
+      "neighbor": "flite/awb/lane.wav",
+      "xcorr": 0.1242247872113385,
+      "highpass_xcorr": 0.0407110037621675,
+      "strongest_Hz": [
+        735.0,
+        253.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/kal16/law.wav",
+      "neighbor": "flite/rms/low.wav",
+      "xcorr": 0.12054537599574548,
+      "highpass_xcorr": 0.10441256034926054,
+      "strongest_Hz": [
+        605.0,
+        169.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/kal16/mock.wav",
+      "neighbor": "flite/awb/rye.wav",
+      "xcorr": 0.11267148031958689,
+      "highpass_xcorr": 0.1599107092773447,
+      "strongest_Hz": [
+        737.0,
+        253.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "flite/kal16/might.wav",
+      "neighbor": "flite/awb/moon.wav",
+      "xcorr": 0.09462222935606945,
+      "highpass_xcorr": 0.04926559085457643,
+      "strongest_Hz": [
+        731.0,
+        227.0
+      ],
+      "correct": false
+    }
+  ],
+  "vowel": [
+    {
+      "item": "vs/voicebanks/female/f9/u.wav",
+      "neighbor": "vs/voicebanks/female/f6/o.wav",
+      "xcorr": 0.9796562625707392,
+      "highpass_xcorr": 0.9735009408259837,
+      "strongest_Hz": [
+        723.0,
+        722.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/female/f8/e.wav",
+      "neighbor": "vs/voicebanks/female/f3/e.wav",
+      "xcorr": 0.9769206723942102,
+      "highpass_xcorr": 0.9176698747617374,
+      "strongest_Hz": [
+        718.0,
+        718.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/female/f8/i.wav",
+      "neighbor": "vs/voicebanks/female/f6/i.wav",
+      "xcorr": 0.9768899689830601,
+      "highpass_xcorr": 0.8532607922539424,
+      "strongest_Hz": [
+        715.0,
+        715.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/female/f9/i.wav",
+      "neighbor": "vs/voicebanks/female/f6/o.wav",
+      "xcorr": 0.9655746937934748,
+      "highpass_xcorr": 0.9051223978388849,
+      "strongest_Hz": [
+        724.0,
+        722.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/female/f9/e.wav",
+      "neighbor": "vs/voicebanks/female/f2/u.wav",
+      "xcorr": 0.965527573005605,
+      "highpass_xcorr": 0.8511803480784608,
+      "strongest_Hz": [
+        715.0,
+        716.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "vs/voicebanks/female/f7/i.wav",
+      "neighbor": "vs/voicebanks/female/f6/o.wav",
+      "xcorr": 0.9595924069069075,
+      "highpass_xcorr": 0.8594513506081546,
+      "strongest_Hz": [
+        721.0,
+        722.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/female/f7/e.wav",
+      "neighbor": "vs/voicebanks/female/f3/o.wav",
+      "xcorr": 0.9422276870840633,
+      "highpass_xcorr": 0.9101535083851569,
+      "strongest_Hz": [
+        722.0,
+        722.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/female/f9/o.wav",
+      "neighbor": "vs/voicebanks/female/f3/i.wav",
+      "xcorr": 0.9389077534110073,
+      "highpass_xcorr": 0.803517969306779,
+      "strongest_Hz": [
+        721.0,
+        722.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/female/f7/o.wav",
+      "neighbor": "vs/voicebanks/female/f3/o.wav",
+      "xcorr": 0.918413206517041,
+      "highpass_xcorr": 0.9168379405615948,
+      "strongest_Hz": [
+        1446.0,
+        722.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/female/f9/a.wav",
+      "neighbor": "vs/voicebanks/female/f3/a.wav",
+      "xcorr": 0.9138706726510274,
+      "highpass_xcorr": 0.937891496463166,
+      "strongest_Hz": [
+        719.0,
+        720.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "vs/voicebanks/female/f8/u.wav",
+      "neighbor": "vs/voicebanks/female/f6/a.wav",
+      "xcorr": 0.9101484105787616,
+      "highpass_xcorr": 0.7393871982315203,
+      "strongest_Hz": [
+        715.0,
+        716.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/female/f7/a.wav",
+      "neighbor": "vs/voicebanks/female/f4/a.wav",
+      "xcorr": 0.8751421165202763,
+      "highpass_xcorr": 0.8399753786749735,
+      "strongest_Hz": [
+        1402.0,
+        702.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "vs/voicebanks/male/m9/o.wav",
+      "neighbor": "vs/voicebanks/male/m1/a.wav",
+      "xcorr": 0.8680574705684769,
+      "highpass_xcorr": 0.975963392799526,
+      "strongest_Hz": [
+        1037.0,
+        1036.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "vs/voicebanks/female/f8/a.wav",
+      "neighbor": "vs/voicebanks/female/f6/u.wav",
+      "xcorr": 0.8506650956341075,
+      "highpass_xcorr": 0.6777145810250085,
+      "strongest_Hz": [
+        713.0,
+        713.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "vs/voicebanks/female/f8/o.wav",
+      "neighbor": "vs/voicebanks/female/f6/u.wav",
+      "xcorr": 0.8460633786319328,
+      "highpass_xcorr": 0.6817757497434704,
+      "strongest_Hz": [
+        714.0,
+        713.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/male/m10/o.wav",
+      "neighbor": "vs/voicebanks/female/f5/u.wav",
+      "xcorr": 0.8336263186951656,
+      "highpass_xcorr": 0.22259945563981362,
+      "strongest_Hz": [
+        530.0,
+        533.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/male/m9/i.wav",
+      "neighbor": "vs/voicebanks/male/m8/e.wav",
+      "xcorr": 0.801420315547206,
+      "highpass_xcorr": 0.3281953885075507,
+      "strongest_Hz": [
+        517.0,
+        517.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "vs/voicebanks/male/m10/a.wav",
+      "neighbor": "vs/voicebanks/male/m6/a.wav",
+      "xcorr": 0.7614613896398643,
+      "highpass_xcorr": 0.8152625880746781,
+      "strongest_Hz": [
+        1070.0,
+        1067.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/male/m9/e.wav",
+      "neighbor": "vs/voicebanks/male/m5/o.wav",
+      "xcorr": 0.7534108501169743,
+      "highpass_xcorr": 0.38109661013841517,
+      "strongest_Hz": [
+        521.0,
+        523.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/male/m9/a.wav",
+      "neighbor": "vs/voicebanks/male/m3/a.wav",
+      "xcorr": 0.7494826443049653,
+      "highpass_xcorr": 0.8899475477252017,
+      "strongest_Hz": [
+        1043.0,
+        1045.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/female/f7/u.wav",
+      "neighbor": "vs/voicebanks/female/f6/u.wav",
+      "xcorr": 0.736003113372369,
+      "highpass_xcorr": 0.6079229330712015,
+      "strongest_Hz": [
+        1428.0,
+        713.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/male/m10/u.wav",
+      "neighbor": "vs/voicebanks/male/m6/i.wav",
+      "xcorr": 0.6907130226334708,
+      "highpass_xcorr": 0.1981154969844496,
+      "strongest_Hz": [
+        363.0,
+        359.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "vs/voicebanks/male/m10/e.wav",
+      "neighbor": "vs/voicebanks/male/m5/o.wav",
+      "xcorr": 0.5929349322681079,
+      "highpass_xcorr": 0.06263124851661532,
+      "strongest_Hz": [
+        527.0,
+        523.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/male/m10/i.wav",
+      "neighbor": "vs/voicebanks/male/m6/i.wav",
+      "xcorr": 0.5826829309119532,
+      "highpass_xcorr": 0.4874955117308557,
+      "strongest_Hz": [
+        361.0,
+        359.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "vs/voicebanks/male/m9/u.wav",
+      "neighbor": "vs/voicebanks/male/m8/e.wav",
+      "xcorr": 0.5083597361720668,
+      "highpass_xcorr": 0.10854077488065608,
+      "strongest_Hz": [
+        1027.0,
+        517.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "vs/voicebanks/male/m11/i.wav",
+      "neighbor": "vs/voicebanks/male/m6/i.wav",
+      "xcorr": 0.37461188042890553,
+      "highpass_xcorr": 0.20814917226511814,
+      "strongest_Hz": [
+        2525.0,
+        359.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "vs/voicebanks/male/m11/u.wav",
+      "neighbor": "vs/voicebanks/male/m6/i.wav",
+      "xcorr": 0.37441654689172005,
+      "highpass_xcorr": 0.040873672262248924,
+      "strongest_Hz": [
+        368.0,
+        359.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "vs/voicebanks/male/m11/a.wav",
+      "neighbor": "vs/voicebanks/male/m4/e.wav",
+      "xcorr": 0.3732538615529715,
+      "highpass_xcorr": 0.25988209583076183,
+      "strongest_Hz": [
+        736.0,
+        722.0
+      ],
+      "correct": true
+    },
+    {
+      "item": "vs/voicebanks/male/m11/o.wav",
+      "neighbor": "vs/voicebanks/male/m6/i.wav",
+      "xcorr": 0.16119445269576,
+      "highpass_xcorr": 0.040923062234253654,
+      "strongest_Hz": [
+        2925.0,
+        359.0
+      ],
+      "correct": false
+    },
+    {
+      "item": "vs/voicebanks/male/m11/e.wav",
+      "neighbor": "vs/voicebanks/male/m6/i.wav",
+      "xcorr": 0.08943995253446398,
+      "highpass_xcorr": 0.04215130046257753,
+      "strongest_Hz": [
+        2566.0,
+        359.0
+      ],
+      "correct": false
+    }
+  ]
+}
