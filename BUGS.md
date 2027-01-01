@@ -188,3 +188,25 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** Missing transpose on the preceding feature matrix in the row-wise Gram product. The corrected dimensions are (1 by d) times (d by i) times (i by target width).
 - **Temporary workaround** The primary decoder computes a full strictly lower triangular Gram matrix and already worked.
 - **Required regression test** `RecipientTests.test_compact_nonsquare_context` checks three precisions and exact tails with unequal layer widths. `benchmarks.recipient_transfer.audit` also verifies all saved models against their frozen targets, the main decoder and the original prediction hashes.
+
+## PRS-01 · Plain dictionary read as a gzip file
+
+- **Date and branch** 2027-01-01, math-graph-rank-splits, af58678a
+- **Severity and status** Blocks calibration. Reported before recipient scoring.
+- **Location** `benchmarks/part_residuals/dictionary.py:134`, function `restore`.
+- **Minimal reproducer** Run the dictionary stage then the calibration stage on the same output directory.
+- **Symptom and impact** `gzip.BadGzipFile` while restoring dictionary.json. The donor writer and measurements already existed.
+- **Root cause** The imported helper always decompresses with gzip. The dictionary is plain JSON.
+- **Temporary workaround** None applied.
+- **Required regression** Restore the archived file and check all six emitted terms against the serialized programs.
+
+## PRS-02 · Reported stream length after consuming the symbol counter
+
+- **Date and branch** 2027-01-01, math-graph-rank-splits, new encoder draft after af58678a
+- **Severity and status** Blocks storage measurement. Reported during a synthetic byte test.
+- **Location** `benchmarks/part_residuals/pack.c:18`, function `pack`.
+- **Minimal reproducer** Encode 7,140 random float bit patterns at scale 1 and seed 6.
+- **Symptom and impact** The bounds guard raised `ArithmeticError("encoder failure")`. No archive was accepted or scored.
+- **Root cause** The final length calculation used n after the loop consumed it down to zero.
+- **Temporary workaround** None applied.
+- **Required regression** Encode and decode unsigned random words, signed zeros, subnormals and extreme finite values at multiple scales, checking all 32 bits.
