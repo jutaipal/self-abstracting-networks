@@ -15,3 +15,6 @@ Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
 'Minimal.unique' does not depend on any axioms
 'Minimal.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Minimal.no_finite_certainty' depends on axioms: [Quot.sound]
+'Boundary.same_map' does not depend on any axioms
+'Boundary.no_location' does not depend on any axioms
+'Boundary.location_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

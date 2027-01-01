@@ -1,0 +1,367 @@
+{
+  "plan_sha256": "ad2339c44abc5f71df1b4afdb2172cddee24cb1b9f0ffcd6fff022bdeafd66d0",
+  "seeds": [
+    28001,
+    28002,
+    28003,
+    28004,
+    28005,
+    28006,
+    28007,
+    28008
+  ],
+  "pairs": 65536,
+  "small_pairs": 32,
+  "tests": [
+    [],
+    [
+      "pin"
+    ],
+    [
+      "tap"
+    ],
+    [
+      "turn",
+      "pin"
+    ],
+    [
+      "pin",
+      "turn",
+      "pin"
+    ]
+  ],
+  "chosen": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "within_target": 576,
+  "max_error": 0.006486155991495268,
+  "complete": {
+    "all": {
+      "correct": 576,
+      "wrong": 0,
+      "ambiguous": 0,
+      "reject": 0
+    },
+    "by_class": {
+      "constant": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "A": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "B": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "joint": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "fresh": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "detector": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      }
+    }
+  },
+  "passive": {
+    "all": {
+      "correct": 96,
+      "wrong": 0,
+      "ambiguous": 480,
+      "reject": 0
+    },
+    "by_class": {
+      "constant": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "A": {
+        "correct": 0,
+        "wrong": 0,
+        "ambiguous": 96,
+        "reject": 0
+      },
+      "B": {
+        "correct": 0,
+        "wrong": 0,
+        "ambiguous": 96,
+        "reject": 0
+      },
+      "joint": {
+        "correct": 0,
+        "wrong": 0,
+        "ambiguous": 96,
+        "reject": 0
+      },
+      "fresh": {
+        "correct": 0,
+        "wrong": 0,
+        "ambiguous": 96,
+        "reject": 0
+      },
+      "detector": {
+        "correct": 0,
+        "wrong": 0,
+        "ambiguous": 96,
+        "reject": 0
+      }
+    }
+  },
+  "no_tap": {
+    "all": {
+      "correct": 384,
+      "wrong": 0,
+      "ambiguous": 192,
+      "reject": 0
+    },
+    "by_class": {
+      "constant": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "A": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "B": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "joint": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "fresh": {
+        "correct": 0,
+        "wrong": 0,
+        "ambiguous": 96,
+        "reject": 0
+      },
+      "detector": {
+        "correct": 0,
+        "wrong": 0,
+        "ambiguous": 96,
+        "reject": 0
+      }
+    }
+  },
+  "small": {
+    "all": {
+      "correct": 300,
+      "wrong": 40,
+      "ambiguous": 0,
+      "reject": 236
+    },
+    "by_class": {
+      "constant": {
+        "correct": 76,
+        "wrong": 10,
+        "ambiguous": 0,
+        "reject": 10
+      },
+      "A": {
+        "correct": 66,
+        "wrong": 2,
+        "ambiguous": 0,
+        "reject": 28
+      },
+      "B": {
+        "correct": 67,
+        "wrong": 8,
+        "ambiguous": 0,
+        "reject": 21
+      },
+      "joint": {
+        "correct": 58,
+        "wrong": 5,
+        "ambiguous": 0,
+        "reject": 33
+      },
+      "fresh": {
+        "correct": 21,
+        "wrong": 15,
+        "ambiguous": 0,
+        "reject": 60
+      },
+      "detector": {
+        "correct": 12,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 84
+      }
+    }
+  },
+  "random": {
+    "all": {
+      "correct": 403,
+      "wrong": 0,
+      "ambiguous": 173,
+      "reject": 0
+    },
+    "by_class": {
+      "constant": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "A": {
+        "correct": 79,
+        "wrong": 0,
+        "ambiguous": 17,
+        "reject": 0
+      },
+      "B": {
+        "correct": 77,
+        "wrong": 0,
+        "ambiguous": 19,
+        "reject": 0
+      },
+      "joint": {
+        "correct": 37,
+        "wrong": 0,
+        "ambiguous": 59,
+        "reject": 0
+      },
+      "fresh": {
+        "correct": 48,
+        "wrong": 0,
+        "ambiguous": 48,
+        "reject": 0
+      },
+      "detector": {
+        "correct": 66,
+        "wrong": 0,
+        "ambiguous": 30,
+        "reject": 0
+      }
+    }
+  },
+  "permuted": {
+    "all": {
+      "correct": 109,
+      "wrong": 467,
+      "ambiguous": 0,
+      "reject": 0
+    },
+    "by_class": {
+      "constant": {
+        "correct": 13,
+        "wrong": 83,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "A": {
+        "correct": 26,
+        "wrong": 70,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "B": {
+        "correct": 16,
+        "wrong": 80,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "joint": {
+        "correct": 16,
+        "wrong": 80,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "fresh": {
+        "correct": 17,
+        "wrong": 79,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "detector": {
+        "correct": 21,
+        "wrong": 75,
+        "ambiguous": 0,
+        "reject": 0
+      }
+    }
+  },
+  "broken": {
+    "all": {
+      "correct": 288,
+      "wrong": 288,
+      "ambiguous": 0,
+      "reject": 0
+    },
+    "by_class": {
+      "constant": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "A": {
+        "correct": 0,
+        "wrong": 96,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "B": {
+        "correct": 0,
+        "wrong": 96,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "joint": {
+        "correct": 0,
+        "wrong": 96,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "fresh": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      },
+      "detector": {
+        "correct": 96,
+        "wrong": 0,
+        "ambiguous": 0,
+        "reject": 0
+      }
+    }
+  },
+  "late_A_recoded": {
+    "records": 32,
+    "called_fresh": 32
+  }
+}
