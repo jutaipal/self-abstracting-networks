@@ -26,12 +26,12 @@ Every arm receives 4,096 training examples in the same order. AdamW uses LR 0.01
 | Method | Familiar RMSE | Shift RMSE | High-noise RMSE | Shift q99 absolute error | Catastrophic % | Noisy NLL | 90% coverage |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Ordinary, 80 updates |0.400|0.623|0.763|1.804|0.76|2.063|74.2%|
-| Ordinary, 160 updates |0.261|0.375|0.511|1.155|0.01|1.970|75.1%|
+| Ordinary, 160 updates |0.261|0.374|0.511|1.155|0.01|1.970|75.1%|
 | SC + writer + oval |0.245|0.365|0.465|1.041|0.03|2.028|74.1%|
 | Sphere or no noise gate |0.245|0.365|0.465|1.041|0.03|2.028|74.1%|
 | Direct compiler or no reuse |0.245|0.365|0.465|1.041|0.03|2.028|74.1%|
 | Random supports |0.400|0.623|0.763|1.804|0.76|2.063|74.2%|
-| Freeze edited projections |0.390|0.489|0.493|1.056|0.29|2.007|75.1%|
+| Freeze edited projections |0.390|0.488|0.493|1.056|0.29|2.007|75.1%|
 
 The primary difference was 0.258 RMSE, **41.4% lower**, eight wins in eight paired seeds. Two-sided sign randomisation across all 256 exchanges gives p = 0.0078125 under paired exchangeability. Relative to twice the gradient training the difference was 0.010, four wins out of eight, exploratory p = 0.78125. The longer run had better noisy-label NLL. The nominal 90% interval covered only 36.4% of shifted high-noise cases with the full loop. Improved mean error did not fix uncertainty under shift. The other comparisons are descriptive.
 
