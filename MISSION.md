@@ -57,3 +57,7 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 ## urHASA branch objective
 
 Test whether an outer writer can learn translations between supplied descriptions, compress its own rules and reuse those abstractions under fixed search limits. Preserve the original rules, check every emitted result and record abstentions. Compare against native search with the same attempt allowance. The [compiler pilot](benchmarks/urhasa/README.md) measures coverage, size and work separately. Predictive transfer to the main scoreboard remains open.
+
+## Backward inference from a known law
+
+On `hasa-backward-forward`, [finite replay and clock construction](benchmarks/urhasa/backward_forward/README.md) extends the [SC and urHASA pilot](benchmarks/urhasa/sc_hasa/README.md) with exact history sets. The test separates identifying time, orienting a recording and choosing a cheap compatible explanation. An observation map shifted by one tick produced perfect replay and 248 incorrect time estimates. Independent calibration remains essential.
