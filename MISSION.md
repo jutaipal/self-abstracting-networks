@@ -69,3 +69,5 @@ Test whether an outer writer can learn translations between supplied description
 [Connectome equation atlas](benchmarks/connectome_mdl/tour/README.md) links local H-ASA definitions to every output. Exact decoding and two fixed linear impulse rules now have separate tests. Independent physiological validation and a joint compiler for block boundaries remain open.
 
 [Held-out physiology](benchmarks/connectome_mdl/responses/README.md) on urHASA-connectome-mdl tests unsegmented mathematical compositions on actual recordings. Worm pair prediction is close to the mean baseline. Larval olfactory timing transfers, while amplitude and the downstream fly circuit remain unresolved.
+
+[Visual inputs to motor cells](benchmarks/connectome_mdl/pathways/README.md) on urHASA-connectome-mdl tests explicit error budgets and preserves rare source responses. The adult flow model supplies an R7 contrast for the right middle-leg tibia flexor motor neuron. Matched recordings from sight to muscle remain the next discriminating test.

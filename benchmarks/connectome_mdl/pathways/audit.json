@@ -1,0 +1,38 @@
+{
+  "branch": "urHASA-connectome-mdl",
+  "base": "7c1deb09cc87c244efe0e3cd15bbac5dd1c348f7",
+  "data": "50c55e27550afe609bb866bd1ce8c1a043503dbf",
+  "changed_public_API": false,
+  "seeds": {
+    "larva": 270301,
+    "fly": 270302,
+    "worm_folds": 270201,
+    "adult": 270303,
+    "signs": 270304,
+    "eyes": 270305,
+    "export": 270306
+  },
+  "same_seed_results_byte_matching": true,
+  "model_equivalence": "within declared dynamics only",
+  "adult_muscle_validated": false,
+  "all_pages_inspected": true,
+  "hashes": {
+    "adult.json": "79e6070590e725f0558464ee2755b35603adaf6c4e915e532bf3deaad1e18fd5",
+    "eye_null.tsv.gz": "3f09d5fc128ab12d8ad63d5d133ce23fd49e3665d4df67c9a5c4f6b218e3cb80",
+    "eyes.csv.gz": "7e84c7274663fb80c4516d9e02bad7d31ade9dfec74950aee1dda100929d1a12",
+    "eyes.json": "5a1e668c2a22248c31b85157160408f5211c279cb1d73ee48c1225864d6f319b",
+    "guarded.npz": "e4188405c3641bbf62db7ee5865dd357d33992a9939831c39dcbc66a080ee00e",
+    "larva.json": "e53c34b4675e7f483fff41a0c7e65fbe7788fa8822a2ddb6c7d94a9797d5ab7b",
+    "larva10.npz": "1625698c59c314a1dcf177c2f27242f25057805debd1203206cc887aefcef5fa",
+    "middle10.npz": "2e284f2a43374527b4990c2e802f499413916f958509cd13c16003868379fbe2",
+    "predictions.csv.gz": "6c5c000e04bdcad0ccb888d645000b4cdbd499a19b93385cc3004600471a3acd",
+    "shifts.tsv": "c83b41d1e5a55c65b69fed2ea00cc402cd9f9f9a4f339c72f10c555762c3f4f8",
+    "state_trials.csv": "a6ead07efd010ceda68f6faee2850c19536d9463e822ae5e5e569a381088ac2e",
+    "states.json": "bf3c93519c1aa938cdf68b0f17d52e2a49475200593463ba096338ce2380a6cd",
+    "stress.json": "a504347c9a9a4deb54ecbdbeedb584efaa92e0b1ba6125767b6b7d2bb0e37af8",
+    "worm_states.csv.gz": "26e4c5beb9683809c8dc8fee377c3cf37a0116a83e97f701586c6c018f8af100",
+    "worm_states.json": "0afb1357b94aef1aa38b4562f772f94ac0f40a58da19a3979b5f88583fc09b68",
+    "Visual-pathways.pdf": "3addd9ee4a671f8ac957c81f25827381041623376bc121591aa59e5f1b16b949",
+    "Visual-models.zip": "f7c18d576b5ebd054be311bc7c44dc4ebf19f5a13cee08749df3dca108bfb839"
+  }
+}
