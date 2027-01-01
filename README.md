@@ -8,6 +8,8 @@ If successful, the program would improve predictive modelling, but also enable d
 
 **Research Mission (Objective-Driven Autonomy):** Read [MISSION.md](MISSION.md) and [LEADERBOARD.tsv](LEADERBOARD.tsv) first. **Nothing is sacred except predictive performance**—all current architectures (Hasse lattices, wake–sleep, discrete graph edits) are replaceable working hypotheses. See also [`reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md) and the mandatory [research provenance and prompt-logging instructions](AGENTS.md).
 
+**On this research branch** · [Run the reversible neural network example](benchmarks/weighted_translation/README.md#run-a-saved-network-in-a-few-seconds) · [Read the research brief](benchmarks/weighted_translation/Weighted_translation.pdf). Changing graph and math MDL weights turns a float32 model into an executable sum graph and back. All tested decisions survived. Storing the graph alone took more space.
+
 ## Objective
 
 Turn biology into a quantitative, predictive hard science by developing learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, avoid fitting sampling noise, and require fewer computations and examples. The main biological target is sequence-to-expression and tissue-specific gene regulation, but the question is general. We seek compact predictive representations containing general rules and statistically supported particulars.

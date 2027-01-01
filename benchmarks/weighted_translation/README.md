@@ -4,6 +4,17 @@
 
 2027-01-01 · SAN `math-graph-rank-splits` · source checkpoints at `a3125e88` · EGP1 and protocol [011d3474](https://github.com/jutaipal/self-abstracting-networks/commit/011d3474ccfdec699002a00e01caa475acc795ef) · first eight sweeps [fb9facd6](https://github.com/jutaipal/self-abstracting-networks/commit/fb9facd656a1a3f410a87e503bddbf96cd94a9ba). J. Taipale proposed single-source price intervention. Codex implemented and tested a finite neural language. The initial 75201 trace informed the two intermediate prices.
 
+## Run a saved network in a few seconds
+
+A local Python 3.12 environment with NumPy is sufficient for the example. No training, external data or API key is needed. From the repository root on `math-graph-rank-splits`, run
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 nohup python3 -m benchmarks.weighted_translation.demo > weighted-demo.log 2>&1
+cat weighted-demo.log
+```
+
+The [demo](demo.py) starts with a single literal network (seed 75201), calls H-ASA seven times and checks the archived programs only after each decision. Expect 52,412 bytes at the start, 107,407 bytes on the graph and the original 52,412 bytes at the end. The last line starts with `PASS`. To run on a different network see [the API](#one-input-at-a-time). The [full study](#reproduction) adds the digit tests and order controls.
+
 ## Which part writes the graph?
 
 The previous [recipient codec](../../san/hasa/recipient_transfer.py) assumes the order B, A, C and the family of Gram predictors. It fits gains at decode time. That work tested transfer in a specified codec. It never called the H-ASA orchestrator. The [polynomial worker](../../san/hasa/polynomial_worker.py) already has an H-ASA route.
