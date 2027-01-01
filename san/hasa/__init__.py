@@ -108,6 +108,11 @@ from .kantorovich_novozhilov import (
     kantorovich_rental_slot_gate,
     novozhilov_feedback_cost_partition,
 )
+from .long_tail_pwm import (
+    LongTailPWMReport,
+    LongTailPWMStabilizer,
+    make_pwm500_long_tail_benchmark,
+)
 from .math_graph_projector import (
     EmpiricalProjectionResult,
     FiniteMathGraph,
@@ -342,6 +347,8 @@ __all__ = [
     "IADResult",
     "KantorovichNovozhilovAbstractor",
     "LATENT_FAILURE_AXES",
+    "LongTailPWMReport",
+    "LongTailPWMStabilizer",
     "ManifoldShapeAudit",
     "MatchedDecoyRepresentationSpecialist",
     "MechanismPortfolio",
@@ -426,6 +433,7 @@ __all__ = [
     "kantorovich_rental_slot_gate",
     "kraft_shadow_price_accept",
     "law_of_total_variance_sigma",
+    "make_pwm500_long_tail_benchmark",
     "nested_macro_invariant_augment",
     "novozhilov_feedback_cost_partition",
     "project_manifold_preserving",
