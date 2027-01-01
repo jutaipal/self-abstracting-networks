@@ -71,3 +71,7 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 ## Charge for combining theories · 1 January 2027
 
 [Flat and strictly bounded descriptions](benchmarks/theory_of_almost_everything/original_split/flat/README.md) separate the amount of information required from the number of systems that carry it. For three-bit matching, all 64 outcomes are fixed. A one-bit price difference between joining rules internally and separating them changes the preferred count. A 12-bit individual cap and 20-bit total cap in the short-AND code force two entries. Use these as controls when testing whether a preferred count comes from the data, the allowed operations or the budget.
+
+## Count independent predictions · 1 January 2027
+
+On `rsgl-replicated-graph-injection`, [total length and continuous physical constants](benchmarks/theory_of_almost_everything/across_physics/total_mdl/README.md) compares all combinations of retained H-ASA proposals with no per-program budget. On 29 measurement tables the advantage over two programs falls from 35 bytes to one when a spectral series can vary its order. The independent laboratory comparison favours zero extra response corrections under Gaussian noise. The practical test for unification is whether one rule predicts another measurement more economically after all extra structure is paid for. Naming two components of one rule cannot by itself change their joint predictive information.

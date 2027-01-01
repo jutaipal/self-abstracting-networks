@@ -1,5 +1,7 @@
 # The Theory of Almost Everything across physics
 
+**Does two emerge without a size cap?** [Total description length and continuous parameters](total_mdl/README.md) compares one, two and freely chosen numbers of programs on the existing measurements. The 29-table spectroscopy and gravity optimum shifts from six programs to three under a change in spectral notation. Two come within one byte. The five separate laboratory measurements favour the fixed physical predictions under the Gaussian measurement model.
+
 **Follow-up on 42 tasks** · [Quantum matter and gravity](expansion/README.md) adds 1,083 measurements, tests whether a common calibration creates an apparent conflict and compares specialised models with a single polynomial carrying the same information. The original 27-task results below remain fixed.
 
 [Four-page report](Across_Physics.pdf) · [Study protocol](PROTOCOL.md) · [Full numerical checks](results/verification.txt) · [Separate spectroscopy experiment](../README.md)
