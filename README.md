@@ -8,6 +8,8 @@ If successful, the program would improve predictive modelling, but also enable d
 
 ## urHASA research branch
 
+[Discover the common language from observations](benchmarks/urhasa/discovery/README.md) with `UrHASA.discover`. The solver reads separate finite operation tables, finds every compatible mapping and translates compounds whose meaning is independent of that choice. Testing the whole expression first improved coverage under limited work. Both orders tied with unlimited checks.
+
 [Which operations can be translated before the correspondence is known?](benchmarks/urhasa/theory/README.md) The Lean 4 theory identifies the largest language supported by the evidence and gives an exact experiment cost under explicit symmetry assumptions. A half-turn can be identifiable while a single step remains ambiguous.
 
 [urHASA](benchmarks/urhasa/README.md) learns executable translations between two supplied languages. It compresses its own translation rules into reusable operations, then searches again with the revised vocabulary. The [outer loop](san/hasa/urhasa/writer.py) works independently of H-ASA's default orchestrator. The [graph adapter](san/hasa/urhasa/arithmetic.py) accepts the existing H-ASA polynomial writer's output and checks exact round trips.

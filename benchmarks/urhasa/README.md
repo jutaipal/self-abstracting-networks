@@ -8,6 +8,8 @@ On the binary Boolean development example it invented `N(x,x)` while writing in 
 
 ## Use a pair of languages
 
+For unaligned finite data, see [UrHASA.discover](discovery/README.md). It identifies common operations and selects an exact batch of paired-value queries. The examples below use the original aligned writer.
+
 ```python
 from san.hasa.urhasa import Language, Op, UrHASA, Writer
 
