@@ -1,0 +1,66 @@
+Decoded 3 joint archives and 567 packets over 11580 target values
+Replayed 648 validation decisions and 1296 test results including controls
+total
+e        0.03  0.10  0.30
+policy                   
+all      5439  3481  2091
+direct   6404  3970  2646
+formula  5439  3482  2108
+generic  5761  3739  2278
+graph    6150  3962  2582
+hasa     5439  3482  2108
+hybrid   5890  3853  2380
+null        0              1          
+e        0.03 0.10 0.30 0.03 0.10 0.30
+policy                                
+accuracy    4   10   14    0    0    0
+all         3    7   11    0    0    0
+formula     3    6   11    0    0    0
+generic     2    7    8    0    0    0
+graph       0    1    4    0    0    0
+hasa        2    7   10    0    0    0
+hybrid      3    4    8    0    0    0
+mean        0    0    0    0    0    0
+test
+e        0.03  0.10  0.30
+policy                   
+all      4624  2804  1595
+direct   5510  3256  2097
+formula  4624  2804  1601
+generic  4935  3060  1771
+graph    5256  3248  2033
+hasa     4624  2804  1601
+hybrid   5019  3150  1856
+null        0              1          
+e        0.03 0.10 0.30 0.03 0.10 0.30
+policy                                
+accuracy    2    5    8    0    0    0
+all         1    5    6    0    0    0
+formula     1    5    6    0    0    0
+generic     1    4    5    0    0    0
+graph       0    0    2    0    0    0
+hasa        1    5    5    0    0    0
+hybrid      1    2    3    0    0    0
+mean        0    0    0    0    0    0
+new
+e        0.03  0.10  0.30
+policy                   
+all      3924  2260  1198
+direct   4807  2704  1670
+formula  3924  2260  1198
+generic  4232  2508  1344
+graph    4553  2696  1606
+hasa     3924  2260  1198
+hybrid   4316  2598  1429
+null        0              1          
+e        0.03 0.10 0.30 0.03 0.10 0.30
+policy                                
+accuracy    2    4    5    0    0    0
+all         1    4    5    0    0    0
+formula     1    4    5    0    0    0
+generic     1    4    5    0    0    0
+graph       0    0    1    0    0    0
+hasa        1    4    4    0    0    0
+hybrid      1    2    3    0    0    0
+mean        0    0    0    0    0    0
+Design bytes 65866
