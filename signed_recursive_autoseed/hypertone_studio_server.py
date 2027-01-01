@@ -3418,6 +3418,36 @@ def make_handler(engine: HypertoneStudioEngine, html_bytes: bytes):
                 self.send_header("Content-Length", str(len(out)))
                 self.end_headers()
                 self.wfile.write(out)
+            elif self.path.endswith("/api/semantic_pedal"):
+                try:
+                    from pathlib import Path
+                    from signed_recursive_autoseed.semantic_pedalboard import render_semantic_pedal_track
+                    n = int(self.headers.get("Content-Length", "0"))
+                    body = self.rfile.read(n) if n > 0 else b"{}"
+                    req = json.loads(body.decode("utf-8"))
+                    instruction = str(req.get("instruction", "")).strip()
+                    if not instruction:
+                        raise ValueError("Missing non-empty 'instruction' string")
+                    raw_name = str(req.get("filename", "semantic_pedal_render.wav"))
+                    safe_name = "".join(c if (c.isalnum() or c in "._-") else "_" for c in os.path.basename(raw_name))
+                    if not safe_name.endswith(".wav"):
+                        safe_name += ".wav"
+                    out_wav = Path(__file__).resolve().parent / "results" / safe_name
+                    info = render_semantic_pedal_track(
+                        instruction,
+                        out_wav,
+                        max_duration_override=req.get("max_duration_s"),
+                        seed=int(req.get("seed", 2027)),
+                    )
+                    out = json.dumps({"ok": True, "meta": info}).encode("utf-8")
+                    self.send_response(200)
+                except Exception as exc:
+                    out = json.dumps({"ok": False, "error": str(exc)}).encode("utf-8")
+                    self.send_response(400)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(out)))
+                self.end_headers()
+                self.wfile.write(out)
             else:
                 self.send_response(404)
                 self.end_headers()
