@@ -1,0 +1,5 @@
+# Why the first revision failed
+
+The first draft retained the strict zero-flag cap and allowed only the spread flag to be reconsidered. It recovered 0/16 in the original suite and 0/16 on the raw lab grid. Every original positive had both variant_effect_suppression and negative_effect_overoptimism. The earlier rejection string listed only the hard-block flags. The negative sign rule is triggered if more than 2.5% of sufficiently negative outcomes received nonnegative predictions. With stochastic outcomes the conditional mean can have the correct sign in expectation while missing many individual signs.
+
+Revised before testing any new seeds. For a squared-error conditional mean only, allow this second diagnostic alongside suppression when it is not a hard constraint. Additionally require at least 16 predictions of each sign on confirmation and lower loss plus the correct mean direction separately on each side. The old flags remain visible. Do not excuse any other flag, an explicitly hard sign constraint, a failed baseline comparison or a failed safety check. The old seeds are development data. Report results on fresh ones separately.

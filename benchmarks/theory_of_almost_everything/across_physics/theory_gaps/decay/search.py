@@ -97,7 +97,7 @@ def synthetic(seed,kind,n):
     return x
 
 
-def run(director,parts,room=False):
+def run(director,parts,room=False,*,gate_type=Tier0Gatekeeper):
     train,sc,cf,ts = parts
     ps,pc,pt = predict(train,[sc,cf,ts],room)
     baseline,x = diagnostics(sc["y"],ps)
@@ -107,7 +107,7 @@ def run(director,parts,room=False):
     challenger = min(ACTIONS,key=lambda k:loss(sc["y"],ps[k]))
     order = list(dict.fromkeys([k for k in (act,challenger) if k!="stop"]))
     refscale = max(1.e-9,train["y"].std())
-    gate = Tier0Gatekeeper(MissionSpec("radiation","predict a future observation",primary_metric="mse"),
+    gate = gate_type(MissionSpec("radiation","predict a future observation",primary_metric="mse"),
                     (cf["y"]-pc[baseline])/refscale,y_screen=(sc["y"]-ps[baseline])/refscale)
     verdict = []
     for num,k in enumerate(order):
@@ -118,6 +118,8 @@ def run(director,parts,room=False):
         decision = gate.evaluate_and_gate(proposal,cycle_idx=num)
         verdict.append(dict(name=k,accepted=decision.accepted,bits=decision.net_mdl_gain_bits,
                             reasons=decision.rejection_reasons))
+        if gate_type is not Tier0Gatekeeper:
+            verdict[-1]["evidence"]=decision.overfit_report.get("forecast_evidence")
     selected = gate.champion_proposal.name if gate.champion_proposal is not None else baseline
     return dict(rows=[len(s["y"]) for s in parts],baseline=baseline,director=act,
                 values=values,challenger=challenger,gate=verdict,choice=selected,

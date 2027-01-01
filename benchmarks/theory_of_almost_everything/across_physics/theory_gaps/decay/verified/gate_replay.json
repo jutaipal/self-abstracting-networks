@@ -1,0 +1,3028 @@
+{
+ "original": [
+  {
+   "seed": 62000,
+   "kind": 0,
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mean",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -21.404814859273376,
+     "reasons": [
+      "kraft_mdl_rejected(net=-21.40b <= 0.00b; raw=-7.91b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    },
+    {
+     "name": "aux",
+     "accepted": false,
+     "bits": -22.203903592208036,
+     "reasons": [
+      "kraft_mdl_rejected(net=-22.20b <= 0.00b; raw=-7.13b, sel=11.08b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 62002,
+   "kind": 2,
+   "baseline": "mean",
+   "old": "mean",
+   "new": "aux",
+   "old_gain": 0.0,
+   "gain": 0.23877888962300708,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 143.78493940502133,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.0085229081442557,
+      "halves": [
+       0.24183149954619634,
+       0.2963613950147925
+      ],
+      "sides": [
+       {
+        "n": 382,
+        "observed": -0.40601668210655384,
+        "predicted": -0.40770880341129334,
+        "gain": 0.2177912352623431
+       },
+       {
+        "n": 368,
+        "observed": 0.4584337201535034,
+        "predicted": 0.40912348258926756,
+        "gain": 0.3223534880167275
+       }
+      ],
+      "screen_gain": 0.2071667028636874,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 62005,
+   "kind": 5,
+   "baseline": "simple",
+   "old": "simple",
+   "new": "mixed",
+   "old_gain": 0.0,
+   "gain": 0.2188481602504737,
+   "proposals": [
+    {
+     "name": "mixed",
+     "accepted": true,
+     "bits": 136.59340494968976,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9690990304905002,
+      "halves": [
+       0.248892213288825,
+       0.24610050297198613
+      ],
+      "sides": [
+       {
+        "n": 401,
+        "observed": -0.30064006556163164,
+        "predicted": -0.355447934756034,
+        "gain": 0.2262631368489861
+       },
+       {
+        "n": 349,
+        "observed": 0.35275052680484115,
+        "predicted": 0.33358861161271847,
+        "gain": 0.27189326854258083
+       }
+      ],
+      "screen_gain": 0.2540590377102911,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 62010,
+   "kind": 0,
+   "baseline": "simple",
+   "old": "simple",
+   "new": "simple",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -13.465554539583604,
+     "reasons": [
+      "kraft_mdl_rejected(net=-13.47b <= 0.00b; raw=0.03b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    },
+    {
+     "name": "aux",
+     "accepted": false,
+     "bits": -17.53241751200577,
+     "reasons": [
+      "kraft_mdl_rejected(net=-17.53b <= 0.00b; raw=-2.46b, sel=11.08b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 62012,
+   "kind": 2,
+   "baseline": "mean",
+   "old": "mean",
+   "new": "aux",
+   "old_gain": 0.0,
+   "gain": 0.2521409711294136,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 96.23390469498128,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9088429272178044,
+      "halves": [
+       0.18342637411113796,
+       0.18739650170124877
+      ],
+      "sides": [
+       {
+        "n": 369,
+        "observed": -0.42672615184589746,
+        "predicted": -0.3608035929814379,
+        "gain": 0.19675091159494457
+       },
+       {
+        "n": 381,
+        "observed": 0.35262166079748003,
+        "predicted": 0.40422568530603137,
+        "gain": 0.17442911299504063
+       }
+      ],
+      "screen_gain": 0.2555531073401994,
+      "p_sign": 6.103515625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 62015,
+   "kind": 5,
+   "baseline": "simple",
+   "old": "simple",
+   "new": "mixed",
+   "old_gain": 0.0,
+   "gain": 0.21356161758151637,
+   "proposals": [
+    {
+     "name": "mixed",
+     "accepted": true,
+     "bits": 121.45525045980965,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9603353285099466,
+      "halves": [
+       0.256553460689873,
+       0.1680985315185598
+      ],
+      "sides": [
+       {
+        "n": 356,
+        "observed": -0.39396167138259264,
+        "predicted": -0.33852047414117875,
+        "gain": 0.27814442842392106
+       },
+       {
+        "n": 394,
+        "observed": 0.2479203095347105,
+        "predicted": 0.3161992914603177,
+        "gain": 0.15285553441433095
+       }
+      ],
+      "screen_gain": 0.181509527850096,
+      "p_sign": 3.0517578125e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 62020,
+   "kind": 0,
+   "baseline": "simple",
+   "old": "simple",
+   "new": "simple",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -14.79705916586331,
+     "reasons": [
+      "kraft_mdl_rejected(net=-14.80b <= 0.00b; raw=-1.31b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 62022,
+   "kind": 2,
+   "baseline": "clock",
+   "old": "clock",
+   "new": "aux",
+   "old_gain": 0.0,
+   "gain": 0.19710241253267102,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 107.1959964724563,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9527823840127734,
+      "halves": [
+       0.1700345550371815,
+       0.22468993457662978
+      ],
+      "sides": [
+       {
+        "n": 370,
+        "observed": -0.2729901882514726,
+        "predicted": -0.3679912050354059,
+        "gain": 0.1677435651696303
+       },
+       {
+        "n": 380,
+        "observed": 0.41195816905711635,
+        "predicted": 0.37784647787970677,
+        "gain": 0.2262014855063579
+       }
+      ],
+      "screen_gain": 0.24662892594663216,
+      "p_sign": 3.0517578125e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "mixed",
+     "accepted": false,
+     "bits": -16.064042072540936,
+     "reasons": [
+      "kraft_mdl_rejected(net=-16.06b <= 0.00b; raw=-4.99b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 62025,
+   "kind": 5,
+   "baseline": "simple",
+   "old": "simple",
+   "new": "mixed",
+   "old_gain": 0.0,
+   "gain": 0.2624029124565459,
+   "proposals": [
+    {
+     "name": "mixed",
+     "accepted": true,
+     "bits": 118.67302062302379,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9039692598907306,
+      "halves": [
+       0.22468383380321136,
+       0.19825950715071303
+      ],
+      "sides": [
+       {
+        "n": 344,
+        "observed": -0.3075650568725071,
+        "predicted": -0.34516325794333214,
+        "gain": 0.21920783649248457
+       },
+       {
+        "n": 406,
+        "observed": 0.27138902057662256,
+        "predicted": 0.3310576214473739,
+        "gain": 0.20491688941947522
+       }
+      ],
+      "screen_gain": 0.10520926574362369,
+      "p_sign": 4.57763671875e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 62030,
+   "kind": 0,
+   "baseline": "history",
+   "old": "history",
+   "new": "history",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -13.15394940796217,
+     "reasons": [
+      "kraft_mdl_rejected(net=-13.15b <= 0.00b; raw=0.34b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 62032,
+   "kind": 2,
+   "baseline": "history",
+   "old": "history",
+   "new": "aux",
+   "old_gain": 0.0,
+   "gain": 0.22501466251566848,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 142.044936647389,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.0557611630926602,
+      "halves": [
+       0.25987119611410775,
+       0.23518007494496604
+      ],
+      "sides": [
+       {
+        "n": 378,
+        "observed": -0.4303806006404215,
+        "predicted": -0.39060498694056905,
+        "gain": 0.2702941167658474
+       },
+       {
+        "n": 372,
+        "observed": 0.37973613299687514,
+        "predicted": 0.36428343498836413,
+        "gain": 0.2243899207248988
+       }
+      ],
+      "screen_gain": 0.1929874334370561,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 62035,
+   "kind": 5,
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mixed",
+   "old_gain": 0.0,
+   "gain": 0.24159206212232853,
+   "proposals": [
+    {
+     "name": "mixed",
+     "accepted": true,
+     "bits": 155.4393739998261,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.0556983342206812,
+      "halves": [
+       0.25295870168722806,
+       0.25737011290600537
+      ],
+      "sides": [
+       {
+        "n": 386,
+        "observed": -0.3058956355095038,
+        "predicted": -0.3216212637192192,
+        "gain": 0.29621091710011016
+       },
+       {
+        "n": 364,
+        "observed": 0.3071607340210773,
+        "predicted": 0.283693388499744,
+        "gain": 0.21163706448302208
+       }
+      ],
+      "screen_gain": 0.20548834906879238,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 62040,
+   "kind": 0,
+   "baseline": "simple",
+   "old": "simple",
+   "new": "simple",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -19.514531159090435,
+     "reasons": [
+      "kraft_mdl_rejected(net=-19.51b <= 0.00b; raw=-6.02b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    },
+    {
+     "name": "both",
+     "accepted": false,
+     "bits": -22.297279587457055,
+     "reasons": [
+      "kraft_mdl_rejected(net=-22.30b <= 0.00b; raw=-7.22b, sel=11.08b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 62042,
+   "kind": 2,
+   "baseline": "mean",
+   "old": "mean",
+   "new": "aux",
+   "old_gain": 0.0,
+   "gain": 0.23706826411903725,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 135.6007939798142,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.069031276049372,
+      "halves": [
+       0.2665275955860619,
+       0.24474491814847754
+      ],
+      "sides": [
+       {
+        "n": 353,
+        "observed": -0.41474947822005676,
+        "predicted": -0.3558542817590988,
+        "gain": 0.2047641948396307
+       },
+       {
+        "n": 397,
+        "observed": 0.37338869985831713,
+        "predicted": 0.3953704573627892,
+        "gain": 0.3008701054711906
+       }
+      ],
+      "screen_gain": 0.2262051703264156,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "mixed",
+     "accepted": false,
+     "bits": -11.16668689968477,
+     "reasons": [
+      "kraft_mdl_rejected(net=-11.17b <= 0.00b; raw=-0.09b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 62045,
+   "kind": 5,
+   "baseline": "history",
+   "old": "history",
+   "new": "mixed",
+   "old_gain": 0.0,
+   "gain": 0.2615259701442302,
+   "proposals": [
+    {
+     "name": "mixed",
+     "accepted": true,
+     "bits": 151.69082482662535,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9528978966379832,
+      "halves": [
+       0.2001024782939661,
+       0.260474989805561
+      ],
+      "sides": [
+       {
+        "n": 389,
+        "observed": -0.2607803678871241,
+        "predicted": -0.33369512244303484,
+        "gain": 0.24075894643799
+       },
+       {
+        "n": 361,
+        "observed": 0.3196617374237731,
+        "predicted": 0.33419244197487247,
+        "gain": 0.21900642762588526
+       }
+      ],
+      "screen_gain": 0.25288736208254353,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 62050,
+   "kind": 0,
+   "baseline": "history",
+   "old": "history",
+   "new": "history",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -18.617869164006144,
+     "reasons": [
+      "kraft_mdl_rejected(net=-18.62b <= 0.00b; raw=-5.13b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 62052,
+   "kind": 2,
+   "baseline": "clock",
+   "old": "clock",
+   "new": "aux",
+   "old_gain": 0.0,
+   "gain": 0.24514141722403482,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 117.81915570355291,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9399799208145039,
+      "halves": [
+       0.17107555819821527,
+       0.24795551351313838
+      ],
+      "sides": [
+       {
+        "n": 381,
+        "observed": -0.39146829101554514,
+        "predicted": -0.39341133253905997,
+        "gain": 0.24264556151466027
+       },
+       {
+        "n": 369,
+        "observed": 0.3827790014257946,
+        "predicted": 0.3842377574131508,
+        "gain": 0.1753081109882712
+       }
+      ],
+      "screen_gain": 0.2109984490502733,
+      "p_sign": 0.0001373291015625,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "mixed",
+     "accepted": false,
+     "bits": -9.20201734766193,
+     "reasons": [
+      "kraft_mdl_rejected(net=-9.20b <= 0.00b; raw=1.87b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 62055,
+   "kind": 5,
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mixed",
+   "old_gain": 0.0,
+   "gain": 0.20704126043308746,
+   "proposals": [
+    {
+     "name": "mixed",
+     "accepted": true,
+     "bits": 118.52127193670414,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.025654799284018,
+      "halves": [
+       0.18061881254084378,
+       0.2767836229507547
+      ],
+      "sides": [
+       {
+        "n": 381,
+        "observed": -0.26764009242344605,
+        "predicted": -0.2916224212743756,
+        "gain": 0.1756922534401517
+       },
+       {
+        "n": 369,
+        "observed": 0.3610487382237976,
+        "predicted": 0.30669666097029596,
+        "gain": 0.2834340508093539
+       }
+      ],
+      "screen_gain": 0.28940126249981557,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 62060,
+   "kind": 0,
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mean",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -17.180002768956506,
+     "reasons": [
+      "kraft_mdl_rejected(net=-17.18b <= 0.00b; raw=-3.69b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -17.331601179727983,
+     "reasons": [
+      "kraft_mdl_rejected(net=-17.33b <= 0.00b; raw=-2.25b, sel=11.08b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 62062,
+   "kind": 2,
+   "baseline": "simple",
+   "old": "simple",
+   "new": "aux",
+   "old_gain": 0.0,
+   "gain": 0.21666775316328402,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 142.3461830379125,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.006559426339451,
+      "halves": [
+       0.2856655840357592,
+       0.2012455765873519
+      ],
+      "sides": [
+       {
+        "n": 341,
+        "observed": -0.3624620951819088,
+        "predicted": -0.3812055065888406,
+        "gain": 0.24564218998452755
+       },
+       {
+        "n": 409,
+        "observed": 0.33439317486525644,
+        "predicted": 0.40283001380740435,
+        "gain": 0.2416325145450923
+       }
+      ],
+      "screen_gain": 0.17470034826720904,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 62065,
+   "kind": 5,
+   "baseline": "clock",
+   "old": "clock",
+   "new": "mixed",
+   "old_gain": 0.0,
+   "gain": 0.21984244418849885,
+   "proposals": [
+    {
+     "name": "mixed",
+     "accepted": true,
+     "bits": 109.20573206267993,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9408869117852484,
+      "halves": [
+       0.2903709059438132,
+       0.11095423900419667
+      ],
+      "sides": [
+       {
+        "n": 382,
+        "observed": -0.3225858214735395,
+        "predicted": -0.32705736505652,
+        "gain": 0.21008745222395153
+       },
+       {
+        "n": 368,
+        "observed": 0.23532689972846327,
+        "predicted": 0.31169051867975284,
+        "gain": 0.19087913751617996
+       }
+      ],
+      "screen_gain": 0.2864210024785652,
+      "p_sign": 9.1552734375e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 62070,
+   "kind": 0,
+   "baseline": "simple",
+   "old": "simple",
+   "new": "simple",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -19.54707300737591,
+     "reasons": [
+      "kraft_mdl_rejected(net=-19.55b <= 0.00b; raw=-6.06b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -21.028552687227737,
+     "reasons": [
+      "kraft_mdl_rejected(net=-21.03b <= 0.00b; raw=-5.95b, sel=11.08b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 62072,
+   "kind": 2,
+   "baseline": "history",
+   "old": "history",
+   "new": "aux",
+   "old_gain": 0.0,
+   "gain": 0.20122774650899145,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 141.0439080217192,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.051621954194763,
+      "halves": [
+       0.2367220090718982,
+       0.23516439114745408
+      ],
+      "sides": [
+       {
+        "n": 379,
+        "observed": -0.3816497359972682,
+        "predicted": -0.3791597712836916,
+        "gain": 0.20817405979251483
+       },
+       {
+        "n": 371,
+        "observed": 0.3287627115683336,
+        "predicted": 0.35765889975309356,
+        "gain": 0.26431113590537464
+       }
+      ],
+      "screen_gain": 0.1587636587063934,
+      "p_sign": 3.0517578125e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 62075,
+   "kind": 5,
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mixed",
+   "old_gain": 0.0,
+   "gain": 0.2631040564563376,
+   "proposals": [
+    {
+     "name": "mixed",
+     "accepted": true,
+     "bits": 116.02987919452268,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9694892579854893,
+      "halves": [
+       0.1892130617796645,
+       0.21439185672736535
+      ],
+      "sides": [
+       {
+        "n": 364,
+        "observed": -0.31865601690028583,
+        "predicted": -0.31947813549511755,
+        "gain": 0.1913126401825022
+       },
+       {
+        "n": 386,
+        "observed": 0.29858669716101316,
+        "predicted": 0.308582262007775,
+        "gain": 0.21169441298887404
+       }
+      ],
+      "screen_gain": 0.17162608686791825,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  }
+ ],
+ "published": [
+  {
+   "seed": 34011,
+   "kind": "null",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "simple",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -16.19707091325604,
+     "reasons": [
+      "kraft_mdl_rejected(net=-16.20b <= 0.00b; raw=-2.71b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34011,
+   "kind": "sensor",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "aux",
+   "gain": 0.3366635674542451,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 104.11707595013546,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.0396709133088755,
+      "halves": [
+       0.17341711177218547,
+       0.16947141562629342
+      ],
+      "sides": [
+       {
+        "n": 337,
+        "observed": -0.34231973093128576,
+        "predicted": -0.3081288856595692,
+        "gain": 0.2159358753596608
+       },
+       {
+        "n": 477,
+        "observed": 0.2596674358511545,
+        "predicted": 0.3025924528392649,
+        "gain": 0.14001098669806125
+       }
+      ],
+      "screen_gain": 0.2472557534558357,
+      "p_sign": 3.0517578125e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34011,
+   "kind": "peer",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "both",
+   "gain": 0.27320269026248967,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 135.2975272612399,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.933992032507719,
+      "halves": [
+       0.2248001161745632,
+       0.22092717707060425
+      ],
+      "sides": [
+       {
+        "n": 386,
+        "observed": -0.3836132992753586,
+        "predicted": -0.3796021129317572,
+        "gain": 0.23332434438321886
+       },
+       {
+        "n": 428,
+        "observed": 0.35481145751626364,
+        "predicted": 0.4218966413717383,
+        "gain": 0.2134294659319175
+       }
+      ],
+      "screen_gain": 0.2597886325228962,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -13.73795891246997,
+     "reasons": [
+      "kraft_mdl_rejected(net=-13.74b <= 0.00b; raw=-2.66b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34012,
+   "kind": "null",
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mean",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": false,
+     "bits": -23.952289679583963,
+     "reasons": [
+      "kraft_mdl_rejected(net=-23.95b <= 0.00b; raw=-10.46b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34012,
+   "kind": "sensor",
+   "baseline": "mean",
+   "old": "mean",
+   "new": "aux",
+   "gain": 0.30226176101551916,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 123.99245636235692,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.0954509917776678,
+      "halves": [
+       0.23309698941938659,
+       0.1807646708278926
+      ],
+      "sides": [
+       {
+        "n": 352,
+        "observed": -0.41942446103878195,
+        "predicted": -0.3272101102961152,
+        "gain": 0.2594477533939583
+       },
+       {
+        "n": 462,
+        "observed": 0.30087647075629786,
+        "predicted": 0.31203493605704763,
+        "gain": 0.16691793620339676
+       }
+      ],
+      "screen_gain": 0.313951997290051,
+      "p_sign": 4.57763671875e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34012,
+   "kind": "peer",
+   "baseline": "mean",
+   "old": "mean",
+   "new": "both",
+   "gain": 0.21149595813751731,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 157.00407797486403,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.0427111881271283,
+      "halves": [
+       0.29668905961625897,
+       0.2451840976884321
+      ],
+      "sides": [
+       {
+        "n": 384,
+        "observed": -0.4426759608848181,
+        "predicted": -0.37765250740224837,
+        "gain": 0.32639621025937554
+       },
+       {
+        "n": 430,
+        "observed": 0.37277630015970553,
+        "predicted": 0.40644357235939454,
+        "gain": 0.22140983786839313
+       }
+      ],
+      "screen_gain": 0.22902148532229463,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34013,
+   "kind": "null",
+   "baseline": "clock",
+   "old": "clock",
+   "new": "clock",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -17.119879156129088,
+     "reasons": [
+      "kraft_mdl_rejected(net=-17.12b <= 0.00b; raw=-3.63b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34013,
+   "kind": "sensor",
+   "baseline": "history",
+   "old": "history",
+   "new": "aux",
+   "gain": 0.2729361910916567,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 79.16482591588242,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9794646996345706,
+      "halves": [
+       0.13660265620975015,
+       0.13666739804034306
+      ],
+      "sides": [
+       {
+        "n": 355,
+        "observed": -0.3023264022481851,
+        "predicted": -0.2922558204891942,
+        "gain": 0.10420845713635193
+       },
+       {
+        "n": 459,
+        "observed": 0.2656671003878825,
+        "predicted": 0.28973699746537007,
+        "gain": 0.1617144004278497
+       }
+      ],
+      "screen_gain": 0.20415574089964322,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34013,
+   "kind": "peer",
+   "baseline": "mean",
+   "old": "mean",
+   "new": "both",
+   "gain": 0.20931807766193822,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 118.21758122372985,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.987591806676085,
+      "halves": [
+       0.14396559284246507,
+       0.2652305375348417
+      ],
+      "sides": [
+       {
+        "n": 384,
+        "observed": -0.3463403523084261,
+        "predicted": -0.34593279831711815,
+        "gain": 0.20336305153954357
+       },
+       {
+        "n": 430,
+        "observed": 0.34283217505331,
+        "predicted": 0.37677539022708095,
+        "gain": 0.20570096109855612
+       }
+      ],
+      "screen_gain": 0.15693161007966136,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -9.537242233771359,
+     "reasons": [
+      "kraft_mdl_rejected(net=-9.54b <= 0.00b; raw=1.54b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34014,
+   "kind": "null",
+   "baseline": "history",
+   "old": "history",
+   "new": "history",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -18.864266243494978,
+     "reasons": [
+      "kraft_mdl_rejected(net=-18.86b <= 0.00b; raw=-5.37b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34014,
+   "kind": "sensor",
+   "baseline": "clock",
+   "old": "clock",
+   "new": "aux",
+   "gain": 0.33673914367971747,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 101.07515715445103,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.0163997796893183,
+      "halves": [
+       0.1623557962453727,
+       0.1465044340666405
+      ],
+      "sides": [
+       {
+        "n": 411,
+        "observed": -0.28969362200425386,
+        "predicted": -0.30181950678163244,
+        "gain": 0.14841160630261474
+       },
+       {
+        "n": 403,
+        "observed": 0.3118597879370666,
+        "predicted": 0.28284588283207107,
+        "gain": 0.1605680981305576
+       }
+      ],
+      "screen_gain": 0.2106768102569351,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34014,
+   "kind": "peer",
+   "baseline": "history",
+   "old": "history",
+   "new": "both",
+   "gain": 0.2713250929486809,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 118.21476071720637,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9597028324095674,
+      "halves": [
+       0.21253388599935993,
+       0.16385757359988984
+      ],
+      "sides": [
+       {
+        "n": 420,
+        "observed": -0.3461600438845729,
+        "predicted": -0.36706748253619786,
+        "gain": 0.1632156225253264
+       },
+       {
+        "n": 394,
+        "observed": 0.3816157542379354,
+        "predicted": 0.34912530446612505,
+        "gain": 0.21482427054887707
+       }
+      ],
+      "screen_gain": 0.20302958311378239,
+      "p_sign": 0.0001220703125,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -10.049811986152243,
+     "reasons": [
+      "kraft_mdl_rejected(net=-10.05b <= 0.00b; raw=1.03b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34015,
+   "kind": "null",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "simple",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -24.376234413397402,
+     "reasons": [
+      "kraft_mdl_rejected(net=-24.38b <= 0.00b; raw=-10.88b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34015,
+   "kind": "sensor",
+   "baseline": "clock",
+   "old": "clock",
+   "new": "aux",
+   "gain": 0.28413299281194515,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 73.41170589758099,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9135161990598232,
+      "halves": [
+       0.08187476927714567,
+       0.16874781616960052
+      ],
+      "sides": [
+       {
+        "n": 388,
+        "observed": -0.30837858066077767,
+        "predicted": -0.310512597654591,
+        "gain": 0.16499985774896442
+       },
+       {
+        "n": 426,
+        "observed": 0.23676581429851282,
+        "predicted": 0.2727182334256804,
+        "gain": 0.08916302223058102
+       }
+      ],
+      "screen_gain": 0.2099903290131304,
+      "p_sign": 0.0001220703125,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34015,
+   "kind": "peer",
+   "baseline": "clock",
+   "old": "clock",
+   "new": "both",
+   "gain": 0.18732823556671374,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 138.5151758839884,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9877052877833357,
+      "halves": [
+       0.17654531112818547,
+       0.29245296713680213
+      ],
+      "sides": [
+       {
+        "n": 423,
+        "observed": -0.381791345367501,
+        "predicted": -0.3838661310872593,
+        "gain": 0.3037334739101761
+       },
+       {
+        "n": 391,
+        "observed": 0.35978753161588406,
+        "predicted": 0.3705720322215224,
+        "gain": 0.15959856723745638
+       }
+      ],
+      "screen_gain": 0.18583614511439908,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -9.890217847738121,
+     "reasons": [
+      "kraft_mdl_rejected(net=-9.89b <= 0.00b; raw=1.19b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34016,
+   "kind": "null",
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mean",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -15.702546561374998,
+     "reasons": [
+      "kraft_mdl_rejected(net=-15.70b <= 0.00b; raw=-2.21b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -18.778984607963338,
+     "reasons": [
+      "kraft_mdl_rejected(net=-18.78b <= 0.00b; raw=-3.70b, sel=11.08b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34016,
+   "kind": "sensor",
+   "baseline": "history",
+   "old": "history",
+   "new": "aux",
+   "gain": 0.3233075227011991,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 111.26848027554705,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.0726026928148589,
+      "halves": [
+       0.22692774760622988,
+       0.15506808069490702
+      ],
+      "sides": [
+       {
+        "n": 372,
+        "observed": -0.36107574000740805,
+        "predicted": -0.3336543414189646,
+        "gain": 0.19422618376054615
+       },
+       {
+        "n": 442,
+        "observed": 0.3182197176249182,
+        "predicted": 0.2818592515541247,
+        "gain": 0.18828090895846053
+       }
+      ],
+      "screen_gain": 0.19159337431388604,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34016,
+   "kind": "peer",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "both",
+   "gain": 0.17821857008395758,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 114.81820395482355,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9473649205861154,
+      "halves": [
+       0.2437650643797333,
+       0.16625017495873676
+      ],
+      "sides": [
+       {
+        "n": 432,
+        "observed": -0.33973154430868485,
+        "predicted": -0.3907799821704775,
+        "gain": 0.24859684174438612
+       },
+       {
+        "n": 382,
+        "observed": 0.32656934636925716,
+        "predicted": 0.35675278839720054,
+        "gain": 0.15571300203450913
+       }
+      ],
+      "screen_gain": 0.23338895826095749,
+      "p_sign": 3.0517578125e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -13.714739318880241,
+     "reasons": [
+      "kraft_mdl_rejected(net=-13.71b <= 0.00b; raw=-2.64b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34017,
+   "kind": "null",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "simple",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -16.001832331017386,
+     "reasons": [
+      "kraft_mdl_rejected(net=-16.00b <= 0.00b; raw=-2.51b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34017,
+   "kind": "sensor",
+   "baseline": "clock",
+   "old": "clock",
+   "new": "aux",
+   "gain": 0.3329446782173683,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 73.62480745690395,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9118791166841566,
+      "halves": [
+       0.1420952065132298,
+       0.11978931723454023
+      ],
+      "sides": [
+       {
+        "n": 393,
+        "observed": -0.17652507995500924,
+        "predicted": -0.31537587858634775,
+        "gain": 0.14684409885929092
+       },
+       {
+        "n": 421,
+        "observed": 0.3426636298748479,
+        "predicted": 0.2913097127725129,
+        "gain": 0.11609802924855361
+       }
+      ],
+      "screen_gain": 0.2865502959879051,
+      "p_sign": 6.103515625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34017,
+   "kind": "peer",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "both",
+   "gain": 0.265961359010061,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 119.40170354063723,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.8608580955036813,
+      "halves": [
+       0.2370405001451341,
+       0.18336787955673534
+      ],
+      "sides": [
+       {
+        "n": 420,
+        "observed": -0.2900030701112185,
+        "predicted": -0.4291519673649644,
+        "gain": 0.1462863007600351
+       },
+       {
+        "n": 394,
+        "observed": 0.48770729778096433,
+        "predicted": 0.43556607852484586,
+        "gain": 0.2783400107092541
+       }
+      ],
+      "screen_gain": 0.21204649967338363,
+      "p_sign": 4.57763671875e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -6.446213009555457,
+     "reasons": [
+      "kraft_mdl_rejected(net=-6.45b <= 0.00b; raw=4.63b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34018,
+   "kind": "null",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "simple",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -8.196561374660483,
+     "reasons": [
+      "kraft_mdl_rejected(net=-8.20b <= 0.00b; raw=5.30b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34018,
+   "kind": "sensor",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "aux",
+   "gain": 0.20187245502353912,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 99.04191685742809,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9744585076462642,
+      "halves": [
+       0.15438658674733888,
+       0.18551941154717178
+      ],
+      "sides": [
+       {
+        "n": 333,
+        "observed": -0.2949945132298652,
+        "predicted": -0.317240914232579,
+        "gain": 0.1563786932514202
+       },
+       {
+        "n": 481,
+        "observed": 0.3040516989062706,
+        "predicted": 0.3152970155986793,
+        "gain": 0.17935059553667965
+       }
+      ],
+      "screen_gain": 0.15251882099813796,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34018,
+   "kind": "peer",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "both",
+   "gain": 0.2013275838212003,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 102.00810122960921,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.8504198907776231,
+      "halves": [
+       0.19725739279386753,
+       0.1498697594221506
+      ],
+      "sides": [
+       {
+        "n": 365,
+        "observed": -0.28685384131101016,
+        "predicted": -0.37478713923035684,
+        "gain": 0.1604207590556742
+       },
+       {
+        "n": 449,
+        "observed": 0.33735217199751183,
+        "predicted": 0.3920324837063682,
+        "gain": 0.1842476033331811
+       }
+      ],
+      "screen_gain": 0.13812202709384233,
+      "p_sign": 0.0001068115234375,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -9.746479126123297,
+     "reasons": [
+      "kraft_mdl_rejected(net=-9.75b <= 0.00b; raw=1.33b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  }
+ ],
+ "raw": [
+  {
+   "seed": 34011,
+   "kind": "null",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "simple",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -16.19707091325604,
+     "reasons": [
+      "kraft_mdl_rejected(net=-16.20b <= 0.00b; raw=-2.71b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34011,
+   "kind": "sensor",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "aux",
+   "gain": 0.3366635674542451,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 104.11707595013546,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.0396709133088755,
+      "halves": [
+       0.17341711177218547,
+       0.16947141562629342
+      ],
+      "sides": [
+       {
+        "n": 337,
+        "observed": -0.34231973093128576,
+        "predicted": -0.3081288856595692,
+        "gain": 0.2159358753596608
+       },
+       {
+        "n": 477,
+        "observed": 0.2596674358511545,
+        "predicted": 0.3025924528392649,
+        "gain": 0.14001098669806125
+       }
+      ],
+      "screen_gain": 0.2472557534558357,
+      "p_sign": 3.0517578125e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34011,
+   "kind": "peer",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "both",
+   "gain": 0.2696127282075482,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 135.64642674582677,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9337875906082245,
+      "halves": [
+       0.22602638029841668,
+       0.22061899741558327
+      ],
+      "sides": [
+       {
+        "n": 380,
+        "observed": -0.3922480271519648,
+        "predicted": -0.38155188653355226,
+        "gain": 0.2385930425567787
+       },
+       {
+        "n": 434,
+        "observed": 0.35216318113921435,
+        "predicted": 0.4208979160949867,
+        "gain": 0.20995233308300018
+       }
+      ],
+      "screen_gain": 0.26128874992884443,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -13.425454820964923,
+     "reasons": [
+      "kraft_mdl_rejected(net=-13.43b <= 0.00b; raw=-2.35b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34012,
+   "kind": "null",
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mean",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": false,
+     "bits": -23.952289679583963,
+     "reasons": [
+      "kraft_mdl_rejected(net=-23.95b <= 0.00b; raw=-10.46b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34012,
+   "kind": "sensor",
+   "baseline": "mean",
+   "old": "mean",
+   "new": "aux",
+   "gain": 0.30226176101551916,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 123.99245636235692,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.0954509917776678,
+      "halves": [
+       0.23309698941938659,
+       0.1807646708278926
+      ],
+      "sides": [
+       {
+        "n": 352,
+        "observed": -0.41942446103878195,
+        "predicted": -0.3272101102961152,
+        "gain": 0.2594477533939583
+       },
+       {
+        "n": 462,
+        "observed": 0.30087647075629786,
+        "predicted": 0.31203493605704763,
+        "gain": 0.16691793620339676
+       }
+      ],
+      "screen_gain": 0.313951997290051,
+      "p_sign": 4.57763671875e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34012,
+   "kind": "peer",
+   "baseline": "mean",
+   "old": "mean",
+   "new": "both",
+   "gain": 0.2088408635999094,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 158.0184189443971,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.0537659197056888,
+      "halves": [
+       0.29246478402912574,
+       0.2521843501054189
+      ],
+      "sides": [
+       {
+        "n": 388,
+        "observed": -0.4317965425884708,
+        "predicted": -0.36807485459565975,
+        "gain": 0.3178329472681236
+       },
+       {
+        "n": 426,
+        "observed": 0.37052417514842695,
+        "predicted": 0.4085043296622472,
+        "gain": 0.23087561984208385
+       }
+      ],
+      "screen_gain": 0.22911040608334138,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -2.690825445583677,
+     "reasons": [
+      "kraft_mdl_rejected(net=-2.69b <= 0.00b; raw=8.39b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34013,
+   "kind": "null",
+   "baseline": "clock",
+   "old": "clock",
+   "new": "clock",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -17.119879156129088,
+     "reasons": [
+      "kraft_mdl_rejected(net=-17.12b <= 0.00b; raw=-3.63b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34013,
+   "kind": "sensor",
+   "baseline": "history",
+   "old": "history",
+   "new": "aux",
+   "gain": 0.2729361910916567,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 79.16482591588242,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9794646996345706,
+      "halves": [
+       0.13660265620975015,
+       0.13666739804034306
+      ],
+      "sides": [
+       {
+        "n": 355,
+        "observed": -0.3023264022481851,
+        "predicted": -0.2922558204891942,
+        "gain": 0.10420845713635193
+       },
+       {
+        "n": 459,
+        "observed": 0.2656671003878825,
+        "predicted": 0.28973699746537007,
+        "gain": 0.1617144004278497
+       }
+      ],
+      "screen_gain": 0.20415574089964322,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34013,
+   "kind": "peer",
+   "baseline": "mean",
+   "old": "mean",
+   "new": "both",
+   "gain": 0.20866913261047249,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 117.40454342502024,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9871407233265455,
+      "halves": [
+       0.14275644267862878,
+       0.2641848890572383
+      ],
+      "sides": [
+       {
+        "n": 388,
+        "observed": -0.3426293679889549,
+        "predicted": -0.3393679291024721,
+        "gain": 0.20247927419135223
+       },
+       {
+        "n": 426,
+        "observed": 0.34592332104742285,
+        "predicted": 0.38160654112626624,
+        "gain": 0.2043736235451954
+       }
+      ],
+      "screen_gain": 0.1591566830354877,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -8.99443008625574,
+     "reasons": [
+      "kraft_mdl_rejected(net=-8.99b <= 0.00b; raw=2.08b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34014,
+   "kind": "null",
+   "baseline": "history",
+   "old": "history",
+   "new": "history",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -18.864266243494978,
+     "reasons": [
+      "kraft_mdl_rejected(net=-18.86b <= 0.00b; raw=-5.37b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34014,
+   "kind": "sensor",
+   "baseline": "clock",
+   "old": "clock",
+   "new": "aux",
+   "gain": 0.33673914367971747,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 101.07515715445103,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.0163997796893183,
+      "halves": [
+       0.1623557962453727,
+       0.1465044340666405
+      ],
+      "sides": [
+       {
+        "n": 411,
+        "observed": -0.28969362200425386,
+        "predicted": -0.30181950678163244,
+        "gain": 0.14841160630261474
+       },
+       {
+        "n": 403,
+        "observed": 0.3118597879370666,
+        "predicted": 0.28284588283207107,
+        "gain": 0.1605680981305576
+       }
+      ],
+      "screen_gain": 0.2106768102569351,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34014,
+   "kind": "peer",
+   "baseline": "history",
+   "old": "history",
+   "new": "both",
+   "gain": 0.2624365417494223,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 112.05856158513505,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9400844366529563,
+      "halves": [
+       0.2071630106884822,
+       0.15345210912179502
+      ],
+      "sides": [
+       {
+        "n": 409,
+        "observed": -0.3549024772506442,
+        "predicted": -0.3674609365467343,
+        "gain": 0.15873567656691862
+       },
+       {
+        "n": 405,
+        "observed": 0.3706777825524431,
+        "predicted": 0.34862162445239475,
+        "gain": 0.202092498881267
+       }
+      ],
+      "screen_gain": 0.19670386016113492,
+      "p_sign": 0.000152587890625,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -11.03063614051684,
+     "reasons": [
+      "kraft_mdl_rejected(net=-11.03b <= 0.00b; raw=0.05b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34015,
+   "kind": "null",
+   "baseline": "clock",
+   "old": "clock",
+   "new": "clock",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -11.483477714096615,
+     "reasons": [
+      "kraft_mdl_rejected(net=-11.48b <= 0.00b; raw=2.01b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    },
+    {
+     "name": "aux",
+     "accepted": false,
+     "bits": -16.520293535469282,
+     "reasons": [
+      "kraft_mdl_rejected(net=-16.52b <= 0.00b; raw=-1.44b, sel=11.08b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34015,
+   "kind": "sensor",
+   "baseline": "clock",
+   "old": "clock",
+   "new": "aux",
+   "gain": 0.27735832626911106,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 81.51998376027292,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9432508239508786,
+      "halves": [
+       0.09412420595790631,
+       0.17943287596930435
+      ],
+      "sides": [
+       {
+        "n": 403,
+        "observed": -0.3389396170129789,
+        "predicted": -0.310672373990354,
+        "gain": 0.1715559982861272
+       },
+       {
+        "n": 411,
+        "observed": 0.2836561458814133,
+        "predicted": 0.27924920594878944,
+        "gain": 0.10267801711694761
+       }
+      ],
+      "screen_gain": 0.21017404921864363,
+      "p_sign": 7.62939453125e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34015,
+   "kind": "peer",
+   "baseline": "clock",
+   "old": "clock",
+   "new": "both",
+   "gain": 0.18317693903724497,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 133.24852283872542,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9702407317715853,
+      "halves": [
+       0.1634817195396403,
+       0.28390614418424426
+      ],
+      "sides": [
+       {
+        "n": 421,
+        "observed": -0.3679706051503407,
+        "predicted": -0.38481689971277677,
+        "gain": 0.2975528292185545
+       },
+       {
+        "n": 393,
+        "observed": 0.34539308540399644,
+        "predicted": 0.3644756923021883,
+        "gain": 0.14457282298882843
+       }
+      ],
+      "screen_gain": 0.1852127180092868,
+      "p_sign": 3.0517578125e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -8.46375541294038,
+     "reasons": [
+      "kraft_mdl_rejected(net=-8.46b <= 0.00b; raw=2.61b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34016,
+   "kind": "null",
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mean",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -15.702546561374998,
+     "reasons": [
+      "kraft_mdl_rejected(net=-15.70b <= 0.00b; raw=-2.21b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34016,
+   "kind": "sensor",
+   "baseline": "history",
+   "old": "history",
+   "new": "aux",
+   "gain": 0.3233075227011991,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 111.26848027554705,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.0726026928148589,
+      "halves": [
+       0.22692774760622988,
+       0.15506808069490702
+      ],
+      "sides": [
+       {
+        "n": 372,
+        "observed": -0.36107574000740805,
+        "predicted": -0.3336543414189646,
+        "gain": 0.19422618376054615
+       },
+       {
+        "n": 442,
+        "observed": 0.3182197176249182,
+        "predicted": 0.2818592515541247,
+        "gain": 0.18828090895846053
+       }
+      ],
+      "screen_gain": 0.19159337431388604,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34016,
+   "kind": "peer",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "both",
+   "gain": 0.1777931315121567,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 113.70285679541121,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9400937411322444,
+      "halves": [
+       0.24325483246500354,
+       0.16356852296913613
+      ],
+      "sides": [
+       {
+        "n": 435,
+        "observed": -0.3321114169491987,
+        "predicted": -0.40088054353756297,
+        "gain": 0.24332007173123238
+       },
+       {
+        "n": 379,
+        "observed": 0.32309743943167774,
+        "predicted": 0.3515687218125167,
+        "gain": 0.157606528914535
+       }
+      ],
+      "screen_gain": 0.22936677938807845,
+      "p_sign": 3.0517578125e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -12.921309201791182,
+     "reasons": [
+      "kraft_mdl_rejected(net=-12.92b <= 0.00b; raw=-1.84b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34017,
+   "kind": "null",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "simple",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -16.001832331017386,
+     "reasons": [
+      "kraft_mdl_rejected(net=-16.00b <= 0.00b; raw=-2.51b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34017,
+   "kind": "sensor",
+   "baseline": "clock",
+   "old": "clock",
+   "new": "aux",
+   "gain": 0.3329446782173683,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 73.62480745690395,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9118791166841566,
+      "halves": [
+       0.1420952065132298,
+       0.11978931723454023
+      ],
+      "sides": [
+       {
+        "n": 393,
+        "observed": -0.17652507995500924,
+        "predicted": -0.31537587858634775,
+        "gain": 0.14684409885929092
+       },
+       {
+        "n": 421,
+        "observed": 0.3426636298748479,
+        "predicted": 0.2913097127725129,
+        "gain": 0.11609802924855361
+       }
+      ],
+      "screen_gain": 0.2865502959879051,
+      "p_sign": 6.103515625e-05,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  {
+   "seed": 34017,
+   "kind": "peer",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "both",
+   "gain": 0.2652767658564792,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 121.0650123680111,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.8618833645595361,
+      "halves": [
+       0.23960241816006222,
+       0.1854881911464056
+      ],
+      "sides": [
+       {
+        "n": 418,
+        "observed": -0.2756345075120808,
+        "predicted": -0.42820573201837997,
+        "gain": 0.15028945031994972
+       },
+       {
+        "n": 396,
+        "observed": 0.4686126515632272,
+        "predicted": 0.43598540176414424,
+        "gain": 0.27825981756058954
+       }
+      ],
+      "screen_gain": 0.21999815537296696,
+      "p_sign": 3.0517578125e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -8.017034085614789,
+     "reasons": [
+      "kraft_mdl_rejected(net=-8.02b <= 0.00b; raw=3.06b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34018,
+   "kind": "null",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "simple",
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -8.196561374660483,
+     "reasons": [
+      "kraft_mdl_rejected(net=-8.20b <= 0.00b; raw=5.30b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34018,
+   "kind": "sensor",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "aux",
+   "gain": 0.20187245502353912,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 99.04191685742809,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.9744585076462642,
+      "halves": [
+       0.15438658674733888,
+       0.18551941154717178
+      ],
+      "sides": [
+       {
+        "n": 333,
+        "observed": -0.2949945132298652,
+        "predicted": -0.317240914232579,
+        "gain": 0.1563786932514202
+       },
+       {
+        "n": 481,
+        "observed": 0.3040516989062706,
+        "predicted": 0.3152970155986793,
+        "gain": 0.17935059553667965
+       }
+      ],
+      "screen_gain": 0.15251882099813796,
+      "p_sign": 1.52587890625e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "mixed",
+     "accepted": false,
+     "bits": -7.0396189764503205,
+     "reasons": [
+      "kraft_mdl_rejected(net=-7.04b <= 0.00b; raw=4.04b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  {
+   "seed": 34018,
+   "kind": "peer",
+   "baseline": "simple",
+   "old": "simple",
+   "new": "both",
+   "gain": 0.2034538581265729,
+   "proposals": [
+    {
+     "name": "both",
+     "accepted": true,
+     "bits": 105.90557825644656,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 0.8614491946294305,
+      "halves": [
+       0.21114833150805662,
+       0.14654300941583262
+      ],
+      "sides": [
+       {
+        "n": 367,
+        "observed": -0.291968699816013,
+        "predicted": -0.3726295016314146,
+        "gain": 0.16141363445217813
+       },
+       {
+        "n": 447,
+        "observed": 0.34434448765288783,
+        "predicted": 0.39607370662276586,
+        "gain": 0.19315787899792736
+       }
+      ],
+      "screen_gain": 0.142401194143302,
+      "p_sign": 7.62939453125e-05,
+      "limit": 0.0013888888888888896
+     }
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -9.585736305850624,
+     "reasons": [
+      "kraft_mdl_rejected(net=-9.59b <= 0.00b; raw=1.49b, sel=11.08b, struct=0.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  }
+ ],
+ "observations": {
+  "pitch": {
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mean",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -24.473888236225616,
+     "reasons": [
+      "kraft_mdl_rejected(net=-24.47b <= 0.00b; raw=-10.98b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -27.102215740050347,
+     "reasons": [
+      "kraft_mdl_rejected(net=-27.10b <= 0.00b; raw=-12.03b, sel=11.08b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  "balloon": {
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mean",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": false,
+     "bits": -30.362310336374964,
+     "reasons": [
+      "kraft_mdl_rejected(net=-30.36b <= 0.00b; raw=-16.87b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  "cs1": {
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mean",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -22.42446253753476,
+     "reasons": [
+      "kraft_mdl_rejected(net=-22.42b <= 0.00b; raw=-8.93b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  "cs10": {
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mean",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -11.531363692852945,
+     "reasons": [
+      "kraft_mdl_rejected(net=-11.53b <= 0.00b; raw=1.96b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    },
+    {
+     "name": "aux",
+     "accepted": false,
+     "bits": -18.58349254030295,
+     "reasons": [
+      "kraft_mdl_rejected(net=-18.58b <= 0.00b; raw=-3.51b, sel=11.08b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  "room10": {
+   "baseline": "clock",
+   "old": "clock",
+   "new": "clock",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "mixed",
+     "accepted": false,
+     "bits": 613.3466637342552,
+     "reasons": [
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  "room60": {
+   "baseline": "clock",
+   "old": "clock",
+   "new": "clock",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "mixed",
+     "accepted": false,
+     "bits": 1393.786663821199,
+     "reasons": [
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  "Sr90": {
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mean",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -16.77421868390397,
+     "reasons": [
+      "kraft_mdl_rejected(net=-16.77b <= 0.00b; raw=-3.28b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    },
+    {
+     "name": "aux",
+     "accepted": false,
+     "bits": -13.931972631346827,
+     "reasons": [
+      "kraft_mdl_rejected(net=-13.93b <= 0.00b; raw=1.14b, sel=11.08b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  "Tl204": {
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mean",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -12.627036876951617,
+     "reasons": [
+      "kraft_mdl_rejected(net=-12.63b <= 0.00b; raw=0.86b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  "C14": {
+   "baseline": "history",
+   "old": "history",
+   "new": "aux",
+   "old_gain": 0.0,
+   "gain": 0.07770004622564364,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": true,
+     "bits": 21.567795945360405,
+     "reasons": [],
+     "evidence": {
+      "passed": true,
+      "slope": 1.2285324813277227,
+      "halves": [
+       0.037004388337785306,
+       0.07948884412291025
+      ],
+      "sides": [
+       {
+        "n": 385,
+        "observed": -0.20520544423808726,
+        "predicted": -0.14923185407406797,
+        "gain": 0.06590928429845128
+       },
+       {
+        "n": 429,
+        "observed": 0.19949027436844866,
+        "predicted": 0.17317264662919735,
+        "gain": 0.05136986283589593
+       }
+      ],
+      "screen_gain": 0.03356065944523931,
+      "p_sign": 0.0001678466796875,
+      "limit": 0.0013888888888888896
+     }
+    }
+   ]
+  },
+  "Co60": {
+   "baseline": "clock",
+   "old": "clock",
+   "new": "clock",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -12.853216223808042,
+     "reasons": [
+      "kraft_mdl_rejected(net=-12.85b <= 0.00b; raw=0.64b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  "Mn54": {
+   "baseline": "history",
+   "old": "history",
+   "new": "history",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "aux",
+     "accepted": false,
+     "bits": 1.2789873265871954,
+     "reasons": [
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  },
+  "Ra226": {
+   "baseline": "mean",
+   "old": "mean",
+   "new": "mean",
+   "old_gain": 0.0,
+   "gain": 0.0,
+   "proposals": [
+    {
+     "name": "local",
+     "accepted": false,
+     "bits": -5.1888372457748435,
+     "reasons": [
+      "kraft_mdl_rejected(net=-5.19b <= 0.00b; raw=8.30b, sel=9.49b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    },
+    {
+     "name": "state",
+     "accepted": false,
+     "bits": -20.751410779628458,
+     "reasons": [
+      "kraft_mdl_rejected(net=-20.75b <= 0.00b; raw=-5.67b, sel=11.08b, struct=4.00b, resist=0.00b)",
+      "overfit_hard_block(variant_effect_suppression)"
+     ],
+     "evidence": null
+    }
+   ]
+  }
+ }
+}

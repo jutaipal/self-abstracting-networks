@@ -66,7 +66,7 @@ def score(time,obs,k,director,lag=2):
     return rec,dict(origin=test["origin"],y=y,**p)
 
 
-def synthetic_check(t,obs,director):
+def synthetic_check(t,obs,director,**gate_options):
     # Keep timing, missingness, and real predictor autocorrelations. Plant
     # dependence in the response only. Each label is independent under the null.
     results=[]
@@ -80,7 +80,7 @@ def synthetic_check(t,obs,director):
             v=a[field][:,1 if field=="aux" else 0]
             signal=(v-x.mean())/x.std()
             a["y"]=rng.normal(size=len(v))+(.0 if kind=="null" else .55)*signal
-        rec,p=run(director,data)
+        rec,p=run(director,data,**gate_options)
         y=data[-1]["y"]
         vals={name:1-loss(y,p[name])/loss(y,p[rec["baseline"]]) for name in p}
         results.append(dict(seed=seed,kind=kind,default=rec["choice"],audit=audit(rec),
