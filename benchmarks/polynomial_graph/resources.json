@@ -1,0 +1,568 @@
+{
+ "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+ "numpy": "2.3.5",
+ "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+ "peak_rss_kib_linux": 47364,
+ "timing": [
+  {
+   "case": "product",
+   "seed": 70101,
+   "interpolate_ns": 9698391,
+   "no_splits_ns": 155143355,
+   "search_ns": 394875343,
+   "execute_ns_4096": {
+    "direct": 5731832.8,
+    "horner": 2546071.2,
+    "horner_content": 748362.6,
+    "residual": 1822390.2,
+    "full": 850997.6
+   }
+  },
+  {
+   "case": "two",
+   "seed": 70101,
+   "interpolate_ns": 8414214,
+   "no_splits_ns": 193658353,
+   "search_ns": 486804785,
+   "execute_ns_4096": {
+    "direct": 4532557.6,
+    "horner": 3080570.2,
+    "horner_content": 3066172.6,
+    "residual": 2689007.6,
+    "full": 1789567.4
+   }
+  },
+  {
+   "case": "exception",
+   "seed": 70101,
+   "interpolate_ns": 9484664,
+   "no_splits_ns": 180289518,
+   "search_ns": 566237099,
+   "execute_ns_4096": {
+    "direct": 5976271.0,
+    "horner": 4403547.4,
+    "horner_content": 975235.2,
+    "residual": 1417912.6,
+    "full": 1373078.0
+   }
+  },
+  {
+   "case": "permutation",
+   "seed": 70101,
+   "interpolate_ns": 12087421,
+   "no_splits_ns": 344901972,
+   "search_ns": 720306473,
+   "execute_ns_4096": {
+    "direct": 4996552.0,
+    "horner": 4522626.2,
+    "horner_content": 4962752.8,
+    "residual": 4781235.6,
+    "full": 6878028.2
+   }
+  },
+  {
+   "case": "sparse",
+   "seed": 70101,
+   "interpolate_ns": 9343297,
+   "no_splits_ns": 18208425,
+   "search_ns": 42842672,
+   "execute_ns_4096": {
+    "direct": 228941.2,
+    "horner": 182202.2,
+    "horner_content": 190326.6,
+    "residual": 204990.0,
+    "full": 198021.8
+   }
+  },
+  {
+   "case": "product",
+   "seed": 70102,
+   "interpolate_ns": 8689995,
+   "no_splits_ns": 155301678,
+   "search_ns": 421664061,
+   "execute_ns_4096": {
+    "direct": 6256463.4,
+    "horner": 4659706.6,
+    "horner_content": 786837.6,
+    "residual": 1297033.4,
+    "full": 934007.0
+   }
+  },
+  {
+   "case": "two",
+   "seed": 70102,
+   "interpolate_ns": 21233478,
+   "no_splits_ns": 251424405,
+   "search_ns": 612903941,
+   "execute_ns_4096": {
+    "direct": 6034933.4,
+    "horner": 4440756.8,
+    "horner_content": 3747398.4,
+    "residual": 3036584.8,
+    "full": 2356372.0
+   }
+  },
+  {
+   "case": "exception",
+   "seed": 70102,
+   "interpolate_ns": 9817387,
+   "no_splits_ns": 180262437,
+   "search_ns": 408661936,
+   "execute_ns_4096": {
+    "direct": 5843241.2,
+    "horner": 2378314.4,
+    "horner_content": 792853.6,
+    "residual": 816957.0,
+    "full": 839753.8
+   }
+  },
+  {
+   "case": "permutation",
+   "seed": 70102,
+   "interpolate_ns": 8854140,
+   "no_splits_ns": 210263246,
+   "search_ns": 532269061,
+   "execute_ns_4096": {
+    "direct": 4981967.0,
+    "horner": 2415960.2,
+    "horner_content": 2398495.0,
+    "residual": 2855318.6,
+    "full": 3061402.0
+   }
+  },
+  {
+   "case": "sparse",
+   "seed": 70102,
+   "interpolate_ns": 4285335,
+   "no_splits_ns": 2298813,
+   "search_ns": 4622793,
+   "execute_ns_4096": {
+    "direct": 128536.6,
+    "horner": 99376.6,
+    "horner_content": 88756.6,
+    "residual": 119691.2,
+    "full": 158082.2
+   }
+  },
+  {
+   "case": "product",
+   "seed": 70103,
+   "interpolate_ns": 4162253,
+   "no_splits_ns": 100447713,
+   "search_ns": 213414499,
+   "execute_ns_4096": {
+    "direct": 4151878.0,
+    "horner": 1836471.2,
+    "horner_content": 475086.2,
+    "residual": 954117.0,
+    "full": 560008.8
+   }
+  },
+  {
+   "case": "two",
+   "seed": 70103,
+   "interpolate_ns": 4404860,
+   "no_splits_ns": 171211307,
+   "search_ns": 296041048,
+   "execute_ns_4096": {
+    "direct": 4569619.0,
+    "horner": 3502053.2,
+    "horner_content": 2910431.0,
+    "residual": 2373256.8,
+    "full": 1330622.0
+   }
+  },
+  {
+   "case": "exception",
+   "seed": 70103,
+   "interpolate_ns": 5259772,
+   "no_splits_ns": 88035826,
+   "search_ns": 238313231,
+   "execute_ns_4096": {
+    "direct": 3684773.6,
+    "horner": 1391441.8,
+    "horner_content": 660297.2,
+    "residual": 483540.8,
+    "full": 502193.4
+   }
+  },
+  {
+   "case": "permutation",
+   "seed": 70103,
+   "interpolate_ns": 4435449,
+   "no_splits_ns": 164655488,
+   "search_ns": 408120353,
+   "execute_ns_4096": {
+    "direct": 3601434.6,
+    "horner": 2001554.8,
+    "horner_content": 2323440.4,
+    "residual": 2921320.6,
+    "full": 3048624.2
+   }
+  },
+  {
+   "case": "sparse",
+   "seed": 70103,
+   "interpolate_ns": 4289406,
+   "no_splits_ns": 10083457,
+   "search_ns": 27948570,
+   "execute_ns_4096": {
+    "direct": 54500.0,
+    "horner": 41627.0,
+    "horner_content": 45441.2,
+    "residual": 47634.8,
+    "full": 42708.8
+   }
+  },
+  {
+   "case": "product",
+   "seed": 70104,
+   "interpolate_ns": 5884479,
+   "no_splits_ns": 77323137,
+   "search_ns": 210058820,
+   "execute_ns_4096": {
+    "direct": 4160346.6,
+    "horner": 1782006.0,
+    "horner_content": 454023.6,
+    "residual": 568431.6,
+    "full": 399285.0
+   }
+  },
+  {
+   "case": "two",
+   "seed": 70104,
+   "interpolate_ns": 4282434,
+   "no_splits_ns": 102405540,
+   "search_ns": 343828587,
+   "execute_ns_4096": {
+    "direct": 3390334.4,
+    "horner": 1938352.8,
+    "horner_content": 1910950.8,
+    "residual": 1051202.8,
+    "full": 918641.6
+   }
+  },
+  {
+   "case": "exception",
+   "seed": 70104,
+   "interpolate_ns": 4905467,
+   "no_splits_ns": 88977777,
+   "search_ns": 236329636,
+   "execute_ns_4096": {
+    "direct": 3683229.6,
+    "horner": 1620680.0,
+    "horner_content": 677243.2,
+    "residual": 579306.4,
+    "full": 602277.6
+   }
+  },
+  {
+   "case": "permutation",
+   "seed": 70104,
+   "interpolate_ns": 5834049,
+   "no_splits_ns": 101715681,
+   "search_ns": 307287997,
+   "execute_ns_4096": {
+    "direct": 3794108.8,
+    "horner": 2346413.6,
+    "horner_content": 2480966.8,
+    "residual": 3007997.6,
+    "full": 3411948.0
+   }
+  },
+  {
+   "case": "sparse",
+   "seed": 70104,
+   "interpolate_ns": 4313499,
+   "no_splits_ns": 11007693,
+   "search_ns": 16969978,
+   "execute_ns_4096": {
+    "direct": 165778.8,
+    "horner": 109652.4,
+    "horner_content": 106000.8,
+    "residual": 148866.2,
+    "full": 122068.0
+   }
+  },
+  {
+   "case": "product",
+   "seed": 70105,
+   "interpolate_ns": 4711128,
+   "no_splits_ns": 140752993,
+   "search_ns": 226869080,
+   "execute_ns_4096": {
+    "direct": 3607121.4,
+    "horner": 1476811.4,
+    "horner_content": 493093.6,
+    "residual": 603969.8,
+    "full": 552656.4
+   }
+  },
+  {
+   "case": "two",
+   "seed": 70105,
+   "interpolate_ns": 4373917,
+   "no_splits_ns": 115482847,
+   "search_ns": 286869189,
+   "execute_ns_4096": {
+    "direct": 4388506.8,
+    "horner": 2793243.6,
+    "horner_content": 2165506.6,
+    "residual": 1857643.4,
+    "full": 1252007.2
+   }
+  },
+  {
+   "case": "exception",
+   "seed": 70105,
+   "interpolate_ns": 4593990,
+   "no_splits_ns": 86421408,
+   "search_ns": 204023842,
+   "execute_ns_4096": {
+    "direct": 3661815.0,
+    "horner": 1428997.0,
+    "horner_content": 584337.8,
+    "residual": 769348.8,
+    "full": 601838.0
+   }
+  },
+  {
+   "case": "permutation",
+   "seed": 70105,
+   "interpolate_ns": 4190131,
+   "no_splits_ns": 104362623,
+   "search_ns": 368582802,
+   "execute_ns_4096": {
+    "direct": 4998169.0,
+    "horner": 2647818.2,
+    "horner_content": 3528076.4,
+    "residual": 3212808.4,
+    "full": 3931839.4
+   }
+  },
+  {
+   "case": "sparse",
+   "seed": 70105,
+   "interpolate_ns": 4439620,
+   "no_splits_ns": 10229243,
+   "search_ns": 17967185,
+   "execute_ns_4096": {
+    "direct": 200650.2,
+    "horner": 41361.8,
+    "horner_content": 50299.8,
+    "residual": 53805.8,
+    "full": 46752.4
+   }
+  },
+  {
+   "case": "product",
+   "seed": 70106,
+   "interpolate_ns": 4504337,
+   "no_splits_ns": 80174913,
+   "search_ns": 182353540,
+   "execute_ns_4096": {
+    "direct": 4935162.8,
+    "horner": 1723350.0,
+    "horner_content": 608103.6,
+    "residual": 913023.2,
+    "full": 640829.8
+   }
+  },
+  {
+   "case": "two",
+   "seed": 70106,
+   "interpolate_ns": 5447167,
+   "no_splits_ns": 133913712,
+   "search_ns": 284447716,
+   "execute_ns_4096": {
+    "direct": 3869350.4,
+    "horner": 2053357.8,
+    "horner_content": 2719613.6,
+    "residual": 2080259.6,
+    "full": 978719.2
+   }
+  },
+  {
+   "case": "exception",
+   "seed": 70106,
+   "interpolate_ns": 5499963,
+   "no_splits_ns": 160657766,
+   "search_ns": 313477246,
+   "execute_ns_4096": {
+    "direct": 3448642.0,
+    "horner": 1232774.0,
+    "horner_content": 570044.4,
+    "residual": 771023.6,
+    "full": 814076.8
+   }
+  },
+  {
+   "case": "permutation",
+   "seed": 70106,
+   "interpolate_ns": 4513110,
+   "no_splits_ns": 97118737,
+   "search_ns": 411993485,
+   "execute_ns_4096": {
+    "direct": 4076939.2,
+    "horner": 2309132.0,
+    "horner_content": 2824262.8,
+    "residual": 2310685.4,
+    "full": 2605687.4
+   }
+  },
+  {
+   "case": "sparse",
+   "seed": 70106,
+   "interpolate_ns": 4428789,
+   "no_splits_ns": 10525833,
+   "search_ns": 19182757,
+   "execute_ns_4096": {
+    "direct": 174620.4,
+    "horner": 105095.2,
+    "horner_content": 115541.2,
+    "residual": 102806.0,
+    "full": 105442.8
+   }
+  },
+  {
+   "case": "product",
+   "seed": 70107,
+   "interpolate_ns": 4092781,
+   "no_splits_ns": 79654505,
+   "search_ns": 182637832,
+   "execute_ns_4096": {
+    "direct": 3433784.2,
+    "horner": 1885775.8,
+    "horner_content": 655903.6,
+    "residual": 732910.8,
+    "full": 473802.6
+   }
+  },
+  {
+   "case": "two",
+   "seed": 70107,
+   "interpolate_ns": 3990447,
+   "no_splits_ns": 103267274,
+   "search_ns": 405893807,
+   "execute_ns_4096": {
+    "direct": 3454801.8,
+    "horner": 3285130.0,
+    "horner_content": 2809344.0,
+    "residual": 1363465.4,
+    "full": 1177531.2
+   }
+  },
+  {
+   "case": "exception",
+   "seed": 70107,
+   "interpolate_ns": 4369678,
+   "no_splits_ns": 103122680,
+   "search_ns": 195614305,
+   "execute_ns_4096": {
+    "direct": 3759435.4,
+    "horner": 2084229.2,
+    "horner_content": 757601.0,
+    "residual": 721933.4,
+    "full": 667343.4
+   }
+  },
+  {
+   "case": "permutation",
+   "seed": 70107,
+   "interpolate_ns": 4488078,
+   "no_splits_ns": 107472174,
+   "search_ns": 339708710,
+   "execute_ns_4096": {
+    "direct": 4244660.2,
+    "horner": 2352694.0,
+    "horner_content": 2611156.6,
+    "residual": 3230875.8,
+    "full": 4625767.4
+   }
+  },
+  {
+   "case": "sparse",
+   "seed": 70107,
+   "interpolate_ns": 9482951,
+   "no_splits_ns": 20730248,
+   "search_ns": 31127398,
+   "execute_ns_4096": {
+    "direct": 72635.6,
+    "horner": 75322.0,
+    "horner_content": 92950.4,
+    "residual": 58881.4,
+    "full": 85806.4
+   }
+  },
+  {
+   "case": "product",
+   "seed": 70108,
+   "interpolate_ns": 9279430,
+   "no_splits_ns": 177197921,
+   "search_ns": 369831188,
+   "execute_ns_4096": {
+    "direct": 5683393.4,
+    "horner": 2527677.8,
+    "horner_content": 779164.2,
+    "residual": 1154300.6,
+    "full": 722015.6
+   }
+  },
+  {
+   "case": "two",
+   "seed": 70108,
+   "interpolate_ns": 10102789,
+   "no_splits_ns": 255046772,
+   "search_ns": 550233776,
+   "execute_ns_4096": {
+    "direct": 6004007.8,
+    "horner": 4301919.8,
+    "horner_content": 4507141.4,
+    "residual": 3089373.4,
+    "full": 1580889.4
+   }
+  },
+  {
+   "case": "exception",
+   "seed": 70108,
+   "interpolate_ns": 9170686,
+   "no_splits_ns": 188367271,
+   "search_ns": 336312858,
+   "execute_ns_4096": {
+    "direct": 5307203.0,
+    "horner": 2447774.0,
+    "horner_content": 1108585.4,
+    "residual": 955144.6,
+    "full": 1130343.0
+   }
+  },
+  {
+   "case": "permutation",
+   "seed": 70108,
+   "interpolate_ns": 9305746,
+   "no_splits_ns": 246699505,
+   "search_ns": 643924602,
+   "execute_ns_4096": {
+    "direct": 4737616.6,
+    "horner": 2860677.0,
+    "horner_content": 2962604.2,
+    "residual": 2786475.6,
+    "full": 3310349.0
+   }
+  },
+  {
+   "case": "sparse",
+   "seed": 70108,
+   "interpolate_ns": 4981702,
+   "no_splits_ns": 10506590,
+   "search_ns": 16690184,
+   "execute_ns_4096": {
+    "direct": 52463.0,
+    "horner": 40368.2,
+    "horner_content": 38836.6,
+    "residual": 61089.6,
+    "full": 42998.4
+   }
+  }
+ ]
+}
