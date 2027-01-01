@@ -1,0 +1,44 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'BindingCoarseGraining.count_bound' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.mass_from_count' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.mass_positive' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.width_fits' depends on axioms: [propext]
+'BindingCoarseGraining.width_minimal' depends on axioms: [propext]
+'BindingCoarseGraining.exact_curve' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.exact_evaluation' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.proper_probability' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.same_ratio' depends on axioms: [propext]
+'BindingCoarseGraining.order_ratio' depends on axioms: [propext]
+'BindingCoarseGraining.literal_size' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.curve_word_exact' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.separation' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.residual_floor' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.million_width' depends on axioms: [propext]
+'BindingCoarseGraining.million_separation' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.million_residual' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.toggle_bit' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.toggle_mass' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.unbound_direction' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.bound_direction' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.recover_all_bits' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.signs_injective' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.zero_iff' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.refine_observations' does not depend on any axioms
+'BindingCoarseGraining.chain_bound' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.activity_plateau' depends on axioms: [propext]
+'BindingCoarseGraining.diagonal_curve' depends on axioms: [propext]
+'BindingCoarseGraining.diagonal_indistinguishable' depends on axioms: [propext]
+'BindingCoarseGraining.diagonal_floor' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.plateau_with_hidden_information' depends on axioms: [propext, Quot.sound]
+'BindingCoarseGraining.zero_gain_large_residual' depends on axioms: [propext, Quot.sound]
+n tables count_codes curves response_patterns diagonal_patterns positive_flip_checks
+1 4 4 3 4 2 24
+2 16 9 7 16 4 192
+3 64 16 13 64 8 1152
+4 256 25 21 256 16 6144
+5 1024 36 31 1024 32 30720
+6 4096 49 39 4096 64 147456
+6d56a3ec7c75d84fe43c0a45a551308a8aab65126eb0eb24c6047f94f6f1bd6b  KolmogorovSubfieldIncompressibilityTheory.lean
+4002caa214878970f8fe9a12bc9471bff68ade283a818ddac9e5a6b4f8cdedee  SubfieldSymmetrySeparation.lean
+6f505acd2a144547b0e082b97183169089262d4c2f360bf99ffa5614022231ba  BindingCoarseGraining.lean
+6c54984140ff32ae4030bcf4c05726c8188c1cd1509c8564095553201d47fb47  BindingCoarseGrainingCheck.lean
