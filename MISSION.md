@@ -53,3 +53,5 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 ## Graph language research
 
 [math-graph-rank-splits](benchmarks/polynomial_graph/README.md) tests exact polynomial compilation, reusable definitions and continuous search prices in an optional H-ASA worker. Its [frontier index](benchmarks/polynomial_graph/README.md#frontier-and-next-discriminating-test) connects the related graph-language and finite projection branches. This compiler benchmark measures description length at fixed function identity. Predictive research on incomplete measurements remains separate.
+
+[Hierarchical graph conversion](benchmarks/polynomial_graph/hierarchy/README.md) extends this branch to paid nested definitions, local cone inspection and reversible repricing. The benchmark isolates storage, with no task-transfer claim.

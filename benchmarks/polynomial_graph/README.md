@@ -1,5 +1,7 @@
 # What should a mathematical primitive cost?
 
+**Follow-up.** [Reversible nested graph conversion and subgraph analysis](hierarchy/README.md) adds paid two-input operations that can call earlier ones. The results below describe the original single-definition experiment.
+
 [Three-page brief](Polynomial_graphs.pdf) · [Original protocol](PROTOCOL.md) · [Compiler](../../san/hasa/polynomial_graph.py) · [Graph library](../../san/hasa/polynomial_library.py) · [H-ASA worker](../../san/hasa/polynomial_worker.py)
 
 **Charge once for a definition the receiver needs. Charge every call and its wiring.** If the reader already has the same library, report the conditional price and name the library. To compare the expressive cost of two languages, lower both to a shared basis or transmit both sets of missing definitions. A constant surcharge cannot represent this difference. An identical constant on every candidate cannot even change the winner.
