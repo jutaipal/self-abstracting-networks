@@ -18,7 +18,7 @@ done
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
-for step in physics longitudinal self_code layouts; do
+for step in physics oscillations longitudinal self_code layouts; do
     python3 "$here/$step.py"
 done
 lean --version

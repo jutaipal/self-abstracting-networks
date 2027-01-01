@@ -131,7 +131,9 @@ def unpack(bits):
     raw=bytes(take(8 if compressed else 7) for _ in range(natural()))
     if compressed:raw=zlib.decompress(raw,wbits=-15)
     vals=[]
-    for _ in range(dict(SM=19,GR=2,split=21,joined=21)[mode]):
+    nparam=dict(SM=19,GR=2,split=21,joined=21)[mode]
+    if b"nuR(" in raw:nparam+=6
+    for _ in range(nparam):
         if take(1)==0:
             vals.append(F(0))
             continue
