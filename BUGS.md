@@ -185,3 +185,14 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Temporary workaround** None. Keep the integrity checks enabled.
 - **Required regression test** Check the full expected record including its trial ID. Reject a wrong ID, altered measurement or different waveform hash.
 - **Resolution** Validate the trial IDs, panel keys and all measured fields including the PCM hash. Import the omitted dataclasses.asdict required to serialize retry decisions, which stopped the first re-run after the comparison. tests/test_urhasa_voice_recovery.py exercises mutations of the saved ID and every score field.
+
+## UR-C01 · Vowel context training identities
+
+- **ID** UR-C01, **date** 2027-01-01, **branch/base** urHASA at 1b587752.
+- **Severity** Development reader stopped. **Status** Fixed with approval before commit.
+- **Location** benchmarks/urhasa/voice/syllables/nuclei.py, induction input.
+- **Minimal reproducer** Read the top-level train index directly from hierarchy.json.
+- **Observed symptom and impact** KeyError on train stopped the context probe before fitting. The earlier consonant hierarchy was complete.
+- **Root cause** The preliminary study exports an index. The subsequent hierarchy stores a split flag on each panel row.
+- **Temporary workaround** None.
+- **Required regression test** Check the 48 derived indices in order against first.json, names and hashes against the original manifest, then each WAV digest on disk. Reject reordered, relabelled or substituted recordings.
