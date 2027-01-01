@@ -13,5 +13,6 @@ nohup python -u evaluate.py "$cache"
 nohup python -u fit.py "$cache/replay" --replay
 nohup python -u followup.py "$cache"
 nohup python -m unittest -v test_quantity.py
+nohup python -u weights.py --export "$cache"
 nohup python -u check.py
 (cd ../../.. && nohup python -m unittest discover -s tests -p 'test_urhasa*.py')
