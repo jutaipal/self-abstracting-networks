@@ -4,6 +4,8 @@
 
 **First check the relative calibration of neutrons prepared in levels 1 and 2.** A bias between them can imitate a new force. Conditional on that check, a six-transition design can distinguish ordinary gravitationally bound neutron states from six specified short-range perturbations. Existing measurements do not require any of these terms. This is quantum matter in a gravitational field. No test of gravitational quantisation follows.
 
+[More observations from related studies](extension/README.md) test the source-mass phase offset at four withheld positions, examine the six neutron fits behind the 2023 mean and extend the clocks and white dwarf studies. The neutron calibration question remains open.
+
 ## What to measure
 
 Measure individual resonance centres over one horizontal mirror. The following design uses six of the seven transition labels with tabulated frequencies in the earlier study. Frequency predictions use a reference acceleration of 9.804925 m/s². The last column gives approximate resonance locations for planning.

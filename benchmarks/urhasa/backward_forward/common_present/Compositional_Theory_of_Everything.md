@@ -6,6 +6,8 @@
 
 ## Tests with published observations
 
+[Testing transfer across source positions and observing programmes](physics/design/extension/README.md) found that adding a phase offset fitted at two positions nearly tripled prediction error at four others. Inverting the earlier stellar relation from Gaia observables also lost to simpler predictors on a separate observing programme.
+
 [Read the four-page brief](physics/Compositional_Theory_of_Everything.pdf) or [inspect the measurements, predictions and ablations](physics/README.md). Combining the ingredients recovered standard neutron physics. Frequencies alone could not distinguish the two scales. Heights supplied the missing constraint. The composed clock prediction tied weak-field gravity, and a simple mass and temperature regression performed better on 16 held-out stellar radii. Direct algebra reproduced all three sets of forecasts.
 
 [When composition predicts a missing observation](physics/loops/README.md) gives an exact criterion for differences of state values. A tree fits arbitrary readings. Closing a loop tests the rule. Neutral mercury selected reciprocal wavelength and 11 missing lines of ionised mercury had a mean absolute error of 0.0012 nm. The established Ritz combination principle and direct algebra gave the same forecasts. This is a reconstruction conditional on known line assignments.

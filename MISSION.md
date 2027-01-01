@@ -75,3 +75,5 @@ On `hasa-backward-forward`, [finite replay and clock construction](benchmarks/ur
 [Hidden mercury levels](benchmarks/urhasa/backward_forward/common_present/physics/loops/residuals/README.md) tests when disagreement can locate a missing distinction. The nominal check abstained on all 70 masks. Six supplied sites allowed accurate separation forecasts within a single source. Independent calibration is the next test.
 
 [Choosing a gravity measurement](benchmarks/urhasa/backward_forward/common_present/physics/design/README.md) masks known neutron and clock observations before planning a six-transition test. An unmodelled starting-state offset can imitate the proposed short-range force. Establish the relative calibration before interpreting improved precision.
+
+[Gravity tests across source positions and observing programmes](benchmarks/urhasa/backward_forward/common_present/physics/design/extension/README.md) connects the source-superposition and white dwarf work on `rsgl-replicated-graph-injection` to this branch. The proposed phase offset failed on four additional positions. Using Gaia inputs alone, the inverse stellar relation lost to the training median.
