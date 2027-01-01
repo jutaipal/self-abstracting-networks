@@ -1,0 +1,284 @@
+{
+  "amplitude": 0.6207700093676061,
+  "calibration": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+  ],
+  "channel_rad": [
+    [
+      -0.033939944825870594,
+      -0.05965839205974369,
+      -0.01906352410710896
+    ],
+    [
+      -0.05311039390003272,
+      -0.10351742316002871,
+      -0.026678793477979995
+    ],
+    [
+      -0.10409381820497338,
+      -0.23829976100600087,
+      -0.04280364222734967
+    ],
+    [
+      -0.2500382027728628,
+      -0.34699513375394303,
+      -0.08547063968752228
+    ],
+    [
+      -0.26766538758216185,
+      0.04750184474280572,
+      -0.12177113539156229
+    ],
+    [
+      -0.20465277378128202,
+      0.328861489733409,
+      -0.18275630213543048
+    ]
+  ],
+  "clock": {
+    "German_link": {
+      "pred_e18": 43570.041014992436,
+      "sep_1pct": 14.961808399227097,
+      "sigma_e18": 29.120838773234922
+    },
+    "Modane_Torino": {
+      "pred_e18": 111622.16627335505,
+      "sep_1pct": 0.5765330972795119,
+      "sigma_e18": 1936.0929459222175
+    },
+    "Wuhan": {
+      "pred_e18": 473.54386385642005,
+      "sep_1pct": 0.3977396396648173,
+      "sigma_e18": 11.905875518353776
+    }
+  },
+  "clock_scale": 8.987551787368176e+16,
+  "coefficients": [
+    1.0,
+    -0.5,
+    -0.5
+  ],
+  "contrast_rad": {
+    "constant": [
+      -0.15581730625,
+      -0.15581730625,
+      -0.15581730625,
+      -0.15581730625,
+      -0.15581730625,
+      -0.15581730625
+    ],
+    "exact_offset": [
+      0.10372176192658314,
+      0.11028846308799904,
+      0.1347586320807293,
+      0.06449543261689725,
+      -0.13222999358875617,
+      -0.17940461891124385
+    ],
+    "midpoint": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "nominal": [
+      0.005421013257555729,
+      0.011987714418971632,
+      0.03645788341170189,
+      -0.03380531605213016,
+      -0.23053074225778358,
+      -0.27770536758027126
+    ],
+    "original_offset": [
+      0.10071546076501803,
+      0.10728216192643393,
+      0.1317523309191642,
+      0.061489131455332136,
+      -0.13523629475032128,
+      -0.18241092007280896
+    ],
+    "scale": [
+      0.0033652024506747864,
+      0.007441613592161206,
+      0.022631960627005274,
+      -0.020985326362355724,
+      -0.1431065710308855,
+      -0.17239116363423948
+    ]
+  },
+  "legacy_offset_rad": 0.0952944475074623,
+  "offset_rad": 0.09830074866902741,
+  "position": [
+    -0.279864349,
+    -0.203603617,
+    -0.111398973,
+    -0.002758772,
+    0.043118634,
+    0.089483193
+  ],
+  "sc": {
+    "base": "large_interferometer",
+    "conflicts": [
+      {
+        "axis": "timescale",
+        "concept_a": "large_interferometer",
+        "concept_b": "deflection_probes",
+        "resolution_rule": "Nested two-speed hierarchy: 'large_interferometer' anchors the slow macro cadence while 'deflection_probes' fires in fast micro-bursts strictly inside residual/turnaround windows.",
+        "value_a": "slow_macro",
+        "value_b": "fast_micro"
+      }
+    ],
+    "context_gates": [
+      "Active gate: share one length scale across both components"
+    ],
+    "credits": [],
+    "gigo_coherence_checks": [
+      "Target intelligibility: output MUST remain natively coherent as 'science' (zero word-salad / random noise).",
+      "Orthogonality check: every source concept must remain individually recognizable on its assigned scale without cancelling another source.",
+      "Crystal preservation check: stripping the injected micro-motifs must still leave the intact macro skeleton of 'large_interferometer'."
+    ],
+    "guarantee_summary": "Cross-domain semantic composition: structural orthogonality & conflict nesting audited; NO statistical FWER/MDL guarantee (no numeric target y).",
+    "guarantee_tier": "structural_heuristic_no_fwer",
+    "has_formal_guarantee": false,
+    "injected": [
+      "deflection_probes"
+    ],
+    "inspiration_associations": [],
+    "instruction": "nested_inject(['large_interferometer', 'deflection_probes'] -> science)",
+    "kintsugi_shift_7d": null,
+    "kintsugi_vector_applied": false,
+    "locked_crystal_invariants": [],
+    "masterpiece_shift_7d": null,
+    "masterpiece_vector_applied": false,
+    "max_duration_s": null,
+    "mode": "nested_inject",
+    "nested_injection_rules": [],
+    "orthogonality_score": 0.7418,
+    "redundant_warning": false,
+    "rendered_output": null,
+    "target_medium": "science",
+    "target_projections": [
+      "[large_interferometer -> science] Map granularity=hierarchical, timescale=slow_macro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'.",
+      "[deflection_probes -> science] Map granularity=discrete_atomic, timescale=fast_micro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'."
+    ],
+    "target_vector_7d": [
+      0.0,
+      -1.0,
+      -0.5,
+      -0.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "title": null
+  },
+  "scale_writer": {
+    "plan": {
+      "base": "field",
+      "conflicts": [
+        {
+          "axis": "timescale",
+          "concept_a": "field",
+          "concept_b": "clock",
+          "resolution_rule": "Nested two-speed hierarchy: 'field' anchors the slow macro cadence while 'clock' fires in fast micro-bursts strictly inside residual/turnaround windows.",
+          "value_a": "slow_macro",
+          "value_b": "fast_micro"
+        }
+      ],
+      "context_gates": [
+        "Active gate: share one length scale across both components"
+      ],
+      "credits": [],
+      "gigo_coherence_checks": [
+        "Target intelligibility: output MUST remain natively coherent as 'science' (zero word-salad / random noise).",
+        "Orthogonality check: every source concept must remain individually recognizable on its assigned scale without cancelling another source.",
+        "Crystal preservation check: stripping the injected micro-motifs must still leave the intact macro skeleton of 'field'."
+      ],
+      "guarantee_summary": "Cross-domain semantic composition: structural orthogonality & conflict nesting audited; NO statistical FWER/MDL guarantee (no numeric target y).",
+      "guarantee_tier": "structural_heuristic_no_fwer",
+      "has_formal_guarantee": false,
+      "injected": [
+        "clock"
+      ],
+      "inspiration_associations": [],
+      "instruction": "nested_inject(['field', 'clock'] -> science)",
+      "kintsugi_shift_7d": null,
+      "kintsugi_vector_applied": false,
+      "locked_crystal_invariants": [],
+      "masterpiece_shift_7d": null,
+      "masterpiece_vector_applied": false,
+      "max_duration_s": null,
+      "mode": "nested_inject",
+      "nested_injection_rules": [],
+      "orthogonality_score": 0.7418,
+      "redundant_warning": false,
+      "rendered_output": null,
+      "target_medium": "science",
+      "target_projections": [
+        "[field -> science] Map granularity=hierarchical, timescale=slow_macro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'.",
+        "[clock -> science] Map granularity=discrete_atomic, timescale=fast_micro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'."
+      ],
+      "target_vector_7d": [
+        0.0,
+        -1.0,
+        -0.5,
+        -0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "title": null
+    },
+    "translation": {
+      "attempts": 169,
+      "expr": [
+        "over",
+        [
+          "square",
+          [
+            "c"
+          ]
+        ],
+        [
+          "g"
+        ]
+      ],
+      "packet": "11100011100100100001100000",
+      "stages": 1
+    }
+  },
+  "writer": {
+    "attempts": 734,
+    "coefficients": [
+      1.0,
+      -0.5,
+      -0.5
+    ],
+    "expression": [
+      "sub",
+      [
+        "wide"
+      ],
+      [
+        "half",
+        [
+          "add",
+          [
+            "top"
+          ],
+          [
+            "bottom"
+          ]
+        ]
+      ]
+    ],
+    "packet": "11101011000010011101001000110010"
+  }
+}
