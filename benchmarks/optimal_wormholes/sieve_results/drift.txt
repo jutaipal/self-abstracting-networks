@@ -1,0 +1,19 @@
+RMSE over seeds on same dates. Later readings for calibration are additional supervision.
+CO initial 0.6783 0.333 0.3745
+CO offset_only 0.5783 0.3843 0.494
+CO expanded_SC 0.5001 0.5976 0.4889
+CO recent_SC 0.5719 0.3876 0.3628
+CO expanded_ridge 0.4108 0.4108 0.4108
+CO recent_constant 0.8607 0.8607 0.8607
+NOx initial 176.8334 208.9822 205.4802
+NOx offset_only 104.5101 99.9759 94.0097
+NOx expanded_SC 86.6288 81.2669 62.7927
+NOx recent_SC 44.0074 39.4881 44.9776
+NOx expanded_ridge 43.1036 43.1036 43.1036
+NOx recent_constant 146.1104 146.1104 146.1104
+NO2 initial 54.1941 44.9642 42.1062
+NO2 offset_only 36.1486 38.0032 36.9704
+NO2 expanded_SC 28.0035 25.4478 26.9571
+NO2 recent_SC 35.4525 30.5965 29.818
+NO2 expanded_ridge 25.1548 25.1548 25.1548
+NO2 recent_constant 32.8142 32.8142 32.8142
