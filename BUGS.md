@@ -260,3 +260,13 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** JSON restored a list where an immutable shape tuple was expected.
 - **Temporary workaround and resolution** Use LocalContrast.from_dict to restore the tuple fields. Reuse the exact frozen SHA-256.
 - **Required regression test** test_json_roundtrip, frozen predictions check and complete replay.
+
+## VC-01 · Look-ahead at the end of a continuous recording
+
+- **Date / branch / severity / status** 2027-01-01, urHASA after bb20dcd9, moderate. Corrected with approval before benchmarking.
+- **Location** benchmarks/urhasa/voice/multisinger/identity/whole.py, complete and features.
+- **Minimal reproducer** A candidate near frame 674 on a 678-frame trajectory with a seven-frame look-ahead.
+- **Observed symptom and impact** The draft read beyond the end of a trace before rejecting its incomplete neighbourhood. The diagnostic stopped without returning a result.
+- **Root cause** Vectorised conjunction evaluates all operands.
+- **Temporary workaround and resolution** Require the entire window from −18 through +15 frames before indexing. No padding or extrapolation of a missing transition. Doro-nu has no qualifying change and is an explicit abstention, included in the held denominator.
+- **Required regression test** test_incomplete_never_indexed exercises both edges and the last admissible frame. All 80 takes were retested.
