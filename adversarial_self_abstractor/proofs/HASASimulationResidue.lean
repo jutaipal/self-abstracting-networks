@@ -119,3 +119,217 @@ theorem period_covers (k : Nat) (hk : 0 < k) :
       rw [Nat.sub_add_cancel (by omega)] at eq
       exact eq.trans (ih (n-k) (by omega))
 
+
+/-! ## 2. Source code and search for proof
+
+Fix an arbitrary table of bounded native computations. A native procedure
+can read the entire finite syntax tree of its input. It can use any internal
+representation, training, proof search, revision, etc. A signal means a
+certificate has been issued at this stage. No monotonicity is needed.
+
+The wrappers below are ordinary finite programs. `join` runs two probes on
+the same input, `pin` fixes the input, and `race a b` tests a on its input
+and b on b. We explicitly implement the wrappers to avoid assuming the
+existence of a compiler or a fixed point. A stage need not cost one CPU step.
+-/
+inductive Code where
+  | native (id : Nat)
+  | join (a b : Code)
+  | pin (a x : Code)
+  | race (a b : Code)
+  deriving Repr, DecidableEq
+
+abbrev Engine := Nat → Code → Nat → Bool
+
+variable (E : Engine)
+
+def run : Code → Code → Nat → Bool
+  | .native i, x, t => E i x t
+  | .join a b, x, t => run a x t || run b x t
+  | .pin a y, _, t => run a y t
+  | .race a b, x, t => run a x t || run b b t
+
+/-- A positive signal has a finite numerical witness. -/
+def Signals (a x : Code) : Prop := ∃ t, run E a x t = true
+def Safe (p : Code) : Prop := Clear (run E p p)
+def Sound (s : Code) : Prop := ∀ p, Signals E s p → Safe E p
+def Missed (s p : Code) : Prop := Safe E p ∧ ¬ Signals E s p
+
+theorem safe_iff (p : Code) : Safe E p ↔ ¬ Signals E p p := by
+  simp [Safe, Clear, Signals]
+
+/-- A search accepting all and only true non-firing claims cannot exist.
+Its own code gives a specific true claim it misses. -/
+theorem diagonal (s : Code) (hs : Sound E s) : Missed E s s := by
+  have silent : ¬ Signals E s s := fun fires => (safe_iff E s).1 (hs s fires) fires
+  exact ⟨(safe_iff E s).2 silent, silent⟩
+
+theorem no_complete_search (s : Code) :
+    ¬ (∀ p, Signals E s p ↔ Safe E p) := by
+  intro h
+  have gap := diagonal E s (fun p => (h p).1)
+  exact gap.2 ((h s).2 gap.1)
+
+/-- If s were to accept this particular wrapper, it would cause precisely
+the event its certificate rules out. -/
+theorem wrapper_silent (s p : Code) (hs : Sound E s) :
+    ¬ Signals E s (.race s p) := by
+  rintro ⟨t, hit⟩
+  have h := hs (.race s p) ⟨t, hit⟩ t
+  simp [run, hit] at h
+
+/-- Forward reduction. For every original question p, we construct a new
+question on which s is silent. Its truth is exactly the truth for p. -/
+theorem safe_to_missed (s : Code) (hs : Sound E s) (p : Code) :
+    Safe E p ↔ Missed E s (.race s p) := by
+  have silent := wrapper_silent E s p hs
+  constructor
+  · intro clear
+    refine ⟨?_, silent⟩
+    intro t
+    have off : run E s (.race s p) t = false := by
+      cases h : run E s (.race s p) t with
+      | false => rfl
+      | true => exact (silent ⟨t, h⟩).elim
+    simp [run, off, clear t]
+  · intro h t
+    have off := h.1 t
+    simp [run] at off
+    exact off.2
+
+/-- Reverse reduction. This wrapper fires if the input question is false
+or if the solver ever certifies it. Its silence means exactly "missed". -/
+theorem missed_to_safe (s p : Code) :
+    Missed E s p ↔ Safe E (.race (.pin s p) p) := by
+  simp [Missed, Safe, Clear, Signals, run, forall_and, and_comm]
+
+theorem reduction_injective (s p q : Code) :
+    Code.race s p = Code.race s q → p = q := by
+  intro h
+  exact (Code.race.inj h).2
+
+/-- The residue contains distinct finite programs of arbitrarily high depth. -/
+def depth : Code → Nat
+  | .native _ => 0
+  | .join a b | .pin a b | .race a b => max (depth a) (depth b) + 1
+
+theorem unbounded_residue (s : Code) (hs : Sound E s) (n : Nat) :
+    ∃ p, n ≤ depth p ∧ Missed E s p := by
+  induction n with
+  | zero => exact ⟨s, Nat.zero_le _, diagonal E s hs⟩
+  | succ n ih =>
+    obtain ⟨p, big, gap⟩ := ih
+    exact ⟨.race s p, by simp only [depth]; omega, (safe_to_missed E s hs p).1 gap.1⟩
+
+/-- Even a second search need only cover the first one's gaps. Allow
+overlap. Their union still misses a common true statement. -/
+theorem common_gap (s u : Code) (hs : Sound E s) (hu : Sound E u) :
+    ∃ p, Missed E s p ∧ Missed E u p := by
+  have soundBoth : Sound E (.join s u) := by
+    rintro p ⟨t, hit⟩
+    simp [run] at hit
+    exact hit.elim (fun h => hs p ⟨t, h⟩) (fun h => hu p ⟨t, h⟩)
+  have gap := diagonal E (.join s u) soundBoth
+  refine ⟨.join s u, ⟨gap.1, ?_⟩, ⟨gap.1, ?_⟩⟩
+  · rintro ⟨t, hit⟩
+    exact gap.2 ⟨t, by simp [run, hit]⟩
+  · rintro ⟨t, hit⟩
+    exact gap.2 ⟨t, by simp [run, hit]⟩
+
+theorem no_residue_recognizer (s : Code) (hs : Sound E s) :
+    ¬ ∃ u, ∀ p, Signals E u p ↔ Missed E s p := by
+  rintro ⟨u, hu⟩
+  obtain ⟨p, gs, gu⟩ := common_gap E s u hs (fun q h => ((hu q).1 h).1)
+  exact gu.2 ((hu p).2 gs)
+
+
+/-- Arbitrary input x, not just self-application. For a universal effective
+native table this includes ordinary program nonhalting. -/
+theorem input_to_residue (s : Code) (hs : Sound E s) (a x : Code) :
+    (∀ t, run E a x t = false) ↔ Missed E s (.race s (.pin a x)) := by
+  rw [← safe_to_missed E s hs (.pin a x)]
+  simp [Safe, Clear, run]
+
+/-- A changing sequence of methods is covered if its entire stream of
+certificates can be searched by a single program, for example by dovetailing. -/
+theorem gap_across_rounds (method : Nat → Code) (hs : ∀ n, Sound E (method n))
+    (combined : Code) (aggregate : ∀ p, Signals E combined p ↔
+       ∃ n, Signals E (method n) p) :
+    ∃ p, Safe E p ∧ ∀ n, ¬ Signals E (method n) p := by
+  have sound : Sound E combined := by
+    intro p h
+    obtain ⟨n, ok⟩ := (aggregate p).1 h
+    exact hs n p ok
+  have gap := diagonal E combined sound
+  exact ⟨combined, gap.1, fun n h => gap.2 ((aggregate combined).2 ⟨n, h⟩)⟩
+
+/-! ## 3. What if the answer can change indefinitely?
+
+The first level (a universal test) admits correct guesses in the limit.
+One more quantifier suffices to defeat all convergent guessers in the model.
+-/
+
+def Eventually (f : Trace) (b : Bool) : Prop := ∃ n, ∀ t ≥ n, f t = b
+def guess (f : Trace) (t : Nat) : Bool := check (List.range (t+1)) f
+
+theorem guess_clear {f : Trace} (h : Clear f) : Eventually (guess f) true := by
+  exact ⟨0, fun t _ => (check_spec _ f).2 (fun i _ => h i)⟩
+
+theorem guess_refuted {f : Trace} (i : Nat) (h : f i = true) :
+    Eventually (guess f) false := by
+  refine ⟨i, ?_⟩
+  intro t ht
+  cases g : guess f t with
+  | false => rfl
+  | true =>
+    have off := (check_spec (List.range (t+1)) f).1 g i (List.mem_range.mpr (by omega))
+    simp [h] at off
+
+theorem guess_correct (f : Trace) :
+    (Clear f ∧ Eventually (guess f) true) ∨
+    (¬ Clear f ∧ Eventually (guess f) false) := by
+  by_cases h : Clear f
+  · exact .inl ⟨h, guess_clear h⟩
+  · refine .inr ⟨h, ?_⟩
+    simp [Clear] at h
+    obtain ⟨i, hi⟩ := h
+    exact guess_refuted i hi
+
+/-- A concrete family of two-quantifier questions. Are there arbitrarily
+late false bits on the specified program's own trace? -/
+def LateZeros (p : Code) : Prop := ∀ n, ∃ t ≥ n, run E p p t = false
+
+theorem late_iff (p : Code) : LateZeros E p ↔ ¬ Eventually (run E p p) true := by
+  simp [LateZeros, Eventually]
+
+/-- Even allowing arbitrarily many retractions before eventual correctness
+cannot cover all of these questions. No modulus of convergence is requested. -/
+theorem no_universal_limit (s : Code) :
+    ¬ (∀ p, Eventually (run E s p) true ↔ LateZeros E p) := by
+  intro h
+  have paradox := (h s).trans (late_iff E s)
+  exact (fun hn => hn (paradox.mpr hn)) (fun y => paradox.mp y y)
+
+/-! Small exact controls. Native 0 is silent, 1 fires late, 2 alternates.
+The toy table is for regression checks only. The theorems quantify over E. -/
+private def demo : Engine
+  | 0, _, _ => false
+  | 1, _, t => decide (t = 37)
+  | 2, _, t => decide (t % 2 = 0)
+  | _, _, _ => true
+
+example : guess (run demo (.native 1) (.native 0)) 36 = true := by decide
+example : guess (run demo (.native 1) (.native 0)) 37 = false := by decide
+example : guess (run demo (.native 1) (.native 0)) 38 = false := by decide
+example : run demo (.race (.native 0) (.native 1)) (.native 2) 37 = true := by decide
+example : run demo (.race (.pin (.native 2) (.native 0)) (.native 1))
+    (.native 0) 35 = false := by decide
+example : Sound demo (.native 0) := by
+  rintro p ⟨t, hit⟩
+  simp [run, demo] at hit
+example : ¬ Sound demo (.native 3) := by
+  intro sound
+  have off := sound (.native 1) ⟨0, rfl⟩ 37
+  contradiction
+
+end HASASimulationResidue
