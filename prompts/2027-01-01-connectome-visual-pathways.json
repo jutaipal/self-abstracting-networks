@@ -1,0 +1,19 @@
+{
+  "date": "2027-01-01",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "base": "7c1deb09cc87c244efe0e3cd15bbac5dd1c348f7",
+  "branch": "urHASA-connectome-mdl",
+  "research_commits": [
+    "7e3abde21b2c127d280af9565ff4193293022cf8",
+    "9f6ec5e090e0a99a11ebc9a0d00c651120984c42",
+    "1a4c59e16632ff542710fa725d2209b3e0d9ce4c",
+    "f3b2efb88fd5f6678cd78aa0bdd25a7cf7bab401",
+    "50c55e27550afe609bb866bd1ce8c1a043503dbf",
+    "e1f49dc6701b9e4542c8e19e05a9e81f18cd478b",
+    "82ea7a024a4ae021881169b9951e96c295d6a877"
+  ],
+  "prompts": [
+    "OK, do so\n\nbut also i mean the whole brain, input from eye and action at muscle type thing? and for the pdf, can you explain the graph with symbols for the mathematical operations? make model like metabolic pathway chart or something, at different error tolerance levels (simplifying series that preserves approximate input output relationships). I want simple explanation of what is new and what can now be done so that the people would see the point of using the method, and that their contribution would be helpful in understanding the fly brain.\n\ncan you also give summary stats, how many operations, how many bits per second, what is the width of the channels etc. based on the graph + math model. use the house style with references, with few big images for the math operation structure and bandwidths etc"
+  ]
+}
