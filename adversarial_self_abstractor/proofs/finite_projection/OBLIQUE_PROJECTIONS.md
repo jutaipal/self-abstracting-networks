@@ -2,6 +2,8 @@
 
 Finite research note, 2027-01-01. This follows [Finite questions](FINITE_QUESTIONS.md) and [Recursive duality](RECURSIVE_DUALITY.md). A cut here means an observation map. It need not be a geometric projection. A representation may concatenate several such maps.
 
+**Summary.** A shortest code, a local minimum under rewrites, the price of a new language and the resolution needed to detect missing structure are four different quantities. The examples below use finite domains and exact accounting. The [last section](#when-do-fragments-reveal-a-common-source) gives an executable threshold for distinguishing cheaper explanations from a proposed generator.
+
 ## Which cuts are sufficient?
 
 For a scalar target f, absolute tolerance e ≥ 0 and finite inputs, a decoder d satisfying |d(c(x)) − f(x)| ≤ e for every input exists exactly when
@@ -64,3 +66,32 @@ Suppose n pieces initially cost b+d bits each. Installing a new primitive costs 
 **A decodable example.** Store two nine-bit blocks, each with an initial mode bit. Put both mode bits first. With no migration, store both blocks verbatim for 20 bits total. If either migrates, transmit a shared nine-bit descriptor. It supplies bits 1–5 for the prefix of block one and bits 5–9 for the prefix of block two. For each migrated block store only its four-bit suffix. The remaining blocks are verbatim. Both migrations are possible exactly when the two five-bit prefixes agree at the shared bit. For a compatible pair the path costs **20 → 24 → 19**. Each mode fixes a payload length, so the code is prefix-free. If the shared bit disagrees, the double migration is invalid. The flags are part of the baseline, and the decoder is fixed in advance. This is a statement about the given code. Other codecs may be better.
 
 [ProjectionPrices.lean](ProjectionPrices.lean) proves the compiler and tagged-union rules, the incompatible-task counting lower bound given slot capacity, the monotone frontier implication and the exact reuse threshold and local barrier. [Verification log](ProjectionPrices-verification.txt). The prefix capacity argument, explicit layout and codebook optimum above are paper derivations. No novelty claim.
+
+## When do fragments reveal a common source?
+
+The distinction between linked and unlinked projections is crucial. In the first section all cuts are observed on the same input. Here a view reports a set of possible values without telling us which values in other views came from the same input. Let D_q be the recorded values for view q. Assume at first that these are exhaustive sets, with no missing or noisy measurements. Put
+
+    J = {x | for every observed q, view_q(x) belongs to D_q}.
+
+Every possible common source set W lies inside J. A common source exists iff projecting J recovers every D_q exactly. Equivalently, every recorded value has at least one global extension. To demand a nonempty source require J nonempty as well. The projection criterion follows by inclusion in both directions. On coherent data, x in J can be omitted from some consistent W iff every one of its local answers also occurs at another point in J. The alternative point may depend on q. Indeed in that case J minus x is itself a witness. Thus for a finite unrestricted source, uniqueness requires each point to have at least one identifying local answer.
+
+[FragmentRecovery.lean](FragmentRecovery.lean) verifies these tests and the following two counterexamples. [Verification log](FragmentRecovery-verification.txt). These are related to [local and global consistency of database projections](https://research.ibm.com/publications/properties-of-acyclic-database-schemes).
+
+- **Coherent but ambiguous at every lower order.** Take all n-bit strings of even parity, or all those of odd parity. In every projection omitting at least one coordinate their supports are identical to the full cube. Flip one hidden bit to satisfy the desired parity. Full order distinguishes them. The law has a short repeated rule, despite an arbitrarily high threshold in coordinate projection order. The result also holds for exact distributions under uniform sampling within each class by the same bijection. The Lean proof concerns supports only. Keeping the views linked across coordinates or allowing the one derived query “what is the parity?” changes the problem.
+- **Incoherent even though every two fragments fit.** On three Boolean variables, each of the three pair views reports exactly the two unequal pairs. Any two tables have a joint realization. No three Boolean values can all differ. These data cannot be the exact projections of one world with those semantics. If a true world produced the tables, investigate sampling, changes in context, mismatched labels or a broken measurement model before inferring inconsistency of the underlying theory.
+
+**An exact threshold for a finite generator catalog.** Give every test a resolution level. At r all tests of level at most r are available. For a particular candidate H, let b(H) be the level of its first failed test, or R+1 if it survives the full menu through R. Use the same tolerance and independent acceptance contract for every candidate. For a proposed cost v define
+
+    r*(v) = max { b(H) | price(H) < v },     max ∅ = 0.
+
+For 0 ≤ r ≤ R, every surviving program costs at least v iff r ≥ r*(v). Each cheaper rival must fail one available test, and excluding the last of them suffices. To establish an attained optimum, also exhibit a surviving program costing v. For unique recovery up to a specified equivalence, take the maximum over all inequivalent rivals instead. An R+1 sentinel means unresolved through the available menu. A partial catalog proves a result only about that catalog. Level is the cost of reaching a nested menu, not necessarily the sum of individually purchased queries.
+
+[ShardThreshold.lean](ShardThreshold.lean) computes the first failure and the last-rival threshold, then proves the exclusion and price-floor equivalences. [Verification log](ShardThreshold-verification.txt). Given nonempty feasible sets, the minimum surviving program size can rise in steps as observation resolution increases, while best achievable error can fall in steps as program size increases. Neither direction implies a local minimum in the rewrite graph.
+
+**Example.** Consider only the full Boolean cube (0), the even class (10) and the odd class (11), with the codewords in parentheses. Suppose the observed source is the even class. At every projection order r < n the one-bit hypothesis and both two-bit hypotheses survive. At r = n only 10 survives. This price step belongs to this specific code and query family. The detection threshold n and the one-bit increase in best description length can be arbitrarily far apart.
+
+## Implication for SAN
+
+Record three separate numbers for each proposed abstraction. First, its net description saving once its interpreter, residuals and common resources are charged. Second, its rewrite barrier, the minimum peak excess cost along an allowed path to a cheaper solution. In the two-block example this is four bits under one-block edits and zero with a joint edit. Third, the observation level that excludes the last viable cheaper rival. A higher observation order can justify a richer model. A better search can find a cheaper equivalent. A new measurement is required when the data leave the candidates observationally indistinguishable under the present menu.
+
+These are exact finite results and restricted examples. They do not show that a unique underlying formalism exists, that neural learning can find one, or that any particular SAN decoder is efficient. The fixed-domain examples use no empirical datasets or random simulations. The proofs are independent Lean 4.37.1 files. For each file in this directory run `nohup lean -j1 -DwarningAsError=true FILE.lean >FILE.log 2>&1`. The verification records list source digests and proof dependencies. No production code was modified.

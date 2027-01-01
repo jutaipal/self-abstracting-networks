@@ -1,0 +1,11 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+nohup lean -j1 -DwarningAsError=true FragmentRecovery.lean
+918eff898da9b03372bd93903b40daa5214e93a62ffa01b17bea2fbaaf1ac177  FragmentRecovery.lean
+'FragmentRecovery.Triangle.two_edges' depends on axioms: [propext]
+'FragmentRecovery.Triangle.no_joint' does not depend on any axioms
+'FragmentRecovery.maximal' does not depend on any axioms
+'FragmentRecovery.coherent_iff' does not depend on any axioms
+'FragmentRecovery.can_omit_iff' does not depend on any axioms
+'FragmentRecovery.from_world' does not depend on any axioms
+'FragmentRecovery.finite_case' depends on axioms: [propext, Quot.sound]
+Exit code 0

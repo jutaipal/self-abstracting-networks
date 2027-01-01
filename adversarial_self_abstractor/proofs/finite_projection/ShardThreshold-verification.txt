@@ -1,0 +1,7 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+nohup lean -j1 -DwarningAsError=true ShardThreshold.lean
+6139d92e4d85a2a439d9b7d551d51f45de778a34a85097fb84f24b9f2843d518  ShardThreshold.lean
+'ShardThreshold.eliminated_iff' depends on axioms: [propext]
+'ShardThreshold.threshold_iff' depends on axioms: [propext]
+'ShardThreshold.price_floor_iff' depends on axioms: [propext]
+Exit code 0
