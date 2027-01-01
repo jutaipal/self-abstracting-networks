@@ -32,6 +32,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 import numpy as np
 
+from .f45 import F45Report
 from .protocol import (
     Advice,
     AdviceAction,
@@ -105,8 +106,8 @@ FAILURE_MODE_CATALOG: Dict[str, Dict[str, str]] = {
     },
     "F45": {
         "layer": "higher",
-        "title": "1D scalar metric blindness (single R^2 / AUC hiding tail & rare failures)",
-        "rule_of_thumb": "Every scalar summary crushes high-D reality into 1D — inspect the orthogonal metric vector.",
+        "title": "Scalar and representation blindness, missing task contrasts",
+        "rule_of_thumb": "Challenge the whole, parts and relations. Check what the frame and the verdict each discard.",
     },
     "F46": {
         "layer": "higher",
@@ -422,6 +423,18 @@ class ReasoningHelperAdviser:
             if (cat_rate is not None and float(cat_rate) > 0.05) or (rare_r2 is not None and float(rare_r2) < 0.30):
                 _flag("F45", "High aggregate R^2 masks tail/rare-stratum failures; inspect full F45 orthogonal metric vector.")
 
+        # Explicit opt-in. A failed or incomplete challenge needs no R^2.
+        if "f45" in context:
+            evidence = context["f45"]
+            if evidence is None:
+                _flag("F45", "Missing requested task contrast audit.")
+            elif not isinstance(evidence, F45Report):
+                raise TypeError("f45 requires an F45Report or None")
+            elif not evidence.passed:
+                causes = sorted({row.outcome for row in evidence.failed})
+                _flag("F45", f"Failed probes={len(evidence.failed)}, causes={causes}, "
+                      f"missing={len(evidence.missing)}. Check the whole, parts and relations.")
+
         # 4. F31: Correlated adviser / echo-chamber check
         if bool(context.get("adviser_agreement_high", False)) or slop_rate >= 0.40:
             _flag("F31", f"Elevated adviser echo/slop risk (slop_rate={slop_rate:.2f}); apply AdviceDeviationAdviser / independent test.")
@@ -587,6 +600,8 @@ class ReasoningHelperAdviser:
                 )
             if "F45" in audit.triggered_failure_modes:
                 diag_checks.append("f45_orthogonal_metric_vector_and_rare_strata")
+                if "f45" in context:
+                    diag_checks.append("f45_input_representation_readout_and_coverage")
             actions.append(
                 AdviceAction(
                     action_type="request_diagnostic",
