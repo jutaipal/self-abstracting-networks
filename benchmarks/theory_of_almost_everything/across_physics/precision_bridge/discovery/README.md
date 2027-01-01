@@ -1,5 +1,7 @@
 # H-ASA generates a contradiction and selects a measurement
 
+[Follow-up on the 20 omitted-law errors](language/README.md) · H-ASA revises its gate language, requests precision and tries to falsify confirmed explanations.
+
 1 January 2027 · [Protocol](PROTOCOL.md) · [Stage](../../../../../san/hasa/contradiction.py) · [Experiments](out/designs.json) · [Independent audit](out/check.txt)
 
 **The stage identified the relevant actuator or pair among eight anonymous columns in all 32 synthetic panels.** In each panel two or four rules agreed on every binary training and confirmation observation. H-ASA generated a continuous experiment that separated all surviving rules. A single simulated reading with bounded error then selected the correct rule in every one of the 96 in-library continuations. When the relevant inputs were removed the stage reported unresolved conflicts in all 32 panels.

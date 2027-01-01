@@ -87,3 +87,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Generating discriminating experiments · 1 January 2027
 
 [Opt-in H-ASA contradiction stage](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/discovery/README.md) on `rsgl-replicated-graph-injection` generates rival graph interventions from endpoint data. It identifies which recorded control or pair can resolve conflicting repetitions, then seeks settings where every surviving rule makes a different prediction. A successful query identifies a member of the library conditionally. The omitted-curvature counterexample shows why predictive confirmation outside the fitting and selection process matters.
+
+## Revising a search language · 1 January 2027
+
+[H-ASA revision and falsification](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/discovery/language/README.md) on `rsgl-replicated-graph-injection` learns a reusable gate production from separate calibration tasks. A fixed shallow language recovered the previous 20 errors at coarse precision but missed all nested mechanisms. Reuse matched full nested search with fewer candidate evaluations and created 18 demonstrable near-ties. Finer queries separated them. Keep falsification of an earlier explanation, unique recovery and predictive equivalence separate. Charge for higher precision and count independent seeds.
