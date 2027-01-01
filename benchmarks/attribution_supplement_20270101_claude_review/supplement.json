@@ -43,7 +43,7 @@
    "actor": "Claude",
    "role": "testing",
    "basis": "negative",
-   "claim": "The thread that produced the first ASA implementation was not found in this account's Claude conversation history.",
+   "claim": "The thread that produced the first ASA implementation is not a Claude conversation of this account, within the searchable scope.",
    "evidence": [
     {
      "method": "conversation search",
@@ -54,6 +54,14 @@
       "adversarial constructor end-to-end feed generative interpretable (restricted to the motifscan thread)"
      ],
      "result": "no thread containing any of the six PROMPTS.md prompts"
+    },
+    {
+     "method": "conversation listing by time window",
+     "windows": {
+      "2026-12-26 to 2026-12-29": "7 conversations, none containing any of the six PROMPTS.md prompts, and none from 28 December at all; the last before the 01:03 commit is 'Sequence modelling challenges with motifscan', 27 December 18:57 UTC",
+      "after 2026-12-29": "no conversations found"
+     },
+     "inference": "No Claude conversation of this account was active in the hours before the commit, and none has been active since 29 December. The 1 January repository activity on the prompts, audit, H-ASA, urHASA and SemanticComposer branches therefore did not originate in claude.ai either."
     }
    ],
    "links": [
@@ -62,7 +70,7 @@
      "to": "asa_loop"
     }
    ],
-   "note": "Narrows but does not resolve asa_loop. Consistent with the existing note that the 01:03 commit points to an Antigravity working directory. The actor remains unknown."
+   "note": "Eliminates claude.ai as the venue for the first ASA implementation, within scope, and is consistent with the existing note about an Antigravity working directory. It does not name the actor, so asa_loop remains unknown. SCOPE LIMIT: conversation search and listing here cover only conversations outside any Project; Project-scoped conversations, other assistants and local agent sessions are not searchable from this session, and absence here is not absence in them."
   },
   {
    "id": "claude_review_request_20261227",

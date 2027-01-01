@@ -47,11 +47,21 @@ them.
 
 ## On the open question in GAPS.md
 
-Four keyword searches of the account's Claude conversation history did not surface the
-original GenInt or motifscan thread behind the ASA. That narrows the search space and
-is consistent with the existing note about an Antigravity working directory, but it
-does not resolve `asa_loop`, whose actor remains unknown. Conversation search is
-keyword-based and partial; a missing hit is not a missing thread.
+Six keyword searches and two time-window listings of this account's Claude
+conversations did not surface the original GenInt or motifscan thread behind the ASA.
+The listings are the stronger evidence: seven conversations exist in 26-29 December,
+none containing any of the six prompts and **none from 28 December at all**, the last
+before the 01:03 commit being "Sequence modelling challenges with motifscan" at
+27 December 18:57 UTC; and **no conversation of this account exists after 29 December**.
+So the first ASA implementation was not a Claude session, and neither was the
+1 January work on the prompts, audit, H-ASA, urHASA and SemanticComposer branches.
+That is consistent with the existing note about an Antigravity working directory.
+
+It still does not name the actor, so `asa_loop` remains unknown.
+
+**Scope limit.** Search and listing here cover only conversations outside any Project.
+Project-scoped conversations, other assistants and local agent sessions cannot be
+reached from this session. Absence here is not absence in them.
 
 ## What this supplement does not do
 
