@@ -96,3 +96,5 @@ cmp Flight-recordings.pdf "$work/report.pdf"
 ```
 
 The brief reads the frozen results. Byte checks apply to the same environment. Other numerical libraries may produce small floating-point differences or alternate SVD signs. Neither these data nor the fitted model establish end-to-end biological input-output equivalence.
+
+[Matched flight follow-up](matched/README.md) uses separate D. melanogaster recordings of simultaneous wing and body movements, with independent transfer to a third experimental panel. Do not pool these outcomes with the earlier D. hydei task.

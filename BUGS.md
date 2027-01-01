@@ -195,3 +195,25 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - Root cause. The draft batches a single Euler axis with a flat vector. The installed implementation checks the last dimension against the number of axes.
 - Resolution. Explicit (n,1) axis arrays. Reruns matched byte for byte. Independent endpoint checks agreed to within 5e-8 squared units.
 - Required regression test. Compare single-row and multirow rotations with independently constructed sine and cosine matrices. Check that rotating the horizontal basis preserves total position error and does not change vertical or attitude errors.
+
+### CONN-R03 · Archive translation scale in the optogenetic motor subset
+
+- ID CONN-R03. Date 2027-01-01. Branch urHASA-connectome-mdl. Initial export 004b3919.
+- Severity P1 for dimensional translation. Status awaiting user approval. The primary magnetic experiment, third panel and tethered study do not use these data.
+- Location benchmarks/connectome_mdl/pathways/flight/discovery/matched/records_matched.py:89, motor.
+- Minimal reproducer. Compare linearPosMat at 30 ms minus 0 ms to the trapezoidal integral of the measured linearVelMat over the same interval in each avgBodyAccelStruct.
+- Symptom and impact. The position differences correlate closely with integrated velocity but median component ratios across groups are around 20,000 instead of one. The nominal XYZ RMSE and intercept units are invalid.
+- Root cause. The exploratory loader treated the raw position field as metres following the source plotting convention. This assumption is inconsistent with the two measured channels. The archive calibration is unresolved.
+- Temporary workaround. Preserve the exploratory files for audit. Exclude this secondary motor set from the brief and from all primary claims.
+- Required regression test. Establish the physical conversion independently or regenerate translational displacement from the measured velocities in SI units. Compare complete intervals across all drivers and repeat held-out tests.
+
+### CONN-R04 · Tied terms in an optional refit for the magnetic shuffle control
+
+- ID CONN-R04. Date 2027-01-01. Branch urHASA-connectome-mdl after 004b3919.
+- Severity P2 for path stability, P1 for the optional control. Status awaiting approval. Exact original run reproducible.
+- Location benchmarks/connectome_mdl/pathways/flight/discovery/matched/model.py:31 and uncommitted stress.py:31.
+- Minimal reproducer. Refit pitch to predict angle with the chronic training set and seed 270611 using h and h[:,:,[0,1,2]] from loop.py. The arrays have equal values and different strides.
+- Symptom and impact. A comparison assertion stopped the new control before reporting any permutation values. Maximum absolute MSE change 0.001364 among 130 records.
+- Root cause. After residualising the clock on a four-point grid, two absolute value features have effectively tied correlations. The order of floating-point operations influences argmax between abs(time) and abs(mean2(time)).
+- Temporary workaround. Exclude this additional control. Original benchmark, canonical rerun and frozen third-panel evaluation were checked separately.
+- Required regression test. Reuse saved coefficients and trees, verify replay before any reassignment, then compare nulls. For a future solver update, test deterministic tie resolution across contiguous and strided inputs without modifying the historical scores.
