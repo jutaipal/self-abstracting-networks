@@ -1,0 +1,8 @@
+'JointAdmission.midpoint_identity' depends on axioms: [propext, Quot.sound]
+'JointAdmission.oracle_midpoint' depends on axioms: [propext, Quot.sound]
+'JointAdmission.transport_criterion' depends on axioms: [propext, Quot.sound]
+'JointAdmission.midpoint_minimax' depends on axioms: [propext, Quot.sound]
+'JointAdmission.midpoint_attains' depends on axioms: [propext, Quot.sound]
+'JointAdmission.pre_square' depends on axioms: [propext, Quot.sound]
+'JointAdmission.post_additive' depends on axioms: [propext, Quot.sound]
+'JointAdmission.shared_even_is_useful' depends on axioms: [propext, Quot.sound]
