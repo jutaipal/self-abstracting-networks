@@ -1,0 +1,22 @@
+# Can one example identify an unseen composition?
+
+1 January 2027 · SAN urHASA-training-loop · OpenAI Codex (GPT-6)
+Parent 0bba98e02d6df2c205dac132d0d1d875520a0c2a. Frozen before fitting the banks or inspecting target performance. Feasibility checked SC on four separate source equations.
+
+> OK, but can urH-ASA and SC derive a genuinely new primitive from one example by composing related abstractions, without being told which ones are relevant? Test with and without Red Plenty and commit to SAN.
+
+## Claim and limits
+
+The learner only sees anonymous two-input source datasets, past frequencies and **one** input triple with its observed answer for a new task. It receives no operand names, instruction, order, operator identity, demonstrations of the target or feedback on predictions. Each task starts from the same frozen state. No pooling target answers across tasks. Report passive and actively designed observations separately.
+
+A new primitive means a new callable operation built from existing abstractions. Its polynomial must be distinct from every stored rule, any port permutation, sign change and lower arity rule. A hit requires exact functional equality, encoding and decoding as a new definition, plus correct execution inside fresh nested expressions without additional target labels. New operations outside the compositional grammar are a separate question. One example cannot establish unrestricted novelty.
+
+## Locked experiment
+
+* Master seed 84300, four calibration and eight evaluation banks, six anonymous binary operations per bank. Randomly partition coefficient triples without replacement or port duplicates across banks. Each source supplies 1536 noiseless continuous examples. SC fits numeric interactions. Round to integral weights subject to a residual check, then use the urH-ASA exact arithmetic writer and term substitution. Preserve failures. No three-input rules in source memory.
+* The supplied hypothesis class permits zero, one or two calls and uses any input at most once. Consider either argument order, either tree and repeated calls to the same stored operation. Merge algebraically identical programs. Test every ordered distinct pair of source operations, both trees and six argument permutations (360 assignments per bank). Independent scorer, exact polynomial comparison and blind replay on larger integers. No post-selection on identifiability.
+* Eight separate random one-shot trials per assignment. A trial uses a common input across the competing hidden tasks. Integer triples in [-16,16]. Compare an exact integer response, a single threshold bit and clipping to signed eight-bit range. For active acquisition pick one of 64 inputs by maximum number of different predicted answers before observing a label. Score the first input as the random control. Also measure the effect of permitting repeated input ports. Treat a bank as the replication unit.
+* Red Plenty off gives equal mass to distinct compatible programs. Red Plenty on uses SAN's continuous Kantorovich mixer fitted to class indicators on separate calibration banks (squared loss), blending the uniform posterior with a posterior from historical source frequencies. Include the unmixed frequency prior. Frequencies follow a randomly assigned rank law proportional to rank^(-1.5). Primary deployment draws two distinct operands with probability proportional to the product of their source probabilities. Integrate all assignments with these weights. Repeat with equal and reversed popularity. The history carries no information about a particular pairing beyond its marginal popularity.
+* Primary contrast is exact recovery with random integer input, mixer on versus flat, two-sided sign randomisation of paired bank differences. Fractional tie credit equals expected top-one performance under uniform tie breaking. Also report unambiguous recovery, proper scores, ambiguous cases, outright failure and false confidence. A singleton is always relative to the grammar. Include a memory-only control, direct composition, a mismatched bank, permuted whole-task answers, and a target outside the grammar. Preserve raw assignments, discovery records, coefficients, prediction recipes, seeds, calibration, repeated run and paired results. No spending or changes to SAN defaults.
+
+The supplied grammar, supervised source data, calibration and input choice are resources. This pilot cannot establish autonomous invention of a new axiom, a transformer improvement or transfer to regulatory data.
