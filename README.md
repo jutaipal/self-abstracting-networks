@@ -6,6 +6,12 @@ If successful, the program would improve predictive modelling, but also enable d
 
 # Self-abstracting networks
 
+## urHASA research branch
+
+[urHASA](benchmarks/urhasa/README.md) learns executable translations between two supplied languages. It compresses its own translation rules into reusable operations, then searches again with the revised vocabulary. The [outer loop](san/hasa/urhasa/writer.py) works independently of H-ASA's default orchestrator. The [graph adapter](san/hasa/urhasa/arithmetic.py) accepts the existing H-ASA polynomial writer's output and checks exact round trips.
+
+In a Boolean pilot, learned operations helped when expressions were capped at three operations. Native search covered more cases with a twelve-operation cap. See the [held-out results and failures](benchmarks/urhasa/README.md#what-transferred) and [reproduction commands](benchmarks/urhasa/README.md#reproduce-from-the-branch-root). The two descriptions must share an explicit interpretation. Some pairs admit only partial translation.
+
 **Research Mission (Objective-Driven Autonomy):** Read [MISSION.md](MISSION.md) and [LEADERBOARD.tsv](LEADERBOARD.tsv) first. **Nothing is sacred except predictive performance**—all current architectures (Hasse lattices, wake–sleep, discrete graph edits) are replaceable working hypotheses. See also [`reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md) and the mandatory [research provenance and prompt-logging instructions](AGENTS.md).
 
 ## Objective
