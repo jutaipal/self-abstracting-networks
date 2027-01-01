@@ -234,3 +234,27 @@ The parent policy now prefers unaliased requests before comparing separation mar
 ### UR-SH-01 resolution · 1 January 2027
 
 The sampler now draws coordinates from the two observed task counts without consulting any operation table. The three-operation run has 60 histories and a rank-35 design. The 16 original four-operation histories and fits replay byte for byte. The 22 independent three-operation schedules induce the same 94 profiles and pass 1,598 held-out transfer cases. See sharing/test_sampler.py.
+
+## UR-IN-01 · New one-shot runner handoff
+
+- **ID, date, branch and severity** UR-IN-01, 2027-01-01, urHASA-training-loop at 9d8ef56, optional runner blocked. Correction pending.
+- **Location and minimal reproducer** From benchmarks/urhasa/grammar_one with the repository on PYTHONPATH, run `nohup python -m incomplete.transfer score`. See incomplete/transfer.py at run_bank and sharing/transfer.py:32.
+- **Symptom and cause** The optional in-memory handoff sends a tuple to a check against a JSON list. The reader stops at equality. Elementwise audit of all 6,048 resets found zero discrepancies.
+- **Temporary workflow** Use the original discovery ledger convention with `incomplete.checkpoints collect` and `incomplete.checkpoints score`. The unmodified evaluator checks each reset and scores all eight banks. The separate fit command is unaffected.
+- **Required regression** Compare both modes against the same ledger, preserving strict equality. Require identical raw outputs and summary after correcting the optional handoff.
+
+## UR-IN-02 · Draft assertion on the fixed policy
+
+- **ID, date, branch and severity** UR-IN-02, 2027-01-01, urHASA-training-loop after 43c576a, unpublished audit draft only, low, pending.
+- **Location and minimal reproducer** Draft incomplete/tests.py:105 attempted `derived['off']['model']['label']['fixed']` on the learned model.
+- **Symptom and cause** KeyError. The explicit switch model stores a field here, whereas the empirical method saves the C++ proof rows.
+- **Temporary workflow** Keep the draft out of the suite. The direct ledger audit verified 752 group assignments and 6,048 resets. Independent pairwise enumeration in test_implications.py derived every valid batch count, including 272 at size nine.
+- **Required regression** Check the empirical proof and ledger together without relying on the explicit switch model's schema.
+
+## UR-IN-03 · Optional witness export
+
+- **ID, date, branch and severity** UR-IN-03, 2027-01-01, urHASA-training-loop after ea20d4f, low, unpublished JSON exporter pending.
+- **Location and minimal reproducer** Draft incomplete/witness.py:50 called fit.save with a tuple containing NumPy int64 values in the positive outcome list. Equivalent minimal call is json.dumps([(np.int64(1),)]).
+- **Symptom and cause** TypeError after all 752 classifications. No additional JSON export. The default JSON encoder requires built-in integers.
+- **Temporary workflow** Use the original four-site profiles stored in checkpoint.json. test_witness.py checks every observation and independently tests each witness against the 92 alternatives. No additional export needed for reproduction.
+- **Required regression** Round-trip the two positive signatures and every scalar, verifying identity against the saved profiles.
