@@ -1,0 +1,13 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+nohup lean -j1 -DwarningAsError=true ProjectionPrices.lean
+d8ea53180977bbc008b567bcb4228381eb51d1c00856d48695ae11ff0aee1613  ProjectionPrices.lean
+'ProjectionPrices.compile_bound' does not depend on any axioms
+'ProjectionPrices.tagged_iff' does not depend on any axioms
+'ProjectionPrices.packing' depends on axioms: [propext]
+'ProjectionPrices.cannot_squeeze' depends on axioms: [propext]
+'ProjectionPrices.balance' depends on axioms: [propext]
+'ProjectionPrices.reuse_iff' depends on axioms: [propext]
+'ProjectionPrices.barrier' depends on axioms: [propext]
+'ProjectionPrices.example_cost' does not depend on any axioms
+'ProjectionPrices.frontier' does not depend on any axioms
+Exit code 0
