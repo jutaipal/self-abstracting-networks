@@ -1,5 +1,6 @@
 Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
 Universes.lean
+'Universes.common_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Universes.replay' does not depend on any axioms
 'Universes.canonical_encodes' does not depend on any axioms
 'Universes.exact' does not depend on any axioms
@@ -42,3 +43,8 @@ TestsOfExplanation.lean
 'Bell.chsh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bell.uniform_marginals' does not depend on any axioms
 'Bell.exceeds_local' does not depend on any axioms
+Measurements.lean
+'Measurements.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Measurements.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Measurements.one_allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Measurements.half_fails' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -107,6 +107,38 @@ theorem arbitrary_split (u v : Response A Bool) :
   change (v w ^^ (u w ^^ v w)) = u w
   cases v w <;> cases u w <;> decide
 
+/- Independent interventions supply more structure than observing one tree.
+Neither-only attribution is equivalent to a shared baseline at which changing
+each coordinate separately changes the answer. No arithmetic on Y is assumed. -/
+def onlyFirst {P Q Y : Type} (f : P → Q → Y) : Prop :=
+  ∀ p q r, f p q = f p r
+
+def onlySecond {P Q Y : Type} (f : P → Q → Y) : Prop :=
+  ∀ p q r, f p r = f q r
+
+theorem common_baseline {P Q Y : Type} (f : P → Q → Y) :
+    (¬ onlyFirst f ∧ ¬ onlySecond f) ↔
+    ∃ p p' q q', f p q ≠ f p' q ∧ f p q ≠ f p q' := by
+  constructor
+  · rintro ⟨h1,h2⟩
+    apply Classical.byContradiction
+    intro no
+    have varies : ∃ p q r, f p q ≠ f p r := by
+      apply Classical.byContradiction
+      intro none
+      exact h1 (fun p q r => Classical.byContradiction fun d => none ⟨p,q,r,d⟩)
+    obtain ⟨base,x,y,d⟩ := varies
+    have fixed (p : P) (q : Q) : f base q = f p q := by
+      apply Classical.byContradiction
+      intro changed
+      by_cases hx : f base q = f base x
+      · exact no ⟨base,p,q,y,changed,fun hy => d (hx.symm.trans hy)⟩
+      · exact no ⟨base,p,q,x,changed,hx⟩
+    exact h2 (fun p p' q => (fixed p q).symm.trans (fixed p' q))
+  · rintro ⟨p,p',q,q',d,e⟩
+    exact ⟨fun h => e (h p q q'), fun h => d (h p p' q)⟩
+
+#print axioms common_baseline
 #print axioms replay
 #print axioms canonical_encodes
 #print axioms exact

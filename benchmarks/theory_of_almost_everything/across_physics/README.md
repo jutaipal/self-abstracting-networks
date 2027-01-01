@@ -1,5 +1,7 @@
 # The Theory of Almost Everything across physics
 
+**Can an internal observer detect the split?** [First principles in Lean 4](theory_gaps/README.md) · [Complexity gaps and numerical controls](theory_gaps/Numerics.md)
+
 **Follow-up** · [Two readings without a phase anchor](precision_bridge/source_superposition/graph_origin/unanchored/README.md) · [Can an observer see hidden dynamics through the projection?](precision_bridge/source_superposition/graph_origin/unanchored/observer/README.md)
 
 **Does the graph supply a shorter joint theory?** [urHASA reverse search](precision_bridge/source_superposition/graph_origin/README.md) tests unseen cycles, a phase calibration ablation and decodable math, graph and mixed programs.

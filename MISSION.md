@@ -115,3 +115,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Test additive structure against mixed particle terms · 1 January 2027
 
 [Noisy urHASA search](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/graph_origin/unanchored/observer/intervention/invariants/noisy_mdl/README.md) on `rsgl-replicated-graph-injection` recovered additive momentum and energy and a forward collision program at 1% component noise in eight synthetic systems. The forward task needs geometric information. At 15% noise, energy failed the strict check across all eight systems. Vary the observation language and the price of requesting a direction next.
+
+## Which hidden distinctions are necessary? · 1 January 2027
+
+[Observer limits](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/README.md) on `rsgl-replicated-graph-injection` proves a lower bound of 2^n deterministic possibilities for full n-step binary ambiguity and an upper bound of b mistakes for weighted majority with an exact candidate of weight fraction at least 2^(−b). The same allowed action tree can have different decompositions. An independent intervention must ground a physical attribution. Nine measured frequencies pass a label-only consistency check at error multiplier 19/37. See the [separate numerical controls](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/Numerics.md).
