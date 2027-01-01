@@ -259,4 +259,245 @@ theorem million_residual (aux : Table 1000000 → Word) (hr : Resolves aux) :
   rw [million_width] at h
   exact ⟨t, by omega⟩
 
+-- Which information is lost depends on which predictions are requested.
+-- An ideal probe toggles exactly one weight, 1 ↔ 2, leaving the rest alone.
+-- This is a mathematical query model, with neither measurement error nor
+-- collateral effects. It does not assume these probes are available in a lab.
+def toggle (x : BitVec n) (i : Fin n) : BitVec n := x ^^^ BitVec.twoPow n i.val
+
+theorem toggle_bit (x : BitVec n) (i : Fin n) (j : Nat) :
+    (toggle x i).getLsbD j = if i.val = j then !(x.getLsbD j) else x.getLsbD j := by
+  rw [toggle, BitVec.getLsbD_xor, BitVec.getLsbD_twoPow, decide_eq_true i.isLt, Bool.true_and]
+  by_cases h : i.val = j <;> simp [h]
+
+/-- Exactly one unit of statistical weight is added or removed. -/
+theorem toggle_mass (x : BitVec n) (i : Fin n) :
+    mass (toggle x i) + (x.getLsbD i.val).toNat =
+      mass x + (!x.getLsbD i.val).toNat := by
+  have h : ∀ k, total (weight (toggle x i)) k +
+      (if i.val < k then (x.getLsbD i.val).toNat else 0) =
+      total (weight x) k + (if i.val < k then (!x.getLsbD i.val).toNat else 0) := by
+    intro k
+    induction k with
+    | zero => simp [total]
+    | succ k ih =>
+      rw [total, total, weight, weight, toggle_bit]
+      rcases Nat.lt_trichotomy i.val k with hl | he | hg
+      · rw [if_neg (Nat.ne_of_lt hl), if_pos (Nat.lt_succ_of_lt hl),
+          if_pos (Nat.lt_succ_of_lt hl)]
+        rw [if_pos hl, if_pos hl] at ih
+        omega
+      · subst k
+        simp only [Nat.lt_irrefl, if_false] at ih
+        simp only [Nat.lt_succ_self, if_true]
+        omega
+      · have hn : ¬i.val < k + 1 := by omega
+        rw [if_neg (Nat.ne_of_gt hg), if_neg hn, if_neg hn]
+        rw [if_neg (Nat.not_lt_of_ge (Nat.le_of_lt hg)),
+          if_neg (Nat.not_lt_of_ge (Nat.le_of_lt hg))] at ih
+        omega
+  simpa only [mass, if_pos i.isLt] using h n
+
+def probeA (t : Table n) (i : Fin n) : Table n := (toggle t.1 i, t.2)
+def probeB (t : Table n) (i : Fin n) : Table n := (t.1, toggle t.2 i)
+
+/-- The propositions record strict changes. Neither side allows a tie. -/
+def Direction (p q : Nat) (x y : Curve) (bit : Bool) : Prop :=
+  if bit then Below p q x y else Below p q y x
+
+theorem unbound_direction {p q : Nat} (hp : 0 < p) (hq : 0 < q)
+    (t : Table n) (i : Fin n) :
+    Direction p q (curve t) (curve (probeA t i)) (t.1.getLsbD i.val) := by
+  have hb := mass_positive (Nat.zero_lt_of_lt i.isLt) t.2
+  have h := toggle_mass t.1 i
+  unfold Direction
+  cases he : t.1.getLsbD i.val <;>
+    simp only [he, Bool.not_false, Bool.not_true, Bool.toNat_true, Bool.toNat_false] at h <;>
+    simp only [Bool.false_eq_true, if_false, if_true, order_ratio hp hq, curve, probeA] <;>
+    exact Nat.mul_lt_mul_of_pos_left (by omega) hb
+
+theorem bound_direction {p q : Nat} (hp : 0 < p) (hq : 0 < q)
+    (t : Table n) (i : Fin n) :
+    Direction p q (curve (probeB t i)) (curve t) (t.2.getLsbD i.val) := by
+  have ha := mass_positive (Nat.zero_lt_of_lt i.isLt) t.1
+  have h := toggle_mass t.2 i
+  unfold Direction
+  cases he : t.2.getLsbD i.val <;>
+    simp only [he, Bool.not_false, Bool.not_true, Bool.toNat_true, Bool.toNat_false] at h <;>
+    simp only [Bool.false_eq_true, if_false, if_true, order_ratio hp hq, curve, probeB] <;>
+    exact Nat.mul_lt_mul_of_pos_right (by omega) ha
+
+private theorem sign_correct {p q : Nat} {x y : Curve} {b : Bool}
+    (h : Direction p q x y b) : decide (Below p q x y) = b := by
+  cases b
+  · exact decide_eq_false (Nat.not_lt_of_ge (Nat.le_of_lt (show Below p q y x from h)))
+  · exact decide_eq_true h
+
+/-- Just the direction of a response, recorded relative to the baseline.
+    A is true on an increase and B is true on a decrease. -/
+abbrev Signs (n : Nat) := (Fin n → Bool) × (Fin n → Bool)
+
+def signs (p q : Nat) (t : Table n) : Signs n :=
+  (fun i => decide (Below p q (curve t) (curve (probeA t i))),
+   fun i => decide (Below p q (curve (probeB t i)) (curve t)))
+
+def readBits (t : Table n) : Signs n :=
+  (fun i => t.1.getLsbD i.val, fun i => t.2.getLsbD i.val)
+
+/-- No microscopic information remains hidden given these 2n ideal signs. -/
+theorem recover_all_bits {p q : Nat} (hp : 0 < p) (hq : 0 < q) (t : Table n) :
+    signs p q t = readBits t :=
+  Prod.ext (funext (fun i => sign_correct (unbound_direction hp hq t i)))
+           (funext (fun i => sign_correct (bound_direction hp hq t i)))
+
+theorem signs_injective {p q : Nat} (hp : 0 < p) (hq : 0 < q)
+    (t u : Table n) (h : signs p q t = signs p q u) : t = u := by
+  rw [recover_all_bits hp hq, recover_all_bits hp hq] at h
+  exact Prod.ext
+    (BitVec.eq_of_getLsbD_eq (fun i hi => congrArg (fun s : Signs n => s.1 ⟨i,hi⟩) h))
+    (BitVec.eq_of_getLsbD_eq (fun i hi => congrArg (fun s : Signs n => s.2 ⟨i,hi⟩) h))
+
+-- A hierarchy of prediction tasks. "Given" and "wanted" describe which
+-- pairs of possible worlds are indistinguishable on the two sets of queries.
+-- Use a fixed width here so two auxiliary messages concatenate exactly.
+def Enough {X : Type} (given wanted : X → X → Prop) (k : Nat) : Prop :=
+  ∃ aux : X → BitVec k, ∀ x y, given x y → aux x = aux y → wanted x y
+
+/-- Zero residual means that no distinction required by the target is lost. -/
+theorem zero_iff {X : Type} (given wanted : X → X → Prop) :
+    Enough given wanted 0 ↔ ∀ x y, given x y → wanted x y := by
+  constructor
+  · rintro ⟨aux,h⟩ x y hg
+    apply h x y hg
+    exact BitVec.eq_of_getLsbD_eq (fun i hi => False.elim (Nat.not_lt_zero i hi))
+  · intro h
+    exact ⟨fun _ => 0#0, fun x y hg _ => h x y hg⟩
+
+/-- Finer observations cannot increase the required number of extra bits
+    for a fixed task. -/
+theorem refine_observations {X : Type} {fine coarse target : X → X → Prop} {k : Nat}
+    (hr : ∀ x y, fine x y → coarse x y) (h : Enough coarse target k) :
+    Enough fine target k := by
+  obtain ⟨aux,ha⟩ := h
+  exact ⟨aux, fun x y hf => ha x y (hr x y hf)⟩
+
+private def combine {k l : Nat} (x : BitVec k) (y : BitVec l) : BitVec (k+l) :=
+  BitVec.ofFin ⟨(join x (field y)).value, (join x (field y)).fits⟩
+
+private theorem combine_inj {k l : Nat} {x x' : BitVec k} {y y' : BitVec l}
+    (h : combine x y = combine x' y') : x = x' ∧ y = y' := by
+  have he : join x (field y) = join x' (field y') := by
+    simp only [join, Word.mk.injEq]
+    exact ⟨rfl, congrArg BitVec.toNat h⟩
+  obtain ⟨hl,hr⟩ := join_inj he
+  exact ⟨hl, BitVec.eq_of_toNat_eq (congrArg Word.value hr)⟩
+
+/-- A hierarchy gives an upper bound by concatenation. It does not imply
+    that every individual level must incur a strictly positive residual. -/
+theorem chain_bound {X : Type} {first middle last : X → X → Prop} {k l : Nat}
+    (a : Enough first middle k) (b : Enough middle last l) :
+    Enough first last (k+l) := by
+  obtain ⟨f,hf⟩ := a
+  obtain ⟨g,hg⟩ := b
+  refine ⟨fun t => combine (f t) (g t), ?_⟩
+  intro x y he h
+  obtain ⟨hx,hy⟩ := combine_inj h
+  exact hg x y (hf x y he hx) hy
+
+def SameAt (p q : Nat) (x y : Table n) : Prop :=
+  EqualAt p q (curve x) (curve y)
+
+def SameCurve (x y : Table n) : Prop :=
+  ∀ p q : Nat, 0 < p → 0 < q → SameAt p q x y
+
+def SameSigns (p q : Nat) (x y : Table n) : Prop :=
+  signs p q x = signs p q y
+
+/-- One exact value at positive activity fixes the entire curve in this
+    model. More activities add no information once that value is known. -/
+theorem activity_plateau {p q : Nat} (hp : 0 < p) (hq : 0 < q) (x y : Table n) :
+    SameAt p q x y ↔ SameCurve x y := by
+  constructor
+  · intro h r s hr hs
+    exact (same_ratio hr hs _ _).mpr ((same_ratio hp hq _ _).mp h)
+  · exact fun h => h p q hp hq
+
+/-- Every diagonal table has the same occupancy c/(1+c), despite its
+    arbitrary pattern of microscopic weights. -/
+theorem diagonal_curve (x : BitVec n) {p q : Nat} (hp : 0 < p) (hq : 0 < q) :
+    EqualAt p q (curve (x,x)) ⟨1,1⟩ := by
+  rw [same_ratio hp hq]
+  simp only [curve, Nat.mul_one, Nat.one_mul]
+
+theorem diagonal_indistinguishable (x y : BitVec n) : SameCurve (x,x) (y,y) := by
+  intro p q hp hq
+  exact (same_ratio hp hq _ _).mpr (Nat.mul_comm (mass x) (mass y))
+
+/-- Even on that one fixed curve, any variable-length code distinguishing
+    the probe responses needs at least n bits for some table. To see this,
+    encode (x,y) as y followed by the auxiliary message for (x,x). -/
+theorem diagonal_floor {p q : Nat} (hp : 0 < p) (hq : 0 < q)
+    (aux : Table n → Word)
+    (ha : ∀ x y : BitVec n, aux (x,x) = aux (y,y) → SameSigns p q (x,x) (y,y)) :
+    ∃ x : BitVec n, n ≤ (aux (x,x)).bits := by
+  let c : Code n := {
+    enc := fun t => join t.2 (aux (t.1,t.1))
+    inj := by
+      intro t u h
+      obtain ⟨hy,haux⟩ := join_inj h
+      have he := signs_injective hp hq _ _ (ha _ _ haux)
+      have hx := congrArg Prod.fst he
+      exact Prod.ext hx hy }
+  obtain ⟨t,h,_⟩ := separation c
+  exact ⟨t.1, Nat.le_of_add_le_add_left (show n+n ≤ n+(aux (t.1,t.1)).bits from h)⟩
+
+/-- A plateau for one family of measurements can coexist with arbitrarily
+    many unresolved bits for another. The richer observations can also
+    terminate the hierarchy exactly. -/
+theorem plateau_with_hidden_information (n : Nat) {p q : Nat}
+    (hp : 0 < p) (hq : 0 < q) :
+    Enough (@SameAt n p q) SameCurve 0 ∧
+    (∀ k, Enough (@SameCurve n) (SameSigns p q) k → n ≤ k) ∧
+    Enough (@SameSigns n p q) Eq 0 := by
+  refine ⟨(zero_iff _ _).mpr (fun x y => (activity_plateau hp hq x y).mp), ?_,
+    (zero_iff _ _).mpr (signs_injective hp hq)⟩
+  rintro k ⟨f,hf⟩
+  obtain ⟨x,h⟩ := diagonal_floor hp hq (fun t : Table n => field (f t))
+    (fun a b he => hf (a,a) (b,b) (diagonal_indistinguishable a b)
+      (BitVec.eq_of_toNat_eq (congrArg Word.value he)))
+  exact h
+
+-- Hold the biological prediction target fixed. On the diagonal family,
+-- knowing the entire binding curve has exactly zero marginal value for
+-- predicting individual responses, even when n bits remain unresolved.
+def DiagonalSigns (p q : Nat) (x y : BitVec n) :=
+  SameSigns p q (x,x) (y,y)
+
+private theorem diagonal_budget {p q k : Nat} (hp : 0 < p) (hq : 0 < q)
+    (r : BitVec n → BitVec n → Prop) (hr : ∀ x y, r x y) :
+    Enough r (DiagonalSigns p q) k ↔ n ≤ k := by
+  constructor
+  · rintro ⟨f,hf⟩
+    obtain ⟨x,h⟩ := diagonal_floor hp hq (fun t : Table n => field (f t.1))
+      (fun a b he => hf a b (hr a b) (BitVec.eq_of_toNat_eq (congrArg Word.value he)))
+    exact h
+  · intro hk
+    let f : BitVec n → BitVec k := fun x => BitVec.ofFin
+      ⟨x.toNat, Nat.lt_of_lt_of_le x.isLt (Nat.pow_le_pow_right (by decide) hk)⟩
+    refine ⟨f, ?_⟩
+    intro x y _ he
+    have hh := congrArg BitVec.toNat he
+    have h : x = y := BitVec.eq_of_toNat_eq hh
+    subst y
+    rfl
+
+/-- Same target before and after adding the full equilibrium readout.
+    The optimal fixed-width residual is exactly n bits in both cases.
+    This statement concerns an aggregate observable, not all microscopic data. -/
+theorem zero_gain_large_residual (n k : Nat) {p q : Nat} (hp : 0 < p) (hq : 0 < q) :
+    (Enough (fun _ _ : BitVec n => True) (DiagonalSigns p q) k ↔ n ≤ k) ∧
+    (Enough (fun x y : BitVec n => SameCurve (x,x) (y,y)) (DiagonalSigns p q) k ↔ n ≤ k) :=
+  ⟨diagonal_budget hp hq _ (fun _ _ => True.intro),
+    diagonal_budget hp hq _ diagonal_indistinguishable⟩
+
 end BindingCoarseGraining
