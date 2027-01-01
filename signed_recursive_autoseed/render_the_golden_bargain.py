@@ -852,7 +852,8 @@ def render_score_to_wav(
       - `vocal_backend='vela_urhasa'`: Astra's cycle-packet Vela + urHASA singer-specific residual vowel editor (`Martin`, `detail=0.8`, commit `144b905a`)
       - `vocal_backend='vela_expressive'`: Upgraded expressive Vela (urHASA Martin + coherent melodic contour with zero climax octave drops + diphthongs + natural vibrato/portamento/legato + subtle breath & onset articulation)
       - `vocal_backend='sc_speech'`: Speech -> SC-Singing (word-level Piper + Praat TD-PSOLA + S2S Vector)
-      - `vocal_backend='sc_phrase'`: Whole-Phrase Natural SC-Singing (unbroken neural VITS length_scale phrases + smooth legato spline melody + organic micro-pitch life + VocalSet f2 vibrato + F45 audit)"""
+      - `vocal_backend='sc_phrase'`: Whole-Phrase Natural SC-Singing (unbroken neural VITS length_scale phrases + smooth legato spline melody + organic micro-pitch life + VocalSet f2 vibrato + F45 audit)
+      - `vocal_backend='golden_bargain'`: Tri-Axiom MDL-Balanced Final Edition (Natural low-stretch Phrase-SC lead carrying 100% crisp English consonants + Vela urHASA real-human sung vowel halo blooming softly underneath on sustained vowel tails!)"""
     bs = score.beat_s
     total_s = score.total_s
     n_tot = int(round(total_s * SR))
@@ -861,6 +862,7 @@ def render_score_to_wav(
     vela_human = None
     sc_speech = None
     sc_phrase_mode = False
+    golden_halo_mode = False
     hasa_orth_vals: List[float] = []
     singer_name = "Formant Choir"
     if vocal_backend == "hasa":
@@ -881,15 +883,18 @@ def render_score_to_wav(
     elif vocal_backend == "vela_expressive":
         vela_human = VelaHumanSingerAdapter(editor="urhasa_expressive", bank="Martin", detail=0.8)
         singer_name = "Vela Expressive (urHASA Martin + Diphthongs, Legato, Vibrato & Contour)"
-    elif vocal_backend in ("sc_speech", "sc_phrase"):
+    elif vocal_backend in ("sc_speech", "sc_phrase", "golden_bargain"):
         from speech_to_singing_sc import SpeechToSingingSC
-        sc_speech = SpeechToSingingSC()
-        sc_phrase_mode = (vocal_backend == "sc_phrase")
-        singer_name = (
-            "Vela Phrase-SC (Unbroken Whole-Phrase Natural Singing)"
-            if sc_phrase_mode
-            else "Vela Speech-SC (Consonant-Preserving Speech -> Singing)"
-        )
+        sc_speech = SpeechToSingingSC(style="golden_bargain" if vocal_backend == "golden_bargain" else "kintsugi_lyric")
+        sc_phrase_mode = vocal_backend in ("sc_phrase", "golden_bargain")
+        golden_halo_mode = (vocal_backend == "golden_bargain")
+        if golden_halo_mode:
+            vela_human = VelaHumanSingerAdapter(editor="urhasa_expressive", bank="Martin", detail=0.8)
+            singer_name = "Vela · The Golden Bargain (Tri-Axiom MDL-Balanced Lead + Real-Human Sung Halo)"
+        elif sc_phrase_mode:
+            singer_name = "Vela Phrase-SC (Unbroken Whole-Phrase Natural Singing)"
+        else:
+            singer_name = "Vela Speech-SC (Consonant-Preserving Speech -> Singing)"
 
     buses = {k: StereoBus(n_tot) for k in ("harp", "bells", "organ", "strings", "pad", "cello", "vocal", "bass", "perc")}
 
@@ -973,7 +978,30 @@ def render_score_to_wav(
             phrases = sc_speech.group_score_phrases(v_evs)
             for pi, phr in enumerate(phrases):
                 vL, vR, t_p = sc_speech.synthesize_phrase(phr, bs, seed=seed + pi * 31)
-                buses["vocal"].add_stereo(vL, vR, t_p, gain=1.75)
+                buses["vocal"].add_stereo(vL, vR, t_p, gain=1.68 if golden_halo_mode else 1.75)
+            # Tri-Axiom Golden Bargain Halo: real-human Martin/urHASA sung vowel bloom tucked softly
+            # underneath ONLY after consonant onset (+80 ms delay, wide warm stereo halo, -6.5 dB)!
+            if golden_halo_mode and vela_human is not None:
+                prev_hb = True
+                for hi, ev in enumerate(v_evs):
+                    d_s = max(0.18, ev.dur_beats * bs)
+                    if d_s >= 0.45:
+                        hL, hR = vela_human.synthesize_note(
+                            ev.midi, d_s, vowel=ev.vowel, vel=min(1.0, ev.velocity * 0.95),
+                            choir_width=0.75, lyric="", bend_to=ev.bend_to,
+                            vibrato_cents=ev.vibrato_cents, breath_after=ev.breath_after,
+                            phrase_start=prev_hb, seed=seed + hi * 29,
+                        )
+                        # Soft 110 ms swell-in so halo NEVER touches crisp consonant attacks!
+                        ns = min(int(0.11 * SR), len(hL) // 2)
+                        if ns > 1:
+                            sw = 0.5 - 0.5 * np.cos(np.pi * np.linspace(0.0, 1.0, ns))
+                            hL[:ns] *= sw
+                            hR[:ns] *= sw
+                        hL = fft_filter(hL, hp_hz=140.0, lp_hz=2800.0, order=2)
+                        hR = fft_filter(hR, hp_hz=140.0, lp_hz=2800.0, order=2)
+                        buses["vocal"].add_stereo(hL, hR, ev.start_beat * bs + 0.065, gain=0.68)
+                    prev_hb = bool(ev.breath_after)
         else:
             word_groups = sc_speech.group_score_words(v_evs)
             prev_br = True
@@ -1111,7 +1139,7 @@ def render_score_to_wav(
 def main() -> None:
     import argparse
     ap = argparse.ArgumentParser(description="Render The Golden Bargain (SymbolicScore -> MIDI + Singer Manifest + WAV)")
-    ap.add_argument("--vocal-backend", default="sc_phrase", choices=["formant", "hasa", "vela", "vela_human", "vela_urhasa", "vela_expressive", "sc_speech", "sc_phrase"])
+    ap.add_argument("--vocal-backend", default="golden_bargain", choices=["formant", "hasa", "vela", "vela_human", "vela_urhasa", "vela_expressive", "sc_speech", "sc_phrase", "golden_bargain"])
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     res_dir = THIS_DIR / "results"
@@ -1119,6 +1147,7 @@ def main() -> None:
     mid_path = score.export_midi(res_dir / "the_golden_bargain.mid")
     manifest_path = score.export_singer_manifest(res_dir / "the_golden_bargain_singer_manifest.json")
     default_map = {
+        "golden_bargain": "the_golden_bargain_golden_final.wav",
         "sc_phrase": "the_golden_bargain_natural_phrase.wav",
         "sc_speech": "the_golden_bargain_s2s_vector.wav",
         "vela_expressive": "the_golden_bargain_vela_expressive.wav",

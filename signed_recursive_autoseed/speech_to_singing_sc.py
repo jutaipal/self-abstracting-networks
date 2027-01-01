@@ -545,10 +545,21 @@ class SpeechToSingingSC:
         darkness = float(np.mean([e.darkness for e in events]))
         cw = float(events[0].meta.get("choir_width", 0.35))
 
-        # Probe base 1.0x spoken duration, then ask Piper's NEURAL VITS decoder itself to sing slowly!
+        # Probe base 1.0x spoken duration, then ask Piper's NEURAL VITS decoder itself to sing smoothly!
         pcm_probe, sr = self._speak_word(phrase_text, length_scale=1.0)
         dur_base = max(0.20, len(pcm_probe) / sr)
-        target_ls = float(np.clip((dur_musical / dur_base) * 0.96, 1.25, 2.25))
+        if self.style == "golden_bargain":
+            # Stay strictly inside Piper's sweet-spot natural neural vocal range (1.35..1.85)
+            # and keep TD-PSOLA stretch ultra-light (<=1.28x) so ZERO metallic vocoder buzz occurs!
+            target_ls = float(np.clip((dur_musical / dur_base) * 0.88, 1.35, 1.88))
+            max_stretch = 1.28
+            lam_pitch = 0.88
+            micro_keep = 0.22
+        else:
+            target_ls = float(np.clip((dur_musical / dur_base) * 0.96, 1.25, 2.25))
+            max_stretch = 1.65
+            lam_pitch = 1.00
+            micro_keep = 0.16
         pcm_sp, sr = self._speak_word(phrase_text, length_scale=target_ls)
         f45_before = _onset_spectral_contrast_db(pcm_sp, sr)
 
@@ -560,14 +571,13 @@ class SpeechToSingingSC:
         t_pcenter_sp = float(np.clip(spans[0][0] + 0.014, 0.0, min(0.16, 0.35 * dur_sp)))
         dur_target = t_pcenter_sp + dur_musical
 
-        # Gentle global time alignment (~0.80x..1.48x ONLY — zero TD-PSOLA metallic buzz!)
+        # Gentle global time alignment (<=1.28x in golden_bargain -> ZERO TD-PSOLA metallic buzz!)
         manip = call(snd, "To Manipulation", 0.008, 70.0, 520.0)
         pt = call(manip, "Extract pitch tier")
         dt = call(manip, "Extract duration tier")
         call(pt, "Remove points between", 0.0, dur_sp + 0.1)
         call(dt, "Remove points between", 0.0, dur_sp + 0.1)
 
-        # Stretch ONLY inside voiced spans, softly capped at [0.78, 1.65] so voice stays 100% organic!
         core_spans: List[Tuple[float, float]] = []
         for s0, s1 in spans:
             if s1 - s0 >= 0.065:
@@ -577,7 +587,7 @@ class SpeechToSingingSC:
             core_spans = [(s0, s1)]
         t_core = sum(c1 - c0 for c0, c1 in core_spans)
         t_locked = max(0.0, dur_sp - t_core)
-        stretch = float(np.clip((dur_target - t_locked) / max(t_core, 0.08), 0.78, 1.65))
+        stretch = float(np.clip((dur_target - t_locked) / max(t_core, 0.08), 0.82, max_stretch))
 
         call(dt, "Add point", 0.0, 1.0)
         for c0, c1 in core_spans:
@@ -595,21 +605,24 @@ class SpeechToSingingSC:
             dt_vals[(ts_grid >= c0) & (ts_grid <= c1)] = stretch
         t_sung = np.cumsum(np.r_[0.0, np.diff(ts_grid) * 0.5 * (dt_vals[:-1] + dt_vals[1:])])
         pcenter_sung = float(np.interp(t_pcenter_sp, ts_grid, t_sung))
-        dur_sung_tot = max(float(t_sung[-1]), 0.2)
 
-        # Extract natural speaker micro-pitch life (high-pass residual around local trend, ±18c max)
+        # Extract natural speaker micro-pitch life + gentle spoken inflection anchor
         pitch_sp = snd.to_pitch(time_step=0.006, pitch_floor=70.0, pitch_ceiling=520.0)
         raw_f0 = np.array([pitch_sp.get_value_at_time(float(t)) for t in ts_grid], dtype=np.float64)
         v_ok = np.isfinite(raw_f0) & (raw_f0 > 0)
         micro_semi = np.zeros(n_pts, dtype=np.float64)
+        sp_midi_curve = np.full(n_pts, 60.0, dtype=np.float64)
         if np.sum(v_ok) >= 8:
-            log_f0 = np.interp(np.arange(n_pts), np.where(v_ok)[0], 12.0 * np.log2(raw_f0[v_ok] / 440.0))
+            sp_midi_curve = np.interp(np.arange(n_pts), np.where(v_ok)[0], 69.0 + 12.0 * np.log2(raw_f0[v_ok] / 440.0))
             win_tr = min(41, max(9, (n_pts // 6) | 1))
-            trend = np.convolve(np.pad(log_f0, win_tr // 2, mode="edge"), np.ones(win_tr) / win_tr, mode="valid")[:n_pts]
-            micro_semi = np.clip(0.16 * (log_f0 - trend), -0.18, 0.18)
+            trend = np.convolve(np.pad(sp_midi_curve, win_tr // 2, mode="edge"), np.ones(win_tr) / win_tr, mode="valid")[:n_pts]
+            micro_semi = np.clip(micro_keep * (sp_midi_curve - trend), -0.24, 0.24)
+            # Center speaker contour around its median so soft blending preserves melody center while keeping life
+            sp_rel = np.clip(sp_midi_curve - float(np.median(sp_midi_curve)), -2.5, 2.5)
+        else:
+            sp_rel = np.zeros(n_pts, dtype=np.float64)
 
         # Build ONE smooth continuous legato melody curve across the phrase's score notes!
-        # Map each event's musical window relative to `t_beat0` onto `t_out - pcenter_sung`
         note_windows = []
         for ev in events:
             nw0 = (ev.start_beat * beat_s) - t_beat0
@@ -618,13 +631,11 @@ class SpeechToSingingSC:
             b_ev = 0.0 if ev.bend_to is None else float(ev.bend_to - ev.midi)
             note_windows.append((nw0, nw1, m_ev, b_ev, ev.vibrato_cents))
 
-        # VocalSet f2 breathy vibrato parameters (4.99 Hz, ~21c — matching Astra's phrases/style.json!)
         vib_hz = 4.99 + 0.12 * math.sin(seed * 0.31)
-        glide_s = 0.095  # 95 ms smooth human legato glide between consecutive notes (ZERO staircase jumps!)
+        glide_s = 0.115 if self.style == "golden_bargain" else 0.095
 
         for k_pt, (t_s_pt, t_out) in enumerate(zip(ts_grid, t_sung)):
             t_rel = t_out - pcenter_sung
-            # Find active note & smooth legato blend into next note
             m_cur = note_windows[0][2]
             vib_c = note_windows[0][4]
             t_in_note = max(0.0, t_rel)
@@ -635,27 +646,23 @@ class SpeechToSingingSC:
                     vib_c = vc_ev
                     t_in_note = max(0.0, t_rel - nw0)
                     note_len = max(0.18, nw1 - nw0)
-                    # Smooth portamento bend_to on the note
                     if abs(b_ev) > 0.05:
                         ub = float(np.clip((t_in_note / note_len - 0.45) / 0.45, 0.0, 1.0))
                         m_cur += b_ev * (0.5 - 0.5 * math.cos(math.pi * ub))
-                    # Smooth legato transition from previous note
                     if ni > 0 and t_rel < nw0 + glide_s * 0.5:
                         prev_m = note_windows[ni - 1][2] + note_windows[ni - 1][3]
                         ug = float(np.clip((t_rel - (nw0 - glide_s * 0.5)) / glide_s, 0.0, 1.0))
                         m_cur = prev_m + (m_cur - prev_m) * (0.5 - 0.5 * math.cos(math.pi * ug))
-            # Phrase-start soft scoop (-22c over 55 ms)
             if 0.0 <= t_rel < 0.14:
                 m_cur += -0.22 * math.exp(-t_rel / 0.032)
-            # Natural delayed VocalSet-calibrated vibrato on sustained notes (>0.38s)
             if note_len >= 0.38 and t_in_note > 0.16:
                 v_env = float(np.clip((t_in_note - 0.16) / 0.28, 0.0, 1.0))
                 v_env = 0.5 - 0.5 * math.cos(math.pi * v_env)
                 e_tap = float(np.clip((note_len - t_in_note) / 0.14, 0.0, 1.0))
-                depth_c = min(24.0, max(16.0, vib_c * 1.25))
+                depth_c = min(22.0, max(14.0, vib_c * 1.15))
                 m_cur += (depth_c / 100.0) * v_env * e_tap * math.sin(2.0 * math.pi * vib_hz * t_out + (seed % 7))
-            # Retain 16% organic human micro-pitch life (prevents robotic Auto-Tune flatness!)
-            m_cur += float(micro_semi[k_pt])
+            # Soft pitch balance: keep (1 - lam_pitch) of speaker's natural inflection + organic micro-life!
+            m_cur += (1.0 - lam_pitch) * float(sp_rel[k_pt]) + float(micro_semi[k_pt])
             call(pt, "Add point", float(t_s_pt), float(midi_to_hz(m_cur)))
 
         call([manip, pt], "Replace pitch tier")
