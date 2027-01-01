@@ -36,7 +36,27 @@ import numpy as np
 from san.advisers.protocol import Advice, AdviceAction, AdviserCapabilities, Question
 
 from .orchestrator import ExternalEKIPillar
-from .topology import NeuralTopologyProbe, TopologicalPeeler
+from .topology import NeuralTopologyProbe, ReversibleTopologicalPeeler
+
+
+def _is_heavy_tailed_feature(col: np.ndarray, *, kurt_thresh: float = 3.0, max_z_thresh: float = 5.0) -> bool:
+    """Detect fat-tailed / crash-prone features strictly from `X_train` (zero `y` or val access!).
+
+    Gaussian has excess kurtosis `0.0`, uniform/rings have `< 0.0`, whereas heavy-tailed
+    financial volatility (`rvol_21d`), drawdowns, or power-law biological counts exhibit
+    excess kurtosis `> 3.0` and/or extreme spikes `max(|z|) > 5.0` where unbounded `x^2`
+    or `(x_i - x_j)^2` explodes OOS.
+    """
+    v = np.asarray(col, dtype=np.float64).ravel()
+    if len(v) < 12:
+        return False
+    sd = float(np.std(v))
+    if sd < 1e-12:
+        return False
+    z = (v - float(np.mean(v))) / sd
+    excess_kurt = float(np.mean(z ** 4)) - 3.0
+    max_z = float(np.max(np.abs(z)))
+    return bool(excess_kurt > kurt_thresh or max_z > max_z_thresh)
 
 
 @dataclass
@@ -47,6 +67,8 @@ class TopologicalAdviserAudit:
     gigo_aborted: bool
     detected_pairs: List[Tuple[int, int]] = field(default_factory=list)
     n_proposed: int = 0
+    heavy_tailed_indices: List[int] = field(default_factory=list)
+    blocked_quadratic_proposals: int = 0
     wall_seconds: float = 0.0
 
 
@@ -67,6 +89,9 @@ class TopologicalPeelerAdviser:
         neural_r2_thresh: float = 0.10,
         min_screen_corr: float = 0.08,
         max_proposals_per_call: int = 8,
+        allow_unbounded_quadratic: str = "auto",
+        heavy_tail_kurt_thresh: float = 3.0,
+        heavy_tail_max_z_thresh: float = 5.0,
         seed: int = 42,
     ) -> None:
         self.name = "topological_peeler_adviser"
@@ -89,15 +114,25 @@ class TopologicalPeelerAdviser:
         self.neural_r2_thresh = float(neural_r2_thresh)
         self.min_screen_corr = float(min_screen_corr)
         self.max_proposals_per_call = int(max_proposals_per_call)
+        if isinstance(allow_unbounded_quadratic, bool):
+            self.allow_unbounded_quadratic = "always" if allow_unbounded_quadratic else "never"
+        else:
+            mode_q = str(allow_unbounded_quadratic).lower()
+            if mode_q not in ("auto", "never", "always"):
+                raise ValueError(f"allow_unbounded_quadratic must be 'auto', 'never', or 'always'; got {allow_unbounded_quadratic!r}")
+            self.allow_unbounded_quadratic = mode_q
+        self.heavy_tail_kurt_thresh = float(heavy_tail_kurt_thresh)
+        self.heavy_tail_max_z_thresh = float(heavy_tail_max_z_thresh)
         self.seed = int(seed)
 
         self._session_ref: Any = None
         self._call_idx = 0
         self._fitted_topology = False
-        self.peeler_: Optional[TopologicalPeeler] = None
+        self.peeler_: Optional[ReversibleTopologicalPeeler] = None
         self.neural_probe_: Optional[NeuralTopologyProbe] = None
         self.signal_indices_: List[int] = []
         self.manifold_pairs_: List[Tuple[int, int]] = []
+        self.heavy_tailed_indices_: set[int] = set()
         self.gigo_is_noise_: bool = False
         self.audit_log: List[TopologicalAdviserAudit] = []
 
@@ -132,7 +167,7 @@ class TopologicalPeelerAdviser:
             self.manifold_pairs_ = []
             return
 
-        tp = TopologicalPeeler(
+        tp = ReversibleTopologicalPeeler(
             alpha=self.peeler_alpha,
             audit_each_topology=False,
             gate=self.peeler_gate,
@@ -144,6 +179,15 @@ class TopologicalPeelerAdviser:
         ).fit(X)
         self.peeler_ = tp
         self.neural_probe_ = np_probe
+        self.heavy_tailed_indices_ = {
+            int(j)
+            for j in range(d)
+            if _is_heavy_tailed_feature(
+                X[:, j],
+                kurt_thresh=self.heavy_tail_kurt_thresh,
+                max_z_thresh=self.heavy_tail_max_z_thresh,
+            )
+        }
 
         topo_idx = (
             set(int(i) for i in np.where(tp.mask_)[0])
@@ -233,6 +277,15 @@ class TopologicalPeelerAdviser:
             r_sc = self.y_val_screen - m0
 
         scored_specs: List[Tuple[float, Dict[str, Any], str]] = []
+        blocked_quad_count = 0
+
+        def _quad_allowed(*idxs: int) -> bool:
+            if self.allow_unbounded_quadratic == "always":
+                return True
+            if self.allow_unbounded_quadratic == "never":
+                return False
+            # "auto": block unbounded quadratic (`square`, `sq_diff`) on any heavy-tailed feature!
+            return not any(int(i) in self.heavy_tailed_indices_ for i in idxs)
 
         def _consider(v_tr: np.ndarray, v_sc: np.ndarray, spec_d: Dict[str, Any], desc: str) -> None:
             c_tr = self._signed_corr(v_tr, r_tr)
@@ -245,14 +298,37 @@ class TopologicalPeelerAdviser:
         for ci in self.signal_indices_[:10]:
             xtr_i, xsc_i = self.X_train[:, ci], self.X_val_screen[:, ci]
             _consider(xtr_i, xsc_i, {"kind": "linear", "indices": [ci], "params": {}}, f"topo_linear({ci})")
-            _consider(xtr_i ** 2, xsc_i ** 2, {"kind": "square", "indices": [ci], "params": {}}, f"topo_square({ci})")
             _consider(np.abs(xtr_i), np.abs(xsc_i), {"kind": "abs", "indices": [ci], "params": {}}, f"topo_abs({ci})")
+            if _quad_allowed(ci):
+                _consider(xtr_i ** 2, xsc_i ** 2, {"kind": "square", "indices": [ci], "params": {}}, f"topo_square({ci})")
+            else:
+                blocked_quad_count += 1
+                # Safe sub-linear substitute for positive heavy-tailed features (e.g. `rvol_21d` -> `log_pos`)!
+                if float(np.min(xtr_i)) >= -1e-12 and float(np.max(xtr_i)) > 1e-6:
+                    fl = max(float(np.percentile(xtr_i[xtr_i > 0.0], 1)) * 0.1 if np.any(xtr_i > 0.0) else 1e-6, 1e-6)
+                    _consider(
+                        np.log(np.maximum(xtr_i, fl)),
+                        np.log(np.maximum(xsc_i, fl)),
+                        {"kind": "log_pos", "indices": [ci], "params": {"floor": fl}},
+                        f"topo_log_pos({ci})",
+                    )
 
-        # 2. 2D manifold geometry terms (l2_norm for concentric shells/donuts, pair_prod, sq_diff)
+        # 2. 2D manifold geometry terms (l2_norm for concentric shells/donuts, pair_prod, abs_diff / guarded sq_diff)
         for ci, cj in self.manifold_pairs_:
             xtr_i, xtr_j = self.X_train[:, ci], self.X_train[:, cj]
             xsc_i, xsc_j = self.X_val_screen[:, ci], self.X_val_screen[:, cj]
-            _consider(xtr_i * xtr_j, xsc_i * xsc_j, {"kind": "pair_prod", "indices": [ci, cj], "params": {}}, f"topo_pair_prod({ci},{cj})")
+            # Block disguised `square(x)` via `pair_prod(x_i, x_j)` when BOTH features are heavy-tailed
+            # AND highly collinear (e.g. `rvol_21d * hl_range ~ 1.2 * rvol^2`), while preserving genuine
+            # cross-factor interactions like `ret_21d * ret_63d`!
+            disguised_heavy_sq = (
+                self.allow_unbounded_quadratic != "always"
+                and (ci in self.heavy_tailed_indices_ and cj in self.heavy_tailed_indices_)
+                and (self.allow_unbounded_quadratic == "never" or abs(self._signed_corr(xtr_i, xtr_j)) > 0.70)
+            )
+            if not disguised_heavy_sq:
+                _consider(xtr_i * xtr_j, xsc_i * xsc_j, {"kind": "pair_prod", "indices": [ci, cj], "params": {}}, f"topo_pair_prod({ci},{cj})")
+            else:
+                blocked_quad_count += 1
             if self._same_unit(ci, cj):
                 ch_pair = [
                     {"feature_id": f"linear_{ci}", "kind": "linear", "indices": [ci], "params": {}, "struct_bits": 4.0, "origin": "topo_peeler"},
@@ -265,11 +341,20 @@ class TopologicalPeelerAdviser:
                     f"topo_l2_norm({ci},{cj})",
                 )
                 _consider(
-                    (xtr_i - xtr_j) ** 2,
-                    (xsc_i - xsc_j) ** 2,
-                    {"kind": "sq_diff", "indices": [ci, cj], "params": {}},
-                    f"topo_sq_diff({ci},{cj})",
+                    np.abs(xtr_i - xtr_j),
+                    np.abs(xsc_i - xsc_j),
+                    {"kind": "abs_diff", "indices": [ci, cj], "params": {}},
+                    f"topo_abs_diff({ci},{cj})",
                 )
+                if _quad_allowed(ci, cj):
+                    _consider(
+                        (xtr_i - xtr_j) ** 2,
+                        (xsc_i - xsc_j) ** 2,
+                        {"kind": "sq_diff", "indices": [ci, cj], "params": {}},
+                        f"topo_sq_diff({ci},{cj})",
+                    )
+                else:
+                    blocked_quad_count += 1
 
         scored_specs.sort(key=lambda t: t[0], reverse=True)
         actions: List[AdviceAction] = []
@@ -291,6 +376,8 @@ class TopologicalPeelerAdviser:
             gigo_aborted=(len(actions) == 0),
             detected_pairs=list(self.manifold_pairs_[:6]),
             n_proposed=len(actions),
+            heavy_tailed_indices=sorted(self.heavy_tailed_indices_),
+            blocked_quadratic_proposals=blocked_quad_count,
             wall_seconds=dt,
         )
         self.audit_log.append(aud)
@@ -323,13 +410,16 @@ def build_topological_peeler_pillar(
     neural_r2_thresh: float = 0.10,
     alpha_grid: Sequence[float] = (1e-2, 1e-1, 1.0, 10.0, 100.0),
     min_screen_r2: float = 0.03,
+    allow_unbounded_quadratic: str = "auto",
     seed: int = 42,
 ) -> ExternalEKIPillar:
-    """Build an overfitting-safe `ExternalEKIPillar` powered by `TopologicalPeeler` + `NeuralTopologyProbe`.
+    """Build an overfitting-safe `ExternalEKIPillar` powered by `ReversibleTopologicalPeeler` + `NeuralTopologyProbe`.
 
-    Fits unsupervised topology strictly on `X_train`, selects ridge regularization strictly on
-    `(X_screen, y_screen)`, abstains to constant train-mean on pure GIGO noise, and leaves
-    final acceptance strictly to `HASAOrchestrator`'s `Tier0Gatekeeper` on untouched `val_confirm`.
+    Fits unsupervised topology strictly on `X_train`, replaces unbounded `r^2` with bounded
+    Hill saturation `r^2 / (1 + r^2)` on heavy-tailed groups (`allow_unbounded_quadratic="auto"`),
+    selects ridge regularization strictly on `(X_screen, y_screen)`, abstains to constant
+    train-mean on pure GIGO noise, and leaves final acceptance strictly to `HASAOrchestrator`'s
+    `Tier0Gatekeeper` on untouched `val_confirm`.
     """
     Xtr = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
     ytr = np.asarray(y_train, dtype=np.float64).ravel()
@@ -337,8 +427,10 @@ def build_topological_peeler_pillar(
     ysc = np.asarray(y_screen, dtype=np.float64).ravel()
     y_mean = float(np.mean(ytr))
 
-    tp = TopologicalPeeler(alpha=peeler_alpha, audit_each_topology=False, gate=peeler_gate).fit(Xtr)
+    tp = ReversibleTopologicalPeeler(alpha=peeler_alpha, audit_each_topology=False, gate=peeler_gate).fit(Xtr)
     np_probe = NeuralTopologyProbe(latent_dim=min(4, Xtr.shape[1]), r2_thresh=neural_r2_thresh, seed=seed).fit(Xtr)
+    heavy_set = {int(j) for j in range(Xtr.shape[1]) if _is_heavy_tailed_feature(Xtr[:, j])}
+    quad_mode = ("always" if allow_unbounded_quadratic else "never") if isinstance(allow_unbounded_quadratic, bool) else str(allow_unbounded_quadratic).lower()
 
     topo_idx = (
         set(int(i) for i in np.where(tp.mask_)[0])
@@ -384,7 +476,13 @@ def build_topological_peeler_pillar(
             Zg = (Xa[:, grp] - mu_g[None, :]) / sd_g[None, :]
             r_norm = np.sqrt(np.sum(Zg * Zg, axis=1, keepdims=True))
             cols.append(r_norm)
-            cols.append(r_norm * r_norm)
+            use_raw_r2 = (quad_mode == "always") or (quad_mode == "auto" and not any(g in heavy_set for g in grp))
+            if use_raw_r2:
+                cols.append(r_norm * r_norm)
+            else:
+                # Bounded Hill radial curvature `r^2 / (1 + r^2)` — prevents OOS tail blowup!
+                r2 = r_norm * r_norm
+                cols.append(r2 / (1.0 + r2))
         cols.append(np.ones((len(Xa), 1), dtype=np.float64))
         return np.hstack(cols)
 
@@ -428,6 +526,8 @@ def build_topological_peeler_pillar(
             "n_peeled": len(topo_idx),
             "n_neural": len(neural_idx),
             "n_shell_groups": len(shell_groups),
+            "heavy_tailed_indices": sorted(heavy_set),
+            "allow_unbounded_quadratic": quad_mode,
             "selected_ridge_alpha": best_alpha,
         },
     )

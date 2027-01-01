@@ -148,3 +148,95 @@ def test_hasa_orchestrator_with_topological_pillar_helps_shells_and_never_hurts_
     )
     rep_b = orch_b.run()
     assert rep_b.champion_eval is not None and rep_b.champion_eval.confirm_r2 > 0.95, f"Univariate non-regression failed: {rep_b.champion_eval}"
+
+
+def test_topological_peeler_adviser_blocks_quadratic_blowup_on_heavy_tailed_drawdown():
+    """Financial PanelA `y_maxdd_21d` stress test:
+       Heavy-tailed realized volatility (`rvol_21d`) + coupled stress factor (`NFCI`) where
+       OOS test contains an extreme 2020/2022 volatility crash (`6x` normal vol!).
+       - Default `allow_unbounded_quadratic="auto"` MUST detect heavy tails strictly on `X_train`,
+         block `square` / `sq_diff` proposals, propose safe bounded/sub-linear features (`linear`,
+         `log_pos`, `l2_norm`, `abs_diff`), and avoid catastrophic negative OOS R^2 on the crash!
+       - `build_topological_peeler_pillar(..., allow_unbounded_quadratic="auto")` MUST likewise
+         replace unbounded `r^2` with bounded Hill `r^2/(1+r^2)` on heavy-tailed groups!
+    """
+    rng = np.random.default_rng(705)
+
+    def _make_vol_panel(n: int, crash_regime: bool = False):
+        # Heavy-tailed positive realized vol (lognormal + occasional stress spikes)
+        rvol = np.exp(rng.normal(-2.2, 0.55, n))
+        # Inject realistic volatility tail spikes even in train (kurtosis >> 3)
+        spike_mask = rng.random(n) < 0.03
+        rvol[spike_mask] *= rng.uniform(3.0, 5.0, int(np.sum(spike_mask)))
+        if crash_regime:
+            # 2020/2022 OOS crash regime: extreme 5x-9x vol bursts!
+            crash_mask = rng.random(n) < 0.12
+            rvol[crash_mask] *= rng.uniform(4.5, 8.5, int(np.sum(crash_mask)))
+        nfci = 1.6 * np.log1p(rvol * 5.0) + rng.normal(0.0, 0.25, n)
+        hl_range = 1.2 * rvol + rng.normal(0.0, 0.03, n)
+        noise = rng.normal(0.0, 1.0, (n, 8))
+        X = np.column_stack([rvol, nfci, hl_range, noise])
+        # True drawdown scales sub-linearly / linearly with volatility (bounded at -1.0, NOT quadratic!)
+        y = -0.35 * np.log1p(4.0 * rvol) - 0.08 * nfci + rng.normal(0.0, 0.04, n)
+        return X, y
+
+    X_tr, y_tr = _make_vol_panel(320, crash_regime=False)
+    X_va, y_va = _make_vol_panel(220, crash_regime=False)
+    X_oos, y_oos = _make_vol_panel(260, crash_regime=True)
+
+    # 1. Default auto-guarded TopologicalPeelerAdviser: detects heavy tail & emits ZERO square/sq_diff!
+    adv_safe = TopologicalPeelerAdviser(
+        X_train=X_tr, y_train=y_tr, X_val_screen=X_va, y_val_screen=y_va,
+        allow_unbounded_quadratic="auto", seed=705,
+    )
+    advice = adv_safe.advise({"round_idx": 1}, [], None)
+    assert 0 in adv_safe.heavy_tailed_indices_
+    assert advice is not None and len(advice.actions) > 0
+    kinds = {a.params["kind"] for a in advice.actions}
+    assert "square" not in kinds and "sq_diff" not in kinds
+    assert adv_safe.audit_log[-1].blocked_quadratic_proposals > 0
+
+    # End-to-end SANSession with safe adviser avoids catastrophic negative OOS R^2 on crash!
+    sess_safe = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        adviser=adv_safe, consult_every=1,
+        strategy={"interaction_order": 1},
+        budget=SessionBudget(max_rounds=4),
+        seed=705,
+    )
+    adv_safe.bind_session(sess_safe)
+    sess_safe.run(max_rounds=4)
+    active_kinds = {f.kind for f in sess_safe.active_features}
+    assert "square" not in active_kinds and "sq_diff" not in active_kinds
+    r2_oos_safe = sess_safe.evaluate_test(X_oos, y_oos)["r2"]
+    assert r2_oos_safe > 0.85, f"Expected safe OOS R^2 > 0.85 on crash regime, got {r2_oos_safe:.4f}"
+
+    # Compare against unguarded unbounded-quadratic SANSession on the same crash!
+    adv_unb = TopologicalPeelerAdviser(
+        X_train=X_tr, y_train=y_tr, X_val_screen=X_va, y_val_screen=y_va,
+        allow_unbounded_quadratic="always", seed=705,
+    )
+    sess_unb = SANSession(
+        X_tr, y_tr, X_va, y_va,
+        adviser=adv_unb, consult_every=1,
+        strategy={"interaction_order": 1, "heavy_tail_quadratic_guard": False},
+        budget=SessionBudget(max_rounds=4),
+        seed=705,
+    )
+    adv_unb.bind_session(sess_unb)
+    sess_unb.run(max_rounds=4)
+    r2_oos_unb = sess_unb.evaluate_test(X_oos, y_oos)["r2"]
+    assert r2_oos_safe > r2_oos_unb + 0.15, f"Expected safe SAN ({r2_oos_safe:.4f}) >> unbounded ({r2_oos_unb:.4f}) on crash!"
+
+    # 2. Pillar comparison: auto-guarded pillar beats unbounded r^2 pillar on the 2020/2022 crash OOS!
+    pillar_safe = build_topological_peeler_pillar(
+        X_tr, y_tr, X_va, y_va, allow_unbounded_quadratic="auto", seed=705
+    )
+    pillar_unbounded = build_topological_peeler_pillar(
+        X_tr, y_tr, X_va, y_va, allow_unbounded_quadratic="always", seed=705
+    )
+    assert 0 in pillar_safe.provenance["heavy_tailed_indices"]
+    r2_p_safe = float(1.0 - np.mean((y_oos - pillar_safe.predictor_fn(X_oos)) ** 2) / np.var(y_oos))
+    r2_p_unb = float(1.0 - np.mean((y_oos - pillar_unbounded.predictor_fn(X_oos)) ** 2) / np.var(y_oos))
+    assert r2_p_safe > 0.75, f"Safe pillar should hold up on crash OOS, got {r2_p_safe:.4f}"
+    assert r2_p_safe > r2_p_unb + 0.04, f"Expected safe pillar ({r2_p_safe:.4f}) > unbounded r^2 ({r2_p_unb:.4f}) on crash!"

@@ -488,15 +488,24 @@ class SANSession:
             if float(np.min(self.y_train)) <= 0.0 or float(np.min(self.y_val)) <= 0.0:
                 raise ValueError("target_chart='log' requires strictly positive y_train and y_val")
         self.target_chart: str = str(target_chart)
-        # Train-only strictly-positive floors & continuous-column flags (zero val/test leakage!)
+        # Train-only strictly-positive floors, continuous & heavy-tail flags (zero val/test leakage!)
         self._train_pos_floors: List[Optional[float]] = []
         self._train_is_continuous: List[bool] = []
+        self._train_is_heavy_tailed: List[bool] = []
         for j in range(self.n_features):
             col_j = self.X_train[:, j]
             mn = float(np.min(col_j))
+            sd_j = float(np.std(col_j))
             n_uniq = int(len(np.unique(np.round(col_j, 6))))
             self._train_is_continuous.append(n_uniq > 12)
-            if mn > 0.0 and float(np.std(col_j)) > 1e-8:
+            if len(col_j) >= 12 and sd_j > 1e-8:
+                z_j = (col_j - float(np.mean(col_j))) / sd_j
+                self._train_is_heavy_tailed.append(
+                    bool((float(np.mean(z_j ** 4)) - 3.0) > 4.0 or float(np.max(np.abs(z_j))) > 6.0)
+                )
+            else:
+                self._train_is_heavy_tailed.append(False)
+            if mn > 0.0 and sd_j > 1e-8:
                 self._train_pos_floors.append(max(1e-12, 0.01 * mn))
             else:
                 self._train_pos_floors.append(None)
@@ -701,6 +710,9 @@ class SANSession:
                         ci, cj = ci_a, int(cols_p[b_loc])
                         if need_cont and not (self._train_is_continuous[ci] and self._train_is_continuous[cj]):
                             continue
+                        if op_name == "sq_diff" and bool(self.strategy.get("heavy_tail_quadratic_guard", True)):
+                            if self._train_is_heavy_tailed[ci] or self._train_is_heavy_tailed[cj]:
+                                continue
                         if need_unit_match and self.feature_units is not None:
                             ui, uj = self.feature_units[ci], self.feature_units[cj]
                             if ui is None or uj is None or ui != uj:
@@ -1710,9 +1722,12 @@ class SANSession:
             corrs_sq[valid_sq] = np.abs((r_unit @ Sqc[:, valid_sq]) / sq_norm[valid_sq])
             sq_idx = np.flatnonzero(corrs_sq >= univar_corr_floor)
             if len(sq_idx) > 0:
+                ht_guard = bool(self.strategy.get("heavy_tail_quadratic_guard", True))
                 sq_order = sq_idx[np.argsort(corrs_sq[sq_idx])[::-1]]
                 added_sq = 0
                 for j in sq_order:
+                    if ht_guard and self._train_is_heavy_tailed[int(j)]:
+                        continue
                     sp = make_feature_spec("square", [int(j)], origin="autonomous")
                     if sp.feature_id in seen_ids or sp.feature_id in self._rejected_ids:
                         continue

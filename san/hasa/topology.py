@@ -1393,8 +1393,12 @@ class ReversibleTopologicalPeeler(TopologicalPeeler):
             is_shards = (mf.beta_0 >= 2) or ("shard" in form) or ("splinter" in form)
 
             if is_ring and len(dims) >= 2:
-                # Ring / hollow shell -> radial norm + squared radius + angular phase in top-2 PC plane!
+                # Ring / hollow shell -> radial norm + bounded/safe radial curvature + angular phase!
                 _, _, Vt = np.linalg.svd(Xm - Xm.mean(axis=0, keepdims=True), full_matrices=False)
+                is_heavy = any(
+                    (float(np.mean(Xs[:, d] ** 4)) - 3.0 > 3.0) or (float(np.max(np.abs(Xs[:, d]))) > 5.0)
+                    for d in dims
+                )
                 self._topo_feature_specs.append({
                     "manifold_id": mf.manifold_id,
                     "dims": dims,
@@ -1402,6 +1406,7 @@ class ReversibleTopologicalPeeler(TopologicalPeeler):
                     "form": mf.topological_form,
                     "center": Xm.mean(axis=0),
                     "V2": Vt[:2],
+                    "heavy_tailed": is_heavy,
                 })
             elif is_shards and len(dims) >= 2:
                 # Splintered shards -> deterministic k-means shard proximity features!
@@ -1471,8 +1476,15 @@ class ReversibleTopologicalPeeler(TopologicalPeeler):
                 r = np.sqrt(np.sum(Xc * Xc, axis=1))
                 p2 = Xc @ sp["V2"].T
                 th = np.arctan2(p2[:, 1], p2[:, 0])
-                cols.extend([r, r * r, np.cos(th), np.sin(th)])
-                names.extend([f"m{mid}_ring_r", f"m{mid}_ring_r2", f"m{mid}_ring_cos", f"m{mid}_ring_sin"])
+                r2 = r * r
+                if sp.get("heavy_tailed", False):
+                    r_curv = r2 / (1.0 + r2)
+                    curv_name = f"m{mid}_ring_hill_r2"
+                else:
+                    r_curv = r2
+                    curv_name = f"m{mid}_ring_r2"
+                cols.extend([r, r_curv, np.cos(th), np.sin(th)])
+                names.extend([f"m{mid}_ring_r", curv_name, f"m{mid}_ring_cos", f"m{mid}_ring_sin"])
             elif mode == "shard_proximity":
                 d2 = np.sum((Xm[:, None, :] - sp["centers"][None, :, :]) ** 2, axis=2)
                 prox = np.exp(-d2 / sp["scale"])
