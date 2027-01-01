@@ -1,0 +1,88 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Checking OptimalWormhole.lean
+Checking Synthesis.lean
+Checking Nested.lean
+Checking NestedDecoder.lean
+Checking NestedSearch.lean
+Checking NestedModel.lean
+Checking NestedOptimal.lean
+Checking NestedPayload.lean
+Checking NestedCounts.lean
+Checking StopBounds.lean
+Checking StopSearch.lean
+Checking StopProof.lean
+Checking SingleGame.lean
+Checking SingleFloor.lean
+Checking SingleBlock.lean
+Checking SingleController.lean
+Checking EntryFlat.lean
+Checking EntryCompile.lean
+Checking EntryBarrier.lean
+Checking EntryController.lean
+Checking EntryFocus.lean
+Checking EntryChoice.lean
+Checking EntryDecision.lean
+Checking DeepRoute.lean
+Checking DeepExact.lean
+Checking DeepPrice.lean
+Checking DeepGate.lean
+Checking DeepProof.lean
+Checking DeepEconomics.lean
+Checking ReuseBands.lean
+Checking ReusePass.lean
+Checking ReuseGate.lean
+Checking ReuseProof.lean
+Checking ReuseGrid.lean
+First-pass reuse results audited 42 dependencies ['Classical.choice', 'Quot.sound', 'propext']
+All compiled runs identical
+examples 48 jobs 44 funded
+fresh 192 jobs 192 funded
+grid 2592 jobs 2592 funded
+challenge 1216 jobs 1216 funded
+All funded jobs 4044 regressions 0
+original 162 vs prior W/T/L 0/162/0 vs literal 161/0/1 vs best funded stop 0/162/0
+means prior / second pass / reuse / streamlined direct without gate 77.166667 77.666667 77.166667 75.166667
+buys 0 optimal deployed 21
+mean exhaustive 510.740741 vs exhaustive 162/0/0
+break-even extra units per job 0 / 162 one extra unit per active job changes total cost by 81.0 bits relative to prior
+additional 192 vs prior W/T/L 5/187/0 vs literal 190/0/2 vs best funded stop 0/192/0
+means prior / second pass / reuse / streamlined direct without gate 60.25 61.338542 60.135417 58.75
+buys 5 optimal deployed 97
+mean exhaustive 86.630208 vs exhaustive 192/0/0
+break-even extra units per job 44 / 192 one extra unit per active job changes total cost by 74.0 bits relative to prior
+f21 e 0 prior / reused 63.0 57.0
+f42 e 0 prior / reused 66.0 58.0
+f21 e 1 prior / reused 57.0 55.0
+f42 e 1 prior / reused 60.0 56.0
+f42 e 2 prior / reused 57.0 55.0
+challenge (n,B,q,capacity,nest) (3, 27, 2, 99, 1) 192 vs prior W/T/L 45/147/0 vs literal 184/6/2 vs best funded stop 0/192/0
+means prior / second pass / reuse / streamlined direct without gate 70.0 70.828125 68.473958 68.5
+buys 45 optimal deployed 95
+challenge (n,B,q,capacity,nest) (3, 28, 2, 99, 1) 192 vs prior W/T/L 45/147/0 vs literal 184/6/2 vs best funded stop 0/192/0
+means prior / second pass / reuse / streamlined direct without gate 70.0 69.916667 68.473958 68.5
+buys 45 optimal deployed 95
+challenge (n,B,q,capacity,nest) (3, 2048, 2, 0, 1) 192 vs prior W/T/L 0/192/0 vs literal 184/6/2 vs best funded stop 0/192/0
+means prior / second pass / reuse / streamlined direct without gate 70.0 71.442708 70.0 68.5
+buys 0 optimal deployed 92
+mean exhaustive 97.213542 vs exhaustive 192/0/0
+challenge (n,B,q,capacity,nest) (3, 2048, 2, 12, 1) 192 vs prior W/T/L 10/182/0 vs literal 184/6/2 vs best funded stop 0/192/0
+means prior / second pass / reuse / streamlined direct without gate 70.0 71.166667 69.723958 68.5
+buys 10 optimal deployed 90
+mean exhaustive 96.143229 vs exhaustive 192/0/0
+challenge (n,B,q,capacity,nest) (3, 2048, 2, 99, 1) 192 vs prior W/T/L 45/147/0 vs literal 184/6/2 vs best funded stop 0/192/0
+means prior / second pass / reuse / streamlined direct without gate 70.0 69.916667 68.473958 68.5
+buys 45 optimal deployed 95
+mean exhaustive 92.934896 vs exhaustive 192/0/0
+challenge (n,B,q,capacity,nest) (3, 2048, 16, 99, 1) 192 vs prior W/T/L 46/146/0 vs literal 190/0/2 vs best funded stop 0/117/75
+means prior / second pass / reuse / streamlined direct without gate 63.21875 61.040365 60.854167 63.03125
+buys 46 optimal deployed 96
+mean exhaustive 62.216471 vs exhaustive 135/0/57
+challenge (n,B,q,capacity,nest) (4, 2048, 2, 99, 0) 32 vs prior W/T/L 18/14/0 vs literal 32/0/0 vs best funded stop 0/28/4
+means prior / second pass / reuse / streamlined direct without gate 93.5 85.78125 83.78125 91.5
+buys 18 optimal deployed 18
+mean exhaustive 214.25 vs exhaustive 32/0/0
+challenge (n,B,q,capacity,nest) (4, 2048, 2, 99, 1) 32 vs prior W/T/L 0/32/0 vs literal 32/0/0 vs best funded stop 0/25/7
+means prior / second pass / reuse / streamlined direct without gate 93.5 94.0 93.5 91.5
+buys 0 optimal deployed 0
+mean exhaustive 509.8125 vs exhaustive 32/0/0
+Every exhaustive witness, paid ledger and eligible first checkpoint checked.

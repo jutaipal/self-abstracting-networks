@@ -76,7 +76,7 @@ theorem one_anchor_insufficient :
 
 /-- With the same sample work, a nonzero fixed coordination cost
 makes fewer launches strictly better. This does not compare models
-that need different work or admit different errors. -/
+with different work requirements or error tolerances. -/
 theorem fewer_launches {b n c : Nat} (work : Nat) (h : b < n) (pos : 0 < c) :
     work + b*c < work + n*c :=
   Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_right h pos) _

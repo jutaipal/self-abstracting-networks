@@ -47,12 +47,17 @@ def spec (w e : Nat) (rs : List Row) : Bands :=
 
 def bounds (w e : Nat) (r : Row) : Bands :=
   let a := base r
-  (List.range w).map fun j => cell e a (atCol r j)
+  let values := r.toArray
+  (List.range w).map fun j => cell e a (values[j]?.getD 0)
+
+theorem block_read (w e : Nat) (r : Row) :
+    bounds w e r = (List.range w).map fun j => cell e (base r) (atCol r j) := by
+  simp [bounds,atCol,List.getD_eq_getElem?_getD]
 
 def join (x y : Bands) := List.zipWith meet x y
 
 theorem bounds_spec (w e : Nat) (r : Row) : bounds w e r = spec w e [r] := by
-  simp [bounds,spec,interval,cell]
+  simp [block_read,spec,interval,cell]
 
 theorem aligned {α : Type} (f g : α → Band) (xs : List α) :
     join (xs.map f) (xs.map g) = xs.map fun j => meet (f j) (g j) := by
@@ -85,7 +90,7 @@ theorem quote_spec (w e : Nat) (rs : List Row) :
 /-- A locally impossible residual is exactly a forced literal. -/
 theorem forced_iff (w e : Nat) (r : Row) :
     (!(quoteBands (bounds w e r)).1) = forced w e r := by
-  simp only [quoteBands,bounds,forced,List.all_map,Function.comp_def,cell,below]
+  simp only [quoteBands,block_read,forced,List.all_map,Function.comp_def,cell,below]
   have card : ∀ j, (decide (atCol r j - (base r + e) < atCol r j + e + 1 - base r)) =
       !(decide (atCol r j + e < base r)) := by
     intro j
