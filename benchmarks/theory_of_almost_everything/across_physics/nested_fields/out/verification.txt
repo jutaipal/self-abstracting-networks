@@ -1,0 +1,12 @@
+'Nested.lower' depends on axioms: [propext]
+'Nested.attained' depends on axioms: [propext]
+'Nested.all_counts' depends on axioms: [propext]
+'Nested.optimal_iff' depends on axioms: [propext]
+'Nested.harmless_packaging' does not depend on any axioms
+'Nested.reuse' depends on axioms: [propext]
+'Nested.any_optimal_count' depends on axioms: [propext]
+'Nested.independent_count' depends on axioms: [propext, Quot.sound]
+'Nested.conflicting_outcomes' does not depend on any axioms
+'Nested.cycle' does not depend on any axioms
+'Nested.self_requires_information' does not depend on any axioms
+'Nested.projection_failure' does not depend on any axioms
