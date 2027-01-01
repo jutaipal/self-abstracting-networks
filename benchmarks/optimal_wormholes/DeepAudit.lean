@@ -1,4 +1,4 @@
-import DeepProof
+import DeepEconomics
 
 #print axioms Wormhole.Nested.Deep.Front.path
 #print axioms Wormhole.Nested.Deep.hit
@@ -38,3 +38,9 @@ import DeepProof
 #print axioms Wormhole.Nested.Deep.recovered
 #print axioms Wormhole.Nested.Deep.grid_margins
 #print axioms Wormhole.Nested.Deep.retained
+#print axioms Wormhole.Nested.Deep.monotone_probe
+#print axioms Wormhole.Nested.Deep.first_floor
+#print axioms Wormhole.Nested.Deep.oracle_floor
+#print axioms Wormhole.Nested.Deep.balance
+#print axioms Wormhole.Nested.Deep.break_even
+#print axioms Wormhole.Nested.Deep.no_net_gain

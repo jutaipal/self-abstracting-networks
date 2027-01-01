@@ -165,6 +165,11 @@ def summary(name, rows):
               x["forced"] is not None and x["forced"]<x["prior"] for x in rows),
           "entered with nonidentical offsets",sum(x["buy"] and not x["repeated"] for x in rows),
           "optimal deployed",sum(x["model"]==x["optimum"] for x in rows))
+    if all(x["fee"] >= 1 for x in rows):
+        opportunity = sum((x["prior"]-x["best_stop"])/x["q"] for x in rows)
+        charged = sum(x["fee"]*x["p"]/x["q"] for x in rows)
+        minimum = sum(x["p"]/x["q"] for x in rows)
+        print("Gross prefix opportunity / one unit each / decision charges",opportunity,minimum,charged)
     if all(x["exhaustive"] is not None for x in rows):
         print("mean exhaustive",average("exhaustive"),"new vs exhaustive",wtl(rows,"current","exhaustive"))
     if all(x["first"] is not None for x in rows):
@@ -220,6 +225,16 @@ def main(root):
     for fee in range(0,6):
         gaps = [x["prior"]-x["first"]-fee for x in missed]
         print(fee,sum(g>0 for g in gaps),gaps.count(0))
+    # Apply oracle_floor on each additional job. The second-block test
+    # above uses the exhaustive optimum, including all legal programs.
+    assert all(x["n"]==3 and x["nest"] and x["fee"]>=1 for x in fresh)
+    assert all(x["current"] >= x["best_stop"]+x["fee"] for x in fresh)
+    room = sum(x["prior"]-x["best_stop"] for x in fresh)
+    charge = sum(x["fee"] for x in fresh)
+    excess = sum(x["current"]-x["prior"] for x in fresh)
+    assert room == 44 and excess == charge-room and len(fresh)>room
+    print("Additional jobs. Perfect selector at one unit per job loses",
+          (len(fresh)-room)/2, "bits. Actual excess",excess/2)
     save(root/"paired.tsv",focus+fresh)
     save(root/"boundary.tsv",groups["examples"])
     for B in (8,40,200,2048):

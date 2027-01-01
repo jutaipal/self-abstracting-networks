@@ -4,6 +4,10 @@
 
 [Protocol](PROTOCOL.md) · [General paths](OptimalWormhole.lean) · [Synthesis](Synthesis.lean) · [Timing and deployment](Deployment.lean) · [Necessity](Counterfactual.lean) · [Examples](Examples.lean) · [Price limit](PriceLimit.lean) · [Verification](results/verification.txt)
 
+## [When does deeper search pay?](DEEP.md)
+
+The [paid controller](DeepGate.lean) recovered all five missed continuations and retained all 161 strict wins against literals. The [cost of deciding](DeepEconomics.lean) exceeded the potential savings on the original three-row set. A separate set with more shared structure saved 16 bits across 192 jobs after charging all refusals. [Results by input](deep_results/paired.tsv)
+
 ## [Should the search start?](ENTRY.md)
 
 The paid decision pass builds a legal fallback from the observations. At half a bit per unit it improved all 105 previous wins, turned both ties into wins and recovered 54 of 55 losses. [Lean proves why one loss remains](EntryBarrier.lean) if inspection has a positive marginal cost. [Paired tests](entry_results/paired.tsv) distinguish the value of the fit from the cost of further search.

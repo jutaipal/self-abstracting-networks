@@ -36,3 +36,9 @@
 'Wormhole.Nested.Deep.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Wormhole.Nested.Deep.grid_margins' does not depend on any axioms
 'Wormhole.Nested.Deep.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Deep.monotone_probe' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Deep.first_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Deep.oracle_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Deep.balance' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Deep.break_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Deep.no_net_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
