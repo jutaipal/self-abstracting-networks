@@ -22,7 +22,7 @@ Checking CheckpointCount.lean
 Checking CheckpointGame.lean
 Checking ScheduleLive.lean
 Checking ScheduleGrid.lean
-Schedule results audited 31 dependencies ['Classical.choice', 'Quot.sound', 'propext']
+Schedule results audited 36 dependencies ['Classical.choice', 'Quot.sound', 'propext']
 All compiled runs identical
 Exhaustive integer schedules 65535 horizon and budget pairs 136
 examples 96 paired runs verified
@@ -45,3 +45,13 @@ B 200 price 4/1 raw/previous/new/matched/atomic/bestcheck 137.0 137.0 178.556 17
 B 2048 price 4/1 raw/previous/new/matched/atomic/bestcheck 137.0 137.0 178.556 178.556 137.0 137.0 bits match 1 {'new': 162}
 Focus split by atomic literal optimum [(('neither', 0), 59), (('new', 0), 48), (('still', 0), 26), (('still', 1), 29)]
 Mean planner, planning work overall, delay and matched delay 13.914 70.802 9 25.623
+Adaptive checkpoint games checked against all monotone paths 1296
+Failure subset, better/equal/worse vs literals after each sunk fee
+5 26 29 0
+6 26 29 0
+8 14 2 39
+9 4 0 51
+11 4 0 51
+Late oracle with full fee on new failures, unavoidable losses 2
+Literal minimax at half-bit price for either horizon, mean loss 109, raw strictly beaten by free atomic prefixes 133 prior strictly beats literals 105
+Mean atomic, best paid one-block after full setup, actual 89.213 99.123 111.12

@@ -1,4 +1,4 @@
-import ScheduleLive
+import ScheduleEconomic
 
 #print axioms Wormhole.Nested.Checkpoint.upper
 #print axioms Wormhole.Nested.Checkpoint.attained
@@ -31,3 +31,8 @@ import ScheduleLive
 #print axioms Wormhole.Nested.Checkpoint.deployment
 #print axioms Wormhole.Nested.Checkpoint.funded_plan
 #print axioms Wormhole.Nested.Checkpoint.safe
+#print axioms Wormhole.Nested.Checkpoint.Economic.lower_bound
+#print axioms Wormhole.Nested.Checkpoint.Economic.feasible
+#print axioms Wormhole.Nested.Checkpoint.Economic.achieved
+#print axioms Wormhole.Nested.Checkpoint.Economic.minimax
+#print axioms Wormhole.Nested.Checkpoint.Economic.merge_checks

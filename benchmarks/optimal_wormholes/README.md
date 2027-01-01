@@ -4,6 +4,10 @@
 
 [Protocol](PROTOCOL.md) · [General paths](OptimalWormhole.lean) · [Synthesis](Synthesis.lean) · [Timing and deployment](Deployment.lean) · [Necessity](Counterfactual.lean) · [Examples](Examples.lean) · [Price limit](PriceLimit.lean) · [Verification](results/verification.txt)
 
+## [Choosing block sizes and checkpoints](SCHEDULE.md)
+
+The [integer scheduler](Checkpoint.lean) minimises the worst delay in noticing a useful stopping point. With all planning costs charged, the half-bit test kept all 55 prior losses and introduced 48 more. The [economic theorem](ScheduleEconomic.lean) explains why unrestricted worst-case regret favours immediate output in this setting. [Per-input diagnosis](schedule_results/diagnosis.tsv) separates timing from setup costs.
+
 ## [When to stop on a single problem](SINGLE.md)
 
 The [one-problem controller](SingleController.lean) needs no prior search traces. It prices the work of learning a lower bound on this input, then balances the risk of stopping too soon against the risk of wasted probes. [Tests against exhaustive search](single_results/verification.txt) include failures on tight budgets.

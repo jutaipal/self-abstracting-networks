@@ -29,3 +29,8 @@
 'Wormhole.Nested.Checkpoint.deployment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Wormhole.Nested.Checkpoint.funded_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Wormhole.Nested.Checkpoint.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Checkpoint.Economic.lower_bound' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Checkpoint.Economic.feasible' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Checkpoint.Economic.achieved' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Checkpoint.Economic.minimax' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Checkpoint.Economic.merge_checks' does not depend on any axioms
