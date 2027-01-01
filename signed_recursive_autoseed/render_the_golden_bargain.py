@@ -965,7 +965,10 @@ def render_score_to_wav(
         word_groups = sc_speech.group_score_words(v_evs)
         prev_br = True
         for gi, grp in enumerate(word_groups):
-            vL, vR, t_w = sc_speech.synthesize_word_group(grp, bs, phrase_start=prev_br, seed=seed + gi * 23)
+            next_s = (word_groups[gi + 1][0].start_beat * bs) if (gi + 1 < len(word_groups)) else None
+            vL, vR, t_w = sc_speech.synthesize_word_group(
+                grp, bs, next_start_s=next_s, phrase_start=prev_br, seed=seed + gi * 23,
+            )
             buses["vocal"].add_stereo(vL, vR, t_w, gain=1.78)
             prev_br = bool(grp[-1].breath_after)
 

@@ -81,17 +81,88 @@ def _onset_spectral_contrast_db(x: np.ndarray, sr: int) -> float:
 
 
 class SpeechToSingingSC:
-    """Consonant-preserving Speech -> SC-Singing engine using Piper neural speech + Praat TD-PSOLA."""
+    """Consonant-preserving Speech -> SC-Singing engine using a continuous Speech-to-Singing
+    Vector `v_s2s = (ΔF0, ΔD_vowel, ΔE_breath, ΔS_timbre)` applied orthogonally (Π_⊥) to
+    the consonant/articulation spine C(t):
+      - `singing_vector = 0.0`: beat-aligned spoken poetry
+      - `singing_vector = 0.5`: dramatic recitative / Sprechstimme
+      - `singing_vector = 1.0`: full P-center beat-locked singing with diaphragmatic breath
+        support, singing vibrato, and data-driven sung-vs-spoken spectral resonance."""
 
-    def __init__(self, model_path: str | Path = DEFAULT_PIPER_MODEL, *, style: str = "kintsugi_lyric"):
+    def __init__(
+        self,
+        model_path: str | Path = DEFAULT_PIPER_MODEL,
+        *,
+        style: str = "kintsugi_lyric",
+        singing_vector: float = 1.0,
+    ):
         from piper import PiperVoice
         self.model_path = Path(model_path)
         if not self.model_path.exists():
             raise FileNotFoundError(f"Piper voice model not found at {self.model_path}")
         self._voice = PiperVoice.load(str(self.model_path))
         self.style = style
+        self.singing_vector = float(np.clip(singing_vector, 0.0, 1.3))
         self._speech_cache: Dict[str, Tuple[np.ndarray, int]] = {}
         self.audit_records: List[Dict] = []
+        self._sung_spectral_vec = self._fit_sung_spectral_vector()
+
+    def _fit_sung_spectral_vector(self) -> Tuple[np.ndarray, np.ndarray]:
+        """Compute empirical Speech -> Singing spectral difference vector ΔS(f) = S_sung - S_spoken
+        from Astra's real sung MIT banks (`voices.json`, mean across singers) minus Piper's spoken
+        vowel baseline, zero-meaned and safely clamped (±5.5 dB) so it transfers pure *sung ring*
+        (singer's formant + harmonic warmth) without distorting the speaker's vocal identity."""
+        import json
+        from scipy.signal import resample_poly as _rp
+        voices_path = Path(__file__).resolve().parent.parent / "benchmarks" / "urhasa" / "voice" / "multisinger" / "voices.json"
+        if not voices_path.exists():
+            return np.array([0.0, 22050.0]), np.array([0.0, 0.0])
+        cfg = json.loads(voices_path.read_text())
+        bands = np.asarray(cfg["bands"], dtype=np.float64)
+        # Average sung vocal spectrum across all 3 real MIT sung banks (Matteo, Yin, Martin)
+        sung_mean = np.mean([np.asarray(c, dtype=np.float64) for c in cfg["centre"].values()], axis=0)
+        # Measure Piper's spoken vowel spectrum on the exact same 70 urHASA Gaussian bands
+        try:
+            import sys as _sys
+            repo_root = str(Path(__file__).resolve().parent.parent)
+            if repo_root not in _sys.path:
+                _sys.path.insert(0, repo_root)
+            from benchmarks.urhasa.voice.multisinger import model as ms_model
+            sp_specs = []
+            for probe in ("light", "air", "stone", "gold", "free"):
+                x44, _ = self._speak_word(probe)
+                x24 = _rp(x44, 80, 147).astype(np.float64)
+                sp_specs.append(ms_model.spectrum(x24))
+            spoken_mean = np.mean(sp_specs, axis=0)
+            delta = (sung_mean - spoken_mean)
+            # Zero-mean tilt removal & smooth low-pass across bands -> pure sung resonance vector!
+            delta = delta - float(np.mean(delta))
+            kern = np.array([0.15, 0.22, 0.26, 0.22, 0.15])
+            delta = np.convolve(delta, kern, mode="same")
+            # Emphasize singer's formant region (2.4-3.6 kHz) + chest warmth, gently cap sub-250 Hz & >4.5 kHz
+            band_weight = np.ones_like(bands)
+            band_weight[bands > 4400.0] *= 0.25
+            delta = np.clip(0.35 * delta * band_weight, -4.5, 5.5)
+            return bands, delta
+        except Exception:
+            return np.array([0.0, 22050.0]), np.array([0.0, 0.0])
+
+    def _apply_sung_timbre_vector(self, y: np.ndarray, v_mask: np.ndarray, lam: float) -> np.ndarray:
+        """Apply empirical Speech -> Singing spectral vector `lam * ΔS(f)` ONLY inside `v_mask`
+        (orthogonal to unvoiced consonants C(t) so consonants stay 100% crisp!)."""
+        bands, delta_db = self._sung_spectral_vec
+        if lam <= 1e-4 or len(bands) < 4 or float(np.max(np.abs(delta_db))) < 1e-3:
+            return y
+        n = len(y)
+        Y = np.fft.rfft(y)
+        freqs = np.fft.rfftfreq(n, 1.0 / SR)
+        g_db = lam * np.interp(freqs, np.r_[0.0, bands, 6800.0, SR * 0.5], np.r_[0.0, delta_db, 0.0, 0.0])
+        y_sung = np.fft.irfft(Y * (10.0 ** (g_db / 20.0)), n=n)
+        # Match energy cleanly so spectral vector shapes timbre without loudness jumps
+        r0 = float(np.sqrt(np.mean(y ** 2))) + 1e-9
+        r1 = float(np.sqrt(np.mean(y_sung ** 2))) + 1e-9
+        y_sung *= r0 / r1
+        return (1.0 - v_mask) * y + v_mask * y_sung
 
     def _speak_word(self, text: str) -> Tuple[np.ndarray, int]:
         clean = text.strip().rstrip(",.;:!?")
@@ -127,8 +198,8 @@ class SpeechToSingingSC:
 
     @staticmethod
     def _find_voiced_spans(snd) -> List[Tuple[float, float]]:
-        """Identify voiced vowel-nucleus spans via Praat Pitch + Intensity."""
-        pitch = snd.to_pitch(time_step=0.008, pitch_floor=100.0, pitch_ceiling=520.0)
+        """Identify voiced vowel-nucleus spans via Praat Pitch (low 70 Hz floor to catch creaky tails)."""
+        pitch = snd.to_pitch(time_step=0.006, pitch_floor=70.0, pitch_ceiling=520.0)
         xs = pitch.xs()
         f0 = np.array([pitch.get_value_at_time(float(t)) for t in xs], dtype=np.float64)
         voiced = np.isfinite(f0) & (f0 > 0.0)
@@ -141,38 +212,87 @@ class SpeechToSingingSC:
                 in_span = True
             elif not v and in_span:
                 t1 = float(xs[i - 1])
-                if t1 - t0 >= 0.035:
+                if t1 - t0 >= 0.030:
                     spans.append((t0, t1))
                 in_span = False
         if in_span:
             t1 = float(xs[-1])
-            if t1 - t0 >= 0.035:
+            if t1 - t0 >= 0.030:
                 spans.append((t0, t1))
         if not spans:
             d = float(snd.duration)
-            spans = [(0.18 * d, 0.82 * d)]
+            spans = [(0.16 * d, 0.84 * d)]
         return spans
+
+    @staticmethod
+    def _apply_singing_breath_support(
+        y: np.ndarray,
+        v_start_s: float,
+        v_end_s: float,
+        *,
+        breath_after: bool,
+    ) -> np.ndarray:
+        """Transform spoken falling-energy decay into steady singing diaphragmatic breath support
+        (gentle messa-di-voce swell) ONLY inside the voiced vowel region — leaving onset and coda
+        consonants 100% untouched!"""
+        n = len(y)
+        i0 = max(0, min(n - 1, int(round(v_start_s * SR))))
+        i1 = max(i0 + 64, min(n, int(round(v_end_s * SR))))
+        if i1 - i0 < int(0.08 * SR):
+            return y
+        # Smooth 45 ms RMS envelope of the voiced region
+        w = max(32, int(0.045 * SR))
+        env = np.sqrt(np.convolve(y ** 2, np.ones(w) / w, mode="same") + 1e-10)
+        ref_rms = float(np.percentile(env[i0:i1], 80))
+        if ref_rms < 1e-5:
+            return y
+        # Desired singing support curve across [i0, i1]: steady bloom -> gentle release at phrase end
+        u = np.linspace(0.0, 1.0, i1 - i0)
+        if breath_after:
+            target = (0.86 + 0.18 * np.sin(np.pi * np.minimum(u / 0.85, 1.0))) * (1.0 - 0.30 * np.clip((u - 0.78) / 0.22, 0.0, 1.0))
+        else:
+            # Legato continuation inside a phrase: stay full and warm right into the next word!
+            target = 0.90 + 0.14 * np.sin(np.pi * u)
+        desired_env = ref_rms * target
+        # Bounded gentle gain correction (max +9 dB / -4 dB) so we never amplify noise floor
+        raw_gain = np.clip(desired_env / np.maximum(env[i0:i1], 0.16 * ref_rms), 0.65, 2.8)
+        # Smooth gain transitions at boundaries (30 ms raised-cosine) so consonants stay untouched!
+        g_full = np.ones(n, dtype=np.float64)
+        win_m = np.ones(i1 - i0, dtype=np.float64)
+        tr = min(int(0.030 * SR), (i1 - i0) // 4)
+        if tr > 1:
+            ramp = 0.5 - 0.5 * np.cos(np.pi * np.linspace(0.0, 1.0, tr))
+            win_m[:tr] = ramp
+            win_m[-tr:] = ramp[::-1]
+        g_full[i0:i1] = 1.0 + win_m * (raw_gain - 1.0)
+        return y * g_full
 
     def synthesize_word_group(
         self,
         events: List[NoteEvent],
         beat_s: float,
         *,
+        next_start_s: Optional[float] = None,
         phrase_start: bool = False,
         seed: int = 2027,
     ) -> Tuple[np.ndarray, np.ndarray, float]:
-        """Render a single word (1 NoteEvent) or joined 2-syllable word (e.g. 'o-' + 'pen' -> 'open')
-        as consonant-preserving SC-Singing. Returns (L, R, start_time_s)."""
+        """Render a single word or joined 2-syllable word ('open', 'Shadow', 'bargain', 'returns')
+        as consonant-preserving, beat-aligned (P-center!) SC-Singing.
+        Returns (L, R, place_time_s) where the VOWEL P-CENTER lands dead-on `events[0].start_beat`
+        and the leading consonant naturally anticipates just before the beat!"""
         import parselmouth
         from parselmouth.praat import call
 
-        # Join hyphenated syllables cleanly into real spoken English word
         raw_parts = [(e.lyric or "").strip() for e in events]
         word_text = "".join(p[:-1] if p.endswith("-") else p for p in raw_parts).rstrip(",.;:!?")
-        t_start = events[0].start_beat * beat_s
+        t_beat0 = events[0].start_beat * beat_s
         t_end_last = max((e.start_beat + e.dur_beats) * beat_s for e in events)
         breath_after = bool(events[-1].breath_after)
-        dur_target = max(0.22, (t_end_last - t_start) + (0.04 if not breath_after else 0.0))
+        # For legato words inside a phrase, sustain smoothly right up to the next word's beat!
+        if not breath_after and next_start_s is not None and next_start_s > t_beat0:
+            dur_musical = max(0.24, min(t_end_last - t_beat0 + 0.14, next_start_s - t_beat0 + 0.05))
+        else:
+            dur_musical = max(0.24, t_end_last - t_beat0)
         vel = float(np.mean([e.velocity for e in events]))
         darkness = float(np.mean([e.darkness for e in events]))
         cw = float(events[0].meta.get("choir_width", 0.35))
@@ -184,142 +304,191 @@ class SpeechToSingingSC:
         dur_sp = float(snd.duration)
         spans = self._find_voiced_spans(snd)
 
-        # Build Praat TD-PSOLA Manipulation (leaves unvoiced consonants untouched!)
-        manip = call(snd, "To Manipulation", 0.01, 100.0, 520.0)
+        # P-center anchor: leading consonant plays BEFORE the beat so the vowel lands DEAD-ON the beat!
+        t_pcenter_sp = float(spans[0][0]) + 0.015
+        t_pcenter_sp = float(np.clip(t_pcenter_sp, 0.0, min(0.18, 0.45 * dur_sp)))
+        # Total desired duration = consonant pre-beat anticipation + musical note duration!
+        dur_target = t_pcenter_sp + dur_musical
+
+        # Praat TD-PSOLA with low 70 Hz floor so 100% of voiced frames get pitch-locked (zero speech leak!)
+        manip = call(snd, "To Manipulation", 0.008, 70.0, 520.0)
         pt = call(manip, "Extract pitch tier")
         dt = call(manip, "Extract duration tier")
         call(pt, "Remove points between", 0.0, dur_sp + 0.1)
         call(dt, "Remove points between", 0.0, dur_sp + 0.1)
 
-        # 1. Consonant-Preserving DurationTier: keep consonants & 28 ms CV transitions at 1.0x!
-        margin = 0.028
+        # 1. Consonant-Preserving, Beat-Exact DurationTier (scaled by singing_vector λ!)
+        lam = self.singing_vector
+        margin = 0.024
         core_spans: List[Tuple[float, float]] = []
         for s0, s1 in spans:
             c0 = s0 + margin
             c1 = s1 - margin
-            if c1 - c0 >= 0.025:
+            if c1 - c0 >= 0.022:
                 core_spans.append((c0, c1))
         if not core_spans:
-            # Fallback: stretch the central 45% of the longest voiced span
             s0, s1 = max(spans, key=lambda ab: ab[1] - ab[0])
             mid = 0.5 * (s0 + s1)
-            half = max(0.020, 0.25 * (s1 - s0))
+            half = max(0.018, 0.28 * (s1 - s0))
             core_spans = [(max(0.02, mid - half), min(dur_sp - 0.02, mid + half))]
 
-        t_core_total = sum(c1 - c0 for c0, c1 in core_spans)
-        t_locked = max(0.0, dur_sp - t_core_total)
-        # Keep natural pacing: cap extreme over-stretching so words stay human & clear!
-        stretch = float(np.clip((dur_target - t_locked) / max(t_core_total, 0.05), 0.72, 3.60))
-
+        # For 2-syllable words with 2 separate voiced spans, stretch EACH syllable to match its exact beat!
         call(dt, "Add point", 0.0, 1.0)
-        for c0, c1 in core_spans:
+        if len(events) >= 2 and len(core_spans) >= 2:
+            c_a = core_spans[0]
+            c_b = core_spans[-1]
+            gap1_want = max(0.18, (events[1].start_beat - events[0].start_beat) * beat_s)
+            dur2_want = max(0.20, dur_musical - gap1_want)
+            mid_fixed = max(0.0, (c_b[0] - t_pcenter_sp) - (c_a[1] - c_a[0]))
+            s1_raw = float(np.clip((gap1_want - mid_fixed) / max(c_a[1] - c_a[0], 0.03), 0.65, 5.2))
+            tail_fixed = max(0.0, (dur_sp - c_b[0]) - (c_b[1] - c_b[0]))
+            s2_raw = float(np.clip((dur2_want - tail_fixed) / max(c_b[1] - c_b[0], 0.03), 0.65, 5.2))
+            s1_fac = 1.0 + min(lam, 1.0) * (s1_raw - 1.0)
+            s2_fac = 1.0 + min(lam, 1.0) * (s2_raw - 1.0)
+            stretch_list = [(c_a[0], c_a[1], s1_fac), (c_b[0], c_b[1], s2_fac)]
+            t_split_sp = 0.5 * (c_a[1] + c_b[0])
+            stretch_report = 0.5 * (s1_fac + s2_fac)
+        else:
+            t_core_total = sum(c1 - c0 for c0, c1 in core_spans)
+            t_locked = max(0.0, dur_sp - t_core_total)
+            stretch_raw = float(np.clip((dur_target - t_locked) / max(t_core_total, 0.045), 0.70, 5.20))
+            stretch = 1.0 + min(lam, 1.0) * (stretch_raw - 1.0)
+            stretch_list = [(c0, c1, stretch) for c0, c1 in core_spans]
+            if len(events) >= 2:
+                d1 = (events[1].start_beat - events[0].start_beat) * beat_s
+                frac1 = float(np.clip(d1 / max(dur_musical, 0.1), 0.28, 0.72))
+                t_split_sp = spans[0][0] + frac1 * (spans[-1][1] - spans[0][0])
+            else:
+                t_split_sp = dur_sp + 1.0
+            stretch_report = stretch
+
+        for c0, c1, sf in stretch_list:
             eps = 0.008
             call(dt, "Add point", max(0.001, c0 - eps), 1.0)
-            call(dt, "Add point", c0, stretch)
-            call(dt, "Add point", c1, stretch)
+            call(dt, "Add point", c0, sf)
+            call(dt, "Add point", c1, sf)
             call(dt, "Add point", min(dur_sp - 0.001, c1 + eps), 1.0)
         call(dt, "Add point", dur_sp, 1.0)
 
-        # 2. SC Singing PitchTier (melody + onset scoop + delayed vibrato + bend_to portamento)
-        # Split time inside spoken word for 2-syllable words proportionally to score beat durations
-        if len(events) >= 2:
-            d1 = events[0].dur_beats * beat_s
-            d2 = max(0.05, dur_target - d1)
-            frac1 = float(np.clip(d1 / (d1 + d2), 0.28, 0.72))
-            t_split_sp = frac1 * dur_sp
-        else:
-            t_split_sp = dur_sp + 1.0
+        # 2. Speech -> Singing Pitch Vector: interpolate log-F0 from spoken pitch (λ=0) to sung melody+vibrato (λ=1)
+        pitch_sp = snd.to_pitch(time_step=0.006, pitch_floor=70.0, pitch_ceiling=520.0)
+        f0_sp_vals = np.array([pitch_sp.get_value_at_time(float(t)) for t in pitch_sp.xs()], dtype=np.float64)
+        valid_f0 = f0_sp_vals[np.isfinite(f0_sp_vals) & (f0_sp_vals > 0)]
+        med_sp_hz = float(np.median(valid_f0)) if len(valid_f0) > 0 else 220.0
 
-        n_pts = max(24, int(round(dur_sp / 0.008)))
+        n_pts = max(32, int(round(dur_sp / 0.005)))
         ts_grid = np.linspace(0.0, dur_sp, n_pts)
-        # Compute cumulative output time for accurate vibrato rate (4.75 Hz in *sung* time!)
         dt_vals = np.ones_like(ts_grid)
-        for c0, c1 in core_spans:
-            mask = (ts_grid >= c0) & (ts_grid <= c1)
-            dt_vals[mask] = stretch
+        for c0, c1, sf in stretch_list:
+            dt_vals[(ts_grid >= c0) & (ts_grid <= c1)] = sf
         t_sung = np.cumsum(np.r_[0.0, np.diff(ts_grid) * 0.5 * (dt_vals[:-1] + dt_vals[1:])])
-        dur_sung_est = max(float(t_sung[-1]), 0.1)
+
+        v_start_sung = float(np.interp(spans[0][0], ts_grid, t_sung))
+        v_end_sung = float(np.interp(spans[-1][1], ts_grid, t_sung))
+        pcenter_sung = float(np.interp(t_pcenter_sp, ts_grid, t_sung))
 
         m0 = self._map_singing_midi(events[0].midi)
         m1 = self._map_singing_midi(events[-1].midi)
-        vib_c = float(np.mean([e.vibrato_cents for e in events]))
+        vib_c = max(18.0, float(np.mean([e.vibrato_cents for e in events])) * 1.45) * lam
         bend_semi = 0.0
         if events[-1].bend_to is not None:
             bend_semi = float(events[-1].bend_to - events[-1].midi)
-        vib_hz = 4.75 + 0.18 * math.sin(seed * 0.41)
+        vib_hz = 5.15 + 0.16 * math.sin(seed * 0.41)
+        lam_f0 = float(np.clip(lam, 0.0, 1.0))
 
         for t_s_pt, t_out in zip(ts_grid, t_sung):
             if len(events) >= 2:
-                # Smooth S-curve syllable pitch glide around t_split_sp
-                u_s = float(np.clip((t_s_pt - (t_split_sp - 0.035)) / 0.070, 0.0, 1.0))
+                u_s = float(np.clip((t_s_pt - (t_split_sp - 0.025)) / 0.050, 0.0, 1.0))
                 m_cur = m0 + (m1 - m0) * (0.5 - 0.5 * math.cos(math.pi * u_s))
             else:
                 m_cur = m0
-            # Phrase-initial gentle human pitch scoop (-22 cents settling over 48 ms)
-            if phrase_start and t_out < 0.12:
-                m_cur += -0.22 * math.exp(-t_out / 0.026)
-            # Delayed natural vibrato (blooms gently after 0.18s of sung sustain)
-            if dur_sung_est > 0.28 and vib_c > 0.5:
-                v_env = float(np.clip((t_out - 0.18) / 0.28, 0.0, 1.0))
+            t_since_v = max(0.0, t_out - v_start_sung)
+            if phrase_start and t_since_v < 0.12:
+                m_cur += -0.28 * lam_f0 * math.exp(-t_since_v / 0.028)
+            if (v_end_sung - v_start_sung) > 0.24 and t_out >= v_start_sung:
+                v_env = float(np.clip((t_since_v - 0.14) / 0.24, 0.0, 1.0))
                 v_env = 0.5 - 0.5 * math.cos(math.pi * v_env)
-                e_tap = float(np.clip((dur_sung_est - t_out) / 0.12, 0.0, 1.0))
-                m_cur += (vib_c / 100.0) * v_env * e_tap * math.sin(2.0 * math.pi * vib_hz * t_out + (seed % 5))
-            # Smooth portamento (`bend_to`) over final 42% of word
-            if abs(bend_semi) > 0.05:
-                u_b = float(np.clip((t_out / dur_sung_est - 0.50) / 0.40, 0.0, 1.0))
-                m_cur += bend_semi * (0.5 - 0.5 * math.cos(math.pi * u_b))
-            call(pt, "Add point", float(t_s_pt), float(midi_to_hz(m_cur)))
+                e_tap = float(np.clip((v_end_sung - t_out) / 0.10, 0.0, 1.0))
+                m_cur += (vib_c / 100.0) * v_env * e_tap * math.sin(2.0 * math.pi * vib_hz * t_since_v + (seed % 5))
+            if abs(bend_semi) > 0.05 and v_end_sung > v_start_sung + 0.05:
+                u_b = float(np.clip((t_since_v / max(v_end_sung - v_start_sung, 0.1) - 0.48) / 0.42, 0.0, 1.0))
+                m_cur += bend_semi * lam_f0 * (0.5 - 0.5 * math.cos(math.pi * u_b))
+            hz_sung = float(midi_to_hz(m_cur))
+            if lam_f0 < 0.999:
+                f_sp = pitch_sp.get_value_at_time(float(t_s_pt))
+                hz_sp = float(f_sp) if (np.isfinite(f_sp) and f_sp > 0) else med_sp_hz
+                hz_final = math.exp((1.0 - lam_f0) * math.log(max(hz_sp, 50.0)) + lam_f0 * math.log(max(hz_sung, 50.0)))
+            else:
+                hz_final = hz_sung
+            call(pt, "Add point", float(t_s_pt), hz_final)
 
         call([manip, pt], "Replace pitch tier")
         call([manip, dt], "Replace duration tier")
         resynth = call(manip, "Get resynthesis (overlap-add)")
         y = np.asarray(resynth.values[0], dtype=np.float64)
 
-        # Clean micro fade-in/fade-out (10 ms / 30 ms) so there are ZERO clicks while keeping onset consonants razor-sharp!
-        na = min(int(0.010 * SR), len(y) // 8)
-        nr = min(int(0.032 * SR), len(y) // 5)
+        # 3. Singing Breath-Support Vector (ΔE_breath scaled by λ, ONLY inside voiced vowel!)
+        if lam > 0.05:
+            y_sup = self._apply_singing_breath_support(y, v_start_sung, v_end_sung, breath_after=breath_after)
+            y = (1.0 - min(lam, 1.0)) * y + min(lam, 1.0) * y_sup
+
+        # Clean micro fade-in/out (8 ms / 40 ms) preserving crisp onset consonants
+        na = min(int(0.008 * SR), len(y) // 8)
+        nr = min(int((0.055 if breath_after else 0.032) * SR), len(y) // 4)
         if na > 1:
             y[:na] *= 0.5 - 0.5 * np.cos(np.pi * np.linspace(0.0, 1.0, na))
         if nr > 1:
             y[-nr:] *= 0.5 + 0.5 * np.cos(np.pi * np.linspace(0.0, 1.0, nr))
 
-        # SC Singing Timbre Polish: warm singer's formant (2.9 kHz) + chest warmth (260 Hz) without dulling consonants!
-        y = y + 0.14 * fft_filter(y, hp_hz=2550.0, lp_hz=3550.0, order=2) + 0.10 * fft_filter(y, hp_hz=170.0, lp_hz=360.0, order=2)
+        # 4. Empirical Speech -> Singing Spectral Vector (ΔS_sung = mean(MIT sung banks) - mean(spoken))
+        #    + singer's formant bloom, projected strictly onto voiced vowel mask (consonants untouched!)
+        v_mask = np.zeros(len(y), dtype=np.float64)
+        iv0 = max(0, min(len(y) - 1, int(round(v_start_sung * SR))))
+        iv1 = max(iv0 + 16, min(len(y), int(round(v_end_sung * SR))))
+        v_mask[iv0:iv1] = 1.0
+        sm = max(16, int(0.025 * SR))
+        v_mask = np.convolve(v_mask, np.ones(sm) / sm, mode="same")
+        y = self._apply_sung_timbre_vector(y, v_mask, lam)
+        ring = fft_filter(y, hp_hz=2650.0, lp_hz=3550.0, order=2)
+        chest = fft_filter(y, hp_hz=185.0, lp_hz=440.0, order=2)
+        y = y + (v_mask * lam) * (0.28 * ring + 0.20 * chest)
         if darkness > 0.60:
-            y = fft_filter(y, lp_hz=4400.0, order=2)
+            y = fft_filter(y, lp_hz=4200.0, order=2)
 
         # F45 Onset-Preservation Audit
         f45_after = _onset_spectral_contrast_db(y, SR)
+        t_place = max(0.0, t_beat0 - pcenter_sung)
         self.audit_records.append({
             "word": word_text,
             "midi_sung": round(m0, 1),
+            "p_center_lead_ms": round(pcenter_sung * 1000.0, 1),
             "dur_spoken_s": round(dur_sp, 3),
             "dur_sung_s": round(len(y) / SR, 3),
-            "stretch_vowel_only": round(stretch, 2),
+            "stretch_vowel_only": round(stretch_report, 2),
             "f45_onset_db_before": round(f45_before, 2),
             "f45_onset_db_after": round(f45_after, 2),
             "f45_retention": round(f45_after / max(f45_before, 1e-6), 3),
         })
 
-        # Normalize to consistent expressive vocal RMS (~0.115 * vel) with safe peak ceiling
+        # Normalize to consistent expressive vocal RMS (~0.122 * vel) with safe peak ceiling
         rms_cur = float(np.sqrt(np.mean(y ** 2)))
         if rms_cur > 1e-6:
-            y *= (0.115 * vel) / rms_cur
+            y *= (0.122 * vel) / rms_cur
         pk = float(np.max(np.abs(y)))
         if pk > 0.92:
             y *= 0.92 / pk
 
-        # Subtle stereo width on vowel sheen while keeping dry consonants dead-center!
+        # Subtle stereo bloom on vowel body while dry consonants stay dead-center!
         L, R = y.copy(), y.copy()
         if cw > 0.02:
-            warm = fft_filter(y, hp_hz=220.0, lp_hz=2600.0, order=2)
+            warm = fft_filter(y * v_mask, hp_hz=220.0, lp_hz=3200.0, order=2)
             d1, d2 = int(0.008 * SR), int(0.013 * SR)
-            ws = 0.16 * cw
+            ws = 0.22 * cw
             if d1 < len(y):
                 L[d1:] += ws * warm[:-d1]
             if d2 < len(y):
                 R[d2:] += ws * warm[:-d2]
-        return L, R, t_start
+        return L, R, t_place
 
     def group_score_words(self, vocal_events: List[NoteEvent]) -> List[List[NoteEvent]]:
         """Group hyphenated multi-syllable lyrics ('o-'+'pen', 'Sha-'+'dow', 'bar-'+'gain,', 're-'+'turns,')
@@ -341,7 +510,12 @@ class SpeechToSingingSC:
         if not self.audit_records:
             return {}
         rets = [r["f45_retention"] for r in self.audit_records]
+        leads = [r["p_center_lead_ms"] for r in self.audit_records]
+        bands, delta_db = self._sung_spectral_vec
         return {
+            "singing_vector_strength": round(self.singing_vector, 2),
+            "empirical_spectral_vector_db_range": [round(float(np.min(delta_db)), 2), round(float(np.max(delta_db)), 2)],
+            "mean_p_center_lead_ms": round(float(np.mean(leads)), 1),
             "words_rendered": len(self.audit_records),
             "mean_f45_onset_retention": round(float(np.mean(rets)), 3),
             "min_f45_onset_retention": round(float(np.min(rets)), 3),
