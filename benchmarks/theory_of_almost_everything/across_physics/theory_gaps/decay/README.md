@@ -2,6 +2,8 @@
 
 1 January 2027 · [Plan](PLAN.md) · [Frozen H-ASA proposals](https://github.com/jutaipal/self-abstracting-networks/commit/644ab4824651bc9a0bbbf17e4fa5fc8e8c3413d9) · [Before-test audit](AUDIT.md) · [Scores](scores.json) · [Prompts](https://github.com/jutaipal/self-abstracting-networks/blob/prompts/prompts/2027-01-01-radiation-covariates.md)
 
+**[Real detector moves and laboratory crossovers](crossover/README.md)** — three radon detector moves left the attribution unresolved. One site prediction transferred to a replacement counter. The original C-14 question remains open.
+
 **[Forecast calibration and source–detector attribution](FORECAST.md)** — the revised forecast gate recovered 16/16 original positives, selected 0/512 fresh nulls, and abstained on the real fixed assignments. Includes the raw-channel rerun and a Lean 4 proof.
 
 **[Six sources and a synchronized room logger](LAB.md)** — a later-year check found that temperature improved C-14 forecasts. The paired C-14 and Ra-226 residual did not pass the follow-up threshold.

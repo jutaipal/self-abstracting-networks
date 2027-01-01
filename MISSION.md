@@ -137,3 +137,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Forecast gate and crossed radiation assignments · 1 January 2027
 
 [Raw reader, gate controls and identifiability](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/decay/FORECAST.md) on `rsgl-replicated-graph-injection`. The conditional-mean policy detected 16/16 original positives and 126/128 fresh strong positives with zero new selections in 512 nulls. Weak effects often escaped. Fixed real pairings give equal source and detector predictions. Crossed synthetic assignments resolve strong differential responses under additive assumptions. Test calibrated, compatible instruments and unseen assignments before physical attribution.
+
+## Real detector moves · 1 January 2027
+
+[Temperature transfer on rsgl-replicated-graph-injection](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/decay/crossover/README.md). The BYU laboratory wheels crossed specimens but the reported heating summaries admit either attribution. In IRON, H-ASA left all three eligible site–counter transfers unresolved. A site prediction succeeded on one of three further replacements. Real schedules gave limited sensitivity even to planted effects. Keep the C-14 question open until individual count logs span temperatures under crossed assignments.
