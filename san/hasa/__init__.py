@@ -183,6 +183,7 @@ from .red_plenty import (
     kraft_shadow_price_accept,
     nested_macro_invariant_augment,
 )
+from .perceptual import DetailPacket, PerceptualResult, backtrack_perceptual
 from .reversible_abstractor import (
     ContextAbstractionState,
     KantorovichNovozhilovAbstractor,
@@ -381,6 +382,9 @@ __all__ = [
     "RedPlentyPriorMixerWorker",
     "RentalSlotDecision",
     "ResidualArtifactReport",
+    "DetailPacket",
+    "PerceptualResult",
+    "backtrack_perceptual",
     "ReversibleAbstractorReport",
     "ScopedAbstractionCeilingResult",
     "SelfAbstractingDirector",
