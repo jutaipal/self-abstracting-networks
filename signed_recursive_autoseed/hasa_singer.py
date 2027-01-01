@@ -24,10 +24,15 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
-import soundfile as sf
-import torch
-import torch.nn as nn
-import torch.nn.functional as F
+try:
+    import torch
+except ModuleNotFoundError as exc:
+    if exc.name != "torch":
+        raise
+    torch = None
+if torch is not None:
+    import torch.nn as nn
+    import torch.nn.functional as F
 from scipy.signal import lfilter, resample_poly
 
 SR = 44100
@@ -79,6 +84,7 @@ def self_extract_cepstral_vocal_atlas(
     if atlas_path.exists() and not force_extract:
         return json.loads(atlas_path.read_text(encoding="utf-8"))
 
+    import soundfile as sf
     sung_files = sorted(corpus_dir.glob("sung_*.wav"))
     if not sung_files:
         raise RuntimeError(f"No `sung_*.wav` files found in {corpus_dir}")
@@ -241,7 +247,7 @@ def _causal_bp_ba(fc_hz: float, bw_hz: float) -> Tuple[np.ndarray, np.ndarray]:
 # ==============================================================================
 # 2. TIME-VARYING LOG-SPECTRAL H-ASA NEURAL RESIDUAL (REAL VOICE TRAINED!)
 # ==============================================================================
-class HASALogSpectralResidualNet(nn.Module):
+class HASALogSpectralResidualNet(nn.Module if torch is not None else object):
     """Compact 1D Dilated-Conv PyTorch Neural Residual predicting smooth time-varying
     orthogonal log-spectral refinements across 48 bands (`±0.45` neper = `±3.9 dB`)."""
 
@@ -275,6 +281,7 @@ def _train_or_load_residual_v4(
         model.eval()
         return model, ckpt["stats"]
 
+    import soundfile as sf
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     P_mat = np.stack([np.array(v, dtype=np.float64) for v in atlas["vowel_log_env_48"].values()], axis=0)
@@ -394,11 +401,24 @@ class HASASingingEngine:
     """Continuous-Phase HNM (Harmonic + Noise) Singer driven by Self-Extracted Real-Human
     Cepstral Vocal-Tract Envelopes + Time-Varying PyTorch Orthogonal Log-Spectral Residual."""
 
-    def __init__(self, *, force_retrain: bool = False, seed: int = 2027):
+    def __init__(self, *, force_retrain: bool = False, seed: int = 2027,
+                 learned_voice=None, numpy_inference: bool = False):
+        self.learned_voice = learned_voice
+        self.numpy_inference = numpy_inference or torch is None
+        if force_retrain and self.numpy_inference:
+            raise RuntimeError("Retraining requires PyTorch and torch inference")
         self.atlas = self_extract_cepstral_vocal_atlas(force_extract=force_retrain)
-        self.residual_net, self.train_stats = _train_or_load_residual_v4(
-            self.atlas, force_retrain=force_retrain, seed=seed
-        )
+        if self.numpy_inference:
+            if __package__:
+                from .reversible_voice.numpy_v4 import load
+            else:
+                from reversible_voice.numpy_v4 import load
+            self.residual_net = load(DEFAULT_WEIGHTS_PATH)
+            self.train_stats = {"inference": "numpy-v4-pinned"}
+        else:
+            self.residual_net, self.train_stats = _train_or_load_residual_v4(
+                self.atlas, force_retrain=force_retrain, seed=seed
+            )
         self.vowel_env = {k: np.array(v, dtype=np.float64) for k, v in self.atlas["vowel_log_env_48"].items()}
 
     def _get_env(self, vkey: str) -> np.ndarray:
@@ -473,6 +493,11 @@ class HASASingingEngine:
                 ud = ud * ud * (3.0 - 2.0 * ud)
                 S_crys_grid[:, ti] = env_a * (1.0 - ud) + env_b * ud
 
+        if self.learned_voice is not None:
+            S_crys_grid = self.learned_voice.apply(
+                S_crys_grid, t_ctrl, onsets, nuc, nuc_end,
+                np.asarray(self.atlas["global_mean_env_48"], dtype=float))
+
         # 3. PREDICT TIME-VARYING ORTHOGONAL PYTORCH H-ASA LOG-SPECTRAL RESIDUAL!
         x_in = np.zeros((1, N_SPEC_BINS + 3, T_ctrl), dtype=np.float32)
         for ti in range(T_ctrl):
@@ -482,8 +507,11 @@ class HASASingingEngine:
             x_in[0, N_SPEC_BINS + 1, ti] = float(ti / (T_ctrl - 1))
             x_in[0, N_SPEC_BINS + 2, ti] = float(math.sin(math.pi * ti / (T_ctrl - 1)))
 
-        with torch.no_grad():
-            dS_raw = self.residual_net(torch.from_numpy(x_in))[0].numpy().astype(np.float64)  # (48, T_ctrl)
+        if self.numpy_inference:
+            dS_raw = self.residual_net(x_in)[0].astype(np.float64)
+        else:
+            with torch.no_grad():
+                dS_raw = self.residual_net(torch.from_numpy(x_in))[0].numpy().astype(np.float64)
 
         dS_orth_grid = np.zeros_like(dS_raw)
         orth_vals, delta_dbs = [], []
