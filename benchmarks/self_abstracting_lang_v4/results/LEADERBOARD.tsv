@@ -1,0 +1,8 @@
+benchmark	arm	primary_metric	secondary_metric	null_fd	wall_ms
+Frontiers1_3_WeightedCoupledGlobal	LangV3_Local_Unweighted	solve=0.2	nrmse=0.6846	0.0	38.97
+Frontiers1_3_WeightedCoupledGlobal	LangV4_Full	solve=1.0	nrmse=0.0291	0.0	121.9
+Frontier2_LifelongAnytimeKraft	LifelongOnlineLangV4	solve=0.85	rd5=0.958	0.0	-
+Frontier4_ESOL_ScaffoldSplit	BagOfAtoms_Linear	RMSE=1.103	R2=0.7002	0.0	1.0
+Frontier4_ESOL_ScaffoldSplit	Pure_MPNN_GNN_Matched	RMSE=1.027	R2=0.7332	0.0	697.5
+Frontier4_ESOL_ScaffoldSplit	LangV4_Crystal_Only	RMSE=1.011	R2=0.7503	0.0	58.5
+Frontier4_ESOL_ScaffoldSplit	LangV4_Crystal_Plus_MDL_Fluid	RMSE=0.9335	R2=0.7869	0.0	704.3
