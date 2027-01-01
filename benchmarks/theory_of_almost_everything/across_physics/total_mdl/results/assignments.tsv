@@ -1,0 +1,1463 @@
+label	task	n	route	id	program	params	coef	residual	tree	gain
+hasa_all_0.03_0_0_0	H	97	formula	0		0	0	37	0	0
+hasa_all_0.03_0_0_0	Li	104	formula	0		0	0	57	0	0
+hasa_all_0.03_0_0_0	Na	136	formula	0		0	0	81	0	0
+hasa_all_0.03_0_0_0	K	116	formula	0		0	0	90	1	0
+hasa_all_0.03_0_0_0	Be	162	formula	3	bias T1(x0) T2(x0) T3(x0) T3(x1) T1(x3) T2(x3) T3(x3) T4(x3) T5(x3) T6(x3) x3*x0 x3*x2 delta(l=0,n^-3) delta(l=2,n^-4)	15	30	1	0	69
+hasa_all_0.03_0_0_0	Rb	202	graph	0		0	0	79	1	0
+hasa_all_0.03_0_0_0	Cs	216	formula	8	bias T1(x0) T3(x0) T2(x3) T4(x3) x3*x1 delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	9	18	83	1	36
+hasa_all_0.03_0_0_0	Mg	256	formula	0		0	0	129	0	0
+hasa_all_0.03_0_0_0	Ca	59	formula	0		0	0	60	0	0
+hasa_all_0.03_0_0_0	Sr	131	formula	1	bias	1	2	99	1	1
+hasa_all_0.03_0_0_0	Ba	112	formula	0		0	0	101	1	0
+hasa_all_0.03_0_0_0	Bennett5	154	formula	2	bias T1(x0) T2(x0)	3	12	1	0	46
+hasa_all_0.03_0_0_0	Chwirut1	214	formula	4	bias T1(x0) T2(x0) T3(x0) T4(x0)	5	10	119	0	12
+hasa_all_0.03_0_0_0	Nelson	128	formula	0		0	0	104	1	0
+hasa_all_0.03_0_0_0	Misra1a	14	formula	2	bias T1(x0) T2(x0)	3	6	1	0	8
+hasa_all_0.03_0_0_0	Roszman1	25	formula	0		0	0	26	0	0
+hasa_all_0.03_0_0_0	Thurber	37	formula	0		0	0	35	0	0
+hasa_all_0.03_0_0_0	Hahn1	236	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0	11	22	40	0	32
+hasa_all_0.03_0_0_0	Kirby2	151	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0	11	22	1	0	17
+hasa_all_0.03_0_0_0	Eckerle4	35	formula	0		0	0	36	0	0
+hasa_all_0.03_0_0_0	SPARC	3391	formula	1	bias	1	4	1265	1	8
+hasa_all_0.03_0_0_0	Pantheon	1473	formula	9	bias T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 log(1+z)	11	22	496	0	180
+hasa_all_0.03_0_0_0	AME	2548	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	25	50	523	1	507
+hasa_all_0.03_0_0_0	Planck	83	formula	0		0	0	59	1	0
+hasa_all_0.03_0_0_0	CMS	648	formula	0		0	0	365	0	0
+hasa_all_0.03_0_0_0	CO2	563	formula	7	bias T1(x0) T2(x0) T3(x0) cos1 sin1 cos2 sin2	8	16	145	0	94
+hasa_all_0.03_0_0_0	Sunspots	289	formula	0		0	0	234	1	0
+hasa_all_0.03_0_0_0	Li_III	68	formula	0		0	0	37	0	0
+hasa_all_0.03_0_0_0	Be_IV	12	formula	0		0	0	25	0	0
+hasa_all_0.03_0_0_0	B_III	131	formula	0		0	0	89	0	0
+hasa_all_0.03_0_0_0	C_IV	14	graph	0		0	0	15	0	0
+hasa_all_0.03_0_0_0	N_V	20	graph	0		0	0	21	0	0
+hasa_all_0.03_0_0_0	Ne_VIII	99	formula	1	bias	1	4	70	0	1
+hasa_all_0.03_0_0_0	Al_III	141	formula	0		0	0	108	0	0
+hasa_all_0.03_0_0_0	Si_IV	75	formula	0		0	0	71	0	0
+hasa_all_0.03_0_0_0	P_V	25	formula	0		0	0	26	0	0
+hasa_all_0.03_0_0_0	S_VI	130	formula	0		0	0	94	0	0
+hasa_all_0.03_0_0_0	Sc_III	114	formula	0		0	0	88	1	0
+hasa_all_0.03_0_0_0	Ti_IV	63	formula	0		0	0	62	0	0
+hasa_all_0.03_0_0_0	V_V	115	formula	0		0	0	80	0	0
+hasa_all_0.03_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa_all_0.03_0_0_0	ProperMotion	50	graph	0		0	0	51	1	0
+hasa_all_0.1_0_0_0	H	97	formula	0		0	0	29	0	0
+hasa_all_0.1_0_0_0	Li	104	formula	0		0	0	44	1	0
+hasa_all_0.1_0_0_0	Na	136	formula	0		0	0	66	1	0
+hasa_all_0.1_0_0_0	K	116	formula	0		0	0	67	1	0
+hasa_all_0.1_0_0_0	Be	162	formula	3	bias T1(x0) T2(x0) T3(x0) T3(x1) T1(x3) T2(x3) T3(x3) T4(x3) T5(x3) x3*x0 x3*x2 delta(l=0,n^-3)	13	26	1	0	49
+hasa_all_0.1_0_0_0	Rb	202	graph	0		0	0	62	1	0
+hasa_all_0.1_0_0_0	Cs	216	formula	10	bias T1(x0) T3(x0) T2(x3) T4(x3) x3*x1 T2(x4) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	10	20	42	0	34
+hasa_all_0.1_0_0_0	Mg	256	formula	0		0	0	94	0	0
+hasa_all_0.1_0_0_0	Ca	59	formula	0		0	0	51	1	0
+hasa_all_0.1_0_0_0	Sr	131	formula	11	bias T2(x0) T1(x3) T4(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5) delta(l=4,n^-5)	9	36	21	1	24
+hasa_all_0.1_0_0_0	Ba	112	formula	0		0	0	76	1	0
+hasa_all_0.1_0_0_0	Bennett5	154	formula	2	bias T1(x0) T2(x0)	3	6	1	0	33
+hasa_all_0.1_0_0_0	Chwirut1	214	formula	0		0	0	98	1	0
+hasa_all_0.1_0_0_0	Nelson	128	formula	1	bias	1	2	77	1	2
+hasa_all_0.1_0_0_0	Misra1a	14	formula	2	bias T1(x0) T2(x0)	3	6	1	0	7
+hasa_all_0.1_0_0_0	Roszman1	25	formula	6	bias T1(x0) T2(x0) T3(x0) T5(x0)	5	10	1	0	15
+hasa_all_0.1_0_0_0	Thurber	37	formula	0		0	0	26	0	0
+hasa_all_0.1_0_0_0	Hahn1	236	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T8(x0) 1/x0	9	18	1	0	44
+hasa_all_0.1_0_0_0	Kirby2	151	formula	8	bias T1(x0) T3(x0)	3	6	1	0	25
+hasa_all_0.1_0_0_0	Eckerle4	35	formula	0		0	0	31	0	0
+hasa_all_0.1_0_0_0	SPARC	3391	formula	13	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+hasa_all_0.1_0_0_0	Pantheon	1473	formula	14	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+hasa_all_0.1_0_0_0	AME	2548	formula	4	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	191	0	309
+hasa_all_0.1_0_0_0	Planck	83	formula	1	bias	1	2	44	1	1
+hasa_all_0.1_0_0_0	CMS	648	formula	2	bias T1(x0) T2(x0)	3	6	230	0	2
+hasa_all_0.1_0_0_0	CO2	563	formula	7	bias T1(x0) T2(x0) T3(x0) T6(x0) cos1 sin1 cos2 sin2	9	18	31	0	72
+hasa_all_0.1_0_0_0	Sunspots	289	formula	0		0	0	172	0	0
+hasa_all_0.1_0_0_0	Li_III	68	formula	0		0	0	28	0	0
+hasa_all_0.1_0_0_0	Be_IV	12	formula	1	bias	1	4	13	0	8
+hasa_all_0.1_0_0_0	B_III	131	formula	0		0	0	69	0	0
+hasa_all_0.1_0_0_0	C_IV	14	graph	0		0	0	15	0	0
+hasa_all_0.1_0_0_0	N_V	20	graph	0		0	0	21	0	0
+hasa_all_0.1_0_0_0	Ne_VIII	99	formula	0		0	0	58	0	0
+hasa_all_0.1_0_0_0	Al_III	141	formula	9	bias T1(x0) T3(x0) T1(x1) T2(x1) T1(x3) T2(x3) T4(x3) T6(x4) T7(x4) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	13	52	1	0	31
+hasa_all_0.1_0_0_0	Si_IV	75	formula	0		0	0	53	0	0
+hasa_all_0.1_0_0_0	P_V	25	formula	0		0	0	26	0	0
+hasa_all_0.1_0_0_0	S_VI	130	formula	0		0	0	74	0	0
+hasa_all_0.1_0_0_0	Sc_III	114	formula	0		0	0	71	1	0
+hasa_all_0.1_0_0_0	Ti_IV	63	formula	0		0	0	52	0	0
+hasa_all_0.1_0_0_0	V_V	115	formula	12	bias T2(x0) T3(x0) T4(x0) T1(x3) x3*x0 delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5)	10	40	1	0	22
+hasa_all_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa_all_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+hasa_all_0.3_0_0_0	H	97	formula	0		0	0	23	0	0
+hasa_all_0.3_0_0_0	Li	104	formula	0		0	0	31	0	0
+hasa_all_0.3_0_0_0	Na	136	formula	0		0	0	46	0	0
+hasa_all_0.3_0_0_0	K	116	formula	0		0	0	51	0	0
+hasa_all_0.3_0_0_0	Be	162	formula	4	bias T1(x0) T2(x0)	3	6	40	1	8
+hasa_all_0.3_0_0_0	Rb	202	graph	0		0	0	49	0	0
+hasa_all_0.3_0_0_0	Cs	216	formula	12	bias T3(x0) T2(x3) x3*x1 delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	7	14	22	0	29
+hasa_all_0.3_0_0_0	Mg	256	formula	1	bias	1	2	58	0	10
+hasa_all_0.3_0_0_0	Ca	59	formula	0		0	0	42	1	0
+hasa_all_0.3_0_0_0	Sr	131	formula	9	bias T1(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5)	6	24	1	0	35
+hasa_all_0.3_0_0_0	Ba	112	formula	0		0	0	59	1	0
+hasa_all_0.3_0_0_0	Bennett5	154	formula	4	bias T1(x0) T2(x0)	3	6	1	0	21
+hasa_all_0.3_0_0_0	Chwirut1	214	formula	5	bias T1(x0) T2(x0) T3(x0)	4	8	32	0	34
+hasa_all_0.3_0_0_0	Nelson	128	formula	0		0	0	60	1	0
+hasa_all_0.3_0_0_0	Misra1a	14	formula	2	bias T1(x0)	2	4	1	0	9
+hasa_all_0.3_0_0_0	Roszman1	25	formula	4	bias T1(x0) T2(x0)	3	6	1	0	16
+hasa_all_0.3_0_0_0	Thurber	37	formula	5	bias T1(x0) T2(x0) T3(x0)	4	8	1	0	11
+hasa_all_0.3_0_0_0	Hahn1	236	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0)	5	10	1	0	26
+hasa_all_0.3_0_0_0	Kirby2	151	formula	2	bias T1(x0)	2	4	1	0	17
+hasa_all_0.3_0_0_0	Eckerle4	35	formula	1	bias	1	2	21	0	2
+hasa_all_0.3_0_0_0	SPARC	3391	formula	11	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) x2*x1 T2(x3) T3(x3) x3*x1 x3*x2	12	24	312	0	109
+hasa_all_0.3_0_0_0	Pantheon	1473	formula	10	bias T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 log(1+z)	10	20	1	0	98
+hasa_all_0.3_0_0_0	AME	2548	formula	7	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	71	0	230
+hasa_all_0.3_0_0_0	Planck	83	formula	1	bias	1	2	28	0	3
+hasa_all_0.3_0_0_0	CMS	648	formula	5	bias T1(x0) T2(x0) T3(x0)	4	8	98	0	30
+hasa_all_0.3_0_0_0	CO2	563	formula	8	bias T1(x0) T2(x0) sin1	4	8	1	0	79
+hasa_all_0.3_0_0_0	Sunspots	289	formula	1	bias	1	2	119	0	4
+hasa_all_0.3_0_0_0	Li_III	68	formula	0		0	0	19	0	0
+hasa_all_0.3_0_0_0	Be_IV	12	formula	1	bias	1	4	13	0	8
+hasa_all_0.3_0_0_0	B_III	131	formula	1	bias	1	4	46	0	1
+hasa_all_0.3_0_0_0	C_IV	14	graph	0		0	0	15	0	0
+hasa_all_0.3_0_0_0	N_V	20	graph	0		0	0	21	0	0
+hasa_all_0.3_0_0_0	Ne_VIII	99	formula	0		0	0	42	0	0
+hasa_all_0.3_0_0_0	Al_III	141	formula	3	bias T1(x0) T1(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	6	24	1	0	37
+hasa_all_0.3_0_0_0	Si_IV	75	formula	0		0	0	39	0	0
+hasa_all_0.3_0_0_0	P_V	25	formula	0		0	0	26	0	0
+hasa_all_0.3_0_0_0	S_VI	130	formula	0		0	0	57	0	0
+hasa_all_0.3_0_0_0	Sc_III	114	formula	0		0	0	55	0	0
+hasa_all_0.3_0_0_0	Ti_IV	63	formula	0		0	0	39	0	0
+hasa_all_0.3_0_0_0	V_V	115	formula	9	bias T1(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5)	6	24	1	0	20
+hasa_all_0.3_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa_all_0.3_0_0_0	ProperMotion	50	graph	0		0	0	43	1	0
+hasa_all_0.1_0_0_1	H	97	formula	0		0	0	58	0	0
+hasa_all_0.1_0_0_1	Li	104	formula	0		0	0	63	0	0
+hasa_all_0.1_0_0_1	Na	136	formula	0		0	0	90	0	0
+hasa_all_0.1_0_0_1	K	116	formula	0		0	0	78	0	0
+hasa_all_0.1_0_0_1	Be	162	formula	1	bias	1	2	96	0	2
+hasa_all_0.1_0_0_1	Rb	202	formula	0		0	0	91	0	0
+hasa_all_0.1_0_0_1	Cs	216	formula	0		0	0	128	0	0
+hasa_all_0.1_0_0_1	Mg	256	formula	0		0	0	119	0	0
+hasa_all_0.1_0_0_1	Ca	59	formula	0		0	0	55	0	0
+hasa_all_0.1_0_0_1	Sr	131	formula	0		0	0	89	0	0
+hasa_all_0.1_0_0_1	Ba	112	formula	0		0	0	86	0	0
+hasa_all_0.1_0_0_1	Bennett5	154	formula	1	bias	1	2	97	0	21
+hasa_all_0.1_0_0_1	Chwirut1	214	formula	1	bias	1	2	111	1	1
+hasa_all_0.1_0_0_1	Nelson	128	formula	1	bias	1	2	91	1	1
+hasa_all_0.1_0_0_1	Misra1a	14	graph	0		0	0	15	0	0
+hasa_all_0.1_0_0_1	Roszman1	25	formula	0		0	0	26	0	0
+hasa_all_0.1_0_0_1	Thurber	37	formula	0		0	0	38	0	0
+hasa_all_0.1_0_0_1	Hahn1	236	formula	0		0	0	141	0	0
+hasa_all_0.1_0_0_1	Kirby2	151	formula	0		0	0	88	0	0
+hasa_all_0.1_0_0_1	Eckerle4	35	formula	0		0	0	36	0	0
+hasa_all_0.1_0_0_1	SPARC	3391	formula	0		0	0	856	1	0
+hasa_all_0.1_0_0_1	Pantheon	1473	formula	0		0	0	581	0	0
+hasa_all_0.1_0_0_1	AME	2548	formula	1	bias	1	4	663	1	188
+hasa_all_0.1_0_0_1	Planck	83	formula	0		0	0	49	0	0
+hasa_all_0.1_0_0_1	CMS	648	formula	0		0	0	278	0	0
+hasa_all_0.1_0_0_1	CO2	563	formula	0		0	0	177	0	0
+hasa_all_0.1_0_0_1	Sunspots	289	formula	1	bias	1	2	181	0	1
+hasa_all_0.1_0_0_1	Li_III	68	formula	0		0	0	31	0	0
+hasa_all_0.1_0_0_1	Be_IV	12	formula	1	bias	1	4	13	0	8
+hasa_all_0.1_0_0_1	B_III	131	formula	1	bias	1	4	83	0	2
+hasa_all_0.1_0_0_1	C_IV	14	graph	0		0	0	15	0	0
+hasa_all_0.1_0_0_1	N_V	20	formula	0		0	0	21	0	0
+hasa_all_0.1_0_0_1	Ne_VIII	99	formula	0		0	0	72	0	0
+hasa_all_0.1_0_0_1	Al_III	141	formula	0		0	0	96	0	0
+hasa_all_0.1_0_0_1	Si_IV	75	formula	0		0	0	60	0	0
+hasa_all_0.1_0_0_1	P_V	25	formula	0		0	0	26	0	0
+hasa_all_0.1_0_0_1	S_VI	130	formula	0		0	0	87	0	0
+hasa_all_0.1_0_0_1	Sc_III	114	formula	0		0	0	79	1	0
+hasa_all_0.1_0_0_1	Ti_IV	63	formula	0		0	0	52	0	0
+hasa_all_0.1_0_0_1	V_V	115	formula	0		0	0	78	0	0
+hasa_all_0.1_0_0_1	Eclipsing	26	formula	0		0	0	27	0	0
+hasa_all_0.1_0_0_1	ProperMotion	50	graph	0		0	0	51	0	0
+hasa+_all_0.03_0_0_0	H	97	formula	1	@ryd	0	0	1	0	36
+hasa+_all_0.03_0_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	17	0	36
+hasa+_all_0.03_0_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	57	0	20
+hasa+_all_0.03_0_0_0	K	116	formula	2	@ryd orb0 orb1	2	4	64	1	22
+hasa+_all_0.03_0_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	19	0	77
+hasa+_all_0.03_0_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	60	1	13
+hasa+_all_0.03_0_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	97	1	34
+hasa+_all_0.03_0_0_0	Mg	256	formula	2	@ryd orb0 orb1	2	4	71	1	54
+hasa+_all_0.03_0_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	45	1	9
+hasa+_all_0.03_0_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	23
+hasa+_all_0.03_0_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	76	1	19
+hasa+_all_0.03_0_0_0	Bennett5	154	formula	5	bias T1(x0) T2(x0)	3	12	1	0	46
+hasa+_all_0.03_0_0_0	Chwirut1	214	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0)	5	10	119	0	12
+hasa+_all_0.03_0_0_0	Nelson	128	formula	0		0	0	104	1	0
+hasa+_all_0.03_0_0_0	Misra1a	14	formula	5	bias T1(x0) T2(x0)	3	6	1	0	8
+hasa+_all_0.03_0_0_0	Roszman1	25	formula	0		0	0	26	0	0
+hasa+_all_0.03_0_0_0	Thurber	37	formula	0		0	0	35	0	0
+hasa+_all_0.03_0_0_0	Hahn1	236	formula	7	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0	11	22	40	0	32
+hasa+_all_0.03_0_0_0	Kirby2	151	formula	7	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0	11	22	1	0	17
+hasa+_all_0.03_0_0_0	Eckerle4	35	formula	0		0	0	36	0	0
+hasa+_all_0.03_0_0_0	SPARC	3391	formula	4	bias	1	4	1265	1	8
+hasa+_all_0.03_0_0_0	Pantheon	1473	formula	10	bias T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 log(1+z)	11	22	496	0	180
+hasa+_all_0.03_0_0_0	AME	2548	formula	8	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	25	50	523	1	507
+hasa+_all_0.03_0_0_0	Planck	83	formula	0		0	0	59	1	0
+hasa+_all_0.03_0_0_0	CMS	648	formula	0		0	0	365	0	0
+hasa+_all_0.03_0_0_0	CO2	563	formula	9	bias T1(x0) T2(x0) T3(x0) cos1 sin1 cos2 sin2	8	16	145	0	94
+hasa+_all_0.03_0_0_0	Sunspots	289	formula	0		0	0	234	1	0
+hasa+_all_0.03_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	36
+hasa+_all_0.03_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+hasa+_all_0.03_0_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	84
+hasa+_all_0.03_0_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+hasa+_all_0.03_0_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+hasa+_all_0.03_0_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	70
+hasa+_all_0.03_0_0_0	Al_III	141	formula	2	@ryd orb0 orb1	2	4	53	1	51
+hasa+_all_0.03_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	25
+hasa+_all_0.03_0_0_0	P_V	25	formula	0		0	0	26	0	0
+hasa+_all_0.03_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	40	0	48
+hasa+_all_0.03_0_0_0	Sc_III	114	formula	3	@ryd orb0 orb1 orb2	3	6	63	1	19
+hasa+_all_0.03_0_0_0	Ti_IV	63	formula	1	@ryd	0	0	56	1	6
+hasa+_all_0.03_0_0_0	V_V	115	formula	3	@ryd orb0 orb1 orb2	3	6	52	1	22
+hasa+_all_0.03_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa+_all_0.03_0_0_0	ProperMotion	50	graph	0		0	0	51	1	0
+hasa+_all_0.1_0_0_0	H	97	formula	1	@ryd	0	0	1	0	28
+hasa+_all_0.1_0_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	1	0	39
+hasa+_all_0.1_0_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	34	1	28
+hasa+_all_0.1_0_0_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	21
+hasa+_all_0.1_0_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	1	0	71
+hasa+_all_0.1_0_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	45	1	11
+hasa+_all_0.1_0_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	17
+hasa+_all_0.1_0_0_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	6	36	0	52
+hasa+_all_0.1_0_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	37	1	8
+hasa+_all_0.1_0_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	51	1	24
+hasa+_all_0.1_0_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	56	1	14
+hasa+_all_0.1_0_0_0	Bennett5	154	formula	5	bias T1(x0) T2(x0)	3	6	1	0	33
+hasa+_all_0.1_0_0_0	Chwirut1	214	formula	0		0	0	98	1	0
+hasa+_all_0.1_0_0_0	Nelson	128	formula	0		0	0	81	1	0
+hasa+_all_0.1_0_0_0	Misra1a	14	formula	5	bias T1(x0) T2(x0)	3	6	1	0	7
+hasa+_all_0.1_0_0_0	Roszman1	25	formula	8	bias T1(x0) T2(x0) T3(x0) T5(x0)	5	10	1	0	15
+hasa+_all_0.1_0_0_0	Thurber	37	formula	0		0	0	26	0	0
+hasa+_all_0.1_0_0_0	Hahn1	236	formula	7	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T8(x0) 1/x0	9	18	1	0	44
+hasa+_all_0.1_0_0_0	Kirby2	151	formula	10	bias T1(x0) T3(x0)	3	6	1	0	25
+hasa+_all_0.1_0_0_0	Eckerle4	35	formula	0		0	0	31	0	0
+hasa+_all_0.1_0_0_0	SPARC	3391	formula	11	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+hasa+_all_0.1_0_0_0	Pantheon	1473	formula	12	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+hasa+_all_0.1_0_0_0	AME	2548	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	191	0	309
+hasa+_all_0.1_0_0_0	Planck	83	formula	0		0	0	47	1	0
+hasa+_all_0.1_0_0_0	CMS	648	formula	5	bias T1(x0) T2(x0)	3	6	230	0	2
+hasa+_all_0.1_0_0_0	CO2	563	formula	9	bias T1(x0) T2(x0) T3(x0) T6(x0) cos1 sin1 cos2 sin2	9	18	31	0	72
+hasa+_all_0.1_0_0_0	Sunspots	289	formula	0		0	0	172	0	0
+hasa+_all_0.1_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+hasa+_all_0.1_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+hasa+_all_0.1_0_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	64
+hasa+_all_0.1_0_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+hasa+_all_0.1_0_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+hasa+_all_0.1_0_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	53
+hasa+_all_0.1_0_0_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	6	31	0	47
+hasa+_all_0.1_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	21	0	26
+hasa+_all_0.1_0_0_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	19
+hasa+_all_0.1_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	67
+hasa+_all_0.1_0_0_0	Sc_III	114	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	41	0	22
+hasa+_all_0.1_0_0_0	Ti_IV	63	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	33	0	11
+hasa+_all_0.1_0_0_0	V_V	115	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	22	0	33
+hasa+_all_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa+_all_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+hasa+_all_0.3_0_0_0	H	97	formula	1	@ryd	0	0	1	0	22
+hasa+_all_0.3_0_0_0	Li	104	formula	2	@ryd orb0	1	2	1	0	28
+hasa+_all_0.3_0_0_0	Na	136	formula	3	@ryd orb0 orb1	2	4	25	0	17
+hasa+_all_0.3_0_0_0	K	116	formula	4	@ryd orb0 orb1 orb2	3	6	22	0	23
+hasa+_all_0.3_0_0_0	Be	162	formula	2	@ryd orb0	1	2	1	0	51
+hasa+_all_0.3_0_0_0	Rb	202	graph	4	@ryd orb0 orb1 orb2	3	6	29	1	14
+hasa+_all_0.3_0_0_0	Cs	216	formula	16	bias T3(x0) T2(x3) x3*x1 delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	7	14	22	0	29
+hasa+_all_0.3_0_0_0	Mg	256	formula	3	@ryd orb0 orb1	2	4	1	0	65
+hasa+_all_0.3_0_0_0	Ca	59	formula	4	@ryd orb0 orb1 orb2	3	6	17	0	19
+hasa+_all_0.3_0_0_0	Sr	131	formula	13	bias T1(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5)	6	24	1	0	35
+hasa+_all_0.3_0_0_0	Ba	112	formula	4	@ryd orb0 orb1 orb2	3	6	43	1	10
+hasa+_all_0.3_0_0_0	Bennett5	154	formula	8	bias T1(x0) T2(x0)	3	6	1	0	21
+hasa+_all_0.3_0_0_0	Chwirut1	214	formula	9	bias T1(x0) T2(x0) T3(x0)	4	8	32	0	34
+hasa+_all_0.3_0_0_0	Nelson	128	formula	0		0	0	60	1	0
+hasa+_all_0.3_0_0_0	Misra1a	14	formula	7	bias T1(x0)	2	4	1	0	9
+hasa+_all_0.3_0_0_0	Roszman1	25	formula	8	bias T1(x0) T2(x0)	3	6	1	0	16
+hasa+_all_0.3_0_0_0	Thurber	37	formula	9	bias T1(x0) T2(x0) T3(x0)	4	8	1	0	11
+hasa+_all_0.3_0_0_0	Hahn1	236	formula	10	bias T1(x0) T2(x0) T3(x0) T4(x0)	5	10	1	0	26
+hasa+_all_0.3_0_0_0	Kirby2	151	formula	7	bias T1(x0)	2	4	1	0	17
+hasa+_all_0.3_0_0_0	Eckerle4	35	formula	6	bias	1	2	21	0	2
+hasa+_all_0.3_0_0_0	SPARC	3391	formula	15	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) x2*x1 T2(x3) T3(x3) x3*x1 x3*x2	12	24	312	0	109
+hasa+_all_0.3_0_0_0	Pantheon	1473	formula	14	bias T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 log(1+z)	10	20	1	0	98
+hasa+_all_0.3_0_0_0	AME	2548	formula	11	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	71	0	230
+hasa+_all_0.3_0_0_0	Planck	83	formula	6	bias	1	2	28	0	3
+hasa+_all_0.3_0_0_0	CMS	648	formula	9	bias T1(x0) T2(x0) T3(x0)	4	8	98	0	30
+hasa+_all_0.3_0_0_0	CO2	563	formula	12	bias T1(x0) T2(x0) sin1	4	8	1	0	79
+hasa+_all_0.3_0_0_0	Sunspots	289	formula	6	bias	1	2	119	0	4
+hasa+_all_0.3_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	18
+hasa+_all_0.3_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+hasa+_all_0.3_0_0_0	B_III	131	formula	2	@ryd orb0	1	2	1	0	48
+hasa+_all_0.3_0_0_0	C_IV	14	graph	2	@ryd orb0	1	2	1	0	12
+hasa+_all_0.3_0_0_0	N_V	20	graph	2	@ryd orb0	1	2	1	0	18
+hasa+_all_0.3_0_0_0	Ne_VIII	99	formula	2	@ryd orb0	1	2	1	0	39
+hasa+_all_0.3_0_0_0	Al_III	141	formula	3	@ryd orb0 orb1	2	4	1	0	57
+hasa+_all_0.3_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1	2	4	1	0	34
+hasa+_all_0.3_0_0_0	P_V	25	formula	3	@ryd orb0 orb1	2	4	1	0	21
+hasa+_all_0.3_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1	2	4	1	0	52
+hasa+_all_0.3_0_0_0	Sc_III	114	formula	4	@ryd orb0 orb1 orb2	3	6	1	0	48
+hasa+_all_0.3_0_0_0	Ti_IV	63	formula	5	@ryd orb0 orb1 orb2 orb3	4	8	14	1	17
+hasa+_all_0.3_0_0_0	V_V	115	formula	4	@ryd orb0 orb1 orb2	3	6	1	0	38
+hasa+_all_0.3_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa+_all_0.3_0_0_0	ProperMotion	50	graph	0		0	0	43	1	0
+hasa+_all_0.1_0_0_1	H	97	formula	1	@ryd	0	0	54	0	4
+hasa+_all_0.1_0_0_1	Li	104	formula	1	@ryd	0	0	57	0	6
+hasa+_all_0.1_0_0_1	Na	136	formula	1	@ryd	0	0	89	0	1
+hasa+_all_0.1_0_0_1	K	116	formula	0		0	0	78	0	0
+hasa+_all_0.1_0_0_1	Be	162	formula	1	@ryd	0	0	86	0	14
+hasa+_all_0.1_0_0_1	Rb	202	formula	0		0	0	91	0	0
+hasa+_all_0.1_0_0_1	Cs	216	formula	0		0	0	128	0	0
+hasa+_all_0.1_0_0_1	Mg	256	formula	0		0	0	119	0	0
+hasa+_all_0.1_0_0_1	Ca	59	formula	0		0	0	55	0	0
+hasa+_all_0.1_0_0_1	Sr	131	formula	1	@ryd	0	0	88	0	1
+hasa+_all_0.1_0_0_1	Ba	112	formula	0		0	0	86	0	0
+hasa+_all_0.1_0_0_1	Bennett5	154	formula	2	bias	1	2	97	0	21
+hasa+_all_0.1_0_0_1	Chwirut1	214	formula	2	bias	1	2	111	1	1
+hasa+_all_0.1_0_0_1	Nelson	128	formula	2	bias	1	2	91	1	1
+hasa+_all_0.1_0_0_1	Misra1a	14	graph	0		0	0	15	0	0
+hasa+_all_0.1_0_0_1	Roszman1	25	formula	0		0	0	26	0	0
+hasa+_all_0.1_0_0_1	Thurber	37	formula	0		0	0	38	0	0
+hasa+_all_0.1_0_0_1	Hahn1	236	formula	0		0	0	141	0	0
+hasa+_all_0.1_0_0_1	Kirby2	151	formula	0		0	0	88	0	0
+hasa+_all_0.1_0_0_1	Eckerle4	35	formula	0		0	0	36	0	0
+hasa+_all_0.1_0_0_1	SPARC	3391	formula	0		0	0	856	1	0
+hasa+_all_0.1_0_0_1	Pantheon	1473	formula	0		0	0	581	0	0
+hasa+_all_0.1_0_0_1	AME	2548	formula	2	bias	1	4	663	1	188
+hasa+_all_0.1_0_0_1	Planck	83	formula	0		0	0	49	0	0
+hasa+_all_0.1_0_0_1	CMS	648	formula	0		0	0	278	0	0
+hasa+_all_0.1_0_0_1	CO2	563	formula	0		0	0	177	0	0
+hasa+_all_0.1_0_0_1	Sunspots	289	formula	2	bias	1	2	181	0	1
+hasa+_all_0.1_0_0_1	Li_III	68	formula	0		0	0	31	0	0
+hasa+_all_0.1_0_0_1	Be_IV	12	formula	2	bias	1	4	13	0	8
+hasa+_all_0.1_0_0_1	B_III	131	formula	1	@ryd	0	0	81	0	8
+hasa+_all_0.1_0_0_1	C_IV	14	graph	0		0	0	15	0	0
+hasa+_all_0.1_0_0_1	N_V	20	formula	0		0	0	21	0	0
+hasa+_all_0.1_0_0_1	Ne_VIII	99	formula	1	@ryd	0	0	61	0	11
+hasa+_all_0.1_0_0_1	Al_III	141	formula	1	@ryd	0	0	93	0	3
+hasa+_all_0.1_0_0_1	Si_IV	75	formula	0		0	0	60	0	0
+hasa+_all_0.1_0_0_1	P_V	25	formula	0		0	0	26	0	0
+hasa+_all_0.1_0_0_1	S_VI	130	formula	1	@ryd	0	0	84	0	3
+hasa+_all_0.1_0_0_1	Sc_III	114	formula	1	@ryd	0	0	78	1	1
+hasa+_all_0.1_0_0_1	Ti_IV	63	formula	0		0	0	52	0	0
+hasa+_all_0.1_0_0_1	V_V	115	formula	1	@ryd	0	0	75	0	3
+hasa+_all_0.1_0_0_1	Eclipsing	26	formula	0		0	0	27	0	0
+hasa+_all_0.1_0_0_1	ProperMotion	50	graph	0		0	0	51	0	0
+all_all_0.03_0_0_0	H	97	formula	0		0	0	37	0	0
+all_all_0.03_0_0_0	Li	104	formula	0		0	0	57	0	0
+all_all_0.03_0_0_0	Na	136	formula	0		0	0	81	0	0
+all_all_0.03_0_0_0	K	116	formula	0		0	0	90	1	0
+all_all_0.03_0_0_0	Be	162	formula	3	bias T1(x0) T2(x0) T3(x0) T3(x1) T1(x3) T2(x3) T3(x3) T4(x3) T5(x3) T6(x3) x3*x0 x3*x2 delta(l=0,n^-3) delta(l=2,n^-4)	15	30	1	0	69
+all_all_0.03_0_0_0	Rb	202	graph	0		0	0	79	1	0
+all_all_0.03_0_0_0	Cs	216	formula	8	bias T1(x0) T3(x0) T2(x3) T4(x3) x3*x1 delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	9	18	83	1	36
+all_all_0.03_0_0_0	Mg	256	formula	0		0	0	129	0	0
+all_all_0.03_0_0_0	Ca	59	formula	0		0	0	60	0	0
+all_all_0.03_0_0_0	Sr	131	formula	1	bias	1	2	99	1	1
+all_all_0.03_0_0_0	Ba	112	formula	0		0	0	101	1	0
+all_all_0.03_0_0_0	Bennett5	154	formula	2	bias T1(x0) T2(x0)	3	12	1	0	46
+all_all_0.03_0_0_0	Chwirut1	214	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) landmark0	6	12	118	0	11
+all_all_0.03_0_0_0	Nelson	128	formula	0		0	0	104	1	0
+all_all_0.03_0_0_0	Misra1a	14	formula	2	bias T1(x0) T2(x0)	3	6	1	0	8
+all_all_0.03_0_0_0	Roszman1	25	formula	0		0	0	26	0	0
+all_all_0.03_0_0_0	Thurber	37	formula	0		0	0	35	0	0
+all_all_0.03_0_0_0	Hahn1	236	formula	4	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0	11	22	40	0	32
+all_all_0.03_0_0_0	Kirby2	151	formula	4	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0	11	22	1	0	17
+all_all_0.03_0_0_0	Eckerle4	35	formula	0		0	0	36	0	0
+all_all_0.03_0_0_0	SPARC	3391	formula	1	bias	1	4	1265	1	8
+all_all_0.03_0_0_0	Pantheon	1473	formula	9	bias T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 log(1+z)	11	22	496	0	180
+all_all_0.03_0_0_0	AME	2548	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	25	50	523	1	507
+all_all_0.03_0_0_0	Planck	83	formula	0		0	0	59	1	0
+all_all_0.03_0_0_0	CMS	648	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) landmark0	6	12	346	0	7
+all_all_0.03_0_0_0	CO2	563	formula	7	bias T1(x0) T2(x0) T3(x0) cos1 sin1 cos2 sin2	8	16	145	0	94
+all_all_0.03_0_0_0	Sunspots	289	formula	0		0	0	234	1	0
+all_all_0.03_0_0_0	Li_III	68	formula	0		0	0	37	0	0
+all_all_0.03_0_0_0	Be_IV	12	formula	0		0	0	25	0	0
+all_all_0.03_0_0_0	B_III	131	formula	0		0	0	89	0	0
+all_all_0.03_0_0_0	C_IV	14	graph	0		0	0	15	0	0
+all_all_0.03_0_0_0	N_V	20	graph	0		0	0	21	0	0
+all_all_0.03_0_0_0	Ne_VIII	99	formula	1	bias	1	4	70	0	1
+all_all_0.03_0_0_0	Al_III	141	formula	0		0	0	108	0	0
+all_all_0.03_0_0_0	Si_IV	75	formula	0		0	0	71	0	0
+all_all_0.03_0_0_0	P_V	25	formula	0		0	0	26	0	0
+all_all_0.03_0_0_0	S_VI	130	formula	0		0	0	94	0	0
+all_all_0.03_0_0_0	Sc_III	114	formula	0		0	0	88	1	0
+all_all_0.03_0_0_0	Ti_IV	63	formula	0		0	0	62	0	0
+all_all_0.03_0_0_0	V_V	115	formula	0		0	0	80	0	0
+all_all_0.03_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all_all_0.03_0_0_0	ProperMotion	50	graph	0		0	0	51	1	0
+all_all_0.1_0_0_0	H	97	formula	0		0	0	29	0	0
+all_all_0.1_0_0_0	Li	104	formula	0		0	0	44	1	0
+all_all_0.1_0_0_0	Na	136	formula	0		0	0	66	1	0
+all_all_0.1_0_0_0	K	116	formula	0		0	0	67	1	0
+all_all_0.1_0_0_0	Be	162	formula	3	bias T1(x0) T2(x0) T3(x0) T3(x1) T1(x3) T2(x3) T3(x3) T4(x3) T5(x3) x3*x0 x3*x2 delta(l=0,n^-3)	13	26	1	0	49
+all_all_0.1_0_0_0	Rb	202	graph	0		0	0	62	1	0
+all_all_0.1_0_0_0	Cs	216	formula	10	bias T1(x0) T3(x0) T2(x3) T4(x3) x3*x1 T2(x4) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	10	20	42	0	34
+all_all_0.1_0_0_0	Mg	256	formula	0		0	0	94	0	0
+all_all_0.1_0_0_0	Ca	59	formula	0		0	0	51	1	0
+all_all_0.1_0_0_0	Sr	131	formula	11	bias T2(x0) T1(x3) T4(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5) delta(l=4,n^-5)	9	36	21	1	24
+all_all_0.1_0_0_0	Ba	112	formula	0		0	0	76	1	0
+all_all_0.1_0_0_0	Bennett5	154	formula	2	bias T1(x0) T2(x0)	3	6	1	0	33
+all_all_0.1_0_0_0	Chwirut1	214	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	71	0	3
+all_all_0.1_0_0_0	Nelson	128	formula	1	bias	1	2	77	1	2
+all_all_0.1_0_0_0	Misra1a	14	formula	2	bias T1(x0) T2(x0)	3	6	1	0	7
+all_all_0.1_0_0_0	Roszman1	25	formula	6	bias T1(x0) T2(x0) T3(x0) T5(x0)	5	10	1	0	15
+all_all_0.1_0_0_0	Thurber	37	formula	0		0	0	26	0	0
+all_all_0.1_0_0_0	Hahn1	236	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	1	0	38
+all_all_0.1_0_0_0	Kirby2	151	formula	8	bias T1(x0) T3(x0)	3	6	1	0	25
+all_all_0.1_0_0_0	Eckerle4	35	formula	0		0	0	31	0	0
+all_all_0.1_0_0_0	SPARC	3391	formula	13	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+all_all_0.1_0_0_0	Pantheon	1473	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	166	0	82
+all_all_0.1_0_0_0	AME	2548	formula	4	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	191	0	309
+all_all_0.1_0_0_0	Planck	83	formula	1	bias	1	2	44	1	1
+all_all_0.1_0_0_0	CMS	648	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	212	0	2
+all_all_0.1_0_0_0	CO2	563	formula	7	bias T1(x0) T2(x0) T3(x0) T6(x0) cos1 sin1 cos2 sin2	9	18	31	0	72
+all_all_0.1_0_0_0	Sunspots	289	formula	0		0	0	172	0	0
+all_all_0.1_0_0_0	Li_III	68	formula	0		0	0	28	0	0
+all_all_0.1_0_0_0	Be_IV	12	formula	1	bias	1	4	13	0	8
+all_all_0.1_0_0_0	B_III	131	formula	0		0	0	69	0	0
+all_all_0.1_0_0_0	C_IV	14	graph	0		0	0	15	0	0
+all_all_0.1_0_0_0	N_V	20	graph	0		0	0	21	0	0
+all_all_0.1_0_0_0	Ne_VIII	99	formula	0		0	0	58	0	0
+all_all_0.1_0_0_0	Al_III	141	formula	9	bias T1(x0) T3(x0) T1(x1) T2(x1) T1(x3) T2(x3) T4(x3) T6(x4) T7(x4) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	13	52	1	0	31
+all_all_0.1_0_0_0	Si_IV	75	formula	0		0	0	53	0	0
+all_all_0.1_0_0_0	P_V	25	formula	0		0	0	26	0	0
+all_all_0.1_0_0_0	S_VI	130	formula	0		0	0	74	0	0
+all_all_0.1_0_0_0	Sc_III	114	formula	0		0	0	71	1	0
+all_all_0.1_0_0_0	Ti_IV	63	formula	0		0	0	52	0	0
+all_all_0.1_0_0_0	V_V	115	formula	12	bias T2(x0) T3(x0) T4(x0) T1(x3) x3*x0 delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5)	10	40	1	0	22
+all_all_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all_all_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+all_all_0.3_0_0_0	H	97	formula	0		0	0	23	0	0
+all_all_0.3_0_0_0	Li	104	formula	0		0	0	31	0	0
+all_all_0.3_0_0_0	Na	136	formula	0		0	0	46	0	0
+all_all_0.3_0_0_0	K	116	formula	0		0	0	51	0	0
+all_all_0.3_0_0_0	Be	162	formula	3	bias T1(x0) T1(x3) T2(x3) delta(l=1,n^-5) state0 state3	7	28	1	0	25
+all_all_0.3_0_0_0	Rb	202	graph	0		0	0	49	0	0
+all_all_0.3_0_0_0	Cs	216	formula	13	bias T3(x0) T2(x3) x3*x1 delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	7	14	22	0	29
+all_all_0.3_0_0_0	Mg	256	formula	1	bias	1	2	58	0	10
+all_all_0.3_0_0_0	Ca	59	formula	0		0	0	42	1	0
+all_all_0.3_0_0_0	Sr	131	formula	10	bias T1(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5)	6	24	1	0	35
+all_all_0.3_0_0_0	Ba	112	formula	0		0	0	59	1	0
+all_all_0.3_0_0_0	Bennett5	154	formula	5	bias T1(x0) T2(x0)	3	6	1	0	21
+all_all_0.3_0_0_0	Chwirut1	214	formula	6	bias T1(x0) T2(x0) T3(x0)	4	8	32	0	34
+all_all_0.3_0_0_0	Nelson	128	formula	0		0	0	60	1	0
+all_all_0.3_0_0_0	Misra1a	14	formula	2	bias T1(x0)	2	4	1	0	9
+all_all_0.3_0_0_0	Roszman1	25	formula	5	bias T1(x0) T2(x0)	3	6	1	0	16
+all_all_0.3_0_0_0	Thurber	37	formula	6	bias T1(x0) T2(x0) T3(x0)	4	8	1	0	11
+all_all_0.3_0_0_0	Hahn1	236	formula	7	bias T1(x0) T2(x0) T3(x0) T4(x0)	5	10	1	0	26
+all_all_0.3_0_0_0	Kirby2	151	formula	2	bias T1(x0)	2	4	1	0	17
+all_all_0.3_0_0_0	Eckerle4	35	formula	1	bias	1	2	21	0	2
+all_all_0.3_0_0_0	SPARC	3391	formula	12	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) x2*x1 T2(x3) T3(x3) x3*x1 x3*x2	12	24	312	0	109
+all_all_0.3_0_0_0	Pantheon	1473	formula	11	bias T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 log(1+z)	10	20	1	0	98
+all_all_0.3_0_0_0	AME	2548	formula	8	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	71	0	230
+all_all_0.3_0_0_0	Planck	83	formula	1	bias	1	2	28	0	3
+all_all_0.3_0_0_0	CMS	648	formula	6	bias T1(x0) T2(x0) T3(x0)	4	8	98	0	30
+all_all_0.3_0_0_0	CO2	563	formula	9	bias T1(x0) T2(x0) sin1	4	8	1	0	79
+all_all_0.3_0_0_0	Sunspots	289	formula	1	bias	1	2	119	0	4
+all_all_0.3_0_0_0	Li_III	68	formula	0		0	0	19	0	0
+all_all_0.3_0_0_0	Be_IV	12	formula	1	bias	1	4	13	0	8
+all_all_0.3_0_0_0	B_III	131	formula	1	bias	1	4	46	0	1
+all_all_0.3_0_0_0	C_IV	14	graph	0		0	0	15	0	0
+all_all_0.3_0_0_0	N_V	20	graph	0		0	0	21	0	0
+all_all_0.3_0_0_0	Ne_VIII	99	formula	0		0	0	42	0	0
+all_all_0.3_0_0_0	Al_III	141	formula	4	bias T1(x0) T1(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	6	24	1	0	37
+all_all_0.3_0_0_0	Si_IV	75	formula	0		0	0	39	0	0
+all_all_0.3_0_0_0	P_V	25	formula	0		0	0	26	0	0
+all_all_0.3_0_0_0	S_VI	130	formula	0		0	0	57	0	0
+all_all_0.3_0_0_0	Sc_III	114	formula	0		0	0	55	0	0
+all_all_0.3_0_0_0	Ti_IV	63	formula	0		0	0	39	0	0
+all_all_0.3_0_0_0	V_V	115	formula	10	bias T1(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5)	6	24	1	0	20
+all_all_0.3_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all_all_0.3_0_0_0	ProperMotion	50	graph	0		0	0	43	1	0
+all_all_0.1_0_0_1	H	97	formula	0		0	0	58	0	0
+all_all_0.1_0_0_1	Li	104	formula	0		0	0	63	0	0
+all_all_0.1_0_0_1	Na	136	formula	0		0	0	90	0	0
+all_all_0.1_0_0_1	K	116	formula	0		0	0	78	0	0
+all_all_0.1_0_0_1	Be	162	formula	1	bias	1	2	96	0	2
+all_all_0.1_0_0_1	Rb	202	formula	0		0	0	91	0	0
+all_all_0.1_0_0_1	Cs	216	formula	0		0	0	128	0	0
+all_all_0.1_0_0_1	Mg	256	formula	0		0	0	119	0	0
+all_all_0.1_0_0_1	Ca	59	formula	0		0	0	55	0	0
+all_all_0.1_0_0_1	Sr	131	formula	0		0	0	89	0	0
+all_all_0.1_0_0_1	Ba	112	formula	0		0	0	86	0	0
+all_all_0.1_0_0_1	Bennett5	154	formula	1	bias	1	2	97	0	21
+all_all_0.1_0_0_1	Chwirut1	214	formula	1	bias	1	2	111	1	1
+all_all_0.1_0_0_1	Nelson	128	formula	1	bias	1	2	91	1	1
+all_all_0.1_0_0_1	Misra1a	14	graph	0		0	0	15	0	0
+all_all_0.1_0_0_1	Roszman1	25	formula	0		0	0	26	0	0
+all_all_0.1_0_0_1	Thurber	37	formula	0		0	0	38	0	0
+all_all_0.1_0_0_1	Hahn1	236	formula	0		0	0	141	0	0
+all_all_0.1_0_0_1	Kirby2	151	formula	0		0	0	88	0	0
+all_all_0.1_0_0_1	Eckerle4	35	formula	0		0	0	36	0	0
+all_all_0.1_0_0_1	SPARC	3391	formula	0		0	0	856	1	0
+all_all_0.1_0_0_1	Pantheon	1473	formula	0		0	0	581	0	0
+all_all_0.1_0_0_1	AME	2548	formula	1	bias	1	4	663	1	188
+all_all_0.1_0_0_1	Planck	83	formula	0		0	0	49	0	0
+all_all_0.1_0_0_1	CMS	648	formula	0		0	0	278	0	0
+all_all_0.1_0_0_1	CO2	563	formula	0		0	0	177	0	0
+all_all_0.1_0_0_1	Sunspots	289	formula	1	bias	1	2	181	0	1
+all_all_0.1_0_0_1	Li_III	68	formula	0		0	0	31	0	0
+all_all_0.1_0_0_1	Be_IV	12	formula	1	bias	1	4	13	0	8
+all_all_0.1_0_0_1	B_III	131	formula	1	bias	1	4	83	0	2
+all_all_0.1_0_0_1	C_IV	14	graph	0		0	0	15	0	0
+all_all_0.1_0_0_1	N_V	20	formula	0		0	0	21	0	0
+all_all_0.1_0_0_1	Ne_VIII	99	formula	0		0	0	72	0	0
+all_all_0.1_0_0_1	Al_III	141	formula	0		0	0	96	0	0
+all_all_0.1_0_0_1	Si_IV	75	formula	0		0	0	60	0	0
+all_all_0.1_0_0_1	P_V	25	formula	0		0	0	26	0	0
+all_all_0.1_0_0_1	S_VI	130	formula	0		0	0	87	0	0
+all_all_0.1_0_0_1	Sc_III	114	formula	0		0	0	79	1	0
+all_all_0.1_0_0_1	Ti_IV	63	formula	0		0	0	52	0	0
+all_all_0.1_0_0_1	V_V	115	formula	0		0	0	78	0	0
+all_all_0.1_0_0_1	Eclipsing	26	formula	0		0	0	27	0	0
+all_all_0.1_0_0_1	ProperMotion	50	graph	0		0	0	51	0	0
+all+_all_0.03_0_0_0	H	97	formula	1	@ryd	0	0	1	0	36
+all+_all_0.03_0_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	17	0	36
+all+_all_0.03_0_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	57	0	20
+all+_all_0.03_0_0_0	K	116	formula	2	@ryd orb0 orb1	2	4	64	1	22
+all+_all_0.03_0_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	19	0	77
+all+_all_0.03_0_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	60	1	13
+all+_all_0.03_0_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	97	1	34
+all+_all_0.03_0_0_0	Mg	256	formula	2	@ryd orb0 orb1	2	4	71	1	54
+all+_all_0.03_0_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	45	1	9
+all+_all_0.03_0_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	23
+all+_all_0.03_0_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	76	1	19
+all+_all_0.03_0_0_0	Bennett5	154	formula	5	bias T1(x0) T2(x0)	3	12	1	0	46
+all+_all_0.03_0_0_0	Chwirut1	214	formula	8	bias T1(x0) T2(x0) T3(x0) T4(x0) landmark0	6	12	118	0	11
+all+_all_0.03_0_0_0	Nelson	128	formula	0		0	0	104	1	0
+all+_all_0.03_0_0_0	Misra1a	14	formula	5	bias T1(x0) T2(x0)	3	6	1	0	8
+all+_all_0.03_0_0_0	Roszman1	25	formula	0		0	0	26	0	0
+all+_all_0.03_0_0_0	Thurber	37	formula	0		0	0	35	0	0
+all+_all_0.03_0_0_0	Hahn1	236	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0	11	22	40	0	32
+all+_all_0.03_0_0_0	Kirby2	151	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0	11	22	1	0	17
+all+_all_0.03_0_0_0	Eckerle4	35	formula	0		0	0	36	0	0
+all+_all_0.03_0_0_0	SPARC	3391	formula	4	bias	1	4	1265	1	8
+all+_all_0.03_0_0_0	Pantheon	1473	formula	10	bias T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 log(1+z)	11	22	496	0	180
+all+_all_0.03_0_0_0	AME	2548	formula	7	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	25	50	523	1	507
+all+_all_0.03_0_0_0	Planck	83	formula	0		0	0	59	1	0
+all+_all_0.03_0_0_0	CMS	648	formula	8	bias T1(x0) T2(x0) T3(x0) T4(x0) landmark0	6	12	346	0	7
+all+_all_0.03_0_0_0	CO2	563	formula	9	bias T1(x0) T2(x0) T3(x0) cos1 sin1 cos2 sin2	8	16	145	0	94
+all+_all_0.03_0_0_0	Sunspots	289	formula	0		0	0	234	1	0
+all+_all_0.03_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	36
+all+_all_0.03_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+all+_all_0.03_0_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	84
+all+_all_0.03_0_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+all+_all_0.03_0_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+all+_all_0.03_0_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	70
+all+_all_0.03_0_0_0	Al_III	141	formula	2	@ryd orb0 orb1	2	4	53	1	51
+all+_all_0.03_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	25
+all+_all_0.03_0_0_0	P_V	25	formula	0		0	0	26	0	0
+all+_all_0.03_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	40	0	48
+all+_all_0.03_0_0_0	Sc_III	114	formula	3	@ryd orb0 orb1 orb2	3	6	63	1	19
+all+_all_0.03_0_0_0	Ti_IV	63	formula	1	@ryd	0	0	56	1	6
+all+_all_0.03_0_0_0	V_V	115	formula	3	@ryd orb0 orb1 orb2	3	6	52	1	22
+all+_all_0.03_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all+_all_0.03_0_0_0	ProperMotion	50	graph	0		0	0	51	1	0
+all+_all_0.1_0_0_0	H	97	formula	1	@ryd	0	0	1	0	28
+all+_all_0.1_0_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	1	0	39
+all+_all_0.1_0_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	34	1	28
+all+_all_0.1_0_0_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	21
+all+_all_0.1_0_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	1	0	71
+all+_all_0.1_0_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	45	1	11
+all+_all_0.1_0_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	17
+all+_all_0.1_0_0_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	6	36	0	52
+all+_all_0.1_0_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	37	1	8
+all+_all_0.1_0_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	51	1	24
+all+_all_0.1_0_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	56	1	14
+all+_all_0.1_0_0_0	Bennett5	154	formula	5	bias T1(x0) T2(x0)	3	6	1	0	33
+all+_all_0.1_0_0_0	Chwirut1	214	formula	7	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	71	0	3
+all+_all_0.1_0_0_0	Nelson	128	formula	0		0	0	81	1	0
+all+_all_0.1_0_0_0	Misra1a	14	formula	5	bias T1(x0) T2(x0)	3	6	1	0	7
+all+_all_0.1_0_0_0	Roszman1	25	formula	8	bias T1(x0) T2(x0) T3(x0) T5(x0)	5	10	1	0	15
+all+_all_0.1_0_0_0	Thurber	37	formula	0		0	0	26	0	0
+all+_all_0.1_0_0_0	Hahn1	236	formula	7	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	1	0	38
+all+_all_0.1_0_0_0	Kirby2	151	formula	10	bias T1(x0) T3(x0)	3	6	1	0	25
+all+_all_0.1_0_0_0	Eckerle4	35	formula	0		0	0	31	0	0
+all+_all_0.1_0_0_0	SPARC	3391	formula	11	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+all+_all_0.1_0_0_0	Pantheon	1473	formula	7	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	166	0	82
+all+_all_0.1_0_0_0	AME	2548	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	191	0	309
+all+_all_0.1_0_0_0	Planck	83	formula	0		0	0	47	1	0
+all+_all_0.1_0_0_0	CMS	648	formula	7	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	212	0	2
+all+_all_0.1_0_0_0	CO2	563	formula	9	bias T1(x0) T2(x0) T3(x0) T6(x0) cos1 sin1 cos2 sin2	9	18	31	0	72
+all+_all_0.1_0_0_0	Sunspots	289	formula	0		0	0	172	0	0
+all+_all_0.1_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+all+_all_0.1_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+all+_all_0.1_0_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	64
+all+_all_0.1_0_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+all+_all_0.1_0_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+all+_all_0.1_0_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	53
+all+_all_0.1_0_0_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	6	31	0	47
+all+_all_0.1_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	21	0	26
+all+_all_0.1_0_0_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	19
+all+_all_0.1_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	67
+all+_all_0.1_0_0_0	Sc_III	114	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	41	0	22
+all+_all_0.1_0_0_0	Ti_IV	63	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	33	0	11
+all+_all_0.1_0_0_0	V_V	115	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	22	0	33
+all+_all_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all+_all_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+all+_all_0.3_0_0_0	H	97	formula	1	@ryd	0	0	1	0	22
+all+_all_0.3_0_0_0	Li	104	formula	2	@ryd orb0	1	2	1	0	28
+all+_all_0.3_0_0_0	Na	136	formula	3	@ryd orb0 orb1	2	4	25	0	17
+all+_all_0.3_0_0_0	K	116	formula	4	@ryd orb0 orb1 orb2	3	6	22	0	23
+all+_all_0.3_0_0_0	Be	162	formula	2	@ryd orb0	1	2	1	0	51
+all+_all_0.3_0_0_0	Rb	202	graph	4	@ryd orb0 orb1 orb2	3	6	29	1	14
+all+_all_0.3_0_0_0	Cs	216	formula	16	bias T3(x0) T2(x3) x3*x1 delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	7	14	22	0	29
+all+_all_0.3_0_0_0	Mg	256	formula	3	@ryd orb0 orb1	2	4	1	0	65
+all+_all_0.3_0_0_0	Ca	59	formula	4	@ryd orb0 orb1 orb2	3	6	17	0	19
+all+_all_0.3_0_0_0	Sr	131	formula	13	bias T1(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5)	6	24	1	0	35
+all+_all_0.3_0_0_0	Ba	112	formula	4	@ryd orb0 orb1 orb2	3	6	43	1	10
+all+_all_0.3_0_0_0	Bennett5	154	formula	8	bias T1(x0) T2(x0)	3	6	1	0	21
+all+_all_0.3_0_0_0	Chwirut1	214	formula	9	bias T1(x0) T2(x0) T3(x0)	4	8	32	0	34
+all+_all_0.3_0_0_0	Nelson	128	formula	0		0	0	60	1	0
+all+_all_0.3_0_0_0	Misra1a	14	formula	7	bias T1(x0)	2	4	1	0	9
+all+_all_0.3_0_0_0	Roszman1	25	formula	8	bias T1(x0) T2(x0)	3	6	1	0	16
+all+_all_0.3_0_0_0	Thurber	37	formula	9	bias T1(x0) T2(x0) T3(x0)	4	8	1	0	11
+all+_all_0.3_0_0_0	Hahn1	236	formula	10	bias T1(x0) T2(x0) T3(x0) T4(x0)	5	10	1	0	26
+all+_all_0.3_0_0_0	Kirby2	151	formula	7	bias T1(x0)	2	4	1	0	17
+all+_all_0.3_0_0_0	Eckerle4	35	formula	6	bias	1	2	21	0	2
+all+_all_0.3_0_0_0	SPARC	3391	formula	15	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) x2*x1 T2(x3) T3(x3) x3*x1 x3*x2	12	24	312	0	109
+all+_all_0.3_0_0_0	Pantheon	1473	formula	14	bias T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 log(1+z)	10	20	1	0	98
+all+_all_0.3_0_0_0	AME	2548	formula	11	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	71	0	230
+all+_all_0.3_0_0_0	Planck	83	formula	6	bias	1	2	28	0	3
+all+_all_0.3_0_0_0	CMS	648	formula	9	bias T1(x0) T2(x0) T3(x0)	4	8	98	0	30
+all+_all_0.3_0_0_0	CO2	563	formula	12	bias T1(x0) T2(x0) sin1	4	8	1	0	79
+all+_all_0.3_0_0_0	Sunspots	289	formula	6	bias	1	2	119	0	4
+all+_all_0.3_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	18
+all+_all_0.3_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+all+_all_0.3_0_0_0	B_III	131	formula	2	@ryd orb0	1	2	1	0	48
+all+_all_0.3_0_0_0	C_IV	14	graph	2	@ryd orb0	1	2	1	0	12
+all+_all_0.3_0_0_0	N_V	20	graph	2	@ryd orb0	1	2	1	0	18
+all+_all_0.3_0_0_0	Ne_VIII	99	formula	2	@ryd orb0	1	2	1	0	39
+all+_all_0.3_0_0_0	Al_III	141	formula	3	@ryd orb0 orb1	2	4	1	0	57
+all+_all_0.3_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1	2	4	1	0	34
+all+_all_0.3_0_0_0	P_V	25	formula	3	@ryd orb0 orb1	2	4	1	0	21
+all+_all_0.3_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1	2	4	1	0	52
+all+_all_0.3_0_0_0	Sc_III	114	formula	4	@ryd orb0 orb1 orb2	3	6	1	0	48
+all+_all_0.3_0_0_0	Ti_IV	63	formula	5	@ryd orb0 orb1 orb2 orb3	4	8	14	1	17
+all+_all_0.3_0_0_0	V_V	115	formula	4	@ryd orb0 orb1 orb2	3	6	1	0	38
+all+_all_0.3_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all+_all_0.3_0_0_0	ProperMotion	50	graph	0		0	0	43	1	0
+all+_all_0.1_0_0_1	H	97	formula	1	@ryd	0	0	54	0	4
+all+_all_0.1_0_0_1	Li	104	formula	1	@ryd	0	0	57	0	6
+all+_all_0.1_0_0_1	Na	136	formula	1	@ryd	0	0	89	0	1
+all+_all_0.1_0_0_1	K	116	formula	0		0	0	78	0	0
+all+_all_0.1_0_0_1	Be	162	formula	1	@ryd	0	0	86	0	14
+all+_all_0.1_0_0_1	Rb	202	formula	0		0	0	91	0	0
+all+_all_0.1_0_0_1	Cs	216	formula	0		0	0	128	0	0
+all+_all_0.1_0_0_1	Mg	256	formula	0		0	0	119	0	0
+all+_all_0.1_0_0_1	Ca	59	formula	0		0	0	55	0	0
+all+_all_0.1_0_0_1	Sr	131	formula	1	@ryd	0	0	88	0	1
+all+_all_0.1_0_0_1	Ba	112	formula	0		0	0	86	0	0
+all+_all_0.1_0_0_1	Bennett5	154	formula	2	bias	1	2	97	0	21
+all+_all_0.1_0_0_1	Chwirut1	214	formula	2	bias	1	2	111	1	1
+all+_all_0.1_0_0_1	Nelson	128	formula	2	bias	1	2	91	1	1
+all+_all_0.1_0_0_1	Misra1a	14	graph	0		0	0	15	0	0
+all+_all_0.1_0_0_1	Roszman1	25	formula	0		0	0	26	0	0
+all+_all_0.1_0_0_1	Thurber	37	formula	0		0	0	38	0	0
+all+_all_0.1_0_0_1	Hahn1	236	formula	0		0	0	141	0	0
+all+_all_0.1_0_0_1	Kirby2	151	formula	0		0	0	88	0	0
+all+_all_0.1_0_0_1	Eckerle4	35	formula	0		0	0	36	0	0
+all+_all_0.1_0_0_1	SPARC	3391	formula	0		0	0	856	1	0
+all+_all_0.1_0_0_1	Pantheon	1473	formula	0		0	0	581	0	0
+all+_all_0.1_0_0_1	AME	2548	formula	2	bias	1	4	663	1	188
+all+_all_0.1_0_0_1	Planck	83	formula	0		0	0	49	0	0
+all+_all_0.1_0_0_1	CMS	648	formula	0		0	0	278	0	0
+all+_all_0.1_0_0_1	CO2	563	formula	0		0	0	177	0	0
+all+_all_0.1_0_0_1	Sunspots	289	formula	2	bias	1	2	181	0	1
+all+_all_0.1_0_0_1	Li_III	68	formula	0		0	0	31	0	0
+all+_all_0.1_0_0_1	Be_IV	12	formula	2	bias	1	4	13	0	8
+all+_all_0.1_0_0_1	B_III	131	formula	1	@ryd	0	0	81	0	8
+all+_all_0.1_0_0_1	C_IV	14	graph	0		0	0	15	0	0
+all+_all_0.1_0_0_1	N_V	20	formula	0		0	0	21	0	0
+all+_all_0.1_0_0_1	Ne_VIII	99	formula	1	@ryd	0	0	61	0	11
+all+_all_0.1_0_0_1	Al_III	141	formula	1	@ryd	0	0	93	0	3
+all+_all_0.1_0_0_1	Si_IV	75	formula	0		0	0	60	0	0
+all+_all_0.1_0_0_1	P_V	25	formula	0		0	0	26	0	0
+all+_all_0.1_0_0_1	S_VI	130	formula	1	@ryd	0	0	84	0	3
+all+_all_0.1_0_0_1	Sc_III	114	formula	1	@ryd	0	0	78	1	1
+all+_all_0.1_0_0_1	Ti_IV	63	formula	0		0	0	52	0	0
+all+_all_0.1_0_0_1	V_V	115	formula	1	@ryd	0	0	75	0	3
+all+_all_0.1_0_0_1	Eclipsing	26	formula	0		0	0	27	0	0
+all+_all_0.1_0_0_1	ProperMotion	50	graph	0		0	0	51	0	0
+hasa+_spectra_0.1_0_0_0	H	97	formula	1	@ryd	0	0	1	0	28
+hasa+_spectra_0.1_0_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	1	0	39
+hasa+_spectra_0.1_0_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	34	1	28
+hasa+_spectra_0.1_0_0_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	21
+hasa+_spectra_0.1_0_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	1	0	71
+hasa+_spectra_0.1_0_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	45	1	11
+hasa+_spectra_0.1_0_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	17
+hasa+_spectra_0.1_0_0_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	6	36	0	52
+hasa+_spectra_0.1_0_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	37	1	8
+hasa+_spectra_0.1_0_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	51	1	24
+hasa+_spectra_0.1_0_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	56	1	14
+hasa+_spectra_0.1_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+hasa+_spectra_0.1_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+hasa+_spectra_0.1_0_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	64
+hasa+_spectra_0.1_0_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+hasa+_spectra_0.1_0_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+hasa+_spectra_0.1_0_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	53
+hasa+_spectra_0.1_0_0_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	6	31	0	47
+hasa+_spectra_0.1_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	21	0	26
+hasa+_spectra_0.1_0_0_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	19
+hasa+_spectra_0.1_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	67
+hasa+_spectra_0.1_0_0_0	Sc_III	114	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	41	0	22
+hasa+_spectra_0.1_0_0_0	Ti_IV	63	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	33	0	11
+hasa+_spectra_0.1_0_0_0	V_V	115	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	22	0	33
+hasa+_gravity_0.1_0_0_0	SPARC	3391	formula	1	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+hasa+_gravity_0.1_0_0_0	Pantheon	1473	formula	2	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+hasa+_gravity_0.1_0_0_0	Planck	83	formula	0		0	0	47	1	0
+hasa+_gravity_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa+_gravity_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+hasa+_nonSpectra_0.1_0_0_0	Bennett5	154	formula	1	bias T1(x0) T2(x0)	3	6	1	0	33
+hasa+_nonSpectra_0.1_0_0_0	Chwirut1	214	formula	0		0	0	98	1	0
+hasa+_nonSpectra_0.1_0_0_0	Nelson	128	formula	0		0	0	81	1	0
+hasa+_nonSpectra_0.1_0_0_0	Misra1a	14	formula	1	bias T1(x0) T2(x0)	3	6	1	0	7
+hasa+_nonSpectra_0.1_0_0_0	Roszman1	25	formula	4	bias T1(x0) T2(x0) T3(x0) T5(x0)	5	10	1	0	15
+hasa+_nonSpectra_0.1_0_0_0	Thurber	37	formula	0		0	0	26	0	0
+hasa+_nonSpectra_0.1_0_0_0	Hahn1	236	formula	3	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T8(x0) 1/x0	9	18	1	0	44
+hasa+_nonSpectra_0.1_0_0_0	Kirby2	151	formula	6	bias T1(x0) T3(x0)	3	6	1	0	25
+hasa+_nonSpectra_0.1_0_0_0	Eckerle4	35	formula	0		0	0	31	0	0
+hasa+_nonSpectra_0.1_0_0_0	SPARC	3391	formula	7	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+hasa+_nonSpectra_0.1_0_0_0	Pantheon	1473	formula	8	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+hasa+_nonSpectra_0.1_0_0_0	AME	2548	formula	2	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	191	0	309
+hasa+_nonSpectra_0.1_0_0_0	Planck	83	formula	0		0	0	47	1	0
+hasa+_nonSpectra_0.1_0_0_0	CMS	648	formula	1	bias T1(x0) T2(x0)	3	6	230	0	2
+hasa+_nonSpectra_0.1_0_0_0	CO2	563	formula	5	bias T1(x0) T2(x0) T3(x0) T6(x0) cos1 sin1 cos2 sin2	9	18	31	0	72
+hasa+_nonSpectra_0.1_0_0_0	Sunspots	289	formula	0		0	0	172	0	0
+hasa+_nonSpectra_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa+_nonSpectra_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+hasa+_developmentFree_0.1_0_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	45	1	11
+hasa+_developmentFree_0.1_0_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	17
+hasa+_developmentFree_0.1_0_0_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	6	36	0	52
+hasa+_developmentFree_0.1_0_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	37	1	8
+hasa+_developmentFree_0.1_0_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	51	1	24
+hasa+_developmentFree_0.1_0_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	56	1	14
+hasa+_developmentFree_0.1_0_0_0	Thurber	37	formula	0		0	0	26	0	0
+hasa+_developmentFree_0.1_0_0_0	Hahn1	236	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T8(x0) 1/x0	9	18	1	0	44
+hasa+_developmentFree_0.1_0_0_0	Kirby2	151	formula	8	bias T1(x0) T3(x0)	3	6	1	0	25
+hasa+_developmentFree_0.1_0_0_0	Eckerle4	35	formula	0		0	0	31	0	0
+hasa+_developmentFree_0.1_0_0_0	SPARC	3391	formula	9	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+hasa+_developmentFree_0.1_0_0_0	Pantheon	1473	formula	10	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+hasa+_developmentFree_0.1_0_0_0	AME	2548	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	191	0	309
+hasa+_developmentFree_0.1_0_0_0	Planck	83	formula	0		0	0	47	1	0
+hasa+_developmentFree_0.1_0_0_0	CMS	648	formula	0		0	0	238	0	0
+hasa+_developmentFree_0.1_0_0_0	CO2	563	formula	7	bias T1(x0) T2(x0) T3(x0) T6(x0) cos1 sin1 cos2 sin2	9	18	31	0	72
+hasa+_developmentFree_0.1_0_0_0	Sunspots	289	formula	0		0	0	172	0	0
+hasa+_developmentFree_0.1_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+hasa+_developmentFree_0.1_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+hasa+_developmentFree_0.1_0_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	64
+hasa+_developmentFree_0.1_0_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+hasa+_developmentFree_0.1_0_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+hasa+_developmentFree_0.1_0_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	53
+hasa+_developmentFree_0.1_0_0_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	6	31	0	47
+hasa+_developmentFree_0.1_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	21	0	26
+hasa+_developmentFree_0.1_0_0_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	19
+hasa+_developmentFree_0.1_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	67
+hasa+_developmentFree_0.1_0_0_0	Sc_III	114	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	41	0	22
+hasa+_developmentFree_0.1_0_0_0	Ti_IV	63	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	33	0	11
+hasa+_developmentFree_0.1_0_0_0	V_V	115	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	22	0	33
+hasa+_developmentFree_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa+_developmentFree_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+hasa+_joint_0.1_0_0_0	H	97	formula	1	@ryd	0	0	1	0	28
+hasa+_joint_0.1_0_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	1	0	39
+hasa+_joint_0.1_0_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	34	1	28
+hasa+_joint_0.1_0_0_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	21
+hasa+_joint_0.1_0_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	1	0	71
+hasa+_joint_0.1_0_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	45	1	11
+hasa+_joint_0.1_0_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	17
+hasa+_joint_0.1_0_0_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	6	36	0	52
+hasa+_joint_0.1_0_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	37	1	8
+hasa+_joint_0.1_0_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	51	1	24
+hasa+_joint_0.1_0_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	56	1	14
+hasa+_joint_0.1_0_0_0	SPARC	3391	formula	5	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+hasa+_joint_0.1_0_0_0	Pantheon	1473	formula	6	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+hasa+_joint_0.1_0_0_0	Planck	83	formula	0		0	0	47	1	0
+hasa+_joint_0.1_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+hasa+_joint_0.1_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+hasa+_joint_0.1_0_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	64
+hasa+_joint_0.1_0_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+hasa+_joint_0.1_0_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+hasa+_joint_0.1_0_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	53
+hasa+_joint_0.1_0_0_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	6	31	0	47
+hasa+_joint_0.1_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	21	0	26
+hasa+_joint_0.1_0_0_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	19
+hasa+_joint_0.1_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	67
+hasa+_joint_0.1_0_0_0	Sc_III	114	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	41	0	22
+hasa+_joint_0.1_0_0_0	Ti_IV	63	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	33	0	11
+hasa+_joint_0.1_0_0_0	V_V	115	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	22	0	33
+hasa+_joint_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa+_joint_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+hasa+_joint_0.03_0_0_0	H	97	formula	1	@ryd	0	0	1	0	36
+hasa+_joint_0.03_0_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	17	0	36
+hasa+_joint_0.03_0_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	57	0	20
+hasa+_joint_0.03_0_0_0	K	116	formula	2	@ryd orb0 orb1	2	4	64	1	22
+hasa+_joint_0.03_0_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	19	0	77
+hasa+_joint_0.03_0_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	60	1	13
+hasa+_joint_0.03_0_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	97	1	34
+hasa+_joint_0.03_0_0_0	Mg	256	formula	2	@ryd orb0 orb1	2	4	71	1	54
+hasa+_joint_0.03_0_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	45	1	9
+hasa+_joint_0.03_0_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	23
+hasa+_joint_0.03_0_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	76	1	19
+hasa+_joint_0.03_0_0_0	SPARC	3391	formula	4	bias	1	4	1265	1	8
+hasa+_joint_0.03_0_0_0	Pantheon	1473	formula	5	bias T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 log(1+z)	11	22	496	0	180
+hasa+_joint_0.03_0_0_0	Planck	83	formula	0		0	0	59	1	0
+hasa+_joint_0.03_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	36
+hasa+_joint_0.03_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+hasa+_joint_0.03_0_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	84
+hasa+_joint_0.03_0_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+hasa+_joint_0.03_0_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+hasa+_joint_0.03_0_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	70
+hasa+_joint_0.03_0_0_0	Al_III	141	formula	2	@ryd orb0 orb1	2	4	53	1	51
+hasa+_joint_0.03_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	25
+hasa+_joint_0.03_0_0_0	P_V	25	formula	0		0	0	26	0	0
+hasa+_joint_0.03_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	40	0	48
+hasa+_joint_0.03_0_0_0	Sc_III	114	formula	3	@ryd orb0 orb1 orb2	3	6	63	1	19
+hasa+_joint_0.03_0_0_0	Ti_IV	63	formula	1	@ryd	0	0	56	1	6
+hasa+_joint_0.03_0_0_0	V_V	115	formula	3	@ryd orb0 orb1 orb2	3	6	52	1	22
+hasa+_joint_0.03_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa+_joint_0.03_0_0_0	ProperMotion	50	graph	0		0	0	51	1	0
+hasa+_joint_0.3_0_0_0	H	97	formula	1	@ryd	0	0	1	0	22
+hasa+_joint_0.3_0_0_0	Li	104	formula	2	@ryd orb0	1	2	1	0	28
+hasa+_joint_0.3_0_0_0	Na	136	formula	3	@ryd orb0 orb1	2	4	25	0	17
+hasa+_joint_0.3_0_0_0	K	116	formula	4	@ryd orb0 orb1 orb2	3	6	22	0	23
+hasa+_joint_0.3_0_0_0	Be	162	formula	2	@ryd orb0	1	2	1	0	51
+hasa+_joint_0.3_0_0_0	Rb	202	graph	4	@ryd orb0 orb1 orb2	3	6	29	1	14
+hasa+_joint_0.3_0_0_0	Cs	216	formula	9	bias T3(x0) T2(x3) x3*x1 delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	7	14	22	0	29
+hasa+_joint_0.3_0_0_0	Mg	256	formula	3	@ryd orb0 orb1	2	4	1	0	65
+hasa+_joint_0.3_0_0_0	Ca	59	formula	4	@ryd orb0 orb1 orb2	3	6	17	0	19
+hasa+_joint_0.3_0_0_0	Sr	131	formula	6	bias T1(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5)	6	24	1	0	35
+hasa+_joint_0.3_0_0_0	Ba	112	formula	4	@ryd orb0 orb1 orb2	3	6	43	1	10
+hasa+_joint_0.3_0_0_0	SPARC	3391	formula	8	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) x2*x1 T2(x3) T3(x3) x3*x1 x3*x2	12	24	312	0	109
+hasa+_joint_0.3_0_0_0	Pantheon	1473	formula	7	bias T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 log(1+z)	10	20	1	0	98
+hasa+_joint_0.3_0_0_0	Planck	83	formula	0		0	0	33	0	0
+hasa+_joint_0.3_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	18
+hasa+_joint_0.3_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+hasa+_joint_0.3_0_0_0	B_III	131	formula	2	@ryd orb0	1	2	1	0	48
+hasa+_joint_0.3_0_0_0	C_IV	14	graph	2	@ryd orb0	1	2	1	0	12
+hasa+_joint_0.3_0_0_0	N_V	20	graph	2	@ryd orb0	1	2	1	0	18
+hasa+_joint_0.3_0_0_0	Ne_VIII	99	formula	2	@ryd orb0	1	2	1	0	39
+hasa+_joint_0.3_0_0_0	Al_III	141	formula	3	@ryd orb0 orb1	2	4	1	0	57
+hasa+_joint_0.3_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1	2	4	1	0	34
+hasa+_joint_0.3_0_0_0	P_V	25	formula	3	@ryd orb0 orb1	2	4	1	0	21
+hasa+_joint_0.3_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1	2	4	1	0	52
+hasa+_joint_0.3_0_0_0	Sc_III	114	formula	4	@ryd orb0 orb1 orb2	3	6	1	0	48
+hasa+_joint_0.3_0_0_0	Ti_IV	63	formula	5	@ryd orb0 orb1 orb2 orb3	4	8	14	1	17
+hasa+_joint_0.3_0_0_0	V_V	115	formula	4	@ryd orb0 orb1 orb2	3	6	1	0	38
+hasa+_joint_0.3_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa+_joint_0.3_0_0_0	ProperMotion	50	graph	0		0	0	43	1	0
+hasa+_joint_0.1_0_0_1	H	97	formula	1	@ryd	0	0	54	0	4
+hasa+_joint_0.1_0_0_1	Li	104	formula	1	@ryd	0	0	57	0	6
+hasa+_joint_0.1_0_0_1	Na	136	formula	1	@ryd	0	0	89	0	1
+hasa+_joint_0.1_0_0_1	K	116	formula	0		0	0	78	0	0
+hasa+_joint_0.1_0_0_1	Be	162	formula	1	@ryd	0	0	86	0	14
+hasa+_joint_0.1_0_0_1	Rb	202	formula	0		0	0	91	0	0
+hasa+_joint_0.1_0_0_1	Cs	216	formula	0		0	0	128	0	0
+hasa+_joint_0.1_0_0_1	Mg	256	formula	0		0	0	119	0	0
+hasa+_joint_0.1_0_0_1	Ca	59	formula	0		0	0	55	0	0
+hasa+_joint_0.1_0_0_1	Sr	131	formula	1	@ryd	0	0	88	0	1
+hasa+_joint_0.1_0_0_1	Ba	112	formula	0		0	0	86	0	0
+hasa+_joint_0.1_0_0_1	SPARC	3391	formula	0		0	0	856	1	0
+hasa+_joint_0.1_0_0_1	Pantheon	1473	formula	0		0	0	581	0	0
+hasa+_joint_0.1_0_0_1	Planck	83	formula	0		0	0	49	0	0
+hasa+_joint_0.1_0_0_1	Li_III	68	formula	0		0	0	31	0	0
+hasa+_joint_0.1_0_0_1	Be_IV	12	formula	2	bias	1	4	13	0	8
+hasa+_joint_0.1_0_0_1	B_III	131	formula	1	@ryd	0	0	81	0	8
+hasa+_joint_0.1_0_0_1	C_IV	14	graph	0		0	0	15	0	0
+hasa+_joint_0.1_0_0_1	N_V	20	formula	0		0	0	21	0	0
+hasa+_joint_0.1_0_0_1	Ne_VIII	99	formula	1	@ryd	0	0	61	0	11
+hasa+_joint_0.1_0_0_1	Al_III	141	formula	1	@ryd	0	0	93	0	3
+hasa+_joint_0.1_0_0_1	Si_IV	75	formula	0		0	0	60	0	0
+hasa+_joint_0.1_0_0_1	P_V	25	formula	0		0	0	26	0	0
+hasa+_joint_0.1_0_0_1	S_VI	130	formula	1	@ryd	0	0	84	0	3
+hasa+_joint_0.1_0_0_1	Sc_III	114	formula	1	@ryd	0	0	78	1	1
+hasa+_joint_0.1_0_0_1	Ti_IV	63	formula	0		0	0	52	0	0
+hasa+_joint_0.1_0_0_1	V_V	115	formula	1	@ryd	0	0	75	0	3
+hasa+_joint_0.1_0_0_1	Eclipsing	26	formula	0		0	0	27	0	0
+hasa+_joint_0.1_0_0_1	ProperMotion	50	graph	0		0	0	51	0	0
+hasa+_joint_0.1_0_4_0	H	97	formula	1	@ryd	0	0	1	0	28
+hasa+_joint_0.1_0_4_0	Li	104	formula	2	@ryd orb0 orb1	2	8	1	0	35
+hasa+_joint_0.1_0_4_0	Na	136	formula	2	@ryd orb0 orb1	2	8	34	1	24
+hasa+_joint_0.1_0_4_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	12	40	1	15
+hasa+_joint_0.1_0_4_0	Be	162	formula	2	@ryd orb0 orb1	2	8	1	0	67
+hasa+_joint_0.1_0_4_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	12	45	1	5
+hasa+_joint_0.1_0_4_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	12	73	1	11
+hasa+_joint_0.1_0_4_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	12	36	0	46
+hasa+_joint_0.1_0_4_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	12	37	1	2
+hasa+_joint_0.1_0_4_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	12	50	1	19
+hasa+_joint_0.1_0_4_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	12	56	1	8
+hasa+_joint_0.1_0_4_0	SPARC	3391	formula	0		0	0	748	1	0
+hasa+_joint_0.1_0_4_0	Pantheon	1473	formula	4	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	28	174	0	70
+hasa+_joint_0.1_0_4_0	Planck	83	formula	0		0	0	47	1	0
+hasa+_joint_0.1_0_4_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+hasa+_joint_0.1_0_4_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+hasa+_joint_0.1_0_4_0	B_III	131	formula	2	@ryd orb0 orb1	2	8	1	0	60
+hasa+_joint_0.1_0_4_0	C_IV	14	graph	2	@ryd orb0 orb1	2	8	1	0	6
+hasa+_joint_0.1_0_4_0	N_V	20	graph	2	@ryd orb0 orb1	2	8	1	0	12
+hasa+_joint_0.1_0_4_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	8	1	0	49
+hasa+_joint_0.1_0_4_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	12	31	0	41
+hasa+_joint_0.1_0_4_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	12	21	0	20
+hasa+_joint_0.1_0_4_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	12	1	0	13
+hasa+_joint_0.1_0_4_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	12	1	0	61
+hasa+_joint_0.1_0_4_0	Sc_III	114	formula	3	@ryd orb0 orb1 orb2	3	12	47	0	12
+hasa+_joint_0.1_0_4_0	Ti_IV	63	formula	1	@ryd	0	0	47	1	5
+hasa+_joint_0.1_0_4_0	V_V	115	formula	3	@ryd orb0 orb1 orb2	3	12	36	1	15
+hasa+_joint_0.1_0_4_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa+_joint_0.1_0_4_0	ProperMotion	50	graph	0		0	0	51	0	0
+hasa+_joint_0.1_1_0_0	H	97	formula	1	@ryd	0	0	1	0	28
+hasa+_joint_0.1_1_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	1	0	39
+hasa+_joint_0.1_1_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	34	1	28
+hasa+_joint_0.1_1_0_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	21
+hasa+_joint_0.1_1_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	1	0	71
+hasa+_joint_0.1_1_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	45	1	11
+hasa+_joint_0.1_1_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	17
+hasa+_joint_0.1_1_0_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	6	36	0	52
+hasa+_joint_0.1_1_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	37	1	8
+hasa+_joint_0.1_1_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	51	1	24
+hasa+_joint_0.1_1_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	56	1	14
+hasa+_joint_0.1_1_0_0	SPARC	3391	formula	0		0	0	748	1	0
+hasa+_joint_0.1_1_0_0	Pantheon	1473	formula	4	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+hasa+_joint_0.1_1_0_0	Planck	83	formula	0		0	0	47	1	0
+hasa+_joint_0.1_1_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+hasa+_joint_0.1_1_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+hasa+_joint_0.1_1_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	64
+hasa+_joint_0.1_1_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+hasa+_joint_0.1_1_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+hasa+_joint_0.1_1_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	53
+hasa+_joint_0.1_1_0_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	6	31	0	47
+hasa+_joint_0.1_1_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	21	0	26
+hasa+_joint_0.1_1_0_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	19
+hasa+_joint_0.1_1_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	67
+hasa+_joint_0.1_1_0_0	Sc_III	114	formula	3	@ryd orb0 orb1 orb2	3	6	47	0	18
+hasa+_joint_0.1_1_0_0	Ti_IV	63	formula	3	@ryd orb0 orb1 orb2	3	6	40	0	6
+hasa+_joint_0.1_1_0_0	V_V	115	formula	3	@ryd orb0 orb1 orb2	3	6	36	1	21
+hasa+_joint_0.1_1_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa+_joint_0.1_1_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+hasa+_all_0.1_1_0_0	H	97	formula	1	@ryd	0	0	1	0	28
+hasa+_all_0.1_1_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	1	0	39
+hasa+_all_0.1_1_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	34	1	28
+hasa+_all_0.1_1_0_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	21
+hasa+_all_0.1_1_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	1	0	71
+hasa+_all_0.1_1_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	45	1	11
+hasa+_all_0.1_1_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	17
+hasa+_all_0.1_1_0_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	6	36	0	52
+hasa+_all_0.1_1_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	37	1	8
+hasa+_all_0.1_1_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	51	1	24
+hasa+_all_0.1_1_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	56	1	14
+hasa+_all_0.1_1_0_0	Bennett5	154	formula	4	bias T1(x0) T2(x0)	3	6	1	0	33
+hasa+_all_0.1_1_0_0	Chwirut1	214	formula	0		0	0	98	1	0
+hasa+_all_0.1_1_0_0	Nelson	128	formula	0		0	0	81	1	0
+hasa+_all_0.1_1_0_0	Misra1a	14	formula	4	bias T1(x0) T2(x0)	3	6	1	0	7
+hasa+_all_0.1_1_0_0	Roszman1	25	formula	0		0	0	26	0	0
+hasa+_all_0.1_1_0_0	Thurber	37	formula	0		0	0	26	0	0
+hasa+_all_0.1_1_0_0	Hahn1	236	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T8(x0) 1/x0	9	18	1	0	44
+hasa+_all_0.1_1_0_0	Kirby2	151	formula	8	bias T1(x0) T3(x0)	3	6	1	0	25
+hasa+_all_0.1_1_0_0	Eckerle4	35	formula	0		0	0	31	0	0
+hasa+_all_0.1_1_0_0	SPARC	3391	formula	0		0	0	748	1	0
+hasa+_all_0.1_1_0_0	Pantheon	1473	formula	9	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+hasa+_all_0.1_1_0_0	AME	2548	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	191	0	309
+hasa+_all_0.1_1_0_0	Planck	83	formula	0		0	0	47	1	0
+hasa+_all_0.1_1_0_0	CMS	648	formula	4	bias T1(x0) T2(x0)	3	6	230	0	2
+hasa+_all_0.1_1_0_0	CO2	563	formula	7	bias T1(x0) T2(x0) T3(x0) T6(x0) cos1 sin1 cos2 sin2	9	18	31	0	72
+hasa+_all_0.1_1_0_0	Sunspots	289	formula	0		0	0	172	0	0
+hasa+_all_0.1_1_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+hasa+_all_0.1_1_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+hasa+_all_0.1_1_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	64
+hasa+_all_0.1_1_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+hasa+_all_0.1_1_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+hasa+_all_0.1_1_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	53
+hasa+_all_0.1_1_0_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	6	31	0	47
+hasa+_all_0.1_1_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	21	0	26
+hasa+_all_0.1_1_0_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	19
+hasa+_all_0.1_1_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	67
+hasa+_all_0.1_1_0_0	Sc_III	114	formula	3	@ryd orb0 orb1 orb2	3	6	47	0	18
+hasa+_all_0.1_1_0_0	Ti_IV	63	formula	3	@ryd orb0 orb1 orb2	3	6	40	0	6
+hasa+_all_0.1_1_0_0	V_V	115	formula	3	@ryd orb0 orb1 orb2	3	6	36	1	21
+hasa+_all_0.1_1_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa+_all_0.1_1_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+hasa+_all_0.1_0_4_0	H	97	formula	1	@ryd	0	0	1	0	28
+hasa+_all_0.1_0_4_0	Li	104	formula	2	@ryd orb0 orb1	2	8	1	0	35
+hasa+_all_0.1_0_4_0	Na	136	formula	2	@ryd orb0 orb1	2	8	34	1	24
+hasa+_all_0.1_0_4_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	12	40	1	15
+hasa+_all_0.1_0_4_0	Be	162	formula	2	@ryd orb0 orb1	2	8	1	0	67
+hasa+_all_0.1_0_4_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	12	45	1	5
+hasa+_all_0.1_0_4_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	12	73	1	11
+hasa+_all_0.1_0_4_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	12	36	0	46
+hasa+_all_0.1_0_4_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	12	37	1	2
+hasa+_all_0.1_0_4_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	12	50	1	19
+hasa+_all_0.1_0_4_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	12	56	1	8
+hasa+_all_0.1_0_4_0	Bennett5	154	formula	4	bias T1(x0) T2(x0)	3	12	1	0	27
+hasa+_all_0.1_0_4_0	Chwirut1	214	formula	0		0	0	98	1	0
+hasa+_all_0.1_0_4_0	Nelson	128	formula	0		0	0	81	1	0
+hasa+_all_0.1_0_4_0	Misra1a	14	formula	4	bias T1(x0) T2(x0)	3	12	1	0	1
+hasa+_all_0.1_0_4_0	Roszman1	25	formula	0		0	0	26	0	0
+hasa+_all_0.1_0_4_0	Thurber	37	formula	0		0	0	26	0	0
+hasa+_all_0.1_0_4_0	Hahn1	236	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T8(x0) 1/x0	9	36	1	0	26
+hasa+_all_0.1_0_4_0	Kirby2	151	formula	8	bias T1(x0) T3(x0)	3	12	1	0	19
+hasa+_all_0.1_0_4_0	Eckerle4	35	formula	0		0	0	31	0	0
+hasa+_all_0.1_0_4_0	SPARC	3391	formula	0		0	0	748	1	0
+hasa+_all_0.1_0_4_0	Pantheon	1473	formula	9	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	28	174	0	70
+hasa+_all_0.1_0_4_0	AME	2548	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	96	192	0	260
+hasa+_all_0.1_0_4_0	Planck	83	formula	0		0	0	47	1	0
+hasa+_all_0.1_0_4_0	CMS	648	formula	0		0	0	238	0	0
+hasa+_all_0.1_0_4_0	CO2	563	formula	7	bias T1(x0) T2(x0) T3(x0) T6(x0) cos1 sin1 cos2 sin2	9	36	32	0	53
+hasa+_all_0.1_0_4_0	Sunspots	289	formula	0		0	0	172	0	0
+hasa+_all_0.1_0_4_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+hasa+_all_0.1_0_4_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+hasa+_all_0.1_0_4_0	B_III	131	formula	2	@ryd orb0 orb1	2	8	1	0	60
+hasa+_all_0.1_0_4_0	C_IV	14	graph	2	@ryd orb0 orb1	2	8	1	0	6
+hasa+_all_0.1_0_4_0	N_V	20	graph	2	@ryd orb0 orb1	2	8	1	0	12
+hasa+_all_0.1_0_4_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	8	1	0	49
+hasa+_all_0.1_0_4_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	12	31	0	41
+hasa+_all_0.1_0_4_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	12	21	0	20
+hasa+_all_0.1_0_4_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	12	1	0	13
+hasa+_all_0.1_0_4_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	12	1	0	61
+hasa+_all_0.1_0_4_0	Sc_III	114	formula	3	@ryd orb0 orb1 orb2	3	12	47	0	12
+hasa+_all_0.1_0_4_0	Ti_IV	63	formula	1	@ryd	0	0	47	1	5
+hasa+_all_0.1_0_4_0	V_V	115	formula	3	@ryd orb0 orb1 orb2	3	12	36	1	15
+hasa+_all_0.1_0_4_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa+_all_0.1_0_4_0	ProperMotion	50	graph	0		0	0	51	0	0
+all+_spectra_0.1_0_0_0	H	97	formula	1	@ryd	0	0	1	0	28
+all+_spectra_0.1_0_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	1	0	39
+all+_spectra_0.1_0_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	34	1	28
+all+_spectra_0.1_0_0_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	21
+all+_spectra_0.1_0_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	1	0	71
+all+_spectra_0.1_0_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	45	1	11
+all+_spectra_0.1_0_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	17
+all+_spectra_0.1_0_0_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	6	36	0	52
+all+_spectra_0.1_0_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	37	1	8
+all+_spectra_0.1_0_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	51	1	24
+all+_spectra_0.1_0_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	56	1	14
+all+_spectra_0.1_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+all+_spectra_0.1_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+all+_spectra_0.1_0_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	64
+all+_spectra_0.1_0_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+all+_spectra_0.1_0_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+all+_spectra_0.1_0_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	53
+all+_spectra_0.1_0_0_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	6	31	0	47
+all+_spectra_0.1_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	21	0	26
+all+_spectra_0.1_0_0_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	19
+all+_spectra_0.1_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	67
+all+_spectra_0.1_0_0_0	Sc_III	114	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	41	0	22
+all+_spectra_0.1_0_0_0	Ti_IV	63	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	33	0	11
+all+_spectra_0.1_0_0_0	V_V	115	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	22	0	33
+all+_gravity_0.1_0_0_0	SPARC	3391	formula	1	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+all+_gravity_0.1_0_0_0	Pantheon	1473	formula	2	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+all+_gravity_0.1_0_0_0	Planck	83	formula	0		0	0	47	1	0
+all+_gravity_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all+_gravity_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+all+_nonSpectra_0.1_0_0_0	Bennett5	154	formula	1	bias T1(x0) T2(x0)	3	6	1	0	33
+all+_nonSpectra_0.1_0_0_0	Chwirut1	214	formula	3	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	71	0	3
+all+_nonSpectra_0.1_0_0_0	Nelson	128	formula	0		0	0	81	1	0
+all+_nonSpectra_0.1_0_0_0	Misra1a	14	formula	1	bias T1(x0) T2(x0)	3	6	1	0	7
+all+_nonSpectra_0.1_0_0_0	Roszman1	25	formula	4	bias T1(x0) T2(x0) T3(x0) T5(x0)	5	10	1	0	15
+all+_nonSpectra_0.1_0_0_0	Thurber	37	formula	0		0	0	26	0	0
+all+_nonSpectra_0.1_0_0_0	Hahn1	236	formula	3	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	1	0	38
+all+_nonSpectra_0.1_0_0_0	Kirby2	151	formula	6	bias T1(x0) T3(x0)	3	6	1	0	25
+all+_nonSpectra_0.1_0_0_0	Eckerle4	35	formula	0		0	0	31	0	0
+all+_nonSpectra_0.1_0_0_0	SPARC	3391	formula	7	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+all+_nonSpectra_0.1_0_0_0	Pantheon	1473	formula	3	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	166	0	82
+all+_nonSpectra_0.1_0_0_0	AME	2548	formula	2	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	191	0	309
+all+_nonSpectra_0.1_0_0_0	Planck	83	formula	0		0	0	47	1	0
+all+_nonSpectra_0.1_0_0_0	CMS	648	formula	1	bias T1(x0) T2(x0)	3	6	230	0	2
+all+_nonSpectra_0.1_0_0_0	CO2	563	formula	5	bias T1(x0) T2(x0) T3(x0) T6(x0) cos1 sin1 cos2 sin2	9	18	31	0	72
+all+_nonSpectra_0.1_0_0_0	Sunspots	289	formula	0		0	0	172	0	0
+all+_nonSpectra_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all+_nonSpectra_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+all+_developmentFree_0.1_0_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	45	1	11
+all+_developmentFree_0.1_0_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	17
+all+_developmentFree_0.1_0_0_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	6	36	0	52
+all+_developmentFree_0.1_0_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	37	1	8
+all+_developmentFree_0.1_0_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	51	1	24
+all+_developmentFree_0.1_0_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	56	1	14
+all+_developmentFree_0.1_0_0_0	Thurber	37	formula	0		0	0	26	0	0
+all+_developmentFree_0.1_0_0_0	Hahn1	236	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	1	0	38
+all+_developmentFree_0.1_0_0_0	Kirby2	151	formula	8	bias T1(x0) T3(x0)	3	6	1	0	25
+all+_developmentFree_0.1_0_0_0	Eckerle4	35	formula	0		0	0	31	0	0
+all+_developmentFree_0.1_0_0_0	SPARC	3391	formula	9	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+all+_developmentFree_0.1_0_0_0	Pantheon	1473	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	166	0	82
+all+_developmentFree_0.1_0_0_0	AME	2548	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	191	0	309
+all+_developmentFree_0.1_0_0_0	Planck	83	formula	0		0	0	47	1	0
+all+_developmentFree_0.1_0_0_0	CMS	648	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	212	0	2
+all+_developmentFree_0.1_0_0_0	CO2	563	formula	7	bias T1(x0) T2(x0) T3(x0) T6(x0) cos1 sin1 cos2 sin2	9	18	31	0	72
+all+_developmentFree_0.1_0_0_0	Sunspots	289	formula	0		0	0	172	0	0
+all+_developmentFree_0.1_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+all+_developmentFree_0.1_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+all+_developmentFree_0.1_0_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	64
+all+_developmentFree_0.1_0_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+all+_developmentFree_0.1_0_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+all+_developmentFree_0.1_0_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	53
+all+_developmentFree_0.1_0_0_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	6	31	0	47
+all+_developmentFree_0.1_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	21	0	26
+all+_developmentFree_0.1_0_0_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	19
+all+_developmentFree_0.1_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	67
+all+_developmentFree_0.1_0_0_0	Sc_III	114	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	41	0	22
+all+_developmentFree_0.1_0_0_0	Ti_IV	63	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	33	0	11
+all+_developmentFree_0.1_0_0_0	V_V	115	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	22	0	33
+all+_developmentFree_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all+_developmentFree_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+all+_joint_0.1_0_0_0	H	97	formula	1	@ryd	0	0	1	0	28
+all+_joint_0.1_0_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	1	0	39
+all+_joint_0.1_0_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	34	1	28
+all+_joint_0.1_0_0_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	21
+all+_joint_0.1_0_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	1	0	71
+all+_joint_0.1_0_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	45	1	11
+all+_joint_0.1_0_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	17
+all+_joint_0.1_0_0_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	6	36	0	52
+all+_joint_0.1_0_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	37	1	8
+all+_joint_0.1_0_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	51	1	24
+all+_joint_0.1_0_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	56	1	14
+all+_joint_0.1_0_0_0	SPARC	3391	formula	5	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+all+_joint_0.1_0_0_0	Pantheon	1473	formula	6	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+all+_joint_0.1_0_0_0	Planck	83	formula	0		0	0	47	1	0
+all+_joint_0.1_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+all+_joint_0.1_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+all+_joint_0.1_0_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	64
+all+_joint_0.1_0_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+all+_joint_0.1_0_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+all+_joint_0.1_0_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	53
+all+_joint_0.1_0_0_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	6	31	0	47
+all+_joint_0.1_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	21	0	26
+all+_joint_0.1_0_0_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	19
+all+_joint_0.1_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	67
+all+_joint_0.1_0_0_0	Sc_III	114	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	41	0	22
+all+_joint_0.1_0_0_0	Ti_IV	63	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	33	0	11
+all+_joint_0.1_0_0_0	V_V	115	formula	4	@ryd orb0 orb1 orb2 orb3	4	8	22	0	33
+all+_joint_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all+_joint_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+all+_joint_0.03_0_0_0	H	97	formula	1	@ryd	0	0	1	0	36
+all+_joint_0.03_0_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	17	0	36
+all+_joint_0.03_0_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	57	0	20
+all+_joint_0.03_0_0_0	K	116	formula	2	@ryd orb0 orb1	2	4	64	1	22
+all+_joint_0.03_0_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	19	0	77
+all+_joint_0.03_0_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	60	1	13
+all+_joint_0.03_0_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	97	1	34
+all+_joint_0.03_0_0_0	Mg	256	formula	2	@ryd orb0 orb1	2	4	71	1	54
+all+_joint_0.03_0_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	45	1	9
+all+_joint_0.03_0_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	23
+all+_joint_0.03_0_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	76	1	19
+all+_joint_0.03_0_0_0	SPARC	3391	formula	4	bias	1	4	1265	1	8
+all+_joint_0.03_0_0_0	Pantheon	1473	formula	5	bias T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 log(1+z)	11	22	496	0	180
+all+_joint_0.03_0_0_0	Planck	83	formula	0		0	0	59	1	0
+all+_joint_0.03_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	36
+all+_joint_0.03_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+all+_joint_0.03_0_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	84
+all+_joint_0.03_0_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+all+_joint_0.03_0_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+all+_joint_0.03_0_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	70
+all+_joint_0.03_0_0_0	Al_III	141	formula	2	@ryd orb0 orb1	2	4	53	1	51
+all+_joint_0.03_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	25
+all+_joint_0.03_0_0_0	P_V	25	formula	0		0	0	26	0	0
+all+_joint_0.03_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	40	0	48
+all+_joint_0.03_0_0_0	Sc_III	114	formula	3	@ryd orb0 orb1 orb2	3	6	63	1	19
+all+_joint_0.03_0_0_0	Ti_IV	63	formula	1	@ryd	0	0	56	1	6
+all+_joint_0.03_0_0_0	V_V	115	formula	3	@ryd orb0 orb1 orb2	3	6	52	1	22
+all+_joint_0.03_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all+_joint_0.03_0_0_0	ProperMotion	50	graph	0		0	0	51	1	0
+all+_joint_0.3_0_0_0	H	97	formula	1	@ryd	0	0	1	0	22
+all+_joint_0.3_0_0_0	Li	104	formula	2	@ryd orb0	1	2	1	0	28
+all+_joint_0.3_0_0_0	Na	136	formula	3	@ryd orb0 orb1	2	4	25	0	17
+all+_joint_0.3_0_0_0	K	116	formula	4	@ryd orb0 orb1 orb2	3	6	22	0	23
+all+_joint_0.3_0_0_0	Be	162	formula	2	@ryd orb0	1	2	1	0	51
+all+_joint_0.3_0_0_0	Rb	202	graph	4	@ryd orb0 orb1 orb2	3	6	29	1	14
+all+_joint_0.3_0_0_0	Cs	216	formula	9	bias T3(x0) T2(x3) x3*x1 delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	7	14	22	0	29
+all+_joint_0.3_0_0_0	Mg	256	formula	3	@ryd orb0 orb1	2	4	1	0	65
+all+_joint_0.3_0_0_0	Ca	59	formula	4	@ryd orb0 orb1 orb2	3	6	17	0	19
+all+_joint_0.3_0_0_0	Sr	131	formula	6	bias T1(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5)	6	24	1	0	35
+all+_joint_0.3_0_0_0	Ba	112	formula	4	@ryd orb0 orb1 orb2	3	6	43	1	10
+all+_joint_0.3_0_0_0	SPARC	3391	formula	8	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) x2*x1 T2(x3) T3(x3) x3*x1 x3*x2	12	24	312	0	109
+all+_joint_0.3_0_0_0	Pantheon	1473	formula	7	bias T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 log(1+z)	10	20	1	0	98
+all+_joint_0.3_0_0_0	Planck	83	formula	0		0	0	33	0	0
+all+_joint_0.3_0_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	18
+all+_joint_0.3_0_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+all+_joint_0.3_0_0_0	B_III	131	formula	2	@ryd orb0	1	2	1	0	48
+all+_joint_0.3_0_0_0	C_IV	14	graph	2	@ryd orb0	1	2	1	0	12
+all+_joint_0.3_0_0_0	N_V	20	graph	2	@ryd orb0	1	2	1	0	18
+all+_joint_0.3_0_0_0	Ne_VIII	99	formula	2	@ryd orb0	1	2	1	0	39
+all+_joint_0.3_0_0_0	Al_III	141	formula	3	@ryd orb0 orb1	2	4	1	0	57
+all+_joint_0.3_0_0_0	Si_IV	75	formula	3	@ryd orb0 orb1	2	4	1	0	34
+all+_joint_0.3_0_0_0	P_V	25	formula	3	@ryd orb0 orb1	2	4	1	0	21
+all+_joint_0.3_0_0_0	S_VI	130	formula	3	@ryd orb0 orb1	2	4	1	0	52
+all+_joint_0.3_0_0_0	Sc_III	114	formula	4	@ryd orb0 orb1 orb2	3	6	1	0	48
+all+_joint_0.3_0_0_0	Ti_IV	63	formula	5	@ryd orb0 orb1 orb2 orb3	4	8	14	1	17
+all+_joint_0.3_0_0_0	V_V	115	formula	4	@ryd orb0 orb1 orb2	3	6	1	0	38
+all+_joint_0.3_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all+_joint_0.3_0_0_0	ProperMotion	50	graph	0		0	0	43	1	0
+all+_joint_0.1_0_0_1	H	97	formula	1	@ryd	0	0	54	0	4
+all+_joint_0.1_0_0_1	Li	104	formula	1	@ryd	0	0	57	0	6
+all+_joint_0.1_0_0_1	Na	136	formula	1	@ryd	0	0	89	0	1
+all+_joint_0.1_0_0_1	K	116	formula	0		0	0	78	0	0
+all+_joint_0.1_0_0_1	Be	162	formula	1	@ryd	0	0	86	0	14
+all+_joint_0.1_0_0_1	Rb	202	formula	0		0	0	91	0	0
+all+_joint_0.1_0_0_1	Cs	216	formula	0		0	0	128	0	0
+all+_joint_0.1_0_0_1	Mg	256	formula	0		0	0	119	0	0
+all+_joint_0.1_0_0_1	Ca	59	formula	0		0	0	55	0	0
+all+_joint_0.1_0_0_1	Sr	131	formula	1	@ryd	0	0	88	0	1
+all+_joint_0.1_0_0_1	Ba	112	formula	0		0	0	86	0	0
+all+_joint_0.1_0_0_1	SPARC	3391	formula	0		0	0	856	1	0
+all+_joint_0.1_0_0_1	Pantheon	1473	formula	0		0	0	581	0	0
+all+_joint_0.1_0_0_1	Planck	83	formula	0		0	0	49	0	0
+all+_joint_0.1_0_0_1	Li_III	68	formula	0		0	0	31	0	0
+all+_joint_0.1_0_0_1	Be_IV	12	formula	2	bias	1	4	13	0	8
+all+_joint_0.1_0_0_1	B_III	131	formula	1	@ryd	0	0	81	0	8
+all+_joint_0.1_0_0_1	C_IV	14	graph	0		0	0	15	0	0
+all+_joint_0.1_0_0_1	N_V	20	formula	0		0	0	21	0	0
+all+_joint_0.1_0_0_1	Ne_VIII	99	formula	1	@ryd	0	0	61	0	11
+all+_joint_0.1_0_0_1	Al_III	141	formula	1	@ryd	0	0	93	0	3
+all+_joint_0.1_0_0_1	Si_IV	75	formula	0		0	0	60	0	0
+all+_joint_0.1_0_0_1	P_V	25	formula	0		0	0	26	0	0
+all+_joint_0.1_0_0_1	S_VI	130	formula	1	@ryd	0	0	84	0	3
+all+_joint_0.1_0_0_1	Sc_III	114	formula	1	@ryd	0	0	78	1	1
+all+_joint_0.1_0_0_1	Ti_IV	63	formula	0		0	0	52	0	0
+all+_joint_0.1_0_0_1	V_V	115	formula	1	@ryd	0	0	75	0	3
+all+_joint_0.1_0_0_1	Eclipsing	26	formula	0		0	0	27	0	0
+all+_joint_0.1_0_0_1	ProperMotion	50	graph	0		0	0	51	0	0
+all+_joint_0.1_0_4_0	H	97	formula	1	@ryd	0	0	1	0	28
+all+_joint_0.1_0_4_0	Li	104	formula	2	@ryd orb0 orb1	2	8	1	0	35
+all+_joint_0.1_0_4_0	Na	136	formula	2	@ryd orb0 orb1	2	8	34	1	24
+all+_joint_0.1_0_4_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	12	40	1	15
+all+_joint_0.1_0_4_0	Be	162	formula	2	@ryd orb0 orb1	2	8	1	0	67
+all+_joint_0.1_0_4_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	12	45	1	5
+all+_joint_0.1_0_4_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	12	73	1	11
+all+_joint_0.1_0_4_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	12	36	0	46
+all+_joint_0.1_0_4_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	12	37	1	2
+all+_joint_0.1_0_4_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	12	50	1	19
+all+_joint_0.1_0_4_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	12	56	1	8
+all+_joint_0.1_0_4_0	SPARC	3391	formula	0		0	0	748	1	0
+all+_joint_0.1_0_4_0	Pantheon	1473	formula	4	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	28	174	0	70
+all+_joint_0.1_0_4_0	Planck	83	formula	0		0	0	47	1	0
+all+_joint_0.1_0_4_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+all+_joint_0.1_0_4_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+all+_joint_0.1_0_4_0	B_III	131	formula	2	@ryd orb0 orb1	2	8	1	0	60
+all+_joint_0.1_0_4_0	C_IV	14	graph	2	@ryd orb0 orb1	2	8	1	0	6
+all+_joint_0.1_0_4_0	N_V	20	graph	2	@ryd orb0 orb1	2	8	1	0	12
+all+_joint_0.1_0_4_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	8	1	0	49
+all+_joint_0.1_0_4_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	12	31	0	41
+all+_joint_0.1_0_4_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	12	21	0	20
+all+_joint_0.1_0_4_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	12	1	0	13
+all+_joint_0.1_0_4_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	12	1	0	61
+all+_joint_0.1_0_4_0	Sc_III	114	formula	3	@ryd orb0 orb1 orb2	3	12	47	0	12
+all+_joint_0.1_0_4_0	Ti_IV	63	formula	1	@ryd	0	0	47	1	5
+all+_joint_0.1_0_4_0	V_V	115	formula	3	@ryd orb0 orb1 orb2	3	12	36	1	15
+all+_joint_0.1_0_4_0	Eclipsing	26	graph	0		0	0	27	0	0
+all+_joint_0.1_0_4_0	ProperMotion	50	graph	0		0	0	51	0	0
+all+_joint_0.1_1_0_0	H	97	formula	1	@ryd	0	0	1	0	28
+all+_joint_0.1_1_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	1	0	39
+all+_joint_0.1_1_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	34	1	28
+all+_joint_0.1_1_0_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	21
+all+_joint_0.1_1_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	1	0	71
+all+_joint_0.1_1_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	45	1	11
+all+_joint_0.1_1_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	17
+all+_joint_0.1_1_0_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	6	36	0	52
+all+_joint_0.1_1_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	37	1	8
+all+_joint_0.1_1_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	51	1	24
+all+_joint_0.1_1_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	56	1	14
+all+_joint_0.1_1_0_0	SPARC	3391	formula	0		0	0	748	1	0
+all+_joint_0.1_1_0_0	Pantheon	1473	formula	4	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+all+_joint_0.1_1_0_0	Planck	83	formula	0		0	0	47	1	0
+all+_joint_0.1_1_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+all+_joint_0.1_1_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+all+_joint_0.1_1_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	64
+all+_joint_0.1_1_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+all+_joint_0.1_1_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+all+_joint_0.1_1_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	53
+all+_joint_0.1_1_0_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	6	31	0	47
+all+_joint_0.1_1_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	21	0	26
+all+_joint_0.1_1_0_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	19
+all+_joint_0.1_1_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	67
+all+_joint_0.1_1_0_0	Sc_III	114	formula	3	@ryd orb0 orb1 orb2	3	6	47	0	18
+all+_joint_0.1_1_0_0	Ti_IV	63	formula	3	@ryd orb0 orb1 orb2	3	6	40	0	6
+all+_joint_0.1_1_0_0	V_V	115	formula	3	@ryd orb0 orb1 orb2	3	6	36	1	21
+all+_joint_0.1_1_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all+_joint_0.1_1_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+all+_all_0.1_1_0_0	H	97	formula	1	@ryd	0	0	1	0	28
+all+_all_0.1_1_0_0	Li	104	formula	2	@ryd orb0 orb1	2	4	1	0	39
+all+_all_0.1_1_0_0	Na	136	formula	2	@ryd orb0 orb1	2	4	34	1	28
+all+_all_0.1_1_0_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	6	40	1	21
+all+_all_0.1_1_0_0	Be	162	formula	2	@ryd orb0 orb1	2	4	1	0	71
+all+_all_0.1_1_0_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	6	45	1	11
+all+_all_0.1_1_0_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	6	73	1	17
+all+_all_0.1_1_0_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	6	36	0	52
+all+_all_0.1_1_0_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	6	37	1	8
+all+_all_0.1_1_0_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	6	51	1	24
+all+_all_0.1_1_0_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	6	56	1	14
+all+_all_0.1_1_0_0	Bennett5	154	formula	4	bias T1(x0) T2(x0)	3	6	1	0	33
+all+_all_0.1_1_0_0	Chwirut1	214	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	71	0	3
+all+_all_0.1_1_0_0	Nelson	128	formula	0		0	0	81	1	0
+all+_all_0.1_1_0_0	Misra1a	14	formula	4	bias T1(x0) T2(x0)	3	6	1	0	7
+all+_all_0.1_1_0_0	Roszman1	25	formula	0		0	0	26	0	0
+all+_all_0.1_1_0_0	Thurber	37	formula	0		0	0	26	0	0
+all+_all_0.1_1_0_0	Hahn1	236	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	1	0	38
+all+_all_0.1_1_0_0	Kirby2	151	formula	8	bias T1(x0) T3(x0)	3	6	1	0	25
+all+_all_0.1_1_0_0	Eckerle4	35	formula	0		0	0	31	0	0
+all+_all_0.1_1_0_0	SPARC	3391	formula	0		0	0	748	1	0
+all+_all_0.1_1_0_0	Pantheon	1473	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) log(x0) 1/x0 sqrt(x0)	12	24	166	0	82
+all+_all_0.1_1_0_0	AME	2548	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	48	191	0	309
+all+_all_0.1_1_0_0	Planck	83	formula	0		0	0	47	1	0
+all+_all_0.1_1_0_0	CMS	648	formula	4	bias T1(x0) T2(x0)	3	6	230	0	2
+all+_all_0.1_1_0_0	CO2	563	formula	7	bias T1(x0) T2(x0) T3(x0) T6(x0) cos1 sin1 cos2 sin2	9	18	31	0	72
+all+_all_0.1_1_0_0	Sunspots	289	formula	0		0	0	172	0	0
+all+_all_0.1_1_0_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+all+_all_0.1_1_0_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+all+_all_0.1_1_0_0	B_III	131	formula	2	@ryd orb0 orb1	2	4	1	0	64
+all+_all_0.1_1_0_0	C_IV	14	graph	2	@ryd orb0 orb1	2	4	1	0	10
+all+_all_0.1_1_0_0	N_V	20	graph	2	@ryd orb0 orb1	2	4	1	0	16
+all+_all_0.1_1_0_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	4	1	0	53
+all+_all_0.1_1_0_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	6	31	0	47
+all+_all_0.1_1_0_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	6	21	0	26
+all+_all_0.1_1_0_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	19
+all+_all_0.1_1_0_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	6	1	0	67
+all+_all_0.1_1_0_0	Sc_III	114	formula	3	@ryd orb0 orb1 orb2	3	6	47	0	18
+all+_all_0.1_1_0_0	Ti_IV	63	formula	3	@ryd orb0 orb1 orb2	3	6	40	0	6
+all+_all_0.1_1_0_0	V_V	115	formula	3	@ryd orb0 orb1 orb2	3	6	36	1	21
+all+_all_0.1_1_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all+_all_0.1_1_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+all+_all_0.1_0_4_0	H	97	formula	1	@ryd	0	0	1	0	28
+all+_all_0.1_0_4_0	Li	104	formula	2	@ryd orb0 orb1	2	8	1	0	35
+all+_all_0.1_0_4_0	Na	136	formula	2	@ryd orb0 orb1	2	8	34	1	24
+all+_all_0.1_0_4_0	K	116	formula	3	@ryd orb0 orb1 orb2	3	12	40	1	15
+all+_all_0.1_0_4_0	Be	162	formula	2	@ryd orb0 orb1	2	8	1	0	67
+all+_all_0.1_0_4_0	Rb	202	graph	3	@ryd orb0 orb1 orb2	3	12	45	1	5
+all+_all_0.1_0_4_0	Cs	216	formula	3	@ryd orb0 orb1 orb2	3	12	73	1	11
+all+_all_0.1_0_4_0	Mg	256	formula	3	@ryd orb0 orb1 orb2	3	12	36	0	46
+all+_all_0.1_0_4_0	Ca	59	formula	3	@ryd orb0 orb1 orb2	3	12	37	1	2
+all+_all_0.1_0_4_0	Sr	131	formula	3	@ryd orb0 orb1 orb2	3	12	50	1	19
+all+_all_0.1_0_4_0	Ba	112	formula	3	@ryd orb0 orb1 orb2	3	12	56	1	8
+all+_all_0.1_0_4_0	Bennett5	154	formula	4	bias T1(x0) T2(x0)	3	12	1	0	27
+all+_all_0.1_0_4_0	Chwirut1	214	formula	0		0	0	98	1	0
+all+_all_0.1_0_4_0	Nelson	128	formula	0		0	0	81	1	0
+all+_all_0.1_0_4_0	Misra1a	14	formula	4	bias T1(x0) T2(x0)	3	12	1	0	1
+all+_all_0.1_0_4_0	Roszman1	25	formula	0		0	0	26	0	0
+all+_all_0.1_0_4_0	Thurber	37	formula	0		0	0	26	0	0
+all+_all_0.1_0_4_0	Hahn1	236	formula	6	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T8(x0) 1/x0	9	36	1	0	26
+all+_all_0.1_0_4_0	Kirby2	151	formula	8	bias T1(x0) T3(x0)	3	12	1	0	19
+all+_all_0.1_0_4_0	Eckerle4	35	formula	0		0	0	31	0	0
+all+_all_0.1_0_4_0	SPARC	3391	formula	0		0	0	748	1	0
+all+_all_0.1_0_4_0	Pantheon	1473	formula	9	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	28	174	0	70
+all+_all_0.1_0_4_0	AME	2548	formula	5	bias T1(x0) T2(x0) T3(x0) T4(x0) T5(x0) T6(x0) T7(x0) T8(x0) 1/x0 T1(x1) T2(x1) T3(x1) T4(x1) T5(x1) T6(x1) T7(x1) T8(x1) 1/x1 x1*x0 surface Coulomb asymmetry pairing	24	96	192	0	260
+all+_all_0.1_0_4_0	Planck	83	formula	0		0	0	47	1	0
+all+_all_0.1_0_4_0	CMS	648	formula	0		0	0	238	0	0
+all+_all_0.1_0_4_0	CO2	563	formula	7	bias T1(x0) T2(x0) T3(x0) T6(x0) cos1 sin1 cos2 sin2	9	36	32	0	53
+all+_all_0.1_0_4_0	Sunspots	289	formula	0		0	0	172	0	0
+all+_all_0.1_0_4_0	Li_III	68	formula	1	@ryd	0	0	1	0	27
+all+_all_0.1_0_4_0	Be_IV	12	formula	1	@ryd	0	0	1	0	24
+all+_all_0.1_0_4_0	B_III	131	formula	2	@ryd orb0 orb1	2	8	1	0	60
+all+_all_0.1_0_4_0	C_IV	14	graph	2	@ryd orb0 orb1	2	8	1	0	6
+all+_all_0.1_0_4_0	N_V	20	graph	2	@ryd orb0 orb1	2	8	1	0	12
+all+_all_0.1_0_4_0	Ne_VIII	99	formula	2	@ryd orb0 orb1	2	8	1	0	49
+all+_all_0.1_0_4_0	Al_III	141	formula	3	@ryd orb0 orb1 orb2	3	12	31	0	41
+all+_all_0.1_0_4_0	Si_IV	75	formula	3	@ryd orb0 orb1 orb2	3	12	21	0	20
+all+_all_0.1_0_4_0	P_V	25	formula	3	@ryd orb0 orb1 orb2	3	12	1	0	13
+all+_all_0.1_0_4_0	S_VI	130	formula	3	@ryd orb0 orb1 orb2	3	12	1	0	61
+all+_all_0.1_0_4_0	Sc_III	114	formula	3	@ryd orb0 orb1 orb2	3	12	47	0	12
+all+_all_0.1_0_4_0	Ti_IV	63	formula	1	@ryd	0	0	47	1	5
+all+_all_0.1_0_4_0	V_V	115	formula	3	@ryd orb0 orb1 orb2	3	12	36	1	15
+all+_all_0.1_0_4_0	Eclipsing	26	graph	0		0	0	27	0	0
+all+_all_0.1_0_4_0	ProperMotion	50	graph	0		0	0	51	0	0
+hasa_joint_0.1_0_0_0	H	97	formula	0		0	0	29	0	0
+hasa_joint_0.1_0_0_0	Li	104	formula	0		0	0	44	1	0
+hasa_joint_0.1_0_0_0	Na	136	formula	0		0	0	66	1	0
+hasa_joint_0.1_0_0_0	K	116	formula	0		0	0	67	1	0
+hasa_joint_0.1_0_0_0	Be	162	formula	2	bias T1(x0) T2(x0) T3(x0) T3(x1) T1(x3) T2(x3) T3(x3) T4(x3) T5(x3) x3*x0 x3*x2 delta(l=0,n^-3)	13	26	1	0	49
+hasa_joint_0.1_0_0_0	Rb	202	graph	0		0	0	62	1	0
+hasa_joint_0.1_0_0_0	Cs	216	formula	4	bias T1(x0) T3(x0) T2(x3) T4(x3) x3*x1 T2(x4) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	10	20	42	0	34
+hasa_joint_0.1_0_0_0	Mg	256	formula	0		0	0	94	0	0
+hasa_joint_0.1_0_0_0	Ca	59	formula	0		0	0	51	1	0
+hasa_joint_0.1_0_0_0	Sr	131	formula	5	bias T2(x0) T1(x3) T4(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5) delta(l=4,n^-5)	9	36	21	1	24
+hasa_joint_0.1_0_0_0	Ba	112	formula	0		0	0	76	1	0
+hasa_joint_0.1_0_0_0	SPARC	3391	formula	7	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+hasa_joint_0.1_0_0_0	Pantheon	1473	formula	8	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+hasa_joint_0.1_0_0_0	Planck	83	formula	1	bias	1	2	44	1	1
+hasa_joint_0.1_0_0_0	Li_III	68	formula	0		0	0	28	0	0
+hasa_joint_0.1_0_0_0	Be_IV	12	formula	1	bias	1	4	13	0	8
+hasa_joint_0.1_0_0_0	B_III	131	formula	0		0	0	69	0	0
+hasa_joint_0.1_0_0_0	C_IV	14	graph	0		0	0	15	0	0
+hasa_joint_0.1_0_0_0	N_V	20	graph	0		0	0	21	0	0
+hasa_joint_0.1_0_0_0	Ne_VIII	99	formula	0		0	0	58	0	0
+hasa_joint_0.1_0_0_0	Al_III	141	formula	3	bias T1(x0) T3(x0) T1(x1) T2(x1) T1(x3) T2(x3) T4(x3) T6(x4) T7(x4) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	13	52	1	0	31
+hasa_joint_0.1_0_0_0	Si_IV	75	formula	0		0	0	53	0	0
+hasa_joint_0.1_0_0_0	P_V	25	formula	0		0	0	26	0	0
+hasa_joint_0.1_0_0_0	S_VI	130	formula	0		0	0	74	0	0
+hasa_joint_0.1_0_0_0	Sc_III	114	formula	0		0	0	71	1	0
+hasa_joint_0.1_0_0_0	Ti_IV	63	formula	0		0	0	52	0	0
+hasa_joint_0.1_0_0_0	V_V	115	formula	6	bias T2(x0) T3(x0) T4(x0) T1(x3) x3*x0 delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5)	10	40	1	0	22
+hasa_joint_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasa_joint_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+all_joint_0.1_0_0_0	H	97	formula	0		0	0	29	0	0
+all_joint_0.1_0_0_0	Li	104	formula	0		0	0	44	1	0
+all_joint_0.1_0_0_0	Na	136	formula	0		0	0	66	1	0
+all_joint_0.1_0_0_0	K	116	formula	0		0	0	67	1	0
+all_joint_0.1_0_0_0	Be	162	formula	2	bias T1(x0) T2(x0) T3(x0) T3(x1) T1(x3) T2(x3) T3(x3) T4(x3) T5(x3) x3*x0 x3*x2 delta(l=0,n^-3)	13	26	1	0	49
+all_joint_0.1_0_0_0	Rb	202	graph	0		0	0	62	1	0
+all_joint_0.1_0_0_0	Cs	216	formula	4	bias T1(x0) T3(x0) T2(x3) T4(x3) x3*x1 T2(x4) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	10	20	42	0	34
+all_joint_0.1_0_0_0	Mg	256	formula	0		0	0	94	0	0
+all_joint_0.1_0_0_0	Ca	59	formula	0		0	0	51	1	0
+all_joint_0.1_0_0_0	Sr	131	formula	5	bias T2(x0) T1(x3) T4(x3) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5) delta(l=4,n^-5)	9	36	21	1	24
+all_joint_0.1_0_0_0	Ba	112	formula	0		0	0	76	1	0
+all_joint_0.1_0_0_0	SPARC	3391	formula	7	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+all_joint_0.1_0_0_0	Pantheon	1473	formula	8	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+all_joint_0.1_0_0_0	Planck	83	formula	1	bias	1	2	44	1	1
+all_joint_0.1_0_0_0	Li_III	68	formula	0		0	0	28	0	0
+all_joint_0.1_0_0_0	Be_IV	12	formula	1	bias	1	4	13	0	8
+all_joint_0.1_0_0_0	B_III	131	formula	0		0	0	69	0	0
+all_joint_0.1_0_0_0	C_IV	14	graph	0		0	0	15	0	0
+all_joint_0.1_0_0_0	N_V	20	graph	0		0	0	21	0	0
+all_joint_0.1_0_0_0	Ne_VIII	99	formula	0		0	0	58	0	0
+all_joint_0.1_0_0_0	Al_III	141	formula	3	bias T1(x0) T3(x0) T1(x1) T2(x1) T1(x3) T2(x3) T4(x3) T6(x4) T7(x4) delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5)	13	52	1	0	31
+all_joint_0.1_0_0_0	Si_IV	75	formula	0		0	0	53	0	0
+all_joint_0.1_0_0_0	P_V	25	formula	0		0	0	26	0	0
+all_joint_0.1_0_0_0	S_VI	130	formula	0		0	0	74	0	0
+all_joint_0.1_0_0_0	Sc_III	114	formula	0		0	0	71	1	0
+all_joint_0.1_0_0_0	Ti_IV	63	formula	0		0	0	52	0	0
+all_joint_0.1_0_0_0	V_V	115	formula	6	bias T2(x0) T3(x0) T4(x0) T1(x3) x3*x0 delta(l=0,n^-5) delta(l=1,n^-5) delta(l=2,n^-5) delta(l=3,n^-5)	10	40	1	0	22
+all_joint_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+all_joint_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+hasaPacked+_joint_0.1_0_0_0	H	97	formula	1	@flex orb0 orb1 orb2 orb3	0	0	1	0	28
+hasaPacked+_joint_0.1_0_0_0	Li	104	formula	1	@flex orb0 orb1 orb2 orb3	2	4	1	0	39
+hasaPacked+_joint_0.1_0_0_0	Na	136	formula	1	@flex orb0 orb1 orb2 orb3	2	4	34	1	28
+hasaPacked+_joint_0.1_0_0_0	K	116	formula	1	@flex orb0 orb1 orb2 orb3	3	6	40	1	21
+hasaPacked+_joint_0.1_0_0_0	Be	162	formula	1	@flex orb0 orb1 orb2 orb3	2	4	1	0	71
+hasaPacked+_joint_0.1_0_0_0	Rb	202	graph	1	@flex orb0 orb1 orb2 orb3	3	6	45	1	11
+hasaPacked+_joint_0.1_0_0_0	Cs	216	formula	1	@flex orb0 orb1 orb2 orb3	3	6	73	1	17
+hasaPacked+_joint_0.1_0_0_0	Mg	256	formula	1	@flex orb0 orb1 orb2 orb3	3	6	36	0	52
+hasaPacked+_joint_0.1_0_0_0	Ca	59	formula	1	@flex orb0 orb1 orb2 orb3	3	6	37	1	8
+hasaPacked+_joint_0.1_0_0_0	Sr	131	formula	1	@flex orb0 orb1 orb2 orb3	3	6	51	1	24
+hasaPacked+_joint_0.1_0_0_0	Ba	112	formula	1	@flex orb0 orb1 orb2 orb3	3	6	56	1	14
+hasaPacked+_joint_0.1_0_0_0	SPARC	3391	formula	2	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+hasaPacked+_joint_0.1_0_0_0	Pantheon	1473	formula	3	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+hasaPacked+_joint_0.1_0_0_0	Planck	83	formula	0		0	0	47	1	0
+hasaPacked+_joint_0.1_0_0_0	Li_III	68	formula	1	@flex orb0 orb1 orb2 orb3	0	0	1	0	27
+hasaPacked+_joint_0.1_0_0_0	Be_IV	12	formula	1	@flex orb0 orb1 orb2 orb3	0	0	1	0	24
+hasaPacked+_joint_0.1_0_0_0	B_III	131	formula	1	@flex orb0 orb1 orb2 orb3	2	4	1	0	64
+hasaPacked+_joint_0.1_0_0_0	C_IV	14	graph	1	@flex orb0 orb1 orb2 orb3	2	4	1	0	10
+hasaPacked+_joint_0.1_0_0_0	N_V	20	graph	1	@flex orb0 orb1 orb2 orb3	2	4	1	0	16
+hasaPacked+_joint_0.1_0_0_0	Ne_VIII	99	formula	1	@flex orb0 orb1 orb2 orb3	1	2	1	0	55
+hasaPacked+_joint_0.1_0_0_0	Al_III	141	formula	1	@flex orb0 orb1 orb2 orb3	3	6	31	0	47
+hasaPacked+_joint_0.1_0_0_0	Si_IV	75	formula	1	@flex orb0 orb1 orb2 orb3	3	6	21	0	26
+hasaPacked+_joint_0.1_0_0_0	P_V	25	formula	1	@flex orb0 orb1 orb2 orb3	3	6	1	0	19
+hasaPacked+_joint_0.1_0_0_0	S_VI	130	formula	1	@flex orb0 orb1 orb2 orb3	3	6	1	0	67
+hasaPacked+_joint_0.1_0_0_0	Sc_III	114	formula	1	@flex orb0 orb1 orb2 orb3	4	8	41	0	22
+hasaPacked+_joint_0.1_0_0_0	Ti_IV	63	formula	1	@flex orb0 orb1 orb2 orb3	4	8	33	0	11
+hasaPacked+_joint_0.1_0_0_0	V_V	115	formula	1	@flex orb0 orb1 orb2 orb3	4	8	22	0	33
+hasaPacked+_joint_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasaPacked+_joint_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
+hasaByte+_joint_0.1_0_0_0	H	97	formula	1	@flex orb0 orb1 orb2 orb3	0	0	1	0	27
+hasaByte+_joint_0.1_0_0_0	Li	104	formula	1	@flex orb0 orb1 orb2 orb3	2	4	1	0	38
+hasaByte+_joint_0.1_0_0_0	Na	136	formula	1	@flex orb0 orb1 orb2 orb3	2	4	34	1	27
+hasaByte+_joint_0.1_0_0_0	K	116	formula	1	@flex orb0 orb1 orb2 orb3	3	6	40	1	20
+hasaByte+_joint_0.1_0_0_0	Be	162	formula	1	@flex orb0 orb1 orb2 orb3	2	4	1	0	70
+hasaByte+_joint_0.1_0_0_0	Rb	202	graph	1	@flex orb0 orb1 orb2 orb3	3	6	45	1	10
+hasaByte+_joint_0.1_0_0_0	Cs	216	formula	1	@flex orb0 orb1 orb2 orb3	3	6	73	1	16
+hasaByte+_joint_0.1_0_0_0	Mg	256	formula	1	@flex orb0 orb1 orb2 orb3	3	6	36	0	51
+hasaByte+_joint_0.1_0_0_0	Ca	59	formula	1	@flex orb0 orb1 orb2 orb3	3	6	37	1	7
+hasaByte+_joint_0.1_0_0_0	Sr	131	formula	1	@flex orb0 orb1 orb2 orb3	3	6	51	1	23
+hasaByte+_joint_0.1_0_0_0	Ba	112	formula	1	@flex orb0 orb1 orb2 orb3	3	6	56	1	13
+hasaByte+_joint_0.1_0_0_0	SPARC	3391	formula	2	bias T2(x0) T3(x0) T6(x0) T2(x2) T3(x2) T4(x2) T2(x3) T3(x3) x3*x1 x3*x2	11	22	702	1	24
+hasaByte+_joint_0.1_0_0_0	Pantheon	1473	formula	3	bias T3(x0) T5(x0) T7(x0) T8(x0) 1/x0 log(1+z)	7	14	172	0	86
+hasaByte+_joint_0.1_0_0_0	Planck	83	formula	0		0	0	47	1	0
+hasaByte+_joint_0.1_0_0_0	Li_III	68	formula	1	@flex orb0 orb1 orb2 orb3	0	0	1	0	26
+hasaByte+_joint_0.1_0_0_0	Be_IV	12	formula	1	@flex orb0 orb1 orb2 orb3	0	0	1	0	23
+hasaByte+_joint_0.1_0_0_0	B_III	131	formula	1	@flex orb0 orb1 orb2 orb3	2	4	1	0	63
+hasaByte+_joint_0.1_0_0_0	C_IV	14	graph	1	@flex orb0 orb1 orb2 orb3	2	4	1	0	9
+hasaByte+_joint_0.1_0_0_0	N_V	20	graph	1	@flex orb0 orb1 orb2 orb3	2	4	1	0	15
+hasaByte+_joint_0.1_0_0_0	Ne_VIII	99	formula	1	@flex orb0 orb1 orb2 orb3	1	2	1	0	54
+hasaByte+_joint_0.1_0_0_0	Al_III	141	formula	1	@flex orb0 orb1 orb2 orb3	3	6	31	0	46
+hasaByte+_joint_0.1_0_0_0	Si_IV	75	formula	1	@flex orb0 orb1 orb2 orb3	3	6	21	0	25
+hasaByte+_joint_0.1_0_0_0	P_V	25	formula	1	@flex orb0 orb1 orb2 orb3	3	6	1	0	18
+hasaByte+_joint_0.1_0_0_0	S_VI	130	formula	1	@flex orb0 orb1 orb2 orb3	3	6	1	0	66
+hasaByte+_joint_0.1_0_0_0	Sc_III	114	formula	1	@flex orb0 orb1 orb2 orb3	4	8	41	0	21
+hasaByte+_joint_0.1_0_0_0	Ti_IV	63	formula	1	@flex orb0 orb1 orb2 orb3	4	8	33	0	10
+hasaByte+_joint_0.1_0_0_0	V_V	115	formula	1	@flex orb0 orb1 orb2 orb3	4	8	22	0	32
+hasaByte+_joint_0.1_0_0_0	Eclipsing	26	graph	0		0	0	27	0	0
+hasaByte+_joint_0.1_0_0_0	ProperMotion	50	graph	0		0	0	51	0	0
