@@ -1,0 +1,351 @@
+{
+  "exhaustive": {
+    "pairs": 729,
+    "compatible_pairs": 131,
+    "valid_bijections": 174,
+    "cases": 2572,
+    "determined": 2492,
+    "ambiguous_but_determined": 92
+  },
+  "example": {
+    "left": [
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "right": [
+      2,
+      0,
+      1,
+      3,
+      4
+    ],
+    "observations": {},
+    "costs": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "maps": 12,
+    "common": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    ],
+    "writers": 2,
+    "questions": [
+      0,
+      1
+    ],
+    "batch_cost": 2,
+    "adaptive_cost": 2,
+    "worst_writer": 6,
+    "total": 8,
+    "full_map_cost": 3,
+    "survivors": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        3
+      ]
+    ],
+    "actual_urhasa_codes": [
+      [
+        "1110100",
+        "1110100"
+      ],
+      [
+        "1110100",
+        "1110100"
+      ]
+    ],
+    "nested_input_checks": 160
+  },
+  "orientation": {
+    "audit": {
+      "left": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "right": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "observations": {},
+      "costs": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "maps": 8,
+      "common": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ]
+      ],
+      "writers": 2,
+      "questions": [
+        0,
+        1
+      ],
+      "batch_cost": 2,
+      "adaptive_cost": 2,
+      "worst_writer": 8,
+      "total": 10
+    },
+    "plans": [
+      {
+        "mapping": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "generator": [
+          "b",
+          [
+            "b",
+            [
+              "b",
+              0
+            ]
+          ]
+        ],
+        "square": [
+          "b",
+          [
+            "b",
+            0
+          ]
+        ]
+      },
+      {
+        "mapping": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "generator": [
+          "b",
+          0
+        ],
+        "square": [
+          "b",
+          [
+            "b",
+            0
+          ]
+        ]
+      },
+      {
+        "mapping": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "generator": [
+          "b",
+          0
+        ],
+        "square": [
+          "b",
+          [
+            "b",
+            0
+          ]
+        ]
+      },
+      {
+        "mapping": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "generator": [
+          "b",
+          [
+            "b",
+            [
+              "b",
+              0
+            ]
+          ]
+        ],
+        "square": [
+          "b",
+          [
+            "b",
+            0
+          ]
+        ]
+      },
+      {
+        "mapping": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "generator": [
+          "b",
+          0
+        ],
+        "square": [
+          "b",
+          [
+            "b",
+            0
+          ]
+        ]
+      },
+      {
+        "mapping": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "generator": [
+          "b",
+          [
+            "b",
+            [
+              "b",
+              0
+            ]
+          ]
+        ],
+        "square": [
+          "b",
+          [
+            "b",
+            0
+          ]
+        ]
+      },
+      {
+        "mapping": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "generator": [
+          "b",
+          [
+            "b",
+            [
+              "b",
+              0
+            ]
+          ]
+        ],
+        "square": [
+          "b",
+          [
+            "b",
+            0
+          ]
+        ]
+      },
+      {
+        "mapping": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "generator": [
+          "b",
+          0
+        ],
+        "square": [
+          "b",
+          [
+            "b",
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "restricted": {
+    "restricted_maps": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        0,
+        1,
+        3,
+        2,
+        4,
+        5
+      ],
+      [
+        1,
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        1,
+        0,
+        2,
+        3,
+        5,
+        4
+      ]
+    ],
+    "batch": [
+      3,
+      [
+        0,
+        2,
+        4
+      ]
+    ],
+    "adaptive": 2
+  }
+}

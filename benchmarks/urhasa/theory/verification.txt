@@ -1,0 +1,53 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Correspondence.lean passed
+Experiments.lean passed
+Cost.lean passed
+Core.lean passed
+'UrHASA.push_seq' depends on axioms: [propext]
+'UrHASA.push_back' depends on axioms: [propext, Quot.sound]
+'UrHASA.push_forward' depends on axioms: [propext, Quot.sound]
+'UrHASA.push_inj' depends on axioms: [propext, Quot.sound]
+'UrHASA.primitive' does not depend on any axioms
+'UrHASA.substitute' does not depend on any axioms
+'UrHASA.lift_terms' depends on axioms: [Quot.sound]
+'UrHASA.bridge_iff' depends on axioms: [propext, Quot.sound]
+'UrHASA.Bridge.reverse' does not depend on any axioms
+'UrHASA.Bridge.trans' depends on axioms: [propext, Quot.sound]
+'UrHASA.same_nested' depends on axioms: [Quot.sound]
+'UrHASA.same_reverse' depends on axioms: [propext, Quot.sound]
+'UrHASA.same_iff_auto' depends on axioms: [propext, Quot.sound]
+'UrHASA.auto_iff_commutes' depends on axioms: [propext, Quot.sound]
+'UrHASA.same_pre' depends on axioms: [propext, Quot.sound]
+'UrHASA.bridge_pre' depends on axioms: [propext, Quot.sound]
+'UrHASA.compatible_pre' depends on axioms: [propext, Quot.sound]
+'UrHASA.relative_grounded' depends on axioms: [propext]
+'UrHASA.separates_enough' depends on axioms: [propext, Quot.sound]
+'UrHASA.path_separates' depends on axioms: [propext, Quot.sound]
+'UrHASA.enough_iff' depends on axioms: [propext, Quot.sound]
+'UrHASA.determined_iff' depends on axioms: [propext, Quot.sound]
+'UrHASA.batch_suffices' depends on axioms: [propext, Quot.sound]
+'UrHASA.path_witness' depends on axioms: [propext]
+'UrHASA.adaptive_iff_batch' depends on axioms: [propext, Quot.sound]
+'UrHASA.hitting_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Extension.terms' does not depend on any axioms
+'UrHASA.Extension.bridges' depends on axioms: [propext, Quot.sound]
+'UrHASA.Extension.meanings' depends on axioms: [Quot.sound]
+'UrHASA.Extension.evidence' depends on axioms: [propext, Quot.sound]
+'UrHASA.fits_same' does not depend on any axioms
+'UrHASA.fits_transfer' depends on axioms: [propext, Quot.sound]
+'UrHASA.paid_path' depends on axioms: [propext]
+'UrHASA.paid_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.paid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.core_uniform' depends on axioms: [propext, Quot.sound]
+'UrHASA.uniform_core' depends on axioms: [propext, Quot.sound]
+'UrHASA.core_iff' depends on axioms: [propext, Quot.sound]
+'UrHASA.core_closed' depends on axioms: [Quot.sound]
+'UrHASA.core_greatest' depends on axioms: [propext, Quot.sound]
+'UrHASA.core_monotone' does not depend on any axioms
+'UrHASA.full_core_iff' depends on axioms: [propext, Quot.sound]
+'UrHASA.Extension.core' depends on axioms: [propext, Quot.sound]
+Audited 43 public results
+45959c14f9123452eff33a8b0c25a58fe2f7fdf7c43eba7cc684636378994ce4  Correspondence.lean
+49f09ee206d015b6b886a7ed62eea82432951bce4fddd049d048a7ecdd87a8d5  Experiments.lean
+abd6ae305ddd786ad02264d378b9ca3f689bb1f40369552999accbd7459dac41  Cost.lean
+eabd7a171a0157d56e0b4366b1be81ee0a7e481505f7760d73b59d1eb301bc81  Core.lean
