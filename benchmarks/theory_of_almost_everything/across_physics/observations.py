@@ -44,6 +44,15 @@ class Task:
 
 
 def get():
+    if "TAE_SNAPSHOT" in os.environ:
+        from language import inputs
+        path=Path(os.environ["TAE_SNAPSHOT"])
+        df=pd.read_csv(path/"splits.tsv.gz",sep="\t",float_precision="round_trip")
+        for s,x in inputs((path/"design.bin").read_bytes()):
+            part=df[df.name==s].sort_values("i")
+            kind="time" if s in ("CO2","Sunspots") else "run" if s=="CMS" else "random"
+            yield Task(s,x,part.target.to_numpy(),part.group.to_numpy(),kind)
+        return
     here=Path.cwd()
     for s in DEV+TARGET:
         try:

@@ -27,6 +27,13 @@ def check():
         for t,(name,recon) in zip(data,read_archive(xbytes,archive),strict=True):
             tr,_,_=t.parts(SEED)
             assert name==t.name and max(abs(t.y-recon))<=t.y[tr].std()*.1
+    from edges import chunks,decode
+    for fn in ("direct_graph","hasa_graph","all_graph","combined"):
+        packets=chunks(xbytes,(root/(fn+".bin")).read_bytes())
+        for t,(name,x,packet) in zip(data,packets,strict=True):
+            limit=.1*t.y[t.parts(SEED)[0]].std()
+            assert name==t.name and max(abs(decode(name,x,packet)-t.y))<=limit
+    print("Verified four additional archives including all combined pointwise limits")
     for t,(name,x) in zip(data,inputs(xbytes),strict=True):
         assert name==t.name and np.array_equal(x,t.x)
         a=dictionary(name,x)[0]
