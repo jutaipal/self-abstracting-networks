@@ -131,3 +131,5 @@ urHASA-training-loop · [One controlled experiment](grammar_one/branch/README.md
 urHASA-training-loop · [Shared composition rules](grammar_one/sharing/README.md) tests exact adaptive schedules, unlabelled subpanel induction and one-shot transfer after a reset.
 
 urHASA-training-loop · [Incomplete three-operation evidence](grammar_one/incomplete/README.md) tests minimal additional experiments, implication discovery, the limit of extrapolation and fresh one-shot calculations.
+
+urHASA-training-loop · [Sharing and four-operation exceptions](grammar_one/exceptions/README.md) derives four implication templates with no fully observed pairs and tests the minimum direct experiments for missing and unexpected behaviours.

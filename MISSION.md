@@ -79,3 +79,5 @@ Test whether an outer writer can learn translations between supplied description
 [Shared composition rules](benchmarks/urhasa/grammar_one/sharing/README.md) tests whether short calculations and controlled measurements can identify which operations change together. Track the setup cost and subsequent cost of a fresh state separately.
 
 [Sharing from incomplete data](benchmarks/urhasa/grammar_one/incomplete/README.md) distinguishes the cost of learning a compact implication, certifying a full response catalogue and testing a four-operation exception directly.
+
+[Open pair evidence](benchmarks/urhasa/grammar_one/exceptions/README.md) separates learning without a complete pair from certifying a rule. Distinguish a disputed type that never appears from a measured result outside the family.
