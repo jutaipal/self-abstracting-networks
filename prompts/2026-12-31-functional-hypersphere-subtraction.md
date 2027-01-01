@@ -120,3 +120,13 @@
 - **Follow-up Commit:** `c3bfbe3` — Break FHS Wall 4 (`S6_NestedIntrinsicDim`: `fhs_tensor3_cp_subspace` + `fhs_stein_data_subspaces` with exact closed-form `SO(3)` Givens alignment recovering all 3 rotated nested modes on 3/3 seeds, `FHS_Crystal_Tensor3CP` `ID 1.565 -> 0.975` / `OOD 3.107 -> 1.691` at 115 FLOPs, `IterativeFHSLoop_Tensor3CP` `ID 0.805 / OOD 1.480`, `FHS_BiDir_Tensor3CP` `ID 0.698 / OOD 1.311 / OOD Cat 43.7% -> 12.9%`, `0.00` nodes on `S1_PureNoise`) and SGL Wall 3 (`U7_unseen_bootstrap_percolation`, $\theta^* = 1.5$: GPU-leashed continuous parameters inside promoted macros via `with_leashed_param`, `fit_leashed_step_programs_gpu`, and continuous-parameter MDL bit tax cutting RMSE `0.7830 -> 0.1977` / `Cat 26.1% -> 0.0%` on 3/3 seeds with `0.00` terms & `0` leashed proposals on `U5` clean & outlier nulls); `33/33` tests pass + zero-torch import check.
 
 > please go on
+
+## Follow-up Prompt (Remaining Wall A VarPro Riemannian Refinement & Stage 8 De Novo Raw-DNA Discovery)
+
+- **Date:** 2027-01-01 (UTC)
+- **Model / Reasoning Level:** unknown
+- **Research Branch:** `fhs-sgl-synthesis`
+- **Follow-up Commit:** `ea24538` — Solve Remaining Wall A (`S6_NestedIntrinsicDim`: pure-NumPy/SciPy `FHSGraph.refine_continuous_subspaces` Golub–Pereyra VarPro with QR Stiefel retraction + reversible `tanh -> sin` upgrade gated on untouched `X_cf`, cutting `FHS_Crystal_Tensor3CP` to `ID 0.2476` [7.59× vs Ensemble, beating `<0.25` target with ZERO neural residual] / `OOD 0.3517` [10.16×] / `OOD Cat 0.28%` [158× drop] in `3.00` nodes at `115` FLOPs, with `0.00` nodes on `S1_PureNoise`) and Stage 8 (`RawDNA_MPRA_Compound_Noise`: zero-torch `san/fhs/sequence.py` de novo raw 120-bp ACGT motif discovery vs. 4-replica 1D-CNN ensembles, cutting OOD RMSE `1.8078 -> 0.7434` [2.43×], `RareE5 3.7341 -> 0.9457` [3.95×], `OOD Cat 34.60% -> 5.47%` [6.33×] at 313× less FLOPs, recovering `14.0/15` true TF motifs with `0.00` decoys, `0.00` active nodes on `RawDNA_PlantedMotifs_NULL`, and `0.0` motifs / `0.00` active nodes on `RawDNA_RandomACGT_NULL`); `35/35` unit tests pass + zero-torch import check.
+
+> please continue to develop this
+
