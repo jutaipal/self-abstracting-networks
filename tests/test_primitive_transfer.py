@@ -33,6 +33,21 @@ class TransferTests(unittest.TestCase):
         np.testing.assert_array_equal(expected,run(x))
         np.testing.assert_array_equal(expected,read_tree(g.code()).logits(x))
 
+    def test_direct_whole_body_retrieval(self):
+        from benchmarks.primitive_transfer.retrieve import Bank
+        v = np.tile([1.,-1.,-1.,1.],4)[:,None]
+        donor = model(v*np.array([2.,1.,4.]))
+        target = model(v*np.array([3.,-2.,1.,6.]))
+        vocab = learn_vocabulary([donor])
+        grammar = FrozenExpressions([donor],vocab)
+        x = np.arange(16*10).reshape(10,16)%11
+        for level in (2,3,4):
+            bank = Bank(grammar,level)
+            prog,row = bank.select(target,(x,target.logits(x).argmax(1)),grammar)
+            self.assertEqual(row["retained"],target.weights[0].size//(1<<level))
+            self.assertEqual(relative_error(target,prog),0.)
+            np.testing.assert_array_equal(prog.logits(x),target.logits(x))
+
     def test_prefix_freeze_and_undo(self):
         net = model(np.random.default_rng(1).normal(size=(32,24)))
         v = learn_vocabulary([net])
