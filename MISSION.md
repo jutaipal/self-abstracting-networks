@@ -77,3 +77,5 @@ Test whether an outer writer can learn translations between supplied description
 [Audible voice transfer](benchmarks/urhasa/voice/multisinger/sharing/README.md) checks for absent attacks explicitly. A vowel can score perfectly after the consonant has vanished. Require joint transcriptions with negative and positive controls before reporting syllable success.
 
 [Task sensitivity at multiple scales](docs/F45_TASK_CHECKS.md) tests which distinctions survive a representation and its decision. The [voice audit](benchmarks/urhasa/voice/multisinger/f45/README.md) separates anonymous discovery of local change from recognition of the requested sound.
+
+[Connected voice and invalid composition](benchmarks/urhasa/voice/multisinger/identity/README.md) separates learning the connections, preserving the whole recording and naming its sounds. F29 requires joint observations or a justified interface. F45 tests whether the observer can detect a broken relation. The new benchmark leaves actual waveform trajectories intact. Generalising to unseen performers singing new words is open.
