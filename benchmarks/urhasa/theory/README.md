@@ -8,6 +8,8 @@ This follow-up to the [urHASA writer](../README.md) studies the missing alignmen
 
 ## What is supplied and what is inferred
 
+The [noisy observation extension](../noise/README.md) treats incomplete tables, bounded false answers, per-expression error and optimal adaptive acquisition. [Uncertain](Uncertain.lean), [NoisePlan](NoisePlan.lean) and [Repeat](Repeat.lean) have a [separate Lean audit](noise_audit.txt).
+
 The follow-up [finite implementation and nested tests](../discovery/README.md) now infer the candidate maps and the common fragment from local observation tables through `UrHASA.discover`. The historical proofs and five-symbol checks below predate that implementation.
 
 Let $A,B$ be single-sorted languages with executable, total, finite-arity operations on carriers $X,Y$. A carrier is the set of possible values. Different languages can have different primitives. Let $T(A)$ include every finite term operation built from the primitives of $A$, projections and substitution. Equality is exact equality of operations. This is a result about interpretations of languages, with no claim that two unrestricted deductive theories have identical theorems.

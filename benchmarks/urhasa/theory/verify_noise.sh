@@ -6,14 +6,16 @@ out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 export LEAN_PATH="$out"
 "$lean" --version
-for file in Uncertain NoisePlan; do
+for file in Uncertain NoisePlan Repeat; do
   "$lean" -DwarningAsError=true -o "$out/$file.olean" "$file.lean"
   echo "$file.lean passed"
 done
 # Check every named public result, including its transitive dependencies.
-echo 'import NoisePlan' > "$out/Audit.lean"
+echo 'import Repeat' > "$out/Audit.lean"
 awk '$1 == "theorem" { print "#print axioms UrHASA.Uncertain."$2 }' \
     Uncertain.lean NoisePlan.lean >> "$out/Audit.lean"
+awk '$1 == "theorem" { print "#print axioms UrHASA.Uncertain.Repeat."$2 }' \
+    Repeat.lean >> "$out/Audit.lean"
 "$lean" -DwarningAsError=true "$out/Audit.lean" | tee "$out/axioms"
 python3 - "$out/Audit.lean" "$out/axioms" <<'PY'
 import re, sys
@@ -30,4 +32,4 @@ for names in re.findall(r"depends on axioms: \[([^\]]*)\]", result):
         raise SystemExit("unexpected axioms: " + repr(unexpected))
 print(f"Audited {len(wanted)} public results")
 PY
-sha256sum Uncertain.lean NoisePlan.lean
+sha256sum Uncertain.lean NoisePlan.lean Repeat.lean

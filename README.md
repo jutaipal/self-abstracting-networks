@@ -8,6 +8,8 @@ If successful, the program would improve predictive modelling, but also enable d
 
 ## urHASA research branch
 
+[Choose experiments under missing and noisy observations](benchmarks/urhasa/noise/README.md) with `UrHASA.noisy`. Lean 4 establishes a worst-case coverage optimum under explicit error and budget limits. The finite pilot compares adaptive, fixed-batch and greedy acquisition.
+
 [Discover the common language from observations](benchmarks/urhasa/discovery/README.md) with `UrHASA.discover`. The solver reads separate finite operation tables, finds every compatible mapping and translates compounds whose meaning is independent of that choice. Testing the whole expression first improved coverage under limited work. Both orders tied with unlimited checks.
 
 [Which operations can be translated before the correspondence is known?](benchmarks/urhasa/theory/README.md) The Lean 4 theory identifies the largest language supported by the evidence and gives an exact experiment cost under explicit symmetry assumptions. A half-turn can be identifiable while a single step remains ambiguous.
