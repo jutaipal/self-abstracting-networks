@@ -1,0 +1,44 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Checking OptimalWormhole.lean
+Checking Synthesis.lean
+Checking Nested.lean
+Checking NestedDecoder.lean
+Checking NestedSearch.lean
+Checking NestedModel.lean
+Checking NestedOptimal.lean
+Checking NestedPayload.lean
+Checking NestedCounts.lean
+Checking StopBounds.lean
+Checking StopSearch.lean
+Checking StopProof.lean
+Checking StopPolicy.lean
+Checking StopReplay.lean
+Checking StopDecision.lean
+Checking StopGrid.lean
+Stopping results audited 38 dependencies ['Classical.choice', 'Quot.sound', 'propext']
+Both compiled runs identical
+48 example decisions checked
+2592 grid jobs with two live policies checked against exhaustive models
+480 folds verified at horizon 11, 43200 policies enumerated at horizon 7
+Full cost spectra checked over 11221353057384 trees across folds at horizon 11
+Historical read/probe units for one trace per grid job 326376
+B 8 price 0/1 mean literal/fixed/learn/full/hindsight 105.0 105.0 105.0 105.0 105.0 full matches minimum bits 1 learn beats/ties/loses to fixed 0 162 0
+B 40 price 0/1 mean literal/fixed/learn/full/hindsight 105.0 75.043 75.043 75.043 75.043 full matches minimum bits 1 learn beats/ties/loses to fixed 0 162 0
+B 200 price 0/1 mean literal/fixed/learn/full/hindsight 105.0 65.889 65.901 65.889 65.889 full matches minimum bits 121 learn beats/ties/loses to fixed 0 160 2
+Ample budget, mean full/learn planning and charged exhaustive loss 351.667 274.086 64.988 learn worse than literal 0
+B 2048 price 0/1 mean literal/fixed/learn/full/hindsight 105.0 64.988 65.123 64.988 64.988 full matches minimum bits 162 learn beats/ties/loses to fixed 0 156 6
+B 8 price 1/16 mean literal/fixed/learn/full/hindsight 105.5 105.5 105.5 105.5 105.5 full matches minimum bits 1 learn beats/ties/loses to fixed 0 162 0
+B 40 price 1/16 mean literal/fixed/learn/full/hindsight 105.5 77.533 77.561 77.533 77.152 full matches minimum bits 1 learn beats/ties/loses to fixed 0 160 2
+B 200 price 1/16 mean literal/fixed/learn/full/hindsight 105.5 73.401 73.176 77.751 72.947 full matches minimum bits 121 learn beats/ties/loses to fixed 16 146 0
+Ample budget, mean full/learn planning and charged exhaustive loss 351.667 73.938 120.707 learn worse than literal 3
+B 2048 price 1/16 mean literal/fixed/learn/full/hindsight 105.5 73.401 73.176 87.373 72.956 full matches minimum bits 162 learn beats/ties/loses to fixed 16 146 0
+B 8 price 1/2 mean literal/fixed/learn/full/hindsight 109.0 109.0 109.0 109.0 109.0 full matches minimum bits 1 learn beats/ties/loses to fixed 0 162 0
+B 40 price 1/2 mean literal/fixed/learn/full/hindsight 109.0 94.333 92.457 95.0 90.432 full matches minimum bits 1 learn beats/ties/loses to fixed 26 136 0
+B 200 price 1/2 mean literal/fixed/learn/full/hindsight 109.0 96.309 92.901 160.003 90.691 full matches minimum bits 126 learn beats/ties/loses to fixed 28 132 2
+Ample budget, mean full/learn planning and charged exhaustive loss 309.012 27.012 510.741 learn worse than literal 47
+B 2048 price 1/2 mean literal/fixed/learn/full/hindsight 109.0 96.309 92.901 222.747 90.691 full matches minimum bits 162 learn beats/ties/loses to fixed 28 132 2
+B 8 price 4/1 mean literal/fixed/learn/full/hindsight 137.0 137.0 137.0 137.0 137.0 full matches minimum bits 1 learn beats/ties/loses to fixed 0 162 0
+B 40 price 4/1 mean literal/fixed/learn/full/hindsight 137.0 137.0 137.0 236.907 137.0 full matches minimum bits 1 learn beats/ties/loses to fixed 0 162 0
+B 200 price 4/1 mean literal/fixed/learn/full/hindsight 137.0 137.0 137.0 667.728 137.0 full matches minimum bits 102 learn beats/ties/loses to fixed 0 162 0
+Ample budget, mean full/learn planning and charged exhaustive loss 167.753 4.0 3629.531 learn worse than literal 0
+B 2048 price 4/1 mean literal/fixed/learn/full/hindsight 137.0 137.0 137.0 760.815 137.0 full matches minimum bits 96 learn beats/ties/loses to fixed 0 162 0

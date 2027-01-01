@@ -4,6 +4,10 @@
 
 [Protocol](PROTOCOL.md) · [General paths](OptimalWormhole.lean) · [Synthesis](Synthesis.lean) · [Timing and deployment](Deployment.lean) · [Necessity](Counterfactual.lean) · [Examples](Examples.lean) · [Price limit](PriceLimit.lean) · [Verification](results/verification.txt)
 
+## [When further abstraction pays for its search](STOPPING.md)
+
+A data-dependent lower bound certifies when another probe cannot repay its cost. A second rule learns when to stop earlier from historical search traces. On the five-row example, certification took 551 planning units compared with 7,791 for exhaustive search. [Held-out results](stopping_results/heldout.tsv) include the cases in which stopping early lost compression.
+
 ## [Extension to multiple nested representations](NESTED.md)
 
 The [nested optimiser](NestedOptimal.lean) derives which curves to build, which ordered blocks to combine and how many definitions to keep. It returns **all optimal build and retention counts**. In the five-row example it constructs three definitions and keeps two. The gain over the best flat dictionary is one bit. [Budget and storage tests](nested_results/examples.tsv) show when that gain disappears.
