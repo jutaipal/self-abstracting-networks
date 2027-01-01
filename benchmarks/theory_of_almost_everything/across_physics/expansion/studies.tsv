@@ -1,0 +1,6 @@
+study	family	unit	measured	sd_main	sd_extra	reference	ref_sd	source
+Grenoble	neutron	m_per_s2	9.866	0.042	0.006	9.80507	0.00002	https://arxiv.org/abs/1902.08775
+Boulder_Al	clock	1e-17	4.1	1.6	0	3.5983102813	0	https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=905055
+JILA_Sr	clock	1e-20_per_mm	9.8	2.3	0	10.9	0	https://doi.org/10.1038/s41586-021-04349-7
+Wisconsin_Sr	clock	1e-19_per_cm	12.4	0.7	2.5	10.9	0	https://doi.org/10.1038/s41467-023-40629-8
+Tokyo_Sr	clock	1e-18	49337.8	4.3	0	49337.1	1.4	https://doi.org/10.1038/s41566-020-0619-8
