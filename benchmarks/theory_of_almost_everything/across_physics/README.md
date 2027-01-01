@@ -1,5 +1,7 @@
 # The Theory of Almost Everything across physics
 
+**Follow-up on 42 tasks** · [Quantum matter and gravity](expansion/README.md) adds 1,083 measurements, tests whether a common calibration creates an apparent conflict and compares specialised models with a single polynomial carrying the same information. The original 27-task results below remain fixed.
+
 [Four-page report](Across_Physics.pdf) · [Study protocol](PROTOCOL.md) · [Full numerical checks](results/verification.txt) · [Separate spectroscopy experiment](../README.md)
 
 **Result.** A shared interpreter can describe 11,580 recorded target values in 27 tasks within a chosen tolerance. The smallest archive we produced at the primary limit was 3,400 bytes given 65,866 bytes of input data and the decoder. Of those 3,400 bytes, 2,671 pay for residuals and encoding flags. Only 5 of 17 evaluation tasks passed both validation and test without those stored answers. H-ASA tied a supplied formula library on this endpoint. This is a bounded search over selected data products. It leaves the shortest possible physical theory unknown.
