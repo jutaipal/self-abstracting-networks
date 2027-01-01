@@ -1,0 +1,604 @@
+{
+  "complement": {
+    "both_orders": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        40
+      ],
+      "best_paths": [
+        2
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 32,
+      "reverse_bits": [
+        40
+      ],
+      "total": [
+        40
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    },
+    "boundary": {
+      "arrow_margin": [
+        12
+      ],
+      "best_path": [
+        39
+      ],
+      "best_paths": [
+        1
+      ],
+      "identified_correct": 32,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 0,
+      "reverse_bits": [
+        53
+      ],
+      "total": [
+        39
+      ],
+      "truth_optimal": 32,
+      "unique": 32
+    },
+    "symmetric": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        53
+      ],
+      "best_paths": [
+        2
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 32,
+      "reverse_bits": [
+        53
+      ],
+      "total": [
+        53
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    }
+  },
+  "coordinates": {
+    "both_orders": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        40
+      ],
+      "best_paths": [
+        2
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 32,
+      "reverse_bits": [
+        40
+      ],
+      "total": [
+        40
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    },
+    "boundary": {
+      "arrow_margin": [
+        12
+      ],
+      "best_path": [
+        39
+      ],
+      "best_paths": [
+        1
+      ],
+      "identified_correct": 32,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 0,
+      "reverse_bits": [
+        53
+      ],
+      "total": [
+        39
+      ],
+      "truth_optimal": 32,
+      "unique": 32
+    },
+    "symmetric": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        53
+      ],
+      "best_paths": [
+        2
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 32,
+      "reverse_bits": [
+        53
+      ],
+      "total": [
+        53
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    }
+  },
+  "cycle": {
+    "both_orders": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        40
+      ],
+      "best_paths": [
+        36
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 32,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 0,
+      "reverse_bits": [
+        40
+      ],
+      "total": [
+        40
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    },
+    "boundary": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        39
+      ],
+      "best_paths": [
+        18
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 32,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 0,
+      "reverse_bits": [
+        53
+      ],
+      "total": [
+        39
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    },
+    "symmetric": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        53
+      ],
+      "best_paths": [
+        144
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 32,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 0,
+      "reverse_bits": [
+        53
+      ],
+      "total": [
+        53
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    }
+  },
+  "opposite_truth": {
+    "both_orders": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        40
+      ],
+      "best_paths": [
+        2
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 32,
+      "reverse_bits": [
+        40
+      ],
+      "total": [
+        40
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    },
+    "boundary": {
+      "arrow_margin": [
+        12
+      ],
+      "best_path": [
+        39
+      ],
+      "best_paths": [
+        1
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 32,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 0,
+      "reverse_bits": [
+        53
+      ],
+      "total": [
+        39
+      ],
+      "truth_optimal": 0,
+      "unique": 32
+    },
+    "symmetric": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        53
+      ],
+      "best_paths": [
+        2
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 32,
+      "reverse_bits": [
+        53
+      ],
+      "total": [
+        53
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    }
+  },
+  "ordinary": {
+    "both_orders": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        54
+      ],
+      "best_paths": [
+        2
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 32,
+      "reverse_bits": [
+        54
+      ],
+      "total": [
+        54
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    },
+    "boundary": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        53
+      ],
+      "best_paths": [
+        2
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 32,
+      "reverse_bits": [
+        53
+      ],
+      "total": [
+        53
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    },
+    "symmetric": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        53
+      ],
+      "best_paths": [
+        2
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 32,
+      "reverse_bits": [
+        53
+      ],
+      "total": [
+        53
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    }
+  },
+  "uniform": {
+    "both_orders": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        40
+      ],
+      "best_paths": [
+        2
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 32,
+      "reverse_bits": [
+        40
+      ],
+      "total": [
+        40
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    },
+    "boundary": {
+      "arrow_margin": [
+        12
+      ],
+      "best_path": [
+        39
+      ],
+      "best_paths": [
+        1
+      ],
+      "identified_correct": 32,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 0,
+      "reverse_bits": [
+        53
+      ],
+      "total": [
+        39
+      ],
+      "truth_optimal": 32,
+      "unique": 32
+    },
+    "symmetric": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        53
+      ],
+      "best_paths": [
+        2
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 0,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 32,
+      "reverse_bits": [
+        53
+      ],
+      "total": [
+        53
+      ],
+      "truth_optimal": 32,
+      "unique": 0
+    }
+  },
+  "uniform_null": {
+    "both_orders": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        138
+      ],
+      "best_paths": [
+        40320
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 32,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 0,
+      "reverse_bits": [
+        138
+      ],
+      "total": [
+        114
+      ],
+      "truth_optimal": 0,
+      "unique": 0
+    },
+    "boundary": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        137
+      ],
+      "best_paths": [
+        40320
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 32,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 0,
+      "reverse_bits": [
+        137
+      ],
+      "total": [
+        114
+      ],
+      "truth_optimal": 0,
+      "unique": 0
+    },
+    "symmetric": {
+      "arrow_margin": [
+        0
+      ],
+      "best_path": [
+        137
+      ],
+      "best_paths": [
+        40320
+      ],
+      "identified_correct": 0,
+      "identified_wrong": 0,
+      "multiple": 0,
+      "n": 32,
+      "no_gain": 32,
+      "raw": [
+        114
+      ],
+      "reversal_pair": 0,
+      "reverse_bits": [
+        137
+      ],
+      "total": [
+        114
+      ],
+      "truth_optimal": 0,
+      "unique": 0
+    }
+  }
+}
