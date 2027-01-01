@@ -119,3 +119,20 @@ def decide_stratified(train, screen, confirm, n=2):
     result = {k:_refine(parts,i,detail[k]) for i,k in enumerate(("source","detector"))}
     chosen = [k for k,v in result.items() if v["accepted"]]
     return ("both" if len(chosen)==2 else chosen[0] if chosen else "unresolved"),result,coeff
+
+
+def decide_augmented(train, screen, confirm, n=2):
+    """Keep previously detected components. Only fill gaps via stratification.
+
+    Two opportunities on the affected contrast cost one extra bit in a
+    union bound, assuming both sign tests are calibrated under the null.
+    Evidence from correlated observations remains diagnostic.
+    """
+    call,detail,coeff = decide_stratified(train,screen,confirm,n)
+    if call=="unidentified":
+        return call,detail,coeff
+    for record in detail.values():
+        record["stratified_decision"] = record["accepted"]
+        record["accepted"] = record["matched"] or record["accepted"]
+    chosen = [k for k,v in detail.items() if v["accepted"]]
+    return ("both" if len(chosen)==2 else chosen[0] if chosen else "unresolved"),detail,coeff
