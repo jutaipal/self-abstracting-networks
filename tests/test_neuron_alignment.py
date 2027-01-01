@@ -63,6 +63,17 @@ class AlignmentTests(unittest.TestCase):
                     decode_ordered(bad)
             self.assertIsNone(decode_ordered(encode_ordered(g))[1])
 
+    def test_time_export_with_mixed_seed_and_label(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from benchmarks.aligned_transfer.study import save_timings
+        with TemporaryDirectory() as d:
+            path = Path(d)/"times.json"
+            save_timings(path,{"prepare":123,75201:{"aligned":456}})
+            self.assertEqual(json.loads(path.read_text()),
+                             {"prepare":123,"75201":{"aligned":456}})
+
     def test_constant_and_invalid_probes(self):
         net,_,x = sample()
         sig = response_signatures(net,np.zeros_like(x))

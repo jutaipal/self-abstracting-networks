@@ -162,3 +162,16 @@
 - **Required regression test** Recompile the decoded output at fixed and shifted prices. Check identical codewords as well as coefficients at each return to the same price.
 
 The patch preserves input order when a DAG is already lowered and favours regenerated routes on ties. A further witness at seed 73559 went from 175 to 171 bits once after decoding a paid body, then stabilised. The deterministic learned-body writer now tries up to four strict improvements before returning. Tests cover both cases. The observed same-price codeword discrepancies fell from 11/40 to 0/40 sequences. All 60 follow-up expressions were stable across five passes. This is a bounded check, not a proof for every graph.
+
+## NA-01 · Mixed keys interrupted timing export
+
+- **Date** 2027-01-01
+- **Branch and commit** `math-graph-rank-splits`, study draft after `eaf5496c`.
+- **Severity** Evaluation workflow. Stopped the benchmark before test scoring.
+- **Status** Fixed with approval in the first committed study. Repeated selection and independent replay verified.
+- **Location** `benchmarks/aligned_transfer/study.py:219` in the draft, via `benchmarks/float_primitives/pilot.py:32`.
+- **Minimal reproducer** In the draft call `store(path, {"prepare": 1, 75201: {}})`.
+- **Observed symptom and impact** JSON sorting raised `TypeError: '<' not supported between instances of 'int' and 'str'`. The maps and selection records were already closed. Timings and test scores were missing.
+- **Root cause** The preparation label is a string. The per-model timing keys were integers. The shared serializer sorts before encoding keys as JSON strings.
+- **Temporary workaround** Replay the saved maps and choices for scores. Timings require a fresh run.
+- **Required regression test** `AlignmentTests.test_time_export_with_mixed_seed_and_label` checks the new timing writer, which normalizes the outer keys to strings. The rerun preserved both frozen files byte for byte. All 192 selected programs reproduced their saved hashes.
