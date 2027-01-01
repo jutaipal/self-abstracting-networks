@@ -1,0 +1,206 @@
+{
+  "dwarf": {
+    "2": {
+      "attempts": 7,
+      "expr": [
+        "root",
+        [
+          "K_over_G"
+        ]
+      ],
+      "packet": "11100110100000",
+      "stages": 1
+    },
+    "3/2": {
+      "attempts": 168,
+      "expr": [
+        "over",
+        [
+          "square",
+          [
+            "K_over_G"
+          ]
+        ],
+        [
+          "M"
+        ]
+      ],
+      "packet": "11100011100100100000100001",
+      "stages": 1
+    },
+    "5/3": {
+      "attempts": 150,
+      "expr": [
+        "over",
+        [
+          "K_over_G"
+        ],
+        [
+          "cbrt",
+          [
+            "M"
+          ]
+        ]
+      ],
+      "packet": "11100011100000100111100001",
+      "stages": 1
+    },
+    "8/5": {
+      "attempts": 4400,
+      "expr": [
+        "over",
+        [
+          "fifth",
+          [
+            "fourthroot",
+            [
+              "K_over_G"
+            ]
+          ]
+        ],
+        [
+          "root",
+          [
+            "M"
+          ]
+        ]
+      ],
+      "packet": "11100011101000101001100000100110100001",
+      "stages": 1
+    }
+  },
+  "maps": [
+    {
+      "base": "gravity",
+      "conflicts": [
+        {
+          "axis": "timescale",
+          "concept_a": "gravity",
+          "concept_b": "quantum_motion",
+          "resolution_rule": "Nested two-speed hierarchy: 'gravity' anchors the slow macro cadence while 'quantum_motion' fires in fast micro-bursts strictly inside residual/turnaround windows.",
+          "value_a": "slow_macro",
+          "value_b": "fast_micro"
+        }
+      ],
+      "context_gates": [
+        "Active gate: share one length scale across both components"
+      ],
+      "credits": [],
+      "gigo_coherence_checks": [
+        "Target intelligibility: output MUST remain natively coherent as 'science' (zero word-salad / random noise).",
+        "Orthogonality check: every source concept must remain individually recognizable on its assigned scale without cancelling another source.",
+        "Crystal preservation check: stripping the injected micro-motifs must still leave the intact macro skeleton of 'gravity'."
+      ],
+      "guarantee_summary": "Cross-domain semantic composition: structural orthogonality & conflict nesting audited; NO statistical FWER/MDL guarantee (no numeric target y).",
+      "guarantee_tier": "structural_heuristic_no_fwer",
+      "has_formal_guarantee": false,
+      "injected": [
+        "quantum_motion"
+      ],
+      "inspiration_associations": [],
+      "instruction": "nested_inject(['gravity', 'quantum_motion'] -> science)",
+      "kintsugi_shift_7d": null,
+      "kintsugi_vector_applied": false,
+      "locked_crystal_invariants": [],
+      "masterpiece_shift_7d": null,
+      "masterpiece_vector_applied": false,
+      "max_duration_s": null,
+      "mode": "nested_inject",
+      "nested_injection_rules": [],
+      "orthogonality_score": 0.7418,
+      "redundant_warning": false,
+      "rendered_output": null,
+      "target_medium": "science",
+      "target_projections": [
+        "[gravity -> science] Map granularity=hierarchical, timescale=slow_macro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'.",
+        "[quantum_motion -> science] Map granularity=discrete_atomic, timescale=fast_micro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'."
+      ],
+      "target_vector_7d": [
+        0.0,
+        -1.0,
+        -0.5,
+        -0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "title": null
+    },
+    {
+      "base": "hydrostatic",
+      "conflicts": [
+        {
+          "axis": "timescale",
+          "concept_a": "hydrostatic",
+          "concept_b": "pressure",
+          "resolution_rule": "Nested two-speed hierarchy: 'hydrostatic' anchors the slow macro cadence while 'pressure' fires in fast micro-bursts strictly inside residual/turnaround windows.",
+          "value_a": "slow_macro",
+          "value_b": "fast_micro"
+        }
+      ],
+      "context_gates": [
+        "Active gate: share one length scale across both components"
+      ],
+      "credits": [],
+      "gigo_coherence_checks": [
+        "Target intelligibility: output MUST remain natively coherent as 'science' (zero word-salad / random noise).",
+        "Orthogonality check: every source concept must remain individually recognizable on its assigned scale without cancelling another source.",
+        "Crystal preservation check: stripping the injected micro-motifs must still leave the intact macro skeleton of 'hydrostatic'."
+      ],
+      "guarantee_summary": "Cross-domain semantic composition: structural orthogonality & conflict nesting audited; NO statistical FWER/MDL guarantee (no numeric target y).",
+      "guarantee_tier": "structural_heuristic_no_fwer",
+      "has_formal_guarantee": false,
+      "injected": [
+        "pressure"
+      ],
+      "inspiration_associations": [],
+      "instruction": "nested_inject(['hydrostatic', 'pressure'] -> science)",
+      "kintsugi_shift_7d": null,
+      "kintsugi_vector_applied": false,
+      "locked_crystal_invariants": [],
+      "masterpiece_shift_7d": null,
+      "masterpiece_vector_applied": false,
+      "max_duration_s": null,
+      "mode": "nested_inject",
+      "nested_injection_rules": [],
+      "orthogonality_score": 0.7418,
+      "redundant_warning": false,
+      "rendered_output": null,
+      "target_medium": "science",
+      "target_projections": [
+        "[hydrostatic -> science] Map granularity=hierarchical, timescale=slow_macro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'.",
+        "[pressure -> science] Map granularity=discrete_atomic, timescale=fast_micro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'."
+      ],
+      "target_vector_7d": [
+        0.0,
+        -1.0,
+        -0.5,
+        -0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "title": null
+    }
+  ],
+  "neutron": {
+    "attempts": 1446,
+    "expr": [
+      "cbrt",
+      [
+        "over",
+        [
+          "square",
+          [
+            "D"
+          ]
+        ],
+        [
+          "g"
+        ]
+      ]
+    ],
+    "packet": "11100111100011100100100001100000",
+    "stages": 1
+  }
+}
