@@ -1,0 +1,15 @@
+# A small test of composition at the quantum–gravity interface
+
+1 January 2027 · rsgl-replicated-graph-injection · exploratory follow-up to [the archive](../expansion/README.md)
+
+## Question
+
+Can rules read separately from two accurate tables predict a third observable without fitting it? Do any of the selected measurements force an extra interaction? The earlier five study summaries and published burst results are already known. The synthetic generator and the physical composition hypothesis are supplied. This is an audit of representation, extrapolation and compatibility. It cannot establish uniqueness of a theory.
+
+## Before scoring
+
+* Use a two-level quantum clock in flat spacetime, a static Schwarzschild clock rate and the corresponding two-level signal in curved spacetime. Supply dimensionless phase x and positive metric coefficient z. Generate with at least 60 decimal digits of working precision, store at least 40 significant digits, check a second derivation. Fit separate H-ASA math graph projectors and the pooled alternatives on development rows only. Assess maximum absolute error at 1e-10 on unseen phases and radii, including extrapolation. Count neither graph lookup nor residual transmission as prediction. Use the pinned SemanticComposer numeric API for the difficult joint fit. Report separately what external coordinates or mechanisms are supplied.
+* Primary prediction uses proper time as the argument of the quantum evolution. Compare with ignoring gravity, adding two effects, direct learning and a fitted choice among short compositions. Charge choices conditional on the supplied grammar. Introduce a wrong-world control with a 1% change in gravitational redshift and the same pure laws. Use three seeds 74101–74103. Shuffle whole phase blocks preserving the pattern across radii, refit the composition selector and check whether it still passes. Keep test values outside selection.
+* Read the [lab summaries](../expansion/studies.tsv) separately and together. Compare fixed predictions to quoted errors, retaining only one independent Grenoble result. Add Fermi-LAT burst tests of energy-dependent propagation, using Vasileiou et al. (2013) tables I and III. Use linear dispersion as primary, quadratic separately on the same events. Check no dispersion and both signs at the Planck scale, state the intrinsic-lag assumption, and remove each source in turn. Do not fit a Gaussian likelihood to a published confidence interval.
+* Run each component, the pure laws together, their combination with each experimental block, observations together and the complete conjunction. Use a vector of tolerances, including 2 standard errors for lab summaries and the published 99% intervals for gamma-ray bursts. Show sensitivity. Never pool thousands of generated values into an observational likelihood. A conjunction is a consistency test and has no assigned joint confidence level.
+* Commit code, data, errors, checks, interpretation and instructions to rerun. Keep main unchanged.
