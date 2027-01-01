@@ -1,0 +1,19 @@
+{
+  "date": "2027-01-01",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "branch": "urHASA-connectome-mdl",
+  "base": "1f06acaaa184bf8f7dd4a9a1ac6f7e36f856a941",
+  "research_commits": [
+    "a16ab47373601fb9290794f44155b21606ea9325",
+    "be00b759132133b6cc8ad0e39739993a8c2a32af",
+    "d4d42951130802b8d55d3788e504206bd07d53a0",
+    "cc79eea634e3b5db8b54dbf799df2a9351a6dfd1",
+    "170c7f7ad5459fc4cd66cc702be1d803921731d9",
+    "f963e036e50dd6dfe8a2defaaa4e0f6902076312"
+  ],
+  "prompts": [
+    "too abstract, can you go through the brain and explain where is what math, I will send to neuroscientists. and describe the full model also",
+    "but I wanted to solve the whole graph, so that I would have mathematical and graph representation that has the same input output relationship as the connectome. Is that feasible? I want to see where the math operations lie, and does it make sense? does the fly need those exact and approximate computations where they are? check also that H-ASA can do the hierarchical equation structure needed to decompose the brain to math operators"
+  ]
+}
