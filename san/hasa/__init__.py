@@ -16,6 +16,7 @@ from .adaptive_acquisition import (
     AdaptiveExplorationController,
     SourceAcquisitionRecord,
 )
+from .calendar_plan import CalendarPlan, ExperimentCalendar, Launch, RivalQuestion
 from .cross_modal import (
     CrossModalBridgeReport,
     CrossModalReconciler,
@@ -186,6 +187,7 @@ from .reversible_abstractor import (
     audit_trajectory_manifold,
     project_manifold_preserving,
 )
+from .stable_release import ReleaseDecision, RiskTrajectory, StableRelease, score_trajectory
 from .state_potential import (
     AllPairsDataset,
     NeuralStatePotential,
@@ -252,6 +254,8 @@ from .types import (
 )
 
 __all__ = [
+    "CalendarPlan", "ExperimentCalendar", "Launch", "RivalQuestion",
+    "ReleaseDecision", "RiskTrajectory", "StableRelease", "score_trajectory",
     "AdaptiveAcquisitionTrace",
     "AdaptiveExplorationController",
     "AllPairsDataset",

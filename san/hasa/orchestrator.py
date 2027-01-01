@@ -30,6 +30,7 @@ import numpy as np
 
 from san.session.engine import SANSession
 
+from .calendar_plan import ExperimentCalendar
 from .experimental_direction import (
     ExperimentalDirectionHead,
     ModelDiagnosticsForExperiment,
@@ -892,6 +893,7 @@ class HASAOrchestrator:
         future_direction_head: Optional[ExperimentalDirectionHead] = None,
         future_budget_usd: Optional[float] = None,
         future_extra_diagnostics: Optional[Dict[str, float]] = None,
+        future_calendar: Optional[ExperimentCalendar] = None,
     ) -> None:
         self.mission = mission
         self.X_train = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
@@ -917,6 +919,9 @@ class HASAOrchestrator:
         self.visionary_worker = visionary_worker
         self.cross_modal_worker = cross_modal_worker
         self.consolidator = consolidator or CrystalFluidConsolidator()
+        if future_calendar is not None and (future_direction_head is None or future_budget_usd is None):
+            raise ValueError("future_calendar requires future_direction_head and future_budget_usd")
+        self.future_calendar = future_calendar
         self.future_direction_head = future_direction_head
         self.future_budget_usd = future_budget_usd
         self.future_extra_diagnostics = dict(future_extra_diagnostics or {})
@@ -1151,6 +1156,10 @@ class HASAOrchestrator:
                     else self.future_direction_head.plan_with_budget(diag_exp, float(self.future_budget_usd)).to_dict()
                 ),
             }
+            if self.future_calendar is not None:
+                future_dir_payload["calendar_plan"] = self.future_calendar.plan(
+                    self.future_direction_head, diag_exp, float(self.future_budget_usd)
+                ).to_dict()
 
         return HASARunReport(
             mission=self.mission,
