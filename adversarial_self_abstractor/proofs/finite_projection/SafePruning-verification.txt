@@ -1,0 +1,7 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+nohup lean -j1 -DwarningAsError=true SafePruning.lean
+e6727de9ff592c4dbfffa6564f834df39b5c17e8a2d75160d66e78496579fed7  SafePruning.lean
+'SafePruning.relabel' depends on axioms: [propext]
+'SafePruning.robust_iff' depends on axioms: [propext]
+'SafePruning.keep_frontier' depends on axioms: [propext]
+Exit code 0

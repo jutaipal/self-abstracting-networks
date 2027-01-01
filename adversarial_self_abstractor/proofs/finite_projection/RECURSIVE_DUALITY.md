@@ -1,5 +1,7 @@
 # Two sides, two choices, or two sufficient answers?
 
+**Result.** Two sides of a relation give a genuine duality. Two outcomes of a question give binary branching. Two available answers can be inefficient. The last section gives the precise condition for pruning answers without losing worst-case feasibility across subproblems.
+
 Finite theory note, 2027-01-01. This extends [the portfolio review](FRAME_REVIEW.md). Four subsequent changes on [the API branch through 2bf22201](https://github.com/jutaipal/self-abstracting-networks/compare/27ae52ec...2bf22201) concern cross-modal and long-tail modelling. They leave the reviewed projector and consolidator unchanged.
 
 ## What survives an arbitrary change of names?
@@ -73,3 +75,33 @@ Two target values can share a constant iff their distance is at most 2e. Below 1
 **Ablations and costs.** If given a unit-cost question asking whether the right flag or any spike is active, two answers suffice with one query. Computing that question by reading the original flags costs up to n+1. Charge feature acquisition explicitly. For n=1 the speedup vanishes. If a third answer adds fixed deployment cost H in units of one read and nothing else changes, it wins on the worst-case total for m independent invocations iff m(n−1) > H. This does not predict average latency on a skewed workload. At precision below one this particular shortcut cannot safely merge the central cases.
 
 For SAN, retain a candidate that adds no new covered rows if it cheaply resolves a region of ambiguity. Compare the full cost of routing, storing and executing the programs at each precision. A short depth in the index decoder says little about this cost.
+
+## When can SAN safely keep just two?
+
+Let V(a) be the set of inputs on which terminal program a satisfies the fixed checker. A terminal program may predict different things on different inputs. Give it fixed execution cost c(a). Discard programs with empty V(a) first. A chosen library L preserves feasibility for **every subproblem, every available set of binary questions and every worst-case budget** exactly when
+
+    for every a, some b in L has V(a) ⊆ V(b) and c(b) ≤ c(a).
+
+[SafePruning.lean](SafePruning.lean) proves both directions. The stronger constructive implication preserves the entire sequence of questions on each input. See [verification](SafePruning-verification.txt).
+
+**Sufficiency.** Replace each leaf by its dominating representative. Every accepted input remains accepted. The observation trace is unchanged, including repeated tests, so any price computed from the trace is unchanged. Terminal cost cannot rise.
+
+**Necessity.** For each a consider the subproblem V(a) with no permitted observations and budget c(a). Program a solves it. To maintain that guarantee, a retained program must solve the whole subproblem alone within budget. This uses the quantifier over all subproblems. A single known deployment with informative queries may allow further pruning.
+
+For a finite catalog, merge answers with identical validity sets and prices. Under the dominance order, take one representative of each remaining maximal class. Every class is dominated by a maximal one because each strict improvement visits a different class in a finite list. The theorem makes this selection sufficient and forces every universally safe library to include a representative of each maximal class. With equal prices only inclusion-maximal validity sets matter. This argument for sufficiency of all maximal classes uses finiteness. The Lean file proves the general criterion and necessity for each maximal class directly.
+
+**Why this resolves the example.** At equal costs V(C) is contained in the union of V(A) and V(B). Neither one contains V(C). Two answer types cover the entire domain, yet three maximal validity sets must be preserved for universal routing efficiency in this named library. This distinction does not involve the numerical labels, logarithms or the ambient physical dimension.
+
+**What to implement next.** For each proposed deletion, have the adversary find an accepted input of the outgoing program that defeats each proposed single replacement at the same or lower cost. Store those inputs. On a specific problem a composite replacement may still be economical. Include its selector in the program, reprice it, and verify it against the full check. Recalculate support sets as tolerance changes. Keep low-impact alternatives dormant if testing is incomplete. Different meanings of success such as preserving uncertainty, causal interpretation or tail errors must enter the checker explicitly.
+
+**Scope.** The theorem assumes a fixed nonnegative terminal price, trace-based observation costs and no shared installation or joint memory constraint. A shared setup fee must be accounted for at the portfolio level. The guarantee is preservation of acceptance and budget, not identical predictions unless the checker demands them. Treating an entire axiom system as a program would first require specifying its query access, proof checker and cost. No theorem here counts foundations of mathematics.
+
+## Reproduction
+
+All four Lean files are independent, use the prelude and were checked with Lean 4.37.1, single thread, warnings treated as errors. From this directory, run the following shell command for each file, substituting its name for FILE.
+
+```sh
+nohup lean -j1 -DwarningAsError=true FILE.lean >FILE.log 2>&1
+```
+
+Each verification log records the file digest and axiom dependencies. None of the listed results depends on an admitted proof or classical choice. The table for general real error and the interpretation for SAN are mathematical analysis outside Lean. There were no fitted or simulated data, performance benchmarks or changes to the API.
