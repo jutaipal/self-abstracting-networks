@@ -10,6 +10,8 @@
 
 [When composition predicts a missing observation](physics/loops/README.md) gives an exact criterion for differences of state values. A tree fits arbitrary readings. Closing a loop tests the rule. Neutral mercury selected reciprocal wavelength and 11 missing lines of ionised mercury had a mean absolute error of 0.0012 nm. The established Ritz combination principle and direct algebra gave the same forecasts. This is a reconstruction conditional on known line assignments.
 
+[Can disagreement locate a missing distinction?](physics/loops/residuals/README.md) A coherent change to every transition involving one level disappears from every loop check. Merging distinct levels can create a measurable disagreement. On 70 deliberate mergers the nominal diagnostic made no calls. Relaxing the uncertainty assumption identified seven, six also found by the graph shortcut. Once the location was given, separations transferred between neighbouring measurements within a single experimental reference.
+
 ## What would count as a prediction?
 
 Suppose the fine state evolves by $F$, the large-scale state by $G$, and $P$ tells an observer which large-scale state a fine state represents. An exact composition must satisfy

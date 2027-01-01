@@ -55,6 +55,10 @@ A [separate urHASA study](https://github.com/jutaipal/self-abstracting-networks/
 * **Likely unlock** — Use independent assignments or a blinded intervention. Measure a transition by two distinct routes with frozen calibrations.
 * **Smallest discriminating experiment** — Randomise access to SC and urHASA before candidate rules are proposed. Balance time and compute, conceal the originating system and ask for a prediction of a new measurement in each of several independent systems. Count abstentions and score after charging for the choice of primitive and observation map.
 
+## Follow-up
+
+[Hidden mercury levels](residuals/README.md) tests whether a failed loop can identify a missing state. Two loops that meet only at that state can distinguish the error from a single bad line under explicit assumptions. In the actual catalogue most mergers could not be localised. The nominal test abstained on every case.
+
 ## Reproduce
 
 From the repository root, with Lean 4.16.0, Python 3.12.16, NumPy 2.3.5 and the same project dependencies as the preceding study, run

@@ -71,3 +71,5 @@ On `hasa-backward-forward`, [finite replay and clock construction](benchmarks/ur
 [Compositional Theory of Everything on measured data](benchmarks/urhasa/backward_forward/common_present/physics/README.md) compares quantum systems in gravity across neutron, white dwarf and clock measurements. Direct algebra matches the tools at fixed scientific inputs. Test discovery separately by withholding the choice of primitives.
 
 [Predictive constraints from connected measurements](benchmarks/urhasa/backward_forward/common_present/physics/loops/README.md) asks when a shared representation rules out an observation. Eleven mercury lines test transfer of a coordinate. The direct solution ties the compositional tools.
+
+[Hidden mercury levels](benchmarks/urhasa/backward_forward/common_present/physics/loops/residuals/README.md) tests when disagreement can locate a missing distinction. The nominal check abstained on all 70 masks. Six supplied sites allowed accurate separation forecasts within a single source. Independent calibration is the next test.
