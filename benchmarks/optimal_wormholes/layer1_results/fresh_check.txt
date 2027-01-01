@@ -1,0 +1,14 @@
+magnitude 8 RMSE base/simple/group/confirmed 0.64107 0.64107 0.64107 0.70531 fitted group/confirmed 8 7 with terms 8 7
+ring 8 RMSE base/simple/group/confirmed 0.95642 0.51706 0.50116 0.50116 fitted group/confirmed 8 8 with terms 8 8
+linear 8 RMSE base/simple/group/confirmed 0.39607 0.39607 0.39607 0.39607 fitted group/confirmed 8 8 with terms 8 8
+product 8 RMSE base/simple/group/confirmed 0.39876 0.39876 0.39876 0.39876 fitted group/confirmed 8 8 with terms 8 8
+local 8 RMSE base/simple/group/confirmed 1.03149 0.45777 0.45777 0.45777 fitted group/confirmed 8 8 with terms 8 8
+spectral 8 RMSE base/simple/group/confirmed 0.63617 0.45914 0.45914 0.45914 fitted group/confirmed 8 8 with terms 8 8
+mixed 8 RMSE base/simple/group/confirmed 0.84876 0.76219 0.69436 0.69436 fitted group/confirmed 7 7 with terms 7 7
+noise 8 RMSE base/simple/group/confirmed 0.39333 0.39333 0.39333 0.3934 fitted group/confirmed 4 0 with terms 0 0
+shuffled 8 RMSE base/simple/group/confirmed 1.0775 1.0775 1.0775 1.07728 fitted group/confirmed 4 0 with terms 0 0
+signal 56 RMSE base/simple/group/confirmed 0.73976 0.53392 0.51831 0.53009 fitted group/confirmed 55 54 with terms 55 54
+confirmed vs base W/T/L 30 25 1 seeds with lower MSE 8
+confirmed vs simple W/T/L 7 46 3 seeds with lower MSE 4
+confirmed vs group W/T/L 0 55 1 seeds with lower MSE 0
+permutation 128 RMSE base/simple/group/confirmed 1.06799 1.06799 1.06799 1.06799 fitted group/confirmed 60 0 with terms 0 0
