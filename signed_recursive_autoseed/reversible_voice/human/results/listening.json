@@ -1,0 +1,126 @@
+[
+  {
+    "file": "Vela-edits.wav",
+    "sha256": "6c8087b6d2fb35d2c468eabaf210a142a39b14319c1bf98ed7ec3721e4243745",
+    "duration": 23.2055,
+    "examples": [
+      {
+        "clip": "original pitch",
+        "start": 0.0,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "minus three semitones",
+        "start": 1.5016,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "plus four semitones",
+        "start": 3.0031,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "a",
+        "start": 5.0647,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "e",
+        "start": 6.4863,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "i",
+        "start": 7.9078,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "o",
+        "start": 9.3294,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "u",
+        "start": 10.751,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "la",
+        "start": 12.8125,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "ra",
+        "start": 14.2741,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "ma",
+        "start": 15.7356,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "wa",
+        "start": 17.1972,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "si",
+        "start": 18.6588,
+        "seconds": 1.3706
+      },
+      {
+        "clip": "sho",
+        "start": 20.2693,
+        "seconds": 1.4066
+      },
+      {
+        "clip": "ku",
+        "start": 21.9159,
+        "seconds": 1.2896
+      }
+    ]
+  },
+  {
+    "file": "Vela-ladder.wav",
+    "sha256": "c8e9632cdd36aa2047944f0aa81998ca386b6dc4b3447be6b420f37b95625b9b",
+    "duration": 10.421,
+    "examples": [
+      {
+        "clip": "human original",
+        "start": 0.0,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "rank 24",
+        "start": 1.4816,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "rank 8",
+        "start": 2.9431,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "rank 3",
+        "start": 4.4047,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "rank 1",
+        "start": 5.8663,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "rank 0",
+        "start": 7.3278,
+        "seconds": 1.2216
+      },
+      {
+        "clip": "rollback to 8",
+        "start": 9.1994,
+        "seconds": 1.2216
+      }
+    ]
+  }
+]
