@@ -107,3 +107,25 @@ class BoundTerm:
         graph = _emit(lower(self.term), self.n_inputs)
         graph.two_part_mdl_bits = len(encode_program(graph))
         return graph
+
+
+def graph_round_trip(graph, bridge):
+    """Translate a SAN polynomial graph out and back and recompile its expansion.
+
+    Return the target term with bound literals and a native H-ASA compilation.
+    The polynomial coefficients must match both before and after recompilation.
+    """
+    from ..polynomial_codec import expand_polynomial
+    from ..polynomial_graph import compile_polynomial
+
+    if bridge.forward.source != ARITHMETIC or bridge.backward.target != ARITHMETIC:
+        raise ValueError("expected an arithmetic bridge")
+    expected = expand_polynomial(graph)
+    target = BoundTerm.from_graph(graph).translate(bridge.forward)
+    raw = target.translate(bridge.backward).to_graph()
+    if expand_polynomial(raw) != expected:
+        raise ArithmeticError("coefficient mismatch before recompilation")
+    result = compile_polynomial(raw)
+    if expand_polynomial(result.graph) != expected:
+        raise ArithmeticError("coefficient mismatch after recompilation")
+    return target, result

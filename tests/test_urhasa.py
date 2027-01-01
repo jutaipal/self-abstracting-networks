@@ -5,7 +5,7 @@ from itertools import product
 
 from san.hasa import PolynomialGraphWorker, compile_polynomial, expand_polynomial
 from san.hasa.urhasa import Language, Op, Untranslated, UrHASA, Writer, learn
-from san.hasa.urhasa.arithmetic import ARITHMETIC, POLAR, BoundTerm, generators
+from san.hasa.urhasa.arithmetic import ARITHMETIC, POLAR, BoundTerm, generators, graph_round_trip
 
 
 NAND = Language.finite("nand", ("off", "on"), (
@@ -58,6 +58,15 @@ class WriterTests(unittest.TestCase):
             self.assertLess(b.history[-1].folded_bits, len(a.encode()))
             self.assertEqual(Writer.decode(b.encode(), source, NAND).program, b.program)
         self.assertEqual(w.transfer(self.tables).program.definitions, w.program.definitions)
+
+    def test_validation_choice_can_revert(self):
+        w = self.bridge.forward
+        # No need to transmit the NOT definition for a single native NAND.
+        selected, scores = w.select(NAND, max_ops=1)
+        self.assertEqual(selected, w.rewind())
+        self.assertEqual(len(scores), len(w.history))
+        self.assertEqual(selected.transfer(NAND).write(("N", 1, 0)), ("N", 1, 0))
+        self.assertTrue(w.program.definitions)
 
     def test_program_integrity(self):
         w = self.bridge.forward
@@ -119,6 +128,14 @@ class GraphTests(unittest.TestCase):
         p = g.translate(self.bridge.forward)
         restored = p.translate(self.bridge.backward).to_graph()
         self.assertEqual(expand_polynomial(restored), {(1, 0): 3, (1, 1): 15})
+
+    def test_graph_recompilation(self):
+        g = compile_polynomial({(1, 0): 3, (1, 1): 15})
+        for _ in range(3):
+            polar, again = graph_round_trip(g.graph, self.bridge)
+            self.assertEqual(again.code, g.code)
+            self.assertIn("square", str(polar.term))
+            g = again
 
     def test_rational_constants_and_formal_codec(self):
         f, g = self.bridge.forward, self.bridge.backward

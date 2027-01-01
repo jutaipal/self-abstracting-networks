@@ -163,6 +163,19 @@ class Writer:
         out = visit(expression)
         return out if compact else expand(out, self.program.definitions, limit=limit)
 
+    def select(self, validation, *, max_ops=4, budget=20000):
+        """Choose a reversible vocabulary for a deployment cap on separate tasks.
+
+        Returns a frozen writer and (missing, bits, stage) validation scores.
+        The caller owns the separation of validation from fit and test tasks.
+        Budget is per evaluated stage. The validation rule bodies are discarded.
+        """
+        ranking = []
+        for i in range(len(self.history)):
+            trial = self.rewind(i).transfer(validation, max_ops=max_ops, budget=budget)
+            ranking.append((len(trial.missing), len(trial.encode()), i))
+        return self.rewind(min(ranking)[2]), tuple(ranking)
+
     def transfer(self, new_source, *, max_ops=4, budget=20000):
         """Freeze the learned vocabulary and synthesize rules for a fresh signature."""
         return learn(new_source, self.target, symbols=self.symbols, rounds=0,
