@@ -131,6 +131,8 @@ def check(path, grid):
             got = {tuple(map(int,k.split("/"))) for k in row["all_counts"].split(",")}
             assert got==pairs and int(row["objective"])==best,(key,result,row)
             assert tuple(int(row[k]) for k in ("bits","stored","deploy")) in witnesses
+            preferred = tuple(map(int,row["min_work_pair"].split("/")))
+            assert preferred in pairs and sum(preferred)==min(map(sum,pairs))
             if row["planning"]:
                 assert int(row["planning"])==plan
             tally["multiple_counts"] += len(pairs)>1

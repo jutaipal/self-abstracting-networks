@@ -1,4 +1,5 @@
 import NestedPayload
+import NestedCounts
 
 open Wormhole.Nested
 
@@ -41,8 +42,8 @@ def gridJob (id err regime : Nat) : Problem :=
 def printRow (label : String) (d : Problem) (detail : Bool) : IO Unit := do
   let line := s!"{label}\t{d.budget}\t{d.e}\t{d.rent}\t{d.capacity}\t{d.nest}"
   match solve d with
-  | .unsearched => IO.println (line ++ "\tshort")
-  | .infeasible => IO.println (line ++ "\tinfeasible")
+  | .unsearched => IO.println (line ++ "\tshort\t\t\t\t\t\t\t\t")
+  | .infeasible => IO.println (line ++ "\tinfeasible\t\t\t\t\t\t\t\t")
   | .won s ts =>
     let f := fit d s
     let p := payload d.width f s
@@ -54,15 +55,16 @@ def printRow (label : String) (d : Problem) (detail : Bool) : IO Unit := do
         if y > r.getD j 0 + d.e || r.getD j 0 > y + d.e then
           throw (IO.userError "reconstruction failure")
     let names := ts.eraseDups.map fun (a,b) => s!"{a}/{b}"
+    let some (b,k) := Wormhole.pick (pairWork d) ts | throw (IO.userError "no optimal counts")
     let prices := s!"{score d s}\t{size d s f}\t{stored d s f}\t{deploy d s}"
     let options := String.intercalate "," names
-    let out := line ++ "\tok\t" ++ prices ++ "\t" ++ options
+    let out := line ++ "\tok\t" ++ prices ++ "\t" ++ options ++ s!"\t{b}/{k}"
     if detail then
       IO.println (out ++ s!"\t{planning d}\t" ++ (reprStr p).replace "\n" " ")
-    else IO.println out
+    else IO.println (out ++ "\t\t")
 
 def main (args : List String) : IO Unit := do
-  IO.println "case\tbudget\te\trent\tcapacity\tnested\tstatus\tobjective\tbits\tstored\tdeploy\tall_counts\tplanning\tprogram"
+  IO.println "case\tbudget\te\trent\tcapacity\tnested\tstatus\tobjective\tbits\tstored\tdeploy\tall_counts\tmin_work_pair\tplanning\tprogram"
   if args == ["grid"] then
     for i in List.range 81 do
       for e in [0,1] do

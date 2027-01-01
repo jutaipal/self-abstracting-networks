@@ -4,6 +4,12 @@
 
 [Protocol](PROTOCOL.md) · [General paths](OptimalWormhole.lean) · [Synthesis](Synthesis.lean) · [Timing and deployment](Deployment.lean) · [Necessity](Counterfactual.lean) · [Examples](Examples.lean) · [Price limit](PriceLimit.lean) · [Verification](results/verification.txt)
 
+## [Extension to multiple nested representations](NESTED.md)
+
+The [nested optimiser](NestedOptimal.lean) derives which curves to build, which ordered blocks to combine and how many definitions to keep. It returns **all optimal build and retention counts**. In the five-row example it constructs three definitions and keeps two. The gain over the best flat dictionary is one bit. [Budget and storage tests](nested_results/examples.tsv) show when that gain disappears.
+
+The sections below describe the original single-body result and general path theory.
+
 ## What is optimal?
 
 The objective here is minimum **final description length** subject to budget $B$ and pointwise error $e$. Alternatively, the same generic solver can minimise the **largest temporary increase** in description length needed to reach a specified goal. The distinction is operational. One optimal route may be expensive to enter, and a cheaper route may leave a larger model.
@@ -99,6 +105,6 @@ The [verification script](verify.sh) builds in a clean temporary directory with 
 
 To use the concrete solver in Lean, import `Deployment` and call `Wormhole.Synthesis.run` on a `Job`. For a chosen schedule `z`, the template is `body d z`, the use positions are `times z.use` and storage is `z.keep`. See [Examples.lean](Examples.lean) for executable calls. For a different grammar implement `System.next`, `bits`, `error` and `terminal`, then call `solve` with an explicit score and limits.
 
-**Goal** — extend optimal construction to multiple nested, learned primitives. **Where I stopped** — the concrete theorem covers one reusable body and a complete batch. **Clue** — the componentwise lower envelope removes an unbounded search when costs grow monotonically. **Likely unlock** — a proved dominance rule for partial dictionaries that preserves shared costs and future opportunities. **Smallest discriminating experiment** — on two interleaved families compare that rule with exact two-body search, a one-body solver and an aliasing control under equal metered budgets. No biological or application-level performance claim is made.
+**Original follow-up goal** — extend optimal construction to multiple nested, learned primitives. See [the extension](NESTED.md) for the completed finite search and remaining scalability question. **Where I stopped** — the concrete theorem covers one reusable body and a complete batch. **Clue** — the componentwise lower envelope removes an unbounded search when costs grow monotonically. **Likely unlock** — a proved dominance rule for partial dictionaries that preserves shared costs and future opportunities. **Smallest discriminating experiment** — on two interleaved families compare that rule with exact two-body search, a one-body solver and an aliasing control under equal metered budgets. No biological or application-level performance claim is made.
 
 1 January 2027. Conceptual question from J. Taipale. Lean implementation and testing by OpenAI Codex, GPT-6.

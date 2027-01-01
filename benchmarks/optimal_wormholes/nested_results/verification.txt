@@ -1,0 +1,16 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Checking OptimalWormhole.lean
+Checking Synthesis.lean
+Checking Nested.lean
+Checking NestedDecoder.lean
+Checking NestedSearch.lean
+Checking NestedModel.lean
+Checking NestedOptimal.lean
+Checking NestedPayload.lean
+Checking NestedCounts.lean
+Checking NestedGrid.lean
+Nested results audited 42 dependencies ['Classical.choice', 'Quot.sound', 'propext']
+examples.tsv 25 matched {'infeasible': 1, 'multiple_counts': 4, 'ok': 23, 'short': 1}
+Grid nested gain in bits, e = 0 {0: 79, 6: 2}
+Grid nested gain in bits, e = 1 {0: 71, 1: 8, 2: 2}
+grid.tsv 648 matched {'multiple_counts': 221, 'ok': 648}

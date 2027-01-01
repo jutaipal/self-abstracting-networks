@@ -1,0 +1,45 @@
+import NestedPayload
+import NestedCounts
+
+#print axioms Wormhole.Nested.progress
+#print axioms Wormhole.Nested.count_bound
+#print axioms Wormhole.Nested.stable
+#print axioms Wormhole.Nested.added
+#print axioms Wormhole.Nested.sound
+#print axioms Wormhole.Nested.decoded
+#print axioms Wormhole.Nested.tree_sound
+#print axioms Wormhole.Nested.in_front
+#print axioms Wormhole.Nested.tree_closed
+#print axioms Wormhole.Nested.allStates_iff
+#print axioms Wormhole.Nested.scan_eq
+#print axioms Wormhole.Nested.assigned_iff
+#print axioms Wormhole.Nested.accepts_iff
+#print axioms Wormhole.Nested.fit_min
+#print axioms Wormhole.Nested.error_bound
+#print axioms Wormhole.Nested.bits_le
+#print axioms Wormhole.Nested.group_le
+#print axioms Wormhole.Nested.reduce
+#print axioms Wormhole.Nested.deployed
+#print axioms Wormhole.Nested.choices_iff
+#print axioms Wormhole.Nested.solve_eq
+#print axioms Wormhole.Nested.unsearched_iff
+#print axioms Wormhole.Nested.infeasible_iff
+#print axioms Wormhole.Nested.best
+#print axioms Wormhole.Nested.solution
+#print axioms Wormhole.Nested.counts_iff
+#print axioms Wormhole.Nested.rent_monotone
+#print axioms Wormhole.Nested.wire_price
+#print axioms Wormhole.Nested.group_price
+#print axioms Wormhole.Nested.wire_read
+#print axioms Wormhole.Nested.table_read
+#print axioms Wormhole.Nested.payload_read
+#print axioms Wormhole.Nested.output_eq
+#print axioms Wormhole.Nested.payload_certificate
+#print axioms Wormhole.Nested.all_fit
+#print axioms Wormhole.Nested.unrestricted
+#print axioms Wormhole.Nested.flat_included
+#print axioms Wormhole.Nested.vs_flat
+#print axioms Wormhole.Nested.economical_optimal
+#print axioms Wormhole.Nested.count_pick
+#print axioms Wormhole.Nested.pick_exists
+#print axioms Wormhole.Nested.rent_bounds
