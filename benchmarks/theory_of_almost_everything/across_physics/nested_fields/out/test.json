@@ -1,0 +1,46 @@
+{
+  "seed": 777101,
+  "repeats": 1999,
+  "controls": [
+    {
+      "key": "phase",
+      "saved": -1.4420336454501435,
+      "p": 0.434,
+      "holm": 0.868,
+      "null_median": -1.9902734222889054
+    },
+    {
+      "key": "clinic_1",
+      "saved": -4.029839235348684,
+      "p": 0.756,
+      "holm": 0.868,
+      "null_median": -1.3793401297411665
+    },
+    {
+      "key": "clinic_2",
+      "saved": 2.12748636671722,
+      "p": 0.042,
+      "holm": 0.126,
+      "null_median": -1.0768986254948532
+    }
+  ],
+  "influence": {
+    "clinic_1": {
+      "n_people": 56,
+      "positive": 33,
+      "min_bits_saved": -1.4582897291834245,
+      "max_bits_saved": 0.9507272429466196,
+      "median_bits_saved": 0.36539205760521665,
+      "min_after_one_deletion": -4.980566478295304
+    },
+    "clinic_2": {
+      "n_people": 55,
+      "positive": 32,
+      "min_bits_saved": -0.9182780712733254,
+      "max_bits_saved": 0.9914365153328975,
+      "median_bits_saved": 0.06201972853452986,
+      "min_after_one_deletion": 1.136049851384323
+    }
+  },
+  "unique_center_subjects": 111
+}
