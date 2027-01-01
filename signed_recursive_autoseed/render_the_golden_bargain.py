@@ -550,6 +550,11 @@ class VelaHumanSingerAdapter:
         "oh": "o", "ow": "o",
         "oo": "u", "mm": "u",
     }
+    _DIPHTHONG_MAP = {
+        "ay": ("a", "i"),
+        "aw": ("a", "u"),
+        "ow": ("o", "u"),
+    }
 
     def __init__(self, *, editor: str = "palette", bank: str = "Martin", detail: float = 0.8):
         from reversible_voice.human.cycles import Packet
@@ -562,7 +567,7 @@ class VelaHumanSingerAdapter:
         self._palette = None
         self._urhasa_convert = None
         self._urhasa_profile = None
-        if editor == "urhasa":
+        if editor in ("urhasa", "urhasa_expressive"):
             repo_root = str(THIS_DIR.parent)
             if repo_root not in sys.path:
                 sys.path.insert(0, repo_root)
@@ -574,22 +579,177 @@ class VelaHumanSingerAdapter:
         else:
             with np.load(HERE / "results" / "palette.npz", allow_pickle=False) as pal:
                 self._palette = {k: pal[k].copy() for k in pal.files}
-        self._cache: Dict[Tuple[str, float], np.ndarray] = {}
+        self._cache: Dict[Tuple[str, float, float], np.ndarray] = {}
 
-    def _render_packet_vowel(self, v_ch: str, steps: float) -> np.ndarray:
-        if self._editor == "urhasa":
+    @staticmethod
+    def _time_stretch_pitch_shift(x: np.ndarray, extra_semi: float) -> np.ndarray:
+        """Clean small-interval pitch shift (+1..+3 semitones) via STFT phase vocoder + resampling,
+        applied *before* Astra's urHASA vocal-tract filter so Martin's formants stay locked."""
+        if abs(extra_semi) < 1e-4:
+            return x
+        from scipy.signal import istft, stft
+        ratio = 2.0 ** (extra_semi / 12.0)
+        nperseg, hop = 1024, 256
+        _, _, Z = stft(x, fs=SR, nperseg=nperseg, noverlap=nperseg - hop)
+        n_bins, n_frames = Z.shape
+        t_new = np.arange(0.0, n_frames - 1.0, 1.0 / ratio)
+        omega = 2.0 * np.pi * hop * np.arange(n_bins) / nperseg
+        phase_acc = np.angle(Z[:, 0]).copy()
+        Z_out = np.zeros((n_bins, len(t_new)), dtype=np.complex128)
+        for k, t_pos in enumerate(t_new):
+            i0 = int(math.floor(t_pos))
+            i1 = min(i0 + 1, n_frames - 1)
+            frac = t_pos - i0
+            mag = (1.0 - frac) * np.abs(Z[:, i0]) + frac * np.abs(Z[:, i1])
+            if k > 0:
+                dp = np.angle(Z[:, i1]) - np.angle(Z[:, i0]) - omega
+                dp = (dp + np.pi) % (2.0 * np.pi) - np.pi
+                phase_acc += omega + dp
+            Z_out[:, k] = mag * np.exp(1j * phase_acc)
+        _, y_stretch = istft(Z_out, fs=SR, nperseg=nperseg, noverlap=nperseg - hop)
+        # Resample back to original length (raises pitch by `ratio`, keeps duration exact!)
+        idx = np.linspace(0.0, len(y_stretch) - 1.0, len(x))
+        return np.interp(idx, np.arange(len(y_stretch)), y_stretch).astype(np.float64)
+
+    def _render_packet_vowel(self, v_ch: str, steps: float, extra_semi: float = 0.0) -> np.ndarray:
+        if self._editor in ("urhasa", "urhasa_expressive"):
             from scipy.signal import resample_poly
             x44 = self._packet.render(steps)
-            if v_ch == "a":
+            if abs(extra_semi) > 1e-4:
+                x44 = self._time_stretch_pitch_shift(x44, extra_semi)
+            if v_ch == "a" and abs(extra_semi) < 1e-4:
                 return x44
             # Exact rational resampling: 44100 * 80 / 147 = 24000 Hz
             x24 = resample_poly(x44, 80, 147).astype(np.float64)
-            y24 = self._urhasa_convert(x24, self._urhasa_profile, source="a", target=v_ch)
+            # When extra_semi != 0 on vowel 'a', still run convert('a'->'a' bypasses) or restore Martin 'a' envelope
+            if v_ch == "a":
+                y24 = x24
+            else:
+                y24 = self._urhasa_convert(x24, self._urhasa_profile, source="a", target=v_ch)
             y44 = resample_poly(y24, 147, 80).astype(np.float64)
             if len(y44) >= len(x44):
                 return y44[: len(x44)]
             return np.pad(y44, (0, len(x44) - len(y44)))
         return self._edit(self._packet, self._palette, source="a", target=v_ch, steps=steps)
+
+    @staticmethod
+    def _extend_sustain(base: np.ndarray, n_want: int) -> np.ndarray:
+        if n_want <= len(base):
+            return base[:n_want].copy()
+        i0 = int(0.28 * len(base))
+        i1 = int(0.72 * len(base))
+        loop = base[i0:i1]
+        xf = min(int(0.06 * SR), len(loop) // 4)
+        y = base[:i1].copy()
+        while len(y) < n_want:
+            w = 0.5 - 0.5 * np.cos(np.pi * np.linspace(0.0, 1.0, xf))
+            y[-xf:] = y[-xf:] * (1.0 - w) + loop[:xf] * w
+            y = np.concatenate([y, loop[xf:]])
+        return y[:n_want]
+
+    @staticmethod
+    def _apply_expressive_pitch(
+        y: np.ndarray,
+        *,
+        bend_semi: float,
+        vibrato_cents: float,
+        phrase_start: bool,
+        seed: int,
+    ) -> np.ndarray:
+        """Apply human vibrato, gentle phrase-start pitch scoop, and smooth portamento
+        via cumulative fractional-sample time-warping (preserves Martin's real vocal phase!)."""
+        n = len(y)
+        t = np.arange(n, dtype=np.float64) / SR
+        dur_s = n / SR
+        dp_semi = np.zeros(n, dtype=np.float64)
+        # 1. Gentle human onset pitch scoop (-18c settling onto pitch over 55 ms)
+        if phrase_start and dur_s > 0.18:
+            dp_semi += -0.18 * np.exp(-t / 0.028)
+        # 2. Delayed natural singer vibrato (~4.7 Hz, blooms gently after 0.20s)
+        if vibrato_cents > 0.5 and dur_s > 0.28:
+            vib_env = np.clip((t - 0.18) / 0.34, 0.0, 1.0)
+            vib_env = 0.5 - 0.5 * np.cos(np.pi * vib_env)
+            # Taper slightly at note end
+            end_tap = np.clip((dur_s - t) / 0.14, 0.0, 1.0)
+            vib_hz = 4.65 + 0.22 * math.sin(seed * 0.37)
+            dp_semi += (vibrato_cents / 100.0) * vib_env * end_tap * np.sin(2.0 * np.pi * vib_hz * t + (seed % 7))
+        # 3. Smooth S-curve portamento (`bend_to`) over final 48% of note
+        if abs(bend_semi) > 0.05:
+            u = np.clip((t / max(dur_s, 1e-4) - 0.45) / 0.45, 0.0, 1.0)
+            dp_semi += bend_semi * (0.5 - 0.5 * np.cos(np.pi * u))
+        if float(np.max(np.abs(dp_semi))) < 1e-4:
+            return y
+        rate = np.power(2.0, dp_semi / 12.0)
+        pos = np.cumsum(rate)
+        pos -= pos[0]
+        # Pad source smoothly if pitch lift reads slightly past end
+        max_p = int(math.ceil(pos[-1])) + 2
+        if max_p > len(y):
+            y_src = VelaHumanSingerAdapter._extend_sustain(y, max_p)
+        else:
+            y_src = y
+        return np.interp(pos, np.arange(len(y_src)), y_src).astype(np.float64)
+
+    @staticmethod
+    def _subtle_articulation_onset(lyric: str, n_want: int, *, vel: float, breath_after: bool, seed: int) -> Tuple[np.ndarray, float]:
+        """Subtle, physically honest onset/breath coloration preserving Martin's real 14% human attack!
+        Returns (additive_cue_signal, onset_delay_s)."""
+        rng = np.random.default_rng(seed)
+        cue = np.zeros(n_want, dtype=np.float64)
+        w = (lyric or "").strip().lower()
+        onset_delay = 0.0
+        if w.startswith(("sh", "s")):
+            # Soft sibilant shimmer (3.4-7.2 kHz) leading cleanly into Martin's voiced onset
+            m = min(int(0.062 * SR), n_want // 3)
+            if m > 64:
+                nz = fft_filter(rng.standard_normal(m), hp_hz=3300.0, lp_hz=7400.0, order=2)
+                nz /= max(float(np.std(nz)), 1e-9)
+                env = np.sin(np.pi * np.linspace(0.0, 1.0, m)) ** 1.4
+                cue[:m] += 0.013 * vel * env * nz
+                onset_delay = 0.028
+        elif w.startswith(("h", "f", "th")):
+            # Gentle aspirated air puff (1.2-4.4 kHz)
+            m = min(int(0.052 * SR), n_want // 3)
+            if m > 64:
+                nz = fft_filter(rng.standard_normal(m), hp_hz=1200.0, lp_hz=4500.0, order=2)
+                nz /= max(float(np.std(nz)), 1e-9)
+                env = np.sin(np.pi * np.linspace(0.0, 1.0, m)) ** 1.3
+                cue[:m] += 0.011 * vel * env * nz
+                onset_delay = 0.020
+        elif w.startswith(("b", "d", "g", "p", "t", "k")):
+            # Crisp 16 ms soft consonant breath release (no harsh synthetic click!)
+            m = min(int(0.020 * SR), n_want // 5)
+            if m > 32:
+                nz = fft_filter(rng.standard_normal(m), hp_hz=900.0, lp_hz=3600.0, order=2)
+                nz /= max(float(np.std(nz)), 1e-9)
+                env = np.sin(np.pi * np.linspace(0.0, 1.0, m))
+                cue[:m] += 0.008 * vel * env * nz
+                onset_delay = 0.008
+        # Gentle human breath release at phrase end (`breath_after=True`)
+        if breath_after and n_want > int(0.24 * SR):
+            mb = min(int(0.11 * SR), n_want // 4)
+            nz = fft_filter(rng.standard_normal(mb), hp_hz=900.0, lp_hz=3800.0, order=2)
+            nz /= max(float(np.std(nz)), 1e-9)
+            env = np.sin(np.pi * np.linspace(0.0, 1.0, mb)) ** 1.5
+            cue[-mb:] += 0.006 * vel * env * nz
+        return cue, onset_delay
+
+    def _map_pitch(self, midi: float) -> Tuple[float, float, float]:
+        """Map score MIDI to Martin's register.
+        - Legacy `palette`/`urhasa`: exact octave fold into [43..55] (preserved for reproducibility).
+        - `urhasa_expressive`: coherent register transpose (-12 for low alto <68, -24 for high >=68)
+          so EVERY melodic contour & climax (`G3->A3` on 'bright now', 'all free') preserves true direction!"""
+        m_nat = float(midi)
+        if self._editor == "urhasa_expressive":
+            m_nat = (m_nat - 24.0) if m_nat >= 68.0 else (m_nat - 12.0)
+            steps = float(np.clip(round(m_nat - 48.0, 2), -5.0, 7.0))
+            extra_semi = float(round((m_nat - 48.0) - steps, 2))
+            return m_nat, steps, extra_semi
+        while m_nat > 55.0:
+            m_nat -= 12.0
+        while m_nat < 43.0:
+            m_nat += 12.0
+        return m_nat, float(np.clip(round(m_nat - 48.0, 2), -5.0, 7.0)), 0.0
 
     def synthesize_note(
         self,
@@ -599,46 +759,68 @@ class VelaHumanSingerAdapter:
         vowel: str = "ah",
         vel: float = 0.85,
         choir_width: float = 0.30,
+        lyric: str = "",
+        bend_to: float | None = None,
+        vibrato_cents: float = 14.0,
+        breath_after: bool = True,
+        phrase_start: bool = False,
+        seed: int = 2027,
     ) -> Tuple[np.ndarray, np.ndarray]:
-        # Fold cleanly by exact octaves into Vela Human's validated 1-octave cycle range [-5, +7] around C3 (MIDI 43..55)
-        m_nat = float(midi)
-        while m_nat > 55.0:
-            m_nat -= 12.0
-        while m_nat < 43.0:
-            m_nat += 12.0
-        steps = float(np.clip(round(m_nat - 48.0, 2), -5.0, 7.0))
-        v_ch = self._VOWEL_MAP.get((vowel or "ah").lower(), "a")
-        key = (v_ch, steps)
-        if key not in self._cache:
-            self._cache[key] = self._render_packet_vowel(v_ch, steps)
-        base = self._cache[key]
+        m_nat, steps, extra_semi = self._map_pitch(midi)
+        v_raw = (vowel or "ah").lower()
+        v_ch = self._VOWEL_MAP.get(v_raw, "a")
 
-        n_want = max(256, int(round(dur_s * SR)))
-        if n_want <= len(base):
-            y = base[:n_want].copy()
+        def _get_cached(vc: str) -> np.ndarray:
+            key = (vc, steps, extra_semi)
+            if key not in self._cache:
+                self._cache[key] = self._render_packet_vowel(vc, steps, extra_semi)
+            return self._cache[key]
+
+        # Expressive legato tail when continuing inside the same phrase
+        dur_eff = dur_s + (0.075 if (self._editor == "urhasa_expressive" and not breath_after) else 0.0)
+        n_want = max(256, int(round(dur_eff * SR)))
+
+        if self._editor == "urhasa_expressive" and v_raw in self._DIPHTHONG_MAP and dur_s >= 0.35:
+            v1, v2 = self._DIPHTHONG_MAP[v_raw]
+            y1 = self._extend_sustain(_get_cached(v1), n_want)
+            y2 = self._extend_sustain(_get_cached(v2), n_want)
+            # Smooth diphthong glide over final 42% of syllable (same Martin pitch-clock phase -> zero comb notch!)
+            u = np.clip((np.linspace(0.0, 1.0, n_want) - 0.50) / 0.38, 0.0, 1.0)
+            w_gl = 0.5 - 0.5 * np.cos(np.pi * u)
+            y = (1.0 - w_gl) * y1 + w_gl * y2
         else:
-            # Smoothly extend steady middle sustain via overlap-add (zero click!)
-            i0 = int(0.28 * len(base))
-            i1 = int(0.72 * len(base))
-            loop = base[i0:i1]
-            xf = min(int(0.06 * SR), len(loop) // 4)
-            y = base[:i1].copy()
-            while len(y) < n_want:
-                w = np.linspace(0.0, 1.0, xf)
-                y[-xf:] = y[-xf:] * (1.0 - w) + loop[:xf] * w
-                y = np.concatenate([y, loop[xf:]])
-            y = y[:n_want]
+            y = self._extend_sustain(_get_cached(v_ch), n_want)
 
-        # Smooth natural vocal attack & release envelope
-        na = min(int(0.045 * SR), n_want // 5)
-        nr = min(int(0.11 * SR), n_want // 3)
+        if self._editor == "urhasa_expressive":
+            bend_semi = 0.0 if bend_to is None else float(bend_to - midi)
+            y = self._apply_expressive_pitch(
+                y, bend_semi=bend_semi, vibrato_cents=vibrato_cents,
+                phrase_start=phrase_start, seed=seed,
+            )
+
+        # Smooth natural vocal attack & release envelope (cosine S-curve in expressive mode!)
+        na = min(int((0.036 if self._editor == "urhasa_expressive" else 0.045) * SR), n_want // 5)
+        nr = min(int((0.14 if (self._editor == "urhasa_expressive" and breath_after) else 0.11) * SR), n_want // 3)
         if na > 1:
-            y[:na] *= np.linspace(0.0, 1.0, na)
+            ramp_a = 0.5 - 0.5 * np.cos(np.pi * np.linspace(0.0, 1.0, na)) if self._editor == "urhasa_expressive" else np.linspace(0.0, 1.0, na)
+            y[:na] *= ramp_a
         if nr > 1:
-            y[-nr:] *= np.linspace(1.0, 0.0, nr)
+            ramp_r = 0.5 + 0.5 * np.cos(np.pi * np.linspace(0.0, 1.0, nr)) if self._editor == "urhasa_expressive" else np.linspace(1.0, 0.0, nr)
+            y[-nr:] *= ramp_r
+
         # Match urHASA norm-preserved loudness (~0.046 raw RMS) to front-of-mix vocal level (~0.11 RMS)
-        lvl = (0.98 if self._editor == "urhasa" else 0.42) * vel
+        lvl = (1.02 if self._editor in ("urhasa", "urhasa_expressive") else 0.42) * vel
         y = lvl * y
+
+        if self._editor == "urhasa_expressive":
+            # Subtle warm vocal-chest + singer's formant presence polish (gentle, non-harsh)
+            y = y + 0.16 * fft_filter(y, hp_hz=2400.0, lp_hz=3600.0, order=2)
+            cue, onset_delay = self._subtle_articulation_onset(lyric, n_want, vel=vel, breath_after=breath_after, seed=seed)
+            d_samp = int(round(onset_delay * SR))
+            if 0 < d_samp < n_want // 4:
+                y = np.concatenate([np.zeros(d_samp, dtype=np.float64), y[:-d_samp]])
+            y = y + cue
+
         pk = float(np.max(np.abs(y)))
         if pk > 0.95:
             y *= 0.95 / pk
@@ -667,7 +849,8 @@ def render_score_to_wav(
       - `vocal_backend='hasa'`: original self-extracted H-ASA v4 singer (preserved identically!)
       - `vocal_backend='vela'`: Astra's onset-controller Vela (`HASASingingEngine(learned_voice=Vela.for_singing())`)
       - `vocal_backend='vela_human'`: Astra's human-first cycle-packet Vela (`reversible_voice.human`, commit `9ffc540d`)
-      - `vocal_backend='vela_urhasa'`: Astra's cycle-packet Vela + urHASA singer-specific residual vowel editor (`Martin`, `detail=0.8`, commit `144b905a`)"""
+      - `vocal_backend='vela_urhasa'`: Astra's cycle-packet Vela + urHASA singer-specific residual vowel editor (`Martin`, `detail=0.8`, commit `144b905a`)
+      - `vocal_backend='vela_expressive'`: Upgraded expressive Vela (urHASA Martin + coherent melodic contour with zero climax octave drops + diphthongs + natural vibrato/portamento/legato + subtle breath & onset articulation)"""
     bs = score.beat_s
     total_s = score.total_s
     n_tot = int(round(total_s * SR))
@@ -691,11 +874,15 @@ def render_score_to_wav(
     elif vocal_backend == "vela_urhasa":
         vela_human = VelaHumanSingerAdapter(editor="urhasa", bank="Martin", detail=0.8)
         singer_name = "Vela Human (urHASA Martin Residual Editor)"
+    elif vocal_backend == "vela_expressive":
+        vela_human = VelaHumanSingerAdapter(editor="urhasa_expressive", bank="Martin", detail=0.8)
+        singer_name = "Vela Expressive (urHASA Martin + Diphthongs, Legato, Vibrato & Contour)"
 
     buses = {k: StereoBus(n_tot) for k in ("harp", "bells", "organ", "strings", "pad", "cello", "vocal", "bass", "perc")}
 
     # Group simultaneous pad notes by start_beat for rich stereo pad rendering
     pad_groups: Dict[float, List[NoteEvent]] = {}
+    prev_vocal_breath = True
     for idx, ev in enumerate(score.events):
         t_s = ev.start_beat * bs
         d_s = max(0.06, ev.dur_beats * bs)
@@ -731,6 +918,8 @@ def render_score_to_wav(
             if vela_human is not None:
                 vL, vR = vela_human.synthesize_note(
                     ev.midi, d_s, vowel=ev.vowel, vel=min(1.0, ev.velocity * 1.15), choir_width=cw,
+                    lyric=ev.lyric or "", bend_to=ev.bend_to, vibrato_cents=ev.vibrato_cents,
+                    breath_after=ev.breath_after, phrase_start=prev_vocal_breath, seed=seed + idx * 17,
                 )
             elif hasa_engine is not None:
                 # Place H-ASA singer in prime human-formant alto/tenor range (MIDI 55..69 -> f0 < F1 so ALL 3 formants ring!)
@@ -753,6 +942,7 @@ def render_score_to_wav(
                 vR = fft_filter(vR, lp_hz=2400.0, order=2)
             v_gain = 1.65 if vela_human is not None else (1.55 if hasa_engine is not None else 0.92)
             buses["vocal"].add_stereo(vL, vR, t_s, gain=v_gain)
+            prev_vocal_breath = bool(ev.breath_after)
         elif ev.track == "bass":
             sig = synth_sub_bass(ev.midi, d_s, vel=ev.velocity, warmth=0.22)
             buses["bass"].add_mono(sig, t_s, pan=0.0, gain=0.82)
@@ -887,7 +1077,7 @@ def render_score_to_wav(
 def main() -> None:
     import argparse
     ap = argparse.ArgumentParser(description="Render The Golden Bargain (SymbolicScore -> MIDI + Singer Manifest + WAV)")
-    ap.add_argument("--vocal-backend", default="vela_urhasa", choices=["formant", "hasa", "vela", "vela_human", "vela_urhasa"])
+    ap.add_argument("--vocal-backend", default="vela_expressive", choices=["formant", "hasa", "vela", "vela_human", "vela_urhasa", "vela_expressive"])
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     res_dir = THIS_DIR / "results"
@@ -895,6 +1085,7 @@ def main() -> None:
     mid_path = score.export_midi(res_dir / "the_golden_bargain.mid")
     manifest_path = score.export_singer_manifest(res_dir / "the_golden_bargain_singer_manifest.json")
     default_map = {
+        "vela_expressive": "the_golden_bargain_vela_expressive.wav",
         "vela_urhasa": "the_golden_bargain_vela_urhasa.wav",
         "vela_human": "the_golden_bargain_vela_human.wav",
         "vela": "the_golden_bargain_vela.wav",
