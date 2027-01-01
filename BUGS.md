@@ -209,3 +209,12 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Location and reproducer** Optional follow-up draft, now grammar_one/context_control.py. In induce.fit_forms use the first 48 rows of np.indices((4,)*3).reshape(3,-1).T.
 - **Impact and cause** Rank 29 of 35 stopped only the optional control. Four values per variable cannot identify degree four. The original run excluded it. Reuse the full-rank replication design on the same bank without relaxing the rank check.
 - **Regression** Verify both ranks and integer predictions for all 36 and 900 cases and 16 held-out rows per function.
+
+## UR-BR-01 · Probe identity in the optional parent-specific stress comparison
+
+- **Date and branch** 2027-01-01, urHASA-training-loop after 80fef18. Secondary control only, pending.
+- **Location and reproducer** benchmarks/urhasa/grammar_one/branch/transfer.py, policies and run. In the grammar_one directory run python -c "from branch.transfer import run; run('stress')".
+- **Impact** The frozen-question assertion stops for 85501/0. Two of 16 stress histories have different choices. Primary and replication agree throughout. The independently scored stress decisions in stress.py use the frozen selection and remain valid.
+- **Cause** Ranking within each parent avoided a function shared with a chain where possible. Ordering parents by margin omitted the global preference for an unaliased candidate. In 85501/0 it selects alias 24063 instead of 4153. In 85503/1 it selects alias 23915 instead of 17247.
+- **Temporary handling** Exclude only the extra stress transfer comparison. Do not disable the assertion or expose additional answers.
+- **Regression needed** Enforce unaliased preference across parents before margin, then verify exact query and input agreement for all 48 histories and unchanged outputs for the first two cohorts.
