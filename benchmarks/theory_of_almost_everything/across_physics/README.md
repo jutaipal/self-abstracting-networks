@@ -1,5 +1,7 @@
 # The Theory of Almost Everything across physics
 
+**Starting from DNA** · [From one genome to the biosphere](genome_budget/README.md) prices a literal genetic message and compares a shared catalogue, another human haplotype and the physical copies of DNA on Earth. A short message can select a complex output given a shared decoder.
+
 **How many bits could a unification save?** [Nested fields and the self](nested_fields/README.md) encodes the two actions and free inputs at published tolerances, proves the finite module-count criterion in Lean and tests a shared rule with personal memory against separate rules in two clinics.
 
 **Does two emerge without a size cap?** [Total description length and continuous parameters](total_mdl/README.md) compares one, two and freely chosen numbers of programs on the existing measurements. The 29-table spectroscopy and gravity optimum shifts from six programs to three under a change in spectral notation. Two come within one byte. The five separate laboratory measurements favour the fixed physical predictions under the Gaussian measurement model.

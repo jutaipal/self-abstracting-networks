@@ -79,3 +79,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Nested fields and the self · 1 January 2027
 
 [Finite optimal counts, physical bit budgets and longitudinal tests](benchmarks/theory_of_almost_everything/across_physics/nested_fields/README.md) on `rsgl-replicated-graph-injection` examine sharing across levels. In the clinical example, one common update with individual state ties two separate rules under one code. Its order invariance is a negative control for claims about recovery. In sequence prediction the analogous test is to ask whether context needs its own rule or whether tracking state within a shared rule predicts equally well on new groups. That transfer remains untested.
+
+## Separate the cost of the input from the cost of learning a law · 1 January 2027
+
+The [genome-information-budget](benchmarks/theory_of_almost_everything/across_physics/genome_budget/README.md) research branch continues the [nested field comparison](https://github.com/jutaipal/self-abstracting-networks/tree/21698c1e666137df52194d8c53a0e96af01b6807/benchmarks/theory_of_almost_everything/across_physics/nested_fields). With a known decoder, the genome is one possible message for a genetically determined output. When DNA is a shared input, compare predictors by their additional structure and remaining outcome errors. A good archive of related genomes may capture ancestry without identifying any mechanism governing the outcome.
