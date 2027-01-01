@@ -21,8 +21,14 @@ def run(cache,root,arm,key):
     args=(row,plan['h'],plan['seed'],plan['local'],plan['memory'],plan['hints'])
     m=fit(*args)
     null=fit(*args,rotate=True)
-    save(root/arm/(key+'.json'),dict(fit=m,rotated=null,plan_hash=sha(dump(plan))))
-    save(root/arm/(key+'.cost'),dict(cpu_seconds=time.process_time(),
+    record=dict(fit=m,rotated=null,plan_hash=sha(dump(plan)))
+    timing={}
+    if plan.get('three_way'):
+        from field import fit_graphs
+        record['field']=fit_graphs(row,plan)
+        timing=record['field'].pop('cost')
+    save(root/arm/(key+'.json'),record)
+    save(root/arm/(key+'.cost'),dict(cpu_seconds=time.process_time(),field_cpu=timing,
         peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
 
 

@@ -53,6 +53,8 @@ def bundle(root,cache,markdown):
         for name in ('summary.json','paired.json','corpus.json','review_queue.json','followup.json',
                      'scores.json','evidence.json','control.json','seal.json','jobs.json'):
             z.write(root/name,name)
+        if (root/'three_way.json').exists():
+            z.write(root/'three_way.json','three_way.json')
         for folder in ('prior','review','off','on'):
             for p in sorted((root/folder).glob('*')):
                 if p.suffix in ('.json','.plan','.cost'):

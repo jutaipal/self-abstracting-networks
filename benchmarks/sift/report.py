@@ -113,6 +113,11 @@ def finish(root,cache,sources,offline):
             lines+=['* ['+title+']('+item['url'].replace(')','%29')+')'+
                     (' (also supplied to EKI)' if item['used_by_eki'] else '')]
         lines.append('')
+    if data and 'field' in data[0]:
+        from field import leaderboard,display
+        board=leaderboard(data)
+        save(root/'three_way.json',board)
+        lines+=display(board)
     lines+=['## Reproducibility','',f"Observation and residue directory `{cache}`. "
         'All source series were reconstructed exactly, including the missingness masks. '
         'The residue is what this model left unexplained. Other models may compress it.',

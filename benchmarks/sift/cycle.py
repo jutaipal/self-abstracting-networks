@@ -41,6 +41,8 @@ def plans(root,cache,sources,horizons,offline):
                 hints=features(papers,meta['annual'],h) if arm=='on' else []
                 plan=dict(id=k,h=h,seed=int(sha(key.encode())[:7],16),local=pilots[k,h],
                           development=sha(dump(rows[k])),memory=memory,origins=origins,hints=hints)
+                if load(root/'config.json').get('three_way'):
+                    plan['three_way']=True
                 path=root/arm/(key+'.plan')
                 if path.exists() and load(path)!=plan:
                     raise ValueError('plan drift')

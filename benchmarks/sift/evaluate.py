@@ -66,7 +66,11 @@ def score(row,task,unit):
     packet=pack(row,m,h)
     if unroll(packet)!=row:
         raise AssertionError('residue failed round trip')
-    return dict(id=task['id'],h=h,arm=task['arm'],n=len(i),rmse=rms,reference=best,
+    extra={}
+    if 'field' in unit:
+        from field import evaluate_field
+        extra['field']=evaluate_field(unit['field'],x,i,h,row['scale'])
+    return dict(**extra,id=task['id'],h=h,arm=task['arm'],n=len(i),rmse=rms,reference=best,
         gain=gain,saved_bits=saving,encoded_bits=cb,block_sums=sums,
         wins=sum(v>0 for v in sums),model=m,family=family(m,h,period),
         bytes=len(packet),residue_sha256=sha(packet),sc_installed=bool(m['pairs']),

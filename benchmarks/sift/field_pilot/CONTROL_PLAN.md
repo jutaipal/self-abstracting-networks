@@ -1,0 +1,3 @@
+# Transfer challenge after the first field run
+
+The initial blind graph edits did not change any of 33 forecasts. Calibrated blending beat the loop in 27 and lost in three. The task-level differences are correlated. Compare exactly the same frozen prediction pairs against two post-hoc controls. Replace the transferred prior by persistence or a same-width set of lags under a seeded random permutation of the available lag labels. Fit each blend on the same chronological calibration rows with the same mixer. Keep the original scores. A win over plain training alone does not identify the source of improvement. The new comparison is exploratory and requires fresh data for confirmation.

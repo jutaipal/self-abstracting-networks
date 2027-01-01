@@ -132,6 +132,7 @@ def main():
     p.add_argument('--cpu-only',action='store_true')
     p.add_argument('--hours',type=float,default=8)
     p.add_argument('--per-arm',type=int,default=8)
+    p.add_argument('--three-way',action='store_true')
     a=p.parse_args()
     root=a.root.resolve()
     root.mkdir(exist_ok=True,mode=0o700,parents=True)
@@ -151,7 +152,7 @@ def main():
         tmp=Path(tempfile.mkdtemp(prefix='sift-')) if not a.cache else a.cache.resolve()
         if not 0<a.hours<=24:
             raise ValueError('expected a finite positive time limit up to 24 hours')
-        cfg=dict(offline=a.offline,cache=str(tmp),deadline=time.time()+3600*a.hours,
+        cfg=dict(three_way=a.three_way,offline=a.offline,cache=str(tmp),deadline=time.time()+3600*a.hours,
             extra=5,cores=layout(a.per_arm),code=code,
             gpu=not a.cpu_only and shutil.which('nvidia-smi') is not None,
             horizons=[1,6,12] if a.small else [1,2,3,4,5,6,8,10,12,16,20,24,32,40,48])
