@@ -2,6 +2,22 @@
 
 **An opt-in, bounded Linux pilot.** The loop finds numeric time series, fits equations with and without literature hints, saves the exact unexplained sequence and ranks follow-up questions. The output is a corpus of predictive tests. It does not establish causal laws, absolute incompressibility or novelty.
 
+## Start with instrument measurements and GPU evaluation
+
+For an existing `sift-science-loop` checkout use this Linux command. [First checkout instructions](#run-locally) are below.
+
+```bash
+cd ~/sift-san &&
+git pull --ff-only &&
+SIFT_RUN="$HOME/sift-runs/instruments-$(date -u +%Y%m%dT%H%M%SZ)" bash benchmarks/sift/start.sh --instruments --gpu --hours 4 --per-arm 2 --openai
+```
+
+The hidden prompt accepts a locally created [OpenAI API key](https://platform.openai.com/api-keys). Press Enter to skip, or omit `--openai` entirely. A missing key, noninteractive input without a key, or 30 seconds without an answer disables the optional adviser and leaves collection and scoring active. An unsuccessful API response is recorded. An unavailable dataset is logged and the queue advances. The launcher requires an installed checkout and Python dependencies. If every source is exhausted, a report explains the lack of results.
+
+`--instruments` implies a full survey. It first inspects weak features in NMR, time-of-flight mass spectra, collision records and photometry. Suitable acquisition-time sequences also enter the paired three-way competition. External M4 scoring is done after the paired fits have been archived. See [the benchmark report](instrument_pilot/README.md), [source manifest](instruments.json) and [numerical packet](instrument_pilot/instrument_pilot.zip).
+
+`--gpu` explicitly requests paced CUDA sign-flip evaluation through PyTorch. The instrumental transforms and training use CPUs. If CUDA is missing, busy or fails during evaluation, the CPU handles sign flips and the log records the fallback. Check `evaluation_backends` in `progress.json` or `summary.json`. The optional adviser is billed separately and uses the shared rolling limit described below. The original packet is always `review.zip`. An attempted adviser stage can additionally produce `morning.zip`. Check `advice-status.json` and the two stage statuses before relying on it.
+
 ## Four-hour cross-domain run
 
 For an existing `sift-science-loop` checkout, run the following on Linux. For a fresh checkout, see the setup below and replace its last command with this launcher.
@@ -56,7 +72,7 @@ The same three methods run inside each EKI queue. EKI-off receives empty title h
 
 ### Optional API review and cost control
 
-Only `--openai` enables the [adviser](advice.py). Supply an OpenAI API key on the Linux host at the hidden prompt or through a preconfigured `OPENAI_API_KEY`. Do not paste a key into chat, scripts or command arguments. The supervisor removes the key from the environment before launching the workers. `--offline` cannot be combined with `--openai`.
+Only `--openai` enables the [adviser](advice.py). Supply an OpenAI API key on the Linux host at the hidden prompt or through a preconfigured `OPENAI_API_KEY`. Do not paste a key into chat, scripts or command arguments. The supervisor removes the key from the environment before launching the workers. `--offline` disables the API even when `--openai` is supplied.
 
 1. Training, evaluation, literature screening and `review.zip` finish first. The adviser only runs if there is time left and resources are healthy. The first request shortlists public Rdatasets metadata from multiple domains for **a future cohort**. Dataset IDs already in the current cohort are excluded. Nobody follows a URL from the response. Verify provenance, schema, licensing and independence before any new trial.
 2. The second request prioritises up to five SIFT leads to check against prior literature. It sees short numerical summaries and title matches, with method and EKI labels withheld. At most one positive-gain equation per series enters this shortlist. Raw series, residuals and credentials stay off the prompt. Missing coverage, failed screens and model judgments are never evidence of novelty. There is no paid web search. The responses cannot change today's panel, models or scores.
