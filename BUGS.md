@@ -173,3 +173,14 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** Language.evaluate expects individual indices. The simultaneous evaluator supplied a tuple of indices, one per completion. The new code now calls terms.evaluate with the simultaneous environment.
 - **Temporary workaround** None needed.
 - **Required regression test** The missing-constant test checks a projection before any observations and a closed term after learning both constants and a pairing.
+
+### CONN-R01  ·  Fly response report variable reuse
+
+- ID CONN-R01. Date 2027-01-01. Branch urHASA-connectome-mdl after b828fc31.
+- Severity P1 export failure. Status resolved with user approval before first fly analysis commit.
+- Location benchmarks/connectome_mdl/responses/fly.py, run, comparison and JSON export around lines 121–127.
+- Minimal reproducer. Run the fly benchmark with the comparison vector named v inside the final comparison loop.
+- Observed symptom and impact. The final correlation joined a 6,200-frame vector and an empty slice. Export stopped after CSVs were written. Fits, controls and trial predictions had already completed.
+- Root cause. Python loop scope retained a short comparison vector under the name used earlier for the inverse stimulus.
+- Temporary workaround. None. Renamed the comparison variable and reran. All three earlier CSVs matched byte for byte. A second run reproduced all four files.
+- Required regression test. Check the stored stimulus correlation against independently resampled stimuli, require the report and compare full output hashes with a second run.
