@@ -1,0 +1,12 @@
+case	policy	n	recovered	wrong	abstained	incompatible	mean_queries	max_queries
+curved	adaptive	96	96	0	0	0	3.3541666666666665	5
+curved	noise	96	96	0	0	0	3.1875	5
+curved	rewired	96	0	0	96	96	1.3645833333333333	3
+adversarial	adaptive	96	0	5	91	91	2.1666666666666665	4
+plain	adaptive	96	72	0	24	0	3.375	6
+prior20	adaptive	20	20	0	0	0	3.85	4
+prior20	noise	20	20	0	0	0	3.55	5
+prior20	rewired	20	0	0	20	20	1.85	3
+curved	resume	18	18	0	0	0	2.0	2
+nested	adaptive	96	96	0	0	0	2.40625	5
+unseen	adaptive	96	0	0	96	96	1.8854166666666667	5
