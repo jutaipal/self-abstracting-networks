@@ -65,3 +65,5 @@ Test whether an outer writer can learn translations between supplied description
 [Finite discovery](benchmarks/urhasa/discovery/README.md) now reports correct coverage, abstention and table work under hidden correspondences. The next test is to preserve those exact decisions with fewer explicit maps.
 
 [Whole-connectome translation](benchmarks/connectome_mdl/README.md) on urHASA-connectome-mdl tests exact count recovery, executable costs and reversible graph prices. The next comparison is cross-receiver sharing beyond within-receiver grouping under matched rewiring and count controls.
+
+[Connectome equation atlas](benchmarks/connectome_mdl/tour/README.md) links local H-ASA definitions to every output. Exact decoding and two fixed linear impulse rules now have separate tests. Independent physiological validation and a joint compiler for block boundaries remain open.

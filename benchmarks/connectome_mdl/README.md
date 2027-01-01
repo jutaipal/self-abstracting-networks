@@ -1,5 +1,7 @@
 # Whole connectomes as executable equations
 
+[Follow-up circuit guide and full hierarchical models](tour/README.md) · [Portable interpreter](tour/model.py) · [All fly term perturbations](tour/stats/sensitivity.csv)
+
 [Three-page brief](Connectomes.pdf) · [Protocol](PROTOCOL.md) · [Saved models, rules and controls](results/) · [Reader](packet.py) · [Whole translator](translate.py) · [Local optimiser](segments.py)
 
 **Whole translation works.** SAN's existing `project_graph_to_math` returned a callable and an explicit equation for each complete map. Its polynomial optimiser searches at most six active variables per run. We used four-port segments there and paid for neuron assignments on the complete network. No neural activity or physiological signs are inferred.
