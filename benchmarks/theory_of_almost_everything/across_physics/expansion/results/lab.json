@@ -1,0 +1,247 @@
+{
+  "measured": [
+    {
+      "study": "Grenoble",
+      "ratio": 1.0062141320765685,
+      "sigma": 0.0043269871184232036,
+      "pull": 1.4361337130194654
+    },
+    {
+      "study": "Boulder_Al",
+      "ratio": 1.1394236959795332,
+      "sigma": 0.4446531496505496,
+      "pull": 0.3135560741874998
+    },
+    {
+      "study": "JILA_Sr",
+      "ratio": 0.8990825688073395,
+      "sigma": 0.2110091743119266,
+      "pull": -0.4782608695652172
+    },
+    {
+      "study": "Wisconsin_Sr",
+      "ratio": 1.1376146788990826,
+      "sigma": 0.23817899056416825,
+      "pull": 0.5777784118285093
+    },
+    {
+      "study": "Tokyo_Sr",
+      "ratio": 1.0000141881059081,
+      "sigma": 9.165856164707707e-05,
+      "pull": 0.1547930237305238
+    }
+  ],
+  "packets": [
+    {
+      "e": 1.0,
+      "mode": "fixed",
+      "packet": null
+    },
+    {
+      "e": 1.0,
+      "mode": "common",
+      "packet": null
+    },
+    {
+      "e": 1.0,
+      "mode": "two",
+      "packet": "101001010110",
+      "bits": 12,
+      "neutron": 1.01,
+      "clock": 1.0,
+      "worst": 0.8749431925304885
+    },
+    {
+      "e": 1.0,
+      "mode": "conditional",
+      "packet": "111001010110",
+      "bits": 12,
+      "neutron": 1.01,
+      "clock": 1.0,
+      "worst": 0.8749431925304885
+    },
+    {
+      "e": 1.5,
+      "mode": "fixed",
+      "packet": "00",
+      "bits": 2,
+      "neutron": 1.0,
+      "clock": 1.0,
+      "worst": 1.4361337130194654
+    },
+    {
+      "e": 1.5,
+      "mode": "common",
+      "packet": "010",
+      "bits": 3,
+      "neutron": 1.0,
+      "clock": 1.0,
+      "worst": 1.4361337130194654
+    },
+    {
+      "e": 1.5,
+      "mode": "two",
+      "packet": "1000",
+      "bits": 4,
+      "neutron": 1.0,
+      "clock": 1.0,
+      "worst": 1.4361337130194654
+    },
+    {
+      "e": 1.5,
+      "mode": "conditional",
+      "packet": "1100",
+      "bits": 4,
+      "neutron": 1.0,
+      "clock": 1.0,
+      "worst": 1.4361337130194654
+    },
+    {
+      "e": 2.0,
+      "mode": "fixed",
+      "packet": "00",
+      "bits": 2,
+      "neutron": 1.0,
+      "clock": 1.0,
+      "worst": 1.4361337130194654
+    },
+    {
+      "e": 2.0,
+      "mode": "common",
+      "packet": "010",
+      "bits": 3,
+      "neutron": 1.0,
+      "clock": 1.0,
+      "worst": 1.4361337130194654
+    },
+    {
+      "e": 2.0,
+      "mode": "two",
+      "packet": "1000",
+      "bits": 4,
+      "neutron": 1.0,
+      "clock": 1.0,
+      "worst": 1.4361337130194654
+    },
+    {
+      "e": 2.0,
+      "mode": "conditional",
+      "packet": "1100",
+      "bits": 4,
+      "neutron": 1.0,
+      "clock": 1.0,
+      "worst": 1.4361337130194654
+    },
+    {
+      "e": 3.0,
+      "mode": "fixed",
+      "packet": "00",
+      "bits": 2,
+      "neutron": 1.0,
+      "clock": 1.0,
+      "worst": 1.4361337130194654
+    },
+    {
+      "e": 3.0,
+      "mode": "common",
+      "packet": "010",
+      "bits": 3,
+      "neutron": 1.0,
+      "clock": 1.0,
+      "worst": 1.4361337130194654
+    },
+    {
+      "e": 3.0,
+      "mode": "two",
+      "packet": "1000",
+      "bits": 4,
+      "neutron": 1.0,
+      "clock": 1.0,
+      "worst": 1.4361337130194654
+    },
+    {
+      "e": 3.0,
+      "mode": "conditional",
+      "packet": "1100",
+      "bits": 4,
+      "neutron": 1.0,
+      "clock": 1.0,
+      "worst": 1.4361337130194654
+    }
+  ],
+  "seed": 120701,
+  "simulations": [
+    {
+      "shift": 0.0,
+      "n": 100000,
+      "p_at_least_observed": 0.4972350276497235,
+      "rates": [
+        {
+          "e": 1.0,
+          "common_fail": 0.77878,
+          "only_split": 0.09832
+        },
+        {
+          "e": 1.5,
+          "common_fail": 0.43152,
+          "only_split": 0.0808
+        },
+        {
+          "e": 2.0,
+          "common_fail": 0.16537,
+          "only_split": 0.03542
+        },
+        {
+          "e": 3.0,
+          "common_fail": 0.01004,
+          "only_split": 0.0021
+        }
+      ]
+    },
+    {
+      "shift": 0.02,
+      "n": 100000,
+      "p_at_least_observed": 0.99960000399996,
+      "rates": [
+        {
+          "e": 1.0,
+          "common_fail": 0.99994,
+          "only_split": 0.31948
+        },
+        {
+          "e": 1.5,
+          "common_fail": 0.9994,
+          "only_split": 0.64868
+        },
+        {
+          "e": 2.0,
+          "common_fail": 0.99608,
+          "only_split": 0.86613
+        },
+        {
+          "e": 3.0,
+          "common_fail": 0.94177,
+          "only_split": 0.93383
+        }
+      ]
+    }
+  ],
+  "fixed_worst": 1.4361337130194654,
+  "common_floor": 1.4031321856433072,
+  "separate_floor": 0.5774966043783116,
+  "clocks_fit": 1.0000141953629824,
+  "clock_se": 9.16585442652354e-05,
+  "neutron_clock_z": 1.4325316892343465,
+  "predicted_hz": [
+    462.92695415331826,
+    647.103834591547
+  ],
+  "observed_hz": [
+    464.8,
+    649.8
+  ],
+  "published_uncertainty_hz": [
+    1.3,
+    1.8
+  ]
+}
