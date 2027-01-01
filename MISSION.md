@@ -83,3 +83,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Precision and contradictory predictions · 1 January 2027
 
 [Quantum clock test](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/README.md) and [phase intervention](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/CONFLICT.md) on `rsgl-replicated-graph-injection` check whether composition generalises across physical settings. Two representations that agree at every training endpoint predicted opposite outcomes under partial cancellation. Preserving the phase resolved this synthetic case. A source flag can mimic an intervention during training. Require an independently settable condition or a discriminating observation before treating a disagreement as explained.
+
+## Generating discriminating experiments · 1 January 2027
+
+[Opt-in H-ASA contradiction stage](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/discovery/README.md) on `rsgl-replicated-graph-injection` generates rival graph interventions from endpoint data. It identifies which recorded control or pair can resolve conflicting repetitions, then seeks settings where every surviving rule makes a different prediction. A successful query identifies a member of the library conditionally. The omitted-curvature counterexample shows why predictive confirmation outside the fitting and selection process matters.

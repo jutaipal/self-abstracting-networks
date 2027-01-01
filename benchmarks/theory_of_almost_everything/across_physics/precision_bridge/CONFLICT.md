@@ -1,5 +1,7 @@
 # When a contradiction is useful
 
+[Follow-up with automatic discovery and trial design](discovery/README.md) tests the new H-ASA stage without supplying a list of rival laws or experiments.
+
 **The useful outcome was an experiment.** Two rules fitted every binary training condition, then predicted opposite answers for a partially cancelled phase. The finite H-ASA resolver selected the one distinguishing intervention in a menu of three. A physical measurement would be needed to choose between real rival theories. Here the answers come from a simulator.
 
 [Plan](CONFLICT_PLAN.md) · [Endpoint fits](out/conflict.tsv) · [API traces](out/conflict_api.json) · [Partial cancellation](out/intervention.tsv) · [Probe selection](out/probe.json) · [Replay](README.md#replay)
