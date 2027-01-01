@@ -1,0 +1,6 @@
+# Listening plan before playback
+
+Use two separate panels of 24 clips. The listener is a model with knowledge of the task, source banks, inventory and earlier studies. Randomize order and save the transcriptions before revealing the keys. Rate plausibility H (human), B (borderline), S (clearly processed) separately. This is an exploratory diagnostic.
+
+- Vowels. For each bank, change A to each of the four other vowels in m or Martin's first repetition. Compare the matched iterative 25% baseline with the fitted family residual. Score the last vowel heard. Both systems preserve the opening, which can keep the original A.
+- Consonants. For every b, g, m, n, p, r on A and O transfer an attack to the held Martin vowel. Predict a spectral trajectory and energy and aperiodicity curves from the two donors. Excite these with Martin's own steady vowel and seeded noise. No donor waveform splice. Compare transferring the pooled consonant-specific trajectory everywhere to restricting its spectral differences to the families with positive transfer evidence. Keep energy, noise, timing and the common attack spectrum fixed across each pair. Score the first consonant. An unclear sound counts as wrong. This is a test of the acoustic description and renderer together. It is separate from the two-way recognition score.
