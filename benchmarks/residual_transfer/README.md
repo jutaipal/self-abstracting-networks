@@ -141,3 +141,5 @@ The full same-host rerun of the planned study reproduced the fresh checkpoint ar
 **Clue.** The last layer saves 7.5 correction bytes from just 640 weights. The two larger matrices save 18.25 and 12 bytes from 6,144 weights each. The output layer has the largest gain per coefficient.
 
 **Likely next test.** Predict only the output layer using features reconstructed from already paid recipient weights. Charge any learned predictor and additional indexing. Retain the local encoding whenever it is shorter. Reconsider transfer for deployment only if this variant beats both the local byte count and matched remapping controls on fresh data with the same predictive gates.
+
+**Follow-up.** [Causal recipient prediction](../recipient_transfer/README.md) reconstructs a predictor from the stored middle matrix without a donor map or template. A 24-model archive with the compact decoder saved 270 bytes at fine precision. A single recipient could not repay the decoder cost.
