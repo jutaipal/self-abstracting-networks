@@ -7,6 +7,7 @@ import numpy as np
 from san.hasa import (DenseReLU,literal_pairs,read_pairs,pair_sweep,
                       relative_error,select_pairs)
 from san.hasa.float_primitives import CYCLE
+from san.hasa import make_class_guard, guarded_classes
 
 
 def model(w,b=None):
@@ -43,6 +44,8 @@ class FloatPrimitives(unittest.TestCase):
         self.assertLess(relative_error(m,g),.0001)
         self.assertEqual(m.logits(x).argmax(),1)
         self.assertEqual(g.logits(x).argmax(),0)
+        ids,_,_ = guarded_classes(g,make_class_guard(m,g),x)
+        self.assertEqual(ids[0],-1)
         chosen,t = select_pairs(m,[g],x,[1])
         self.assertFalse(t[0]["accepted"])
         self.assertEqual(chosen.bill()["calls"],0)
@@ -96,6 +99,25 @@ class FloatPrimitives(unittest.TestCase):
             np.testing.assert_allclose(pred,g.expand().logits(x),atol=2e-5,rtol=2e-5)
         chosen,_ = select_pairs(net,gs,x,np.zeros(len(x),int),e=0)
         self.assertEqual(chosen.code(),literal_pairs(net).code())
+
+    def test_guard_checks_scores(self):
+        rng = np.random.default_rng(4851)
+        net = model(rng.normal(size=(12,17)))
+        g, = pair_sweep(net,penalties=[85])
+        x = rng.normal(size=(512,12))
+        guard = make_class_guard(net,g)
+        self.assertEqual(len(guard),60)
+        ids,got,r = guarded_classes(read_pairs(g.code(True)),guard,x)
+        z = net.logits(x)
+        np.testing.assert_array_equal(got,g.logits(x))
+        self.assertTrue(np.all(np.linalg.norm(z.astype(float)-got,axis=1)<=r))
+        ok = ids>=0
+        self.assertTrue(ok.any())
+        np.testing.assert_array_equal(ids[ok],z.argmax(1)[ok])
+        with self.assertRaises(ValueError):
+            guarded_classes(literal_pairs(net),guard,x)
+        with self.assertRaises(ValueError):
+            guarded_classes(g,guard[:-1],x)
 
     def test_domains(self):
         z = model(np.zeros((2,1)))

@@ -136,6 +136,7 @@ from .polynomial_graph import compile_polynomial, decode_written, interpolate_gr
 from .polynomial_hierarchy import analyse_subgraphs, decode_hierarchy, extract_subgraph
 from .polynomial_codec import expand_polynomial
 from .polynomial_worker import PolynomialGraphWorker
+from .float_guard import guarded_classes, make_class_guard
 from .float_primitives import PairNetwork, literal_pairs, pair_sweep, read_pairs, relative_error, select_pairs
 from .neural_archive import DenseReLU, read_archive, write_archive
 from .neural_graph import SumNetwork, read_sums, write_sums
@@ -330,6 +331,8 @@ __all__ = [
     "TwoPartMDLReport",
     "UniversalMathGraphProjector",
     "PolynomialGraphWorker",
+    "guarded_classes",
+    "make_class_guard",
     "PairNetwork",
     "literal_pairs",
     "pair_sweep",
