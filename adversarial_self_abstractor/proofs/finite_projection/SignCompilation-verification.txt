@@ -1,0 +1,8 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+nohup lean -j1 -DwarningAsError=true SignCompilation.lean
+4d9ed4546b760163f27ef06f209442da1d2b27de182e7ad703886da4faccbaf9  SignCompilation.lean
+'FiniteSign.leaf_exact' depends on axioms: [propext]
+'FiniteSign.compile_exact' depends on axioms: [propext]
+'FiniteSign.linear_gates' does not depend on any axioms
+'FiniteSign.gain_needed' depends on axioms: [propext]
+Exit code 0
