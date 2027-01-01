@@ -6,9 +6,11 @@ export PYTHONPATH="$PWD/..:$root" OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_N
 unset PYTHONOPTIMIZE
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-lean Discrimination.lean > "$tmp/axioms.txt"
-lean Panel.lean > "$tmp/panel_proof.txt"
-for file in axioms.txt panel_proof.txt; do
+export LEAN_PATH="$tmp"
+lean -o "$tmp/Discrimination.olean" Discrimination.lean > "$tmp/axioms.txt"
+lean -o "$tmp/Panel.olean" Panel.lean > "$tmp/panel_proof.txt"
+lean Calibration.lean > "$tmp/calibration_proof.txt"
+for file in axioms.txt panel_proof.txt calibration_proof.txt; do
     diff -u "$file" "$tmp/$file"
     if grep -E 'sorryAx|Classical.choice|warning:|error:' "$tmp/$file"; then exit 1; fi
 done
@@ -26,4 +28,4 @@ for pass in 1 2; do
     diff -u Panel.lean "$work/Panel.lean"
     diff -rq out "$work/out"
 done
-echo 'Two numerical replays match the archive and both Lean files verified.'
+echo 'Two numerical replays match the archive and three Lean files verified.'

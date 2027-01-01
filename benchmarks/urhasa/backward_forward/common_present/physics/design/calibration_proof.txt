@@ -1,0 +1,4 @@
+'Calibration.midpoint' depends on axioms: [propext, Quot.sound]
+'Calibration.allocation' depends on axioms: [propext, Quot.sound]
+'Calibration.only_two_separate' does not depend on any axioms
+'Calibration.ambiguity' depends on axioms: [propext, Quot.sound]
