@@ -22,7 +22,8 @@ python -m "$pkg.prosody" "$raw" "$out"
 python -m "$pkg.colour" "$root" "$out"
 python -m "$pkg.holdouts" "$root" "$out"
 python -m "$pkg.held_summary" "$out"
-for k in style alignment development generation external audition summary motion colour holdouts held_key held_summary; do
+python -m "$pkg.refine" "$root" "$out"
+for k in refine extra_key style alignment development generation external audition summary motion colour holdouts held_key held_summary; do
     cmp "$b/$k.json" "$out/$k.json"
 done
 echo 'All frozen machine records matched. Listening notes are inputs.'

@@ -81,3 +81,5 @@ Test whether an outer writer can learn translations between supplied description
 [Task sensitivity at multiple scales](docs/F45_TASK_CHECKS.md) tests which distinctions survive a representation and its decision. The [voice audit](benchmarks/urhasa/voice/multisinger/f45/README.md) separates anonymous discovery of local change from recognition of the requested sound.
 
 [Connected voice and invalid composition](benchmarks/urhasa/voice/multisinger/identity/README.md) separates learning the connections, preserving the whole recording and naming its sounds. F29 requires joint observations or a justified interface. F45 tests whether the observer can detect a broken relation. The new benchmark leaves actual waveform trajectories intact. Generalising to unseen performers singing new words is open.
+
+[Generating unseen words and melodies](benchmarks/urhasa/voice/multisinger/phrases/README.md) replaces the reconstruction reference with a predicted, continuous control trajectory. Require independent lyric and pitch checks, listener review and a held performer. The singer still sounds synthetic. Learn phrasing from complete recordings in which both notes and words change.

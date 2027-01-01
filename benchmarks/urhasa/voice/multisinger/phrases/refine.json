@@ -1,0 +1,4522 @@
+{
+  "pooled": [
+    {
+      "score": 1,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866361,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ke",
+                  "me",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 4,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  9.25947000079941,
+                  -8.355982928753292,
+                  -6.014158830942506,
+                  13.816337057066903,
+                  -13.136237555423122,
+                  4.701867144267453
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "c5ff2b520605812f189ef09cef028e26c39833659db14216f284c75ae45b1e65",
+              "wave_error": 1.543032666631007,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866358,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ke",
+                  "me",
+                  "no",
+                  "so",
+                  "ba",
+                  "mi"
+                ],
+                "n": 6,
+                "onset": 5,
+                "vowel": 4,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  8.613405294778204,
+                  -6.001933802472195,
+                  -6.152964572880592,
+                  12.90219403330184,
+                  -10.645686096625468,
+                  4.25691720875875
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "c4456756bdd834960c8c20bf309b99dadf02571110333dc427b67cc2b37d5d5f",
+              "wave_error": 1.4003848528967588,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1",
+                "onset/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866435,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ke",
+                  "me",
+                  "na",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 3,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  10.445624846483952,
+                  -10.992012891743798,
+                  -5.2773688672386925,
+                  14.665071606216316,
+                  -14.252700601851757,
+                  5.347375143329373
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "12488955d0369fcf02cdc7c4e84ea79208719a1e2aabcd683f25612019f44506",
+              "wave_error": 1.5358831716219699,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1",
+                "vowel/2"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866401,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ke",
+                  "me",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 4,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  9.164745989901803,
+                  -6.408478937918517,
+                  -6.144166307658452,
+                  13.45742635904162,
+                  -11.172934761350916,
+                  4.594997225701263
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "9b4be66f754319a9981432bbeda915e3c1405a4116c5913be0e982563701a35a",
+              "wave_error": 1.427965618389402,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "score": 4,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694241,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "si",
+                  "na",
+                  "no",
+                  "na",
+                  "ko"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 3,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  9.470423228942309,
+                  -43.64777801102446,
+                  11.627063661857392,
+                  9.826322125918523,
+                  4.4095183662830095
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "d35c09a282ad85eaee452f4fe221f9b4ab90f7cece1bf65442b8e21754da5a98",
+              "wave_error": 1.3422419180770324,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694238,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "si",
+                  "na",
+                  "no",
+                  "na",
+                  "ko"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 3,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  8.80030614491443,
+                  -42.041131644111374,
+                  9.763061164152532,
+                  9.185818437141279,
+                  4.762585216652951
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "79d0fe1735f6d751f4f4914dd48e06d94798b52b7c1b8f670c68bc741aa81a9e",
+              "wave_error": 1.3985138080907944,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694235,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "si",
+                  "na",
+                  "no",
+                  "na",
+                  "ko"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 3,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  9.290514785895539,
+                  -47.160550990452975,
+                  14.995260235311434,
+                  10.944273461527246,
+                  3.6981001400199602
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "7cfa62483ad6278983f51eaab93980b0fbdfda37a1a25f2a00de3c81f9bf41b0",
+              "wave_error": 1.382027204863866,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694265,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "si",
+                  "na",
+                  "no",
+                  "na",
+                  "ko"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 3,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  9.555561677006153,
+                  -42.229441903237785,
+                  11.058067579618182,
+                  9.698878137057818,
+                  4.678078519510564
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "87aeeaa855c1963340166aba0980024d4fb1963cd848b5a0ec81c07de7c14e7f",
+              "wave_error": 1.3511489508920194,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "ALYS": [
+    {
+      "score": 0,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 303108,
+              "archive_bytes": 896149,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ka",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "pred": [
+                  "ma",
+                  "ni",
+                  "ga",
+                  "pa",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "n": 7,
+                "onset": 4,
+                "vowel": 7,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  24.230889843716795,
+                  -18.395005332311484,
+                  9.093711552859077,
+                  -7.2546431655155175,
+                  -2.2485597983340995,
+                  0.22968948835796255,
+                  -8.591708110242052
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 7,
+                "n": 7
+              },
+              "digest": "4b4fa50417d470745fbf2c97f83a36768cf8d25a19ce2008300c9659efe904f7",
+              "wave_error": 1.5046820908933496,
+              "worst": 2.0,
+              "failed": [
+                "onset/0",
+                "onset/1",
+                "onset/3"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 303108,
+              "archive_bytes": 896211,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ka",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "pred": [
+                  "ma",
+                  "ni",
+                  "ga",
+                  "pa",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "n": 7,
+                "onset": 4,
+                "vowel": 7,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  20.471805354942262,
+                  -16.163808523806438,
+                  8.788705227129867,
+                  -6.181658054208128,
+                  -0.8261313142138533,
+                  -2.0335615782723835,
+                  -8.390897953945569
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 7,
+                "n": 7
+              },
+              "digest": "83f540cb2fa393246eff81d74af47491a84fb1ba073b6dbf9e8020239abbd55c",
+              "wave_error": 1.456791883423883,
+              "worst": 2.0,
+              "failed": [
+                "onset/0",
+                "onset/1",
+                "onset/3"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 303108,
+              "archive_bytes": 896067,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ka",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "pred": [
+                  "ma",
+                  "ni",
+                  "ga",
+                  "pa",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "n": 7,
+                "onset": 4,
+                "vowel": 7,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  28.9618294402444,
+                  -21.083401876064272,
+                  9.582672807458948,
+                  -7.425480466816225,
+                  -4.881733271697158,
+                  2.791674154784232,
+                  -9.724832479995257
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 7,
+                "n": 7
+              },
+              "digest": "5a2e69347e827fcf9fd7a1df7a91e511e298d22d66adc598da21afaa94d08116",
+              "wave_error": 1.4253662928871507,
+              "worst": 2.0,
+              "failed": [
+                "onset/0",
+                "onset/1",
+                "onset/3"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 303108,
+              "archive_bytes": 896152,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ka",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "pred": [
+                  "ma",
+                  "ni",
+                  "ga",
+                  "pa",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "n": 7,
+                "onset": 4,
+                "vowel": 7,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  21.44035841191362,
+                  -16.475084866462566,
+                  8.821435813496919,
+                  -6.223448762869339,
+                  -1.616473785983544,
+                  -1.8210793234866287,
+                  -8.73433419292951
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 7,
+                "n": 7
+              },
+              "digest": "65011c86cba8d089548204354bf708ec1c697fd2c8b53a35bd8ecaab17e2b677",
+              "wave_error": 1.4470193886610945,
+              "worst": 2.0,
+              "failed": [
+                "onset/0",
+                "onset/1",
+                "onset/3"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "score": 1,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866285,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ku",
+                  "mu",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 4,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  17.573861700997895,
+                  -8.05599691657062,
+                  -7.6970128145085255,
+                  13.54585902871986,
+                  -6.634680488937192,
+                  2.403378306509694
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "8d569ecbd51b8aae574f8ccefbd52a4b35b1fc851c96250bbae3bec1b9011267",
+              "wave_error": 1.4974115238653205,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866224,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ku",
+                  "mu",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 4,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  16.959099685362617,
+                  -6.083836134382182,
+                  -8.627030124996054,
+                  12.92130814312759,
+                  -6.179152829157829,
+                  2.857504147025793
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "2fc5f0502b44c9be8f2a9736d6ef994d0e779495328c541be6b1973b04cffddc",
+              "wave_error": 1.4518897555438344,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866212,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ku",
+                  "mu",
+                  "na",
+                  "so",
+                  "ba",
+                  "nu"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 2,
+                "both": 2
+              },
+              "pitch": {
+                "cents": [
+                  18.05382896217452,
+                  -10.339519718947486,
+                  -7.024581919970842,
+                  14.555523738400097,
+                  -7.909450447724339,
+                  2.8558757597138538
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "6f2dbfc412b982563f28a92cd8167580930b30dbf323d96ceab3d76d656b545e",
+              "wave_error": 1.3776235408907036,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1",
+                "vowel/2",
+                "vowel/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866190,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ku",
+                  "mu",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 4,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  17.390634641428278,
+                  -5.999234501393403,
+                  -8.461688860535105,
+                  13.03247976937837,
+                  -5.973074176672981,
+                  2.6324073103178307
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "4088437f1a7d6256afc68928fead0e78d229d8a8a9569d707699412473c7e02b",
+              "wave_error": 1.4648999655266062,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "score": 2,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 285708,
+              "archive_bytes": 844470,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "ku"
+                ],
+                "pred": [
+                  "sa",
+                  "pu",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "pu"
+                ],
+                "n": 6,
+                "onset": 4,
+                "vowel": 6,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  -9.484933325496058,
+                  -7.405878096790275,
+                  -0.7090633963925939,
+                  -3.3457404333839804,
+                  -1.6482234191944372,
+                  12.5247489613771
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "39a4f8b53a327b710a50f902d457163fb8d247f9a18ae632f8e4df40ac6743c4",
+              "wave_error": 1.23331899579266,
+              "worst": 2.0,
+              "failed": [
+                "onset/1",
+                "onset/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 285708,
+              "archive_bytes": 844452,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "ku"
+                ],
+                "pred": [
+                  "sa",
+                  "pu",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "pu"
+                ],
+                "n": 6,
+                "onset": 4,
+                "vowel": 6,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  -10.940103373250167,
+                  -8.410611479680938,
+                  0.5671053428477535,
+                  -2.284364367609669,
+                  -1.5063490955776615,
+                  13.011814863357813
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "9961772c7fb6e0554a7f9b673f043b38d1d6d740d391a175282a137a7fa4f738",
+              "wave_error": 1.2961768759839156,
+              "worst": 2.0,
+              "failed": [
+                "onset/1",
+                "onset/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 285708,
+              "archive_bytes": 844416,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "ku"
+                ],
+                "pred": [
+                  "sa",
+                  "pu",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "pu"
+                ],
+                "n": 6,
+                "onset": 4,
+                "vowel": 6,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  -7.41941304122156,
+                  -5.026684857526561,
+                  -2.404383818657152,
+                  -4.313627837384956,
+                  -2.272920552504729,
+                  10.822965236236541
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "7bad633f797df1469d770f9ca9c3f2e1417fa16daab74f464be4df2f5a243d38",
+              "wave_error": 1.2245912494851,
+              "worst": 2.0,
+              "failed": [
+                "onset/1",
+                "onset/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 285708,
+              "archive_bytes": 844503,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "ku"
+                ],
+                "pred": [
+                  "sa",
+                  "pu",
+                  "ra",
+                  "ba",
+                  "sa",
+                  "pu"
+                ],
+                "n": 6,
+                "onset": 3,
+                "vowel": 6,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  -10.594819784778338,
+                  -8.801676537676485,
+                  0.1927359956825967,
+                  -2.2843840560890385,
+                  -1.7558582698684404,
+                  12.812880163249702
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "e289bb59f4bf215b5428fd47f89a6e1e1aa743a575ae057640778aaef299f2a1",
+              "wave_error": 1.244048615529429,
+              "worst": 2.0,
+              "failed": [
+                "onset/1",
+                "onset/3",
+                "onset/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "score": 4,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694095,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "si",
+                  "na",
+                  "no",
+                  "na",
+                  "pa"
+                ],
+                "n": 5,
+                "onset": 4,
+                "vowel": 4,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  11.960861737410596,
+                  -42.09884109867471,
+                  11.814917623624751,
+                  9.600914564661707,
+                  7.032226220319899
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "2ca91d21aa2b0c9187900a59ec05ffa173552af00474737e9fbd277dfd53879a",
+              "wave_error": 1.3710985834266591,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "onset/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694096,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "si",
+                  "na",
+                  "no",
+                  "na",
+                  "pa"
+                ],
+                "n": 5,
+                "onset": 4,
+                "vowel": 4,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  10.781710654762719,
+                  -39.470363407695004,
+                  10.889305749210507,
+                  9.361972787719878,
+                  7.485405464412906
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "1cb80b61836e5265d43cdc935eb3f2f14b171ef628d9bb77a0a15d4496af9b93",
+              "wave_error": 1.453075147901887,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "onset/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694147,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "si",
+                  "na",
+                  "no",
+                  "na",
+                  "pa"
+                ],
+                "n": 5,
+                "onset": 4,
+                "vowel": 4,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  12.334879556943633,
+                  -45.7159161194495,
+                  14.494146530641956,
+                  10.47173013380825,
+                  6.465994946564024
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "f0802eb05e46455eb97bd923569f087bbf413060f483af0527c2c0af22415665",
+              "wave_error": 1.338683087045705,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "onset/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694064,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "si",
+                  "na",
+                  "no",
+                  "na",
+                  "pa"
+                ],
+                "n": 5,
+                "onset": 4,
+                "vowel": 4,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  11.615049126570739,
+                  -40.014550092705576,
+                  11.104838878598457,
+                  9.357520191123513,
+                  7.377423253419693
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "819a4d437b55d91e2ad73bbbffdc74e7cfadd3f360402a92242a4146c75537af",
+              "wave_error": 1.4111401428268615,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "onset/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "Doro": [
+    {
+      "score": 0,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 303108,
+              "archive_bytes": 896633,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ka",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "pred": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ku",
+                  "sa",
+                  "na",
+                  "re"
+                ],
+                "n": 7,
+                "onset": 7,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  4.168025007513279,
+                  -7.856811463551821,
+                  11.998255948196856,
+                  6.541049322167964,
+                  1.1202575178031111,
+                  5.181072317445796,
+                  -1.3092994949488457
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 7,
+                "n": 7
+              },
+              "digest": "abe96c05cfa3177a097e5cd3d088c3713e42c14d34c3f8306f146b8960322f7f",
+              "wave_error": 1.396063158143691,
+              "worst": 2.0,
+              "failed": [
+                "vowel/3",
+                "vowel/6"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 303108,
+              "archive_bytes": 896531,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ka",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "pred": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ku",
+                  "sa",
+                  "na",
+                  "re"
+                ],
+                "n": 7,
+                "onset": 7,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  3.246886312830611,
+                  -7.452236907769475,
+                  10.61003585156459,
+                  7.5641711643720555,
+                  1.994206214978476,
+                  3.1657209188360866,
+                  -2.6921161672762537
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 7,
+                "n": 7
+              },
+              "digest": "06e6935a33615f5ebc18dc4ae24037de1b5f18f3e004858b5492fa1e52142b55",
+              "wave_error": 1.2326187974126555,
+              "worst": 2.0,
+              "failed": [
+                "vowel/3",
+                "vowel/6"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 303108,
+              "archive_bytes": 896712,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ka",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "pred": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ku",
+                  "sa",
+                  "na",
+                  "re"
+                ],
+                "n": 7,
+                "onset": 7,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  5.247051005410867,
+                  -9.12001959461577,
+                  13.415970767815907,
+                  5.506891306070429,
+                  -0.453053549708784,
+                  7.347840250502031,
+                  -0.7329295421905044
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 7,
+                "n": 7
+              },
+              "digest": "f298deb271585963456164f3c2ac365e30c18e3530547ed9b9c6961e7085dc0b",
+              "wave_error": 1.4769001146549143,
+              "worst": 2.0,
+              "failed": [
+                "vowel/3",
+                "vowel/6"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 303108,
+              "archive_bytes": 896670,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ka",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "pred": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ku",
+                  "sa",
+                  "na",
+                  "re"
+                ],
+                "n": 7,
+                "onset": 7,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  3.2550479425526646,
+                  -7.582883278630106,
+                  11.163551451014882,
+                  7.0700190930720055,
+                  1.9334332119215105,
+                  3.4370528067033774,
+                  -2.524457206488023
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 7,
+                "n": 7
+              },
+              "digest": "45ed62d4ba319347f49bcf2f1b6e68a1515ab4f06eaa164084ce7e721415dc36",
+              "wave_error": 1.2086369324647754,
+              "worst": 2.0,
+              "failed": [
+                "vowel/3",
+                "vowel/6"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "score": 1,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866544,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ke",
+                  "me",
+                  "no",
+                  "so",
+                  "ga",
+                  "mi"
+                ],
+                "n": 6,
+                "onset": 4,
+                "vowel": 4,
+                "both": 2
+              },
+              "pitch": {
+                "cents": [
+                  2.4873318516324616,
+                  -1.564339981359808,
+                  5.577540297706037,
+                  17.157969973815852,
+                  -15.178639719636976,
+                  6.281564757682645
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "1e62e3678a31993112d6d9d2238fde3ae14eb8334673b60790ed81fa13f88328",
+              "wave_error": 1.437368927238438,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1",
+                "onset/4",
+                "onset/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866462,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "se",
+                  "me",
+                  "no",
+                  "so",
+                  "ga",
+                  "mi"
+                ],
+                "n": 6,
+                "onset": 3,
+                "vowel": 4,
+                "both": 2
+              },
+              "pitch": {
+                "cents": [
+                  1.4273144762105403,
+                  -0.36171968426697276,
+                  5.055744187506207,
+                  17.207292942790446,
+                  -13.12821889543011,
+                  5.92170644835187
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "14021664cef421527254ffd57db095956e1dc49b2cfbcc60937a6da5c780002f",
+              "wave_error": 1.3907891749122694,
+              "worst": 2.0,
+              "failed": [
+                "onset/0",
+                "vowel/0",
+                "vowel/1",
+                "onset/4",
+                "onset/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866660,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ke",
+                  "me",
+                  "no",
+                  "so",
+                  "ba",
+                  "mi"
+                ],
+                "n": 6,
+                "onset": 5,
+                "vowel": 4,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  3.0651168859567406,
+                  -3.0026499785908527,
+                  6.238018072869636,
+                  17.004986379900856,
+                  -15.52746687259014,
+                  6.6737823415105595
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "a3a1412e7b499c28f273a3d29ef62038bcd52f807dd8fccdb0ab993c9c60ddaa",
+              "wave_error": 1.5004487178576689,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1",
+                "onset/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866644,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ke",
+                  "me",
+                  "no",
+                  "so",
+                  "ba",
+                  "mi"
+                ],
+                "n": 6,
+                "onset": 5,
+                "vowel": 4,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  2.3383618020716312,
+                  -0.7588938563012562,
+                  5.22008309656394,
+                  17.26479449672297,
+                  -13.65772530390177,
+                  6.148658157523641
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "16405ba9305e5b68695c6f4af1f2b673b62f81799ff7d9d548c1012f60722f87",
+              "wave_error": 1.398581251275379,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1",
+                "onset/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "score": 2,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 285708,
+              "archive_bytes": 844856,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "ku"
+                ],
+                "pred": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "so",
+                  "ku"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  -7.438863455964565,
+                  14.229605684599392,
+                  -6.380213470622039,
+                  -2.803101729375612,
+                  10.70462392625359,
+                  19.409569920101603
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "82db6db5c6d36f5f1a0dd69283e3dfd185e1c64936af5fa7e460f56a1eb9c3e6",
+              "wave_error": 1.36732584522706,
+              "worst": 2.0,
+              "failed": [
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 285708,
+              "archive_bytes": 844841,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "ku"
+                ],
+                "pred": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "so",
+                  "ku"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  -6.81210377554271,
+                  13.215170828756072,
+                  -6.686902341974928,
+                  -2.2932641493312076,
+                  10.143321438303701,
+                  19.942405519091153
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "addfaa4f2f0470d642041a9d1163a01f7e5cbf3a4172a02c109599869299cac0",
+              "wave_error": 1.4105320197757993,
+              "worst": 2.0,
+              "failed": [
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 285708,
+              "archive_bytes": 844914,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "ku"
+                ],
+                "pred": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "so",
+                  "ku"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  -7.834141825689585,
+                  16.142092744454658,
+                  -8.246760873808853,
+                  -2.7753043852799237,
+                  10.500291675572498,
+                  18.036590561952835
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "3a841efa694fa47821b75ad8ae14c18df8790a6c9b4dbe527114e64ce486caf3",
+              "wave_error": 1.2357868456643564,
+              "worst": 2.0,
+              "failed": [
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 285708,
+              "archive_bytes": 844873,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "ku"
+                ],
+                "pred": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "so",
+                  "ku"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  -6.620975499877204,
+                  12.059379819937476,
+                  -6.553652382693144,
+                  -2.3012518709524556,
+                  10.598951472230965,
+                  19.726678686937248
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "d627defe18f6a1da02c6cb5dfd85dacf27f3219169ad208cc0066cdbbf1121fa",
+              "wave_error": 1.3338203346765771,
+              "worst": 2.0,
+              "failed": [
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "score": 3,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 230376,
+              "archive_bytes": 681027,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "so",
+                  "ra",
+                  "ga",
+                  "su",
+                  "mu"
+                ],
+                "pred": [
+                  "so",
+                  "ra",
+                  "ga",
+                  "su",
+                  "me"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 4,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  -2.769782866565947,
+                  -27.217171405800855,
+                  -11.580979189174286,
+                  12.295323211570576,
+                  22.056464167584636
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "d8e1e1c8c9bcba3c9fdef0a5ebd54423074c4b942c8f8ad856835dee580accbb",
+              "wave_error": 1.4462330611083423,
+              "worst": 2.0,
+              "failed": [
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": "36",
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 230376,
+              "archive_bytes": 680977,
+              "outcome": "accepted"
+            },
+            {
+              "level": "56",
+              "live_bytes": 188008,
+              "archive_bytes": 637868,
+              "outcome": "accepted"
+            },
+            {
+              "level": "36",
+              "live_bytes": 135048,
+              "archive_bytes": 583968,
+              "outcome": "accepted"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "so",
+                  "ra",
+                  "ga",
+                  "su",
+                  "mu"
+                ],
+                "pred": [
+                  "so",
+                  "ra",
+                  "ga",
+                  "su",
+                  "mu"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  -4.7189724274194305,
+                  -26.712435015956544,
+                  -11.051094735900733,
+                  10.955022100607493,
+                  22.17693673425447
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "a6157a1d8393bdecbd1e1b146b1a1c04750b6bed9eae439a1a07ed6ab4b49c11",
+              "wave_error": 1.4570238712641215,
+              "worst": 0.5342487003191309,
+              "failed": [],
+              "pitch_pass": true
+            },
+            "56": {
+              "acoustic": {
+                "target": [
+                  "so",
+                  "ra",
+                  "ga",
+                  "su",
+                  "mu"
+                ],
+                "pred": [
+                  "so",
+                  "ra",
+                  "ga",
+                  "su",
+                  "mu"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  -4.692231833592814,
+                  -26.698407765420143,
+                  -11.028554501072904,
+                  11.087235138426877,
+                  22.176790135488773
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "e9cbefd452903a0d651664ea37fabd5f089b6be3e7d406fc5cf512da7d59fdc4",
+              "wave_error": 1.457014093241752,
+              "worst": 0.5339681553084028,
+              "failed": [],
+              "pitch_pass": true
+            },
+            "36": {
+              "acoustic": {
+                "target": [
+                  "so",
+                  "ra",
+                  "ga",
+                  "su",
+                  "mu"
+                ],
+                "pred": [
+                  "so",
+                  "ra",
+                  "ga",
+                  "su",
+                  "mu"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  -4.673279230720254,
+                  -26.691984740126372,
+                  -10.901902162064289,
+                  10.812220265544056,
+                  22.14994988451872
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "79f2b0253c4e8af0a10ca6bcbc78270a48f1c52d43c3d0c78544e3e35cfaa70b",
+              "wave_error": 1.4613195781016566,
+              "worst": 0.5338396948025275,
+              "failed": [],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "score": 4,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694334,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ke"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 4,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  0.7269312253711178,
+                  -40.3728040906326,
+                  19.715439722294832,
+                  9.855705919742377,
+                  5.813062878446544
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "1ab2b0dc0268a51db44be27acda460feb51a3fceee978319b242e1d907f258db",
+              "wave_error": 1.3704814406582706,
+              "worst": 2.0,
+              "failed": [
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694258,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "si",
+                  "na",
+                  "no",
+                  "na",
+                  "ke"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 3,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  0.268565648000731,
+                  -37.38474017061526,
+                  16.881094083148128,
+                  9.469552923757874,
+                  6.301847243452357
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "27a7def53f35b2d6f25961e8d828be792b0e6d8ec7aba2ba125eeeb8f2e626dd",
+              "wave_error": 1.3987946315439879,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694422,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "se",
+                  "na",
+                  "no",
+                  "na",
+                  "ke"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 3,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  2.3645177965163384,
+                  -44.34358289534248,
+                  21.888197479832343,
+                  10.8631216131962,
+                  5.737511454642117
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "374580ffe65fc41a4f17e628b1323754a29fe9d75508b29e2361931f4545c400",
+              "wave_error": 1.4111712013933966,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694334,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ke"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 4,
+                "both": 4
+              },
+              "pitch": {
+                "cents": [
+                  -0.07747911225760618,
+                  -37.73935835071097,
+                  17.42000943873245,
+                  9.710820433115714,
+                  6.1848740843543055
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "88c08862c3ea85f8f5d1a44e9890dfd6bab30a4a16108e62170dce9d45bde09e",
+              "wave_error": 1.3542191288412349,
+              "worst": 2.0,
+              "failed": [
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "Kumi": [
+    {
+      "score": 0,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 303108,
+              "archive_bytes": 896230,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ka",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "pred": [
+                  "na",
+                  "ri",
+                  "ge",
+                  "ke",
+                  "sa",
+                  "na",
+                  "ro"
+                ],
+                "n": 7,
+                "onset": 6,
+                "vowel": 4,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  25.028297009221205,
+                  -11.760400535505141,
+                  3.9397382323395504,
+                  3.0845684961295774,
+                  -5.207772537900382,
+                  3.027217684624702,
+                  -10.181566106511127
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 7,
+                "n": 7
+              },
+              "digest": "094e1b239b5300251e5569aa90ea0aee625f6bec91297870334ff71b56920511",
+              "wave_error": 1.4103161257626853,
+              "worst": 2.0,
+              "failed": [
+                "onset/1",
+                "vowel/2",
+                "vowel/3",
+                "vowel/6"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 303108,
+              "archive_bytes": 896214,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ka",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "pred": [
+                  "na",
+                  "ri",
+                  "ge",
+                  "ke",
+                  "sa",
+                  "na",
+                  "ro"
+                ],
+                "n": 7,
+                "onset": 6,
+                "vowel": 4,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  23.260012763289524,
+                  -9.240524096960144,
+                  3.356424114321726,
+                  3.872873373931725,
+                  -4.28183646859452,
+                  1.113616176850428,
+                  -10.763575171258253
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 7,
+                "n": 7
+              },
+              "digest": "3df07a6b1925a35a5afcd896c084f50b87f2e34284aacad4bb9575a1bee74c2e",
+              "wave_error": 1.3364058786564692,
+              "worst": 2.0,
+              "failed": [
+                "onset/1",
+                "vowel/2",
+                "vowel/3",
+                "vowel/6"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 303108,
+              "archive_bytes": 896307,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ka",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "pred": [
+                  "na",
+                  "ri",
+                  "ge",
+                  "ke",
+                  "sa",
+                  "na",
+                  "ro"
+                ],
+                "n": 7,
+                "onset": 6,
+                "vowel": 4,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  27.164861558885605,
+                  -14.063521713946102,
+                  4.705395168934956,
+                  2.5870035965499483,
+                  -5.924688579423673,
+                  4.502452927069498,
+                  -9.506000926668548
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 7,
+                "n": 7
+              },
+              "digest": "983dea9f35a4b9423bbbc42a14c2c935d7e1ac036b7296095b2c8223df185e08",
+              "wave_error": 1.5359006965590332,
+              "worst": 2.0,
+              "failed": [
+                "onset/1",
+                "vowel/2",
+                "vowel/3",
+                "vowel/6"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 303108,
+              "archive_bytes": 896190,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "na",
+                  "mi",
+                  "ga",
+                  "ka",
+                  "sa",
+                  "na",
+                  "ru"
+                ],
+                "pred": [
+                  "na",
+                  "ri",
+                  "ge",
+                  "ke",
+                  "sa",
+                  "na",
+                  "ro"
+                ],
+                "n": 7,
+                "onset": 6,
+                "vowel": 4,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  23.537878222981817,
+                  -10.19969414356001,
+                  3.4762627299451196,
+                  4.360667785455007,
+                  -4.774264243201287,
+                  1.2046496316716002,
+                  -11.512098863207484
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 7,
+                "n": 7
+              },
+              "digest": "c8d4a12ac4739f14bfe7bd794bf131ebae17597060221792fcd790e1ba6b1ec2",
+              "wave_error": 1.27201441168596,
+              "worst": 2.0,
+              "failed": [
+                "onset/1",
+                "vowel/2",
+                "vowel/3",
+                "vowel/6"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "score": 1,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866221,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ke",
+                  "me",
+                  "no",
+                  "sa",
+                  "ba",
+                  "ri"
+                ],
+                "n": 6,
+                "onset": 5,
+                "vowel": 3,
+                "both": 2
+              },
+              "pitch": {
+                "cents": [
+                  20.00611423658438,
+                  -13.763680781677067,
+                  -14.967332899568646,
+                  11.308494127054473,
+                  -15.386706066703937,
+                  4.891743187818065
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "222669eea2b34ebeec5cb8193f516927a7a406091deb4b4d5b7d3aecb42ffee9",
+              "wave_error": 1.54131017199654,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1",
+                "vowel/3",
+                "onset/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866196,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ke",
+                  "me",
+                  "no",
+                  "sa",
+                  "ba",
+                  "ri"
+                ],
+                "n": 6,
+                "onset": 5,
+                "vowel": 3,
+                "both": 2
+              },
+              "pitch": {
+                "cents": [
+                  18.31697303064493,
+                  -12.284150309430515,
+                  -15.546108223252304,
+                  9.953978946080042,
+                  -13.136572812645227,
+                  4.338498513327977
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "8214ffd37174bea941fd11b557992fb38524083e7dc3959df3c6364bc1b3bd08",
+              "wave_error": 1.4582571301399974,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1",
+                "vowel/3",
+                "onset/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866205,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ke",
+                  "me",
+                  "no",
+                  "sa",
+                  "ba",
+                  "ri"
+                ],
+                "n": 6,
+                "onset": 5,
+                "vowel": 3,
+                "both": 2
+              },
+              "pitch": {
+                "cents": [
+                  21.033929374325908,
+                  -16.199718395535456,
+                  -14.725723545595429,
+                  12.02918436905884,
+                  -17.51344485739719,
+                  4.564829844610358
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "6e211d91e618e25b06783fa3076d6dbbc1b9f37a145ac17d06f2e72e3613b61c",
+              "wave_error": 1.538569467314238,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1",
+                "vowel/3",
+                "onset/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 293016,
+              "archive_bytes": 866272,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "ki",
+                  "mi",
+                  "no",
+                  "so",
+                  "ba",
+                  "ni"
+                ],
+                "pred": [
+                  "ke",
+                  "me",
+                  "no",
+                  "sa",
+                  "ba",
+                  "ri"
+                ],
+                "n": 6,
+                "onset": 5,
+                "vowel": 3,
+                "both": 2
+              },
+              "pitch": {
+                "cents": [
+                  19.91870233131931,
+                  -12.296949339904131,
+                  -14.602080976673278,
+                  10.738139326725104,
+                  -13.75789839375966,
+                  4.53562015069474
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "dcf1afdc748489d27d05d1cb1358b36aa79350dd9b67f8c80a6ff9edce52a8f4",
+              "wave_error": 1.4373887444550233,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/1",
+                "vowel/3",
+                "onset/5"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "score": 2,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 285708,
+              "archive_bytes": 844569,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "ku"
+                ],
+                "pred": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ge",
+                  "sa",
+                  "ku"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  -16.27091864895192,
+                  -2.00706766056328,
+                  -13.019621695897513,
+                  -8.518122704109828,
+                  -2.6817051937105134,
+                  4.927815405922502
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "808386a57558772ec0cb999df2a744d7920e3f9a2d167d4390b0d384237ed4a2",
+              "wave_error": 1.3835097016465303,
+              "worst": 2.0,
+              "failed": [
+                "vowel/3"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 285708,
+              "archive_bytes": 844488,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "ku"
+                ],
+                "pred": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ge",
+                  "sa",
+                  "ku"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  -16.723631186626335,
+                  -1.7366651665975041,
+                  -11.193646012182398,
+                  -8.543792417187433,
+                  -2.2883519391743903,
+                  5.127980187215144
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "7a9e066494cbd4b00b53f12de130ed1fd2a3a3ec29562d1f9605285d07c3e023",
+              "wave_error": 1.3916228778715911,
+              "worst": 2.0,
+              "failed": [
+                "vowel/3"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 285708,
+              "archive_bytes": 844512,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "ku"
+                ],
+                "pred": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ge",
+                  "sa",
+                  "ku"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  -15.437412416861662,
+                  -2.291754938808026,
+                  -14.869371828847761,
+                  -8.432818548868,
+                  -3.013299617237408,
+                  4.3768406740459795
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "827938084d48342a35c08dc71aaa865cc0970a485067ecb73d2a92ff3fce1c9c",
+              "wave_error": 1.2138173301687276,
+              "worst": 2.0,
+              "failed": [
+                "vowel/3"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 285708,
+              "archive_bytes": 844504,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ga",
+                  "sa",
+                  "ku"
+                ],
+                "pred": [
+                  "sa",
+                  "ku",
+                  "ra",
+                  "ge",
+                  "sa",
+                  "ku"
+                ],
+                "n": 6,
+                "onset": 6,
+                "vowel": 5,
+                "both": 5
+              },
+              "pitch": {
+                "cents": [
+                  -16.002084138688588,
+                  -3.516568810136505,
+                  -12.120776009562178,
+                  -8.57214727925475,
+                  -2.2481357102155926,
+                  5.402456562911993
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 6,
+                "n": 6
+              },
+              "digest": "89769f375e4f59f77db7f73a8e1bd3100e0758f0b08e9cd3b5b8058de0bfc0a5",
+              "wave_error": 1.330647472995857,
+              "worst": 2.0,
+              "failed": [
+                "vowel/3"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "score": 3,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 230376,
+              "archive_bytes": 680656,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "so",
+                  "ra",
+                  "ga",
+                  "su",
+                  "mu"
+                ],
+                "pred": [
+                  "se",
+                  "ra",
+                  "ge",
+                  "su",
+                  "mo"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 2,
+                "both": 2
+              },
+              "pitch": {
+                "cents": [
+                  8.276858559778702,
+                  -39.87282611208184,
+                  -18.27446140549364,
+                  -17.781678306968388,
+                  13.925020499580569
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "e608d29e0be25cdd4deb23769136f89d77478b31d1cd04d81d185fa7039ae469",
+              "wave_error": 1.2132124561144413,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/2",
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 230376,
+              "archive_bytes": 680700,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "so",
+                  "ra",
+                  "ga",
+                  "su",
+                  "mu"
+                ],
+                "pred": [
+                  "so",
+                  "ra",
+                  "ge",
+                  "su",
+                  "mo"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 3,
+                "both": 3
+              },
+              "pitch": {
+                "cents": [
+                  3.4623504945984678,
+                  -37.335243504956,
+                  -17.04390838353811,
+                  -18.466330638520958,
+                  14.710148415853837
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "3a0034a411916a8216954a2aefa5ee459262539ec5fdc2c92bda8a8554573075",
+              "wave_error": 1.289758220717449,
+              "worst": 2.0,
+              "failed": [
+                "vowel/2",
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 230376,
+              "archive_bytes": 680597,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "so",
+                  "ra",
+                  "ga",
+                  "su",
+                  "mu"
+                ],
+                "pred": [
+                  "se",
+                  "ra",
+                  "ge",
+                  "su",
+                  "mo"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 2,
+                "both": 2
+              },
+              "pitch": {
+                "cents": [
+                  12.342040958777943,
+                  -41.90830226272101,
+                  -19.126943882041815,
+                  -13.716532026165623,
+                  12.794612303627218
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "cfc8bcdf564961f9844c579c54dd07c166ccc53da2ba4cf33b4bd0cedbf06b83",
+              "wave_error": 1.1335032966010934,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/2",
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 230376,
+              "archive_bytes": 680677,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "so",
+                  "ra",
+                  "ga",
+                  "su",
+                  "mu"
+                ],
+                "pred": [
+                  "se",
+                  "ra",
+                  "ge",
+                  "su",
+                  "mo"
+                ],
+                "n": 5,
+                "onset": 5,
+                "vowel": 2,
+                "both": 2
+              },
+              "pitch": {
+                "cents": [
+                  4.203752037406957,
+                  -38.14733730013586,
+                  -17.96685668263217,
+                  -17.041671839669107,
+                  14.391986352209187
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "a5f7652e16bd56767b4ce6ea0f455c836faf2043505fe03850c25de9b35a1534",
+              "wave_error": 1.2361575312066377,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "vowel/2",
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "score": 4,
+      "attempts": [
+        {
+          "settings": [
+            1.1,
+            1.08,
+            0.48
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694042,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "si",
+                  "ra",
+                  "no",
+                  "ra",
+                  "ku"
+                ],
+                "n": 5,
+                "onset": 3,
+                "vowel": 3,
+                "both": 1
+              },
+              "pitch": {
+                "cents": [
+                  8.106793194821876,
+                  -49.43799360967569,
+                  9.06649137410659,
+                  6.845307022424095,
+                  2.8684480536194314
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "c10be383ad553ffabfa7e9e4c4f1712569598544dc4a88e4acc65ad3cf549540",
+              "wave_error": 1.3485213714334443,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "onset/1",
+                "onset/3",
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            1.23,
+            1.15,
+            0.6
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694020,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "si",
+                  "ra",
+                  "no",
+                  "ra",
+                  "ku"
+                ],
+                "n": 5,
+                "onset": 3,
+                "vowel": 3,
+                "both": 1
+              },
+              "pitch": {
+                "cents": [
+                  7.9757889504817285,
+                  -46.987174632602546,
+                  6.561329691958235,
+                  5.588824886081056,
+                  3.1180711335719025
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "20a52ccdc97b4bc13453aaee2d18758d2a16fbcb3b6cd922afac4f9e254d387d",
+              "wave_error": 1.4447665268714347,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "onset/1",
+                "onset/3",
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        },
+        {
+          "settings": [
+            0.92,
+            1.12,
+            0.32
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694021,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "si",
+                  "ra",
+                  "no",
+                  "ra",
+                  "ko"
+                ],
+                "n": 5,
+                "onset": 3,
+                "vowel": 3,
+                "both": 1
+              },
+              "pitch": {
+                "cents": [
+                  10.706050173042058,
+                  -53.05025269248381,
+                  10.271051943233033,
+                  6.459148232608186,
+                  1.9834994700759125
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 4,
+                "n": 5
+              },
+              "digest": "c2213e9a69c09dabd0b66ffad8e7b9de8a93d3d849583af26d96f49aa5914222",
+              "wave_error": 1.133125027575023,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "pitch/1",
+                "onset/1",
+                "onset/3",
+                "vowel/4"
+              ],
+              "pitch_pass": false
+            }
+          }
+        },
+        {
+          "settings": [
+            1.0,
+            1.0,
+            0.58
+          ],
+          "selected": null,
+          "trace": [
+            {
+              "level": "72",
+              "live_bytes": 234900,
+              "archive_bytes": 694070,
+              "outcome": "failed F45"
+            }
+          ],
+          "assessments": {
+            "72": {
+              "acoustic": {
+                "target": [
+                  "su",
+                  "na",
+                  "no",
+                  "na",
+                  "ka"
+                ],
+                "pred": [
+                  "si",
+                  "ra",
+                  "no",
+                  "ra",
+                  "ku"
+                ],
+                "n": 5,
+                "onset": 3,
+                "vowel": 3,
+                "both": 1
+              },
+              "pitch": {
+                "cents": [
+                  8.234890275637554,
+                  -47.101844751565295,
+                  7.581308851116773,
+                  6.537517675476465,
+                  2.6473774847463574
+                ],
+                "coverage": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "hits": 5,
+                "n": 5
+              },
+              "digest": "73496b4eb2f91df761aa6a7e140fcffc5cf0c346270d63ad46d158514d5e4572",
+              "wave_error": 1.3691568612140836,
+              "worst": 2.0,
+              "failed": [
+                "vowel/0",
+                "onset/1",
+                "onset/3",
+                "vowel/4"
+              ],
+              "pitch_pass": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
