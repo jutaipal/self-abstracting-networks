@@ -375,7 +375,7 @@ theorem step_sound (data : Data) (es : List Edge) (h : ValidEdges data es) :
   · exact transitive (h (e.1,j) a) (h (j,e.2) b)
 
 /-- Relative to the shared decoder, 0 means literal, 1 followed by two
-two-bit predicate addresses specifies the transposition. A unary count
+two-bit predicate addresses specifies the transposition. A continuation bit per axiom, a final stop bit
 and four bits per edge then specify all seed axioms. No transmitted proof
 hints are needed because the receiver reconstructs both rounds. -/
 def price (data : Data) (u : Model) : Bill :=
@@ -425,6 +425,109 @@ example : preserves diamond (some (1,2)) = true := by decide
 example : preserves chain (some (1,2)) = false := by decide
 example : (price diamond (none, [(1,2)])).checked = false := by decide
 example : (price diamond (some (1,2), [(0,1),(1,3)])).bits = 16 := by decide
+
+end Tables
+
+
+namespace Tables
+
+/-! Concrete code in the fixed metalanguage. All generated addresses
+are in the range 0..3. The decoder returns unused bits so that the
+same proof establishes streaming and self-delimitation. -/
+abbrev Bits := List Bool
+
+def put (e : Edge) : Bits :=
+  [e.1.testBit 1, e.1.testBit 0, e.2.testBit 1, e.2.testBit 0]
+
+def get (a b c d : Bool) : Edge := (2*a.toNat + b.toNat, 2*c.toNat + d.toNat)
+
+def putRules : List Edge → Bits
+  | [] => [false]
+  | e :: es => true :: (put e ++ putRules es)
+
+def encode (u : Model) : Bits :=
+  match u.1 with
+  | none => false :: putRules u.2
+  | some t => true :: (put t ++ putRules u.2)
+
+def getRules : Bits → Option (List Edge × Bits)
+  | false :: rest => some ([], rest)
+  | true :: a :: b :: c :: d :: rest =>
+    (getRules rest).map (fun r => (get a b c d :: r.1, r.2))
+  | _ => none
+
+def decode : Bits → Option (Model × Bits)
+  | false :: rest => (getRules rest).map fun r => ((none,r.1), r.2)
+  | true :: a :: b :: c :: d :: rest =>
+    (getRules rest).map fun r => ((some (get a b c d),r.1), r.2)
+  | _ => none
+
+theorem put_size (xs : List Edge) : (putRules xs).length = 1 + 5*xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [putRules, List.length_cons, List.length_append, ih]
+    have : (put x).length = 4 := rfl
+    omega
+
+theorem exact_bits (data : Data) (u : Model) :
+    (encode u).length = (price data u).bits := by
+  rcases u with ⟨_|t,es⟩ <;>
+    simp [encode, price, Bill.bits, put, put_size] <;> omega
+
+theorem address_ok (e : Edge) (he : e ∈ pairs) :
+    get (e.1.testBit 1) (e.1.testBit 0) (e.2.testBit 1) (e.2.testBit 0) = e := by
+  have all : pairs.all (fun t => get (t.1.testBit 1) (t.1.testBit 0)
+    (t.2.testBit 1) (t.2.testBit 0) == t) = true := by decide
+  exact eq_of_beq ((List.all_eq_true.mp all) e he)
+
+theorem rule_roundtrip (xs : List Edge) (tail : Bits) (ok : ∀ e ∈ xs, e ∈ pairs) :
+    getRules (putRules xs ++ tail) = some (xs,tail) := by
+  induction xs with
+  | nil => rfl
+  | cons e es ih =>
+    have rest := ih (fun a ha => ok a (by simp [ha]))
+    simp [putRules, put, getRules, rest]
+    simpa using address_ok e (ok e (by simp))
+
+theorem roundtrip (data : Data) (u : Model) (tail : Bits)
+    (generated : u ∈ proposals languages (pool data)) :
+    decode (encode u ++ tail) = some (u,tail) := by
+  rcases u with ⟨lang,es⟩
+  obtain ⟨lh, sub⟩ := (proposals_spec _ _ _ _).1 generated
+  have rest := rule_roundtrip es tail (fun e he =>
+    (List.mem_filter.mp (sub.subset he)).1)
+  cases lang with
+  | none => simp [encode, decode, rest]
+  | some e =>
+    have mem : e ∈ pairs := by
+      simp [languages] at lh
+      exact lh.1
+    simp [encode, put, decode, rest]
+    simpa using address_ok e mem
+
+/-- A direct table evaluator is a strong competing option. Given the
+four tables it checks all 16 possible pairs in 64 row checks. A single
+outer selection bit chooses this protocol or the entire learner. -/
+def direct (data : Data) : Bill :=
+  ⟨1, 0, 0, 64, (pool data).length, true⟩
+
+theorem direct_sound (data : Data) : ValidEdges data (pool data) := by
+  intro e h
+  exact (Bool.and_eq_true_iff.mp (List.mem_filter.mp h).2).2
+
+theorem direct_dominates (data : Data) (u : Model) :
+    Prefer (direct data) (price data u) ∧
+    65 < charge (budget data 0) (price data u) := by
+  have bound : (solved data u).length ≤ (pool data).length :=
+    List.length_filter_le _ _
+  constructor
+  · refine ⟨bound, ?_⟩
+    intro _
+    simp [Bill.bits, direct, price]
+    <;> split <;> omega
+  · simp [charge, budget, fixedWork]
+    omega
 
 end Tables
 
