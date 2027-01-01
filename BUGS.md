@@ -196,3 +196,14 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** The preliminary study exports an index. The subsequent hierarchy stores a split flag on each panel row.
 - **Temporary workaround** None.
 - **Required regression test** Check the 48 derived indices in order against first.json, names and hashes against the original manifest, then each WAV digest on disk. Reject reordered, relabelled or substituted recordings.
+
+## UR-C02 · Trimmed k-mer stream at a transition
+
+- **ID** UR-C02, **date** 2027-01-01, **branch/base** urHASA at 28510a9a.
+- **Severity** Invalid search scores in the first synthesis draft. **Status** Fixed with approval. Discarded all initial paths before listening.
+- **Location** benchmarks/urhasa/voice/syllables/synth.py, build and prices.
+- **Minimal reproducer** Use the line descriptor crop as the lookup table for the outgoing join after the last syllable of fitting rows 61 and 38.
+- **Observed symptom and impact** The desired centers were 347 and 336 in streams ending at 344 and 333. An empty mean produced NaN and invalidated the path comparison.
+- **Root cause** The line descriptor crops pauses. Its coordinates did not cover all final vowel joins.
+- **Temporary workaround** None. Re-encode full frames with the frozen codebook, verify every shared symbol and reject incomplete or nonfinite costs. Rerun all routes.
+- **Required regression test** test_untrimmed_join exercises complete and truncated windows. Each join requires all six crossing k-mers.

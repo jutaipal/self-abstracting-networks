@@ -1,0 +1,9 @@
+# H-ASA or urH-ASA
+
+Compare the same singing engine and H-ASA gate on two inputs. The fixed-inventory reference gets the provided consonant and adjacent vowel symbols. The discovery path receives inferred consonant groups, assigned their majority names after fitting. Both use waveform-derived timing. Both have the same aligned fitting rows and phase-matching code. Preserve diagnostic continuous-context and marginal-only paths. The comparison measures the cost of replacing labeled units by discovered ones. It does not benchmark every H-ASA or urH-ASA capability.
+
+Supply the same six consonant strings and choose the vowels during path search. Rank the full-context paths by the same acoustic cost, with a penalty for an incompatible adjacent nucleus. Apply H-ASA from more to less detail. Require H and at least five of seven requested consonants in position. Where the paths are identical, share votes to prevent rating noise from manufacturing a difference. Include random joins and same-line re-synthesis controls. Save the shuffle before scoring.
+
+After correcting the join boundary, five of six pairs produced identical source choices. Share auditions by PCM digest. Also test 256 additional seven-consonant requests with no repeats within a request, 128 per pitch, using seed 81032 and the frozen solver. These are paths over the same fitting bank. They measure combinatorial coverage and alias correctness, not independent listener responses.
+
+A full-detail veto causes abstention. Otherwise start at the full synthesis and try ranks 64, 12 and 2 in that order. Stop at the first veto. Ratings are H, B or S. Require at least five of seven consonants correct in the intended positions as well as H. Keep full and reduced outcomes separately. If full is retained there is no reduction. No claims about all syllables follow from majority acceptance.

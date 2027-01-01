@@ -25,13 +25,18 @@ def grams(paths, k, size=V):
     return np.stack(out)
 
 
-def frames(x):
-    f = features(x)
-    peaks, gap, chosen = detect(f)
+def untrimmed(f):
     s, db, periodic, high = f
     s = s.reshape(len(s), 14, 2).mean(2)
     shape = (s - s.mean(1, keepdims=True))/15
     z = np.column_stack((shape, (db.clip(-54, 6)/12), periodic*4, high.clip(-48,0)/12))
+    return z
+
+
+def frames(x):
+    f = features(x)
+    peaks, gap, chosen = detect(f)
+    z = untrimmed(f)
     # Trim exterior pauses. Repeated transitions, excluding the initial attack.
     p = peaks[1:]
     if not len(p):
