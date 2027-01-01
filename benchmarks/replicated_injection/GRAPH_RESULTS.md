@@ -15,7 +15,7 @@ $$\tfrac12\big((h+az)^2+(h-az)^2\big)=h^2+a^2z^2.$$
 
 The transferable term is the part unchanged by reversing the sign. No theorem says it must be present. One can lose the sign while retaining predictive information about the output. The graph placement controls this distinction. A prior probability other than one half changes the mean-optimal answer. The minimax answer for two fixed worlds still holds.
 
-[SymmetricTransfer.lean](SymmetricTransfer.lean) verifies these identities, optimality, attainment and the comparison with a baseline for finite integer vectors with denominators cleared. It adds eight theorems to [the 11 admission results](JointAdmission.lean). Lean 4.16.0 uses no choice or admitted proof. Axiom output is in results/transfer_lean.txt.
+[SymmetricTransfer.lean](SymmetricTransfer.lean) verifies these identities, optimality, attainment and the comparison with a baseline for finite integer vectors with denominators cleared. It adds nine theorems to [the 11 admission results](JointAdmission.lean). Lean 4.16.0 uses no choice or admitted proof. Axiom output is in results/transfer_lean.txt.
 
 ## What happened
 

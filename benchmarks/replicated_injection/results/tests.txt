@@ -1,0 +1,28 @@
+test_cluster_permutation (test_admission.Admission.test_cluster_permutation) ... ok
+test_empty_and_malformed (test_admission.Admission.test_empty_and_malformed) ... ok
+test_overlap (test_admission.Admission.test_overlap) ... ok
+test_reserve_and_batched_loss (test_admission.Admission.test_reserve_and_batched_loss) ... ok
+test_signed_control (test_admission.Admission.test_signed_control) ... ok
+test_spending (test_admission.Admission.test_spending) ... ok
+test_even_term (test_admission.Graph.test_even_term) ... ok
+test_replay_and_hidden_evaluation (test_admission.Graph.test_replay_and_hidden_evaluation) ... ok
+test_specialisation (test_admission.Graph.test_specialisation)
+All 420 shadow programs, both sites around the square plus upstream. ... ok
+test_fixed_predictor_and_affine_invariance (test_active.Active.test_fixed_predictor_and_affine_invariance) ... ok
+test_noise_budget_and_no_repeats (test_active.Active.test_noise_budget_and_no_repeats) ... ok
+test_quadrature (test_active.Active.test_quadrature) ... ok
+test_matches_full_recomputation (test_design.Design.test_matches_full_recomputation) ... ok
+test_veto (test_design.Design.test_veto) ... ok
+test_interval (test_loop.Loop.test_interval) ... ok
+test_invalid (test_loop.Loop.test_invalid) ... ok
+test_local_and_global (test_loop.Loop.test_local_and_global) ... ok
+test_reject_counterexample (test_loop.Loop.test_reject_counterexample) ... ok
+test_weighted (test_loop.Loop.test_weighted) ... ok
+test_count_signs (test_boundaries.Boundaries.test_count_signs) ... ok
+test_no_test_input_feedback (test_boundaries.Boundaries.test_no_test_input_feedback) ... ok
+test_scan_equivalence (test_boundaries.Boundaries.test_scan_equivalence) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 9.350s
+
+OK
