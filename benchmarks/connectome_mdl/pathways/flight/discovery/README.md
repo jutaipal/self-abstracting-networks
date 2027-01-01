@@ -67,7 +67,7 @@ The NPZ trajectory keys join the integer flight ID to full, constant, unguided, 
 * **Disproved for this representation.** The anatomical pairing was expected to outperform scrambled pairings and provide a six-axis gain. It failed both criteria. More pose-only examples cannot remove the explicit null space while the input and output maps stay unconstrained.
 * **Deferred goal.** Identify stimulus-to-neuron-to-wing feedback separately from body mechanics. The wall is absent aligned measurements and independent perturbations. The surviving short-lag terms and strong transfer in X, Y, roll and pitch are clues for candidate predictors. They cannot locate a controller in a circuit.
 * **Decisive next experiment.** Match initial pose histories and vary visual looming direction or an independently imposed rotation. Record synchronised stimulus, descending or motor activity, wing phase and pose in the same species with individual IDs. Compare held-out animal and perturbation predictions of neural responses, wing motion and then pose. The current pose-only model must give identical responses to identical histories. A successful controller must predict the different responses and survive targeted disruption of the proposed pathway.
-* **Additional evaluator.** CONN-R02 in the repository bug log concerns an optional heading-relative rolling forecast. It stopped before scoring and awaits approval. All primary, transfer and control results above use independent evaluators.
+* **Additional evaluator.** CONN-R02 in the repository bug log concerns an optional heading-relative rolling forecast. After approval, the updated [heading test](heading/README.md) ran twice with identical results. Primary results above use independent evaluators.
 
 ## Reproduction
 

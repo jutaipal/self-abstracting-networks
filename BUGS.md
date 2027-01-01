@@ -188,10 +188,10 @@ The patch preserves input order when a DAG is already lowered and favours regene
 ### CONN-R02 · Heading-relative evaluator batch geometry
 
 - ID CONN-R02. Date 2027-01-01. Branch urHASA-connectome-mdl after 03af9143.
-- Severity P1 for the optional heading-relative evaluator. Status awaiting user approval to correct.
-- Location benchmarks/connectome_mdl/pathways/flight/discovery/benchmark.py, draft evalbatch line 24. The halted draft was retained locally outside the committed pipeline.
+- Severity P1 for the optional heading-relative evaluator. Status resolved with user approval in the follow-up heading test.
+- Location benchmarks/connectome_mdl/pathways/flight/discovery/benchmark.py, original evalbatch line 24. The approved corrected version calls heading_matrix.
 - Minimal reproducer with SciPy 1.17.0. Call `Rotation.from_euler('z', np.zeros(807))` using scipy.spatial.transform.Rotation.
 - Observed symptom and impact. ValueError, "Expected last dimension of `angles` to match number of sequence axes specified, got 807." The optional rolling evaluation stopped before any metrics.
 - Root cause. The draft batches a single Euler axis with a flat vector. The installed implementation checks the last dimension against the number of axes.
-- Temporary workaround. No heading-relative scores supplied. The separate increment, fixed-XYZ autonomous and transfer tests do not use that transformation.
+- Resolution. Explicit (n,1) axis arrays. Reruns matched byte for byte. Independent endpoint checks agreed to within 5e-8 squared units.
 - Required regression test. Compare single-row and multirow rotations with independently constructed sine and cosine matrices. Check that rotating the horizontal basis preserves total position error and does not change vertical or attitude errors.
