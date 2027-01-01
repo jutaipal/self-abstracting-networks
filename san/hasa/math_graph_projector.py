@@ -279,6 +279,10 @@ class FiniteMathGraph:
             elif nd.op == "log1p_abs":
                 # Singularity-free thermodynamic/octave log primitive: `log(1 + |x|)` (finite everywhere on R!)
                 vals[nd.node_id] = np.log1p(np.abs(vals[nd.inputs[0]]))
+            elif nd.op == "hinge_pos":
+                # Centered piecewise-linear scale-break hinge: `max(0, x - knot)` (e.g. RAR/MOND knee)
+                knot = float(nd.param if nd.param is not None else 0.0)
+                vals[nd.node_id] = np.maximum(0.0, vals[nd.inputs[0]] - knot)
             else:
                 raise ValueError(f"Unknown GraphOpNode op: {nd.op!r}")
         return vals[self.root_id]
@@ -351,6 +355,9 @@ class FiniteMathGraph:
                 exprs[nd.node_id] = f"I({exprs[nd.inputs[0]]}>=0)"
             elif nd.op == "log1p_abs":
                 exprs[nd.node_id] = f"log(1+|{exprs[nd.inputs[0]]}|)"
+            elif nd.op == "hinge_pos":
+                knot = float(nd.param if nd.param is not None else 0.0)
+                exprs[nd.node_id] = f"max(0,{exprs[nd.inputs[0]]}-{knot:g})"
         base_expr = exprs.get(self.root_id, "0")
         if self.kind == "crystal_plus_smooth_residual" and self.smooth_residual_leaf is not None:
             r2h = self.smooth_residual_leaf.holdout_resid_r2
@@ -477,6 +484,8 @@ class UniversalMathGraphProjector:
         self,
         X: np.ndarray,
         tier: str,
+        *,
+        include_empirical_hinge: bool = False,
     ) -> List[Tuple[str, np.ndarray, Tuple[Any, ...]]]:
         """Builds staged candidate operator columns:
           - `L0_affine`: constant + `x_i`
@@ -499,6 +508,9 @@ class UniversalMathGraphProjector:
                 basis.append((f"sin(x{i})", np.sin(xi), ("sin", i)))
                 basis.append((f"cos(x{i})", np.cos(xi), ("cos", i)))
                 basis.append((f"log(1+|x{i}|)", np.log1p(np.abs(xi)), ("log1p_abs", i)))
+                if include_empirical_hinge:
+                    knot = round(float(np.median(xi)), 3)
+                    basis.append((f"max(0,x{i}-{knot:g})", np.maximum(0.0, xi - knot), ("hinge_pos", i, knot)))
                 for B in self.clamp_grid:
                     basis.append((f"clamp(x{i},{B:g})", np.clip(xi, -B, B), ("clamp", i, B)))
 
@@ -583,6 +595,8 @@ class UniversalMathGraphProjector:
                     base_id = _add_node(kind, inputs=(_get_var(spec[1]),))
                 elif kind == "clamp":
                     base_id = _add_node("clamp", inputs=(_get_var(spec[1]),), param=spec[2])
+                elif kind == "hinge_pos":
+                    base_id = _add_node("hinge_pos", inputs=(_get_var(spec[1]),), param=spec[2])
                 elif kind == "mm_sat":
                     base_id = _add_node("mm_sat", inputs=(_get_var(spec[1]),), param=spec[2])
                 elif kind == "mul":
@@ -1438,6 +1452,22 @@ class UniversalMathGraphProjector:
 
         return MechanismPortfolio(mechanism_id=mechanism_id, routes=routes), graphs
 
+    @staticmethod
+    def _adaptive_empirical_snap(w: float, max_denom: int) -> FiniteRational:
+        """Unit-invariant Stern-Brocot snapping for real noisy empirical data.
+
+        Keeps exact compact rationals whenever `max_denom` captures `w` within 2% relative error,
+        but automatically widens the denominator when large physical feature units (e.g. Molecular
+        Weight ~ 200 Da or volume ~ 100 A^3) produce small slopes `|w| < 1 / max_denom` that
+        coarse snapping would otherwise silently round to zero.
+        """
+        fw = float(w)
+        r0 = stern_brocot_snap(fw, max_denom=max_denom)
+        if abs(fw) <= 1e-9 or abs(r0.to_float() - fw) <= 0.02 * abs(fw):
+            return r0
+        eff_denom = min(10000, max(int(max_denom) * 4, int(math.ceil(50.0 / abs(fw)))))
+        return stern_brocot_snap(fw, max_denom=eff_denom)
+
     def _fit_operator_tier_bic(
         self,
         X_tr: np.ndarray,
@@ -1448,14 +1478,15 @@ class UniversalMathGraphProjector:
         """Noise-aware sparse OMP fit using internal BIC stopping so noisy empirical data
         doesn't absorb noise into extra terms before holdout MDL evaluation."""
         n_tr = len(X_tr)
-        basis = self._build_operator_basis(X_tr, tier)
+        basis = self._build_operator_basis(X_tr, tier, include_empirical_hinge=True)
         M_cand = len(basis)
         B_mat = np.column_stack([b[1] for b in basis])
 
-        selected_idx: List[int] = []
-        best_bic = float("inf")
+        # Always anchor intercept (index 0 = "const") so OMP scores centered partial correlations
+        # cleanly on nonzero-mean physical targets (e.g. SPARC log10_gobs ~ -10, Pantheon+ mu ~ 38).
+        selected_idx: List[int] = [0]
         best_graph = self._compile_sparse_terms_to_dag(
-            [(("const",), stern_brocot_snap(float(np.mean(y_tr)), max_denom=max_denom))],
+            [(("const",), self._adaptive_empirical_snap(float(np.mean(y_tr)), max_denom))],
             X_tr.shape[1],
             tier,
             0.0,
@@ -1465,26 +1496,24 @@ class UniversalMathGraphProjector:
         mse0 = max(best_graph.measured_rmse ** 2, 1e-12)
         best_bic = n_tr * math.log(mse0) + math.log(max(n_tr, 2))
 
-        for _ in range(min(self.max_terms, M_cand)):
-            if not selected_idx:
-                resid = y_tr.copy()
-            else:
-                A = B_mat[:, selected_idx]
-                w_ls, _, _, _ = np.linalg.lstsq(A, y_tr, rcond=None)
-                resid = y_tr - A @ w_ls
+        for _ in range(min(self.max_terms, M_cand - 1)):
+            A = B_mat[:, selected_idx]
+            w_ls, _, _, _ = np.linalg.lstsq(A, y_tr, rcond=None)
+            resid = y_tr - A @ w_ls
             r_norm = float(np.linalg.norm(resid))
             if r_norm < 1e-12:
                 break
             best_j = -1
             best_score = -1.0
-            for j in range(M_cand):
+            for j in range(1, M_cand):
                 if j in selected_idx:
                     continue
                 col = B_mat[:, j]
-                cn = float(np.linalg.norm(col))
+                col_c = col - float(np.mean(col))
+                cn = float(np.linalg.norm(col_c))
                 if cn < 1e-12:
                     continue
-                sc = abs(float(np.dot(col, resid))) / (cn * r_norm)
+                sc = abs(float(np.dot(col_c, resid))) / (cn * r_norm)
                 if sc > best_score:
                     best_score = sc
                     best_j = j
@@ -1493,7 +1522,10 @@ class UniversalMathGraphProjector:
             selected_idx.append(best_j)
             A = B_mat[:, selected_idx]
             w_ls, _, _, _ = np.linalg.lstsq(A, y_tr, rcond=None)
-            snapped = [(basis[idx][2], stern_brocot_snap(float(w), max_denom=max_denom)) for idx, w in zip(selected_idx, w_ls)]
+            snapped = [
+                (basis[idx][2], self._adaptive_empirical_snap(float(w), max_denom))
+                for idx, w in zip(selected_idx, w_ls)
+            ]
             cand_g = self._compile_sparse_terms_to_dag(snapped, X_tr.shape[1], tier, 0.0, X_tr, y_tr)
             mse_c = max(cand_g.measured_rmse ** 2, 1e-12)
             # Search-aware BIC penalty accounting for candidate library size `M_cand`

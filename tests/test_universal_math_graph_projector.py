@@ -401,3 +401,29 @@ def test_singularity_free_log1p_abs_primitive_flat_and_composed_ids():
     assert r_lor.hop1_max_err <= 1e-3
     assert "log(1+|(x0)^2|)" in r_lor.math_expression
     assert float(np.max(np.abs(r_lor.math_fn(X_ood) - f_lor(X_ood)))) <= 1e-3
+
+
+def test_fit_empirical_unit_invariant_small_slope_and_centered_hinge():
+    """Verify fit_empirical never zeros out small physical-unit slopes (e.g. MW ~ 200 Da)
+    and natively recovers nonzero-mean scale-break knees via centered empirical hinge."""
+    rng = np.random.default_rng(2027)
+    n = 360
+    # 1. Large-unit linear predictor (MW ~ 50..500 Da, true slope -0.008)
+    X_mw = np.column_stack([
+        rng.uniform(50.0, 500.0, size=n),
+        rng.normal(0.0, 1.0, size=(n, 2)),
+    ])
+    y_mw = 1.2 - 0.008 * X_mw[:, 0] + 0.05 * rng.normal(size=n)
+    proj = UniversalMathGraphProjector()
+    res_mw = proj.fit_empirical(X_mw, y_mw)
+    assert res_mw.holdout_r2 > 0.98
+    assert "x0" in res_mw.math_expression
+
+    # 2. Nonzero-mean scale-break knee (like SPARC log10_gbar ~ -12.5 .. -7.5)
+    X_knee = np.column_stack([
+        rng.uniform(-12.5, -7.5, size=n),
+        rng.normal(0.0, 1.0, size=n),
+    ])
+    y_knee = -5.0 + 0.5 * X_knee[:, 0] + 0.5 * np.maximum(0.0, X_knee[:, 0] + 10.0) + 0.03 * rng.normal(size=n)
+    res_k = proj.fit_empirical(X_knee, y_knee)
+    assert res_k.holdout_r2 > 0.99
