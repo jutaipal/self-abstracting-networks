@@ -1,0 +1,7 @@
+seed	role	tier	expression
+74101	Q	L1_unary	cos(x0)
+74101	G	L2b_implicit_fixed_point	FixPt(y^2=|x0|)
+74102	Q	L1_unary	cos(x0)
+74102	G	L2b_implicit_fixed_point	FixPt(y^2=|x0|)
+74103	Q	L1_unary	cos(x0)
+74103	G	L2b_implicit_fixed_point	FixPt(y^2=|x0|)
