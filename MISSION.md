@@ -59,3 +59,5 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 [Reversible acoustic controls](signed_recursive_autoseed/reversible_voice/README.md) on `singer-reversible-primitives` tests whether a representation preserves distinct pronunciations. The parent `signed-recursive-autoseed` contains the v4 baseline. Acoustic separation is measurable here. Recognition by listeners remains untested.
 
 [Vela](signed_recursive_autoseed/reversible_voice/VELA.md) on the same research branch tests acoustic feedback against a human reference and a frozen speech recognizer. Onset motion survived a partial rollback after a failed global timbre transfer.
+
+[Human-first Vela](signed_recursive_autoseed/reversible_voice/human/README.md) on `singer-reversible-primitives` tests a waveform-level rollback with isolated sung vowels. The observer chooses the retained rank. Learning equivalent edits between representations remains open.
