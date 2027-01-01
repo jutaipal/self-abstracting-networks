@@ -285,6 +285,12 @@ class UrHASA:
         return InterventionMap.fit(left, right, **options)
 
     @staticmethod
+    def calibrated(left_rows, right_rows, **options):
+        """Learn a transcript allowance from held-out repeats, then choose probes."""
+        from .calibrated import CalibratedLanguage
+        return CalibratedLanguage.fit(left_rows, right_rows, **options)
+
+    @staticmethod
     def noisy(left_rows, right_rows, **options):
         """Complete noisy observations and plan budgeted experiments."""
         from .noisy import NoisyLanguage

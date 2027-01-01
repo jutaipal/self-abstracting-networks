@@ -7,7 +7,10 @@ from .discovery import CommonLanguage, DiscoveryLimit, Inconsistent, Limits
 from .interventions import InterventionCheck, InterventionMap
 from .noisy import Certificate, NoisyLanguage, Policy, Probe, Schema
 
-__all__ = ["InterventionCheck", "InterventionMap",
+from .calibrated import CalibratedLanguage, Calibration, Decision, calibrate
+
+__all__ = ["CalibratedLanguage", "Calibration", "Decision", "calibrate",
+           "InterventionCheck", "InterventionMap",
            "Certificate", "NoisyLanguage", "Policy", "Probe", "Schema",
            "CommonLanguage", "DiscoveryLimit", "Inconsistent", "Limits",
            "Language", "Op", "Term", "Untranslated", "UrHASA", "Writer", "learn"]

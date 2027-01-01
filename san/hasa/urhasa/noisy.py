@@ -340,7 +340,10 @@ class NoisyLanguage:
         return replace(self, _state=state)
 
     def plan(self, budget, probes=None):
-        """Maximise worst-case coverage, breaking ties by lower worst-case expenditure."""
+        """Maximise worst-case coverage with a local expenditure tie-break."""
+        return self._solve(budget, probes, explain=False)[0]
+
+    def _solve(self, budget, probes, *, explain):
         if type(budget) is not int or budget < 0:
             raise ValueError("budget must be a nonnegative integer")
         model = self._model
@@ -377,4 +380,15 @@ class NoisyLanguage:
                         best = Policy(value, expense, probe, tuple(branches))
             return best
 
-        return search(self._state, budget)
+        policy = search(self._state, budget)
+        scores = []
+        if explain:
+            # A forced first move counts even if one reply leaves the state
+            # unchanged. Each follow-up has access to the entire menu.
+            for probe, replies in actions:
+                if probe.cost <= budget:
+                    children = (_advance(self._state, mask) for mask in replies.values())
+                    value = min(search(child, budget-probe.cost).guaranteed
+                                for child in children if any(child))
+                    scores.append((probe, value))
+        return policy, tuple(scores)
