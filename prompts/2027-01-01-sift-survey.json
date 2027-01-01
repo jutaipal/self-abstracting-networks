@@ -1,0 +1,19 @@
+{
+  "date": "2027-01-01",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "branch": "sift-science-loop",
+  "base": "44c45427c39b86b17103aff1b268b772787020a5",
+  "research_commits": [
+    "ac4308e5b1a6ea658d40fa879c74946d6571a405",
+    "192d5553de83821a7572e67d5c4a8ae366421ded",
+    "65bbd2aaf824ee65229eb36cf38375c851d67ef8",
+    "9593ba0074ad57d1214d77cbeb5f9d5e9b2b6c48"
+  ],
+  "previous_prompt_commit": "24c09914e3dee841b85227c6583d0ac1d7ee74ff",
+  "prompts": [
+    "Yes, fix the shutdown bug and expand the dataset search across domains so it keeps finding new datasets for the full 4 h. Make a long list, and check that the sifter does not stall on no response or stuck downloads. Keep EKI-off blind, use the same datasets and seeds, and give me the Linux command. Can you actually run this with my space allocation, and will the space use credits? or the GPU? how much?"
+  ],
+  "report": "benchmarks/sift/survey_pilot/README.md",
+  "packet_sha256": "8677a2a02209273d5d05f22d6cf91137ed0b6029f9c13014ceedd1cb3741f1ea"
+}
