@@ -1,0 +1,372 @@
+{
+  "banks": {
+    "Xi": {
+      "real": {
+        "onset": 57,
+        "vowel": 111,
+        "both": 57,
+        "n": 112
+      },
+      "real_by_training": {
+        "onset": 54,
+        "vowel": 102,
+        "both": 50,
+        "n": 112
+      },
+      "new": {
+        "context": {
+          "onset": 14,
+          "vowel": 21,
+          "both": 9,
+          "n": 29
+        },
+        "full": {
+          "onset": 19,
+          "vowel": 22,
+          "both": 15,
+          "n": 29
+        },
+        "group": {
+          "onset": 12,
+          "vowel": 22,
+          "both": 9,
+          "n": 29
+        },
+        "vowel": {
+          "onset": 2,
+          "vowel": 19,
+          "both": 1,
+          "n": 29
+        },
+        "label": {
+          "onset": 19,
+          "vowel": 22,
+          "both": 15,
+          "n": 29
+        },
+        "plain": {
+          "onset": 11,
+          "vowel": 18,
+          "both": 7,
+          "n": 29
+        },
+        "review_panel": {
+          "onset": 15,
+          "vowel": 22,
+          "both": 11,
+          "n": 29
+        }
+      },
+      "supported": 29,
+      "means": {
+        "vowel": {
+          "global_db": 13.205177230896249,
+          "local_db": 20.38000241402385,
+          "motion_db": 11.639799335220932,
+          "worst_db": 33.08559919499427,
+          "voiced": 0.8755552964857674
+        },
+        "group": {
+          "global_db": 10.114798152240002,
+          "local_db": 11.079354017467312,
+          "motion_db": 10.027279975011803,
+          "worst_db": 14.630989819725635,
+          "voiced": 0.9193300243656284
+        },
+        "label": {
+          "global_db": 10.13907291189923,
+          "local_db": 10.870347820678731,
+          "motion_db": 9.754677081794306,
+          "worst_db": 14.410065827327816,
+          "voiced": 0.9181726289823722
+        },
+        "full": {
+          "global_db": 10.14033952259199,
+          "local_db": 10.870926824620485,
+          "motion_db": 9.75848847307962,
+          "worst_db": 14.411706193643806,
+          "voiced": 0.9182789065123063
+        },
+        "context": {
+          "global_db": 10.311921910325312,
+          "local_db": 10.879954102597853,
+          "motion_db": 9.782755309881372,
+          "worst_db": 13.933437280022776,
+          "voiced": 0.9274279531798659
+        },
+        "wrong": {
+          "global_db": 12.92917686636462,
+          "local_db": 17.174240676199524,
+          "motion_db": 11.830793211211574,
+          "worst_db": 21.505315515685805,
+          "voiced": 0.8813026462062992
+        }
+      },
+      "paired": {
+        "label": {
+          "mean_gain": -0.009606281919123938,
+          "groups": 8,
+          "positive": 4,
+          "numerator": 140,
+          "denominator": 256
+        },
+        "group": {
+          "mean_gain": 0.19939991486945607,
+          "groups": 8,
+          "positive": 4,
+          "numerator": 97,
+          "denominator": 256
+        },
+        "wrong": {
+          "mean_gain": 6.294286573601668,
+          "groups": 8,
+          "positive": 8,
+          "numerator": 1,
+          "denominator": 256
+        },
+        "vowel": {
+          "mean_gain": 9.500048311425992,
+          "groups": 8,
+          "positive": 8,
+          "numerator": 1,
+          "denominator": 256
+        }
+      }
+    },
+    "Milk": {
+      "real": {
+        "onset": 61,
+        "vowel": 75,
+        "both": 58,
+        "n": 79
+      },
+      "real_by_training": {
+        "onset": 68,
+        "vowel": 74,
+        "both": 63,
+        "n": 79
+      },
+      "new": {
+        "context": {
+          "onset": 16,
+          "vowel": 19,
+          "both": 12,
+          "n": 29
+        },
+        "full": {
+          "onset": 15,
+          "vowel": 21,
+          "both": 12,
+          "n": 29
+        },
+        "group": {
+          "onset": 10,
+          "vowel": 23,
+          "both": 8,
+          "n": 29
+        },
+        "vowel": {
+          "onset": 2,
+          "vowel": 15,
+          "both": 2,
+          "n": 29
+        },
+        "label": {
+          "onset": 15,
+          "vowel": 20,
+          "both": 12,
+          "n": 29
+        },
+        "plain": {
+          "onset": 17,
+          "vowel": 16,
+          "both": 12,
+          "n": 29
+        },
+        "review_panel": {
+          "onset": 15,
+          "vowel": 21,
+          "both": 12,
+          "n": 29
+        }
+      },
+      "supported": 25,
+      "means": {
+        "vowel": {
+          "global_db": 12.636098546810361,
+          "local_db": 19.009336564059392,
+          "motion_db": 11.57857730441726,
+          "worst_db": 29.018484783017215,
+          "voiced": 0.8917047898889311
+        },
+        "group": {
+          "global_db": 9.279962968435727,
+          "local_db": 11.738607408150171,
+          "motion_db": 10.441425905439182,
+          "worst_db": 14.79187136269446,
+          "voiced": 0.9422821516913392
+        },
+        "label": {
+          "global_db": 8.8570722522174,
+          "local_db": 10.589546319454344,
+          "motion_db": 10.15459314577849,
+          "worst_db": 13.921836800724776,
+          "voiced": 0.9413008261966259
+        },
+        "full": {
+          "global_db": 8.858420263379596,
+          "local_db": 10.590299893863095,
+          "motion_db": 10.160430479018158,
+          "worst_db": 13.923143162370847,
+          "voiced": 0.9416827880691189
+        },
+        "context": {
+          "global_db": 8.855889619906451,
+          "local_db": 10.238526499925644,
+          "motion_db": 10.192497332888784,
+          "worst_db": 12.323020360732142,
+          "voiced": 0.945464848452723
+        },
+        "wrong": {
+          "global_db": 13.446607841813702,
+          "local_db": 19.995107309464846,
+          "motion_db": 12.394783441890759,
+          "worst_db": 24.44504306813849,
+          "voiced": 0.8801664313722389
+        }
+      },
+      "paired": {
+        "label": {
+          "mean_gain": 0.3510198195287008,
+          "groups": 6,
+          "positive": 4,
+          "numerator": 9,
+          "denominator": 64
+        },
+        "group": {
+          "mean_gain": 1.5000809082245254,
+          "groups": 6,
+          "positive": 5,
+          "numerator": 2,
+          "denominator": 64
+        },
+        "wrong": {
+          "mean_gain": 9.7565808095392,
+          "groups": 6,
+          "positive": 6,
+          "numerator": 1,
+          "denominator": 64
+        },
+        "vowel": {
+          "mean_gain": 8.770810064133748,
+          "groups": 6,
+          "positive": 6,
+          "numerator": 1,
+          "denominator": 64
+        }
+      }
+    }
+  },
+  "scores": {
+    "context": {
+      "reader": {
+        "onset": 29,
+        "vowel": 25,
+        "both": 25,
+        "n": 29
+      },
+      "notes": 28
+    },
+    "full": {
+      "reader": {
+        "onset": 27,
+        "vowel": 26,
+        "both": 24,
+        "n": 29
+      },
+      "notes": 28
+    },
+    "group": {
+      "reader": {
+        "onset": 13,
+        "vowel": 25,
+        "both": 10,
+        "n": 29
+      },
+      "notes": 28
+    },
+    "vowel": {
+      "reader": {
+        "onset": 3,
+        "vowel": 22,
+        "both": 3,
+        "n": 29
+      },
+      "notes": 28
+    },
+    "label": {
+      "reader": {
+        "onset": 27,
+        "vowel": 26,
+        "both": 24,
+        "n": 29
+      },
+      "notes": 28
+    },
+    "plain": {
+      "reader": {
+        "onset": 27,
+        "vowel": 20,
+        "both": 19,
+        "n": 29
+      },
+      "notes": 29
+    }
+  },
+  "listening": {
+    "plain": {
+      "phrases": 5,
+      "whole_correct": 5,
+      "syllables": 29,
+      "correct": 29
+    },
+    "group": {
+      "phrases": 5,
+      "whole_correct": 0,
+      "syllables": 29,
+      "correct": 20
+    },
+    "label": {
+      "phrases": 5,
+      "whole_correct": 5,
+      "syllables": 29,
+      "correct": 29
+    },
+    "vowel": {
+      "phrases": 5,
+      "whole_correct": 0,
+      "syllables": 29,
+      "correct": 0
+    },
+    "review_panel": {
+      "phrases": 5,
+      "whole_correct": 5,
+      "syllables": 29,
+      "correct": 29
+    }
+  },
+  "kept": [
+    "full",
+    null,
+    "context",
+    "context",
+    null
+  ],
+  "pitch_only": [
+    "vowel",
+    "vowel",
+    "vowel",
+    "vowel",
+    null
+  ]
+}

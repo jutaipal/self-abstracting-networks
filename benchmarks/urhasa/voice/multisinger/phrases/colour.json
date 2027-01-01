@@ -1,0 +1,1216 @@
+{
+  "report": {
+    "pooled": [
+      {
+        "acoustic": {
+          "target": [
+            "na",
+            "mi",
+            "ga",
+            "ka",
+            "sa",
+            "na",
+            "ru"
+          ],
+          "pred": [
+            "na",
+            "mi",
+            "pa",
+            "ku",
+            "sa",
+            "na",
+            "ru"
+          ],
+          "n": 7,
+          "onset": 6,
+          "vowel": 6,
+          "both": 5
+        },
+        "pitch": {
+          "cents": [
+            11.599336142830907,
+            -8.837981695056442,
+            11.054762416517406,
+            -1.9413333227703333,
+            3.1377038616928985,
+            7.002183712857459,
+            9.15277983942724
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 7,
+          "n": 7
+        },
+        "digest": "6a45b9a39e9e1de554bc11f67415901eba0aec9fea75ff552743610801141b89",
+        "wave_error": 1.333811449640393,
+        "worst": 2.0,
+        "failed": [
+          "onset/2",
+          "vowel/3",
+          "local/6"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "ki",
+            "mi",
+            "no",
+            "so",
+            "ba",
+            "ni"
+          ],
+          "pred": [
+            "ke",
+            "me",
+            "na",
+            "so",
+            "ga",
+            "me"
+          ],
+          "n": 6,
+          "onset": 4,
+          "vowel": 2,
+          "both": 1
+        },
+        "pitch": {
+          "cents": [
+            2.1221760058356267,
+            4.304072756097412,
+            -0.034817399166968244,
+            1.6337128055315588,
+            14.870467694404397,
+            -3.3760544953247518
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 6,
+          "n": 6
+        },
+        "digest": "894ae30b39ad8ee22483dc6d0a6c3777c75ec49a661d3556a2062c6b5254d765",
+        "wave_error": 1.2069680382583325,
+        "worst": 2.0,
+        "failed": [
+          "vowel/0",
+          "vowel/1",
+          "local/1",
+          "vowel/2",
+          "local/2",
+          "onset/4",
+          "onset/5",
+          "vowel/5"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "sa",
+            "ku",
+            "ra",
+            "ga",
+            "sa",
+            "ku"
+          ],
+          "pred": [
+            "sa",
+            "pu",
+            "ra",
+            "ge",
+            "sa",
+            "ku"
+          ],
+          "n": 6,
+          "onset": 5,
+          "vowel": 5,
+          "both": 4
+        },
+        "pitch": {
+          "cents": [
+            -6.732335806263109,
+            11.520186360626212,
+            1.6832759088074454,
+            16.17444470660348,
+            -4.788114986130495,
+            4.562004277727283
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 6,
+          "n": 6
+        },
+        "digest": "0875965a2392ec7c0788555ca983f9055c9cb458e083ae6f6b73abe94b7030c3",
+        "wave_error": 1.2532756794376032,
+        "worst": 2.0,
+        "failed": [
+          "onset/1",
+          "vowel/3"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "so",
+            "ra",
+            "ga",
+            "su",
+            "mu"
+          ],
+          "pred": [
+            "so",
+            "ra",
+            "ga",
+            "su",
+            "me"
+          ],
+          "n": 5,
+          "onset": 5,
+          "vowel": 4,
+          "both": 4
+        },
+        "pitch": {
+          "cents": [
+            24.585460769326346,
+            -1.0739848024545608,
+            -16.34046222562938,
+            9.229241236630514,
+            -4.158881869687775
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 5,
+          "n": 5
+        },
+        "digest": "8f069d7ac190c49ebfa80d89985fba81a7e9416aaffb52e6543a66c3a1cabf05",
+        "wave_error": 1.4370651927217768,
+        "worst": 2.2976642637521487,
+        "failed": [
+          "local/2",
+          "vowel/4",
+          "local/4"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "su",
+            "na",
+            "no",
+            "na",
+            "ka"
+          ],
+          "pred": [
+            "si",
+            "na",
+            "mo",
+            "na",
+            "pe"
+          ],
+          "n": 5,
+          "onset": 3,
+          "vowel": 3,
+          "both": 2
+        },
+        "pitch": {
+          "cents": [
+            13.24075028360312,
+            0.13733297017824952,
+            -1.691832831872489,
+            3.595060012455633,
+            -11.133178708368177
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 5,
+          "n": 5
+        },
+        "digest": "cdf2b051fcc70be234166537a897a33ca966071fb0bc106e7415a128049a5b40",
+        "wave_error": 1.4031351908361238,
+        "worst": 2.0,
+        "failed": [
+          "vowel/0",
+          "onset/2",
+          "local/3",
+          "onset/4",
+          "vowel/4"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      }
+    ],
+    "ALYS": [
+      {
+        "acoustic": {
+          "target": [
+            "na",
+            "mi",
+            "ga",
+            "ka",
+            "sa",
+            "na",
+            "ru"
+          ],
+          "pred": [
+            "na",
+            "mi",
+            "pe",
+            "ke",
+            "sa",
+            "na",
+            "ro"
+          ],
+          "n": 7,
+          "onset": 6,
+          "vowel": 4,
+          "both": 4
+        },
+        "pitch": {
+          "cents": [
+            10.990256226769816,
+            -9.972527366440772,
+            11.317057702653983,
+            -3.6687799120763884,
+            2.8991314976328795,
+            7.842038932163632,
+            8.065946488151894
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 7,
+          "n": 7
+        },
+        "digest": "2b8c3f8b718427ee2dea0edfe9ec6c25404ba9b7d220b6a2634e44c77a071109",
+        "wave_error": 1.459578606960381,
+        "worst": 2.0,
+        "failed": [
+          "onset/2",
+          "vowel/2",
+          "vowel/3",
+          "vowel/6",
+          "local/6"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "ki",
+            "mi",
+            "no",
+            "so",
+            "ba",
+            "ni"
+          ],
+          "pred": [
+            "ki",
+            "mo",
+            "no",
+            "so",
+            "ga",
+            "ne"
+          ],
+          "n": 6,
+          "onset": 5,
+          "vowel": 4,
+          "both": 3
+        },
+        "pitch": {
+          "cents": [
+            3.1755103736672936,
+            3.243204628649437,
+            -0.38094501176874473,
+            1.6746310001849452,
+            14.465787644317516,
+            -3.0839767477482383
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 6,
+          "n": 6
+        },
+        "digest": "2b6a7dca20eb7902be14f3badf46d7e851cfcab41f517e8a1dc48858eae7ad19",
+        "wave_error": 1.2013338857698337,
+        "worst": 2.0,
+        "failed": [
+          "vowel/1",
+          "local/1",
+          "local/2",
+          "onset/4",
+          "vowel/5",
+          "local/5"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "sa",
+            "ku",
+            "ra",
+            "ga",
+            "sa",
+            "ku"
+          ],
+          "pred": [
+            "se",
+            "ku",
+            "ra",
+            "ge",
+            "sa",
+            "ku"
+          ],
+          "n": 6,
+          "onset": 6,
+          "vowel": 4,
+          "both": 4
+        },
+        "pitch": {
+          "cents": [
+            -5.068877090830938,
+            11.31975349072718,
+            1.4981248345520726,
+            16.143969201520576,
+            -5.694553236755837,
+            4.340311466811272
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 6,
+          "n": 6
+        },
+        "digest": "4949869af6252fbe1e976962631635dad95a7bd991a21cd91830028ccd65b590",
+        "wave_error": 1.3312718774083525,
+        "worst": 2.0,
+        "failed": [
+          "vowel/0",
+          "vowel/3"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "so",
+            "ra",
+            "ga",
+            "su",
+            "mu"
+          ],
+          "pred": [
+            "su",
+            "ra",
+            "ge",
+            "su",
+            "ro"
+          ],
+          "n": 5,
+          "onset": 4,
+          "vowel": 2,
+          "both": 2
+        },
+        "pitch": {
+          "cents": [
+            22.55203029086806,
+            -2.378773394000291,
+            -17.094068690307722,
+            6.574393331057763,
+            -4.699132731057944
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 5,
+          "n": 5
+        },
+        "digest": "f21a786c41656d990f410de61b53c4fb9930151b2fb95f66944a5ab6a90d794e",
+        "wave_error": 1.4670964271314255,
+        "worst": 2.7520940004761805,
+        "failed": [
+          "vowel/0",
+          "vowel/2",
+          "local/2",
+          "local/3",
+          "order/3",
+          "onset/4",
+          "vowel/4",
+          "local/4"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "su",
+            "na",
+            "no",
+            "na",
+            "ka"
+          ],
+          "pred": [
+            "su",
+            "na",
+            "mo",
+            "na",
+            "pe"
+          ],
+          "n": 5,
+          "onset": 3,
+          "vowel": 4,
+          "both": 3
+        },
+        "pitch": {
+          "cents": [
+            11.44120877235946,
+            -3.0578393189052804,
+            -1.3795983965110281,
+            3.200777688530252,
+            -11.125131228354803
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 5,
+          "n": 5
+        },
+        "digest": "dbfc242faf1ee246c511528280b713af58b532a72133f0878b2dfb44e3f0c2d0",
+        "wave_error": 1.642344139013653,
+        "worst": 2.0,
+        "failed": [
+          "local/1",
+          "onset/2",
+          "local/3",
+          "onset/4",
+          "vowel/4"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      }
+    ],
+    "Doro": [
+      {
+        "acoustic": {
+          "target": [
+            "na",
+            "mi",
+            "ga",
+            "ka",
+            "sa",
+            "na",
+            "ru"
+          ],
+          "pred": [
+            "na",
+            "ri",
+            "pa",
+            "ka",
+            "sa",
+            "ra",
+            "ru"
+          ],
+          "n": 7,
+          "onset": 4,
+          "vowel": 7,
+          "both": 4
+        },
+        "pitch": {
+          "cents": [
+            11.004350250976131,
+            -5.518676890606912,
+            11.580734913833567,
+            -2.8119014345556934,
+            2.6538189474294995,
+            6.842701760251202,
+            10.232296399958159
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 7,
+          "n": 7
+        },
+        "digest": "c810dd0016c23f1c6d0a257076be4a31503c8d1d2994e5d1ed722443fc1d0b7b",
+        "wave_error": 1.3859898062516807,
+        "worst": 2.0,
+        "failed": [
+          "onset/1",
+          "onset/2",
+          "local/4",
+          "onset/5",
+          "local/6"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "ki",
+            "mi",
+            "no",
+            "so",
+            "ba",
+            "ni"
+          ],
+          "pred": [
+            "ku",
+            "me",
+            "no",
+            "so",
+            "ba",
+            "re"
+          ],
+          "n": 6,
+          "onset": 5,
+          "vowel": 3,
+          "both": 3
+        },
+        "pitch": {
+          "cents": [
+            3.0207111142763097,
+            2.772418689058213,
+            0.09110070791120961,
+            2.9488462512995284,
+            14.485332205328632,
+            -3.303487659257371
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 6,
+          "n": 6
+        },
+        "digest": "97e479e0df20932aa1af54742e33c2850d99922cc88459630cfd332168814167",
+        "wave_error": 1.1657067414286635,
+        "worst": 2.0,
+        "failed": [
+          "vowel/0",
+          "vowel/1",
+          "local/1",
+          "local/2",
+          "local/4",
+          "onset/5",
+          "vowel/5",
+          "local/5"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "sa",
+            "ku",
+            "ra",
+            "ga",
+            "sa",
+            "ku"
+          ],
+          "pred": [
+            "sa",
+            "pu",
+            "ra",
+            "ge",
+            "sa",
+            "ku"
+          ],
+          "n": 6,
+          "onset": 5,
+          "vowel": 5,
+          "both": 4
+        },
+        "pitch": {
+          "cents": [
+            -7.968242718230613,
+            11.390808171308436,
+            1.4747943542242865,
+            14.469999212134098,
+            -5.467363926152302,
+            3.8383241940541666
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 6,
+          "n": 6
+        },
+        "digest": "d7a71a75ed04877264d08197f0cd18b56d58c77f4076b53d522baca9b83a26f2",
+        "wave_error": 1.2849980149902298,
+        "worst": 2.0,
+        "failed": [
+          "onset/1",
+          "vowel/3",
+          "local/4"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "so",
+            "ra",
+            "ga",
+            "su",
+            "mu"
+          ],
+          "pred": [
+            "so",
+            "ra",
+            "ga",
+            "su",
+            "mo"
+          ],
+          "n": 5,
+          "onset": 5,
+          "vowel": 4,
+          "both": 4
+        },
+        "pitch": {
+          "cents": [
+            23.765950408820572,
+            -1.4577457111518015,
+            -16.178719153552265,
+            6.990851094744357,
+            -4.7385201580000285
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 5,
+          "n": 5
+        },
+        "digest": "bf34b30add716153bfcc63c52a24744fbf36a4e06625f397d5f702684620ef52",
+        "wave_error": 1.4310589177326638,
+        "worst": 2.258252489129473,
+        "failed": [
+          "local/2",
+          "vowel/4",
+          "local/4"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "su",
+            "na",
+            "no",
+            "na",
+            "ka"
+          ],
+          "pred": [
+            "si",
+            "ru",
+            "mo",
+            "ra",
+            "pe"
+          ],
+          "n": 5,
+          "onset": 1,
+          "vowel": 2,
+          "both": 0
+        },
+        "pitch": {
+          "cents": [
+            11.333238985200296,
+            -0.5008407648756474,
+            -2.06976268541257,
+            3.4055045910572517,
+            -10.44348352905763
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 5,
+          "n": 5
+        },
+        "digest": "06cab531c08f089506da811881aea0d7322974e141f24d1f2afe3910be03b9fd",
+        "wave_error": 1.4173459215502984,
+        "worst": 2.0,
+        "failed": [
+          "vowel/0",
+          "onset/1",
+          "vowel/1",
+          "local/1",
+          "onset/2",
+          "onset/3",
+          "local/3",
+          "onset/4",
+          "vowel/4"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      }
+    ],
+    "Kumi": [
+      {
+        "acoustic": {
+          "target": [
+            "na",
+            "mi",
+            "ga",
+            "ka",
+            "sa",
+            "na",
+            "ru"
+          ],
+          "pred": [
+            "na",
+            "mi",
+            "pa",
+            "ka",
+            "sa",
+            "na",
+            "re"
+          ],
+          "n": 7,
+          "onset": 6,
+          "vowel": 6,
+          "both": 5
+        },
+        "pitch": {
+          "cents": [
+            11.202306219074671,
+            -9.052334332764076,
+            10.070979158834234,
+            -2.3122852574542776,
+            3.422138448048827,
+            7.157503836951491,
+            9.623980836750889
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 7,
+          "n": 7
+        },
+        "digest": "1364e842c1247ecbd789951d77c4be49149f057fd453e1cea9e916d74ee18a2e",
+        "wave_error": 1.3350957673484711,
+        "worst": 2.0,
+        "failed": [
+          "onset/2",
+          "local/4",
+          "vowel/6",
+          "local/6"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "ki",
+            "mi",
+            "no",
+            "so",
+            "ba",
+            "ni"
+          ],
+          "pred": [
+            "ke",
+            "me",
+            "na",
+            "so",
+            "ga",
+            "mi"
+          ],
+          "n": 6,
+          "onset": 4,
+          "vowel": 3,
+          "both": 1
+        },
+        "pitch": {
+          "cents": [
+            2.68408757921452,
+            3.7695464116495714,
+            -0.09868071397613676,
+            3.036612785815123,
+            16.252413758145394,
+            -3.353056967717748
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 6,
+          "n": 6
+        },
+        "digest": "6dc366946fff3c62689a80684ee36ebe94e544f5de112f86dbba32a47e279fea",
+        "wave_error": 1.2251710005050591,
+        "worst": 2.0,
+        "failed": [
+          "vowel/0",
+          "vowel/1",
+          "local/1",
+          "vowel/2",
+          "local/2",
+          "order/2",
+          "onset/4",
+          "onset/5",
+          "local/5"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "sa",
+            "ku",
+            "ra",
+            "ga",
+            "sa",
+            "ku"
+          ],
+          "pred": [
+            "sa",
+            "pu",
+            "ra",
+            "ga",
+            "sa",
+            "ku"
+          ],
+          "n": 6,
+          "onset": 5,
+          "vowel": 6,
+          "both": 5
+        },
+        "pitch": {
+          "cents": [
+            -6.010687131124541,
+            11.09592449533966,
+            1.5502515170264815,
+            15.370403745235308,
+            -5.70098687507334,
+            4.8531184246244266
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 6,
+          "n": 6
+        },
+        "digest": "e5046461107a7f48ac0a41455867a8a99fdd728a09ccd297b722394aba165578",
+        "wave_error": 1.2707726837806395,
+        "worst": 2.0,
+        "failed": [
+          "onset/1"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "so",
+            "ra",
+            "ga",
+            "su",
+            "mu"
+          ],
+          "pred": [
+            "so",
+            "ra",
+            "ga",
+            "su",
+            "me"
+          ],
+          "n": 5,
+          "onset": 5,
+          "vowel": 4,
+          "both": 4
+        },
+        "pitch": {
+          "cents": [
+            23.367220759414522,
+            -1.2415567028720034,
+            -16.888032506433774,
+            7.627087208986268,
+            -4.615563266952904
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 5,
+          "n": 5
+        },
+        "digest": "f751b274d6596d97cd9432ed5f6212aafe628ed27e449a70dd87b32f1b6cec29",
+        "wave_error": 1.487602697239439,
+        "worst": 2.553200366000767,
+        "failed": [
+          "local/2",
+          "vowel/4",
+          "local/4"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      },
+      {
+        "acoustic": {
+          "target": [
+            "su",
+            "na",
+            "no",
+            "na",
+            "ka"
+          ],
+          "pred": [
+            "si",
+            "na",
+            "no",
+            "na",
+            "pe"
+          ],
+          "n": 5,
+          "onset": 4,
+          "vowel": 3,
+          "both": 3
+        },
+        "pitch": {
+          "cents": [
+            13.305560689193953,
+            0.5870257486394621,
+            -1.3576435810773546,
+            3.157230666067335,
+            -10.853083237362625
+          ],
+          "coverage": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hits": 5,
+          "n": 5
+        },
+        "digest": "426676c45006fb878321f30527633efc8cd0cd42b845ca3bfc05bd533ce1dbcb",
+        "wave_error": 1.394294770623328,
+        "worst": 2.0,
+        "failed": [
+          "vowel/0",
+          "local/1",
+          "local/2",
+          "local/3",
+          "onset/4",
+          "vowel/4"
+        ],
+        "pitch_pass": true,
+        "passed": false
+      }
+    ]
+  },
+  "order": [
+    [
+      "pooled",
+      0,
+      "6a45b9a39e9e1de554bc11f67415901eba0aec9fea75ff552743610801141b89"
+    ],
+    [
+      "Kumi",
+      4,
+      "426676c45006fb878321f30527633efc8cd0cd42b845ca3bfc05bd533ce1dbcb"
+    ],
+    [
+      "ALYS",
+      3,
+      "f21a786c41656d990f410de61b53c4fb9930151b2fb95f66944a5ab6a90d794e"
+    ],
+    [
+      "Kumi",
+      3,
+      "f751b274d6596d97cd9432ed5f6212aafe628ed27e449a70dd87b32f1b6cec29"
+    ],
+    [
+      "ALYS",
+      1,
+      "2b6a7dca20eb7902be14f3badf46d7e851cfcab41f517e8a1dc48858eae7ad19"
+    ],
+    [
+      "Kumi",
+      1,
+      "6dc366946fff3c62689a80684ee36ebe94e544f5de112f86dbba32a47e279fea"
+    ],
+    [
+      "pooled",
+      1,
+      "894ae30b39ad8ee22483dc6d0a6c3777c75ec49a661d3556a2062c6b5254d765"
+    ],
+    [
+      "Doro",
+      1,
+      "97e479e0df20932aa1af54742e33c2850d99922cc88459630cfd332168814167"
+    ],
+    [
+      "Kumi",
+      0,
+      "1364e842c1247ecbd789951d77c4be49149f057fd453e1cea9e916d74ee18a2e"
+    ],
+    [
+      "Doro",
+      2,
+      "d7a71a75ed04877264d08197f0cd18b56d58c77f4076b53d522baca9b83a26f2"
+    ],
+    [
+      "Kumi",
+      2,
+      "e5046461107a7f48ac0a41455867a8a99fdd728a09ccd297b722394aba165578"
+    ],
+    [
+      "pooled",
+      2,
+      "0875965a2392ec7c0788555ca983f9055c9cb458e083ae6f6b73abe94b7030c3"
+    ],
+    [
+      "ALYS",
+      4,
+      "dbfc242faf1ee246c511528280b713af58b532a72133f0878b2dfb44e3f0c2d0"
+    ],
+    [
+      "pooled",
+      4,
+      "cdf2b051fcc70be234166537a897a33ca966071fb0bc106e7415a128049a5b40"
+    ],
+    [
+      "Doro",
+      4,
+      "06cab531c08f089506da811881aea0d7322974e141f24d1f2afe3910be03b9fd"
+    ],
+    [
+      "Doro",
+      3,
+      "bf34b30add716153bfcc63c52a24744fbf36a4e06625f397d5f702684620ef52"
+    ],
+    [
+      "ALYS",
+      0,
+      "2b8c3f8b718427ee2dea0edfe9ec6c25404ba9b7d220b6a2634e44c77a071109"
+    ],
+    [
+      "pooled",
+      3,
+      "8f069d7ac190c49ebfa80d89985fba81a7e9416aaffb52e6543a66c3a1cabf05"
+    ],
+    [
+      "ALYS",
+      2,
+      "4949869af6252fbe1e976962631635dad95a7bd991a21cd91830028ccd65b590"
+    ],
+    [
+      "Doro",
+      0,
+      "c810dd0016c23f1c6d0a257076be4a31503c8d1d2994e5d1ed722443fc1d0b7b"
+    ]
+  ]
+}
