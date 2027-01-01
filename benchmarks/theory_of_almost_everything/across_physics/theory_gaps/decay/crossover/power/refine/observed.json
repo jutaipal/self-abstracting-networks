@@ -1,0 +1,683 @@
+{
+ "FRME": {
+  "concurrent": {
+   "matched": "unresolved",
+   "revised": "unresolved",
+   "detail": {
+    "source": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.0014754314543964642,
+      -0.03970387795526159,
+      0.04486200679590517
+     ],
+     "information": [
+      1181.6402114065204,
+      120.30657674465999,
+      114.37344459670145
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      0.09076330335489541,
+      -0.0766395406037687
+     ],
+     "net_bits": -9.307804332136236,
+     "p_sign": 0.8571376800537109,
+     "replicated": false,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.756503819788631
+    },
+    "detector": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.0643445357385301,
+      -0.11584050482031005,
+      -0.24363400994955314
+     ],
+     "information": [
+      500.3541516176033,
+      72.81597023716644,
+      77.35138509243656
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      9.375608190047979,
+      9.598340392972315
+     ],
+     "net_bits": 9.652020488132933,
+     "p_sign": 0.11421966552734375,
+     "replicated": true,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.8181038598456674
+    }
+   },
+   "selected_gain": 0.0,
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.2710655848029527,
+    "instrument": 0.26739032463853,
+    "persistence": 0.26866915244372186
+   }
+  },
+  "leading": {
+   "matched": "unresolved",
+   "revised": "unresolved",
+   "detail": {
+    "source": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      0.007602556849011292,
+      -0.007629589684624599,
+      -0.0021230213390534963
+     ],
+     "information": [
+      1188.9456471864316,
+      120.38957545886484,
+      114.68117744659037
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      -0.13605617264149683,
+      -0.05145401574293957
+     ],
+     "net_bits": -9.509438283271798,
+     "p_sign": 0.6666545867919922,
+     "replicated": false,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.7587011968752297
+    },
+    "detector": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.054833310588476736,
+      -0.0974109131593017,
+      -0.2082055942063436
+     ],
+     "information": [
+      500.563105106026,
+      73.01107061808672,
+      77.4902395313043
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      6.656581132780973,
+      6.946664715342155
+     ],
+     "net_bits": 4.281317753235765,
+     "p_sign": 0.16969680786132812,
+     "replicated": true,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.817529816693058
+    }
+   },
+   "selected_gain": 0.0,
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.2701722156351103,
+    "instrument": 0.26759015340686393,
+    "persistence": 0.26866915244372186
+   }
+  },
+  "corrected": {
+   "matched": "unresolved",
+   "revised": "unresolved",
+   "detail": {
+    "source": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.0014754314543964642,
+      -0.03970387795526159,
+      0.04486200679590517
+     ],
+     "information": [
+      1181.6402114065204,
+      120.30657674465999,
+      114.37344459670145
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      0.09076330335489541,
+      -0.0766395406037687
+     ],
+     "net_bits": -9.307804332136236,
+     "p_sign": 0.8571376800537109,
+     "replicated": false,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.756503819788631
+    },
+    "detector": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.0643445357385301,
+      -0.11584050482031005,
+      -0.24363400994955314
+     ],
+     "information": [
+      500.3541516176033,
+      72.81597023716644,
+      77.35138509243656
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      9.375608190047979,
+      9.598340392972315
+     ],
+     "net_bits": 9.652020488132933,
+     "p_sign": 0.11421966552734375,
+     "replicated": true,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.8181038598456674
+    }
+   },
+   "selected_gain": 0.0,
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.2710655848029527,
+    "instrument": 0.26739032463853,
+    "persistence": 0.26866915244372186
+   }
+  }
+ },
+ "GALL2": {
+  "concurrent": {
+   "matched": "unresolved",
+   "revised": "unresolved",
+   "detail": {
+    "source": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.27158125257780996,
+      -0.5507697842227923,
+      -0.7652233973387208
+     ],
+     "information": [
+      367.09754370245537,
+      96.9921126382839,
+      39.334058861739535
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      46.834298593764366,
+      35.76406689230194
+     ],
+     "net_bits": 73.27643739117894,
+     "p_sign": 0.0002155303955078125,
+     "replicated": true,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.7111711025447357
+    },
+    "detector": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      0.02841780532890853,
+      0.04974103769077809,
+      -0.13083705887577304
+     ],
+     "information": [
+      341.4035771562883,
+      125.41128229052082,
+      114.80457746444536
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      0.8056411080449005,
+      -2.6387748306489573
+     ],
+     "net_bits": -11.155061817491418,
+     "p_sign": 0.5889625549316406,
+     "replicated": false,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.8948935756936545
+    }
+   },
+   "selected_gain": 0.0,
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.51486816221393,
+    "instrument": 0.5594177618621731,
+    "persistence": 0.543055479845176
+   }
+  },
+  "leading": {
+   "matched": "unresolved",
+   "revised": "unresolved",
+   "detail": {
+    "source": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.3659053367125908,
+      -0.6666611903806064,
+      -0.7385186608022829
+     ],
+     "information": [
+      366.76526187483233,
+      97.74754349025973,
+      40.155948156696184
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      79.14817750168943,
+      45.32944317226789
+     ],
+     "net_bits": 115.15569257906995,
+     "p_sign": 0.0003681182861328125,
+     "replicated": true,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.7165333225747441
+    },
+    "detector": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      0.029314047112826258,
+      0.09570525759249154,
+      -0.0783242192195352
+     ],
+     "information": [
+      341.39322745380497,
+      125.68815811842047,
+      114.995722266544
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      2.346377612359179,
+      -1.9111002921797324
+     ],
+     "net_bits": -8.886650774707915,
+     "p_sign": 0.4120502471923828,
+     "replicated": false,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.8959982139995646
+    }
+   },
+   "selected_gain": 0.0,
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.5025684542476656,
+    "instrument": 0.5654095569745371,
+    "persistence": 0.543055479845176
+   }
+  },
+  "corrected": {
+   "matched": "unresolved",
+   "revised": "unresolved",
+   "detail": {
+    "source": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.26987038096294846,
+      -0.5509572195548503,
+      -0.7651612251587371
+     ],
+     "information": [
+      367.09754370245537,
+      96.9921126382839,
+      39.334058861739535
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      46.629889300720436,
+      35.57620874979831
+     ],
+     "net_bits": 72.88416995563139,
+     "p_sign": 0.0002193450927734375,
+     "replicated": true,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.7111711025447357
+    },
+    "detector": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      0.028615156166122868,
+      0.04724073731156736,
+      -0.12918355662669523
+     ],
+     "information": [
+      341.4035771562883,
+      125.41128229052082,
+      114.80457746444536
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      0.7532165138023835,
+      -2.628331873107134
+     ],
+     "net_bits": -11.197043454192112,
+     "p_sign": 0.5924949645996094,
+     "replicated": false,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.8948935756936545
+    }
+   },
+   "selected_gain": 0.0,
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.515186435210867,
+    "instrument": 0.5598743220278548,
+    "persistence": 0.5427896261433145
+   }
+  }
+ },
+ "ISCA": {
+  "concurrent": {
+   "matched": "unresolved",
+   "revised": "unresolved",
+   "detail": {
+    "source": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.31203681661652827,
+      -0.9305677853347784,
+      0.30657483425981524
+     ],
+     "information": [
+      28.72261467269709,
+      9.213586876277365,
+      14.760129776496033
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      13.449269517281188,
+      -8.836074744440525
+     ],
+     "net_bits": -4.708733322046699,
+     "p_sign": 0.9176197052001953,
+     "replicated": false,
+     "blocks": false,
+     "matched": false,
+     "route": "stratified",
+     "time_fraction": 0.3748941587138788,
+     "stratified_fraction": 0.9739948825044551,
+     "stratified_p": 0.023843765258789062,
+     "serial_p": 0.0,
+     "time_ok": false,
+     "stratified_ok": false,
+     "serial_ok": false
+    },
+    "detector": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.3068234630013459,
+      -0.4696015986726251,
+      -0.16189383561768278
+     ],
+     "information": [
+      211.86667745422002,
+      77.86343537210094,
+      66.13829223386172
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      11.379826451500556,
+      0.13099541432824846
+     ],
+     "net_bits": 2.1888937709414424,
+     "p_sign": 0.10207366943359375,
+     "replicated": true,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.8840893050637246
+    }
+   },
+   "selected_gain": 0.0,
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.5883623040189154,
+    "instrument": 0.579425098428683,
+    "persistence": 0.5835302694588983
+   }
+  },
+  "leading": {
+   "matched": "unresolved",
+   "revised": "unresolved",
+   "detail": {
+    "source": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.4033248803090005,
+      -0.8250116732178845,
+      0.32251904738601084
+     ],
+     "information": [
+      28.734257822559027,
+      9.445620761681306,
+      14.528836210057166
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      14.761187289752671,
+      -12.91663648013827
+     ],
+     "net_bits": -7.47737728527296,
+     "p_sign": 0.3720741271972656,
+     "replicated": false,
+     "blocks": false,
+     "matched": false,
+     "route": "stratified",
+     "time_fraction": 0.37692060278178163,
+     "stratified_fraction": 0.9775140468036064,
+     "stratified_p": 0.019361495971679688,
+     "serial_p": 0.0,
+     "time_ok": false,
+     "stratified_ok": false,
+     "serial_ok": false
+    },
+    "detector": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.2525808336078429,
+      -0.40359095567406467,
+      0.04237861105663018
+     ],
+     "information": [
+      212.93930435442877,
+      77.7148610739144,
+      65.81360698733502
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      8.222910496836993,
+      -2.116713485859794
+     ],
+     "net_bits": -3.2157310839101623,
+     "p_sign": 0.2074432373046875,
+     "replicated": false,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.8804728583752797
+    }
+   },
+   "selected_gain": 0.0,
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.576941358571327,
+    "instrument": 0.5863616722155097,
+    "persistence": 0.5835302694588983
+   }
+  },
+  "corrected": {
+   "matched": "unresolved",
+   "revised": "unresolved",
+   "detail": {
+    "source": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.3157358120889894,
+      -0.9352136405021464,
+      0.2970161086726537
+     ],
+     "information": [
+      28.72261467269709,
+      9.213586876277365,
+      14.760129776496033
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      13.654495833961063,
+      -8.802884883128554
+     ],
+     "net_bits": -4.470317144054853,
+     "p_sign": 0.9580974578857422,
+     "replicated": false,
+     "blocks": false,
+     "matched": false,
+     "route": "stratified",
+     "time_fraction": 0.3748941587138788,
+     "stratified_fraction": 0.9739948825044551,
+     "stratified_p": 0.020586013793945312,
+     "serial_p": 0.0,
+     "time_ok": false,
+     "stratified_ok": false,
+     "serial_ok": false
+    },
+    "detector": {
+     "accepted": false,
+     "identifiable": true,
+     "delta": [
+      -0.30145219906880605,
+      -0.4684991835346631,
+      -0.16367660947980892
+     ],
+     "information": [
+      211.86667745422002,
+      77.86343537210094,
+      66.13829223386172
+     ],
+     "usable_blocks": [
+      12,
+      4,
+      4
+     ],
+     "split_bits": [
+      11.066152586967963,
+      0.19440419438775097
+     ],
+     "net_bits": 1.938628686468352,
+     "p_sign": 0.105926513671875,
+     "replicated": true,
+     "blocks": false,
+     "matched": false,
+     "route": "time",
+     "time_fraction": 0.8840893050637246
+    }
+   },
+   "selected_gain": 0.0,
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.5883411357732976,
+    "instrument": 0.5805057487813939,
+    "persistence": 0.5845579761117372
+   }
+  }
+ }
+}

@@ -34,11 +34,14 @@ def stress(parts,kind,seed):
     return result
 
 
-def trial(parts,kind,seed,truth,amp):
+def trial(parts,kind,seed,truth,amp,cohort):
+    # Paired controls and alternatives consume the same chronological draws.
+    # Independent stress controls keep their original per-edge generator.
+    if cohort in ("original","fresh","unseen"):
+        assert kind=="gaussian"
+        return simulate(parts,truth,amp,seed)
     if truth=="common":
         return stress(parts,kind,seed)
-    if kind=="gaussian":
-        return simulate(parts,truth,amp,seed)
     assert (kind,truth,amp)==("ar85","both",.55)
     return [(s,d,x,y+amp*((-1)**(seed%2)*(1-2*s)+(-1)**((seed//2)%2)*(1-2*d))*x/np.std(parts[0][2]))
             for s,d,x,y in stress(parts,kind,seed)]
@@ -100,7 +103,7 @@ def main():
             writer.writerow(FIELDS)
             n = 0
             for cohort,seed,truth,amp,kind,prev in cases(site,i):
-                data = trial(parts,kind,seed,truth,amp)
+                data = trial(parts,kind,seed,truth,amp,cohort)
                 values = measure(data)
                 if prev is not None:
                     assert values[0]==prev["new"] and abs(values[5]-float(prev["new_gain"]))<1e-10
