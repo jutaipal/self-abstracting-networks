@@ -1,0 +1,1383 @@
+{
+  "summary": {
+    "folds": {
+      "ALYS": {
+        "n": 16,
+        "learned": 8,
+        "hits": {
+          "induced": [
+            5,
+            11,
+            120
+          ],
+          "labelled": [
+            8,
+            0,
+            80
+          ],
+          "pooled": [
+            4,
+            0,
+            4320
+          ]
+        },
+        "kept": 12,
+        "clean": {
+          "whole": 0,
+          "guard": 8,
+          "source": 6,
+          "deep": 0
+        }
+      },
+      "Doro": {
+        "n": 32,
+        "learned": 15,
+        "hits": {
+          "induced": [
+            9,
+            11,
+            480
+          ],
+          "labelled": [
+            10,
+            1,
+            1796
+          ],
+          "pooled": [
+            12,
+            1,
+            192
+          ]
+        },
+        "kept": 29,
+        "clean": {
+          "whole": 3,
+          "guard": 8,
+          "source": 8,
+          "deep": 0
+        }
+      },
+      "Kumi": {
+        "n": 32,
+        "learned": 16,
+        "hits": {
+          "induced": [
+            17,
+            1,
+            48
+          ],
+          "labelled": [
+            17,
+            0,
+            52
+          ],
+          "pooled": [
+            10,
+            0,
+            696
+          ]
+        },
+        "kept": 12,
+        "clean": {
+          "whole": 1,
+          "guard": 6,
+          "source": 7,
+          "deep": 0
+        }
+      }
+    },
+    "confusion": {
+      "b": {
+        "?": 7,
+        "p": 3
+      },
+      "g": {
+        "g": 4,
+        "p": 1,
+        "r": 3,
+        "?": 2
+      },
+      "k": {
+        "k": 2,
+        "p": 1,
+        "g": 5,
+        "r": 2
+      },
+      "m": {
+        "m": 5,
+        "?": 5
+      },
+      "n": {
+        "r": 2,
+        "?": 4,
+        "m": 4
+      },
+      "p": {
+        "p": 4,
+        "r": 3,
+        "?": 3
+      },
+      "r": {
+        "b": 2,
+        "r": 6,
+        "?": 2
+      },
+      "s": {
+        "s": 10
+      }
+    },
+    "order": {
+      "original": {
+        "pooled": 27,
+        "induced": 6,
+        "labelled": 31
+      },
+      "shuffled": {
+        "pooled": 27,
+        "induced": 7,
+        "labelled": 26
+      },
+      "detected": {
+        "unigram_moves": 0,
+        "pair_moves": 80
+      }
+    },
+    "transcriptions": {
+      "whole": {
+        "total": 24,
+        "correct": 23,
+        "flagged": 20,
+        "clean_correct": 4,
+        "absent": 0,
+        "uncertain": 0,
+        "reduced": 24
+      },
+      "guard": {
+        "total": 24,
+        "correct": 23,
+        "flagged": 1,
+        "clean_correct": 22,
+        "absent": 0,
+        "uncertain": 0,
+        "reduced": 15
+      },
+      "source": {
+        "total": 24,
+        "correct": 23,
+        "flagged": 2,
+        "clean_correct": 21,
+        "absent": 0,
+        "uncertain": 0,
+        "reduced": 0
+      },
+      "deep": {
+        "total": 24,
+        "correct": 0,
+        "flagged": 24,
+        "clean_correct": 0,
+        "absent": 21,
+        "uncertain": 3,
+        "reduced": 24
+      },
+      "richer168": {
+        "total": 1,
+        "correct": 1,
+        "flagged": 0,
+        "clean_correct": 1,
+        "absent": 0,
+        "uncertain": 0,
+        "reduced": 1
+      },
+      "richer220": {
+        "total": 1,
+        "correct": 1,
+        "flagged": 0,
+        "clean_correct": 1,
+        "absent": 0,
+        "uncertain": 0,
+        "reduced": 1
+      },
+      "retest": {
+        "total": 6,
+        "correct": 6,
+        "flagged": 0,
+        "clean_correct": 6,
+        "absent": 0,
+        "uncertain": 0,
+        "reduced": 0
+      }
+    },
+    "source_bytes": 19677208,
+    "reductions": {
+      "whole": {
+        "reduced": 80,
+        "live": 4816492,
+        "archive": 23625617,
+        "named_correct": 21,
+        "unnamed": 25,
+        "f45_fails_here": 80,
+        "observed_in_panel": 24
+      },
+      "guard": {
+        "reduced": 53,
+        "live": 16604534,
+        "archive": 25948869,
+        "named_correct": 19,
+        "unnamed": 16,
+        "f45_fails_here": 0,
+        "observed_in_panel": 15,
+        "fallback": 27
+      }
+    },
+    "adjudication": {
+      "heard_reduction": 15,
+      "source_only": 5,
+      "unresolved_quality": 2,
+      "unresolved_identity": 2
+    }
+  },
+  "panel": {
+    "ALYS-ka.wav": {
+      "whole": {
+        "vote": "k~",
+        "level": "24",
+        "pcm": "76e80355a483de0ed4e89a48d3440a4c32f27381de195466648ed3edffaa794e",
+        "slot": 0
+      },
+      "source": {
+        "vote": "k",
+        "level": "source",
+        "pcm": "6e76656298943db260b1591d7e809db682676bf7ec075aca6aadaf5067952dbc",
+        "slot": 8
+      },
+      "guard": {
+        "vote": "k",
+        "level": "220",
+        "pcm": "7ce67797e2b647bc97d0967550d6c021d5ff8325e4dde5f276a37ae8f06556f7",
+        "slot": 22
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "12208e7dc96d5ec96f57d140a07fdc893b40d0c91aaab96787daa16394d62250",
+        "slot": 0
+      }
+    },
+    "Doro-no.wav": {
+      "guard": {
+        "vote": "n",
+        "level": "168",
+        "pcm": "4e538b81b0416c87e1c4bbe31a7093b2cb835bb4217cdc294eaa4ee0e395d6ea",
+        "slot": 1
+      },
+      "source": {
+        "vote": "n",
+        "level": "source",
+        "pcm": "09779e5fdec3db872a59dbd1e47fb2ff533cf50d8f636b50ba042ba4a54a07cd",
+        "slot": 10
+      },
+      "whole": {
+        "vote": "n~",
+        "level": "80",
+        "pcm": "86793b33db5bff5f1706bb9df354e4ff4d5bd922928f8fd5064061fb20d4b260",
+        "slot": 50
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "ab1ee1320df45376d843908f06c6ae51c50d99558d6ed77b46b16c501376e06c",
+        "slot": 10
+      }
+    },
+    "ALYS-ra.wav": {
+      "source": {
+        "vote": "r",
+        "level": "source",
+        "pcm": "a479e0251549f3aaafe8143df1e7d2d3e48a6959012ca0a92f86acd2253e3866",
+        "slot": 2
+      },
+      "guard": {
+        "vote": "r",
+        "level": "120",
+        "pcm": "ef63db41174074665b320464cc611a088fcf74c51a21108142f8b2707cd25197",
+        "slot": 6
+      },
+      "whole": {
+        "vote": "r~",
+        "level": "48",
+        "pcm": "7f06c8c138a71216517aeb5a12152290b6ebc1dd37fcc1370481076db5d23ca0",
+        "slot": 54
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "06611b7ce1085d7d45d913d0510ae4f45333ff351f319939a19a6f008758c751",
+        "slot": 6
+      }
+    },
+    "ALYS-ma.wav": {
+      "whole": {
+        "vote": "m~",
+        "level": "48",
+        "pcm": "7749884554e46750632411a76c884ef1f11d70447dfc68deda86219fa45fb74d",
+        "slot": 3
+      },
+      "source": {
+        "vote": "m~",
+        "level": "source",
+        "pcm": "ef541800d43dca68f8d721dd111cfca92e94f42b70312b253ae2cc4423be7dca",
+        "slot": 44
+      },
+      "guard": {
+        "vote": "m",
+        "level": "source",
+        "pcm": "ef541800d43dca68f8d721dd111cfca92e94f42b70312b253ae2cc4423be7dca",
+        "slot": 68
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "465bccfdc179fac8e9bfadfc8f0621ba842d3f2c952b45ba4c25c6f723ce0682",
+        "slot": 9
+      }
+    },
+    "Doro-mo.wav": {
+      "whole": {
+        "vote": "m",
+        "level": "80",
+        "pcm": "ebbf8916d7b31c5b8f5351614c986e2daa35bcee2d5e94008fedc997dcc6d304",
+        "slot": 4
+      },
+      "guard": {
+        "vote": "m",
+        "level": "168",
+        "pcm": "a466414b8e6d2ca0ed2271c756bccf2f2a03c023483715411cb8571556e08c27",
+        "slot": 42
+      },
+      "source": {
+        "vote": "m",
+        "level": "source",
+        "pcm": "d0445cb543d434379c9a996943bc4cef60b8bf03d588a713c8ae1d8635bdf9cc",
+        "slot": 55
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "6ccb489b512a0548b6b96a02b9fc5ffec32f60f3cf2e7da8e5dbd8887b554c62",
+        "slot": 29
+      }
+    },
+    "Doro-go.wav": {
+      "source": {
+        "vote": "g",
+        "level": "source",
+        "pcm": "58092fa54942f089d3c2e2a35e64346d9ff7ed8989658633342532e866cfeaa9",
+        "slot": 5
+      },
+      "guard": {
+        "vote": "g",
+        "level": "source",
+        "pcm": "58092fa54942f089d3c2e2a35e64346d9ff7ed8989658633342532e866cfeaa9",
+        "slot": 32
+      },
+      "whole": {
+        "vote": "g~",
+        "level": "80",
+        "pcm": "7fb5b02c5ac61dbdef9f77d7ac87966d18d8edcb2d49798a1cb256efd224653c",
+        "slot": 56
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "5e571c42f6583750b6dd1f3af7ffce0c69275b2504f42617a0083325b3dd26c0",
+        "slot": 13
+      }
+    },
+    "ALYS-sa.wav": {
+      "guard": {
+        "vote": "s",
+        "level": "source",
+        "pcm": "3e8c5cd3fc43655a4445a2bf476ff68d3bbb9390eeffb68b2043888b79286fd5",
+        "slot": 7
+      },
+      "source": {
+        "vote": "s~",
+        "level": "source",
+        "pcm": "3e8c5cd3fc43655a4445a2bf476ff68d3bbb9390eeffb68b2043888b79286fd5",
+        "slot": 24
+      },
+      "whole": {
+        "vote": "s~",
+        "level": "24",
+        "pcm": "6a879e4ba4df57fc2faf208d04f8150647e5f877eb016a8d8e914a7e18927a8f",
+        "slot": 60
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "59c4ea00a41d90e523152bc71fbe67132001667e88e2e43313ecc13660016982",
+        "slot": 25
+      }
+    },
+    "Kumi-sa.wav": {
+      "source": {
+        "vote": "s",
+        "level": "source",
+        "pcm": "96e3ab4b4726cf86040da04a3e82ce40d15ad1f0a9cc173ec6f8d089b958b14a",
+        "slot": 9
+      },
+      "guard": {
+        "vote": "s",
+        "level": "source",
+        "pcm": "96e3ab4b4726cf86040da04a3e82ce40d15ad1f0a9cc173ec6f8d089b958b14a",
+        "slot": 14
+      },
+      "whole": {
+        "vote": "s~",
+        "level": "48",
+        "pcm": "bc68bea70a4a17752dd7db2214b5bf0b48761b2e604c42202631d142e054e11d",
+        "slot": 16
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "61b3148718e4664c5693c424102ff755cfd54b23587c547e25952fed9050238b",
+        "slot": 31
+      }
+    },
+    "Kumi-ga.wav": {
+      "guard": {
+        "vote": "g",
+        "level": "source",
+        "pcm": "15809325f4824853313eefd153c99a03674fad206a8568dba38a8cd6ab1976e4",
+        "slot": 11
+      },
+      "whole": {
+        "vote": "g",
+        "level": "48",
+        "pcm": "b6ccef0898ef5ecacdc87bf9169b154e26257f621bcea0abbd17202829291a93",
+        "slot": 64
+      },
+      "source": {
+        "vote": "g",
+        "level": "source",
+        "pcm": "15809325f4824853313eefd153c99a03674fad206a8568dba38a8cd6ab1976e4",
+        "slot": 66
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "193ffcaf40ba70e847587637a1424460f269a11f3edbfda66791f8cf7d4f2361",
+        "slot": 28
+      }
+    },
+    "ALYS-pa.wav": {
+      "guard": {
+        "vote": "p",
+        "level": "120",
+        "pcm": "28a9370ccbcaf0b689664c3fbde183ac5343ba3d793a85c426840195dde3c3dd",
+        "slot": 12
+      },
+      "source": {
+        "vote": "p",
+        "level": "source",
+        "pcm": "54ad7596e52031966833fa0f3600ebcb1d49cb551fa4a76dd53f16b101b84366",
+        "slot": 26
+      },
+      "whole": {
+        "vote": "p~",
+        "level": "48",
+        "pcm": "e0136dab075846489273ecd034c0deb781807c33fda020e8072d10efad261d21",
+        "slot": 35
+      },
+      "retest": {
+        "vote": "p",
+        "level": "source",
+        "pcm": "54ad7596e52031966833fa0f3600ebcb1d49cb551fa4a76dd53f16b101b84366",
+        "slot": 20
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "1b85ed02d0d09bee1410e141e4bdbf97b4c8f475305f25c1fd80645e6d96d0cf",
+        "slot": 23
+      }
+    },
+    "Kumi-ka.wav": {
+      "whole": {
+        "vote": "k~",
+        "level": "48",
+        "pcm": "8ec6d0cc81211c9a3e1b7bbd21035c1731bd6a34734d0c49cc96214963d915fe",
+        "slot": 13
+      },
+      "guard": {
+        "vote": "k",
+        "level": "168",
+        "pcm": "72457852bd54d7bee566b697c88a1f0bd96562d3c793facd5d312b2ea2740af5",
+        "slot": 30
+      },
+      "source": {
+        "vote": "k",
+        "level": "source",
+        "pcm": "6d9d6807f7bb723dec5e5522f877cef17bb53ed7ab7a4736ce3d385bd7cc0418",
+        "slot": 52
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "b8de5953e58676332ce1d493c82f34d4e49601822bb3533118a46f4ed80427fe",
+        "slot": 14
+      }
+    },
+    "ALYS-na.wav": {
+      "guard": {
+        "vote": "n",
+        "level": "120",
+        "pcm": "d39e96282979b7d77c6bb2b6753c7931fd5dfc71d59aea8c28e99581f0fd0a5e",
+        "slot": 15
+      },
+      "whole": {
+        "vote": "m~",
+        "level": "24",
+        "pcm": "680fd6ad42c18bb2d73e7f5f0507750fc7b850af489f0dd88f0e9caea3e9b4aa",
+        "slot": 23
+      },
+      "source": {
+        "vote": "n",
+        "level": "source",
+        "pcm": "fc6bff64aab0f7d3f5710c53256fce2db75290ea92d0294069ca5d52e7c95739",
+        "slot": 48
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "2fc7bd637de13a8b157ea4e6dda65be2fb341db65336716853612cf3f1d60055",
+        "slot": 19
+      }
+    },
+    "Kumi-ra.wav": {
+      "source": {
+        "vote": "r",
+        "level": "source",
+        "pcm": "361a07bc3539db7fd6624d3ce2344c20bf91387762148a5e840f8925d2cf1eb6",
+        "slot": 17
+      },
+      "guard": {
+        "vote": "r~",
+        "level": "120",
+        "pcm": "5ac7afedef484886b246650f43b87dfe088cb73b3b1495e6b330407ff15f0cbd",
+        "slot": 45
+      },
+      "whole": {
+        "vote": "r~",
+        "level": "48",
+        "pcm": "be1388648383d488c2c44b1f2ce30d936d9f5b3f7ea7509e90123b9533990eb9",
+        "slot": 69
+      },
+      "richer168": {
+        "vote": "r",
+        "level": "168",
+        "pcm": "799fd4229e2a5c4e4b7e1ca9189aa424a4cf660ccc2aa98e45f3b4cf6333c1db",
+        "slot": 1
+      },
+      "richer220": {
+        "vote": "r",
+        "level": "220",
+        "pcm": "4bdb7c0f94a3f423ec43d101e5879a733e1a8c8b90610cdb8ea67775b0902fc4",
+        "slot": 8
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "9884ed3b8e8ee032a3b93472c4c7b106946893053c50990720b84f6f6a2156e3",
+        "slot": 16
+      }
+    },
+    "Doro-po.wav": {
+      "source": {
+        "vote": "p",
+        "level": "source",
+        "pcm": "b9afea2f29cfe4309a8a787b3e74a842be29fc04cae30f73eba1a962dcd1e8ca",
+        "slot": 18
+      },
+      "guard": {
+        "vote": "p",
+        "level": "168",
+        "pcm": "73fbb1721d082546ea611f45105a3a7003030e68666ae46768980c188292d376",
+        "slot": 49
+      },
+      "whole": {
+        "vote": "p~",
+        "level": "48",
+        "pcm": "af793a8f7f7ac66877fc519bdabe2ddf42ef2d1421dc6bdd8261c3f4cf954c7e",
+        "slot": 61
+      },
+      "deep": {
+        "vote": "?~",
+        "level": "3",
+        "pcm": "4751916c0836a7143d0277282ccdb237ffe8fc54e82b6ea5d6e0e32e8136a7b9",
+        "slot": 4
+      },
+      "retest": {
+        "vote": "p",
+        "level": "source",
+        "pcm": "b9afea2f29cfe4309a8a787b3e74a842be29fc04cae30f73eba1a962dcd1e8ca",
+        "slot": 18
+      }
+    },
+    "Doro-so.wav": {
+      "guard": {
+        "vote": "s",
+        "level": "168",
+        "pcm": "a6b6b4457cf0e25fee1572520bbc807c4f9d15e28416b8339b378d88ba29cdcc",
+        "slot": 19
+      },
+      "source": {
+        "vote": "s",
+        "level": "source",
+        "pcm": "8b6f7888479fd9470c66cc66328e1568c849020edb873f7c5e8a636ef8e015ab",
+        "slot": 27
+      },
+      "whole": {
+        "vote": "s~",
+        "level": "80",
+        "pcm": "bb824fcadefbb5b9ee31ee3c31663875e332702adf90e6afd43f1b8de108d952",
+        "slot": 38
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "37ba0c7df804378deae1db6ef49fcdb264fd18afa5b83f4e3b9bf925426ed68c",
+        "slot": 7
+      }
+    },
+    "Doro-ko.wav": {
+      "guard": {
+        "vote": "k",
+        "level": "220",
+        "pcm": "863d33d6395d4fcd299fcdec1aa55258d3331f11c9b9407ff2c08d73e589079c",
+        "slot": 20
+      },
+      "whole": {
+        "vote": "k",
+        "level": "120",
+        "pcm": "111c4766b3d0a67f2c72c0b73c45c6b1be6989b14ecab344a99635c254529be1",
+        "slot": 37
+      },
+      "source": {
+        "vote": "k",
+        "level": "source",
+        "pcm": "81d9d60c44160323e20437b97165d73fb956c66d64e3e297ea6d9aa2769732dd",
+        "slot": 65
+      },
+      "deep": {
+        "vote": "?~",
+        "level": "3",
+        "pcm": "53509ec479924d8ea25cfb30fb9166fde0d50947cf752ab26c54e4cb81051ece",
+        "slot": 5
+      }
+    },
+    "ALYS-ga.wav": {
+      "source": {
+        "vote": "g",
+        "level": "source",
+        "pcm": "b2d1409e420b7a0794bee7292150799bf56c0d259e298919e7034bf605b13142",
+        "slot": 21
+      },
+      "guard": {
+        "vote": "g",
+        "level": "120",
+        "pcm": "c7d05813dfd3a94805a8277b2a3166300011bfce3b553ece9333944ea0ea9705",
+        "slot": 40
+      },
+      "whole": {
+        "vote": "g~",
+        "level": "48",
+        "pcm": "5fd982d6b740efac6f81e167268cb818ee69e1fcb93e022a3083e1e5069b6a6e",
+        "slot": 53
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "ae94f047aad0e25ccd2c6d4fd3d8bef4512d043872ffab1844cdbac566a9de68",
+        "slot": 22
+      }
+    },
+    "Kumi-na.wav": {
+      "whole": {
+        "vote": "n~",
+        "level": "48",
+        "pcm": "451130e7f96a325b4afe09a2697829ada7bd2da0c0785c9134aebdd0e702eee4",
+        "slot": 25
+      },
+      "guard": {
+        "vote": "n",
+        "level": "220",
+        "pcm": "9e9d2361646b5b9014f78309601082a86d115dccc267c8bfab743d30ff35696e",
+        "slot": 33
+      },
+      "source": {
+        "vote": "n",
+        "level": "source",
+        "pcm": "46f466612f34b76afc73a3862440c7c6788442ff8efdbb0a5fab93efe5e626da",
+        "slot": 34
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "ca98bd3b3b89f94304cb771d66047991b08abee76755e2ecf884c2fdd8071573",
+        "slot": 11
+      }
+    },
+    "Kumi-ba.wav": {
+      "guard": {
+        "vote": "p",
+        "level": "source",
+        "pcm": "f2f6e52a2ed6e6a1fe9c9e10d397ddeec20deb9e6a0903e861fde00baefc0fb1",
+        "slot": 28
+      },
+      "source": {
+        "vote": "b",
+        "level": "source",
+        "pcm": "f2f6e52a2ed6e6a1fe9c9e10d397ddeec20deb9e6a0903e861fde00baefc0fb1",
+        "slot": 59
+      },
+      "whole": {
+        "vote": "b~",
+        "level": "48",
+        "pcm": "39d354af80e07ecab4b22de939e00d2f93219cca13e9f879b8bd436dd84b5514",
+        "slot": 70
+      },
+      "retest": {
+        "vote": "b",
+        "level": "source",
+        "pcm": "f2f6e52a2ed6e6a1fe9c9e10d397ddeec20deb9e6a0903e861fde00baefc0fb1",
+        "slot": 12
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "2e74eb1e38e4125088b10a1506bd4732844d2f6c107864b34a757b4bf8ad35a6",
+        "slot": 24
+      }
+    },
+    "Doro-bo.wav": {
+      "guard": {
+        "vote": "b",
+        "level": "168",
+        "pcm": "4c663390280c9c410f22067756e22c4562e64b122eab2b8d32d27adf3acd5491",
+        "slot": 29
+      },
+      "source": {
+        "vote": "b",
+        "level": "source",
+        "pcm": "f38bb7f8f9e7b9cbff40076e5eed91b216e0fcd6ffe67bebb34233f13d85cab6",
+        "slot": 46
+      },
+      "whole": {
+        "vote": "b~",
+        "level": "80",
+        "pcm": "81671b804636dcc2c39d912d6a89a22aa16dd9d75b57c68b63343182bb0e1238",
+        "slot": 62
+      },
+      "deep": {
+        "vote": "?~",
+        "level": "3",
+        "pcm": "29a009a6cd9003342842a90eb58953cf087110d97da3a6bb45a07ebf3230282e",
+        "slot": 15
+      },
+      "retest": {
+        "vote": "b",
+        "level": "source",
+        "pcm": "f38bb7f8f9e7b9cbff40076e5eed91b216e0fcd6ffe67bebb34233f13d85cab6",
+        "slot": 17
+      }
+    },
+    "Kumi-pa.wav": {
+      "source": {
+        "vote": "b",
+        "level": "source",
+        "pcm": "5890c868b65b647d95ea77762bac55566ae88b12ee7836a7335f191530bcfbb9",
+        "slot": 31
+      },
+      "whole": {
+        "vote": "p~",
+        "level": "48",
+        "pcm": "3413167eba429ced2411fd843b9526b1973d1c41fc4acb86fa58c89cb99fb909",
+        "slot": 57
+      },
+      "guard": {
+        "vote": "p",
+        "level": "source",
+        "pcm": "5890c868b65b647d95ea77762bac55566ae88b12ee7836a7335f191530bcfbb9",
+        "slot": 71
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "8fd3a57f665083e773db44336d21370d33ba06ed8065a949c4084c86651e76b4",
+        "slot": 3
+      },
+      "retest": {
+        "vote": "p",
+        "level": "source",
+        "pcm": "5890c868b65b647d95ea77762bac55566ae88b12ee7836a7335f191530bcfbb9",
+        "slot": 27
+      }
+    },
+    "Kumi-ma.wav": {
+      "source": {
+        "vote": "m",
+        "level": "source",
+        "pcm": "2c0a723f4f6ddbe5dcd418d5db2d9c42000d16edabe1e943361a70167cde3c35",
+        "slot": 36
+      },
+      "guard": {
+        "vote": "m",
+        "level": "source",
+        "pcm": "2c0a723f4f6ddbe5dcd418d5db2d9c42000d16edabe1e943361a70167cde3c35",
+        "slot": 51
+      },
+      "whole": {
+        "vote": "m~",
+        "level": "48",
+        "pcm": "dbfa00567c2601baf2d7409c7e4cb1bbef0ff7ccf14e616e9ff35973f32237de",
+        "slot": 63
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "5e5d161701b290251ba283220eef740116572701473c7353124e70d24c3f8c9e",
+        "slot": 2
+      }
+    },
+    "ALYS-ba.wav": {
+      "whole": {
+        "vote": "b~",
+        "level": "48",
+        "pcm": "dfb40472bab35b22c3272bf51ec9b6b70e7bf15d11ef23663e3b780437d486d3",
+        "slot": 39
+      },
+      "source": {
+        "vote": "b",
+        "level": "source",
+        "pcm": "d77a1f9c30edd2bcd65894974269ea305265fb918ced8ed9888717dde16cdee6",
+        "slot": 41
+      },
+      "guard": {
+        "vote": "b",
+        "level": "source",
+        "pcm": "d77a1f9c30edd2bcd65894974269ea305265fb918ced8ed9888717dde16cdee6",
+        "slot": 67
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "3284be39b212bae16e4181f670d0798c1e7eb4a2631cd44d9b1f11274c83fd1e",
+        "slot": 21
+      },
+      "retest": {
+        "vote": "b",
+        "level": "source",
+        "pcm": "d77a1f9c30edd2bcd65894974269ea305265fb918ced8ed9888717dde16cdee6",
+        "slot": 30
+      }
+    },
+    "Doro-ro.wav": {
+      "guard": {
+        "vote": "r",
+        "level": "168",
+        "pcm": "443de455771edb6a8fd5864878ab0ce48de2455836b297f1912b8bd4b914340e",
+        "slot": 43
+      },
+      "whole": {
+        "vote": "r",
+        "level": "120",
+        "pcm": "7f1bb218b611df6c007a2efde6e96cc483c99c59b5908900b64032b805ba55b2",
+        "slot": 47
+      },
+      "source": {
+        "vote": "r",
+        "level": "source",
+        "pcm": "69c3975ba0fde8d80ad37f8c4546dd75a05a8b68d05ec8ad6eaa744ec2419e3f",
+        "slot": 58
+      },
+      "deep": {
+        "vote": "-~",
+        "level": "3",
+        "pcm": "a29a659ccd8867e36e67b1acafae7d10082820d27b5804e655ca269a610152fa",
+        "slot": 26
+      }
+    }
+  },
+  "review": {
+    "ALYS-ka.wav": {
+      "selected": "220",
+      "votes": [
+        "k"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "220",
+          "live_bytes": 208108,
+          "archive_bytes": 405030,
+          "outcome": "accepted"
+        },
+        {
+          "level": "24",
+          "live_bytes": 26024,
+          "archive_bytes": 277254,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "ALYS-ba.wav": {
+      "selected": "source",
+      "votes": [
+        "b",
+        "b",
+        "b"
+      ],
+      "state": "source_only",
+      "trace": [
+        {
+          "level": "48",
+          "live_bytes": 49984,
+          "archive_bytes": 295910,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "ALYS-na.wav": {
+      "selected": "120",
+      "votes": [
+        "n"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "120",
+          "live_bytes": 120912,
+          "archive_bytes": 343705,
+          "outcome": "accepted"
+        },
+        {
+          "level": "24",
+          "live_bytes": 27312,
+          "archive_bytes": 296269,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "ALYS-ra.wav": {
+      "selected": "120",
+      "votes": [
+        "r"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "120",
+          "live_bytes": 124384,
+          "archive_bytes": 346267,
+          "outcome": "accepted"
+        },
+        {
+          "level": "48",
+          "live_bytes": 52168,
+          "archive_bytes": 311566,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "ALYS-ga.wav": {
+      "selected": "120",
+      "votes": [
+        "g"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "120",
+          "live_bytes": 122524,
+          "archive_bytes": 335545,
+          "outcome": "accepted"
+        },
+        {
+          "level": "48",
+          "live_bytes": 51388,
+          "archive_bytes": 301216,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "ALYS-sa.wav": {
+      "selected": "source",
+      "votes": [
+        "s",
+        "s~"
+      ],
+      "state": "unresolved_quality",
+      "trace": [
+        {
+          "level": "24",
+          "live_bytes": 26444,
+          "archive_bytes": 283867,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "ALYS-ma.wav": {
+      "selected": "source",
+      "votes": [
+        "m~",
+        "m"
+      ],
+      "state": "unresolved_quality",
+      "trace": [
+        {
+          "level": "48",
+          "live_bytes": 49932,
+          "archive_bytes": 293851,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "ALYS-pa.wav": {
+      "selected": "120",
+      "votes": [
+        "p"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "120",
+          "live_bytes": 114092,
+          "archive_bytes": 314786,
+          "outcome": "accepted"
+        },
+        {
+          "level": "48",
+          "live_bytes": 47852,
+          "archive_bytes": 283560,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Doro-mo.wav": {
+      "selected": "168",
+      "votes": [
+        "m"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "168",
+          "live_bytes": 136408,
+          "archive_bytes": 290013,
+          "outcome": "accepted"
+        },
+        {
+          "level": "80",
+          "live_bytes": 66624,
+          "archive_bytes": 256655,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Doro-ro.wav": {
+      "selected": "168",
+      "votes": [
+        "r"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "168",
+          "live_bytes": 135032,
+          "archive_bytes": 293750,
+          "outcome": "accepted"
+        },
+        {
+          "level": "120",
+          "live_bytes": 97352,
+          "archive_bytes": 276802,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Doro-ko.wav": {
+      "selected": "220",
+      "votes": [
+        "k"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "220",
+          "live_bytes": 177644,
+          "archive_bytes": 303072,
+          "outcome": "accepted"
+        },
+        {
+          "level": "120",
+          "live_bytes": 98344,
+          "archive_bytes": 277675,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Doro-no.wav": {
+      "selected": "168",
+      "votes": [
+        "n"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "168",
+          "live_bytes": 136408,
+          "archive_bytes": 289525,
+          "outcome": "accepted"
+        },
+        {
+          "level": "80",
+          "live_bytes": 66624,
+          "archive_bytes": 255078,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Doro-bo.wav": {
+      "selected": "168",
+      "votes": [
+        "b"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "168",
+          "live_bytes": 136408,
+          "archive_bytes": 282366,
+          "outcome": "accepted"
+        },
+        {
+          "level": "80",
+          "live_bytes": 66624,
+          "archive_bytes": 247420,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Doro-po.wav": {
+      "selected": "168",
+      "votes": [
+        "p"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "168",
+          "live_bytes": 136408,
+          "archive_bytes": 281959,
+          "outcome": "accepted"
+        },
+        {
+          "level": "48",
+          "live_bytes": 41248,
+          "archive_bytes": 228215,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Doro-so.wav": {
+      "selected": "168",
+      "votes": [
+        "s"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "168",
+          "live_bytes": 136408,
+          "archive_bytes": 293554,
+          "outcome": "accepted"
+        },
+        {
+          "level": "80",
+          "live_bytes": 66624,
+          "archive_bytes": 256091,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Doro-go.wav": {
+      "selected": "source",
+      "votes": [
+        "g",
+        "g"
+      ],
+      "state": "source_only",
+      "trace": [
+        {
+          "level": "80",
+          "live_bytes": 67296,
+          "archive_bytes": 250100,
+          "outcome": "missing F45"
+        }
+      ]
+    },
+    "Kumi-ra.wav": {
+      "selected": "168",
+      "votes": [
+        "r"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "220",
+          "live_bytes": 285836,
+          "archive_bytes": 491420,
+          "outcome": "accepted"
+        },
+        {
+          "level": "168",
+          "live_bytes": 219484,
+          "archive_bytes": 443912,
+          "outcome": "accepted"
+        },
+        {
+          "level": "120",
+          "live_bytes": 158236,
+          "archive_bytes": 393151,
+          "outcome": "failed perception"
+        }
+      ]
+    },
+    "Kumi-na.wav": {
+      "selected": "220",
+      "votes": [
+        "n"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "220",
+          "live_bytes": 289644,
+          "archive_bytes": 512383,
+          "outcome": "accepted"
+        },
+        {
+          "level": "48",
+          "live_bytes": 67248,
+          "archive_bytes": 356997,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Kumi-pa.wav": {
+      "selected": "source",
+      "votes": [
+        "b",
+        "p",
+        "p"
+      ],
+      "state": "unresolved_identity",
+      "trace": [
+        {
+          "level": "48",
+          "live_bytes": 67248,
+          "archive_bytes": 342645,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Kumi-ga.wav": {
+      "selected": "source",
+      "votes": [
+        "g",
+        "g"
+      ],
+      "state": "source_only",
+      "trace": [
+        {
+          "level": "48",
+          "live_bytes": 67248,
+          "archive_bytes": 333141,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Kumi-ba.wav": {
+      "selected": "source",
+      "votes": [
+        "p",
+        "b",
+        "b"
+      ],
+      "state": "unresolved_identity",
+      "trace": [
+        {
+          "level": "48",
+          "live_bytes": 66832,
+          "archive_bytes": 325371,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Kumi-sa.wav": {
+      "selected": "source",
+      "votes": [
+        "s",
+        "s"
+      ],
+      "state": "source_only",
+      "trace": [
+        {
+          "level": "48",
+          "live_bytes": 67664,
+          "archive_bytes": 352064,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Kumi-ma.wav": {
+      "selected": "source",
+      "votes": [
+        "m",
+        "m"
+      ],
+      "state": "source_only",
+      "trace": [
+        {
+          "level": "48",
+          "live_bytes": 68964,
+          "archive_bytes": 362825,
+          "outcome": "failed F45"
+        }
+      ]
+    },
+    "Kumi-ka.wav": {
+      "selected": "168",
+      "votes": [
+        "k"
+      ],
+      "state": "heard_reduction",
+      "trace": [
+        {
+          "level": "168",
+          "live_bytes": 223784,
+          "archive_bytes": 465577,
+          "outcome": "accepted"
+        },
+        {
+          "level": "48",
+          "live_bytes": 67664,
+          "archive_bytes": 353574,
+          "outcome": "failed F45"
+        }
+      ]
+    }
+  }
+}
