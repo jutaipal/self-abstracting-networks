@@ -159,7 +159,15 @@ def read_sums(blob):
     return SumNetwork(tuple(layers),divisor)
 
 
-def _prune(state, price):
+def _saving(count, derived, price, pricing):
+    """Weighted words saved, including both operands of the new definition."""
+    if pricing == "definitions":
+        return count - 2*price
+    operands = (2-derived) + derived*price
+    return count*(operands-price) - operands
+
+
+def _prune(state, price, pricing):
     """Undo overpriced leaf definitions in reverse order, renumber retained IDs."""
     U = state.readout.copy()
     d = state.n_inputs
@@ -168,7 +176,8 @@ def _prune(state, price):
         i = d+j
         pair = state.pairs[j]
         count = np.count_nonzero(U[i])
-        if i not in locked and (count < 2 or count < 2*price):
+        derived = sum(abs(ref)>d for ref in pair)
+        if i not in locked and (count < 2 or _saving(count,derived,price,pricing)<0):
             _inline(U,i,pair)
         else:
             keep.append(i)
@@ -180,7 +189,7 @@ def _prune(state, price):
     return pairs,U[ids]
 
 
-def _best_pair(U, width):
+def _best_pair(U, width, d, price, pricing):
     # (|u|.|v| +/- u.v)/2 counts agreeing and opposing output coefficients.
     V = U[:width].astype(np.float32)
     A = np.abs(V)
@@ -188,16 +197,33 @@ def _best_pair(U, width):
     signed = V @ V.T
     scores = any_sign + np.abs(signed)
     scores[np.tril_indices(width)] = 0
-    i,j = divmod(int(scores.argmax()),width)
+    if pricing == "definitions" or price == 1 or width == d:
+        i,j = divmod(int(scores.argmax()),width)
+    else:
+        # Within each type of pair, the largest count is optimal whenever
+        # the saving can be nonnegative. Compare the three type winners.
+        candidates = []
+        for derived,(a,b,c,e) in enumerate(((0,d,0,d),(0,d,d,width),(d,width,d,width))):
+            block = scores[a:b,c:e]
+            u,v = divmod(int(block.argmax()),e-c)
+            i,j = a+u,c+v
+            n = int(scores[i,j])//2
+            if n>=2:
+                candidates.append((_saving(n,derived,price,pricing),n,-i,-j))
+        if not candidates:
+            return 0,0,1,0
+        _,_,x,y = max(candidates)
+        i,j = -x,-y
     return i,j,1 if signed[i,j]>=0 else -1,int(scores[i,j])//2
 
 
-def _rewrite(state, price, nested, limit):
-    pairs, U = _prune(state, price)
+def _rewrite(state, price, nested, limit, pricing):
+    pairs, U = _prune(state, price, pricing)
     d = state.n_inputs
     while len(pairs)<limit:
-        i,j,sign,count = _best_pair(U,len(U) if nested else d)
-        if count<2 or count<2*price:
+        i,j,sign,count = _best_pair(U,len(U) if nested else d,d,price,pricing)
+        derived = int(i>=d)+int(j>=d)
+        if count<2 or _saving(count,derived,price,pricing)<0:
             break
         hit = (U[i]!=0) & (U[i]==sign*U[j])
         if hit.sum()!=count:
@@ -209,17 +235,23 @@ def _rewrite(state, price, nested, limit):
     return SumLayer(d,tuple(pairs),U,state.bias)
 
 
-def write_sums(net, *, prices=SHIFT, nested=True, max_definitions=144):
+def write_sums(net, *, prices=SHIFT, nested=True, max_definitions=144,
+               pricing="definitions", staged=False):
     """Mine, expand, remine. Return the best neutral byte count, then fewest adds.
 
-    A price multiplies the cost of a definition relative to calls. A new
-    two-word body used c times removes c signed words. At equality prefer
-    fewer additions. Rewrites operate on all output expressions simultaneously.
+    By default a price multiplies the cost of a two-word definition. With
+    pricing="calls" it instead multiplies each signed reference to a learned
+    primitive relative to each original input, including inside definitions.
+    At equality prefer fewer adds. Staging opens the cap in equal increments.
     """
     prices = tuple(float(p) for p in prices)
     if (not net.ternary or not prices or any(p<0 or not np.isfinite(p) for p in prices)
             or not isinstance(max_definitions,int) or not 0<=max_definitions<=4096):
         raise ValueError("expected a ternary network, finite prices and bounded search")
+    if pricing not in ("definitions","calls"):
+        raise ValueError("unknown pricing")
+    if pricing=="calls" and any(not 2**-16 <= p <= 2**16 for p in prices):
+        raise ValueError("call prices must be in [2^-16, 2^16]")
     selected, traces = [], []
     budget = 4000000
     for w,b in zip(net.weights,net.biases):
@@ -229,8 +261,11 @@ def write_sums(net, *, prices=SHIFT, nested=True, max_definitions=144):
             raise ValueError("layer exceeds pilot search bounds")
         state = SumLayer(d,(),w.copy(),b.copy())
         options = [state]
-        for price in prices:
-            state = _rewrite(state,price,nested,max_definitions)
+        for step,price in enumerate(prices,1):
+            cap = max_definitions
+            if staged:
+                cap = (step*cap+len(prices)-1)//len(prices)
+            state = _rewrite(state,price,nested,cap,pricing)
             if not np.array_equal(state.weights(),w):
                 raise ArithmeticError("weight drift after rewrite")
             options.append(state)
@@ -241,4 +276,7 @@ def write_sums(net, *, prices=SHIFT, nested=True, max_definitions=144):
     result = SumNetwork(tuple(selected),net.divisor)
     if len(result.code()) != 9+sum(t["steps"][t["pick"]]["bytes"] for t in traces):
         raise ArithmeticError("graph bill mismatch")
-    return result, dict(prices=prices, nested=nested, limit=max_definitions, layers=traces)
+    trace = dict(prices=prices, nested=nested, limit=max_definitions, layers=traces)
+    if staged or pricing != "definitions":
+        trace.update(pricing=pricing,staged=staged)
+    return result,trace

@@ -79,6 +79,45 @@ class NeuralTests(unittest.TestCase):
             with self.assertRaises(OverflowError):
                 graph.logits(np.full((1,11),2**62,dtype=np.int64))
 
+    def test_call_prices_against_exhaustive_scores(self):
+        from san.hasa.neural_graph import _best_pair
+        rng = np.random.default_rng(59132)
+        for price in (.5,1.,1.5,3.):
+            for _ in range(10):
+                U = rng.integers(-1,2,(8,13),dtype=np.int8)
+                U[:2,:5] = 1
+                options = []
+                for i,j in itertools.combinations(range(8),2):
+                    a,b = (price if k>=4 else 1. for k in (i,j))
+                    for sign in (1,-1):
+                        n = int(np.count_nonzero((U[i]!=0) & (U[i]==sign*U[j])))
+                        if n>=2:
+                            options.append((n*(a+b)-(a+b+n*price),n,-i,-j))
+                i,j,sign,n = _best_pair(U,8,4,price,"calls")
+                self.assertEqual(n,np.count_nonzero((U[i]!=0) & (U[i]==sign*U[j])))
+                if max(options)[0]>=0:
+                    self.assertEqual((n,-i,-j),max(options)[1:])
+
+    def test_staged_call_prices(self):
+        rng = np.random.default_rng(55)
+        W = rng.integers(-1,2,(16,22),dtype=np.int8)
+        net = DenseReLU((W,),(np.zeros(22,np.int32),))
+        X = rng.integers(-22,23,(123,16))
+        programs = []
+        for prices in [(1.,)*5,(1.,.5,1.5,.5,1.),(1.,1.5,.5,1.5,1.)]:
+            g,t = write_sums(net, prices=prices, pricing="calls", staged=True,
+                             max_definitions=21)
+            self.assertTrue(t["staged"])
+            for step,bill in enumerate(t["layers"][0]["steps"]):
+                self.assertLessEqual(bill["definitions"],(step*21+4)//5)
+            self.assertEqual(g.restore().weights[0].tobytes(),W.tobytes())
+            np.testing.assert_array_equal(read_sums(g.code()).logits(X),net.logits(X))
+            programs.append(g.code())
+        self.assertGreater(len(set(programs)),1)
+        for kw in [dict(pricing="missing"), dict(pricing="calls",prices=(0.,))]:
+            with self.assertRaises(ValueError):
+                write_sums(net,**kw)
+
     def test_cardinality_and_domains(self):
         w = np.zeros((1,3),np.int8)
         m = DenseReLU((w,),(np.ones(3,np.int32),))
