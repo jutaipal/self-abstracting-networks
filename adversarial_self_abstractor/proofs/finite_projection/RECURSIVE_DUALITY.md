@@ -36,3 +36,40 @@ Let X be a nonempty set of tasks, A a set of possible answers (which may name sh
 For b possible outcomes per question the same counting argument gives ⌈log_b K⌉ with arbitrary partitions. If a scale N indexes problems with K proportional to log N, depth is of order log log N. This extra logarithm needs an independent relationship between N and the number of necessary answers. It does not follow from composing two opposite maps.
 
 Related work on [restricted questions](https://yuvalfilmus.cs.technion.ac.il/Papers/frugal.pdf) studies the cost of identifying a hidden item. [Javdani et al. (2014)](https://proceedings.mlr.press/v33/javdani14.pdf) treat overlapping decision regions. Here we use exact worst-case path length under fixed acceptance constraints. No empirical training or performance claims are involved.
+
+## Two final answers can be arbitrarily slower than three
+
+[ThirdAnswer.lean](ThirdAnswer.lean) proves both optimal depths, including matching programs, for each finite n ≥ 1. [Verification](ThirdAnswer-verification.txt) uses no choice axiom. This is a counterexample to a uniform efficiency guarantee for limiting the **terminal repertoire**, even when the coverage minimum is two. All questions in both programs have two outcomes.
+
+There are n+2 flags. At most one is on. The only observation allowed at each step is reading an individual flag. All reads have unit cost. A plan may adapt, repeat questions and use any integer constants as terminal predictions. The absolute error may be at most one on every input.
+
+| Input | Target | Acceptable answers among A = −2, B = +2, C = 0 |
+|---|---:|---|
+| Left flag | −2 | A |
+| All flags off | −1 | A or C |
+| Any one of n spike flags | +1 | B or C |
+| Right flag | +2 | B |
+
+**Two answers cost exactly n+1 reads in the worst case.** The anchors at −2 and +2 force distinct answers. The quiet input cannot share the right answer. It must therefore use the left answer, which cannot cover any spike. On the quiet path every spike and the right flag must be read. Otherwise one of those inputs follows precisely that path and gets an invalid answer. Testing the right flag and all spikes attains the bound.
+
+**Three answers cost exactly two reads.** Ask left, then right if needed. If neither holds, emit 0. Both interior targets allow it. For the lower bound, the quiet path either shares its answer with the left anchor, already forcing n+1 reads, or must distinguish both anchors. This proves optimality even against an unlimited terminal library. Both constructions have worst-case error exactly one. The quiet-path argument also applies to deterministic programs with memory and shared continuations that are charged for every flag read. Lean formalizes the tree version.
+
+Forget all numbers and keep just the three answer names and the table of acceptable memberships. The same proof works. The crucial structure is overlapping validity. C covers a group of inputs that would be expensive to separate. C is dispensable for coverage, valuable for routing. It supplies a valid prediction rather than an abstention. The example addresses answers under a checker. It cannot establish a lower bound on the number of mathematical axiom systems.
+
+## What changes with precision?
+
+The following extension uses real-valued constant answers and the same target table. It is a direct interval argument on finitely many targets. Only the integer case at e=1 above was checked in Lean.
+
+| Maximum error e | Fewest answers to cover | Optimal depth with that many | Optimal depth with any number |
+|---|---:|---:|---:|
+| 0 ≤ e < 1/2 | 4 | n+2 | n+2 |
+| 1/2 ≤ e < 1 | 2 | n+1 | n+1 |
+| 1 ≤ e < 3/2 | 2 | n+1 | 2 |
+| 3/2 ≤ e < 2 | 2 | 1 | 1 |
+| 2 ≤ e | 1 | 0 | 0 |
+
+Two target values can share a constant iff their distance is at most 2e. Below 1/2 every distinct target must be separated, so the quiet path reads every flag. From 1/2 until 1, the pair ±1.5 works, and quiet must still be separated from every spike and right. From 1 until 3/2, the proof above holds verbatim. From 3/2 until 2, ask only right and use −0.5 for all other inputs. At 2, zero works everywhere.
+
+**Ablations and costs.** If given a unit-cost question asking whether the right flag or any spike is active, two answers suffice with one query. Computing that question by reading the original flags costs up to n+1. Charge feature acquisition explicitly. For n=1 the speedup vanishes. If a third answer adds fixed deployment cost H in units of one read and nothing else changes, it wins on the worst-case total for m independent invocations iff m(n−1) > H. This does not predict average latency on a skewed workload. At precision below one this particular shortcut cannot safely merge the central cases.
+
+For SAN, retain a candidate that adds no new covered rows if it cheaply resolves a region of ambiguity. Compare the full cost of routing, storing and executing the programs at each precision. A short depth in the index decoder says little about this cost.

@@ -1,0 +1,9 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+nohup lean -j1 -DwarningAsError=true ThirdAnswer.lean
+f91ace0a7e7dbee8d0c346171e88c22070ebba2781bc3b4504f3ee067c0d1b6a  ThirdAnswer.lean
+'ThirdAnswer.binary_lower' depends on axioms: [propext, Quot.sound]
+'ThirdAnswer.binary_attains' depends on axioms: [propext, Quot.sound]
+'ThirdAnswer.any_lower' depends on axioms: [propext, Quot.sound]
+'ThirdAnswer.three_attains' does not depend on any axioms
+'ThirdAnswer.exceeds_any_factor' depends on axioms: [propext, Quot.sound]
+Exit code 0
