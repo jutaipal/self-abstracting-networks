@@ -132,6 +132,9 @@ from .math_graph_projector import (
     project_graph_to_math,
     stern_brocot_snap,
 )
+from .polynomial_graph import compile_polynomial, decode_written, interpolate_grid
+from .polynomial_codec import expand_polynomial
+from .polynomial_worker import PolynomialGraphWorker
 from .mdl_node_codec import (
     BitAttributionCertificate,
     DualAutoseedNodeRegistry,
@@ -322,6 +325,11 @@ __all__ = [
     "TopologyDirectedFeatures",
     "TwoPartMDLReport",
     "UniversalMathGraphProjector",
+    "PolynomialGraphWorker",
+    "compile_polynomial",
+    "decode_written",
+    "expand_polynomial",
+    "interpolate_grid",
     "EmpiricalProjectionResult",
     "analyze_two_part_graph_mdl",
     "build_cross_modal_pillar",

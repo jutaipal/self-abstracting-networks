@@ -9,14 +9,16 @@ from dataclasses import dataclass
 from fractions import Fraction
 from functools import reduce
 from itertools import islice, permutations, product
-from math import gcd, lcm
-from numbers import Rational
+from math import fsum, gcd, isfinite, lcm
+from numbers import Rational, Real
+from random import Random
 from typing import Mapping
 
 from .math_graph_projector import FiniteMathGraph, FiniteRational, GraphOpNode
 from .polynomial_codec import (
-    _graph, _nat, decode_program, encode_program, expand_polynomial,
+    _graph, _nat, decode_program, encode_program, expand_polynomial, program_parts,
 )
+from .polynomial_library import decode_library, library_options, lower
 
 Polynomial = dict[tuple[int, ...], Fraction]
 
@@ -70,6 +72,11 @@ class Candidate:
     residual_terms: int = 0
     order: tuple[int, ...] = ()
     normalize: bool = False
+    graph_bits: int = 0
+    math_bits: int = 0
+    definition_bits: int = 0
+    calls: int = 0
+    score: float = 0.0
 
 
 @dataclass
@@ -81,6 +88,18 @@ class Compilation:
     codes_by_method: dict[str, str]
     ranks: dict[tuple[int, ...], int]
     candidates: int
+    language: str
+    probabilities: dict[str, float]
+    expected_graph_bits: float
+    expected_math_bits: float
+
+
+def decode_written(code, language):
+    if language == "native":
+        return decode_program(code)
+    if language in ("core", "learn"):
+        return decode_library(code)
+    raise ValueError("language must be native, core or learn")
 
 
 _ZERO = ("const", Fraction(0))
@@ -209,13 +228,29 @@ def _norm(poly):
 
 
 def compile_polynomial(coefficients: Mapping | FiniteMathGraph, n_inputs=None, *,
-                       tolerance=0, search_splits=True, max_orders=24) -> Compilation:
+                       tolerance=0, search_splits=True, max_orders=24,
+                       graph_weight=1.0, math_weight=1.0, temperature=0.0,
+                       sample_seed=None, max_bits=None, language="native") -> Compilation:
     """Compile exponent tuples -> rationals, or recompile a SAN operator DAG.
 
     Compare program bits. For nonzero tolerance, the guarantee is in exact
     arithmetic on [-1,1]^d only. The zero polynomial needs an explicit arity
     if the coefficient mapping is empty. Exhaustive cuts, bounded Horner orders.
+    Weights price wiring and mathematical operators/literals during search.
+    max_bits always constrains the actual program. Positive temperature gives
+    a distribution on unique programs. A seed opts into sampling one of them.
     """
+    if language not in ("native", "core", "learn"):
+        raise ValueError("language must be native, core or learn")
+    for w in (graph_weight, math_weight, temperature):
+        if isinstance(w, bool) or not isinstance(w, Real) or not isfinite(w) or w < 0:
+            raise ValueError("weights and temperature must be finite and nonnegative")
+    if graph_weight == math_weight == 0:
+        raise ValueError("need a positive weight")
+    if sample_seed is not None and not temperature:
+        raise ValueError("sampling requires positive temperature")
+    if max_bits is not None:
+        max_bits = _nat(max_bits)
     source = coefficients if isinstance(coefficients, FiniteMathGraph) else None
     if source is not None:
         if n_inputs is not None and n_inputs != source.n_inputs:
@@ -240,22 +275,35 @@ def compile_polynomial(coefficients: Mapping | FiniteMathGraph, n_inputs=None, *
 
     best, codes = {}, {}
     ranks = {}
-    winner = code = None
+    options = {}
     count = 0
 
     def cost(x):
-        return (x.bits, x.bound, x.nodes)
+        return (x.score, x.bits, x.bound, x.nodes)
 
     def consider(method, graph, bound=Fraction(0), **metadata):
-        nonlocal winner, code, count
-        bits = encode_program(graph)
-        item = Candidate(method, len(bits), len(graph.nodes), bound, **metadata)
-        count += 1
-        if method not in best or cost(item) < cost(best[method]):
-            best[method] = item
-            codes[method] = bits
-        if winner is None or cost(item) < cost(winner):
-            winner, code = item, bits
+        nonlocal count
+        if language == "native":
+            programs = [(*program_parts(graph), 0, 0)]
+        else:
+            graph = lower(graph)
+            programs = library_options(graph)
+            if language == "core":
+                programs = islice(programs, 1)
+        for bits, g, m, definition, calls in programs:
+            count += 1
+            if max_bits is not None and len(bits) > max_bits:
+                continue
+            score = float(graph_weight)*g + float(math_weight)*m
+            if not isfinite(score):
+                raise ValueError("weighted cost overflow")
+            item = Candidate(method, len(bits), len(graph.nodes), bound, **metadata,
+                             graph_bits=g, math_bits=m, definition_bits=definition,
+                             calls=calls, score=score)
+            if method not in best or cost(item) < cost(best[method]):
+                best[method] = item
+                codes[method] = bits
+            options.setdefault(bits, item)
 
     if source is not None:
         consider("input", source)
@@ -298,11 +346,26 @@ def compile_polynomial(coefficients: Mapping | FiniteMathGraph, n_inputs=None, *
 
     # Certify the program the receiver actually reconstructs, independently
     # of the generator's expression, estimated costs or rank.
-    graph = decode_program(code)
+    if not options:
+        raise ValueError("no generated program within the actual bit budget")
+    code = min(options, key=lambda c: cost(options[c]))
+    probabilities = {code: 1.0}
+    if temperature:
+        offset = options[code].score
+        mass = {c: 2.0**((offset-v.score)/temperature) for c, v in options.items()}
+        z = fsum(mass.values())
+        probabilities = {c: v/z for c, v in mass.items()}
+        if sample_seed is not None:
+            code = Random(_nat(sample_seed)).choices(list(mass), weights=list(mass.values()))[0]
+    winner = options[code]
+    graph = decode_written(code, language)
     actual = expand_polynomial(graph)
     error = sum((abs(poly.get(m, 0) - actual.get(m, 0))
                  for m in set(poly) | set(actual)), Fraction(0))
     if error != winner.bound or error > eps:
         raise ArithmeticError("decoded program failed the coefficient certificate")
     graph.target_er = float(eps)
-    return Compilation(graph, code, winner, best, codes, ranks, count)
+    return Compilation(graph, code, winner, best, codes, ranks, count,
+                       language, probabilities,
+                       fsum(p*options[c].graph_bits for c, p in probabilities.items()),
+                       fsum(p*options[c].math_bits for c, p in probabilities.items()))

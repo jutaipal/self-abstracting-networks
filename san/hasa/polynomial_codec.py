@@ -13,6 +13,7 @@ from .math_graph_projector import FiniteMathGraph, FiniteRational, GraphOpNode
 
 _ARITY = {"var": 0, "const": 0, "scale": 1, "square": 1, "add": 2, "mul": 2}
 _OPS = tuple(_ARITY)
+_CALL_OPS = _OPS + ("call",)
 
 
 def _nat(n):
@@ -44,16 +45,19 @@ def _ratio(node):
     return Fraction(int(c.p), int(c.q))
 
 
-def encode_program(graph: FiniteMathGraph) -> str:
-    """Encode sequential topological IDs, including an explicit output ID."""
+def program_parts(graph: FiniteMathGraph, *, allow_calls=False) -> tuple[str, int, int]:
+    """Return the actual code and its wiring and operator/literal bit counts."""
     if graph.kind != "operator_dag" or graph.smooth_residual_leaf is not None:
         raise ValueError("expected a polynomial operator DAG")
     d, n = _nat(graph.n_inputs), len(graph.nodes)
+    ops = _CALL_OPS if allow_calls else _OPS
     bits = [_gamma(d), _gamma(n)]
+    math_bits = 3*n  # the opcode of each arithmetic or terminal node
     for i, node in enumerate(graph.nodes):
-        if _nat(node.node_id) != i or _ARITY.get(node.op) != len(node.inputs):
+        if (_nat(node.node_id) != i or node.op not in ops
+                or _ARITY.get(node.op, 1) != len(node.inputs)):
             raise ValueError("unsupported operator, arity or node numbering")
-        bits.append(_fixed(_OPS.index(node.op), 8))
+        bits.append(_fixed(ops.index(node.op), 8))
         bits.extend(_fixed(j, i) for j in node.inputs)
         if node.op == "var":
             bits.append(_fixed(node.var_idx, d))
@@ -61,8 +65,15 @@ def encode_program(graph: FiniteMathGraph) -> str:
             q = _ratio(node)
             bits.extend((str(int(q < 0)), _gamma(abs(q.numerator) + 1),
                          _gamma(q.denominator)))
+            math_bits += 1 + len(bits[-2]) + len(bits[-1])
     bits.append(_fixed(graph.root_id, n))
-    return "".join(bits)
+    code = "".join(bits)
+    return code, len(code) - math_bits, math_bits
+
+
+def encode_program(graph: FiniteMathGraph) -> str:
+    """Encode sequential topological IDs, including an explicit output ID."""
+    return program_parts(graph)[0]
 
 
 def _graph(d, nodes, root, length):
@@ -75,11 +86,11 @@ def _graph(d, nodes, root, length):
     )
 
 
-def decode_program(bits: str) -> FiniteMathGraph:
-    """Read exactly one canonical program, rejecting invalid or trailing bits."""
+def _read_program(bits: str, *, allow_calls=False):
     if not isinstance(bits, str) or set(bits) - {"0", "1"}:
         raise ValueError("expected a bit string")
     pos = 0
+    ops = _CALL_OPS if allow_calls else _OPS
 
     def read(k):
         nonlocal pos
@@ -107,8 +118,8 @@ def decode_program(bits: str) -> FiniteMathGraph:
         raise ValueError("impossible node count")
     nodes = []
     for i in range(n):
-        op = _OPS[index(len(_OPS))]
-        inputs = tuple(index(i) for _ in range(_ARITY[op]))
+        op = ops[index(len(ops))]
+        inputs = tuple(index(i) for _ in range(_ARITY.get(op, 1)))
         var = index(d) if op == "var" else None
         coeff = None
         if op in ("const", "scale"):
@@ -118,9 +129,15 @@ def decode_program(bits: str) -> FiniteMathGraph:
             coeff = FiniteRational(-p if negative else p, q)
         nodes.append(GraphOpNode(i, op, inputs, coeff=coeff, var_idx=var))
     root = index(n)
-    if pos != len(bits):
+    return _graph(d, nodes, root, pos), bits[pos:]
+
+
+def decode_program(bits: str) -> FiniteMathGraph:
+    """Read exactly one canonical program, rejecting invalid or trailing bits."""
+    graph, suffix = _read_program(bits)
+    if suffix:
         raise ValueError("trailing bits")
-    return _graph(d, nodes, root, len(bits))
+    return graph
 
 
 def expand_polynomial(graph: FiniteMathGraph, *, max_terms=4096, max_degree=256):

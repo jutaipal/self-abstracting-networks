@@ -134,3 +134,16 @@
 - **Location:** `san/session/engine.py` (`_screen_active_compositions` denominator eligibility & floor)
 - **Observed Symptom:** On `chess_a_krk_depth` seed `137`, `pair_prod_0_1` happened to stay positive on the training White-King files `a..d`, so `compose_ratio_pos(neg_part_prod_5_1, pair_prod_0_1)` passed train/val screening (`ID RMSE = 1.3832`) and then hit a pole (`OOD RMSE = 175.26`) when unseen OOD White-King files crossed `0`.
 - **Root Cause & Fix:** Added `_is_safe_pos_denom` restricting `ratio_pos`/`inv_pos`/`inv_sum_sq` denominators to structurally non-negative or positive continuous features strictly bounded away from zero (`min > 0.1 * std`), with a pole-safe `0.5 * min_train` floor.
+
+## PG-01 · Unary graph reuse must preserve port identity
+
+- **Date** 2027-01-01
+- **Branch and commit** `math-graph-rank-splits`, draft after `0847a9e0`.
+- **Severity** High if admitted. The independent coefficient check blocked the candidate.
+- **Status** Corrected in the first committed library implementation.
+- **Location** `san/hasa/polynomial_library.py:38`, `_Builder.copy`.
+- **Minimal reproducer** Compile the sparse case at seed 70101 with `language="learn"`. A smaller substitution test is the sum of x², xy and y².
+- **Observed symptom and impact** The draft matched xy as a square. The degree-five coefficients 3 and 3 became 6 and 0. Compilation raised `ArithmeticError("decoded program failed the coefficient certificate")`. No invalid output was accepted.
+- **Root cause** Candidate collection required one distinct variable. Substitution checked only anonymous operator trees, which lose the distinction between two copies of x and two different variables.
+- **Temporary workaround** Use `language="core"` to disable definitions. Keep the exact decoded-program check enabled.
+- **Required regression test** `WeightedGraphTests.test_unary_must_not_match_distinct_ports` checks the failing input and all mined options for the smaller example. Every substitution now also checks the number of distinct ports.

@@ -44,6 +44,7 @@ from .red_plenty import (
     fit_kantorovich_continuous_mixer,
 )
 from .router import StrategicMetaAuditor
+from .polynomial_worker import PolynomialGraphWorker
 from .types import (
     CandidateEvaluation,
     DiagnosticState,
@@ -883,7 +884,7 @@ class HASAOrchestrator:
         groups_screen: Optional[np.ndarray] = None,
         groups_confirm: Optional[np.ndarray] = None,
         familiarity_mask_confirm: Optional[np.ndarray] = None,
-        asa_worker: Optional[SymbolicASAWorker] = None,
+        asa_worker: Optional[SymbolicASAWorker | PolynomialGraphWorker] = None,
         parallel_eki_worker: Optional[ParallelEKIScoutWorker] = None,
         symmetry_worker: Optional[SymmetryReformulatorWorker] = None,
         visionary_worker: Optional[VisionaryRedTeamWorker] = None,
