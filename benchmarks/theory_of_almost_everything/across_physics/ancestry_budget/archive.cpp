@@ -84,7 +84,12 @@ int process(B *s, int n, const B *p, int m, int mode, B *packet, int cap, int *s
     while(width<24 && (1<<width)<m*2) ++width;
     std::vector<int> tab((ref||self)?1<<width:0,-1);
     auto bucket=[&](U key){return (key*2654435761u)>>(32-width);};
-    if(ref) {
+#ifdef KNOWN_COLUMNS
+    constexpr bool aligned=true;
+#else
+    constexpr bool aligned=false;
+#endif
+    if(ref && !aligned) {
         U r=0;
         for(int j=0;j<m-1;j++) {
             r=((r<<2)|p[j])&mask;
@@ -96,7 +101,7 @@ int process(B *s, int n, const B *p, int m, int mode, B *packet, int cap, int *s
     for(int i=0;i<n;i++){
         int pred=0, ctx=(mode==2)?int(r&15):0;
         if(ref||self) {
-            if(i>=k) {
+            if(i>=k && (!aligned || self)) {
                 int pos=tab[bucket(r)];
                 if(pos>=k && pos!=j && !std::memcmp(p+pos-k,s+i-k,k) &&
                     (j<k || j>=m || std::memcmp(p+j-k,s+i-k,k))) {

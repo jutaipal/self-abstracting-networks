@@ -114,6 +114,7 @@ def run():
             arc=hashlib.sha256()
             target=hashlib.sha256()
             size=0
+            streamed=bytearray()
             for r in rs:
                 m=r['hasa']
                 f.seek(r['offset']+sum(v or 0 for v in r['sizes'][:m]))
@@ -122,10 +123,13 @@ def run():
                 s=decode(pkt,prior)
                 assert hashlib.sha256(s).hexdigest()==r['digest']
                 prior.append(s)
+                streamed.extend(pkt)
                 arc.update(pkt)
                 size+=len(pkt)
                 target.update(struct.pack('<I',len(s))+s)
             assert size==stats['hasa_bytes']
+            if name in CORE and kind=='observed':
+                Path(name+'.arc').write_bytes(streamed)
             hashes.append(dict(panel=name,condition=kind,bytes=size,
                 arc_sha256=arc.hexdigest(),target_sha256=target.hexdigest()))
     write(OUT/'checks.tsv',hashes)
