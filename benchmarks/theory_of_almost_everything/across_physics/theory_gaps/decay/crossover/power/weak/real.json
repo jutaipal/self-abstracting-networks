@@ -1,0 +1,1462 @@
+{
+ "FRME": {
+  "concurrent": {
+   "primary": "unresolved",
+   "require_peel": "unresolved",
+   "native": "detector",
+   "prior": "unresolved",
+   "contrasts": {
+    "source": {
+     "identified": true,
+     "slopes": [
+      0.019278337607315805,
+      0.11160953509441028
+     ],
+     "raw_delta": -0.0014754314543964642,
+     "differences": [
+      -0.08461332346231658,
+      -0.13842268455545506,
+      -0.06775930722270108
+     ],
+     "rho": [
+      0.7916940930247481,
+      0.8771158354198283
+     ],
+     "t": -6.487645546329384,
+     "df": 19666.74642197737,
+     "p": 8.926534924056266e-11,
+     "serial_p": 0.0,
+     "stable": true,
+     "keep": true,
+     "eligible": false,
+     "shared": 0
+    },
+    "detector": {
+     "identified": true,
+     "slopes": [
+      0.019278337607315805,
+      0.03191335172112776
+     ],
+     "raw_delta": -0.0643445357385301,
+     "differences": [
+      -0.015931489987067542,
+      0.03217596888521985,
+      -0.038358844835378034
+     ],
+     "rho": [
+      0.7916940930247481,
+      0.8243539686791765
+     ],
+     "t": -0.945870866078021,
+     "df": 16329.29810339528,
+     "p": 0.34422845058040347,
+     "serial_p": 0.0,
+     "stable": false,
+     "keep": false,
+     "eligible": false,
+     "shared": 0
+    }
+   },
+   "gains": {
+    "detector": -0.0001144047341095078,
+    "unresolved": 0.0
+   },
+   "topology": {
+    "source": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0,
+        1
+       ],
+       "n_dims": 2,
+       "seed_p_value": 0.0,
+       "beta_0": 6,
+       "beta_1": 0,
+       "topological_form": "splintered_shards"
+      }
+     ],
+     "dormant": [],
+     "reopened": [
+      0,
+      1
+     ]
+    },
+    "detector": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0
+       ],
+       "n_dims": 1,
+       "seed_p_value": 0.0,
+       "beta_0": 1,
+       "beta_1": 0,
+       "topological_form": "1d_non_gaussian"
+      }
+     ],
+     "dormant": [
+      1
+     ],
+     "reopened": [
+      0,
+      1
+     ]
+    }
+   },
+   "recovery": {
+    "source": {
+     "product": false,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 1,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 0,
+      "recovered": []
+     }
+    },
+    "detector": {
+     "product": true,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 4,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 3,
+      "recovered": [
+       {
+        "kind": "dormant_pair_prod",
+        "indices": [
+         0,
+         1
+        ],
+        "screen_corr": 0.0596,
+        "confirm_corr": 0.0868,
+        "confirm_pvalue": 0.0,
+        "bonferroni_threshold": 0.0125,
+        "accepted_on_confirm": true
+       },
+       {
+        "kind": "dormant_abs_diff",
+        "indices": [
+         0,
+         1
+        ],
+        "screen_corr": -0.0481,
+        "confirm_corr": -0.0957,
+        "confirm_pvalue": 0.0,
+        "bonferroni_threshold": 0.0125,
+        "accepted_on_confirm": true
+       },
+       {
+        "kind": "dormant_linear",
+        "indices": [
+         1
+        ],
+        "screen_corr": -0.0,
+        "confirm_corr": -0.0403,
+        "confirm_pvalue": 0.007554,
+        "bonferroni_threshold": 0.0125,
+        "accepted_on_confirm": true
+       }
+      ]
+     }
+    }
+   },
+   "rows": [
+    18083,
+    6743,
+    6742,
+    13526
+   ],
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.2710655848029527,
+    "instrument": 0.26739032463853,
+    "persistence": 0.26866915244372186
+   }
+  },
+  "leading": {
+   "primary": "unresolved",
+   "require_peel": "unresolved",
+   "native": "detector",
+   "prior": "unresolved",
+   "contrasts": {
+    "source": {
+     "identified": true,
+     "slopes": [
+      0.02851959296625348,
+      0.030947834753515303
+     ],
+     "raw_delta": 0.007602556849011292,
+     "differences": [
+      -0.0015062313787928584,
+      0.08633947647936363,
+      -0.10454101406269409
+     ],
+     "rho": [
+      0.7931766528923317,
+      0.8763325600298846
+     ],
+     "t": -0.17410775977631177,
+     "df": 20042.308319663192,
+     "p": 0.861782533392539,
+     "serial_p": 0.0,
+     "stable": false,
+     "keep": false,
+     "eligible": false,
+     "shared": 0
+    },
+    "detector": {
+     "identified": true,
+     "slopes": [
+      0.02851959296625348,
+      0.00698406331135793
+     ],
+     "raw_delta": -0.054833310588476736,
+     "differences": [
+      0.027356804515138472,
+      0.04930956002746766,
+      -0.03738310413365571
+     ],
+     "rho": [
+      0.7931766528923317,
+      0.8266202958252871
+     ],
+     "t": 1.611471026424835,
+     "df": 16330.083078756472,
+     "p": 0.10709642301809802,
+     "serial_p": 0.0,
+     "stable": false,
+     "keep": false,
+     "eligible": false,
+     "shared": 0
+    }
+   },
+   "gains": {
+    "detector": -0.0002687939727978872,
+    "unresolved": 0.0
+   },
+   "topology": {
+    "source": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0,
+        1
+       ],
+       "n_dims": 2,
+       "seed_p_value": 0.0,
+       "beta_0": 6,
+       "beta_1": 0,
+       "topological_form": "splintered_shards"
+      }
+     ],
+     "dormant": [],
+     "reopened": [
+      0,
+      1
+     ]
+    },
+    "detector": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0
+       ],
+       "n_dims": 1,
+       "seed_p_value": 0.0,
+       "beta_0": 1,
+       "beta_1": 0,
+       "topological_form": "1d_non_gaussian"
+      }
+     ],
+     "dormant": [
+      1
+     ],
+     "reopened": [
+      0,
+      1
+     ]
+    }
+   },
+   "recovery": {
+    "source": {
+     "product": false,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 2,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 0,
+      "recovered": []
+     }
+    },
+    "detector": {
+     "product": true,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 4,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 2,
+      "recovered": [
+       {
+        "kind": "dormant_pair_prod",
+        "indices": [
+         0,
+         1
+        ],
+        "screen_corr": 0.0501,
+        "confirm_corr": 0.0773,
+        "confirm_pvalue": 0.0,
+        "bonferroni_threshold": 0.0125,
+        "accepted_on_confirm": true
+       },
+       {
+        "kind": "dormant_abs_diff",
+        "indices": [
+         0,
+         1
+        ],
+        "screen_corr": -0.0396,
+        "confirm_corr": -0.0762,
+        "confirm_pvalue": 0.0,
+        "bonferroni_threshold": 0.0125,
+        "accepted_on_confirm": true
+       }
+      ]
+     }
+    }
+   },
+   "rows": [
+    18083,
+    6743,
+    6742,
+    13526
+   ],
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.2701722156351103,
+    "instrument": 0.26759015340686393,
+    "persistence": 0.26866915244372186
+   }
+  },
+  "corrected": {
+   "primary": "unresolved",
+   "require_peel": "unresolved",
+   "native": "detector",
+   "prior": "unresolved",
+   "contrasts": {
+    "source": {
+     "identified": true,
+     "slopes": [
+      0.019278337607315805,
+      0.11160953509441028
+     ],
+     "raw_delta": -0.0014754314543964642,
+     "differences": [
+      -0.08461332346231658,
+      -0.13842268455545506,
+      -0.06775930722270108
+     ],
+     "rho": [
+      0.7916940930247481,
+      0.8771158354198283
+     ],
+     "t": -6.487645546329384,
+     "df": 19666.74642197737,
+     "p": 8.926534924056266e-11,
+     "serial_p": 0.0,
+     "stable": true,
+     "keep": true,
+     "eligible": false,
+     "shared": 0
+    },
+    "detector": {
+     "identified": true,
+     "slopes": [
+      0.019278337607315805,
+      0.03191335172112776
+     ],
+     "raw_delta": -0.0643445357385301,
+     "differences": [
+      -0.015931489987067542,
+      0.03217596888521985,
+      -0.038358844835378034
+     ],
+     "rho": [
+      0.7916940930247481,
+      0.8243539686791765
+     ],
+     "t": -0.945870866078021,
+     "df": 16329.29810339528,
+     "p": 0.34422845058040347,
+     "serial_p": 0.0,
+     "stable": false,
+     "keep": false,
+     "eligible": false,
+     "shared": 0
+    }
+   },
+   "gains": {
+    "detector": -0.0001144047341095078,
+    "unresolved": 0.0
+   },
+   "topology": {
+    "source": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0,
+        1
+       ],
+       "n_dims": 2,
+       "seed_p_value": 0.0,
+       "beta_0": 6,
+       "beta_1": 0,
+       "topological_form": "splintered_shards"
+      }
+     ],
+     "dormant": [],
+     "reopened": [
+      0,
+      1
+     ]
+    },
+    "detector": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0
+       ],
+       "n_dims": 1,
+       "seed_p_value": 0.0,
+       "beta_0": 1,
+       "beta_1": 0,
+       "topological_form": "1d_non_gaussian"
+      }
+     ],
+     "dormant": [
+      1
+     ],
+     "reopened": [
+      0,
+      1
+     ]
+    }
+   },
+   "recovery": {
+    "source": {
+     "product": false,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 1,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 0,
+      "recovered": []
+     }
+    },
+    "detector": {
+     "product": true,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 4,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 3,
+      "recovered": [
+       {
+        "kind": "dormant_pair_prod",
+        "indices": [
+         0,
+         1
+        ],
+        "screen_corr": 0.0596,
+        "confirm_corr": 0.0868,
+        "confirm_pvalue": 0.0,
+        "bonferroni_threshold": 0.0125,
+        "accepted_on_confirm": true
+       },
+       {
+        "kind": "dormant_abs_diff",
+        "indices": [
+         0,
+         1
+        ],
+        "screen_corr": -0.0481,
+        "confirm_corr": -0.0957,
+        "confirm_pvalue": 0.0,
+        "bonferroni_threshold": 0.0125,
+        "accepted_on_confirm": true
+       },
+       {
+        "kind": "dormant_linear",
+        "indices": [
+         1
+        ],
+        "screen_corr": -0.0,
+        "confirm_corr": -0.0403,
+        "confirm_pvalue": 0.007554,
+        "bonferroni_threshold": 0.0125,
+        "accepted_on_confirm": true
+       }
+      ]
+     }
+    }
+   },
+   "rows": [
+    18083,
+    6743,
+    6742,
+    13526
+   ],
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.2710655848029527,
+    "instrument": 0.26739032463853,
+    "persistence": 0.26866915244372186
+   }
+  }
+ },
+ "GALL2": {
+  "concurrent": {
+   "primary": "unresolved",
+   "require_peel": "unresolved",
+   "native": "source",
+   "prior": "unresolved",
+   "contrasts": {
+    "source": {
+     "identified": true,
+     "slopes": [
+      -0.06299619273540812,
+      -0.05572037176175212
+     ],
+     "raw_delta": -0.27158125257780996,
+     "differences": [
+      0.02207586515815927,
+      -0.10405785189822474,
+      -0.19661953818707867
+     ],
+     "rho": [
+      0.799294181995466,
+      0.803661017873284
+     ],
+     "t": -0.13896176745892336,
+     "df": 607.3043362422571,
+     "p": 0.8895264281708671,
+     "serial_p": 8.675811290607797e-229,
+     "stable": false,
+     "keep": false,
+     "eligible": false,
+     "shared": 0
+    },
+    "detector": {
+     "identified": true,
+     "slopes": [
+      -0.06299619273540812,
+      -0.0847753045647878
+     ],
+     "raw_delta": 0.02841780532890853,
+     "differences": [
+      0.045089182678641586,
+      -0.004874010957356623,
+      -0.02342569070709975
+     ],
+     "rho": [
+      0.799294181995466,
+      0.7620883224629451
+     ],
+     "t": 1.030617904403042,
+     "df": 4354.542977669292,
+     "p": 0.30277727486707756,
+     "serial_p": 0.0,
+     "stable": false,
+     "keep": false,
+     "eligible": false,
+     "shared": 0
+    }
+   },
+   "gains": {
+    "source": 0.053056110148729796,
+    "unresolved": 0.0
+   },
+   "topology": {
+    "source": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0,
+        1
+       ],
+       "n_dims": 2,
+       "seed_p_value": 7.99166715106755e-06,
+       "beta_0": 7,
+       "beta_1": 0,
+       "topological_form": "splintered_shards"
+      }
+     ],
+     "dormant": [],
+     "reopened": [
+      0,
+      1
+     ]
+    },
+    "detector": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0,
+        1
+       ],
+       "n_dims": 2,
+       "seed_p_value": 0.0,
+       "beta_0": 8,
+       "beta_1": 0,
+       "topological_form": "splintered_shards"
+      }
+     ],
+     "dormant": [],
+     "reopened": [
+      0,
+      1
+     ]
+    }
+   },
+   "recovery": {
+    "source": {
+     "product": true,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 3,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 1,
+      "recovered": [
+       {
+        "kind": "dormant_pair_prod",
+        "indices": [
+         0,
+         1
+        ],
+        "screen_corr": 0.359,
+        "confirm_corr": 0.3042,
+        "confirm_pvalue": 0.0,
+        "bonferroni_threshold": 0.016667,
+        "accepted_on_confirm": true
+       }
+      ]
+     }
+    },
+    "detector": {
+     "product": false,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 2,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 0,
+      "recovered": []
+     }
+    }
+   },
+   "rows": [
+    2816,
+    1038,
+    1036,
+    2093
+   ],
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.51486816221393,
+    "instrument": 0.5594177618621731,
+    "persistence": 0.543055479845176
+   }
+  },
+  "leading": {
+   "primary": "unresolved",
+   "require_peel": "unresolved",
+   "native": "source",
+   "prior": "unresolved",
+   "contrasts": {
+    "source": {
+     "identified": true,
+     "slopes": [
+      -0.18453598111220462,
+      -0.050224115035162956
+     ],
+     "raw_delta": -0.3659053367125908,
+     "differences": [
+      -0.15434787732979033,
+      -0.10940536093157746,
+      -0.230820395249329
+     ],
+     "rho": [
+      0.8074559598136455,
+      0.8019933708639145
+     ],
+     "t": -2.570660914662081,
+     "df": 600.5693864702959,
+     "p": 0.010390205079370784,
+     "serial_p": 1.5998810298351114e-203,
+     "stable": true,
+     "keep": false,
+     "eligible": false,
+     "shared": 0
+    },
+    "detector": {
+     "identified": true,
+     "slopes": [
+      -0.18453598111220462,
+      -0.1582032357044931
+     ],
+     "raw_delta": 0.029314047112826258,
+     "differences": [
+      -0.029201502999196605,
+      -0.018504636898953958,
+      -0.04356531674915638
+     ],
+     "rho": [
+      0.8074559598136455,
+      0.7367844661604055
+     ],
+     "t": -1.2751672306543311,
+     "df": 4348.131760716593,
+     "p": 0.20231818573092372,
+     "serial_p": 4.152438174217487e-304,
+     "stable": true,
+     "keep": false,
+     "eligible": false,
+     "shared": 0
+    }
+   },
+   "gains": {
+    "source": 0.04164328103875414,
+    "unresolved": 0.0
+   },
+   "topology": {
+    "source": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 1,
+       "dims": [
+        0,
+        1
+       ],
+       "n_dims": 2,
+       "seed_p_value": 7.91799876514124e-24,
+       "beta_0": 9,
+       "beta_1": 0,
+       "topological_form": "splintered_shards"
+      }
+     ],
+     "dormant": [],
+     "reopened": [
+      0,
+      1
+     ]
+    },
+    "detector": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0
+       ],
+       "n_dims": 1,
+       "seed_p_value": 0.0,
+       "beta_0": 1,
+       "beta_1": 0,
+       "topological_form": "1d_non_gaussian"
+      }
+     ],
+     "dormant": [
+      1
+     ],
+     "reopened": [
+      0,
+      1
+     ]
+    }
+   },
+   "recovery": {
+    "source": {
+     "product": true,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 3,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 1,
+      "recovered": [
+       {
+        "kind": "dormant_pair_prod",
+        "indices": [
+         0,
+         1
+        ],
+        "screen_corr": 0.4416,
+        "confirm_corr": 0.2965,
+        "confirm_pvalue": 0.0,
+        "bonferroni_threshold": 0.016667,
+        "accepted_on_confirm": true
+       }
+      ]
+     }
+    },
+    "detector": {
+     "product": false,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 3,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 0,
+      "recovered": []
+     }
+    }
+   },
+   "rows": [
+    2816,
+    1038,
+    1036,
+    2093
+   ],
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.5025684542476656,
+    "instrument": 0.5654095569745371,
+    "persistence": 0.543055479845176
+   }
+  },
+  "corrected": {
+   "primary": "unresolved",
+   "require_peel": "unresolved",
+   "native": "source",
+   "prior": "unresolved",
+   "contrasts": {
+    "source": {
+     "identified": true,
+     "slopes": [
+      -0.058640446916095906,
+      -0.05221448913292787
+     ],
+     "raw_delta": -0.26987038096294846,
+     "differences": [
+      0.023210942242512043,
+      -0.10428239209566885,
+      -0.1965367579776841
+     ],
+     "rho": [
+      0.7992834702901581,
+      0.8037752127686212
+     ],
+     "t": -0.12267538700607432,
+     "df": 607.1952434936056,
+     "p": 0.9024047467038736,
+     "serial_p": 7.45852751907692e-229,
+     "stable": false,
+     "keep": false,
+     "eligible": false,
+     "shared": 0
+    },
+    "detector": {
+     "identified": true,
+     "slopes": [
+      -0.058640446916095906,
+      -0.08043570310041084
+     ],
+     "raw_delta": 0.028615156166122868,
+     "differences": [
+      0.045266395142592696,
+      -0.007210671328625434,
+      -0.02170058177693934
+     ],
+     "rho": [
+      0.7992834702901581,
+      0.7619006044778653
+     ],
+     "t": 1.03135286542058,
+     "df": 4354.511398633565,
+     "p": 0.3024326539984964,
+     "serial_p": 0.0,
+     "stable": false,
+     "keep": false,
+     "eligible": false,
+     "shared": 0
+    }
+   },
+   "gains": {
+    "source": 0.054588286682044185,
+    "unresolved": 0.0
+   },
+   "topology": {
+    "source": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0,
+        1
+       ],
+       "n_dims": 2,
+       "seed_p_value": 7.99166715106755e-06,
+       "beta_0": 7,
+       "beta_1": 0,
+       "topological_form": "splintered_shards"
+      }
+     ],
+     "dormant": [],
+     "reopened": [
+      0,
+      1
+     ]
+    },
+    "detector": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0,
+        1
+       ],
+       "n_dims": 2,
+       "seed_p_value": 0.0,
+       "beta_0": 8,
+       "beta_1": 0,
+       "topological_form": "splintered_shards"
+      }
+     ],
+     "dormant": [],
+     "reopened": [
+      0,
+      1
+     ]
+    }
+   },
+   "recovery": {
+    "source": {
+     "product": true,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 3,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 1,
+      "recovered": [
+       {
+        "kind": "dormant_pair_prod",
+        "indices": [
+         0,
+         1
+        ],
+        "screen_corr": 0.3591,
+        "confirm_corr": 0.3042,
+        "confirm_pvalue": 0.0,
+        "bonferroni_threshold": 0.016667,
+        "accepted_on_confirm": true
+       }
+      ]
+     }
+    },
+    "detector": {
+     "product": false,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 4,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 0,
+      "recovered": []
+     }
+    }
+   },
+   "rows": [
+    2816,
+    1038,
+    1036,
+    2093
+   ],
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.515186435210867,
+    "instrument": 0.5598743220278548,
+    "persistence": 0.5427896261433145
+   }
+  }
+ },
+ "ISCA": {
+  "concurrent": {
+   "primary": "unresolved",
+   "require_peel": "unresolved",
+   "native": "unresolved",
+   "prior": "unresolved",
+   "contrasts": {
+    "source": {
+     "identified": true,
+     "slopes": [
+      -0.00739354884430197,
+      0.037162663719298175
+     ],
+     "raw_delta": -0.31203681661652827,
+     "differences": [
+      -0.0337244863718328,
+      -0.19980980581868,
+      0.11739239729514339
+     ],
+     "rho": [
+      0.8463201977613981,
+      0.8728496698225953
+     ],
+     "t": -0.918873260925462,
+     "df": 162.55856300393432,
+     "p": 0.3595232839424422,
+     "serial_p": 2.1454461249751165e-76,
+     "stable": false,
+     "keep": false,
+     "eligible": false,
+     "shared": 0
+    },
+    "detector": {
+     "identified": true,
+     "slopes": [
+      -0.00739354884430197,
+      0.36041386743244025
+     ],
+     "raw_delta": -0.3068234630013459,
+     "differences": [
+      -0.4030976935203306,
+      -0.545677869476912,
+      -0.1254022605031908
+     ],
+     "rho": [
+      0.8463201977613981,
+      0.6643894986246712
+     ],
+     "t": -6.208260336287829,
+     "df": 1580.2038758585122,
+     "p": 6.832368679060801e-10,
+     "serial_p": 9.327846918606268e-104,
+     "stable": true,
+     "keep": true,
+     "eligible": false,
+     "shared": 0
+    }
+   },
+   "gains": {
+    "unresolved": 0.0
+   },
+   "topology": {
+    "source": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0,
+        1
+       ],
+       "n_dims": 2,
+       "seed_p_value": 2.6425889786295043e-14,
+       "beta_0": 11,
+       "beta_1": 0,
+       "topological_form": "splintered_shards"
+      }
+     ],
+     "dormant": [],
+     "reopened": [
+      0,
+      1
+     ]
+    },
+    "detector": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0
+       ],
+       "n_dims": 1,
+       "seed_p_value": 0.0,
+       "beta_0": 1,
+       "beta_1": 0,
+       "topological_form": "1d_non_gaussian"
+      }
+     ],
+     "dormant": [
+      1
+     ],
+     "reopened": [
+      0,
+      1
+     ]
+    }
+   },
+   "recovery": {
+    "source": {
+     "product": false,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 4,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 0,
+      "recovered": []
+     }
+    },
+    "detector": {
+     "product": false,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 2,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 0,
+      "recovered": []
+     }
+    }
+   },
+   "rows": [
+    1504,
+    544,
+    543,
+    1109
+   ],
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.5883623040189154,
+    "instrument": 0.579425098428683,
+    "persistence": 0.5835302694588983
+   }
+  },
+  "leading": {
+   "primary": "unresolved",
+   "require_peel": "unresolved",
+   "native": "unresolved",
+   "prior": "unresolved",
+   "contrasts": {
+    "source": {
+     "identified": true,
+     "slopes": [
+      0.09215741551431578,
+      0.07670973571714072
+     ],
+     "raw_delta": -0.4033248803090005,
+     "differences": [
+      -0.03095577996316695,
+      -0.019262630174029058,
+      0.2179755738517504
+     ],
+     "rho": [
+      0.8515370226701924,
+      0.8627779075146609
+     ],
+     "t": 0.31824252122811175,
+     "df": 160.6506966076415,
+     "p": 0.7507143062818726,
+     "serial_p": 5.6001439766089174e-77,
+     "stable": false,
+     "keep": false,
+     "eligible": false,
+     "shared": 0
+    },
+    "detector": {
+     "identified": true,
+     "slopes": [
+      0.09215741551431578,
+      0.3068901367264964
+     ],
+     "raw_delta": -0.2525808336078429,
+     "differences": [
+      -0.25581387319129584,
+      -0.3206358778912973,
+      -0.024204527153533578
+     ],
+     "rho": [
+      0.8515370226701924,
+      0.6658083566116308
+     ],
+     "t": -3.607566023492326,
+     "df": 1567.6464414231525,
+     "p": 0.00031878261015762016,
+     "serial_p": 1.2378649612837323e-103,
+     "stable": true,
+     "keep": true,
+     "eligible": false,
+     "shared": 0
+    }
+   },
+   "gains": {
+    "unresolved": 0.0
+   },
+   "topology": {
+    "source": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0,
+        1
+       ],
+       "n_dims": 2,
+       "seed_p_value": 2.6425889786295043e-14,
+       "beta_0": 5,
+       "beta_1": 0,
+       "topological_form": "splintered_shards"
+      }
+     ],
+     "dormant": [],
+     "reopened": [
+      0,
+      1
+     ]
+    },
+    "detector": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0
+       ],
+       "n_dims": 1,
+       "seed_p_value": 0.0,
+       "beta_0": 1,
+       "beta_1": 0,
+       "topological_form": "1d_non_gaussian"
+      }
+     ],
+     "dormant": [
+      1
+     ],
+     "reopened": [
+      0,
+      1
+     ]
+    }
+   },
+   "recovery": {
+    "source": {
+     "product": false,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 2,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 0,
+      "recovered": []
+     }
+    },
+    "detector": {
+     "product": false,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 4,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 0,
+      "recovered": []
+     }
+    }
+   },
+   "rows": [
+    1504,
+    544,
+    543,
+    1109
+   ],
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.576941358571327,
+    "instrument": 0.5863616722155097,
+    "persistence": 0.5835302694588983
+   }
+  },
+  "corrected": {
+   "primary": "unresolved",
+   "require_peel": "unresolved",
+   "native": "unresolved",
+   "prior": "unresolved",
+   "contrasts": {
+    "source": {
+     "identified": true,
+     "slopes": [
+      -0.0016913264474257617,
+      0.04890234966219289
+     ],
+     "raw_delta": -0.3157358120889894,
+     "differences": [
+      -0.03863498307933341,
+      -0.20704433511061637,
+      0.10879627985461113
+     ],
+     "rho": [
+      0.8461914199536408,
+      0.8728846539988971
+     ],
+     "t": -1.045641147190778,
+     "df": 162.80932480693158,
+     "p": 0.29727670416852625,
+     "serial_p": 2.7068375516329322e-76,
+     "stable": false,
+     "keep": false,
+     "eligible": false,
+     "shared": 0
+    },
+    "detector": {
+     "identified": true,
+     "slopes": [
+      -0.0016913264474257617,
+      0.3646730648351883
+     ],
+     "raw_delta": -0.30145219906880605,
+     "differences": [
+      -0.397974618958212,
+      -0.5421365325959325,
+      -0.13471146857271096
+     ],
+     "rho": [
+      0.8461914199536408,
+      0.6656084241194259
+     ],
+     "t": -6.167207769760506,
+     "df": 1578.4592295340524,
+     "p": 8.811977094881303e-10,
+     "serial_p": 3.572523393060356e-104,
+     "stable": true,
+     "keep": true,
+     "eligible": false,
+     "shared": 0
+    }
+   },
+   "gains": {
+    "unresolved": 0.0
+   },
+   "topology": {
+    "source": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0,
+        1
+       ],
+       "n_dims": 2,
+       "seed_p_value": 2.6425889786295043e-14,
+       "beta_0": 11,
+       "beta_1": 0,
+       "topological_form": "splintered_shards"
+      }
+     ],
+     "dormant": [],
+     "reopened": [
+      0,
+      1
+     ]
+    },
+    "detector": {
+     "rows": 96,
+     "manifolds": [
+      {
+       "manifold_id": 1,
+       "seed_dim": 0,
+       "dims": [
+        0
+       ],
+       "n_dims": 1,
+       "seed_p_value": 0.0,
+       "beta_0": 1,
+       "beta_1": 0,
+       "topological_form": "1d_non_gaussian"
+      }
+     ],
+     "dormant": [
+      1
+     ],
+     "reopened": [
+      0,
+      1
+     ]
+    }
+   },
+   "recovery": {
+    "source": {
+     "product": false,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 4,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 0,
+      "recovered": []
+     }
+    },
+    "detector": {
+     "product": false,
+     "report": {
+      "n_dormant_scanned": 2,
+      "n_candidates_proposed_to_confirm": 3,
+      "retention_budget_B": 4,
+      "confirm_alpha": 0.05,
+      "n_verified_recovered": 0,
+      "recovered": []
+     }
+    }
+   },
+   "rows": [
+    1504,
+    544,
+    543,
+    1109
+   ],
+   "transfer_reproduced": true,
+   "prior_rmse": {
+    "site": 0.5883411357732976,
+    "instrument": 0.5805057487813939,
+    "persistence": 0.5845579761117372
+   }
+  }
+ }
+}
