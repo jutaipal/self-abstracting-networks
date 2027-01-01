@@ -1,0 +1,10 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+nohup lean -j1 -DwarningAsError=true TwoLanguages.lean
+2c15b19bfc3dbcfad9c9c9b0e8eaf8b8698d970793d4f83014d621cb517a572e  TwoLanguages.lean
+'TwoLanguages.formula_bound' depends on axioms: [propext]
+'TwoLanguages.repeated_square_lower' depends on axioms: [propext]
+'TwoLanguages.gap' does not depend on any axioms
+'TwoLanguages.shift_lower' depends on axioms: [propext]
+'TwoLanguages.square_chain' depends on axioms: [propext]
+'TwoLanguages.concrete' does not depend on any axioms
+Exit code 0
