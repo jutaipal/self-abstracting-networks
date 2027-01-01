@@ -1,0 +1,28 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Check OptimalWormhole.lean with warnings fatal
+Check Synthesis.lean with warnings fatal
+Check Deployment.lean with warnings fatal
+Check Counterfactual.lean with warnings fatal
+Check Examples.lean with warnings fatal
+zero | no affordable direct execution or full search
+searched-no-plan | searched, no feasible plan
+fallback | literal only | work=8 bits=133
+budget40 | use=[] keep=false body=[] live=[0,0) work=36+4 bits=133
+budget48 | use=[2] keep=false body=[0, 0, 1, 2] live=[2,3) work=36+12 bits=116
+budget52 | use=[1, 2, 3] keep=false body=[0, 2, 1, 4] live=[1,4) work=36+16 bits=94
+budget57 | use=[1, 2, 3] keep=true body=[0, 2, 1, 4] live=[1,4) work=36+21 bits=84
+rent16 | use=[1, 2, 3] keep=false body=[0, 2, 1, 4] live=[1,4) work=36+16 bits=94
+rent30 | use=[1, 2, 3] keep=false body=[0, 2, 1, 4] live=[1,4) work=36+16 bits=94
+exact | use=[3] keep=false body=[0, 3, 0, 3] live=[3,4) work=36+15 bits=119
+permuted | use=[0, 1, 2] keep=true body=[0, 2, 1, 4] live=[0,3) work=36+21 bits=84
+empty | use=[] keep=false body=[] live=[0,0) work=2+0 bits=1
+no-fit | use=[] keep=false body=[] live=[0,0) work=12+2 bits=67
+(some 94, [some 84, some 103, some 105, some 106])
+[none,
+ some (["derive", "reuse"], 75, 0),
+ some (["derive", "reuse", "compile"], 68, 0),
+ some (["direct-setup", "specialise"], 60, 25),
+ some (["derive", "reuse"], 75, 0),
+ some (["derive", "reuse", "compile"], 68, 0)]
+Exhaustive agreement 4374 {'literal': 121, 'retained': 617, 'temporary': 3636}
+Audited 55 theorem declarations. Standard dependencies ['Classical.choice', 'Quot.sound', 'propext']
