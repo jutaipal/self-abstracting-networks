@@ -1,0 +1,8 @@
+'Replay.rewind' depends on axioms: [propext]
+'Replay.can_identify' does not depend on any axioms
+'Replay.reversible' does not depend on any axioms
+'Replay.genome_alone' does not depend on any axioms
+'Replay.deterministic_can_forget' does not depend on any axioms
+'Replay.cover_length' depends on axioms: [propext]
+'Replay.flatten_bound' depends on axioms: [propext]
+'Replay.replay_bound' depends on axioms: [propext, Quot.sound]
