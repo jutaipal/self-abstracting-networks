@@ -1,0 +1,44 @@
+# RSGL v0.5 Benchmark Leaderboard (Part A: 5 Fresh Seeds Theory + Part B: Real Scientific Graphs)
+
+## Exp 1 (V4_M3): Variance-Component EB at Ultra-Weak 0.6x SNR (M=8)
+Mode	Arm	Both_Rec	Any_Rec	FWER	R2_Mean
+RandomSign_ZeroMean_CEx	IndepOLS_v03	0%	0%	0%	-0.0040
+RandomSign_ZeroMean_CEx	SharedMean_EB_v04	0%	0%	0%	-0.0040
+RandomSign_ZeroMean_CEx	VarianceComponent_EB_v05	100%	100%	0%	+0.0509
+SharedSign_Correlated	IndepOLS_v03	0%	0%	0%	-0.0035
+SharedSign_Correlated	SharedMean_EB_v04	100%	100%	0%	+0.0489
+SharedSign_Correlated	VarianceComponent_EB_v05	100%	100%	0%	+0.0472
+R5_PureNull	IndepOLS_v03	100%	100%	0%	-0.0048
+R5_PureNull	SharedMean_EB_v04	100%	100%	0%	-0.0048
+R5_PureNull	VarianceComponent_EB_v05	100%	100%	0%	-0.0048
+
+## Exp 2 (V4_M4a): Nonlinear Newton-IFT Equilibrium (err=3.70e-11, Newton=5 vs Picard=39 -> 7.8x)
+Regime	R2_Mean	Injected	Solve_Rate	Work_Mean
+NL1_PreNonlinearEq_Cycle	+0.9999	100%	100%	3598
+NL2_PreNonlinearEq_DegScale	+0.9986	100%	100%	3628
+NL3_NonlinearEq_Null	+0.0707	0%	100%	770
+
+## Exp 3 (V4_M1): Template-Free Universal k-Body Tensor Discovery
+Target	Disc	ExactSupport	Test_R2	Sample_Terms
+T_Hidden_3CycleCurl	100%	100%	+1.0000	['diag_A2F']
+T_Hidden_4CycleSquare	100%	100%	+1.0000	['diag_AFAF_4cyc']
+T_Hidden_2HopCurvature	100%	100%	+1.0000	['A2x', 'Ax']
+T_PureNoiseNull	0%	100%	+0.0000	[]
+
+## Exp 4 (Real Domain 1): Rocklin MegaScale 3D Protein Contact Graphs (Cluster-Disjoint 129/46/51 proteins)
+Task	Model	Spearman_Mean	CI95	MAE_kcal	Pooled_R2
+site_vulnerability_graph_field	1_Base_NodeOnly_Seq	0.4582	[0.423,0.490]	0.5585	+0.1905
+site_vulnerability_graph_field	2_Base_1Hop_Graph	0.6231	[0.599,0.647]	0.5067	+0.3498
+site_vulnerability_graph_field	3_RSGL_v05_Graph_IFT_Inject	0.6383	[0.617,0.663]	0.4746	+0.4050
+site_vulnerability_graph_field	4_RSGL_v05_Plus_Fluid	0.6538	[0.633,0.678]	0.4673	+0.4119
+mutation_zero_shot_ddg	1_Base_NodeOnly_Seq	0.4411	[0.408,0.471]	0.6827	+0.1827
+mutation_zero_shot_ddg	2_Base_1Hop_Graph	0.5325	[0.510,0.557]	0.6432	+0.2817
+mutation_zero_shot_ddg	3_RSGL_v05_Graph_IFT_Inject	0.5537	[0.528,0.576]	0.5997	+0.3541
+mutation_zero_shot_ddg	4_RSGL_v05_Plus_Fluid	0.5665	[0.540,0.591]	0.5927	+0.3704
+
+## Exp 5 (Real Domain 2): Published ISCAS-85 Digital Logic Circuits (Zero-Shot to 1,719-gate c3540 & 2,448-node c6288)
+Model	Test_R2	Test_MAE	Test_Spearman
+1_Base_GateTypeOnly	-0.0789	0.4753	0.3553
+2_Base_1Hop_Graph	+0.2359	0.4005	0.5700
+3_RSGL_v05_Graph_IFT	+0.2263	0.3831	0.5510
+4_RSGL_v05_Plus_Fluid	+0.2216	0.3857	0.5481

@@ -1,0 +1,9 @@
+import RSGLv05Theory
+
+#print axioms RSGLv05.second_moment_sign_invariant
+#print axioms RSGLv05.vc_eb_shrinkage_strictly_bounded_and_null_vanishing
+#print axioms RSGLv05.nonlinear_ift_adjoint_exact_duality
+#print axioms RSGLv05.skew_symmetric_sandwiched_diag_vanishes
+#print axioms RSGLv05.four_cycle_square_holonomy_sign_invariant
+#print axioms RSGLv05.cluster_disjoint_split_zero_overlap
+#print axioms RSGLv05.val_gated_fluid_residual_no_regret

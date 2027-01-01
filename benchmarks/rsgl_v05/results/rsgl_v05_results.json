@@ -1,0 +1,266 @@
+{
+  "seeds": [
+    7070,
+    18071,
+    22072,
+    31415,
+    27182
+  ],
+  "exp1_variance_component_eb": {
+    "snr_0_6": {
+      "RandomSign_ZeroMean_CEx": {
+        "IndepOLS_v03": {
+          "both_rate": 0.0,
+          "any_rate": 0.0,
+          "fwer": 0.0,
+          "r2_mean": -0.00398687749118381
+        },
+        "SharedMean_EB_v04": {
+          "both_rate": 0.0,
+          "any_rate": 0.0,
+          "fwer": 0.0,
+          "r2_mean": -0.00398687749118381
+        },
+        "VarianceComponent_EB_v05": {
+          "both_rate": 1.0,
+          "any_rate": 1.0,
+          "fwer": 0.0,
+          "r2_mean": 0.05091568110993925
+        }
+      },
+      "SharedSign_Correlated": {
+        "IndepOLS_v03": {
+          "both_rate": 0.0,
+          "any_rate": 0.0,
+          "fwer": 0.0,
+          "r2_mean": -0.0034625014651031016
+        },
+        "SharedMean_EB_v04": {
+          "both_rate": 1.0,
+          "any_rate": 1.0,
+          "fwer": 0.0,
+          "r2_mean": 0.048890398425447255
+        },
+        "VarianceComponent_EB_v05": {
+          "both_rate": 1.0,
+          "any_rate": 1.0,
+          "fwer": 0.0,
+          "r2_mean": 0.0471757342834903
+        }
+      },
+      "R5_PureNull": {
+        "IndepOLS_v03": {
+          "both_rate": 1.0,
+          "any_rate": 1.0,
+          "fwer": 0.0,
+          "r2_mean": -0.004801015010352683
+        },
+        "SharedMean_EB_v04": {
+          "both_rate": 1.0,
+          "any_rate": 1.0,
+          "fwer": 0.0,
+          "r2_mean": -0.004801015010352683
+        },
+        "VarianceComponent_EB_v05": {
+          "both_rate": 1.0,
+          "any_rate": 1.0,
+          "fwer": 0.0,
+          "r2_mean": -0.004801015010352683
+        }
+      }
+    },
+    "snr_0_35_floor": {
+      "VarianceComponent_EB_v05": {
+        "both_rate": 0.0,
+        "any_rate": 0.4,
+        "r2_mean": 0.0009153259534071978
+      }
+    }
+  },
+  "exp2_nonlinear_ift": {
+    "finite_diff_and_newton": {
+      "nonlinear_ift_max_err": 3.698213957292751e-11,
+      "newton_iters": 5,
+      "picard_iters": 39,
+      "newton_speedup_ratio": 7.8
+    },
+    "regimes": {
+      "NL1_PreNonlinearEq_Cycle": {
+        "r2_mean": 0.9998809565030363,
+        "injected_rate": 1.0,
+        "solve_rate": 1.0,
+        "work_mean": 3597.6
+      },
+      "NL2_PreNonlinearEq_DegScale": {
+        "r2_mean": 0.9986148656147551,
+        "injected_rate": 1.0,
+        "solve_rate": 1.0,
+        "work_mean": 3628.0
+      },
+      "NL3_NonlinearEq_Null": {
+        "r2_mean": 0.0707430618313434,
+        "injected_rate": 0.0,
+        "solve_rate": 1.0,
+        "work_mean": 769.6
+      }
+    }
+  },
+  "exp3_template_free_discovery": {
+    "T_Hidden_3CycleCurl": {
+      "discovered_rate": 1.0,
+      "exact_support_rate": 1.0,
+      "r2_mean": 0.9999958121354655,
+      "sample_terms": [
+        "diag_A2F"
+      ],
+      "setup_work_mean": 360.0
+    },
+    "T_Hidden_4CycleSquare": {
+      "discovered_rate": 1.0,
+      "exact_support_rate": 1.0,
+      "r2_mean": 0.999993904118338,
+      "sample_terms": [
+        "diag_AFAF_4cyc"
+      ],
+      "setup_work_mean": 360.0
+    },
+    "T_Hidden_2HopCurvature": {
+      "discovered_rate": 1.0,
+      "exact_support_rate": 1.0,
+      "r2_mean": 0.9999997483585888,
+      "sample_terms": [
+        "A2x",
+        "Ax"
+      ],
+      "setup_work_mean": 360.0
+    },
+    "T_PureNoiseNull": {
+      "discovered_rate": 0.0,
+      "exact_support_rate": 1.0,
+      "r2_mean": 0.0,
+      "sample_terms": [],
+      "setup_work_mean": 360.0
+    }
+  },
+  "exp4_real_megascale_proteins": {
+    "strict_cluster_disjoint_verified": true,
+    "n_train_proteins": 129,
+    "n_val_proteins": 46,
+    "n_test_proteins": 51,
+    "site_vulnerability_graph_field": {
+      "1_Base_NodeOnly_Seq": {
+        "n_test_proteins": 51,
+        "n_test_rows": 2838,
+        "per_protein_spearman_mean": 0.4582497114762134,
+        "spearman_ci95_lo": 0.4226311744798005,
+        "spearman_ci95_hi": 0.4899910031937011,
+        "per_protein_mae_kcal": 0.5584521639407091,
+        "pooled_r2": 0.1904582821666705
+      },
+      "2_Base_1Hop_Graph": {
+        "n_test_proteins": 51,
+        "n_test_rows": 2838,
+        "per_protein_spearman_mean": 0.623145799275849,
+        "spearman_ci95_lo": 0.5991235378894034,
+        "spearman_ci95_hi": 0.6465697695887759,
+        "per_protein_mae_kcal": 0.5067474226785476,
+        "pooled_r2": 0.3497891756717886
+      },
+      "3_RSGL_v05_Graph_IFT_Inject": {
+        "n_test_proteins": 51,
+        "n_test_rows": 2838,
+        "per_protein_spearman_mean": 0.638313928795375,
+        "spearman_ci95_lo": 0.6173517659491258,
+        "spearman_ci95_hi": 0.6633123404325426,
+        "per_protein_mae_kcal": 0.47460005854925696,
+        "pooled_r2": 0.4050469474823165
+      },
+      "4_RSGL_v05_Plus_Fluid": {
+        "n_test_proteins": 51,
+        "n_test_rows": 2838,
+        "per_protein_spearman_mean": 0.6538324111610214,
+        "spearman_ci95_lo": 0.632668047617088,
+        "spearman_ci95_hi": 0.6779143427395852,
+        "per_protein_mae_kcal": 0.46727024033790654,
+        "pooled_r2": 0.4118882167408684,
+        "fluid_accepted_on_val": true
+      }
+    },
+    "mutation_zero_shot_ddg": {
+      "1_Base_NodeOnly_Seq": {
+        "n_test_proteins": 51,
+        "n_test_rows": 51545,
+        "per_protein_spearman_mean": 0.44110395785152196,
+        "spearman_ci95_lo": 0.4083386060276647,
+        "spearman_ci95_hi": 0.471356674173904,
+        "per_protein_mae_kcal": 0.6826852407137991,
+        "pooled_r2": 0.18274303307141504
+      },
+      "2_Base_1Hop_Graph": {
+        "n_test_proteins": 51,
+        "n_test_rows": 51545,
+        "per_protein_spearman_mean": 0.5325212786718728,
+        "spearman_ci95_lo": 0.5098410238136672,
+        "spearman_ci95_hi": 0.5572787581308543,
+        "per_protein_mae_kcal": 0.643199159430441,
+        "pooled_r2": 0.2817203737741002
+      },
+      "3_RSGL_v05_Graph_IFT_Inject": {
+        "n_test_proteins": 51,
+        "n_test_rows": 51545,
+        "per_protein_spearman_mean": 0.5537020180393564,
+        "spearman_ci95_lo": 0.5282377368325006,
+        "spearman_ci95_hi": 0.5759505329192501,
+        "per_protein_mae_kcal": 0.5996819911879951,
+        "pooled_r2": 0.35411186630818026
+      },
+      "4_RSGL_v05_Plus_Fluid": {
+        "n_test_proteins": 51,
+        "n_test_rows": 51545,
+        "per_protein_spearman_mean": 0.5665138565558965,
+        "spearman_ci95_lo": 0.5395469907699608,
+        "spearman_ci95_hi": 0.5914056867034875,
+        "per_protein_mae_kcal": 0.5926918381108598,
+        "pooled_r2": 0.37035242486891895,
+        "fluid_accepted_on_val": true
+      }
+    },
+    "wall_seconds": 142.23
+  },
+  "exp5_real_iscas85_circuits": {
+    "circuit_gate_counts": {
+      "c432": 196,
+      "c499": 243,
+      "c880": 443,
+      "c1355": 587,
+      "c1908": 913,
+      "c3540": 1719,
+      "c6288": 2448
+    },
+    "arms": {
+      "1_Base_GateTypeOnly": {
+        "test_r2": -0.0788824487646067,
+        "test_mae": 0.475281424901523,
+        "test_spearman": 0.3553319041570108
+      },
+      "2_Base_1Hop_Graph": {
+        "test_r2": 0.23588727590090497,
+        "test_mae": 0.4005201499198783,
+        "test_spearman": 0.5700103999162262
+      },
+      "3_RSGL_v05_Graph_IFT": {
+        "test_r2": 0.22631726360032656,
+        "test_mae": 0.38312172414219137,
+        "test_spearman": 0.5510304577723452
+      },
+      "4_RSGL_v05_Plus_Fluid": {
+        "test_r2": 0.22159188968433652,
+        "test_mae": 0.38569505135491156,
+        "test_spearman": 0.5480910083415296,
+        "fluid_accepted_on_val": true
+      }
+    },
+    "wall_seconds": 2.34
+  },
+  "wall_seconds": 153.97
+}
