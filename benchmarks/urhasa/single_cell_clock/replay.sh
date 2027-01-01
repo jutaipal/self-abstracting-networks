@@ -9,6 +9,7 @@ python3 "$d/fit.py" "$out/freeze"
 python3 "$d/score.py" "$out/freeze" "$out/results"
 python3 "$d/checks.py" "$out/results"
 python3 "$d/audit.py" "$out/freeze" "$out/results"
+python3 "$d/effects.py" "$out/freeze" "$out/results"
 (cd "$out/freeze"; sha256sum -c -) < "$d/checkpoints.sha256"
 for f in "$d"/results/*; do cmp "$f" "$out/results/${f##*/}"; done
 echo 'All prediction hashes and result files match.'
