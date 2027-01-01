@@ -1,0 +1,18 @@
+'Wormhole.Sieve.rejection' does not depend on any axioms
+'Wormhole.Sieve.break_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Sieve.profitable_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Sieve.cached_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Sieve.zero_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Sieve.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Sieve.prune' does not depend on any axioms
+'Wormhole.Sieve.rice_floor' depends on axioms: [propext, Quot.sound]
+'Wormhole.Sieve.ambiguous' does not depend on any axioms
+'Wormhole.Sieve.paid_option' depends on axioms: [propext]
+'Wormhole.Sieve.orthogonal_pair' does not depend on any axioms
+'Wormhole.Sieve.singleton_blind' does not depend on any axioms
+'Wormhole.Sieve.savings_partition' depends on axioms: [propext, Quot.sound]
+'Wormhole.Sieve.presearch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Sieve.routing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Sieve.two_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Sieve.shared_setup_changes_order' does not depend on any axioms
+'Wormhole.Sieve.language_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]

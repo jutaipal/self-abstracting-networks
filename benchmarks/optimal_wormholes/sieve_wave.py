@@ -89,7 +89,7 @@ def enrich(peeler,x):
     return p,p.generate_topology_directed_features(x)
 
 
-def features(blocks,fit):
+def features(blocks,fit,*,full=True):
     """No target or held-out fitted state. Clock incremental work only."""
     ns={}
     t=clock()
@@ -123,6 +123,8 @@ def features(blocks,fit):
     radii=[np.linalg.norm(ps[:,m.dims],axis=1) for m in peel.manifolds_]
     g=normalize(np.column_stack(radii),fit) if radii else np.empty((len(x),0))
     ns["G"]=clock()-t
+    if not full:
+        return [z,q,h,local,freq,g],peel,ns
     t=clock()
     p,extra=enrich(peel,x)
     top=normalize(extra.X_features,fit)

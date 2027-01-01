@@ -1,0 +1,7 @@
+symbol	head	macro	expr
+Q	Square ZMeans	4	11
+H	Pair Radius White ZMeans Excess95 Radius White ZMeans	4	41
+L	Pair Peak Center Trace Peak Diff Trace	4	36
+F	Pair Peak FFT Center Trace Ratio Peak FFT Center Trace Norm FFT Center Trace	4	71
+G	GroupNorm Peel ZMeans	4	16
+T	Generate Homology Peel ZMeans	4	21
