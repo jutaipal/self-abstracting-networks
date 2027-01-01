@@ -81,3 +81,5 @@ Test whether an outer writer can learn translations between supplied description
 [Sharing from incomplete data](benchmarks/urhasa/grammar_one/incomplete/README.md) distinguishes the cost of learning a compact implication, certifying a full response catalogue and testing a four-operation exception directly.
 
 [Open pair evidence](benchmarks/urhasa/grammar_one/exceptions/README.md) separates learning without a complete pair from certifying a rule. Distinguish a disputed type that never appears from a measured result outside the family.
+
+[Paired removal experiments](benchmarks/urhasa/grammar_one/paired/README.md) test when a second measurement context reveals an apparent change in a sharing rule and when its history is unidentifiable.
