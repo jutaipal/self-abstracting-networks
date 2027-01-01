@@ -9,7 +9,10 @@ from .noisy import Certificate, NoisyLanguage, Policy, Probe, Schema
 
 from .calibrated import CalibratedLanguage, Calibration, Decision, calibrate
 
-__all__ = ["CalibratedLanguage", "Calibration", "Decision", "calibrate",
+from .online import NoiseEstimate, OnlineDecision, OnlineLanguage
+
+__all__ = ["NoiseEstimate", "OnlineDecision", "OnlineLanguage",
+           "CalibratedLanguage", "Calibration", "Decision", "calibrate",
            "InterventionCheck", "InterventionMap",
            "Certificate", "NoisyLanguage", "Policy", "Probe", "Schema",
            "CommonLanguage", "DiscoveryLimit", "Inconsistent", "Limits",

@@ -291,6 +291,12 @@ class UrHASA:
         return InterventionMap.fit(left, right, **options)
 
     @staticmethod
+    def online(**options):
+        """Infer noise and plan from an empty history under a single budget."""
+        from .online import OnlineLanguage
+        return OnlineLanguage.fit(**options)
+
+    @staticmethod
     def calibrated(left_rows, right_rows, **options):
         """Learn a transcript allowance from held-out repeats, then choose probes."""
         from .calibrated import CalibratedLanguage
