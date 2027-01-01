@@ -4,6 +4,8 @@
 
 The preamble sets out the problem and leaves many decisions open. Jussi Taipale's early prompts already ask for internal rewiring, competition between alternative circuits, description length and memory. Later prompts introduce the adversarial comparison, the external hierarchy and translation between languages. The agents supplied concrete algorithms, proofs, controls and sometimes evidence against the motivating conjecture.
 
+[How much follows from the preamble?](PREAMBLE.md) · [Three-page research brief](SAN_preamble.pdf) · [Dated comparisons and controls](preamble_results.json)
+
 [Read the 142 records with their sources](INDEX.md) · [Attribution set](attribution.json) · [Replay results](results.json) · [Code](attribution.py)
 
 This is a selected audit of 19 overlapping outputs as of 1 January 2027. The reference preamble is [main at 8e5597e2, lines 1–5](https://github.com/jutaipal/self-abstracting-networks/blob/8e5597e285354b650dc65cc89f862e914744dbbc/README.md#L1-L5). It is important to separate what those lines say, what was already present before them, and what choices a successful implementation still has to make.
