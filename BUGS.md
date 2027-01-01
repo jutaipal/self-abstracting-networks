@@ -207,3 +207,14 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** The line descriptor crops pauses. Its coordinates did not cover all final vowel joins.
 - **Temporary workaround** None. Re-encode full frames with the frozen codebook, verify every shared symbol and reject incomplete or nonfinite costs. Rerun all routes.
 - **Required regression test** test_untrimmed_join exercises complete and truncated windows. Each join requires all six crossing k-mers.
+
+## UR-S01 · Expected error for withheld context groups
+
+- **ID** UR-S01, **date** 2027-01-01, **branch/base** urHASA at c9c09618.
+- **Severity** Test expectation only. **Status** Corrected with approval. No fitted parameter, prediction or vote was changed.
+- **Location** tests/test_urhasa_voice_sharing.py:35, test_context_blocked. The function being checked is benchmarks/urhasa/voice/multisinger/sharing/derive.py:48.
+- **Minimal reproducer** Give two banks identical five-row panels containing one nonzero centred response d in the first row. Compare mean error of a zero predictor with that of the aligned leave-one-row-out donor.
+- **Observed symptom and impact** The new assertion failed on 12 cells, maximum difference 0.35556. Other 57 tests passed.
+- **Root cause** Expected equality held only for predicting the nonzero row. In the four other folds the nonzero row is available to the donor and contributes d/4. Mean squared error is d²/4, versus d²/5 under zero and 4d²/25 when all donor rows are used.
+- **Temporary workaround** None.
+- **Required regression test** Check all three analytic expectations separately in each direction.
