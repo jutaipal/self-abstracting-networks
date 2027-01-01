@@ -203,3 +203,5 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** After stopping the group the inner loop breaks. The subsequent branch only handled resource pressure or STOP, leaving expiry to fall through.
 - **Temporary workaround** Inspect the log and final state together when the deadline is reached.
 - **Required regression test** Crossing the deadline should stop the group once, report time limit, retain checkpoints, leave the failure counter unchanged and never relaunch.
+
+**Resolution for BUG-SIFT-20270101-02, 2027-01-01.** Fixed after approval on `sift-science-loop`. The monitored worker is cleared immediately after a planned group stop. Deadline expiry returns the time-limit state immediately without consuming a failure slot. `benchmarks/sift/tests/test_deadline.py` crossed 14,400 simulated seconds, observed one launch and one stop, zero failures, a retained checkpoint and no relaunch. The six existing field tests passed.

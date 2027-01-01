@@ -97,12 +97,17 @@ def supervise(root,cfg):
             while proc.poll() is None:
                 info,why=health(root,tmp)
                 snap('running',pid=proc.pid,resources=info)
-                if why!='ok' or time.time()>=cfg['deadline'] or (root/'STOP').exists():
-                    print('Stopping workers',why,info,flush=True)
+                expired=time.time()>=cfg['deadline']
+                if why!='ok' or expired or (root/'STOP').exists():
+                    print('Stopping workers','deadline' if expired else 'requested' if why=='ok' else why,info,flush=True)
                     stop(proc)
+                    proc=None
+                    if expired:
+                        snap('time limit, checkpoints retained',resources=info)
+                        return 2
                     break
                 time.sleep(2)
-            if why!='ok' or (root/'STOP').exists():
+            if proc is None or why!='ok' or (root/'STOP').exists():
                 continue
             if proc.returncode==0 and (root/'REPORT.md').is_file():
                 snap('complete',resources=health(root,tmp)[0])
