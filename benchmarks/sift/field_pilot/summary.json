@@ -1,0 +1,774 @@
+{
+  "leaderboard": {
+    "off": {
+      "accepted_prior": 30,
+      "edited": 0,
+      "paired": {
+        "loop_vs_direct": {
+          "loss": 0,
+          "tie": 33,
+          "win": 0
+        },
+        "loop_vs_longer": {
+          "loss": 4,
+          "tie": 0,
+          "win": 29
+        },
+        "loop_vs_ordinary": {
+          "loss": 0,
+          "tie": 33,
+          "win": 0
+        },
+        "loop_vs_rotated": {
+          "loss": 7,
+          "tie": 0,
+          "win": 26
+        },
+        "red_vs_half": {
+          "loss": 3,
+          "tie": 1,
+          "win": 29
+        },
+        "red_vs_longer": {
+          "loss": 3,
+          "tie": 0,
+          "win": 30
+        },
+        "red_vs_loop": {
+          "loss": 3,
+          "tie": 3,
+          "win": 27
+        },
+        "red_vs_ordinary": {
+          "loss": 3,
+          "tie": 3,
+          "win": 27
+        },
+        "red_vs_prior": {
+          "loss": 3,
+          "tie": 9,
+          "win": 21
+        },
+        "red_vs_shrink": {
+          "loss": 10,
+          "tie": 3,
+          "win": 20
+        },
+        "red_vs_shuffle": {
+          "loss": 10,
+          "tie": 2,
+          "win": 21
+        }
+      },
+      "proposals": 1,
+      "scores": {
+        "direct": {
+          "beat_best_baseline": 12,
+          "beats_best_code": 0,
+          "median_gain_pct": -2.9190504661670724,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": 0.10838856615633663,
+            "air": 55.644716808963594,
+            "boot_manaus": -36.477776215980114,
+            "forecast_gold": -74.53995360301668,
+            "fpp2_gasoline": -80.89273961266656,
+            "market": -120.708819214056,
+            "ocean": 8.2495182624445,
+            "quantreg_gasprice": -62.80233429257602,
+            "solar": 14.942380690469726,
+            "tree": -0.5535710499822599,
+            "weather": -2.9190504661670724
+          }
+        },
+        "half": {
+          "beat_best_baseline": 10,
+          "beats_best_code": 0,
+          "median_gain_pct": -4.714082142122389,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": -116.03958468943122,
+            "air": 22.289870721215188,
+            "boot_manaus": -4.714082142122389,
+            "forecast_gold": -85.99256733139894,
+            "fpp2_gasoline": -30.661605164396597,
+            "market": -45.455893814677765,
+            "ocean": -0.3344803736027524,
+            "quantreg_gasprice": -13.267808213700349,
+            "solar": 9.516863727588042,
+            "tree": -0.29788186773569425,
+            "weather": 0.3033789662653774
+          }
+        },
+        "longer": {
+          "beat_best_baseline": 9,
+          "beats_best_code": 0,
+          "median_gain_pct": -18.330076136986495,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": -1.814265942652482,
+            "air": 54.5865698785613,
+            "boot_manaus": -40.07504750371682,
+            "forecast_gold": -98.63634355266035,
+            "fpp2_gasoline": -81.12691351029835,
+            "market": -157.12481159155877,
+            "ocean": -18.330076136986495,
+            "quantreg_gasprice": -85.17560869966101,
+            "solar": 14.153135553625285,
+            "tree": -0.6446637375539632,
+            "weather": -5.055333942281726
+          }
+        },
+        "loop": {
+          "beat_best_baseline": 12,
+          "beats_best_code": 0,
+          "median_gain_pct": -2.9190504661670724,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": 0.10838856615633663,
+            "air": 55.644716808963594,
+            "boot_manaus": -36.477776215980114,
+            "forecast_gold": -74.53995360301668,
+            "fpp2_gasoline": -80.89273961266656,
+            "market": -120.708819214056,
+            "ocean": 8.2495182624445,
+            "quantreg_gasprice": -62.80233429257602,
+            "solar": 14.942380690469726,
+            "tree": -0.5535710499822599,
+            "weather": -2.9190504661670724
+          }
+        },
+        "ordinary": {
+          "beat_best_baseline": 12,
+          "beats_best_code": 0,
+          "median_gain_pct": -2.9190504661670724,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": 0.10838856615633663,
+            "air": 55.644716808963594,
+            "boot_manaus": -36.477776215980114,
+            "forecast_gold": -74.53995360301668,
+            "fpp2_gasoline": -80.89273961266656,
+            "market": -120.708819214056,
+            "ocean": 8.2495182624445,
+            "quantreg_gasprice": -62.80233429257602,
+            "solar": 14.942380690469726,
+            "tree": -0.5535710499822599,
+            "weather": -2.9190504661670724
+          }
+        },
+        "prior": {
+          "beat_best_baseline": 9,
+          "beats_best_code": 1,
+          "median_gain_pct": -7.7946322148731095,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": -297.87525873058394,
+            "air": -13.208424329267743,
+            "boot_manaus": 1.3889421810911573,
+            "forecast_gold": -66.13877671966793,
+            "fpp2_gasoline": 0.10514457479432471,
+            "market": -0.2903207531301577,
+            "ocean": -38.799947860127084,
+            "quantreg_gasprice": 1.8588951403551213,
+            "solar": -5.906799141441876,
+            "tree": -7.7946322148731095,
+            "weather": -9.628199138811834
+          }
+        },
+        "red": {
+          "beat_best_baseline": 22,
+          "beats_best_code": 0,
+          "median_gain_pct": 1.7818906644596177,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": 4.047014806512495,
+            "air": 55.32593757146862,
+            "boot_manaus": 2.3229010704425623,
+            "forecast_gold": -73.74924266590699,
+            "fpp2_gasoline": 0.10514457479432471,
+            "market": -0.2903207531301577,
+            "ocean": 9.952489488204264,
+            "quantreg_gasprice": 1.7818906644596177,
+            "solar": 14.93369217934678,
+            "tree": 0.5880221310545886,
+            "weather": 0.3915628390993575
+          }
+        },
+        "rotated": {
+          "beat_best_baseline": 0,
+          "beats_best_code": 0,
+          "median_gain_pct": -62.6254721671174,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": -277.7478796432698,
+            "air": -78.49477386730261,
+            "boot_manaus": -62.6254721671174,
+            "forecast_gold": -72.16265880686036,
+            "fpp2_gasoline": -45.59123524972295,
+            "market": -26.594077235117396,
+            "ocean": -230.33983416917826,
+            "quantreg_gasprice": -80.1434896871314,
+            "solar": -23.872441783578367,
+            "tree": -35.89455236474506,
+            "weather": -40.84788108770563
+          }
+        },
+        "shrink": {
+          "beat_best_baseline": 12,
+          "beats_best_code": 0,
+          "median_gain_pct": -0.22785438443535533,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": 2.9378242631165175,
+            "air": 55.66920760824171,
+            "boot_manaus": -7.77576366547903,
+            "forecast_gold": -20.716399572661825,
+            "fpp2_gasoline": -10.13129971873974,
+            "market": 0.0,
+            "ocean": 7.990715406698756,
+            "quantreg_gasprice": -2.805995775951353,
+            "solar": 15.015663622249075,
+            "tree": -0.22785438443535533,
+            "weather": -0.30947011029649474
+          }
+        },
+        "shuffle": {
+          "beat_best_baseline": 17,
+          "beats_best_code": 0,
+          "median_gain_pct": 0.11839623024491042,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": 2.7461364328395743,
+            "air": 54.76867800364184,
+            "boot_manaus": -1.8488585360366017,
+            "forecast_gold": -84.21099360288555,
+            "fpp2_gasoline": -21.186937085222326,
+            "market": -0.9391638905179578,
+            "ocean": 8.472444790423516,
+            "quantreg_gasprice": -0.29081011165383863,
+            "solar": 15.3331175648167,
+            "tree": 0.11839623024491042,
+            "weather": 0.5698288393595985
+          }
+        }
+      },
+      "sources": 11,
+      "tasks": 33
+    },
+    "on": {
+      "accepted_prior": 30,
+      "edited": 1,
+      "paired": {
+        "loop_vs_direct": {
+          "loss": 0,
+          "tie": 33,
+          "win": 0
+        },
+        "loop_vs_longer": {
+          "loss": 5,
+          "tie": 0,
+          "win": 28
+        },
+        "loop_vs_ordinary": {
+          "loss": 1,
+          "tie": 32,
+          "win": 0
+        },
+        "loop_vs_rotated": {
+          "loss": 8,
+          "tie": 0,
+          "win": 25
+        },
+        "red_vs_half": {
+          "loss": 4,
+          "tie": 0,
+          "win": 29
+        },
+        "red_vs_longer": {
+          "loss": 1,
+          "tie": 0,
+          "win": 32
+        },
+        "red_vs_loop": {
+          "loss": 2,
+          "tie": 3,
+          "win": 28
+        },
+        "red_vs_ordinary": {
+          "loss": 3,
+          "tie": 3,
+          "win": 27
+        },
+        "red_vs_prior": {
+          "loss": 2,
+          "tie": 9,
+          "win": 22
+        },
+        "red_vs_shrink": {
+          "loss": 8,
+          "tie": 3,
+          "win": 22
+        },
+        "red_vs_shuffle": {
+          "loss": 10,
+          "tie": 2,
+          "win": 21
+        }
+      },
+      "proposals": 1,
+      "scores": {
+        "direct": {
+          "beat_best_baseline": 10,
+          "beats_best_code": 0,
+          "median_gain_pct": -2.9190504661670724,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": 1.445311741653721,
+            "air": 56.18006730050497,
+            "boot_manaus": -25.16924895314765,
+            "forecast_gold": -89.78676179226768,
+            "fpp2_gasoline": -98.88446908300554,
+            "market": -78.41017858582873,
+            "ocean": -2.5854416388895407,
+            "quantreg_gasprice": -62.80233429257602,
+            "solar": 14.98489894495252,
+            "tree": -0.2633440996532288,
+            "weather": -2.9190504661670724
+          }
+        },
+        "half": {
+          "beat_best_baseline": 10,
+          "beats_best_code": 0,
+          "median_gain_pct": -7.13269782749133,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": -116.82969313541203,
+            "air": 23.02470158969655,
+            "boot_manaus": -0.8916742268817224,
+            "forecast_gold": -74.15385180859131,
+            "fpp2_gasoline": -37.96028518268908,
+            "market": -28.929582654353503,
+            "ocean": -7.13269782749133,
+            "quantreg_gasprice": -13.267808213700349,
+            "solar": 9.17899082096254,
+            "tree": -0.47396988965362485,
+            "weather": 0.3033789662653774
+          }
+        },
+        "longer": {
+          "beat_best_baseline": 8,
+          "beats_best_code": 0,
+          "median_gain_pct": -18.89330252989163,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": -1.159152233813221,
+            "air": 55.5664369630366,
+            "boot_manaus": -40.12748258603631,
+            "forecast_gold": -106.13804363543045,
+            "fpp2_gasoline": -83.87762063242563,
+            "market": -108.59062280148689,
+            "ocean": -18.89330252989163,
+            "quantreg_gasprice": -85.17560869966101,
+            "solar": 15.091621917201037,
+            "tree": -0.34769350385253084,
+            "weather": -5.055333942281726
+          }
+        },
+        "loop": {
+          "beat_best_baseline": 10,
+          "beats_best_code": 0,
+          "median_gain_pct": -2.9190504661670724,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": 1.445311741653721,
+            "air": 56.18006730050497,
+            "boot_manaus": -25.16924895314765,
+            "forecast_gold": -89.78676179226768,
+            "fpp2_gasoline": -98.88446908300554,
+            "market": -78.41017858582873,
+            "ocean": -2.5854416388895407,
+            "quantreg_gasprice": -62.80233429257602,
+            "solar": 14.98489894495252,
+            "tree": -0.2633440996532288,
+            "weather": -2.9190504661670724
+          }
+        },
+        "ordinary": {
+          "beat_best_baseline": 10,
+          "beats_best_code": 0,
+          "median_gain_pct": -2.9190504661670724,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": 1.445311741653721,
+            "air": 56.18006730050497,
+            "boot_manaus": -25.16924895314765,
+            "forecast_gold": -89.78676179226768,
+            "fpp2_gasoline": -98.88446908300554,
+            "market": -78.41017858582873,
+            "ocean": -2.5854416388895407,
+            "quantreg_gasprice": -62.80233429257602,
+            "solar": 14.98489894495252,
+            "tree": -0.2633440996532288,
+            "weather": -2.9190504661670724
+          }
+        },
+        "prior": {
+          "beat_best_baseline": 9,
+          "beats_best_code": 1,
+          "median_gain_pct": -7.7946322148731095,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": -297.87525873058394,
+            "air": -13.208424329267743,
+            "boot_manaus": 1.3889421810911573,
+            "forecast_gold": -66.13877671966793,
+            "fpp2_gasoline": 0.10514457479432471,
+            "market": -0.2903207531301577,
+            "ocean": -38.799947860127084,
+            "quantreg_gasprice": 1.8588951403551213,
+            "solar": -5.906799141441876,
+            "tree": -7.7946322148731095,
+            "weather": -9.628199138811834
+          }
+        },
+        "red": {
+          "beat_best_baseline": 22,
+          "beats_best_code": 0,
+          "median_gain_pct": 0.7037874928373045,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": 4.175746439587669,
+            "air": 55.842663073674004,
+            "boot_manaus": 2.076255263042226,
+            "forecast_gold": -66.13877671966793,
+            "fpp2_gasoline": 0.10514457479432471,
+            "market": -0.2903207531301577,
+            "ocean": 0.7037874928373045,
+            "quantreg_gasprice": 1.7818906644596177,
+            "solar": 14.948309982732544,
+            "tree": 0.48849661738531447,
+            "weather": 0.3915628390993575
+          }
+        },
+        "rotated": {
+          "beat_best_baseline": 0,
+          "beats_best_code": 0,
+          "median_gain_pct": -62.62958010307058,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": -273.93777799290456,
+            "air": -91.13624714205018,
+            "boot_manaus": -62.62958010307058,
+            "forecast_gold": -86.82538845091341,
+            "fpp2_gasoline": -39.717488462139784,
+            "market": -10.018848807399428,
+            "ocean": -240.9762185905902,
+            "quantreg_gasprice": -80.1434896871314,
+            "solar": -22.911716873083975,
+            "tree": -35.01860853495131,
+            "weather": -40.84788108770563
+          }
+        },
+        "shrink": {
+          "beat_best_baseline": 10,
+          "beats_best_code": 0,
+          "median_gain_pct": -0.30947011029649474,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": 3.508099190798475,
+            "air": 56.61844369812121,
+            "boot_manaus": -4.332553874771383,
+            "forecast_gold": -22.081369861060306,
+            "fpp2_gasoline": -9.97449183679957,
+            "market": 0.0,
+            "ocean": -2.3000007041742654,
+            "quantreg_gasprice": -2.805995775951353,
+            "solar": 14.98489894495252,
+            "tree": -0.2633440996532288,
+            "weather": -0.30947011029649474
+          }
+        },
+        "shuffle": {
+          "beat_best_baseline": 16,
+          "beats_best_code": 0,
+          "median_gain_pct": -0.29081011165383863,
+          "per_series": {
+            "DAAG_mdbAVtJtoD": 3.2343339017789408,
+            "air": 54.48465308274055,
+            "boot_manaus": -1.1562478852147562,
+            "forecast_gold": -73.45211144928687,
+            "fpp2_gasoline": -21.15272751139976,
+            "market": -0.9391638905179578,
+            "ocean": -2.2805337561682126,
+            "quantreg_gasprice": -0.29081011165383863,
+            "solar": 15.207409048219823,
+            "tree": 0.034582571690811026,
+            "weather": 0.5698288393595985
+          }
+        }
+      },
+      "sources": 11,
+      "tasks": 33
+    }
+  },
+  "packet_sha256": "8c657347aebfe5a13a8168da266349ca805659147b7b0a1642420e826803afc3",
+  "red_vs_control_by_source": {
+    "off": {
+      "half": {
+        "losses": 1,
+        "median_gain_pct": 6.121568750446582,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 57.781951595316706,
+          "air": 9.753608230739385,
+          "boot_manaus": 4.756508265151471,
+          "forecast_gold": -15.98878000230426,
+          "fpp2_gasoline": 20.473070673137883,
+          "market": 31.271259263644268,
+          "ocean": 6.121568750446582,
+          "quantreg_gasprice": 13.278641359948562,
+          "solar": 5.986561336082152,
+          "tree": 0.8832728890112995,
+          "weather": 1.218334628326645
+        },
+        "ties": 0,
+        "wins": 10
+      },
+      "longer": {
+        "losses": 1,
+        "median_gain_pct": 4.825380452763461,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.522219089628162,
+          "air": 3.7079199982600564,
+          "boot_manaus": 30.743003897283238,
+          "forecast_gold": -0.8395983820594477,
+          "fpp2_gasoline": 44.848143498273686,
+          "market": 61.12004768157476,
+          "ocean": 14.195882144487582,
+          "quantreg_gasprice": 46.954470475620184,
+          "solar": 1.3750431356947423,
+          "tree": 0.8553355739234547,
+          "weather": 4.825380452763461
+        },
+        "ties": 0,
+        "wins": 10
+      },
+      "loop": {
+        "losses": 0,
+        "median_gain_pct": 3.6729560723885446,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": 1.224942970000109,
+          "boot_manaus": 28.285826142582494,
+          "forecast_gold": 0.0,
+          "fpp2_gasoline": 46.34630142744568,
+          "market": 54.70502515412301,
+          "ocean": 3.6729560723885446,
+          "quantreg_gasprice": 39.67033104142706,
+          "solar": 0.4466759422942612,
+          "tree": 0.5250077539980524,
+          "weather": 4.285028067958896
+        },
+        "ties": 2,
+        "wins": 9
+      },
+      "ordinary": {
+        "losses": 0,
+        "median_gain_pct": 3.6729560723885446,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": 1.224942970000109,
+          "boot_manaus": 28.285826142582494,
+          "forecast_gold": 0.0,
+          "fpp2_gasoline": 46.34630142744568,
+          "market": 54.70502515412301,
+          "ocean": 3.6729560723885446,
+          "quantreg_gasprice": 39.67033104142706,
+          "solar": 0.4466759422942612,
+          "tree": 0.5250077539980524,
+          "weather": 4.285028067958896
+        },
+        "ties": 2,
+        "wins": 9
+      },
+      "prior": {
+        "losses": 1,
+        "median_gain_pct": 7.854171239296026,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 77.07630860776369,
+          "air": 35.29753602454026,
+          "boot_manaus": 0.9471137517524153,
+          "forecast_gold": -4.58078848087371,
+          "fpp2_gasoline": 0.0,
+          "market": 0.0,
+          "ocean": 29.765224195209996,
+          "quantreg_gasprice": 0.0,
+          "solar": 19.67814294241442,
+          "tree": 7.854171239296026,
+          "weather": 11.054114323456742
+        },
+        "ties": 3,
+        "wins": 7
+      },
+      "shrink": {
+        "losses": 3,
+        "median_gain_pct": 0.198659426619352,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": -0.7743376967854765,
+          "boot_manaus": 6.378370227929553,
+          "forecast_gold": -12.77823560784137,
+          "fpp2_gasoline": 9.294763904245706,
+          "market": 0.029995854361219987,
+          "ocean": 2.1321479567816826,
+          "quantreg_gasprice": 5.301846543377364,
+          "solar": -0.07784725329340603,
+          "tree": 0.5417070364517662,
+          "weather": 0.198659426619352
+        },
+        "ties": 1,
+        "wins": 7
+      },
+      "shuffle": {
+        "losses": 2,
+        "median_gain_pct": 0.6827712112741691,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.6827712112741691,
+          "air": 1.2320214029376664,
+          "boot_manaus": 4.745355646776184,
+          "forecast_gold": 0.0,
+          "fpp2_gasoline": 19.912452954262537,
+          "market": 0.6428061342885316,
+          "ocean": 2.7175849980744293,
+          "quantreg_gasprice": 2.9269186936135227,
+          "solar": -0.4717610640449621,
+          "tree": 0.44249695369380504,
+          "weather": -0.1792876328978954
+        },
+        "ties": 1,
+        "wins": 8
+      }
+    },
+    "on": {
+      "half": {
+        "losses": 1,
+        "median_gain_pct": 6.3524059178827414,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 57.81988358634229,
+          "air": 7.288449819570896,
+          "boot_manaus": 4.154836082864499,
+          "forecast_gold": -0.5664820543938465,
+          "fpp2_gasoline": 23.527274080725945,
+          "market": 22.461546770342277,
+          "ocean": 3.722886726286523,
+          "quantreg_gasprice": 13.278641359948562,
+          "solar": 6.3524059178827414,
+          "tree": 0.977519272785421,
+          "weather": 1.218334628326645
+        },
+        "ties": 0,
+        "wins": 10
+      },
+      "longer": {
+        "losses": 0,
+        "median_gain_pct": 11.66377713126444,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 3.266718525390755,
+          "air": 2.1425171153388933,
+          "boot_manaus": 29.214836994180217,
+          "forecast_gold": 11.66377713126444,
+          "fpp2_gasoline": 43.769317254159986,
+          "market": 52.07358662485082,
+          "ocean": 13.73310930164877,
+          "quantreg_gasprice": 46.954470475620184,
+          "solar": 0.2904423159864389,
+          "tree": 0.5692453213388626,
+          "weather": 4.825380452763461
+        },
+        "ties": 0,
+        "wins": 11
+      },
+      "loop": {
+        "losses": 0,
+        "median_gain_pct": 4.285028067958896,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": 1.7949822753721478,
+          "boot_manaus": 23.583414876382236,
+          "forecast_gold": 1.1892393423156733,
+          "fpp2_gasoline": 44.97139569622301,
+          "market": 43.9661991608031,
+          "ocean": 5.087739067928165,
+          "quantreg_gasprice": 39.67033104142706,
+          "solar": 0.10136030656585637,
+          "tree": 0.307626870998845,
+          "weather": 4.285028067958896
+        },
+        "ties": 1,
+        "wins": 10
+      },
+      "ordinary": {
+        "losses": 1,
+        "median_gain_pct": 4.285028067958896,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": 1.7949822753721478,
+          "boot_manaus": 23.583414876382236,
+          "forecast_gold": 1.1892393423156733,
+          "fpp2_gasoline": 44.97139569622301,
+          "market": 43.9661991608031,
+          "ocean": 5.087739067928165,
+          "quantreg_gasprice": 39.67033104142706,
+          "solar": -0.04303819176347812,
+          "tree": 0.307626870998845,
+          "weather": 4.285028067958896
+        },
+        "ties": 1,
+        "wins": 9
+      },
+      "prior": {
+        "losses": 0,
+        "median_gain_pct": 7.684175605096177,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 77.01314294442624,
+          "air": 34.328402009687075,
+          "boot_manaus": 0.893142521457313,
+          "forecast_gold": 0.0,
+          "fpp2_gasoline": 0.0,
+          "market": 0.0,
+          "ocean": 25.65865586172602,
+          "quantreg_gasprice": 0.0,
+          "solar": 19.691945458876305,
+          "tree": 7.684175605096177,
+          "weather": 11.054114323456742
+        },
+        "ties": 4,
+        "wins": 7
+      },
+      "shrink": {
+        "losses": 1,
+        "median_gain_pct": 0.3106913313601134,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": 0.3106913313601134,
+          "boot_manaus": 6.622845757814,
+          "forecast_gold": -35.40926394150921,
+          "fpp2_gasoline": 9.29346803324701,
+          "market": 0.029995854361219987,
+          "ocean": 2.9362543268183994,
+          "quantreg_gasprice": 5.301846543377364,
+          "solar": 0.025895268132725136,
+          "tree": 0.5122915847832532,
+          "weather": 0.198659426619352
+        },
+        "ties": 1,
+        "wins": 9
+      },
+      "shuffle": {
+        "losses": 2,
+        "median_gain_pct": 0.7255427222500499,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.7255427222500499,
+          "air": 2.98363097924339,
+          "boot_manaus": 4.227944314691667,
+          "forecast_gold": 0.0,
+          "fpp2_gasoline": 19.88983884635752,
+          "market": 0.6428061342885316,
+          "ocean": 3.3343247456719904,
+          "quantreg_gasprice": 2.9269186936135227,
+          "solar": -0.3055680485511081,
+          "tree": 0.3272016274677214,
+          "weather": -0.1792876328978954
+        },
+        "ties": 1,
+        "wins": 8
+      }
+    }
+  },
+  "scores_sha256": "24007a43afd7a5aed12da1fd82a101f69dbb658fe21fa5bf3e4f991b049cbe9b",
+  "unchanged_plans_without_titles": {
+    "off": 33,
+    "on": 3
+  }
+}
