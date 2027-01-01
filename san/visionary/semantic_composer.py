@@ -96,7 +96,7 @@ class CompositionBlueprint:
     """Small, clean, inspectable structural plan produced by `SemanticComposer`."""
 
     instruction: str
-    mode: str  # "nested_inject" | "orthogonal_fuse" | "contrast_peel"
+    mode: str  # "nested_inject" | "orthogonal_fuse" | "contrast_peel" | "vector_compose"
     base_concept: Optional[StructuralConcept]
     injected_concepts: List[StructuralConcept]
     target_medium: str
@@ -109,6 +109,13 @@ class CompositionBlueprint:
     target_projections: List[str]
     gigo_coherence_checks: List[str]
     structured_prompt: str
+    title: Optional[str] = None
+    max_duration_s: Optional[float] = None
+    credits: List[str] = field(default_factory=list)
+    masterpiece_vector_applied: bool = False
+    masterpiece_shift_7d: Optional[List[float]] = None
+    inspiration_associations: List[Tuple[str, float]] = field(default_factory=list)
+    target_vector_7d: Optional[List[float]] = None
     has_formal_guarantee: bool = False
     guarantee_tier: str = "structural_heuristic_no_fwer"
     guarantee_summary: str = (
@@ -120,6 +127,9 @@ class CompositionBlueprint:
     def to_dict(self) -> Dict[str, Any]:
         return {
             "instruction": self.instruction,
+            "title": self.title,
+            "max_duration_s": self.max_duration_s,
+            "credits": list(self.credits),
             "mode": self.mode,
             "base": None if self.base_concept is None else self.base_concept.name,
             "injected": [c.name for c in self.injected_concepts],
@@ -129,6 +139,10 @@ class CompositionBlueprint:
             "guarantee_summary": self.guarantee_summary,
             "orthogonality_score": round(self.orthogonality_score, 4),
             "redundant_warning": self.redundant_warning,
+            "masterpiece_vector_applied": self.masterpiece_vector_applied,
+            "masterpiece_shift_7d": self.masterpiece_shift_7d,
+            "inspiration_associations": [[n, round(s, 4)] for n, s in self.inspiration_associations],
+            "target_vector_7d": self.target_vector_7d,
             "conflicts": [c.to_dict() for c in self.conflicts],
             "locked_crystal_invariants": list(self.locked_crystal_invariants),
             "nested_injection_rules": list(self.nested_injection_rules),
@@ -280,6 +294,112 @@ def _default_concept_library() -> Dict[str, StructuralConcept]:
             },
             aliases=("biophysics", "physics", "thermodynamics"),
         ),
+        StructuralConcept(
+            name="autoseed",
+            domain="science",
+            granularity="discrete_atomic",
+            timescale="dual_nested",
+            topology="branched_tree",
+            density=0.45,
+            syncopation=0.35,
+            tension=0.55,
+            macro_invariants=(
+                "Grow global structure recursively from a minimal 3-to-4-atom seed motif",
+                "Every variation remains traceable by a reversible edit path back to the origin seed",
+            ),
+            injectable_motifs=(
+                "Minimal 4-note recursive seed motif expanding by single-interval mutations across bars",
+                "Self-similar rhythmic/melodic branching with reversible return to the original seed",
+            ),
+            medium_projections={
+                "music": "A sparse 4-note seed motif that recursively self-replicates, mutates, and resolves back to its root.",
+                "poetry": "A 3-word root phrase that unfolds stanza-by-stanza and collapses back to its origin.",
+                "science": "Recursive seed-graph motif discovery with reversible split/pool edits.",
+            },
+            aliases=("autoseed", "autoseed graph", "recursive seed"),
+        ),
+        StructuralConcept(
+            name="hierarchical_self_abstractor",
+            domain="science",
+            granularity="hierarchical",
+            timescale="dual_nested",
+            topology="branched_tree",
+            density=0.62,
+            syncopation=0.55,
+            tension=0.72,
+            macro_invariants=(
+                "Separate slow invariant Crystal backbone from fast orthogonal Fluid residual",
+                "Follow Wake expansion (exploration) with Sleep consolidation (compression to pure essence)",
+            ),
+            injectable_motifs=(
+                "Wake-to-Sleep compression arc: build rich multi-layer tension, then collapse cleanly to the minimal Crystal theme",
+                "Strict orthogonal layering where melody, rhythm, and harmonic sweeps never mask each other",
+            ),
+            medium_projections={
+                "music": "Multi-scale Wake expansion (layered rhythm + counter-melody) followed by Sleep consolidation back to pure theme.",
+                "poetry": "Dense exploratory middle stanzas compressed into an epigrammatic closing line.",
+            },
+            aliases=("hierarchical self abstractors", "hierarchical self-abstractors", "hierarchical self abstractor", "hasa", "h-asa"),
+        ),
+        StructuralConcept(
+            name="splintered_hyperspheres",
+            domain="topology",
+            granularity="discrete_atomic",
+            timescale="slow_macro",
+            topology="sparse_point_cloud",
+            density=0.52,
+            syncopation=0.65,
+            tension=0.80,
+            macro_invariants=(
+                "Split high-dimensional energy into distinct orbital shards around a hollow resonant center",
+                "Keep shard voices spatially separated in stereo/frequency so no shard collapses into mud",
+            ),
+            injectable_motifs=(
+                "Orbiting stereo harmonic shards (crystalline bell/pad fragments circling a hollow low-mid center)",
+                "Phase-shifted polyrhythmic shard echoes converging onto a unified resonant climax",
+            ),
+            medium_projections={
+                "music": "Three spatially pan-separated harmonic shards orbiting a spacious hollow center before converging.",
+                "visual_art": "Faceted luminous shells suspended around a dark resonant void.",
+            },
+            aliases=("splintered hyperspheres", "splintered hypersphere", "hypersphere shards", "hollow shell"),
+        ),
+        StructuralConcept(
+            name="ordinary_work",
+            domain="meta",
+            granularity="hierarchical",
+            timescale="slow_macro",
+            topology="cyclic_loop",
+            density=0.55,
+            syncopation=0.25,
+            tension=0.35,
+            macro_invariants=("Predictable repeating loop with moderate dynamic range and safe cadences",),
+            injectable_motifs=("Conventional diatonic progression with flat dynamics",),
+            aliases=("ordinary works", "ordinary work", "ordinary"),
+        ),
+        StructuralConcept(
+            name="masterpiece_archetype",
+            domain="meta",
+            granularity="hierarchical",
+            timescale="dual_nested",
+            topology="linear_arc",
+            density=0.68,
+            syncopation=0.72,
+            tension=0.86,
+            macro_invariants=(
+                "High macro-to-micro contrast: intimate quiet opening escalating to an earned structural climax and luminous release",
+                "Zero wasted filler: every motif pays off earlier seeds (maximum compression + emotional resonance)",
+            ),
+            injectable_motifs=(
+                "Dramatic mode-shift liberation (minor tension breaking into luminous major/Lydian release)",
+                "Thematic recall uniting all movements into a single compressed closing statement",
+            ),
+            medium_projections={
+                "music": "High dynamic contrast, earned thematic development, minor-to-major liberation climax, and compressed closing recall.",
+                "poetry": "Inevitable structural turn (volta) where every early image locks into final resonance.",
+            },
+            aliases=("masterpiece", "masterpieces", "magnum opus"),
+        ),
     ]
     return {c.name: c for c in concepts}
 
@@ -400,14 +520,132 @@ class SemanticComposer:
                 out.append(restored)
         return out
 
+    def masterpiece_vector(
+        self,
+        *,
+        ordinary: Optional[Any] = None,
+        masterpiece: Optional[Any] = None,
+    ) -> np.ndarray:
+        """Compute the 7D domain-neutral directional vector `v_masterpiece - v_ordinary`
+        pointing from ordinary works of an artist toward masterpieces."""
+        c_ord = self.library["ordinary_work"] if ordinary is None else (
+            ordinary if isinstance(ordinary, StructuralConcept) else self.resolve_concept(str(ordinary))
+        )
+        c_mp = self.library["masterpiece_archetype"] if masterpiece is None else (
+            masterpiece if isinstance(masterpiece, StructuralConcept) else self.resolve_concept(str(masterpiece))
+        )
+        return c_mp.to_vector() - c_ord.to_vector()
+
+    def inspiration_vector_retrieve(
+        self,
+        base: Optional[StructuralConcept],
+        *,
+        exclude_names: Sequence[str] = (),
+        top_k: int = 3,
+        prefer_other_domains: bool = True,
+    ) -> List[Tuple[StructuralConcept, float]]:
+        """Free cross-domain association via the Inspiration Vector: retrieves the `top_k`
+        most structurally orthogonal concepts from other areas of the composer's atlas."""
+        excl = set(n.lower() for n in exclude_names) | {"ordinary_work", "masterpiece_archetype"}
+        if base is not None:
+            excl.add(base.name.lower())
+            v_ref = base.to_vector()
+            base_dom = base.domain
+        else:
+            v_ref = self.library["ordinary_work"].to_vector()
+            base_dom = "music"
+
+        scored: List[Tuple[float, StructuralConcept]] = []
+        for c in self.library.values():
+            if c.name.lower() in excl:
+                continue
+            orth = _cosine_orthogonality(v_ref, c.to_vector())
+            # Small bonus when associating across genuinely distinct domains (free cross-domain inspiration!)
+            bonus = 0.08 if (prefer_other_domains and c.domain != base_dom) else 0.0
+            scored.append((orth + bonus, c))
+        scored.sort(key=lambda t: (-t[0], t[1].name))
+        out: List[Tuple[StructuralConcept, float]] = []
+        for _, c in scored[: max(1, int(top_k))]:
+            out.append((c, _cosine_orthogonality(v_ref, c.to_vector())))
+        return out
+
+    @staticmethod
+    def _extract_directive_metadata(text: str) -> Dict[str, Any]:
+        """Extract title ('Call it ...'), max duration ('2 minutes max', '90 seconds'),
+        credits ('credit A, B, and C'), masterpiece vector, and inspiration vector flags."""
+        low = text.lower()
+        title: Optional[str] = None
+        m_title = re.search(
+            r"(?:call\s+it|titled?|named?)\s+['\"]?([A-Za-z0-9][A-Za-z0-9\s\-':]+?)['\"]?(?:[.,;]|$)",
+            text,
+            flags=re.IGNORECASE,
+        )
+        if m_title:
+            title = m_title.group(1).strip(" .,'\"")
+
+        max_dur_s: Optional[float] = None
+        m_min = re.search(r"(\d+(?:\.\d+)?)\s*(?:minutes?|mins?)\s*(?:max|maximum|or\s+less)?", low)
+        m_sec = re.search(r"(\d+(?:\.\d+)?)\s*(?:seconds?|secs?)\s*(?:max|maximum|or\s+less)?", low)
+        if m_min:
+            max_dur_s = float(m_min.group(1)) * 60.0
+        elif m_sec:
+            max_dur_s = float(m_sec.group(1))
+
+        credits: List[str] = []
+        m_cred = re.search(r"credits?\s+(.+?)(?:\s+where\s+relevant|[.!]|$)", text, flags=re.IGNORECASE)
+        if m_cred:
+            raw_c = m_cred.group(1).strip(" ,.")
+            parts = re.split(r",\s*(?:and\s+)?|\s+and\s+", raw_c, flags=re.IGNORECASE)
+            credits = [p.strip(" ,.") for p in parts if p.strip(" ,.")]
+
+        use_masterpiece = ("masterpiece vector" in low) or ("towards masterpieces" in low) or ("compose your first masterpiece" in low)
+        use_inspiration = ("inspiration vector" in low) or ("associate freely" in low)
+        return {
+            "title": title,
+            "max_duration_s": max_dur_s,
+            "credits": credits,
+            "use_masterpiece_vector": use_masterpiece,
+            "use_inspiration_vector": use_inspiration,
+        }
+
     def parse_instruction(self, instruction: str) -> Dict[str, Any]:
         """Parse natural-language composition directives cleanly (order-invariant across multi-word aliases!):
           - 'Inject Yngwie into Moore guitar solo, nested'
           - 'Combine drum and bass with pointillism for poetry'
           - 'Peel baroque shred from Yngwie' / 'Gary Moore without blues bends'
+          - 'Compose your first masterpiece, use masterpiece vector ... Call it ... credit ...'
         """
         text = instruction.strip()
         low = text.lower()
+        meta = self._extract_directive_metadata(text)
+
+        # Pattern 0: Free / Vector Masterpiece Composition ("Compose ... masterpiece vector / inspiration vector")
+        if meta["use_masterpiece_vector"] or meta["use_inspiration_vector"]:
+            # Resolve any explicitly mentioned library concepts + credited concepts
+            mentioned: List[StructuralConcept] = []
+            seen_n: set[str] = set()
+            for cr in meta["credits"]:
+                cc = self.resolve_concept(cr)
+                if cc.name not in seen_n:
+                    seen_n.add(cc.name)
+                    mentioned.append(cc)
+            for al, cc in self._all_aliases_longest_first():
+                if cc.name in ("ordinary_work", "masterpiece_archetype") or cc.name in seen_n:
+                    continue
+                if len(al) >= 5 and al in low:
+                    seen_n.add(cc.name)
+                    mentioned.append(cc)
+            base_c = self.library["gary_moore_solo"] if any(k in low for k in ("guitar", "solo", "song", "music", "compose")) else (mentioned[0] if mentioned else self.library["ordinary_work"])
+            if base_c.name in seen_n:
+                mentioned = [c for c in mentioned if c.name != base_c.name]
+            t_med = self._infer_target_medium("music" if ("minute" in low or "compose" in low) else None, base_c, mentioned)
+            return {
+                "mode": "vector_compose",
+                "base": base_c,
+                "injected": mentioned,
+                "target_medium": t_med,
+                **meta,
+            }
 
         # Pattern 1: Contrast-Peel ("Peel/Subtract/Remove <X> from <Y> [for <M>]")
         m_peel = re.search(
@@ -426,6 +664,7 @@ class SemanticComposer:
                 "base": base_c,
                 "injected": peel_list,
                 "target_medium": self._infer_target_medium(med_raw, base_c, peel_list),
+                **meta,
             }
 
         # Pattern 1b: "<Base> without <Peel> [for <M>]"
@@ -443,6 +682,7 @@ class SemanticComposer:
                 "base": base_c,
                 "injected": peel_list,
                 "target_medium": self._infer_target_medium(med_raw, base_c, peel_list),
+                **meta,
             }
 
         # Pattern 2: "Inject <A> into <B> [for <M>] [, nested]"
@@ -462,6 +702,7 @@ class SemanticComposer:
                 "base": base_c,
                 "injected": inj_list,
                 "target_medium": self._infer_target_medium(med_raw, base_c, inj_list),
+                **meta,
             }
 
         # Pattern 3: "Combine/Fuse/Merge/Blend <sources...> [for/into/to write <M>]"
@@ -480,6 +721,7 @@ class SemanticComposer:
                 "base": None,
                 "injected": inj_list,
                 "target_medium": self._infer_target_medium(med_raw, None, inj_list),
+                **meta,
             }
 
         # Fallback: split cleanly while preserving multi-word aliases
@@ -493,6 +735,7 @@ class SemanticComposer:
             "base": base_c,
             "injected": inj,
             "target_medium": self._infer_target_medium(None, base_c, inj),
+            **meta,
         }
 
     def _infer_target_medium(
@@ -602,9 +845,16 @@ class SemanticComposer:
         target_medium: Optional[str] = None,
         mode: str = "auto",
         context_gate: Optional[str] = None,
+        use_masterpiece_vector: Optional[bool] = None,
+        use_inspiration_vector: Optional[bool] = None,
+        inspiration_top_k: int = 3,
+        title: Optional[str] = None,
+        max_duration_s: Optional[float] = None,
+        credits: Optional[Sequence[str]] = None,
         llm_fn: Optional[Callable[[str], str]] = None,
     ) -> CompositionBlueprint:
         """Build a clean cross-domain structural `CompositionBlueprint` (`has_formal_guarantee=False`)."""
+        parsed_meta: Dict[str, Any] = {}
         if instruction is not None and base is None and not inject:
             parsed = self.parse_instruction(instruction)
             base = parsed["base"]
@@ -613,6 +863,15 @@ class SemanticComposer:
                 target_medium = parsed["target_medium"]
             if mode == "auto":
                 mode = parsed["mode"]
+            parsed_meta = parsed
+        elif instruction is not None:
+            parsed_meta = self._extract_directive_metadata(instruction)
+
+        eff_title = title if title is not None else parsed_meta.get("title")
+        eff_max_dur = max_duration_s if max_duration_s is not None else parsed_meta.get("max_duration_s")
+        eff_credits = list(credits) if credits is not None else list(parsed_meta.get("credits", []))
+        eff_mp = bool(parsed_meta.get("use_masterpiece_vector", False)) if use_masterpiece_vector is None else bool(use_masterpiece_vector)
+        eff_insp = bool(parsed_meta.get("use_inspiration_vector", False)) if use_inspiration_vector is None else bool(use_inspiration_vector)
 
         instruction_str = instruction or ""
         base_c: Optional[StructuralConcept] = None
@@ -624,14 +883,35 @@ class SemanticComposer:
         if base_c is None and not inj_cs:
             raise ValueError("Provide `instruction`, or at least one of `base` / `inject`.")
 
+        # Free cross-domain association via the Inspiration Vector!
+        insp_pairs: List[Tuple[str, float]] = []
+        if eff_insp:
+            existing_names = ([base_c.name] if base_c is not None else []) + [c.name for c in inj_cs]
+            retrieved = self.inspiration_vector_retrieve(base_c, exclude_names=existing_names, top_k=inspiration_top_k)
+            for rc, orth_v in retrieved:
+                inj_cs.append(rc)
+                insp_pairs.append((rc.name, orth_v))
+
         eff_mode = mode
         if eff_mode == "auto":
-            eff_mode = "nested_inject" if (base_c is not None and len(inj_cs) >= 1) else "orthogonal_fuse"
-        if eff_mode not in ("nested_inject", "orthogonal_fuse", "contrast_peel"):
-            raise ValueError(f"Unsupported mode {eff_mode!r}; use 'nested_inject', 'orthogonal_fuse', or 'contrast_peel'.")
+            if eff_mp or eff_insp:
+                eff_mode = "vector_compose"
+            else:
+                eff_mode = "nested_inject" if (base_c is not None and len(inj_cs) >= 1) else "orthogonal_fuse"
+        if eff_mode not in ("nested_inject", "orthogonal_fuse", "contrast_peel", "vector_compose"):
+            raise ValueError(f"Unsupported mode {eff_mode!r}; use 'nested_inject', 'orthogonal_fuse', 'contrast_peel', or 'vector_compose'.")
 
         eff_medium = self._infer_target_medium(target_medium, base_c, inj_cs)
         all_concepts = ([base_c] if base_c is not None else []) + inj_cs
+
+        # Compute 7D target structural vector (+ optional Masterpiece Vector shift `v_mp - v_ord`!)
+        v_base = base_c.to_vector() if base_c is not None else np.mean([c.to_vector() for c in inj_cs], axis=0)
+        mp_shift_vec: Optional[np.ndarray] = None
+        if eff_mp:
+            mp_shift_vec = self.masterpiece_vector()
+            v_target = np.clip(v_base + 0.65 * mp_shift_vec, -1.0, 1.0)
+        else:
+            v_target = v_base.copy()
 
         # Pairwise domain-neutral structural orthogonality (7D vector: 1 - |cos|)
         orth_scores: List[float] = []
@@ -684,6 +964,13 @@ class SemanticComposer:
                 if med_c is not None:
                     locked.extend(f"[target:{eff_medium}] {inv}" for inv in med_c.macro_invariants)
 
+            if eff_mp:
+                locked.extend(self.library["masterpiece_archetype"].macro_invariants)
+                op_rules.append(
+                    "MASTERPIECE VECTOR (v_masterpiece - v_ordinary): amplify macro-to-micro dynamic contrast, "
+                    "sharpen tension-release arc, eliminate redundant filler, and earn a climactic liberation turn."
+                )
+
             for c in inj_cs:
                 for motif in c.injectable_motifs:
                     if base_c is not None:
@@ -696,7 +983,7 @@ class SemanticComposer:
 
             if context_gate:
                 gates.append(f"Active gate: {context_gate}")
-            elif eff_mode == "nested_inject" and base_c is not None:
+            elif eff_mode in ("nested_inject", "vector_compose") and base_c is not None:
                 gates.append(
                     f"Gate injected bursts to transitional windows (e.g., bar turnarounds, cadence approaches, "
                     f"or climax peaks) — keep gate = 0 during sustained [{base_c.name}] core statements."
@@ -724,6 +1011,10 @@ class SemanticComposer:
         gigo_checks = [
             f"Target intelligibility: output MUST remain natively coherent as '{eff_medium}' (zero word-salad / random noise).",
         ]
+        if eff_max_dur is not None:
+            gigo_checks.append(f"Duration constraint: total rendered length MUST satisfy <= {eff_max_dur:.1f}s.")
+        if eff_credits:
+            gigo_checks.append(f"Attribution check: explicitly honor and credit {', '.join(eff_credits)}.")
         if eff_mode == "contrast_peel":
             peel_names = [c.name for c in (inj_cs if base_c is not None else inj_cs[1:])]
             gigo_checks.append(
@@ -743,10 +1034,16 @@ class SemanticComposer:
                 "WARNING (low structural orthogonality < 0.12): selected concepts overlap heavily; differentiate along an explicit contrast axis."
             )
 
-        op_header = "2. CONTRAST-PEEL SUBTRACTION OPERATORS:" if eff_mode == "contrast_peel" else "2. ORTHOGONAL NESTED INJECTION OPERATORS:"
+        op_header = "2. CONTRAST-PEEL SUBTRACTION OPERATORS:" if eff_mode == "contrast_peel" else "2. ORTHOGONAL NESTED INJECTION & VECTOR OPERATORS:"
+        header_meta = f"MODE: {eff_mode} | TARGET MEDIUM: {eff_medium} | ORTHOGONALITY: {orth_score:.2f} | FORMAL GUARANTEE: False (heuristic)"
+        if eff_title:
+            header_meta = f"TITLE: {eff_title} | " + header_meta
+        if eff_max_dur is not None:
+            header_meta += f" | MAX DURATION: {eff_max_dur:.0f}s"
+
         prompt_lines = [
             f"TASK: {instruction_str or f'{eff_mode} into {eff_medium}'}",
-            f"MODE: {eff_mode} | TARGET MEDIUM: {eff_medium} | STRUCTURAL ORTHOGONALITY: {orth_score:.2f} | FORMAL GUARANTEE: False (heuristic)",
+            header_meta,
             "",
             "1. LOCKED MACRO CRYSTAL INVARIANTS (do NOT overwrite):",
             *[f"   - {x}" for x in locked],
@@ -771,6 +1068,8 @@ class SemanticComposer:
             "6. GIGO COHERENCE GATES (verify before emitting):",
             *[f"   - {x}" for x in gigo_checks],
         ])
+        if eff_credits:
+            prompt_lines.extend(["", f"CREDITS: {', '.join(eff_credits)}"])
         structured_prompt = "\n".join(prompt_lines)
         rendered = llm_fn(structured_prompt) if callable(llm_fn) else None
 
@@ -789,6 +1088,13 @@ class SemanticComposer:
             target_projections=projections,
             gigo_coherence_checks=gigo_checks,
             structured_prompt=structured_prompt,
+            title=eff_title,
+            max_duration_s=eff_max_dur,
+            credits=eff_credits,
+            masterpiece_vector_applied=eff_mp,
+            masterpiece_shift_7d=None if mp_shift_vec is None else [round(float(x), 4) for x in mp_shift_vec],
+            inspiration_associations=insp_pairs,
+            target_vector_7d=[round(float(x), 4) for x in v_target],
             has_formal_guarantee=False,
             guarantee_tier="structural_heuristic_no_fwer",
             guarantee_summary=(

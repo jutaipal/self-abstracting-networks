@@ -206,3 +206,42 @@ def test_certified_residual_injector_predictor_contract_scale_invariant_and_zero
     assert inj_noise.report_ is not None and inj_noise.report_.base_injection_accepted is False
     pred_noise = inj_noise.predict(X_noise_te, base_pred=base_te / scale_f)
     np.testing.assert_allclose(pred_noise.mean, base_te / scale_f, atol=1e-12)
+
+
+def test_semantic_composer_masterpiece_and_inspiration_vectors_directive():
+    """Verify masterpiece vector (`v_masterpiece - v_ordinary`), free cross-domain inspiration
+    vector retrieval, metadata directives (title, max duration, credits), and scientific concepts."""
+    comp = SemanticComposer()
+    prompt = (
+        "Compose your first masterpiece, use masterpiece vector that points from ordinary works "
+        "of the same artist towards masterpieces. Call it Information wants to be free. "
+        "Short 2 minutes max. Associate freely to take inspiration using the inspiration vector "
+        "from other areas that you know, credit Autoseed and Hierarchical Self Abstractors, "
+        "and Splintered Hyperspheres where relevant"
+    )
+    bp = comp.compose(prompt)
+
+    assert bp.mode == "vector_compose"
+    assert bp.title == "Information wants to be free"
+    assert bp.max_duration_s == 120.0
+    assert bp.credits == [
+        "Autoseed",
+        "Hierarchical Self Abstractors",
+        "Splintered Hyperspheres",
+    ]
+    assert bp.masterpiece_vector_applied is True
+    assert bp.masterpiece_shift_7d is not None and len(bp.masterpiece_shift_7d) == 7
+    assert bp.target_vector_7d is not None and len(bp.target_vector_7d) == 7
+    # Free cross-domain inspiration retrieval MUST attach orthogonal external concepts
+    assert len(bp.inspiration_associations) >= 2
+    insp_names = {name for name, _ in bp.inspiration_associations}
+    assert any(n in insp_names for n in ("drum_and_bass", "pointillism", "poetry", "architecture", "biophysics"))
+    # Credited scientific concepts MUST be present in the structural injection list
+    inj_names = {c.name for c in bp.injected_concepts}
+    assert {"autoseed", "hierarchical_self_abstractor", "splintered_hyperspheres"}.issubset(inj_names)
+    assert bp.orthogonality_score > 0.35
+    assert bp.has_formal_guarantee is False
+    assert "TITLE: Information wants to be free" in bp.structured_prompt
+    assert "MAX DURATION: 120s" in bp.structured_prompt
+    assert "CREDITS: Autoseed, Hierarchical Self Abstractors, Splintered Hyperspheres" in bp.structured_prompt
+
