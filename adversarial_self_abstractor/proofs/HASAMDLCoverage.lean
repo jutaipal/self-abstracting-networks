@@ -343,4 +343,176 @@ example : best (weight Nat.succ 4) exampleLo [0,1,2,3] 4 = 12 := by decide
 example : best (weight Nat.succ 4) exampleLo [0,1,2,3] 0 = 0 := by decide
 example : best (weight Nat.succ 4) exampleHi [0,1,2,3] 10 = 15 := by decide
 
+
+/-! ## 4. An exact infinite example, with B observations per question
+
+The hidden trace is quiet or has a single spike. Code 0 denotes quiet.
+Code 1 followed by i ones and a zero denotes spike i. These codewords
+specify a distribution on hidden instances, not extra input to the solver.
+A solver sees only queried bits, with unlimited internal computation.
+Answers are some true (all clear), some false (witness exists), or none.
+-/
+
+abbrev Method := Trace → Option Bool
+
+def Honest (a : Method) : Prop :=
+  ∀ f, (f = quiet ∨ ∃ i, f = spike i) → ∀ b, a f = some b → (b = true ↔ Clear f)
+
+/-- A relaxation of B-probe adaptive computation. Each run has a transcript
+of at most B positions fixing its output. The matching optimum below is
+actually implemented by a fixed B-probe scan. -/
+def Probes (a : Method) (B : Nat) : Prop :=
+  ∀ f, ∃ qs : List Nat, qs.length ≤ B ∧
+    ∀ g, (∀ j ∈ qs, g j = f j) → a g = a f
+
+theorem quiet_open {a : Method} {B : Nat} (ha : Honest a) (hb : Probes a B) :
+    a quiet = none := by
+  obtain ⟨qs, _, eq⟩ := hb quiet
+  obtain ⟨i, gap⟩ := hidden_spike qs
+  obtain ⟨clean, bad⟩ := gap i (Nat.le_refl i)
+  cases out : a quiet with
+  | none => rfl
+  | some b =>
+    have yes := (ha quiet (.inl rfl) b out).2 (fun _ => rfl)
+    have same : a (spike i) = some b := Eq.trans (eq _ clean) out
+    exact (bad ((ha _ (.inr ⟨i, rfl⟩) b same).1 yes)).elim
+
+def found (a : Method) (i : Nat) := (a (spike i)).isSome
+
+theorem support_on_quiet_path {a : Method} {B : Nat} (ha : Honest a) (hb : Probes a B) :
+    ∃ qs : List Nat, qs.length ≤ B ∧ ∀ i, found a i = true → i ∈ qs := by
+  obtain ⟨qs, size, eq⟩ := hb quiet
+  refine ⟨qs, size, ?_⟩
+  intro i hit
+  by_cases mem : i ∈ qs
+  · exact mem
+  · have same : a (spike i) = a quiet := by
+      apply eq
+      intro j hj
+      have ne : j ≠ i := by intro e; exact mem (e ▸ hj)
+      simp [quiet, spike, ne]
+    simp [found, same, quiet_open ha hb] at hit
+
+/-- For start 0, the first n spike masses in units 2^(-(n+1)).
+At general start k the units are 2^(-(k+n+1)). -/
+def score (f : Nat → Bool) (start : Nat) : Nat → Nat
+  | 0 => 0
+  | n+1 => (if f start then 2^n else 0) + score f (start+1) n
+
+theorem score_all (n k : Nat) :
+    score (fun _ => true) k n + 1 = 2^n := by
+  induction n generalizing k with
+  | zero => rfl
+  | succ n ih =>
+    simp only [score, if_true, Nat.pow_succ]
+    have := ih (k+1)
+    omega
+
+theorem score_bound (f : Nat → Bool) (n k B : Nat) (hB : B ≤ n)
+    (qs : List Nat) (size : qs.length ≤ B)
+    (support : ∀ i ≥ k, f i = true → i ∈ qs) :
+    score f k n + 2^(n-B) ≤ 2^n := by
+  induction n generalizing k B qs with
+  | zero => simp [score]
+  | succ n ih =>
+    rw [score]
+    cases hit : f k with
+    | true =>
+      have mem := support k (Nat.le_refl k) hit
+      have pos := List.length_pos_of_mem mem
+      have shorter := List.length_erase_of_mem mem
+      have small := ih (k+1) (B-1) (by omega) (qs.erase k) (by omega)
+        (fun i hi ok => (List.mem_erase_of_ne (by omega : i ≠ k)).2
+          (support i (by omega) ok))
+      rw [if_pos rfl, Nat.pow_succ, show n+1-B = n-(B-1) by omega]
+      omega
+    | false =>
+      rw [if_neg (by decide : false ≠ true)]
+      have tail : ∀ i ≥ k+1, f i = true → i ∈ qs :=
+        fun i hi h => support i (by omega) h
+      by_cases z : B = 0
+      · subst B
+        have small := ih (k+1) 0 (by omega) qs size tail
+        simp only [Nat.sub_zero] at small ⊢
+        omega
+      · have ceiling : score f (k+1) n ≤ 2^n := by
+          have weak (m j : Nat) : score f j m ≤ 2^m := by
+            induction m generalizing j with
+            | zero => simp [score]
+            | succ m rec =>
+              rw [score, Nat.pow_succ]
+              have := rec (j+1)
+              split <;> omega
+          exact weak _ _
+        have tailWeight : 2^(n+1-B) ≤ 2^n :=
+          Nat.pow_le_pow_right (by decide) (by omega)
+        rw [Nat.pow_succ]
+        omega
+
+theorem optimum_upper {a : Method} {B : Nat} (ha : Honest a) (hb : Probes a B) :
+    a quiet = none ∧ ∀ n ≥ B, score (found a) 0 n + 2^(n-B) ≤ 2^n := by
+  obtain ⟨qs, size, support⟩ := support_on_quiet_path ha hb
+  exact ⟨quiet_open ha hb, fun n hn =>
+    score_bound _ n 0 B hn qs size (fun i _ => support i)⟩
+
+def scan (B : Nat) (f : Trace) : Option Bool :=
+  if check (List.range B) f then none else some false
+
+theorem scan_honest (B : Nat) : Honest (scan B) := by
+  intro f _ b h
+  unfold scan at h
+  split at h
+  · contradiction
+  next miss =>
+    have bad : ¬ Clear f := fun hc => miss ((check_spec _ f).2 (fun i _ => hc i))
+    simp at h
+    simp [bad, ← h]
+
+theorem scan_cost (B : Nat) : Probes (scan B) B := by
+  intro f
+  refine ⟨List.range B, by simp, ?_⟩
+  intro g agree
+  have iffCheck : check (List.range B) g = true ↔ check (List.range B) f = true := by
+    rw [check_spec, check_spec]
+    exact ⟨fun h i hi => (agree i hi).symm.trans (h i hi),
+           fun h i hi => (agree i hi).trans (h i hi)⟩
+  simp only [scan, iffCheck]
+
+theorem scan_found (B i : Nat) : found (scan B) i = true ↔ i < B := by
+  have clear : check (List.range B) (spike i) = true ↔ ¬ i < B := by
+    rw [check_spec]
+    constructor
+    · intro h hi
+      have contra := h i (List.mem_range.mpr hi)
+      simp [spike] at contra
+    · intro h j hj
+      have := List.mem_range.mp hj
+      simp [spike, show j ≠ i by omega]
+  simp [found, scan, clear]
+
+theorem scan_score (B n k : Nat) (width : B ≤ n+k) :
+    score (found (scan B)) k n + 2^(n-(B-k)) = 2^n := by
+  induction n generalizing k with
+  | zero => simp [score]
+  | succ n ih =>
+    simp only [score, scan_found, Nat.pow_succ]
+    have rest := ih (k+1) (by omega)
+    by_cases hit : k < B
+    · rw [if_pos hit, show n+1-(B-k) = n-(B-(k+1)) by omega]
+      omega
+    · rw [if_neg hit, show B-k = 0 by omega, Nat.sub_zero]
+      rw [show B-(k+1) = 0 by omega, Nat.sub_zero] at rest
+      omega
+
+/-- For every n ≥ B, exactly 2^n - 2^(n-B) units out of 2^(n+1).
+This is (1 - 2^(-B))/2 of the full prior including quiet. -/
+theorem optimum_attained (B : Nat) :
+    Honest (scan B) ∧ Probes (scan B) B ∧
+    ∀ n ≥ B, score (found (scan B)) 0 n + 2^(n-B) = 2^n :=
+  ⟨scan_honest B, scan_cost B, fun n hn => scan_score B n 0 hn⟩
+
+example : score (found (scan 0)) 0 4 = 0 := by decide
+example : score (found (scan 4)) 0 4 = 15 := by decide
+example : score (found (scan 4)) 0 8 = 240 := by decide
+example : score (found (scan 10)) 0 10 = 1023 := by decide
 end HASAMDLCoverage
