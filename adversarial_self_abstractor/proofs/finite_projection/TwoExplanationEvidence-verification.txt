@@ -1,0 +1,9 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+nohup lean -j1 -DwarningAsError=true TwoExplanationEvidence.lean
+6c97bec50b578db4f81ef4ebaa801a71560fa53aa61c2a21a31b531166fe2dc3  TwoExplanationEvidence.lean
+'TwoExplanationEvidence.hits_bound' depends on axioms: [propext]
+'TwoExplanationEvidence.one_outcome' depends on axioms: [propext]
+'TwoExplanationEvidence.multiple_bound' depends on axioms: [propext]
+'TwoExplanationEvidence.two_bound' depends on axioms: [propext]
+'TwoExplanationEvidence.concrete' does not depend on any axioms
+Exit code 0
