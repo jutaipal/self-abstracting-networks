@@ -1,0 +1,40 @@
+{
+  "species": "Mg",
+  "e": 10.0,
+  "unit": "cm^-1",
+  "test_edges": 51,
+  "director": {
+    "family": "hybrid",
+    "mode": "L",
+    "bits": 608,
+    "val_rmse": 9.837576618132019,
+    "test_rmse": 6.965860929312108,
+    "accepted": true,
+    "success": true,
+    "program": "476e43a3f2bdd902db500077ffa7cff7fc175301c6caf7ad30193d087371029f0c0102070d15160e0520171f2173603faa8d63d0ecf3876a2c21a293d91ce7add01e19d131a7661571f13a4b"
+  },
+  "enumerate": {
+    "family": "hybrid",
+    "mode": "L",
+    "bits": 608,
+    "val_rmse": 9.837576618132019,
+    "test_rmse": 6.965860929312108,
+    "accepted": true,
+    "success": true,
+    "program": "476e43a3f2bdd902db500077ffa7cff7fc175301c6caf7ad30193d087371029f0c0102070d15160e0520171f2173603faa8d63d0ecf3876a2c21a293d91ce7add01e19d131a7661571f13a4b"
+  },
+  "descriptive_catalogue": {
+    "achieved": true,
+    "family": "hybrid",
+    "bits": 320,
+    "rmse": 9.712055191212912,
+    "program": "457243a72be502cffffdff99ff3c17301c1ff81f023409501820040102070d775f6ba80ac2712b9a"
+  },
+  "descriptive_graph_bound": {
+    "floor": 1.260125217393827,
+    "status": "witness",
+    "bits": 1088,
+    "rmse": 3.239531901734412,
+    "program": "ff00030f0374aee8aba2f745eef558a2b13f49c29385233a4674ac683550689b0136026af4d5f9abb35766ce4c6d98d92b4e569cabf957f2afa55f4abd95c528c25184937926f24aa4954929925324a64a048cf919f20b241648239047208e411c82390651f963f2c7758eeb1dbe3b7c76f8edf1dbe3bcc6f38de71bba37746ee8ddd1bba347c68f"
+  }
+}
