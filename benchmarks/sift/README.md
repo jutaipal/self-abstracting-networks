@@ -2,6 +2,26 @@
 
 **An opt-in, bounded Linux pilot.** The loop finds numeric time series, fits equations with and without literature hints, saves the exact unexplained sequence and ranks follow-up questions. The output is a corpus of predictive tests. It does not establish causal laws, absolute incompressibility or novelty.
 
+## Four-hour cross-domain run
+
+For an existing `sift-science-loop` checkout, run the following on Linux. For a fresh checkout, see the setup below and replace its last command with this launcher.
+
+```bash
+cd ~/sift-san &&
+git pull --ff-only &&
+SIFT_RUN="$HOME/sift-runs/survey-$(date -u +%Y%m%dT%H%M%SZ)" bash benchmarks/sift/start.sh --survey --hours 4 --cpu-only --per-arm 2
+```
+
+This runs up to four CPU training workers, no GPU and no paid API. The optional `--openai` flag enables two bounded requests after the whole survey. The combined local reservation stays at $1 per rolling day. There is no model call per panel. The after-run scout sees metadata for candidates still in the queue. Today's intake cannot depend on those suggestions.
+
+[Long candidate list](survey_pilot/queue.csv) · [Survey details and results](survey_pilot/README.md) · [Network checks](tests/test_survey.py)
+
+* `--survey` activates the three-way experiment and both EKI conditions, then advances through fresh panels of up to eight series. The 5,052 candidate series include many members of the same archive. Up to 1,500 NOAA stations can join the queue from the live inventory. The initial catalogue is finite. The cursor never rewinds to fill time. Rejected sources are logged. There is no promise that every entry will pass or that every host will respond.
+* The four hours cover collection, training and review. Stop early on a depleted inventory, repeated panel failures, insufficient space or STOP. Allow 10 seconds to close the survey, or 85 seconds with the optional adviser. Polling, process cleanup and operating-system delays can add seconds. On fast hosts, `status.json` gives the next panel start time during deliberate pauses based on measured storage use, the remaining entries and the deadline. Test with `--small --panels 2` for two panels and three horizons. Normal surveys use 15 horizons.
+* Read `log`, `status.json` and `progress.json` in the directory printed at launch. For a running panel, read `inflight/NNNNN/status.json`. To stop gracefully, use the printed STOP command. A partial panel remains in `inflight/` for resumption with the same code and directory. Completed panels are preserved individually under `panels/`. Each ZIP contains all fits, plans, literature metadata, score rows and report. Working copies are removed only after verifying the archive. No partial panel can enter the ranked list.
+* Read `REPORT.md` and `ranked.json` first. Share `review.zip` or, with optional model review, `morning.zip` for a quick assessment. For full reproduction supply the individual panel ZIPs as well. Use a new directory for a new run. Keep the temporary cache for exact residual reconstruction. New downloads are restricted to known endpoints. Source terms apply.
+* A four-hour budget does not imply four hours of data are scientifically independent. Source labels, seasonal clocks, historical publication exposure and common physical mechanisms may correlate the series. An EKI-on run with no useful titles is an uninformative comparison. Inspect the nonempty hint counts. A model screening a lead cannot establish originality.
+
 ## Run locally
 
 From a fresh working directory on Linux with Git, Python 3.10+, NumPy and `taskset` installed, use a sparse checkout to avoid downloading unrelated experiments.

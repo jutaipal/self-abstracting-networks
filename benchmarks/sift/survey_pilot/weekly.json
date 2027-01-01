@@ -1,0 +1,78 @@
+{
+  "forecast_taylor": {
+    "n": 807,
+    "original_gain_pct": 57.479885932688134,
+    "original_net_bits": 320,
+    "original_reference": "ridge",
+    "original_rmse": {
+      "linear": 173.18662888996406,
+      "persistence": 904.9505617474025,
+      "reference": 407.30518412015385,
+      "ridge": 407.30518412015385,
+      "rotated": 904.9505617474025,
+      "seasonal": 3108.871781037193,
+      "sift": 173.18662888996406,
+      "solo": 169.9386943909512
+    },
+    "comparisons": {
+      "last_week": {
+        "rmse": 717.6681440998772,
+        "code_bits": 13584
+      },
+      "last_week_change": {
+        "rmse": 191.52428416530103,
+        "code_bits": 13120
+      },
+      "weekly_ridge": {
+        "rmse": 193.51354140297187,
+        "code_bits": 14184
+      },
+      "two_seasons": {
+        "rmse": 180.92708726054505,
+        "code_bits": 14568
+      },
+      "blind_sift": {
+        "rmse": 173.18662888996406,
+        "code_bits": 14824
+      }
+    }
+  },
+  "nab_nyc_taxi": {
+    "n": 2064,
+    "original_gain_pct": 13.71476378772064,
+    "original_net_bits": 24,
+    "original_reference": "ridge",
+    "original_rmse": {
+      "linear": 989.4776228320029,
+      "persistence": 1569.560799613118,
+      "reference": 1146.7519430527898,
+      "ridge": 1146.7519430527898,
+      "rotated": 1569.560799613118,
+      "seasonal": 5184.751138690751,
+      "sift": 989.4776228320029,
+      "solo": 999.3829331607695
+    },
+    "comparisons": {
+      "last_week": {
+        "rmse": 4505.809846634787,
+        "code_bits": 41928
+      },
+      "last_week_change": {
+        "rmse": 1121.3459025815514,
+        "code_bits": 39688
+      },
+      "weekly_ridge": {
+        "rmse": 1043.23636691215,
+        "code_bits": 40376
+      },
+      "two_seasons": {
+        "rmse": 956.5071012735983,
+        "code_bits": 40440
+      },
+      "blind_sift": {
+        "rmse": 989.4776228320029,
+        "code_bits": 41112
+      }
+    }
+  }
+}
