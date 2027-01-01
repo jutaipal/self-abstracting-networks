@@ -1,0 +1,4354 @@
+{
+  "base": "2558dbfb6e0a952b9161ee0f1ddb5dd986d2564f",
+  "choices_sha256": "6898e84cd8a7f1453df62ea123927798fd3ecdd3b905c4d355943656d35739fc",
+  "counterexample": {
+    "cases": [
+      {
+        "d": -1,
+        "errors_after": 0,
+        "errors_before": 4,
+        "learned_weights": [
+          1,
+          3,
+          3
+        ],
+        "response": 1
+      },
+      {
+        "d": 0,
+        "errors_after": 0,
+        "errors_before": 0,
+        "learned_weights": [
+          2,
+          2,
+          3
+        ],
+        "response": 2
+      },
+      {
+        "d": 1,
+        "errors_after": 0,
+        "errors_before": 4,
+        "learned_weights": [
+          3,
+          1,
+          3
+        ],
+        "response": 3
+      }
+    ],
+    "n_after": 5,
+    "n_before": 6,
+    "new_input": [
+      1,
+      0,
+      0
+    ],
+    "observations": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "values": [
+      4,
+      3
+    ]
+  },
+  "counts": {
+    "additional": 103,
+    "record": 17,
+    "result": 16,
+    "stated": 6
+  },
+  "documentary": [
+    "archive_delivery",
+    "claude_combination_proposals",
+    "claude_ensemble_control_gap",
+    "claude_priorart_reachability",
+    "claude_priorart_sequence_models",
+    "claude_review_request_20261227",
+    "claude_scaling_framing",
+    "claude_vep_power_analysis",
+    "guide",
+    "music_extraction",
+    "peeler_review",
+    "perceptual_guidance",
+    "preserve",
+    "regulatory_context",
+    "review",
+    "snapshot",
+    "theory_timing"
+  ],
+  "early_by_actor": {
+    "ChatGPT": 8,
+    "Claude": 2,
+    "JT": 8
+  },
+  "early_examples": {
+    "12 Dec": [
+      "algebra_request",
+      "algebra_rewrite"
+    ],
+    "16 Dec": [
+      "proxy_request",
+      "proxy_trap",
+      "path_early"
+    ],
+    "17 Dec": [
+      "sign_trap",
+      "anchor_path",
+      "benchmark_request",
+      "critique",
+      "adoption"
+    ],
+    "18 Dec before 09:44 UTC": [
+      "global_certificate",
+      "trap_design",
+      "trap_request"
+    ],
+    "2 Dec": [
+      "dream",
+      "mdl",
+      "prototype"
+    ],
+    "3–9 Dec": [
+      "hasse_graph",
+      "wake_sleep"
+    ]
+  },
+  "excluded_groups": [
+    "claude_review",
+    "guide",
+    "preamble",
+    "programme"
+  ],
+  "full_sc_plan_sha256": "bb02644458473dcd9f4f5a2ba34e2c41c4a362c05861546112186c85518900ff",
+  "ledger_sha256": "e278b3c7024e48da65b3bb9ac6c8f143227fa19810c7873bb8aff1e8ee34c4a7",
+  "link_sensitivity": {
+    "all": {
+      "omitted": [],
+      "shared_extra": {
+        "asa_loop": [
+          "adversary",
+          "direction"
+        ],
+        "asa_request": [
+          "adversary",
+          "composition",
+          "creativity",
+          "decomposition",
+          "direction",
+          "duality",
+          "mixer",
+          "planning",
+          "translation"
+        ],
+        "bounded_graph": [
+          "duality",
+          "frames"
+        ],
+        "deep_request": [
+          "mixer",
+          "planning"
+        ],
+        "deep_transfer": [
+          "mixer",
+          "planning"
+        ],
+        "dream": [
+          "compression",
+          "origins"
+        ],
+        "duality": [
+          "duality",
+          "translation"
+        ],
+        "duality_request": [
+          "duality",
+          "translation"
+        ],
+        "expressive_error": [
+          "composition",
+          "creativity"
+        ],
+        "extract": [
+          "decomposition",
+          "translation"
+        ],
+        "frame_question": [
+          "duality",
+          "frames"
+        ],
+        "frame_rule": [
+          "duality",
+          "frames"
+        ],
+        "graph_theory": [
+          "duality",
+          "frames"
+        ],
+        "hierarchical_graph": [
+          "decomposition",
+          "translation"
+        ],
+        "holm_peeler": [
+          "composition",
+          "decomposition",
+          "duality",
+          "translation"
+        ],
+        "inference_engine": [
+          "direction",
+          "inference"
+        ],
+        "inference_request": [
+          "direction",
+          "inference"
+        ],
+        "mdl": [
+          "compression",
+          "origins"
+        ],
+        "mix_request": [
+          "composition",
+          "creativity",
+          "duality",
+          "mixer",
+          "planning",
+          "translation"
+        ],
+        "mix_theory": [
+          "mixer",
+          "planning"
+        ],
+        "music_mission": [
+          "composition",
+          "creativity",
+          "duality",
+          "mixer",
+          "planning",
+          "translation"
+        ],
+        "nest_request": [
+          "composition",
+          "creativity",
+          "duality",
+          "mixer",
+          "planning",
+          "translation"
+        ],
+        "ordinary_vision": [
+          "composition",
+          "creativity"
+        ],
+        "peeler": [
+          "composition",
+          "decomposition",
+          "duality",
+          "translation"
+        ],
+        "sc": [
+          "composition",
+          "creativity",
+          "duality",
+          "translation"
+        ],
+        "sc_origin": [
+          "composition",
+          "creativity",
+          "duality",
+          "translation"
+        ],
+        "sc_path": [
+          "composition",
+          "creativity",
+          "duality",
+          "translation"
+        ],
+        "seam_vector": [
+          "composition",
+          "creativity"
+        ],
+        "tail_request": [
+          "composition",
+          "creativity",
+          "duality",
+          "translation"
+        ],
+        "topology_request": [
+          "composition",
+          "creativity",
+          "decomposition",
+          "duality",
+          "translation"
+        ],
+        "vector_impl": [
+          "composition",
+          "creativity"
+        ],
+        "vector_request": [
+          "composition",
+          "creativity"
+        ],
+        "vision_design": [
+          "composition",
+          "creativity"
+        ],
+        "vision_handoff": [
+          "composition",
+          "creativity"
+        ],
+        "vision_request": [
+          "composition",
+          "creativity"
+        ]
+      },
+      "skipped": [],
+      "touched": [
+        "adversary",
+        "composition",
+        "compression",
+        "creativity",
+        "decomposition",
+        "direction",
+        "duality",
+        "inference",
+        "mixer",
+        "origins",
+        "planning",
+        "translation"
+      ]
+    },
+    "without_asa_request": {
+      "omitted": [],
+      "shared_extra": {
+        "asa_loop": [
+          "adversary",
+          "direction"
+        ],
+        "bounded_graph": [
+          "duality",
+          "frames"
+        ],
+        "deep_request": [
+          "mixer",
+          "planning"
+        ],
+        "deep_transfer": [
+          "mixer",
+          "planning"
+        ],
+        "dream": [
+          "compression",
+          "origins"
+        ],
+        "duality": [
+          "duality",
+          "translation"
+        ],
+        "duality_request": [
+          "duality",
+          "translation"
+        ],
+        "expressive_error": [
+          "composition",
+          "creativity"
+        ],
+        "extract": [
+          "decomposition",
+          "translation"
+        ],
+        "frame_question": [
+          "duality",
+          "frames"
+        ],
+        "frame_rule": [
+          "duality",
+          "frames"
+        ],
+        "graph_theory": [
+          "duality",
+          "frames"
+        ],
+        "hierarchical_graph": [
+          "decomposition",
+          "translation"
+        ],
+        "holm_peeler": [
+          "composition",
+          "decomposition",
+          "duality",
+          "translation"
+        ],
+        "inference_engine": [
+          "direction",
+          "inference"
+        ],
+        "inference_request": [
+          "direction",
+          "inference"
+        ],
+        "mdl": [
+          "compression",
+          "origins"
+        ],
+        "mix_request": [
+          "composition",
+          "creativity",
+          "duality",
+          "mixer",
+          "planning",
+          "translation"
+        ],
+        "mix_theory": [
+          "mixer",
+          "planning"
+        ],
+        "music_mission": [
+          "composition",
+          "creativity",
+          "duality",
+          "mixer",
+          "planning",
+          "translation"
+        ],
+        "nest_request": [
+          "composition",
+          "creativity",
+          "duality",
+          "mixer",
+          "planning",
+          "translation"
+        ],
+        "ordinary_vision": [
+          "composition",
+          "creativity"
+        ],
+        "peeler": [
+          "composition",
+          "decomposition",
+          "duality",
+          "translation"
+        ],
+        "sc": [
+          "composition",
+          "creativity",
+          "duality",
+          "translation"
+        ],
+        "sc_origin": [
+          "composition",
+          "creativity",
+          "duality",
+          "translation"
+        ],
+        "sc_path": [
+          "composition",
+          "creativity",
+          "duality",
+          "translation"
+        ],
+        "seam_vector": [
+          "composition",
+          "creativity"
+        ],
+        "tail_request": [
+          "composition",
+          "creativity",
+          "duality",
+          "translation"
+        ],
+        "topology_request": [
+          "composition",
+          "creativity",
+          "decomposition",
+          "duality",
+          "translation"
+        ],
+        "vector_impl": [
+          "composition",
+          "creativity"
+        ],
+        "vector_request": [
+          "composition",
+          "creativity"
+        ],
+        "vision_design": [
+          "composition",
+          "creativity"
+        ],
+        "vision_handoff": [
+          "composition",
+          "creativity"
+        ],
+        "vision_request": [
+          "composition",
+          "creativity"
+        ]
+      },
+      "skipped": [
+        "asa_request"
+      ],
+      "touched": [
+        "composition",
+        "compression",
+        "creativity",
+        "decomposition",
+        "direction",
+        "duality",
+        "inference",
+        "origins",
+        "translation"
+      ]
+    },
+    "without_both": {
+      "omitted": [
+        "compares",
+        "context",
+        "contrasts",
+        "documents",
+        "generalises",
+        "interprets",
+        "means_for",
+        "motivated_by",
+        "parallels",
+        "related",
+        "summarises"
+      ],
+      "shared_extra": {
+        "asa_request": [
+          "adversary",
+          "direction"
+        ],
+        "deep_request": [
+          "mixer",
+          "planning"
+        ],
+        "deep_transfer": [
+          "mixer",
+          "planning"
+        ],
+        "duality_request": [
+          "duality",
+          "translation"
+        ],
+        "expressive_error": [
+          "composition",
+          "creativity"
+        ],
+        "frame_question": [
+          "duality",
+          "frames"
+        ],
+        "frame_rule": [
+          "duality",
+          "frames"
+        ],
+        "mix_request": [
+          "composition",
+          "creativity",
+          "mixer",
+          "planning",
+          "translation"
+        ],
+        "mix_theory": [
+          "mixer",
+          "planning"
+        ],
+        "nest_request": [
+          "composition",
+          "creativity",
+          "planning",
+          "translation"
+        ],
+        "sc": [
+          "composition",
+          "creativity",
+          "translation"
+        ],
+        "sc_origin": [
+          "composition",
+          "creativity",
+          "translation"
+        ],
+        "sc_path": [
+          "composition",
+          "creativity",
+          "translation"
+        ],
+        "seam_vector": [
+          "composition",
+          "creativity"
+        ],
+        "vector_impl": [
+          "composition",
+          "creativity"
+        ],
+        "vector_request": [
+          "composition",
+          "creativity"
+        ]
+      },
+      "skipped": [],
+      "touched": [
+        "compression",
+        "inference",
+        "origins"
+      ]
+    },
+    "without_retro_links": {
+      "omitted": [
+        "context",
+        "documents",
+        "generalises",
+        "interprets",
+        "means_for",
+        "motivated_by"
+      ],
+      "shared_extra": {
+        "asa_loop": [
+          "adversary",
+          "direction"
+        ],
+        "asa_request": [
+          "adversary",
+          "composition",
+          "creativity",
+          "direction",
+          "duality",
+          "mixer",
+          "planning",
+          "translation"
+        ],
+        "bounded_graph": [
+          "duality",
+          "frames"
+        ],
+        "deep_request": [
+          "mixer",
+          "planning"
+        ],
+        "deep_transfer": [
+          "mixer",
+          "planning"
+        ],
+        "dream": [
+          "compression",
+          "origins"
+        ],
+        "duality": [
+          "duality",
+          "translation"
+        ],
+        "duality_request": [
+          "duality",
+          "translation"
+        ],
+        "expressive_error": [
+          "composition",
+          "creativity"
+        ],
+        "extract": [
+          "decomposition",
+          "translation"
+        ],
+        "frame_question": [
+          "duality",
+          "frames"
+        ],
+        "frame_rule": [
+          "duality",
+          "frames"
+        ],
+        "graph_theory": [
+          "duality",
+          "frames"
+        ],
+        "hierarchical_graph": [
+          "decomposition",
+          "translation"
+        ],
+        "holm_peeler": [
+          "composition",
+          "decomposition",
+          "duality",
+          "translation"
+        ],
+        "inference_engine": [
+          "direction",
+          "inference"
+        ],
+        "inference_request": [
+          "direction",
+          "inference"
+        ],
+        "mdl": [
+          "compression",
+          "origins"
+        ],
+        "mix_request": [
+          "composition",
+          "creativity",
+          "duality",
+          "mixer",
+          "planning",
+          "translation"
+        ],
+        "mix_theory": [
+          "mixer",
+          "planning"
+        ],
+        "music_mission": [
+          "composition",
+          "creativity",
+          "duality",
+          "mixer",
+          "planning",
+          "translation"
+        ],
+        "nest_request": [
+          "composition",
+          "creativity",
+          "duality",
+          "mixer",
+          "planning",
+          "translation"
+        ],
+        "ordinary_vision": [
+          "composition",
+          "creativity"
+        ],
+        "peeler": [
+          "composition",
+          "decomposition",
+          "duality",
+          "translation"
+        ],
+        "sc": [
+          "composition",
+          "creativity",
+          "duality",
+          "translation"
+        ],
+        "sc_origin": [
+          "composition",
+          "creativity",
+          "duality",
+          "translation"
+        ],
+        "sc_path": [
+          "composition",
+          "creativity",
+          "duality",
+          "translation"
+        ],
+        "seam_vector": [
+          "composition",
+          "creativity"
+        ],
+        "tail_request": [
+          "composition",
+          "creativity",
+          "duality",
+          "translation"
+        ],
+        "topology_request": [
+          "composition",
+          "creativity",
+          "decomposition",
+          "duality",
+          "translation"
+        ],
+        "vector_impl": [
+          "composition",
+          "creativity"
+        ],
+        "vector_request": [
+          "composition",
+          "creativity"
+        ],
+        "vision_design": [
+          "composition",
+          "creativity"
+        ],
+        "vision_handoff": [
+          "composition",
+          "creativity"
+        ],
+        "vision_request": [
+          "composition",
+          "creativity"
+        ]
+      },
+      "skipped": [],
+      "touched": [
+        "adversary",
+        "composition",
+        "compression",
+        "creativity",
+        "direction",
+        "duality",
+        "inference",
+        "mixer",
+        "origins",
+        "planning",
+        "translation"
+      ]
+    },
+    "without_weak": {
+      "omitted": [
+        "compares",
+        "context",
+        "contrasts",
+        "interprets",
+        "parallels",
+        "related",
+        "summarises"
+      ],
+      "shared_extra": {
+        "asa_request": [
+          "adversary",
+          "direction"
+        ],
+        "deep_request": [
+          "mixer",
+          "planning"
+        ],
+        "deep_transfer": [
+          "mixer",
+          "planning"
+        ],
+        "duality_request": [
+          "duality",
+          "translation"
+        ],
+        "expressive_error": [
+          "composition",
+          "creativity"
+        ],
+        "frame_question": [
+          "duality",
+          "frames"
+        ],
+        "frame_rule": [
+          "duality",
+          "frames"
+        ],
+        "mix_request": [
+          "composition",
+          "creativity",
+          "mixer",
+          "planning",
+          "translation"
+        ],
+        "mix_theory": [
+          "mixer",
+          "planning"
+        ],
+        "nest_request": [
+          "composition",
+          "creativity",
+          "planning",
+          "translation"
+        ],
+        "sc": [
+          "composition",
+          "creativity",
+          "translation"
+        ],
+        "sc_origin": [
+          "composition",
+          "creativity",
+          "translation"
+        ],
+        "sc_path": [
+          "composition",
+          "creativity",
+          "translation"
+        ],
+        "seam_vector": [
+          "composition",
+          "creativity"
+        ],
+        "vector_impl": [
+          "composition",
+          "creativity"
+        ],
+        "vector_request": [
+          "composition",
+          "creativity"
+        ]
+      },
+      "skipped": [],
+      "touched": [
+        "adversary",
+        "composition",
+        "compression",
+        "creativity",
+        "direction",
+        "inference",
+        "origins",
+        "translation"
+      ]
+    }
+  },
+  "matched_label_control": {
+    "12": 17
+  },
+  "membership": {
+    "adoption": [
+      "testing"
+    ],
+    "algebra_request": [
+      "origins"
+    ],
+    "algebra_rewrite": [
+      "origins"
+    ],
+    "anchor_bench": [
+      "testing"
+    ],
+    "anchor_path": [
+      "testing"
+    ],
+    "api_advice": [
+      "composition"
+    ],
+    "api_mission": [
+      "direction"
+    ],
+    "api_review_request": [
+      "composition"
+    ],
+    "asa_loop": [
+      "adversary",
+      "direction"
+    ],
+    "asa_request": [
+      "adversary",
+      "composition",
+      "creativity",
+      "decomposition",
+      "direction",
+      "duality",
+      "mixer",
+      "planning",
+      "translation"
+    ],
+    "benchmark_request": [
+      "testing"
+    ],
+    "bounded_graph": [
+      "duality",
+      "frames"
+    ],
+    "capacity_request": [
+      "adversary"
+    ],
+    "common_language": [
+      "translation"
+    ],
+    "common_request": [
+      "translation"
+    ],
+    "critic_invention": [
+      "adversary"
+    ],
+    "critique": [
+      "testing"
+    ],
+    "deep_request": [
+      "mixer",
+      "planning"
+    ],
+    "deep_transfer": [
+      "mixer",
+      "planning"
+    ],
+    "director": [
+      "direction"
+    ],
+    "director_brief": [
+      "direction"
+    ],
+    "director_handoff": [
+      "direction"
+    ],
+    "director_theory": [
+      "direction"
+    ],
+    "discovery_brief": [
+      "adversary"
+    ],
+    "draft": [
+      "compression",
+      "direction",
+      "inference"
+    ],
+    "dream": [
+      "compression",
+      "origins"
+    ],
+    "duality": [
+      "duality",
+      "translation"
+    ],
+    "duality_request": [
+      "duality",
+      "translation"
+    ],
+    "edits": [
+      "compression",
+      "direction",
+      "inference"
+    ],
+    "expressive_error": [
+      "composition",
+      "creativity"
+    ],
+    "extract": [
+      "decomposition",
+      "translation"
+    ],
+    "family_question": [
+      "frames"
+    ],
+    "family_transfer": [
+      "frames"
+    ],
+    "feedback": [
+      "mixer"
+    ],
+    "forms": [
+      "compression"
+    ],
+    "forms_request": [
+      "compression"
+    ],
+    "frame_engine": [
+      "frames"
+    ],
+    "frame_question": [
+      "duality",
+      "frames"
+    ],
+    "frame_rule": [
+      "duality",
+      "frames"
+    ],
+    "frontier_request": [
+      "planning"
+    ],
+    "frontier_roles": [
+      "planning"
+    ],
+    "global_certificate": [
+      "testing"
+    ],
+    "graph_theory": [
+      "duality",
+      "frames"
+    ],
+    "grounding_request": [
+      "translation"
+    ],
+    "hasse_graph": [
+      "origins"
+    ],
+    "hierarchical_graph": [
+      "decomposition",
+      "translation"
+    ],
+    "hierarchy": [
+      "direction"
+    ],
+    "hierarchy_design": [
+      "mixer"
+    ],
+    "hierarchy_probe": [
+      "mixer"
+    ],
+    "holm_peeler": [
+      "composition",
+      "decomposition",
+      "duality",
+      "translation"
+    ],
+    "inference_engine": [
+      "direction",
+      "inference"
+    ],
+    "inference_request": [
+      "direction",
+      "inference"
+    ],
+    "layer_code": [
+      "mixer"
+    ],
+    "layer_feedback": [
+      "mixer"
+    ],
+    "layer_request": [
+      "mixer"
+    ],
+    "mdl": [
+      "compression",
+      "origins"
+    ],
+    "memory": [
+      "origins"
+    ],
+    "mix_request": [
+      "composition",
+      "creativity",
+      "duality",
+      "mixer",
+      "planning",
+      "translation"
+    ],
+    "mix_theory": [
+      "mixer",
+      "planning"
+    ],
+    "music_compression": [
+      "mixer"
+    ],
+    "music_landscape": [
+      "mixer"
+    ],
+    "music_mission": [
+      "composition",
+      "creativity",
+      "duality",
+      "mixer",
+      "planning",
+      "translation"
+    ],
+    "nest_request": [
+      "composition",
+      "creativity",
+      "duality",
+      "mixer",
+      "planning",
+      "translation"
+    ],
+    "orchestrator": [
+      "direction"
+    ],
+    "ordinary_vision": [
+      "composition",
+      "creativity"
+    ],
+    "path": [
+      "testing"
+    ],
+    "path_early": [
+      "testing"
+    ],
+    "peeler": [
+      "composition",
+      "decomposition",
+      "duality",
+      "translation"
+    ],
+    "planning": [
+      "planning"
+    ],
+    "planning_request": [
+      "planning"
+    ],
+    "primitive_adoption": [
+      "decomposition"
+    ],
+    "primitive_code": [
+      "decomposition"
+    ],
+    "prior": [
+      "adversary",
+      "composition",
+      "creativity",
+      "decomposition",
+      "direction",
+      "duality",
+      "mixer",
+      "planning",
+      "translation"
+    ],
+    "prototype": [
+      "origins"
+    ],
+    "proxy_request": [
+      "testing"
+    ],
+    "proxy_trap": [
+      "testing"
+    ],
+    "recursive_build": [
+      "adversary"
+    ],
+    "recursive_spec": [
+      "adversary"
+    ],
+    "rewire": [
+      "compression",
+      "direction",
+      "inference",
+      "origins"
+    ],
+    "rule_conversion": [
+      "adversary"
+    ],
+    "sc": [
+      "composition",
+      "creativity",
+      "duality",
+      "translation"
+    ],
+    "sc_numeric": [
+      "composition"
+    ],
+    "sc_objective": [
+      "adversary",
+      "composition",
+      "creativity",
+      "decomposition",
+      "direction",
+      "duality",
+      "mixer",
+      "origins",
+      "planning",
+      "translation"
+    ],
+    "sc_origin": [
+      "composition",
+      "creativity",
+      "duality",
+      "translation"
+    ],
+    "sc_path": [
+      "composition",
+      "creativity",
+      "duality",
+      "translation"
+    ],
+    "scope_edit": [],
+    "seam_vector": [
+      "composition",
+      "creativity"
+    ],
+    "session_engine": [
+      "direction"
+    ],
+    "session_request": [
+      "direction"
+    ],
+    "sign_trap": [
+      "testing"
+    ],
+    "singer": [
+      "voice"
+    ],
+    "tail_engine": [
+      "composition"
+    ],
+    "tail_request": [
+      "composition",
+      "creativity",
+      "duality",
+      "translation"
+    ],
+    "three_split": [
+      "creativity"
+    ],
+    "three_vectors": [
+      "creativity"
+    ],
+    "topology_request": [
+      "composition",
+      "creativity",
+      "decomposition",
+      "duality",
+      "translation"
+    ],
+    "translation_request": [
+      "translation"
+    ],
+    "trap_design": [
+      "testing"
+    ],
+    "trap_request": [
+      "testing"
+    ],
+    "ur_request": [
+      "translation"
+    ],
+    "vector_impl": [
+      "composition",
+      "creativity"
+    ],
+    "vector_request": [
+      "composition",
+      "creativity"
+    ],
+    "vela": [
+      "voice"
+    ],
+    "vision_design": [
+      "composition",
+      "creativity"
+    ],
+    "vision_handoff": [
+      "composition",
+      "creativity"
+    ],
+    "vision_request": [
+      "composition",
+      "creativity"
+    ],
+    "voice_request": [
+      "voice"
+    ],
+    "wake_sleep": [
+      "origins"
+    ],
+    "writer": [
+      "translation"
+    ]
+  },
+  "minimum_covers": [
+    [
+      "draft",
+      "sc_objective"
+    ],
+    [
+      "edits",
+      "sc_objective"
+    ],
+    [
+      "prior",
+      "rewire"
+    ],
+    [
+      "rewire",
+      "sc_objective"
+    ]
+  ],
+  "n_early_examples": 18,
+  "outcomes": [
+    "asa_commit_check",
+    "asa_loop_absent_from_claude_history",
+    "boolean",
+    "claude_dream_metric_reproduction",
+    "claude_statmech_verification",
+    "creativity_null",
+    "director_test",
+    "escape_control",
+    "grounding",
+    "local_edits",
+    "prices",
+    "sign_bench",
+    "soft_gates",
+    "translation",
+    "trap_result",
+    "view_test"
+  ],
+  "sc_view_hashes": {
+    "adversary": "20876b5c2fcab458556ce3baf9583be588b9d8eefb22f60726915619641ac179",
+    "claude_review": "179286b9f692cc70fdb83bdfbd850802e10d20f878d586d1780e49c4cd9013bb",
+    "composition": "8c5142565938039e7a6d2f367512439b120951a16426f4760ee99883ffd20582",
+    "compression": "21cfe06c2f323d68f3db01e21b0982f0b91809cfab58ce958b1709555d1724d4",
+    "creativity": "126e24672eb7f13b32c2635275c709b1bbe032eb7d68e7901e6aedd91d979551",
+    "decomposition": "e6ad0b0a6ae37b039057f1e184eba1bd21d76c48992d351c9b0c27a9f5878bb8",
+    "direction": "a5d68af45e0ed0f708d1416530853a399d7ba482b69076a3430ead7ca1c0b581",
+    "duality": "79871f779904fa2429d42c015465e753c1d669c95982984eef6071bc359219f5",
+    "frames": "e6363abc66c66451be50d3b430cadc36ff58fbecc81cc6930ac3d3cee0b6f7f8",
+    "guide": "787f6c07273b10285d1b9a193f14631d3584b6b45051639393d759b321ca9258",
+    "inference": "8989bd765b03f43c264c1282a47398a2911f3dc5c32d1b28fa0e236e2278f1c8",
+    "mixer": "45cf9201a5129db8db80d0718869b0417e4310f6f016ac522e6d4aff1385279d",
+    "origins": "dd1ed1ab8202b31b0d2343c1b86eb5ac2b76c668e03b2c4d8cb0479eb9d176ed",
+    "planning": "bb5d24167d662f7ad01fffbed16ff40c1c160c55e2f94f8105d37d1d469a9518",
+    "preamble": "6737043926702af1dff492c1a9d3180764f3b74f50459bcf8574b051b6c59435",
+    "programme": "559a59188245eca8c15f1d593bf565131a10b910212b4fef7659a1eb0a2c2ef6",
+    "testing": "0d3fda7cab737b5c949722bf443946c9a5692f68160367ab0f2fddf79aaa684e",
+    "translation": "4039e721caa2a1a1ff52f75aa776289977db819317217bece0283b7b78abe7c7",
+    "voice": "4299177257275133b7d44241c4432c1df057ed7f874a2a1797f59f4b538a65f6"
+  },
+  "schema_comparison": {
+    "full_registry_identical": false,
+    "n_matching_records": 142,
+    "omitted_keys": {
+      "actors": [
+        "unknown"
+      ]
+    },
+    "output_roots_match": true
+  },
+  "scope": [
+    "origins",
+    "testing",
+    "adversary",
+    "inference",
+    "direction",
+    "decomposition",
+    "composition",
+    "duality",
+    "translation",
+    "compression",
+    "mixer",
+    "planning",
+    "creativity",
+    "frames",
+    "voice"
+  ],
+  "translation": {
+    "backward": {
+      "mul": [
+        "intersect",
+        0,
+        1
+      ],
+      "xor": [
+        "union",
+        [
+          "peel",
+          0,
+          1
+        ],
+        [
+          "peel",
+          1,
+          0
+        ]
+      ]
+    },
+    "forward": {
+      "intersect": [
+        "mul",
+        0,
+        1
+      ],
+      "peel": [
+        "xor",
+        0,
+        [
+          "mul",
+          0,
+          1
+        ]
+      ],
+      "union": [
+        "xor",
+        0,
+        [
+          "xor",
+          1,
+          [
+            "mul",
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    "query": [
+      "peel",
+      [
+        "intersect",
+        0,
+        1
+      ],
+      2
+    ],
+    "reverse": [
+      "union",
+      [
+        "peel",
+        [
+          "intersect",
+          0,
+          1
+        ],
+        [
+          "intersect",
+          [
+            "intersect",
+            0,
+            1
+          ],
+          2
+        ]
+      ],
+      [
+        "peel",
+        [
+          "intersect",
+          [
+            "intersect",
+            0,
+            1
+          ],
+          2
+        ],
+        [
+          "intersect",
+          0,
+          1
+        ]
+      ]
+    ],
+    "translated": [
+      "xor",
+      [
+        "mul",
+        0,
+        1
+      ],
+      [
+        "mul",
+        [
+          "mul",
+          0,
+          1
+        ],
+        2
+      ]
+    ],
+    "verified": 150
+  },
+  "unit_sensitivity": {
+    "all_records": [
+      5,
+      142
+    ],
+    "frozen": [
+      5,
+      109
+    ],
+    "include_review_choices": [
+      5,
+      112
+    ],
+    "merge_objective": [
+      4,
+      108
+    ],
+    "remove_commissions_and_handoffs": [
+      5,
+      97
+    ],
+    "within_15_groups": [
+      5,
+      108
+    ]
+  },
+  "versions": {
+    "current": {
+      "blob": "4ebbc9c974c6a3d116be736283560cede2a35692",
+      "by_actor": {
+        "API": {
+          "ids": [
+            "api_advice"
+          ],
+          "n": 1,
+          "roles": {
+            "review": 1
+          }
+        },
+        "Antigravity": {
+          "ids": [
+            "deep_transfer",
+            "family_transfer",
+            "frame_engine",
+            "frontier_roles",
+            "graph_theory",
+            "holm_peeler",
+            "layer_code",
+            "mix_theory",
+            "music_compression",
+            "peeler",
+            "planning",
+            "primitive_code",
+            "recursive_build",
+            "tail_engine",
+            "vision_design"
+          ],
+          "n": 15,
+          "roles": {
+            "experiment_design": 2,
+            "formalisation": 3,
+            "implementation": 10
+          }
+        },
+        "Astra": {
+          "ids": [
+            "bounded_graph",
+            "music_mission"
+          ],
+          "n": 2,
+          "roles": {
+            "advice": 2
+          }
+        },
+        "ChatGPT": {
+          "ids": [
+            "algebra_rewrite",
+            "anchor_bench",
+            "anchor_path",
+            "director_brief",
+            "discovery_brief",
+            "global_certificate",
+            "hasse_graph",
+            "prototype",
+            "proxy_trap",
+            "sign_trap",
+            "wake_sleep"
+          ],
+          "n": 11,
+          "roles": {
+            "algebraic_proof": 1,
+            "counterexample": 1,
+            "drafting": 2,
+            "experiment": 2,
+            "formalisation": 2,
+            "implementation": 3
+          }
+        },
+        "Claude": {
+          "ids": [
+            "critique",
+            "trap_design"
+          ],
+          "n": 2,
+          "roles": {
+            "critique": 1,
+            "experiment_design": 1
+          }
+        },
+        "Codex": {
+          "ids": [
+            "common_language",
+            "duality",
+            "extract",
+            "forms",
+            "frame_rule",
+            "hierarchy_design",
+            "vela",
+            "writer"
+          ],
+          "n": 8,
+          "roles": {
+            "experiment_design": 2,
+            "formalisation": 2,
+            "implementation": 4
+          }
+        },
+        "Gemini": {
+          "ids": [
+            "asa_loop",
+            "director",
+            "director_theory",
+            "inference_engine",
+            "orchestrator",
+            "sc",
+            "sc_numeric",
+            "seam_vector",
+            "session_engine",
+            "singer",
+            "three_split",
+            "three_vectors",
+            "vector_impl"
+          ],
+          "n": 13,
+          "roles": {
+            "formalisation": 1,
+            "implementation": 11,
+            "proposal": 1
+          }
+        },
+        "JT": {
+          "ids": [
+            "adoption",
+            "algebra_request",
+            "api_mission",
+            "api_review_request",
+            "asa_request",
+            "benchmark_request",
+            "capacity_request",
+            "common_request",
+            "critic_invention",
+            "deep_request",
+            "director_handoff",
+            "dream",
+            "duality_request",
+            "expressive_error",
+            "feedback",
+            "forms_request",
+            "frame_question",
+            "frontier_request",
+            "grounding_request",
+            "hierarchical_graph",
+            "hierarchy",
+            "hierarchy_probe",
+            "inference_request",
+            "layer_feedback",
+            "layer_request",
+            "mdl",
+            "memory",
+            "mix_request",
+            "music_landscape",
+            "nest_request",
+            "ordinary_vision",
+            "path",
+            "path_early",
+            "planning_request",
+            "primitive_adoption",
+            "proxy_request",
+            "recursive_spec",
+            "rule_conversion",
+            "sc_origin",
+            "sc_path",
+            "session_request",
+            "tail_request",
+            "topology_request",
+            "translation_request",
+            "trap_request",
+            "ur_request",
+            "vector_request",
+            "vision_handoff",
+            "vision_request",
+            "voice_request"
+          ],
+          "n": 50,
+          "roles": {
+            "commission": 8,
+            "constraint": 1,
+            "criterion": 2,
+            "experiment_request": 12,
+            "handoff": 4,
+            "proposal": 16,
+            "question": 7
+          }
+        },
+        "family": {
+          "ids": [
+            "family_question"
+          ],
+          "n": 1,
+          "roles": {
+            "critique": 1
+          }
+        }
+      },
+      "by_group": {
+        "adversary": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_loop",
+            "asa_request",
+            "capacity_request",
+            "critic_invention",
+            "discovery_brief",
+            "recursive_build",
+            "recursive_spec",
+            "rule_conversion"
+          ]
+        },
+        "claude_review": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_loop",
+            "asa_request"
+          ]
+        },
+        "composition": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "api_advice",
+            "api_review_request",
+            "asa_request",
+            "expressive_error",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "ordinary_vision",
+            "peeler",
+            "sc",
+            "sc_numeric",
+            "sc_origin",
+            "sc_path",
+            "seam_vector",
+            "tail_engine",
+            "tail_request",
+            "topology_request",
+            "vector_impl",
+            "vector_request",
+            "vision_design",
+            "vision_handoff",
+            "vision_request"
+          ]
+        },
+        "compression": {
+          "overlap": [
+            "draft",
+            "edits",
+            "rewire"
+          ],
+          "residual": [
+            "dream",
+            "forms",
+            "forms_request",
+            "mdl"
+          ]
+        },
+        "creativity": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "expressive_error",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "ordinary_vision",
+            "sc",
+            "sc_origin",
+            "sc_path",
+            "seam_vector",
+            "tail_request",
+            "three_split",
+            "three_vectors",
+            "topology_request",
+            "vector_impl",
+            "vector_request",
+            "vision_design",
+            "vision_handoff",
+            "vision_request"
+          ]
+        },
+        "decomposition": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "extract",
+            "hierarchical_graph",
+            "holm_peeler",
+            "peeler",
+            "primitive_adoption",
+            "primitive_code",
+            "topology_request"
+          ]
+        },
+        "direction": {
+          "overlap": [
+            "draft",
+            "edits",
+            "prior",
+            "rewire",
+            "sc_objective"
+          ],
+          "residual": [
+            "api_mission",
+            "asa_loop",
+            "asa_request",
+            "director",
+            "director_brief",
+            "director_handoff",
+            "director_theory",
+            "hierarchy",
+            "inference_engine",
+            "inference_request",
+            "orchestrator",
+            "session_engine",
+            "session_request"
+          ]
+        },
+        "duality": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "bounded_graph",
+            "duality",
+            "duality_request",
+            "frame_question",
+            "frame_rule",
+            "graph_theory",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "sc",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request"
+          ]
+        },
+        "frames": {
+          "overlap": [],
+          "residual": [
+            "bounded_graph",
+            "family_question",
+            "family_transfer",
+            "frame_engine",
+            "frame_question",
+            "frame_rule",
+            "graph_theory"
+          ]
+        },
+        "guide": {
+          "overlap": [
+            "draft",
+            "edits",
+            "prior",
+            "rewire",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "dream",
+            "forms",
+            "forms_request",
+            "holm_peeler",
+            "mdl",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "sc",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request"
+          ]
+        },
+        "inference": {
+          "overlap": [
+            "draft",
+            "edits",
+            "rewire"
+          ],
+          "residual": [
+            "inference_engine",
+            "inference_request"
+          ]
+        },
+        "mixer": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "deep_request",
+            "deep_transfer",
+            "feedback",
+            "hierarchy_design",
+            "hierarchy_probe",
+            "layer_code",
+            "layer_feedback",
+            "layer_request",
+            "mix_request",
+            "mix_theory",
+            "music_compression",
+            "music_landscape",
+            "music_mission",
+            "nest_request"
+          ]
+        },
+        "origins": {
+          "overlap": [
+            "rewire",
+            "sc_objective"
+          ],
+          "residual": [
+            "algebra_request",
+            "algebra_rewrite",
+            "dream",
+            "hasse_graph",
+            "mdl",
+            "memory",
+            "prototype",
+            "wake_sleep"
+          ]
+        },
+        "planning": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "deep_request",
+            "deep_transfer",
+            "frontier_request",
+            "frontier_roles",
+            "mix_request",
+            "mix_theory",
+            "music_mission",
+            "nest_request",
+            "planning",
+            "planning_request"
+          ]
+        },
+        "preamble": {
+          "overlap": [
+            "draft",
+            "edits",
+            "prior",
+            "rewire",
+            "sc_objective",
+            "scope_edit"
+          ],
+          "residual": [
+            "asa_request",
+            "capacity_request"
+          ]
+        },
+        "programme": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request"
+          ]
+        },
+        "testing": {
+          "overlap": [],
+          "residual": [
+            "adoption",
+            "anchor_bench",
+            "anchor_path",
+            "benchmark_request",
+            "critique",
+            "global_certificate",
+            "path",
+            "path_early",
+            "proxy_request",
+            "proxy_trap",
+            "sign_trap",
+            "trap_design",
+            "trap_request"
+          ]
+        },
+        "translation": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "common_language",
+            "common_request",
+            "duality",
+            "duality_request",
+            "extract",
+            "grounding_request",
+            "hierarchical_graph",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "sc",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request",
+            "translation_request",
+            "ur_request",
+            "writer"
+          ]
+        },
+        "voice": {
+          "overlap": [],
+          "residual": [
+            "singer",
+            "vela",
+            "voice_request"
+          ]
+        }
+      },
+      "lines": 5,
+      "residual": 103,
+      "residual_plan_sha256": "1877681ebd21e0f0b88329fa60c84cdd548ed8e3d0bd60d154d07c71a4e47068",
+      "source": "8e5597e285354b650dc65cc89f862e914744dbbc",
+      "stated": [
+        "draft",
+        "edits",
+        "prior",
+        "rewire",
+        "sc_objective",
+        "scope_edit"
+      ],
+      "stated_n": 6,
+      "touched": [
+        "adversary",
+        "composition",
+        "compression",
+        "creativity",
+        "decomposition",
+        "direction",
+        "duality",
+        "inference",
+        "mixer",
+        "origins",
+        "planning",
+        "translation"
+      ]
+    },
+    "first_personal": {
+      "blob": "5152a8dac5ee835da2af06c2130db12defe7f716",
+      "by_actor": {
+        "API": {
+          "ids": [
+            "api_advice"
+          ],
+          "n": 1,
+          "roles": {
+            "review": 1
+          }
+        },
+        "Antigravity": {
+          "ids": [
+            "deep_transfer",
+            "family_transfer",
+            "frame_engine",
+            "frontier_roles",
+            "graph_theory",
+            "holm_peeler",
+            "layer_code",
+            "mix_theory",
+            "music_compression",
+            "peeler",
+            "planning",
+            "primitive_code",
+            "recursive_build",
+            "tail_engine",
+            "vision_design"
+          ],
+          "n": 15,
+          "roles": {
+            "experiment_design": 2,
+            "formalisation": 3,
+            "implementation": 10
+          }
+        },
+        "Astra": {
+          "ids": [
+            "bounded_graph",
+            "music_mission"
+          ],
+          "n": 2,
+          "roles": {
+            "advice": 2
+          }
+        },
+        "ChatGPT": {
+          "ids": [
+            "algebra_rewrite",
+            "anchor_bench",
+            "anchor_path",
+            "director_brief",
+            "discovery_brief",
+            "global_certificate",
+            "hasse_graph",
+            "prototype",
+            "proxy_trap",
+            "sign_trap",
+            "wake_sleep"
+          ],
+          "n": 11,
+          "roles": {
+            "algebraic_proof": 1,
+            "counterexample": 1,
+            "drafting": 2,
+            "experiment": 2,
+            "formalisation": 2,
+            "implementation": 3
+          }
+        },
+        "Claude": {
+          "ids": [
+            "critique",
+            "trap_design"
+          ],
+          "n": 2,
+          "roles": {
+            "critique": 1,
+            "experiment_design": 1
+          }
+        },
+        "Codex": {
+          "ids": [
+            "common_language",
+            "duality",
+            "extract",
+            "forms",
+            "frame_rule",
+            "hierarchy_design",
+            "scope_edit",
+            "vela",
+            "writer"
+          ],
+          "n": 9,
+          "roles": {
+            "editorial_session": 1,
+            "experiment_design": 2,
+            "formalisation": 2,
+            "implementation": 4
+          }
+        },
+        "Gemini": {
+          "ids": [
+            "asa_loop",
+            "director",
+            "director_theory",
+            "inference_engine",
+            "orchestrator",
+            "sc",
+            "sc_numeric",
+            "seam_vector",
+            "session_engine",
+            "singer",
+            "three_split",
+            "three_vectors",
+            "vector_impl"
+          ],
+          "n": 13,
+          "roles": {
+            "formalisation": 1,
+            "implementation": 11,
+            "proposal": 1
+          }
+        },
+        "JT": {
+          "ids": [
+            "adoption",
+            "algebra_request",
+            "api_mission",
+            "api_review_request",
+            "asa_request",
+            "benchmark_request",
+            "capacity_request",
+            "common_request",
+            "critic_invention",
+            "deep_request",
+            "director_handoff",
+            "draft",
+            "dream",
+            "duality_request",
+            "edits",
+            "expressive_error",
+            "feedback",
+            "forms_request",
+            "frame_question",
+            "frontier_request",
+            "grounding_request",
+            "hierarchical_graph",
+            "hierarchy",
+            "hierarchy_probe",
+            "inference_request",
+            "layer_feedback",
+            "layer_request",
+            "mdl",
+            "memory",
+            "mix_request",
+            "music_landscape",
+            "nest_request",
+            "ordinary_vision",
+            "path",
+            "path_early",
+            "planning_request",
+            "primitive_adoption",
+            "prior",
+            "proxy_request",
+            "recursive_spec",
+            "rewire",
+            "rule_conversion",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "session_request",
+            "tail_request",
+            "topology_request",
+            "translation_request",
+            "trap_request",
+            "ur_request",
+            "vector_request",
+            "vision_handoff",
+            "vision_request",
+            "voice_request"
+          ],
+          "n": 55,
+          "roles": {
+            "commission": 8,
+            "constraint": 1,
+            "criterion": 2,
+            "experiment_request": 12,
+            "formulation": 2,
+            "handoff": 4,
+            "objective": 2,
+            "proposal": 17,
+            "question": 7
+          }
+        },
+        "family": {
+          "ids": [
+            "family_question"
+          ],
+          "n": 1,
+          "roles": {
+            "critique": 1
+          }
+        }
+      },
+      "by_group": {
+        "adversary": {
+          "overlap": [],
+          "residual": [
+            "asa_loop",
+            "asa_request",
+            "capacity_request",
+            "critic_invention",
+            "discovery_brief",
+            "prior",
+            "recursive_build",
+            "recursive_spec",
+            "rule_conversion",
+            "sc_objective"
+          ]
+        },
+        "claude_review": {
+          "overlap": [],
+          "residual": [
+            "asa_loop",
+            "asa_request",
+            "prior",
+            "sc_objective"
+          ]
+        },
+        "composition": {
+          "overlap": [],
+          "residual": [
+            "api_advice",
+            "api_review_request",
+            "asa_request",
+            "expressive_error",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "ordinary_vision",
+            "peeler",
+            "prior",
+            "sc",
+            "sc_numeric",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "seam_vector",
+            "tail_engine",
+            "tail_request",
+            "topology_request",
+            "vector_impl",
+            "vector_request",
+            "vision_design",
+            "vision_handoff",
+            "vision_request"
+          ]
+        },
+        "compression": {
+          "overlap": [],
+          "residual": [
+            "draft",
+            "dream",
+            "edits",
+            "forms",
+            "forms_request",
+            "mdl",
+            "rewire"
+          ]
+        },
+        "creativity": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "expressive_error",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "ordinary_vision",
+            "prior",
+            "sc",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "seam_vector",
+            "tail_request",
+            "three_split",
+            "three_vectors",
+            "topology_request",
+            "vector_impl",
+            "vector_request",
+            "vision_design",
+            "vision_handoff",
+            "vision_request"
+          ]
+        },
+        "decomposition": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "extract",
+            "hierarchical_graph",
+            "holm_peeler",
+            "peeler",
+            "primitive_adoption",
+            "primitive_code",
+            "prior",
+            "sc_objective",
+            "topology_request"
+          ]
+        },
+        "direction": {
+          "overlap": [],
+          "residual": [
+            "api_mission",
+            "asa_loop",
+            "asa_request",
+            "director",
+            "director_brief",
+            "director_handoff",
+            "director_theory",
+            "draft",
+            "edits",
+            "hierarchy",
+            "inference_engine",
+            "inference_request",
+            "orchestrator",
+            "prior",
+            "rewire",
+            "sc_objective",
+            "session_engine",
+            "session_request"
+          ]
+        },
+        "duality": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "bounded_graph",
+            "duality",
+            "duality_request",
+            "frame_question",
+            "frame_rule",
+            "graph_theory",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "prior",
+            "sc",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request"
+          ]
+        },
+        "frames": {
+          "overlap": [],
+          "residual": [
+            "bounded_graph",
+            "family_question",
+            "family_transfer",
+            "frame_engine",
+            "frame_question",
+            "frame_rule",
+            "graph_theory"
+          ]
+        },
+        "guide": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "draft",
+            "dream",
+            "edits",
+            "forms",
+            "forms_request",
+            "holm_peeler",
+            "mdl",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "prior",
+            "rewire",
+            "sc",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request"
+          ]
+        },
+        "inference": {
+          "overlap": [],
+          "residual": [
+            "draft",
+            "edits",
+            "inference_engine",
+            "inference_request",
+            "rewire"
+          ]
+        },
+        "mixer": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "deep_request",
+            "deep_transfer",
+            "feedback",
+            "hierarchy_design",
+            "hierarchy_probe",
+            "layer_code",
+            "layer_feedback",
+            "layer_request",
+            "mix_request",
+            "mix_theory",
+            "music_compression",
+            "music_landscape",
+            "music_mission",
+            "nest_request",
+            "prior",
+            "sc_objective"
+          ]
+        },
+        "origins": {
+          "overlap": [],
+          "residual": [
+            "algebra_request",
+            "algebra_rewrite",
+            "dream",
+            "hasse_graph",
+            "mdl",
+            "memory",
+            "prototype",
+            "rewire",
+            "sc_objective",
+            "wake_sleep"
+          ]
+        },
+        "planning": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "deep_request",
+            "deep_transfer",
+            "frontier_request",
+            "frontier_roles",
+            "mix_request",
+            "mix_theory",
+            "music_mission",
+            "nest_request",
+            "planning",
+            "planning_request",
+            "prior",
+            "sc_objective"
+          ]
+        },
+        "preamble": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "capacity_request",
+            "draft",
+            "edits",
+            "prior",
+            "rewire",
+            "sc_objective",
+            "scope_edit"
+          ]
+        },
+        "programme": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "prior",
+            "sc_objective"
+          ]
+        },
+        "testing": {
+          "overlap": [],
+          "residual": [
+            "adoption",
+            "anchor_bench",
+            "anchor_path",
+            "benchmark_request",
+            "critique",
+            "global_certificate",
+            "path",
+            "path_early",
+            "proxy_request",
+            "proxy_trap",
+            "sign_trap",
+            "trap_design",
+            "trap_request"
+          ]
+        },
+        "translation": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "common_language",
+            "common_request",
+            "duality",
+            "duality_request",
+            "extract",
+            "grounding_request",
+            "hierarchical_graph",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "prior",
+            "sc",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request",
+            "translation_request",
+            "ur_request",
+            "writer"
+          ]
+        },
+        "voice": {
+          "overlap": [],
+          "residual": [
+            "singer",
+            "vela",
+            "voice_request"
+          ]
+        }
+      },
+      "lines": 2,
+      "residual": 109,
+      "residual_plan_sha256": "e6773572955936ede31e22a431f1ba1c78db95bc648f2ee97bab6e4b330c7eca",
+      "source": "b358e56da08e01adafea6d2d6c19819e34b8096a",
+      "stated": [],
+      "stated_n": 0,
+      "touched": []
+    },
+    "revised": {
+      "blob": "2e9bd7ce5192f3c6dcee66a31a14b9e1d3c357aa",
+      "by_actor": {
+        "API": {
+          "ids": [
+            "api_advice"
+          ],
+          "n": 1,
+          "roles": {
+            "review": 1
+          }
+        },
+        "Antigravity": {
+          "ids": [
+            "deep_transfer",
+            "family_transfer",
+            "frame_engine",
+            "frontier_roles",
+            "graph_theory",
+            "holm_peeler",
+            "layer_code",
+            "mix_theory",
+            "music_compression",
+            "peeler",
+            "planning",
+            "primitive_code",
+            "recursive_build",
+            "tail_engine",
+            "vision_design"
+          ],
+          "n": 15,
+          "roles": {
+            "experiment_design": 2,
+            "formalisation": 3,
+            "implementation": 10
+          }
+        },
+        "Astra": {
+          "ids": [
+            "bounded_graph",
+            "music_mission"
+          ],
+          "n": 2,
+          "roles": {
+            "advice": 2
+          }
+        },
+        "ChatGPT": {
+          "ids": [
+            "algebra_rewrite",
+            "anchor_bench",
+            "anchor_path",
+            "director_brief",
+            "discovery_brief",
+            "global_certificate",
+            "hasse_graph",
+            "prototype",
+            "proxy_trap",
+            "sign_trap",
+            "wake_sleep"
+          ],
+          "n": 11,
+          "roles": {
+            "algebraic_proof": 1,
+            "counterexample": 1,
+            "drafting": 2,
+            "experiment": 2,
+            "formalisation": 2,
+            "implementation": 3
+          }
+        },
+        "Claude": {
+          "ids": [
+            "critique",
+            "trap_design"
+          ],
+          "n": 2,
+          "roles": {
+            "critique": 1,
+            "experiment_design": 1
+          }
+        },
+        "Codex": {
+          "ids": [
+            "common_language",
+            "duality",
+            "extract",
+            "forms",
+            "frame_rule",
+            "hierarchy_design",
+            "scope_edit",
+            "vela",
+            "writer"
+          ],
+          "n": 9,
+          "roles": {
+            "editorial_session": 1,
+            "experiment_design": 2,
+            "formalisation": 2,
+            "implementation": 4
+          }
+        },
+        "Gemini": {
+          "ids": [
+            "asa_loop",
+            "director",
+            "director_theory",
+            "inference_engine",
+            "orchestrator",
+            "sc",
+            "sc_numeric",
+            "seam_vector",
+            "session_engine",
+            "singer",
+            "three_split",
+            "three_vectors",
+            "vector_impl"
+          ],
+          "n": 13,
+          "roles": {
+            "formalisation": 1,
+            "implementation": 11,
+            "proposal": 1
+          }
+        },
+        "JT": {
+          "ids": [
+            "adoption",
+            "algebra_request",
+            "api_mission",
+            "api_review_request",
+            "asa_request",
+            "benchmark_request",
+            "capacity_request",
+            "common_request",
+            "critic_invention",
+            "deep_request",
+            "director_handoff",
+            "dream",
+            "duality_request",
+            "expressive_error",
+            "feedback",
+            "forms_request",
+            "frame_question",
+            "frontier_request",
+            "grounding_request",
+            "hierarchical_graph",
+            "hierarchy",
+            "hierarchy_probe",
+            "inference_request",
+            "layer_feedback",
+            "layer_request",
+            "mdl",
+            "memory",
+            "mix_request",
+            "music_landscape",
+            "nest_request",
+            "ordinary_vision",
+            "path",
+            "path_early",
+            "planning_request",
+            "primitive_adoption",
+            "prior",
+            "proxy_request",
+            "recursive_spec",
+            "rule_conversion",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "session_request",
+            "tail_request",
+            "topology_request",
+            "translation_request",
+            "trap_request",
+            "ur_request",
+            "vector_request",
+            "vision_handoff",
+            "vision_request",
+            "voice_request"
+          ],
+          "n": 52,
+          "roles": {
+            "commission": 8,
+            "constraint": 1,
+            "criterion": 2,
+            "experiment_request": 12,
+            "handoff": 4,
+            "objective": 2,
+            "proposal": 16,
+            "question": 7
+          }
+        },
+        "family": {
+          "ids": [
+            "family_question"
+          ],
+          "n": 1,
+          "roles": {
+            "critique": 1
+          }
+        }
+      },
+      "by_group": {
+        "adversary": {
+          "overlap": [],
+          "residual": [
+            "asa_loop",
+            "asa_request",
+            "capacity_request",
+            "critic_invention",
+            "discovery_brief",
+            "prior",
+            "recursive_build",
+            "recursive_spec",
+            "rule_conversion",
+            "sc_objective"
+          ]
+        },
+        "claude_review": {
+          "overlap": [],
+          "residual": [
+            "asa_loop",
+            "asa_request",
+            "prior",
+            "sc_objective"
+          ]
+        },
+        "composition": {
+          "overlap": [],
+          "residual": [
+            "api_advice",
+            "api_review_request",
+            "asa_request",
+            "expressive_error",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "ordinary_vision",
+            "peeler",
+            "prior",
+            "sc",
+            "sc_numeric",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "seam_vector",
+            "tail_engine",
+            "tail_request",
+            "topology_request",
+            "vector_impl",
+            "vector_request",
+            "vision_design",
+            "vision_handoff",
+            "vision_request"
+          ]
+        },
+        "compression": {
+          "overlap": [
+            "draft",
+            "edits",
+            "rewire"
+          ],
+          "residual": [
+            "dream",
+            "forms",
+            "forms_request",
+            "mdl"
+          ]
+        },
+        "creativity": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "expressive_error",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "ordinary_vision",
+            "prior",
+            "sc",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "seam_vector",
+            "tail_request",
+            "three_split",
+            "three_vectors",
+            "topology_request",
+            "vector_impl",
+            "vector_request",
+            "vision_design",
+            "vision_handoff",
+            "vision_request"
+          ]
+        },
+        "decomposition": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "extract",
+            "hierarchical_graph",
+            "holm_peeler",
+            "peeler",
+            "primitive_adoption",
+            "primitive_code",
+            "prior",
+            "sc_objective",
+            "topology_request"
+          ]
+        },
+        "direction": {
+          "overlap": [
+            "draft",
+            "edits",
+            "rewire"
+          ],
+          "residual": [
+            "api_mission",
+            "asa_loop",
+            "asa_request",
+            "director",
+            "director_brief",
+            "director_handoff",
+            "director_theory",
+            "hierarchy",
+            "inference_engine",
+            "inference_request",
+            "orchestrator",
+            "prior",
+            "sc_objective",
+            "session_engine",
+            "session_request"
+          ]
+        },
+        "duality": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "bounded_graph",
+            "duality",
+            "duality_request",
+            "frame_question",
+            "frame_rule",
+            "graph_theory",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "prior",
+            "sc",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request"
+          ]
+        },
+        "frames": {
+          "overlap": [],
+          "residual": [
+            "bounded_graph",
+            "family_question",
+            "family_transfer",
+            "frame_engine",
+            "frame_question",
+            "frame_rule",
+            "graph_theory"
+          ]
+        },
+        "guide": {
+          "overlap": [
+            "draft",
+            "edits",
+            "rewire"
+          ],
+          "residual": [
+            "asa_request",
+            "dream",
+            "forms",
+            "forms_request",
+            "holm_peeler",
+            "mdl",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "prior",
+            "sc",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request"
+          ]
+        },
+        "inference": {
+          "overlap": [
+            "draft",
+            "edits",
+            "rewire"
+          ],
+          "residual": [
+            "inference_engine",
+            "inference_request"
+          ]
+        },
+        "mixer": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "deep_request",
+            "deep_transfer",
+            "feedback",
+            "hierarchy_design",
+            "hierarchy_probe",
+            "layer_code",
+            "layer_feedback",
+            "layer_request",
+            "mix_request",
+            "mix_theory",
+            "music_compression",
+            "music_landscape",
+            "music_mission",
+            "nest_request",
+            "prior",
+            "sc_objective"
+          ]
+        },
+        "origins": {
+          "overlap": [
+            "rewire"
+          ],
+          "residual": [
+            "algebra_request",
+            "algebra_rewrite",
+            "dream",
+            "hasse_graph",
+            "mdl",
+            "memory",
+            "prototype",
+            "sc_objective",
+            "wake_sleep"
+          ]
+        },
+        "planning": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "deep_request",
+            "deep_transfer",
+            "frontier_request",
+            "frontier_roles",
+            "mix_request",
+            "mix_theory",
+            "music_mission",
+            "nest_request",
+            "planning",
+            "planning_request",
+            "prior",
+            "sc_objective"
+          ]
+        },
+        "preamble": {
+          "overlap": [
+            "draft",
+            "edits",
+            "rewire"
+          ],
+          "residual": [
+            "asa_request",
+            "capacity_request",
+            "prior",
+            "sc_objective",
+            "scope_edit"
+          ]
+        },
+        "programme": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "prior",
+            "sc_objective"
+          ]
+        },
+        "testing": {
+          "overlap": [],
+          "residual": [
+            "adoption",
+            "anchor_bench",
+            "anchor_path",
+            "benchmark_request",
+            "critique",
+            "global_certificate",
+            "path",
+            "path_early",
+            "proxy_request",
+            "proxy_trap",
+            "sign_trap",
+            "trap_design",
+            "trap_request"
+          ]
+        },
+        "translation": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "common_language",
+            "common_request",
+            "duality",
+            "duality_request",
+            "extract",
+            "grounding_request",
+            "hierarchical_graph",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "prior",
+            "sc",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request",
+            "translation_request",
+            "ur_request",
+            "writer"
+          ]
+        },
+        "voice": {
+          "overlap": [],
+          "residual": [
+            "singer",
+            "vela",
+            "voice_request"
+          ]
+        }
+      },
+      "lines": 3,
+      "residual": 106,
+      "residual_plan_sha256": "2dc9825dd551ee3d502ba746933a3bad3d479d15508c9da96c3637a4698e3d9f",
+      "source": "b7fe99951cd1f489afa24752268eb855f7bf2095",
+      "stated": [
+        "draft",
+        "edits",
+        "rewire"
+      ],
+      "stated_n": 3,
+      "touched": [
+        "compression",
+        "direction",
+        "inference",
+        "origins"
+      ]
+    },
+    "snapshot": {
+      "blob": "44db47afb40ef0ed0fdeadfa093c50429bc65acb",
+      "by_actor": {
+        "API": {
+          "ids": [
+            "api_advice"
+          ],
+          "n": 1,
+          "roles": {
+            "review": 1
+          }
+        },
+        "Antigravity": {
+          "ids": [
+            "deep_transfer",
+            "family_transfer",
+            "frame_engine",
+            "frontier_roles",
+            "graph_theory",
+            "holm_peeler",
+            "layer_code",
+            "mix_theory",
+            "music_compression",
+            "peeler",
+            "planning",
+            "primitive_code",
+            "recursive_build",
+            "tail_engine",
+            "vision_design"
+          ],
+          "n": 15,
+          "roles": {
+            "experiment_design": 2,
+            "formalisation": 3,
+            "implementation": 10
+          }
+        },
+        "Astra": {
+          "ids": [
+            "bounded_graph",
+            "music_mission"
+          ],
+          "n": 2,
+          "roles": {
+            "advice": 2
+          }
+        },
+        "ChatGPT": {
+          "ids": [
+            "algebra_rewrite",
+            "anchor_bench",
+            "anchor_path",
+            "director_brief",
+            "discovery_brief",
+            "global_certificate",
+            "hasse_graph",
+            "prototype",
+            "proxy_trap",
+            "sign_trap",
+            "wake_sleep"
+          ],
+          "n": 11,
+          "roles": {
+            "algebraic_proof": 1,
+            "counterexample": 1,
+            "drafting": 2,
+            "experiment": 2,
+            "formalisation": 2,
+            "implementation": 3
+          }
+        },
+        "Claude": {
+          "ids": [
+            "critique",
+            "trap_design"
+          ],
+          "n": 2,
+          "roles": {
+            "critique": 1,
+            "experiment_design": 1
+          }
+        },
+        "Codex": {
+          "ids": [
+            "common_language",
+            "duality",
+            "extract",
+            "forms",
+            "frame_rule",
+            "hierarchy_design",
+            "scope_edit",
+            "vela",
+            "writer"
+          ],
+          "n": 9,
+          "roles": {
+            "editorial_session": 1,
+            "experiment_design": 2,
+            "formalisation": 2,
+            "implementation": 4
+          }
+        },
+        "Gemini": {
+          "ids": [
+            "asa_loop",
+            "director",
+            "director_theory",
+            "inference_engine",
+            "orchestrator",
+            "sc",
+            "sc_numeric",
+            "seam_vector",
+            "session_engine",
+            "singer",
+            "three_split",
+            "three_vectors",
+            "vector_impl"
+          ],
+          "n": 13,
+          "roles": {
+            "formalisation": 1,
+            "implementation": 11,
+            "proposal": 1
+          }
+        },
+        "JT": {
+          "ids": [
+            "adoption",
+            "algebra_request",
+            "api_mission",
+            "api_review_request",
+            "asa_request",
+            "benchmark_request",
+            "capacity_request",
+            "common_request",
+            "critic_invention",
+            "deep_request",
+            "director_handoff",
+            "draft",
+            "dream",
+            "duality_request",
+            "edits",
+            "expressive_error",
+            "feedback",
+            "forms_request",
+            "frame_question",
+            "frontier_request",
+            "grounding_request",
+            "hierarchical_graph",
+            "hierarchy",
+            "hierarchy_probe",
+            "inference_request",
+            "layer_feedback",
+            "layer_request",
+            "mdl",
+            "memory",
+            "mix_request",
+            "music_landscape",
+            "nest_request",
+            "ordinary_vision",
+            "path",
+            "path_early",
+            "planning_request",
+            "primitive_adoption",
+            "prior",
+            "proxy_request",
+            "recursive_spec",
+            "rewire",
+            "rule_conversion",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "session_request",
+            "tail_request",
+            "topology_request",
+            "translation_request",
+            "trap_request",
+            "ur_request",
+            "vector_request",
+            "vision_handoff",
+            "vision_request",
+            "voice_request"
+          ],
+          "n": 55,
+          "roles": {
+            "commission": 8,
+            "constraint": 1,
+            "criterion": 2,
+            "experiment_request": 12,
+            "formulation": 2,
+            "handoff": 4,
+            "objective": 2,
+            "proposal": 17,
+            "question": 7
+          }
+        },
+        "family": {
+          "ids": [
+            "family_question"
+          ],
+          "n": 1,
+          "roles": {
+            "critique": 1
+          }
+        }
+      },
+      "by_group": {
+        "adversary": {
+          "overlap": [],
+          "residual": [
+            "asa_loop",
+            "asa_request",
+            "capacity_request",
+            "critic_invention",
+            "discovery_brief",
+            "prior",
+            "recursive_build",
+            "recursive_spec",
+            "rule_conversion",
+            "sc_objective"
+          ]
+        },
+        "claude_review": {
+          "overlap": [],
+          "residual": [
+            "asa_loop",
+            "asa_request",
+            "prior",
+            "sc_objective"
+          ]
+        },
+        "composition": {
+          "overlap": [],
+          "residual": [
+            "api_advice",
+            "api_review_request",
+            "asa_request",
+            "expressive_error",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "ordinary_vision",
+            "peeler",
+            "prior",
+            "sc",
+            "sc_numeric",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "seam_vector",
+            "tail_engine",
+            "tail_request",
+            "topology_request",
+            "vector_impl",
+            "vector_request",
+            "vision_design",
+            "vision_handoff",
+            "vision_request"
+          ]
+        },
+        "compression": {
+          "overlap": [],
+          "residual": [
+            "draft",
+            "dream",
+            "edits",
+            "forms",
+            "forms_request",
+            "mdl",
+            "rewire"
+          ]
+        },
+        "creativity": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "expressive_error",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "ordinary_vision",
+            "prior",
+            "sc",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "seam_vector",
+            "tail_request",
+            "three_split",
+            "three_vectors",
+            "topology_request",
+            "vector_impl",
+            "vector_request",
+            "vision_design",
+            "vision_handoff",
+            "vision_request"
+          ]
+        },
+        "decomposition": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "extract",
+            "hierarchical_graph",
+            "holm_peeler",
+            "peeler",
+            "primitive_adoption",
+            "primitive_code",
+            "prior",
+            "sc_objective",
+            "topology_request"
+          ]
+        },
+        "direction": {
+          "overlap": [],
+          "residual": [
+            "api_mission",
+            "asa_loop",
+            "asa_request",
+            "director",
+            "director_brief",
+            "director_handoff",
+            "director_theory",
+            "draft",
+            "edits",
+            "hierarchy",
+            "inference_engine",
+            "inference_request",
+            "orchestrator",
+            "prior",
+            "rewire",
+            "sc_objective",
+            "session_engine",
+            "session_request"
+          ]
+        },
+        "duality": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "bounded_graph",
+            "duality",
+            "duality_request",
+            "frame_question",
+            "frame_rule",
+            "graph_theory",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "prior",
+            "sc",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request"
+          ]
+        },
+        "frames": {
+          "overlap": [],
+          "residual": [
+            "bounded_graph",
+            "family_question",
+            "family_transfer",
+            "frame_engine",
+            "frame_question",
+            "frame_rule",
+            "graph_theory"
+          ]
+        },
+        "guide": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "draft",
+            "dream",
+            "edits",
+            "forms",
+            "forms_request",
+            "holm_peeler",
+            "mdl",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "prior",
+            "rewire",
+            "sc",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request"
+          ]
+        },
+        "inference": {
+          "overlap": [],
+          "residual": [
+            "draft",
+            "edits",
+            "inference_engine",
+            "inference_request",
+            "rewire"
+          ]
+        },
+        "mixer": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "deep_request",
+            "deep_transfer",
+            "feedback",
+            "hierarchy_design",
+            "hierarchy_probe",
+            "layer_code",
+            "layer_feedback",
+            "layer_request",
+            "mix_request",
+            "mix_theory",
+            "music_compression",
+            "music_landscape",
+            "music_mission",
+            "nest_request",
+            "prior",
+            "sc_objective"
+          ]
+        },
+        "origins": {
+          "overlap": [],
+          "residual": [
+            "algebra_request",
+            "algebra_rewrite",
+            "dream",
+            "hasse_graph",
+            "mdl",
+            "memory",
+            "prototype",
+            "rewire",
+            "sc_objective",
+            "wake_sleep"
+          ]
+        },
+        "planning": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "deep_request",
+            "deep_transfer",
+            "frontier_request",
+            "frontier_roles",
+            "mix_request",
+            "mix_theory",
+            "music_mission",
+            "nest_request",
+            "planning",
+            "planning_request",
+            "prior",
+            "sc_objective"
+          ]
+        },
+        "preamble": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "capacity_request",
+            "draft",
+            "edits",
+            "prior",
+            "rewire",
+            "sc_objective",
+            "scope_edit"
+          ]
+        },
+        "programme": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "prior",
+            "sc_objective"
+          ]
+        },
+        "testing": {
+          "overlap": [],
+          "residual": [
+            "adoption",
+            "anchor_bench",
+            "anchor_path",
+            "benchmark_request",
+            "critique",
+            "global_certificate",
+            "path",
+            "path_early",
+            "proxy_request",
+            "proxy_trap",
+            "sign_trap",
+            "trap_design",
+            "trap_request"
+          ]
+        },
+        "translation": {
+          "overlap": [],
+          "residual": [
+            "asa_request",
+            "common_language",
+            "common_request",
+            "duality",
+            "duality_request",
+            "extract",
+            "grounding_request",
+            "hierarchical_graph",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "prior",
+            "sc",
+            "sc_objective",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request",
+            "translation_request",
+            "ur_request",
+            "writer"
+          ]
+        },
+        "voice": {
+          "overlap": [],
+          "residual": [
+            "singer",
+            "vela",
+            "voice_request"
+          ]
+        }
+      },
+      "lines": 3,
+      "residual": 109,
+      "residual_plan_sha256": "e6773572955936ede31e22a431f1ba1c78db95bc648f2ee97bab6e4b330c7eca",
+      "source": "ddc98fdc733790b8588b02cfaee637d822666ad8",
+      "stated": [],
+      "stated_n": 0,
+      "touched": []
+    },
+    "two_paragraph": {
+      "blob": "b9557c9e181c696693a164147511f53a8290b012",
+      "by_actor": {
+        "API": {
+          "ids": [
+            "api_advice"
+          ],
+          "n": 1,
+          "roles": {
+            "review": 1
+          }
+        },
+        "Antigravity": {
+          "ids": [
+            "deep_transfer",
+            "family_transfer",
+            "frame_engine",
+            "frontier_roles",
+            "graph_theory",
+            "holm_peeler",
+            "layer_code",
+            "mix_theory",
+            "music_compression",
+            "peeler",
+            "planning",
+            "primitive_code",
+            "recursive_build",
+            "tail_engine",
+            "vision_design"
+          ],
+          "n": 15,
+          "roles": {
+            "experiment_design": 2,
+            "formalisation": 3,
+            "implementation": 10
+          }
+        },
+        "Astra": {
+          "ids": [
+            "bounded_graph",
+            "music_mission"
+          ],
+          "n": 2,
+          "roles": {
+            "advice": 2
+          }
+        },
+        "ChatGPT": {
+          "ids": [
+            "algebra_rewrite",
+            "anchor_bench",
+            "anchor_path",
+            "director_brief",
+            "discovery_brief",
+            "global_certificate",
+            "hasse_graph",
+            "prototype",
+            "proxy_trap",
+            "sign_trap",
+            "wake_sleep"
+          ],
+          "n": 11,
+          "roles": {
+            "algebraic_proof": 1,
+            "counterexample": 1,
+            "drafting": 2,
+            "experiment": 2,
+            "formalisation": 2,
+            "implementation": 3
+          }
+        },
+        "Claude": {
+          "ids": [
+            "critique",
+            "trap_design"
+          ],
+          "n": 2,
+          "roles": {
+            "critique": 1,
+            "experiment_design": 1
+          }
+        },
+        "Codex": {
+          "ids": [
+            "common_language",
+            "duality",
+            "extract",
+            "forms",
+            "frame_rule",
+            "hierarchy_design",
+            "scope_edit",
+            "vela",
+            "writer"
+          ],
+          "n": 9,
+          "roles": {
+            "editorial_session": 1,
+            "experiment_design": 2,
+            "formalisation": 2,
+            "implementation": 4
+          }
+        },
+        "Gemini": {
+          "ids": [
+            "asa_loop",
+            "director",
+            "director_theory",
+            "inference_engine",
+            "orchestrator",
+            "sc",
+            "sc_numeric",
+            "seam_vector",
+            "session_engine",
+            "singer",
+            "three_split",
+            "three_vectors",
+            "vector_impl"
+          ],
+          "n": 13,
+          "roles": {
+            "formalisation": 1,
+            "implementation": 11,
+            "proposal": 1
+          }
+        },
+        "JT": {
+          "ids": [
+            "adoption",
+            "algebra_request",
+            "api_mission",
+            "api_review_request",
+            "asa_request",
+            "benchmark_request",
+            "capacity_request",
+            "common_request",
+            "critic_invention",
+            "deep_request",
+            "director_handoff",
+            "dream",
+            "duality_request",
+            "expressive_error",
+            "feedback",
+            "forms_request",
+            "frame_question",
+            "frontier_request",
+            "grounding_request",
+            "hierarchical_graph",
+            "hierarchy",
+            "hierarchy_probe",
+            "inference_request",
+            "layer_feedback",
+            "layer_request",
+            "mdl",
+            "memory",
+            "mix_request",
+            "music_landscape",
+            "nest_request",
+            "ordinary_vision",
+            "path",
+            "path_early",
+            "planning_request",
+            "primitive_adoption",
+            "proxy_request",
+            "recursive_spec",
+            "rule_conversion",
+            "sc_origin",
+            "sc_path",
+            "session_request",
+            "tail_request",
+            "topology_request",
+            "translation_request",
+            "trap_request",
+            "ur_request",
+            "vector_request",
+            "vision_handoff",
+            "vision_request",
+            "voice_request"
+          ],
+          "n": 50,
+          "roles": {
+            "commission": 8,
+            "constraint": 1,
+            "criterion": 2,
+            "experiment_request": 12,
+            "handoff": 4,
+            "proposal": 16,
+            "question": 7
+          }
+        },
+        "family": {
+          "ids": [
+            "family_question"
+          ],
+          "n": 1,
+          "roles": {
+            "critique": 1
+          }
+        }
+      },
+      "by_group": {
+        "adversary": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_loop",
+            "asa_request",
+            "capacity_request",
+            "critic_invention",
+            "discovery_brief",
+            "recursive_build",
+            "recursive_spec",
+            "rule_conversion"
+          ]
+        },
+        "claude_review": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_loop",
+            "asa_request"
+          ]
+        },
+        "composition": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "api_advice",
+            "api_review_request",
+            "asa_request",
+            "expressive_error",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "ordinary_vision",
+            "peeler",
+            "sc",
+            "sc_numeric",
+            "sc_origin",
+            "sc_path",
+            "seam_vector",
+            "tail_engine",
+            "tail_request",
+            "topology_request",
+            "vector_impl",
+            "vector_request",
+            "vision_design",
+            "vision_handoff",
+            "vision_request"
+          ]
+        },
+        "compression": {
+          "overlap": [
+            "draft",
+            "edits",
+            "rewire"
+          ],
+          "residual": [
+            "dream",
+            "forms",
+            "forms_request",
+            "mdl"
+          ]
+        },
+        "creativity": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "expressive_error",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "ordinary_vision",
+            "sc",
+            "sc_origin",
+            "sc_path",
+            "seam_vector",
+            "tail_request",
+            "three_split",
+            "three_vectors",
+            "topology_request",
+            "vector_impl",
+            "vector_request",
+            "vision_design",
+            "vision_handoff",
+            "vision_request"
+          ]
+        },
+        "decomposition": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "extract",
+            "hierarchical_graph",
+            "holm_peeler",
+            "peeler",
+            "primitive_adoption",
+            "primitive_code",
+            "topology_request"
+          ]
+        },
+        "direction": {
+          "overlap": [
+            "draft",
+            "edits",
+            "prior",
+            "rewire",
+            "sc_objective"
+          ],
+          "residual": [
+            "api_mission",
+            "asa_loop",
+            "asa_request",
+            "director",
+            "director_brief",
+            "director_handoff",
+            "director_theory",
+            "hierarchy",
+            "inference_engine",
+            "inference_request",
+            "orchestrator",
+            "session_engine",
+            "session_request"
+          ]
+        },
+        "duality": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "bounded_graph",
+            "duality",
+            "duality_request",
+            "frame_question",
+            "frame_rule",
+            "graph_theory",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "sc",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request"
+          ]
+        },
+        "frames": {
+          "overlap": [],
+          "residual": [
+            "bounded_graph",
+            "family_question",
+            "family_transfer",
+            "frame_engine",
+            "frame_question",
+            "frame_rule",
+            "graph_theory"
+          ]
+        },
+        "guide": {
+          "overlap": [
+            "draft",
+            "edits",
+            "prior",
+            "rewire",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "dream",
+            "forms",
+            "forms_request",
+            "holm_peeler",
+            "mdl",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "sc",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request"
+          ]
+        },
+        "inference": {
+          "overlap": [
+            "draft",
+            "edits",
+            "rewire"
+          ],
+          "residual": [
+            "inference_engine",
+            "inference_request"
+          ]
+        },
+        "mixer": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "deep_request",
+            "deep_transfer",
+            "feedback",
+            "hierarchy_design",
+            "hierarchy_probe",
+            "layer_code",
+            "layer_feedback",
+            "layer_request",
+            "mix_request",
+            "mix_theory",
+            "music_compression",
+            "music_landscape",
+            "music_mission",
+            "nest_request"
+          ]
+        },
+        "origins": {
+          "overlap": [
+            "rewire",
+            "sc_objective"
+          ],
+          "residual": [
+            "algebra_request",
+            "algebra_rewrite",
+            "dream",
+            "hasse_graph",
+            "mdl",
+            "memory",
+            "prototype",
+            "wake_sleep"
+          ]
+        },
+        "planning": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "deep_request",
+            "deep_transfer",
+            "frontier_request",
+            "frontier_roles",
+            "mix_request",
+            "mix_theory",
+            "music_mission",
+            "nest_request",
+            "planning",
+            "planning_request"
+          ]
+        },
+        "preamble": {
+          "overlap": [
+            "draft",
+            "edits",
+            "prior",
+            "rewire",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "capacity_request",
+            "scope_edit"
+          ]
+        },
+        "programme": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request"
+          ]
+        },
+        "testing": {
+          "overlap": [],
+          "residual": [
+            "adoption",
+            "anchor_bench",
+            "anchor_path",
+            "benchmark_request",
+            "critique",
+            "global_certificate",
+            "path",
+            "path_early",
+            "proxy_request",
+            "proxy_trap",
+            "sign_trap",
+            "trap_design",
+            "trap_request"
+          ]
+        },
+        "translation": {
+          "overlap": [
+            "prior",
+            "sc_objective"
+          ],
+          "residual": [
+            "asa_request",
+            "common_language",
+            "common_request",
+            "duality",
+            "duality_request",
+            "extract",
+            "grounding_request",
+            "hierarchical_graph",
+            "holm_peeler",
+            "mix_request",
+            "music_mission",
+            "nest_request",
+            "peeler",
+            "sc",
+            "sc_origin",
+            "sc_path",
+            "tail_request",
+            "topology_request",
+            "translation_request",
+            "ur_request",
+            "writer"
+          ]
+        },
+        "voice": {
+          "overlap": [],
+          "residual": [
+            "singer",
+            "vela",
+            "voice_request"
+          ]
+        }
+      },
+      "lines": 5,
+      "residual": 104,
+      "residual_plan_sha256": "bf93504173dd301a685bcfa11d4722f96e3e8637724d37dba2acd7f7feeeca37",
+      "source": "b44fb82db78fc4a40e8ae3698cc7c088707bf070",
+      "stated": [
+        "draft",
+        "edits",
+        "prior",
+        "rewire",
+        "sc_objective"
+      ],
+      "stated_n": 5,
+      "touched": [
+        "adversary",
+        "composition",
+        "compression",
+        "creativity",
+        "decomposition",
+        "direction",
+        "duality",
+        "inference",
+        "mixer",
+        "origins",
+        "planning",
+        "translation"
+      ]
+    }
+  }
+}
