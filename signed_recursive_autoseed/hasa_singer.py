@@ -221,14 +221,14 @@ class AutoseedDiphoneCrystal:
         freq = 440.0 * (2.0 ** ((pitch - 69.0) / 12.0))
         phase = 2.0 * np.pi * np.cumsum(freq) / SR
 
-        # 2. Pure-Math LF-style Glottal Pulse Source (band-limited harmonic sum)
+        # 2. Pure-Math LF-style Glottal Pulse Source (rich harmonics up to 8 kHz for sharp F1/F2/F3 vowels!)
         glottal = np.zeros(n, dtype=np.float64)
         max_f = float(np.max(freq))
-        # Register tilt: higher head voice has slightly steeper harmonic rolloff than warm chest voice
-        reg = float(np.clip((midi_start - 55.0) / 26.0, 0.0, 1.0))
-        tilt = 1.24 + 0.22 * reg
-        for k in range(1, 22):
-            if k * max_f > 7800.0:
+        # Register tilt: warm resonant alto/tenor glottal spectrum (flatter tilt -> crisp intelligible formants!)
+        reg = float(np.clip((midi_start - 50.0) / 26.0, 0.0, 1.0))
+        tilt = 0.88 + 0.20 * reg
+        for k in range(1, 28):
+            if k * max_f > 8200.0:
                 break
             glottal += (1.0 / (k ** tilt)) * np.sin(k * phase)
 
@@ -310,20 +310,25 @@ class AutoseedDiphoneCrystal:
         for fi in range(n_frames):
             i0 = fi * FRAME_HOP
             seg = glottal[i0 : i0 + FRAME_WIN] * win
+            # Tight Q vocal-tract formants (0.14–0.18 oct) -> unmistakably human vowel color!
             H = (
-                1.00 * np.exp(-0.5 * ((np.log2(f_safe / max(F1[fi], 120.0))) / 0.22) ** 2)
-                + 0.72 * np.exp(-0.5 * ((np.log2(f_safe / max(F2[fi], 400.0))) / 0.23) ** 2)
-                + 0.26 * np.exp(-0.5 * ((np.log2(f_safe / max(F3[fi], 1400.0))) / 0.26) ** 2)
+                1.00 * np.exp(-0.5 * ((np.log2(f_safe / max(F1[fi], 120.0))) / 0.16) ** 2)
+                + 0.88 * np.exp(-0.5 * ((np.log2(f_safe / max(F2[fi], 400.0))) / 0.15) ** 2)
+                + 0.42 * np.exp(-0.5 * ((np.log2(f_safe / max(F3[fi], 1400.0))) / 0.18) ** 2)
             )
             if nasal_g[fi] > 0.05:
                 # Authentic nasal murmur antiformant notch around 1050 Hz!
-                H *= 1.0 - 0.55 * nasal_g[fi] * np.exp(-0.5 * ((np.log2(f_safe / 1050.0)) / 0.35) ** 2)
+                H *= 1.0 - 0.62 * nasal_g[fi] * np.exp(-0.5 * ((np.log2(f_safe / 1050.0)) / 0.30) ** 2)
             H *= hp * lp * voicing[fi]
             out_fr = np.fft.irfft(np.fft.rfft(seg) * H, n=FRAME_WIN) * win
             y_voiced[i0 : i0 + FRAME_WIN] += out_fr
             w_sum[i0 : i0 + FRAME_WIN] += win * win
 
         y_voiced /= np.maximum(w_sum, 1e-4)
+        # Normalize voiced formant output to consistent vocal level before applying velocity & envelope!
+        v_pk = float(np.max(np.abs(y_voiced)))
+        if v_pk > 1e-6:
+            y_voiced = y_voiced / v_pk * 0.85
 
         # 5. Consonant Burst / Fricative Turbulence Layer (Makes Words Intelligible!)
         y_cons = np.zeros(n, dtype=np.float64)
@@ -362,12 +367,12 @@ class AutoseedDiphoneCrystal:
             _add_cons(c, cur_c, max(0.02, dur_s - cur_c))
             cur_c += d_c * 0.75
 
-        # Smooth natural note envelope
-        atk_s = min(0.065, 0.25 * max(nuc_end - nuc_start, 0.08))
-        rel_s = min(0.14, 0.30 * dur_s)
-        env = np.minimum(1.0, np.maximum(0.0, (t_samp - 0.3 * ons_s) / max(atk_s, 0.015))) * np.minimum(1.0, np.maximum(0.0, (dur_s - t_samp) / max(rel_s, 0.02)))
-        bloom = 0.80 + 0.20 * np.sin(np.pi * np.clip(t_samp / max(dur_s, 0.1), 0.0, 1.0))
-        y_crys = 0.42 * vel * (y_voiced * env * bloom + 0.75 * y_cons)
+        # Smooth natural note envelope (front-and-center vocal presence + crisp consonants!)
+        atk_s = min(0.055, 0.22 * max(nuc_end - nuc_start, 0.07))
+        rel_s = min(0.12, 0.28 * dur_s)
+        env = np.minimum(1.0, np.maximum(0.0, (t_samp - 0.25 * ons_s) / max(atk_s, 0.015))) * np.minimum(1.0, np.maximum(0.0, (dur_s - t_samp) / max(rel_s, 0.02)))
+        bloom = 0.84 + 0.16 * np.sin(np.pi * np.clip(t_samp / max(dur_s, 0.1), 0.0, 1.0))
+        y_crys = 0.72 * vel * (y_voiced * env * bloom + 1.45 * y_cons)
         return CrystalVocalOutput(waveform=y_crys.astype(np.float64), cond_frames=cond, n_samples=n, n_frames=n_frames)
 
 
@@ -523,25 +528,27 @@ class HASASingingEngine:
         ff = np.fft.rfftfreq(n, 1.0 / SR)
         f_safe = np.maximum(ff, 25.0)
 
-        # --- FLUID RESIDUAL SYNTHESIS (3 physical vocal-fold micro-textures!) ---
+        # --- FLUID RESIDUAL SYNTHESIS (audible, orthogonal vocal-fold micro-textures!) ---
         # 1. Pitch-synchronous modulated breath air (glottal open-phase air coupling!)
         raw_air = rng.normal(0.0, 1.0, n)
-        air_bp = np.fft.irfft(np.fft.rfft(raw_air) * np.exp(-0.5 * ((np.log2(f_safe / 2400.0)) / 0.72) ** 2), n=n)
-        glottal_gate = 0.55 + 0.45 * np.sin(2.0 * np.pi * f0_hz * t_sec)
-        res_air = 0.055 * vel * air_mod * glottal_gate * air_bp
+        air_bp = np.fft.irfft(np.fft.rfft(raw_air) * np.exp(-0.5 * ((np.log2(f_safe / 2600.0)) / 0.65) ** 2), n=n)
+        air_bp /= max(float(np.std(air_bp)), 1e-6)
+        glottal_gate = 0.50 + 0.50 * np.sin(2.0 * np.pi * f0_hz * t_sec)
+        res_air = 0.032 * vel * air_mod * glottal_gate * air_bp
 
-        # 2. Singer's Formant (~2.9 kHz) resonant harmonic halo (gives classical/pop vocal projection!)
+        # 2. Singer's Formant (~2.85 kHz) resonant harmonic projection (cuts straight through full orchestra!)
         yc_fft = np.fft.rfft(y_c)
-        sf_H = np.exp(-0.5 * ((np.log2(f_safe / 2900.0)) / 0.28) ** 2)
-        res_sf = 0.52 * sf_bloom * np.fft.irfft(yc_fft * sf_H, n=n)
+        sf_H = np.exp(-0.5 * ((np.log2(f_safe / 2850.0)) / 0.28) ** 2)
+        res_sf = 1.45 * sf_bloom * np.fft.irfft(yc_fft * sf_H, n=n)
 
-        # 3. Asymmetric vocal-fold nonlinear harmonic warmth (even+odd fold richness!)
-        y_nl = np.tanh(2.4 * y_c + 0.22 * y_c * y_c) - np.tanh(2.4 * y_c) * 0.88
-        res_warm = 0.34 * fold_warm * np.fft.irfft(np.fft.rfft(y_nl) * (1.0 / (1.0 + (ff / 4200.0) ** 4)), n=n)
+        # 3. Asymmetric vocal-fold nonlinear harmonic dispersion (even+odd fold richness!)
+        y_nl = np.tanh(3.2 * y_c + 0.35 * y_c * y_c) - 0.85 * y_c
+        res_warm = 0.48 * fold_warm * np.fft.irfft(np.fft.rfft(y_nl) * (1.0 / (1.0 + (ff / 4600.0) ** 4)), n=n)
 
         # 4. Soft lung breath intake strictly in `breath_after` window!
-        br_nz = np.fft.irfft(np.fft.rfft(rng.normal(0.0, 1.0, n)) * np.exp(-0.5 * ((np.log2(f_safe / 1550.0)) / 0.65) ** 2), n=n)
-        res_br = 0.022 * vel * br_tail * br_nz
+        br_nz = np.fft.irfft(np.fft.rfft(rng.normal(0.0, 1.0, n)) * np.exp(-0.5 * ((np.log2(f_safe / 1650.0)) / 0.62) ** 2), n=n)
+        br_nz /= max(float(np.std(br_nz)), 1e-6)
+        res_br = 0.018 * vel * br_tail * br_nz
 
         dy_raw = res_air + res_sf + res_warm + res_br
 
@@ -598,10 +605,13 @@ def render_crystal_vs_hasa_ab_demo(manifest_path: str | Path, out_wav_path: str 
         off_s = 0.25 if pass_i == 0 else (0.25 + phrase_dur + gap_s)
         for idx, nd in enumerate(phrase):
             st_s = off_s + (nd["start_s"] - t0_ref)
+            # Place singer in prime human-formant alto/tenor range (MIDI 55..69 -> f0 = 196..440 Hz!)
+            m_sing = nd["midi"] - 12.0 if nd["midi"] >= 70.0 else nd["midi"]
+            b_sing = None if nd["bend_to"] is None else (nd["bend_to"] - 12.0 if nd["midi"] >= 70.0 else nd["bend_to"])
             vL, vR, m = engine.synthesize_note(
-                nd["midi"], nd["dur_s"], lyric=nd["lyric"], vowel=nd["vowel"],
-                bend_to=nd["bend_to"], vel=nd["velocity"], vibrato_cents=nd["vibrato_cents"],
-                breath_after=nd["breath_after"], choir_width=0.40 if pass_i == 1 else 0.0,
+                m_sing, nd["dur_s"], lyric=nd["lyric"], vowel=nd["vowel"],
+                bend_to=b_sing, vel=max(0.82, nd["velocity"]), vibrato_cents=nd["vibrato_cents"],
+                breath_after=nd["breath_after"], choir_width=0.42 if pass_i == 1 else 0.0,
                 residual_strength=r_str, seed=2027 + idx * 19,
             )
             if pass_i == 1:

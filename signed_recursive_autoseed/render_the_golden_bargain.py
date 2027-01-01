@@ -587,9 +587,12 @@ def render_score_to_wav(
         elif ev.track == "vocal":
             cw = float(ev.meta.get("choir_width", 0.55))
             if hasa_engine is not None:
+                # Place H-ASA singer in prime human-formant alto/tenor range (MIDI 55..69 -> f0 < F1 so ALL 3 formants ring!)
+                m_sing = ev.midi - 12.0 if ev.midi >= 70.0 else ev.midi
+                b_sing = None if ev.bend_to is None else (ev.bend_to - 12.0 if ev.midi >= 70.0 else ev.bend_to)
                 vL, vR, hm = hasa_engine.synthesize_note(
-                    ev.midi, d_s, lyric=ev.lyric or "", vowel=ev.vowel,
-                    bend_to=ev.bend_to, vel=ev.velocity, vibrato_cents=ev.vibrato_cents,
+                    m_sing, d_s, lyric=ev.lyric or "", vowel=ev.vowel,
+                    bend_to=b_sing, vel=min(1.0, ev.velocity * 1.25), vibrato_cents=ev.vibrato_cents,
                     breath_after=ev.breath_after, choir_width=cw,
                     residual_strength=1.0, seed=seed + idx * 17,
                 )
@@ -600,9 +603,9 @@ def render_score_to_wav(
                     vel=ev.velocity, vibrato_cents=ev.vibrato_cents, choir_width=cw, seed=seed + idx * 17,
                 )
             if ev.darkness > 0.60:
-                vL = fft_filter(vL, lp_hz=1550.0, order=2)
-                vR = fft_filter(vR, lp_hz=1550.0, order=2)
-            buses["vocal"].add_stereo(vL, vR, t_s, gain=1.08 if hasa_engine is not None else 0.92)
+                vL = fft_filter(vL, lp_hz=2400.0, order=2)
+                vR = fft_filter(vR, lp_hz=2400.0, order=2)
+            buses["vocal"].add_stereo(vL, vR, t_s, gain=1.55 if hasa_engine is not None else 0.92)
         elif ev.track == "bass":
             sig = synth_sub_bass(ev.midi, d_s, vel=ev.velocity, warmth=0.22)
             buses["bass"].add_mono(sig, t_s, pan=0.0, gain=0.82)
@@ -621,9 +624,9 @@ def render_score_to_wav(
         pL, pR = synth_hypersphere_pad(notes, d_s, swell=vel, bright=max(0.15, 1.0 - dark), orbit_hz=0.14, phase0=b_key * 0.25)
         buses["pad"].add_stereo(pL, pR, t_s, gain=0.86)
 
-    # Studio Mastering & Space
+    # Studio Mastering & Space (carve vocal presence pocket when H-ASA singer is lead!)
     cL, cR = stereo_space_reverb(fft_filter(buses["cello"].L, hp_hz=62.0, lp_hz=5600.0), fft_filter(buses["cello"].R, hp_hz=62.0, lp_hz=5600.0), tail_s=2.8, wet=0.34, decay_s=0.74)
-    vL, vR = stereo_space_reverb(fft_filter(buses["vocal"].L, hp_hz=130.0, lp_hz=5200.0), fft_filter(buses["vocal"].R, hp_hz=130.0, lp_hz=5200.0), tail_s=3.4, wet=0.44, decay_s=0.88)
+    vL, vR = stereo_space_reverb(fft_filter(buses["vocal"].L, hp_hz=120.0, lp_hz=6800.0), fft_filter(buses["vocal"].R, hp_hz=120.0, lp_hz=6800.0), tail_s=2.8, wet=0.30, decay_s=0.68)
     hL, hR = stereo_space_reverb(buses["harp"].L, buses["harp"].R, tail_s=3.0, wet=0.36, decay_s=0.78)
     bL, bR = stereo_space_reverb(buses["bells"].L, buses["bells"].R, tail_s=3.2, wet=0.40, decay_s=0.85)
     oL, oR = stereo_space_reverb(buses["organ"].L, buses["organ"].R, tail_s=3.0, wet=0.30, decay_s=0.78)
@@ -633,8 +636,19 @@ def render_score_to_wav(
     bsL = fft_filter(buses["bass"].L, hp_hz=28.0, lp_hz=126.0, order=2)
     bsR = fft_filter(buses["bass"].R, hp_hz=28.0, lp_hz=126.0, order=2)
 
-    mix_L = 1.16 * hL + 1.04 * bL + 0.94 * oL + 0.80 * sL + 0.84 * pL + 1.24 * cL + 1.18 * vL + 0.82 * bsL + 0.72 * dL
-    mix_R = 1.16 * hR + 1.04 * bR + 0.94 * oR + 0.80 * sR + 0.84 * pR + 1.24 * cR + 1.18 * vR + 0.82 * bsR + 0.72 * dR
+    if hasa_engine is not None:
+        # Automatic smooth sidechain vocal pocket (-3.5 dB gentle duck on backing while singer sings!)
+        v_env = np.sqrt(fft_filter(0.5 * (buses["vocal"].L ** 2 + buses["vocal"].R ** 2), lp_hz=4.5, order=1).clip(0.0))
+        v_env = np.clip(v_env / max(float(np.percentile(v_env, 98)), 1e-4), 0.0, 1.0)
+        duck = 1.0 - 0.36 * v_env
+        # Carve 1.6 kHz presence pocket in pad & strings so sung lyrics sit cleanly in front!
+        pL = fft_filter(pL, notch_hz=1650.0, notch_depth=0.38, notch_bw_oct=0.85)
+        pR = fft_filter(pR, notch_hz=1650.0, notch_depth=0.38, notch_bw_oct=0.85)
+        mix_L = duck * (1.02 * hL + 0.90 * bL + 0.86 * oL + 0.72 * sL + 0.76 * pL + 1.00 * cL) + 1.95 * vL + 0.82 * bsL + 0.68 * dL
+        mix_R = duck * (1.02 * hR + 0.90 * bR + 0.86 * oR + 0.72 * sR + 0.76 * pR + 1.00 * cR) + 1.95 * vR + 0.82 * bsR + 0.68 * dR
+    else:
+        mix_L = 1.16 * hL + 1.04 * bL + 0.94 * oL + 0.80 * sL + 0.84 * pL + 1.24 * cL + 1.18 * vL + 0.82 * bsL + 0.72 * dL
+        mix_R = 1.16 * hR + 1.04 * bR + 0.94 * oR + 0.80 * sR + 0.84 * pR + 1.24 * cR + 1.18 * vR + 0.82 * bsR + 0.72 * dR
 
     mix_L = fft_filter(mix_L, hp_hz=24.0, lp_hz=18500.0, order=2)
     mix_R = fft_filter(mix_R, hp_hz=24.0, lp_hz=18500.0, order=2)
