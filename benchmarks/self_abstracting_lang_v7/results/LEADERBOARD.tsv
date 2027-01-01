@@ -1,0 +1,12 @@
+Section	Arm	Metric1	Metric2	NullFD	Notes
+Easy_PolymorphicV7	PolymorphicOnlineLangV6	Solve=0.8667	WPDE=0.7333	0.0000	Macros=0;Hits=0
+Easy_PolymorphicV7	PolymorphicOnlineLangV7	Solve=0.9111	WPDE=0.9111	0.0000	Macros=19;Hits=42
+Medium_DiffProjectedAST	LangV6_Discrete_2RegAST	Solve=0.5000	NRMSE=0.2988	0.0000	RefAcc=0.00
+Medium_DiffProjectedAST	LangV7_DiffProjected_2RegAST	Solve=0.5000	NRMSE=0.2373	0.0000	RefAcc=0.73
+Hard_BinaryCls_BACE	Pure_MPNN_Cls_12ch_Matched	AUROC=0.7536	AUPRC=0.6514	0.0000	Brier=0.2012;Modes={'Crystal_Only': 1, 'Crystal_Plus_LogitRes': 3, 'Joint_Injected_MPNN': 1}
+Hard_BinaryCls_BACE	LangV7_Binary_Crystal_Only	AUROC=0.6813	AUPRC=0.5619	0.0000	Brier=0.2194;Modes={'Crystal_Only': 1, 'Crystal_Plus_LogitRes': 3, 'Joint_Injected_MPNN': 1}
+Hard_BinaryCls_BACE	LangV7_3Way_BernMDL_Hybrid	AUROC=0.7636	AUPRC=0.6483	0.0000	Brier=0.1960;Modes={'Crystal_Only': 1, 'Crystal_Plus_LogitRes': 3, 'Joint_Injected_MPNN': 1}
+Hard_BinaryCls_BBBP	Pure_MPNN_Cls_12ch_Matched	AUROC=0.8332	AUPRC=0.9232	0.0000	Brier=0.1134;Modes={'Crystal_Only': 5, 'Crystal_Plus_LogitRes': 0, 'Joint_Injected_MPNN': 0}
+Hard_BinaryCls_BBBP	LangV7_Binary_Crystal_Only	AUROC=0.8408	AUPRC=0.9323	0.0000	Brier=0.1213;Modes={'Crystal_Only': 5, 'Crystal_Plus_LogitRes': 0, 'Joint_Injected_MPNN': 0}
+Hard_BinaryCls_BBBP	LangV7_3Way_BernMDL_Hybrid	AUROC=0.8408	AUPRC=0.9323	0.0000	Brier=0.1213;Modes={'Crystal_Only': 5, 'Crystal_Plus_LogitRes': 0, 'Joint_Injected_MPNN': 0}
+Hard_Sparse256	SparseEdgeIndexGPU	Solve=1.0000	NRMSE=0.0224	0.0000	MemReduce=10.13x
