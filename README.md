@@ -8,6 +8,16 @@ If successful, the program would improve predictive modelling, but also enable d
 
 **Commander's Intent (*Auftragstaktik*):** Read [MISSION.md](MISSION.md) and [LEADERBOARD.tsv](LEADERBOARD.tsv) first. **Nothing is sacred except predictive performance**—all current architectures (Hasse lattices, wake–sleep, discrete graph edits) are expendable working hypotheses. See also [`reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md) and the mandatory [research provenance and prompt-logging instructions](AGENTS.md).
 
+## What this project contributes
+
+Can a model reorganize what it has learned, keep rare exceptions and use the result on a new problem? Three parts of SAN address that question.
+
+- **Decompose and revise.** H-ASA can extract compact rules, keep a residual, revisit discarded features and test whether they improve predictions. The [reversible peeler](https://github.com/jutaipal/self-abstracting-networks/blob/65ebd3ce548a2f71b6820e1cf6ae8c5597413342/san/hasa/topology.py#L1178) separates exploration from permission to predict. Its mathematical ingredients have [established precedents](https://github.com/jutaipal/self-abstracting-networks/blob/3b6b362746ffbc1951fdaa24def2e8eda3434d54/experiments/axiom_induction/RELATED_WORK.md), including orthogonal matching pursuit.
+- **Compose.** [SemanticComposer](https://github.com/jutaipal/self-abstracting-networks/blob/65ebd3ce548a2f71b6820e1cf6ae8c5597413342/san/visionary/semantic_composer.py#L557) combines concepts and constraints into a blueprint, for example for musical composition. Numerical proposals can be tested against observations. Creative usefulness and predictive accuracy require different evaluations.
+- **Check which mechanisms survive.** The [benchmarks](LEADERBOARD.tsv) track rare effects and responses to individual changes alongside average error. In [one human enhancer comparison](https://github.com/jutaipal/self-abstracting-networks/blob/e1d3d0d12f6be0ea04dd4d3a95dda67dd1198934/inference_self_abstraction/runs/flagship_human_consolidation/flagship_human_consolidation_results.json), the compact model improved variant correlation from 0.217 to 0.279 while sequence R² fell from 0.452 to 0.425.
+
+**Open question — can the system learn its own assumptions?** The [decimal experiment](https://github.com/jutaipal/self-abstracting-networks/tree/71f90161cd172fcfcd1195dae775e668b20aece6/experiments/decimal_geometry) recovered precise continuations using supplied mathematical families. Different geometries remained consistent with the same numbers. A [finite rule-learning pilot](https://github.com/jutaipal/self-abstracting-networks/tree/3b6b362746ffbc1951fdaa24def2e8eda3434d54/experiments/axiom_induction) learned distance comparisons from anonymous triples using arithmetic, then used a failed prediction to expand the search. The next test is whether revising the language improves prediction on new tasks after charging for the definitions, data and computation it uses.
+
 ## How this repository is organized
 
 > **`main` is the lightweight index, mission, and leaderboard hub** (`README.md`, `MISSION.md`, `LEADERBOARD.tsv`, `AGENTS.md`). Runnable Python code is developed on dedicated research branches pending independent review before merging into `main`:
