@@ -1,0 +1,14 @@
+S1085 Belinostat (PXD101) GAPDH ENSG00000111640.14
+Hidden dose 100 nM, source replicate 1 target 2 fold 4
+Chosen b 0.0 SC passed screen True gate ['overfit_hard_block(variant_effect_suppression)']
+Observed training values
+      10       1000     10000
+24  0.13976 -0.31584 -0.23868
+72 -0.37426 -0.27268 -0.27616
+Predictions and held-out target by hour
+       dose     unit      two   chosen       sc    gated  observed
+24 -0.15213 -0.33793 -0.08104 -0.15213 -0.07902 -0.15213  -0.03951
+72 -0.15213 -0.33708 -0.21660 -0.15213 -0.22681 -0.15213  -0.40812
+dose wins 0 of 39 RMSE difference 0.02715
+time wins 30 of 39 RMSE difference 0.001337
+joint wins 3 of 39 RMSE difference 0.012997
