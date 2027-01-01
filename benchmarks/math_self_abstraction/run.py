@@ -6,7 +6,7 @@ import resource
 from pathlib import Path
 from time import perf_counter_ns
 import numpy as np
-from algebra import construct, evaluate, F
+from algebra import construct, evaluate
 from abstract import ZERO, learn, header, score, optimal, encode, decode, bits
 from recognise import fit, infer, inputs, shortlist, matching
 from tasks import dataset, check, EXTRA
@@ -74,6 +74,19 @@ def trial(seed, null=False):
             optimal(x[3], libs[mode], 2), truth, unseen)
     if null:
         return records, times
+
+    # Falsification arm. Give both learners only members of one source population.
+    records["one_source"] = {}
+    for side, label in enumerate(("power", "falling")):
+        train = batches[0][2][:, 0] == side
+        test = origins[:, 0] == side
+        subset = x[3][test]
+        row = dict(n=int(test.sum()))
+        for code, key in ((side, "native"), (2, "mixed")):
+            vocab, _ = learn(x[0][train], code)
+            ids = optimal(subset, vocab, code)
+            row[key] = measure(subset, vocab, code, ids, truth[test], unseen[test])
+        records["one_source"][label] = row
 
     labels, times["teacher_ms"] = clock(lambda: optimal(x[1], lib, 2))
     q = len(lib)
