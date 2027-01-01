@@ -1,0 +1,7 @@
+# Two checks on the hidden-state explanation
+
+1 January 2027. Protocol for the digit and Bell illustrations, recorded before running those checks. The neutron analysis is retrospective.
+
+1. Use the first 100,000 decimal places of π and √2. At each half-life of a single surviving object, consume one digit. A digit below five ends its life. Start a fresh object on the next tick. No skips or fitted offsets. Include a periodic sequence with uniform digit counts and a reproducibly shuffled copy of each constant (seed 20270101). Compare the survivor fraction after one through six ticks to the ideal geometric law. For each horizon include all starts with room for that horizon. Also compare the two unshuffled streams on the last 50,000 ticks, scoring event-by-event agreement, the correct rule, a one-place misalignment and a constant predictor. No individual experimental timestamps are used. This assesses a simulation, with the probability and time unit supplied.
+2. Enumerate all deterministic local binary strategies with two settings per side. Check their CHSH bounds. Construct a maximally entangled pair and a stronger no-signalling example, and compare their marginals. These are analytical controls. No tuning on a Bell experiment.
+3. Treat both demonstrations as identifiability checks conditional on the allowed operations. The problem for a physical theory is to predict records on independently specified measurements.
