@@ -1,0 +1,61 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Python 3.12.16 NumPy 2.3.5
+'UrHASA.Grounding.indistinguishable' does not depend on any axioms
+'UrHASA.Grounding.orientation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Grounding.sign_symmetry' does not depend on any axioms
+'UrHASA.Grounding.pulse_distinguishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Grounding.singleton_suffices' depends on axioms: [propext]
+'UrHASA.Grounding.singleton_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Effects.coverage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Effects.two_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Effects.one_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Effects.sensor_ambiguity' depends on axioms: [propext]
+Audited 24 frozen programs
+1 slice(0, 7, None) 168 168 0
+1 slice(7, 8, None) 24 0 24
+2 slice(0, 7, None) 168 144 24
+2 slice(7, 8, None) 24 0 24
+Compiled 24 transition models
+All frozen fits, raw tests and summaries reproduced byte for byte.
+459adb14e9bf95419f307e85d8c7ca3015b39759c7febf25e038e24d7370a3cd  benchmarks/urhasa/sc_hasa/grounding/apparatus.py
+c74f717a004180f4c42937909591577f4798a0f6b1d9dda059177a8657662dd7  benchmarks/urhasa/sc_hasa/grounding/blind_test.py
+fb74530e566d8917d2aa2b32c77d87e4dbe4848eb176808f073aebe0bfbde61d  benchmarks/urhasa/sc_hasa/grounding/design.py
+66cd4b6305d5f606214276204d188a72496e6bc8b56f69b1430a233f20a0c226  benchmarks/urhasa/sc_hasa/grounding/effect_fit.py
+a5b80cdcc3bac9455a22c11b0e76eef86446cf710203b21f0d19d63ed0c13a38  benchmarks/urhasa/sc_hasa/grounding/effect_test.py
+35833d10e758da63015485832082ab5d6cccc4920eb617dc1f3b1f2f527672da  benchmarks/urhasa/sc_hasa/grounding/execute.py
+1d1a9889100c6af490e971396c79e02a2b07d8626ae057d067fd61327ba47a28  benchmarks/urhasa/sc_hasa/grounding/freeze.py
+b960ee91ed946009af875365acd5d6cb5b5faef0581e4ef856381fdb09aa5353  benchmarks/urhasa/sc_hasa/grounding/satisfiable.py
+1235c3722e15875f78b5c0d105e90c5cd838eef847d839d775f0edcfc368adb1  benchmarks/urhasa/sc_hasa/grounding/summarize.py
+7f5a59701064f57ff7519aa2649925b88676e7b4612dd4450f871d1059e7029b  benchmarks/urhasa/sc_hasa/grounding/transfer.py
+5637d29dbcc535f119624ab81bfac6801e95d26a7b265397c2c05169743e7e47  benchmarks/urhasa/sc_hasa/grounding/designs.json
+be5826ac8fde880f120e080e2a613cdbd7abcdd76904ed8f176eeef444892c18  benchmarks/urhasa/sc_hasa/grounding/effects.json
+892b1d95e132aadcd2bbde7d6d701143bc570622c440c90f04bae24a440fdebe  benchmarks/urhasa/sc_hasa/grounding/frozen.json
+9897ff4414f7c5808d8abafb035b9f8f76f5e7902333ac5551543b2769e67156  benchmarks/urhasa/sc_hasa/grounding/summary.json
+bdb503006af09fb46a5e0db5cd03f471585cfe08d1b526d2169136191e86eee9  benchmarks/urhasa/sc_hasa/grounding/transfer.json
+0669adcafdbc1e362c3d97e16a588ffb6c250d473aec2d5942a5804cb7adff4b  benchmarks/urhasa/sc_hasa/grounding/executed.jsonl
+4a604a8f1c98ca9a0948ff60940f558f8ab47512f8b483da29ccb9a75f4f1266  benchmarks/urhasa/sc_hasa/grounding/independent.jsonl
+a528d47d5a2aeb89a5b43b305810a73a307c077be8c8d0abee531e66a65316d0  benchmarks/urhasa/sc_hasa/grounding/results/91031.jsonl
+3dcb1b6ed17e169be7446ec1e9d528b2a897674e507151cc180f68a499a3c851  benchmarks/urhasa/sc_hasa/grounding/results/91032.jsonl
+e0ce92c8e63a2301308ffa7413f0287a8930409fa65053b0860cbe83fcfcc6a5  benchmarks/urhasa/sc_hasa/grounding/results/91033.jsonl
+4944de8ff61b905dbfcd92af860201cb8db1fea21442470a3211ed1e2b4f24a3  benchmarks/urhasa/sc_hasa/grounding/results/91034.jsonl
+e8c496cc8a7b86c65b311173c576a8d8c72af44fb0e2716c1f69dda69b4f540b  benchmarks/urhasa/sc_hasa/grounding/results/91035.jsonl
+19a2bec051d9cc2ee792bc4391e8be10fa09a5f3e92f9270cee6745ea72df9f3  benchmarks/urhasa/sc_hasa/grounding/results/91036.jsonl
+1ce86e139da551dba569875868e01988e1596bf6f853b8b4b5349a9e2a5c67c2  benchmarks/urhasa/sc_hasa/grounding/results/91037.jsonl
+9c3e08f22519cb2d652bdf5fed14975374c29a7efa544bc89bb26b895272d5e9  benchmarks/urhasa/sc_hasa/grounding/results/91038.jsonl
+9900259fe7a5999928f661d0cf2abece83a8de3946d371fae7e5cd5f068cd2fd  benchmarks/urhasa/sc_hasa/grounding/results/91039.jsonl
+3ded95104de6716c20349eeb24a77569b8a3ace88f4afb32479b5fb75f87c3de  benchmarks/urhasa/sc_hasa/grounding/results/91040.jsonl
+cc7c7d8165c7317a422c0958f5bf23971b88919692e8f1bccbbcd38ef13059ce  benchmarks/urhasa/sc_hasa/grounding/results/91041.jsonl
+d1a65171bd705d3f92d7e7345e040b18bed043d2f8cf501fb955f26ecbd1428d  benchmarks/urhasa/sc_hasa/grounding/results/91042.jsonl
+54d140e54217bcf62b819431767bdc719d202085250be15ddae1fc50f3a0c6f0  benchmarks/urhasa/sc_hasa/grounding/replay.sh
+033edd2831b5d0c4329f53133279d6c92e15d8cec95d2fb3d8f4103eb603fefe  benchmarks/urhasa/sc_hasa/grounding/Grounding.lean
+3adfd75edb12fd3c067fa7c910606d49ad2f7ee357ab4d00e9d1aa687d91c8af  benchmarks/urhasa/sc_hasa/grounding/Effects.lean
+0b0a894497ee552d0abb6a2b9c73da067270bc92a11b8fa6ba18351f33fae0cb  san/hasa/urhasa/__init__.py
+7d0151569e547b507a5e0c281e2eb46c75b11141c3e6209b19d5377e107bc947  san/hasa/urhasa/interventions.py
+25f4c4407dff2bdcb81b8cbe802a43d1cdbed3ad743c31ef0d3c84e200adca29  san/hasa/urhasa/terms.py
+9a171da835c221f6ad727db702984c73064cc9398fef35596687d1852ca89c4c  san/hasa/urhasa/writer.py
+b3e3fb81e7ee73dda71ae89beb9d8e8e087bada7ab3864831dd09c801b2d0946  san/hasa/urhasa/abstract.py
+6fafdc7fb679066ea2a3419684dbf3b296ee84a4aec0c4cb1371540c52253943  san/hasa/frame_consolidator.py
+1aa08f5536a35983a5a4566e6f51963e8e40c15195bc7ddacb2d4c687a6d9d49  san/hasa/finitist_graph_mdl.py
+dafe0730cb1061b04f7ec1af93de1037d0d9e012fba9c5997f01d226ea1a5f6c  san/hasa/math_graph_projector.py
+3361e5651300352c9851b10d3510acca49b02c8202e9708af5d4d3d671e47fe6  san/hasa/polynomial_codec.py
+74e706331206e6702afd866b7782a68e70be517e7e1dd4a0c688f003ed02ca19  san/visionary/semantic_composer.py
