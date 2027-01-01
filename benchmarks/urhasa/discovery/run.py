@@ -5,11 +5,10 @@ import json
 from pathlib import Path
 from random import Random
 import resource
-import sys
 from time import perf_counter
 
 from san.hasa.urhasa import UrHASA, Inconsistent
-from .worlds import SEEDS, FAMILIES, world, oracle_maps, universe, images, kind, trees
+from .worlds import SEEDS, FAMILIES, DEPTHS, world, oracle_maps, universe, images, kind, trees
 
 ARMS = {"primitive": ("primitive", None), "guess": ("guess", None)}
 for order in ("whole", "bottom"):
@@ -47,7 +46,7 @@ def check_core(w, src, dst, family, n, arity, maps):
                 operations=[(k, *v) for k, v in sorted(got.items())])
 
 
-def panel(family, seed):
+def panel(family, seed, depths=DEPTHS):
     start = perf_counter()
     a, b = world(family, seed)
     n = len(a.labels)
@@ -56,7 +55,8 @@ def panel(family, seed):
     right = b.rows(Random(seed*31+2))
     fit = UrHASA.discover(left, right)
     initial_work = fit.work()
-    assert all(arity not in side for side in initial_work) if arity == 3 else True
+    if arity == 3:
+        assert all(arity not in side for side in initial_work)
     ids = tuple(a.labels.index(x) for x in fit.forward.questions())
     batch = sorted(ids)
     # Audit minimum query count by comparing all admissible images of each
@@ -97,7 +97,7 @@ def panel(family, seed):
     results = []
     for side, (src, dst) in enumerate(((a,b), (b,a))):
         name = ("forward", "backward")[side]
-        cases = list(trees(src, family, seed, side))
+        cases = list(trees(src, family, seed, side, depths))
         assert len({t for _, t in cases}) == len(cases)
         sealed = []
         for depth, t in cases:
@@ -140,16 +140,17 @@ def panel(family, seed):
                 panels=results), times
 
 
-def main(out):
+def main(out, *, odd=False):
     if not __debug__:
         raise RuntimeError("assertions required")
     out.mkdir(exist_ok=True, parents=True)
     start = perf_counter()
     times = {}
-    for seed in SEEDS:
+    seeds, depths = ((84501, 84502, 84503), (5, 7, 9)) if odd else (SEEDS, DEPTHS)
+    for seed in seeds:
         bundle = []
         for family in FAMILIES:
-            data, measures = panel(family, seed)
+            data, measures = panel(family, seed, depths)
             bundle.append(data)
             times[f"{seed}_{family}"] = measures
             print(seed, family, data["batch"],
@@ -162,4 +163,9 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("results"))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("directory", type=Path, nargs="?")
+    parser.add_argument("--odd", action="store_true")
+    args = parser.parse_args()
+    main(args.directory or Path(__file__).with_name("odd" if args.odd else "results"), odd=args.odd)

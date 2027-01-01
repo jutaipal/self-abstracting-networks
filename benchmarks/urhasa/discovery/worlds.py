@@ -104,12 +104,12 @@ def kind(table, n, arity):
     return "multi" if active > 1 else "unary"
 
 
-def trees(model, family, seed, side):
+def trees(model, family, seed, side, depths=DEPTHS):
     """No table or outcome filtering. Enforce only depth, syntax and port use."""
     rng = Random(f"test-{seed}-{family}-{side}")
     keys = list(model.operators)
     if family.startswith("cycle"):
-        for depth in DEPTHS:
+        for depth in depths:
             words = list(product(keys, repeat=depth))
             for word in rng.sample(words, min(len(words), 32)):
                 t = 0
@@ -130,7 +130,7 @@ def trees(model, family, seed, side):
         return (name, *(draw(d, used) for d in depths))
 
     seen = set()
-    for depth in DEPTHS:
+    for depth in depths:
         count = 0
         while count < 32:
             used = set()
