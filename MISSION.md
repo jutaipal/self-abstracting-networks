@@ -75,3 +75,7 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 ## Count independent predictions · 1 January 2027
 
 On `rsgl-replicated-graph-injection`, [total length and continuous physical constants](benchmarks/theory_of_almost_everything/across_physics/total_mdl/README.md) compares all combinations of retained H-ASA proposals with no per-program budget. On 29 measurement tables the advantage over two programs falls from 35 bytes to one when a spectral series can vary its order. The independent laboratory comparison favours zero extra response corrections under Gaussian noise. The practical test for unification is whether one rule predicts another measurement more economically after all extra structure is paid for. Naming two components of one rule cannot by itself change their joint predictive information.
+
+## Nested fields and the self · 1 January 2027
+
+[Finite optimal counts, physical bit budgets and longitudinal tests](benchmarks/theory_of_almost_everything/across_physics/nested_fields/README.md) on `rsgl-replicated-graph-injection` examine sharing across levels. In the clinical example, one common update with individual state ties two separate rules under one code. Its order invariance is a negative control for claims about recovery. In sequence prediction the analogous test is to ask whether context needs its own rule or whether tracking state within a shared rule predicts equally well on new groups. That transfer remains untested.

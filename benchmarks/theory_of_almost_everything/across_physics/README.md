@@ -1,5 +1,7 @@
 # The Theory of Almost Everything across physics
 
+**How many bits could a unification save?** [Nested fields and the self](nested_fields/README.md) encodes the two actions and free inputs at published tolerances, proves the finite module-count criterion in Lean and tests a shared rule with personal memory against separate rules in two clinics.
+
 **Does two emerge without a size cap?** [Total description length and continuous parameters](total_mdl/README.md) compares one, two and freely chosen numbers of programs on the existing measurements. The 29-table spectroscopy and gravity optimum shifts from six programs to three under a change in spectral notation. Two come within one byte. The five separate laboratory measurements favour the fixed physical predictions under the Gaussian measurement model.
 
 **Follow-up on 42 tasks** · [Quantum matter and gravity](expansion/README.md) adds 1,083 measurements, tests whether a common calibration creates an apparent conflict and compares specialised models with a single polynomial carrying the same information. The original 27-task results below remain fixed.
