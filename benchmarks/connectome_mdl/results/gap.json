@@ -1,0 +1,856 @@
+{
+  "nodes": 279,
+  "edges": 1031,
+  "diagonal": 3,
+  "self_edges": 3,
+  "mass": 1777,
+  "ones": 701,
+  "large": 8,
+  "matrix_sha256": "b1e2edbbc6a62b1473906295d8274a1bbb11dfa71f8adeedcda848559a626ad3",
+  "common_bits": 11474,
+  "header_sha256": "9dd2db62e0a97f02f9b9d9162bff45357094a2686b6d068d503e6a7631a3c951",
+  "graph_only_bits": 9891,
+  "alternatives": [
+    {
+      "transpose": false,
+      "ratios": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rules": [
+        [
+          "add",
+          0,
+          1
+        ],
+        [
+          "@0",
+          1,
+          0
+        ],
+        [
+          "@0",
+          0,
+          1
+        ],
+        [
+          "add",
+          0,
+          [
+            "@0",
+            1,
+            1
+          ]
+        ],
+        [
+          "add",
+          0,
+          [
+            "@0",
+            0,
+            1
+          ]
+        ],
+        [
+          "@0",
+          1,
+          [
+            "@0",
+            1,
+            0
+          ]
+        ],
+        [
+          "@0",
+          0,
+          [
+            "@0",
+            1,
+            1
+          ]
+        ],
+        [
+          "@0",
+          0,
+          [
+            "@0",
+            1,
+            0
+          ]
+        ],
+        [
+          "@0",
+          0,
+          [
+            "@0",
+            0,
+            1
+          ]
+        ],
+        [
+          "add",
+          0,
+          [
+            "@0",
+            1,
+            [
+              "@0",
+              1,
+              1
+            ]
+          ]
+        ],
+        [
+          "add",
+          0,
+          [
+            "@0",
+            0,
+            [
+              "@0",
+              0,
+              1
+            ]
+          ]
+        ]
+      ],
+      "definitions": [
+        [
+          "add",
+          0,
+          [
+            "add",
+            0,
+            1
+          ]
+        ]
+      ],
+      "program_bits": [
+        182,
+        149
+      ],
+      "attempts": 184,
+      "bank_bits": 171,
+      "graph_only": 9891,
+      "prefixes": 60
+    },
+    {
+      "transpose": true,
+      "ratios": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "rules": [
+        [
+          "add",
+          0,
+          1
+        ],
+        [
+          "@0",
+          1,
+          0
+        ],
+        [
+          "@0",
+          0,
+          1
+        ],
+        [
+          "add",
+          0,
+          [
+            "@0",
+            1,
+            1
+          ]
+        ],
+        [
+          "add",
+          0,
+          [
+            "@0",
+            0,
+            1
+          ]
+        ],
+        [
+          "@0",
+          1,
+          [
+            "@0",
+            1,
+            0
+          ]
+        ],
+        [
+          "@0",
+          0,
+          [
+            "@0",
+            1,
+            1
+          ]
+        ],
+        [
+          "@0",
+          0,
+          [
+            "@0",
+            1,
+            0
+          ]
+        ],
+        [
+          "@0",
+          0,
+          [
+            "@0",
+            0,
+            1
+          ]
+        ],
+        [
+          "add",
+          0,
+          [
+            "@0",
+            1,
+            [
+              "@0",
+              1,
+              1
+            ]
+          ]
+        ],
+        [
+          "add",
+          0,
+          [
+            "@0",
+            0,
+            [
+              "@0",
+              0,
+              1
+            ]
+          ]
+        ]
+      ],
+      "definitions": [
+        [
+          "add",
+          0,
+          [
+            "add",
+            0,
+            1
+          ]
+        ]
+      ],
+      "program_bits": [
+        182,
+        149
+      ],
+      "attempts": 184,
+      "bank_bits": 171,
+      "graph_only": 9891,
+      "prefixes": 60
+    }
+  ],
+  "prices": [
+    {
+      "weight": 0.25,
+      "equal_only": false,
+      "key": "full-0-0",
+      "transposed": false,
+      "terms": 0,
+      "graph": 9891,
+      "math": 0,
+      "saved_bits": 0,
+      "edges": 0,
+      "bytes": 2671
+    },
+    {
+      "weight": 0.5,
+      "equal_only": false,
+      "key": "full-0-0",
+      "transposed": false,
+      "terms": 0,
+      "graph": 9891,
+      "math": 0,
+      "saved_bits": 0,
+      "edges": 0,
+      "bytes": 2671
+    },
+    {
+      "weight": 0.75,
+      "equal_only": false,
+      "key": "full-0-0",
+      "transposed": false,
+      "terms": 0,
+      "graph": 9891,
+      "math": 0,
+      "saved_bits": 0,
+      "edges": 0,
+      "bytes": 2671
+    },
+    {
+      "weight": 1,
+      "equal_only": false,
+      "key": "full-0-0",
+      "transposed": false,
+      "terms": 0,
+      "graph": 9891,
+      "math": 0,
+      "saved_bits": 0,
+      "edges": 0,
+      "bytes": 2671
+    },
+    {
+      "weight": 1.125,
+      "equal_only": false,
+      "key": "full-0-0",
+      "transposed": false,
+      "terms": 0,
+      "graph": 9891,
+      "math": 0,
+      "saved_bits": 0,
+      "edges": 0,
+      "bytes": 2671
+    },
+    {
+      "weight": 1.25,
+      "equal_only": false,
+      "key": "full-0-44",
+      "transposed": false,
+      "terms": 44,
+      "graph": 8270,
+      "math": 1958,
+      "saved_bits": -337,
+      "edges": 208,
+      "bytes": 2713
+    },
+    {
+      "weight": 1.5,
+      "equal_only": false,
+      "key": "full-0-56",
+      "transposed": false,
+      "terms": 56,
+      "graph": 7907,
+      "math": 2438,
+      "saved_bits": -454,
+      "edges": 264,
+      "bytes": 2728
+    },
+    {
+      "weight": 2,
+      "equal_only": false,
+      "key": "full-0-59",
+      "transposed": false,
+      "terms": 59,
+      "graph": 7831,
+      "math": 2562,
+      "saved_bits": -502,
+      "edges": 276,
+      "bytes": 2734
+    },
+    {
+      "weight": 4,
+      "equal_only": false,
+      "key": "full-0-59",
+      "transposed": false,
+      "terms": 59,
+      "graph": 7831,
+      "math": 2562,
+      "saved_bits": -502,
+      "edges": 276,
+      "bytes": 2734
+    },
+    {
+      "weight": 2,
+      "equal_only": false,
+      "key": "full-0-59",
+      "transposed": false,
+      "terms": 59,
+      "graph": 7831,
+      "math": 2562,
+      "saved_bits": -502,
+      "edges": 276,
+      "bytes": 2734
+    },
+    {
+      "weight": 1,
+      "equal_only": false,
+      "key": "full-0-0",
+      "transposed": false,
+      "terms": 0,
+      "graph": 9891,
+      "math": 0,
+      "saved_bits": 0,
+      "edges": 0,
+      "bytes": 2671
+    },
+    {
+      "weight": 0.25,
+      "equal_only": false,
+      "key": "full-0-0",
+      "transposed": false,
+      "terms": 0,
+      "graph": 9891,
+      "math": 0,
+      "saved_bits": 0,
+      "edges": 0,
+      "bytes": 2671
+    },
+    {
+      "weight": 1,
+      "equal_only": true,
+      "key": "equal-0-0",
+      "transposed": false,
+      "terms": 0,
+      "graph": 9891,
+      "math": 0,
+      "saved_bits": 0,
+      "edges": 0,
+      "bytes": 2671
+    },
+    {
+      "weight": 2,
+      "equal_only": true,
+      "key": "equal-0-48",
+      "transposed": false,
+      "terms": 48,
+      "graph": 8219,
+      "math": 1947,
+      "saved_bits": -275,
+      "edges": 228,
+      "bytes": 2705
+    }
+  ],
+  "packets": {
+    "full-0-0": {
+      "edges": 0,
+      "mass": 0,
+      "ones": 0,
+      "large": 0,
+      "squared_mass": 0,
+      "max_count": 0,
+      "graph_edges": 1031,
+      "squared_total": 6101,
+      "wrong_cells": 0,
+      "max_probe_error": 0,
+      "ratio_usage": {},
+      "sha256": "d0928ccd89ddc958eaa897a83538e3d73c82295467010d8627e3b35fca744a1f",
+      "nbytes": 2671,
+      "example": null
+    },
+    "full-0-44": {
+      "edges": 208,
+      "mass": 304,
+      "ones": 150,
+      "large": 0,
+      "squared_mass": 618,
+      "max_count": 6,
+      "graph_edges": 823,
+      "squared_total": 6101,
+      "wrong_cells": 0,
+      "max_probe_error": 0,
+      "ratio_usage": {
+        "0": 34,
+        "1": 6,
+        "2": 3,
+        "3": 1
+      },
+      "sha256": "a0b0f790df1352ec131ab09f17a8a5fca61403d6272e850ed56797659f5455ff",
+      "nbytes": 2713,
+      "example": {
+        "pair": [
+          "AVBL",
+          "AVBR"
+        ],
+        "pair_role": "inputs",
+        "coefficients": [
+          1,
+          1
+        ],
+        "partners": [
+          [
+            "SIBVL",
+            1
+          ],
+          [
+            "RIBL",
+            1
+          ],
+          [
+            "RIBR",
+            1
+          ],
+          [
+            "DB03",
+            1
+          ],
+          [
+            "VB04",
+            1
+          ],
+          [
+            "DB04",
+            1
+          ],
+          [
+            "VB07",
+            2
+          ],
+          [
+            "DB05",
+            1
+          ],
+          [
+            "AS07",
+            2
+          ],
+          [
+            "DVA",
+            1
+          ]
+        ]
+      }
+    },
+    "full-0-56": {
+      "edges": 264,
+      "mass": 380,
+      "ones": 196,
+      "large": 0,
+      "squared_mass": 770,
+      "max_count": 6,
+      "graph_edges": 767,
+      "squared_total": 6101,
+      "wrong_cells": 0,
+      "max_probe_error": 0,
+      "ratio_usage": {
+        "0": 44,
+        "1": 6,
+        "2": 4,
+        "3": 1,
+        "8": 1
+      },
+      "sha256": "3fba9aba1d93d42a7ef681f75b3f8c7354968c0dd8b626743de9e5abfc85993b",
+      "nbytes": 2728,
+      "example": {
+        "pair": [
+          "AVBL",
+          "AVBR"
+        ],
+        "pair_role": "inputs",
+        "coefficients": [
+          1,
+          1
+        ],
+        "partners": [
+          [
+            "SIBVL",
+            1
+          ],
+          [
+            "RIBL",
+            1
+          ],
+          [
+            "RIBR",
+            1
+          ],
+          [
+            "DB03",
+            1
+          ],
+          [
+            "VB04",
+            1
+          ],
+          [
+            "DB04",
+            1
+          ],
+          [
+            "VB07",
+            2
+          ],
+          [
+            "DB05",
+            1
+          ],
+          [
+            "AS07",
+            2
+          ],
+          [
+            "DVA",
+            1
+          ]
+        ]
+      }
+    },
+    "full-0-59": {
+      "edges": 276,
+      "mass": 411,
+      "ones": 198,
+      "large": 0,
+      "squared_mass": 871,
+      "max_count": 6,
+      "graph_edges": 755,
+      "squared_total": 6101,
+      "wrong_cells": 0,
+      "max_probe_error": 0,
+      "ratio_usage": {
+        "0": 44,
+        "1": 7,
+        "2": 4,
+        "3": 1,
+        "4": 1,
+        "7": 1,
+        "8": 1
+      },
+      "sha256": "ca3fbcaecfdc2cd2ae576c45d74590fadfa4d167e37511f003447f90a173b397",
+      "nbytes": 2734,
+      "example": {
+        "pair": [
+          "AVBL",
+          "AVBR"
+        ],
+        "pair_role": "inputs",
+        "coefficients": [
+          1,
+          1
+        ],
+        "partners": [
+          [
+            "SIBVL",
+            1
+          ],
+          [
+            "RIBL",
+            1
+          ],
+          [
+            "RIBR",
+            1
+          ],
+          [
+            "DB03",
+            1
+          ],
+          [
+            "VB04",
+            1
+          ],
+          [
+            "DB04",
+            1
+          ],
+          [
+            "VB07",
+            2
+          ],
+          [
+            "DB05",
+            1
+          ],
+          [
+            "AS07",
+            2
+          ],
+          [
+            "DVA",
+            1
+          ]
+        ]
+      }
+    },
+    "equal-0-0": {
+      "edges": 0,
+      "mass": 0,
+      "ones": 0,
+      "large": 0,
+      "squared_mass": 0,
+      "max_count": 0,
+      "graph_edges": 1031,
+      "squared_total": 6101,
+      "wrong_cells": 0,
+      "max_probe_error": 0,
+      "ratio_usage": {},
+      "sha256": "d0928ccd89ddc958eaa897a83538e3d73c82295467010d8627e3b35fca744a1f",
+      "nbytes": 2671,
+      "example": null
+    },
+    "equal-0-48": {
+      "edges": 228,
+      "mass": 300,
+      "ones": 186,
+      "large": 0,
+      "squared_mass": 536,
+      "max_count": 5,
+      "graph_edges": 803,
+      "squared_total": 6101,
+      "wrong_cells": 0,
+      "max_probe_error": 0,
+      "ratio_usage": {
+        "0": 48
+      },
+      "sha256": "066ebf0fe120e1e9e816252d97b4beade9e7309d109bd6e771aec190877ba543",
+      "nbytes": 2705,
+      "example": {
+        "pair": [
+          "AVBL",
+          "AVBR"
+        ],
+        "pair_role": "inputs",
+        "coefficients": [
+          1,
+          1
+        ],
+        "partners": [
+          [
+            "SIBVL",
+            1
+          ],
+          [
+            "RIBL",
+            1
+          ],
+          [
+            "RIBR",
+            1
+          ],
+          [
+            "DB03",
+            1
+          ],
+          [
+            "VB04",
+            1
+          ],
+          [
+            "DB04",
+            1
+          ],
+          [
+            "VB07",
+            2
+          ],
+          [
+            "DB05",
+            1
+          ],
+          [
+            "AS07",
+            2
+          ],
+          [
+            "DVA",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "bytes_replay": [
+    0.25,
+    1,
+    2,
+    1,
+    0.25
+  ],
+  "other_bytes": {
+    "lzma_dense_with_header": 3463,
+    "zlib_dense_with_header": 3174,
+    "zlib_graph_packet": 2036,
+    "zlib_neutral_packet": 2036,
+    "zlib_mixed_packet": 2098
+  }
+}

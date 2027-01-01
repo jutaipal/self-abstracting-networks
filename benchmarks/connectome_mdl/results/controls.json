@@ -1,0 +1,68 @@
+{
+  "worm": {
+    "observed": {
+      "base": 20248,
+      "transposed_1": 0,
+      "graph_1": 20248,
+      "math_1": 0,
+      "saved_1": 0,
+      "terms_1": 0,
+      "edges_1": 0,
+      "transposed_2": 1,
+      "graph_2": 13852,
+      "math_2": 8050,
+      "saved_2": -1654,
+      "terms_2": 188,
+      "edges_2": 868
+    },
+    "counts": {
+      "draws": 99,
+      "mean": 0.0,
+      "low": 0,
+      "high": 0,
+      "upper_p": 1.0,
+      "bonferroni": 1.0
+    },
+    "switch": {
+      "draws": 99,
+      "mean": 0.0,
+      "low": 0,
+      "high": 0,
+      "upper_p": 1.0,
+      "bonferroni": 1.0
+    }
+  },
+  "fly": {
+    "observed": {
+      "base": 712129,
+      "transposed_1": 1,
+      "graph_1": 679113,
+      "math_1": 30970,
+      "saved_1": 2046,
+      "terms_1": 294,
+      "edges_1": 3500,
+      "transposed_2": 1,
+      "graph_2": 347341,
+      "math_2": 436785,
+      "saved_2": -71997,
+      "terms_2": 7002,
+      "edges_2": 37720
+    },
+    "counts": {
+      "draws": 99,
+      "mean": 1941.5656565656566,
+      "low": 1413,
+      "high": 2297,
+      "upper_p": 0.25,
+      "bonferroni": 1.0
+    },
+    "switch": {
+      "draws": 99,
+      "mean": 0.0,
+      "low": 0,
+      "high": 0,
+      "upper_p": 0.01,
+      "bonferroni": 0.04
+    }
+  }
+}
