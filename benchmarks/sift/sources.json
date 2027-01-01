@@ -1,0 +1,44 @@
+{
+  "tree": {
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/datasets/treering.csv",
+    "blob": "0cf16286e6b3ab64eae294d509ab34e39129ff8b",
+    "column": "value",
+    "annual": 1,
+    "topic": "tree ring width chronology"
+  },
+  "solar": {
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/datasets/sunspot.month.csv",
+    "blob": "4633c6034d69e76b4274d9bf1503bec43f07c92c",
+    "column": "value",
+    "annual": 12,
+    "topic": "monthly sunspot numbers"
+  },
+  "ocean": {
+    "url": "https://raw.githubusercontent.com/statsmodels/statsmodels/463a0c627dcf7d401f2764df013c3633fe689801/statsmodels/datasets/elnino/elnino.csv",
+    "blob": "c692bc94567455bfc166a5975db8b15df987b442",
+    "column": "months",
+    "annual": 12,
+    "topic": "El Nino sea surface temperature"
+  },
+  "air": {
+    "url": "https://raw.githubusercontent.com/statsmodels/statsmodels/463a0c627dcf7d401f2764df013c3633fe689801/statsmodels/datasets/co2/co2.csv",
+    "blob": "506036d959f371d45926c7b73db297c3d73c7f90",
+    "column": "co2",
+    "annual": 52,
+    "topic": "Mauna Loa atmospheric CO2"
+  },
+  "weather": {
+    "url": "https://raw.githubusercontent.com/vega/vega-datasets/a735a05fc80c88d30a3deed8496cd4e18025103c/data/seattle-weather.csv",
+    "blob": "0f38b53bdc1c42c5e5d484f33b9d4d7b229e0e59",
+    "column": "temp_max",
+    "annual": 365,
+    "topic": "daily maximum temperature"
+  },
+  "market": {
+    "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/datasets/EuStockMarkets.csv",
+    "blob": "a487f31ccd9f262fea1bcaa66b301e6aa38e22cb",
+    "column": "DAX",
+    "annual": 252,
+    "topic": "DAX stock market returns"
+  }
+}
