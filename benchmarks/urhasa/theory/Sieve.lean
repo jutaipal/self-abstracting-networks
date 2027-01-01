@@ -47,3 +47,16 @@ theorem replace {S : Type} (sig : X → S) (loss : List S → Nat)
   · have eq : sig ∘ r = sig := funext hs
     simpa only [List.map_map, eq] using hf.2
 end Sieve
+
+namespace Sieve
+def run {A : Type} (f : A → A) : Nat → A → A
+  | 0, x => x
+  | n+1, x => run f n (f x)
+
+theorem repeat_safe {A : Type} (f g : A → A) (same : ∀ x, g x = f x)
+    (header n b b' w w' B : Nat) (bits : b' ≤ b) (work : w' ≤ w)
+    (fits : n * (w + 1) ≤ B) :
+    run g n = run f n ∧ header + b' ≤ header + b ∧ n * (w' + 1) ≤ B := by
+  exact ⟨congrArg (fun h => run h n) (funext same), Nat.add_le_add_left bits header,
+    Nat.le_trans (Nat.mul_le_mul_left n (Nat.add_le_add_right work 1)) fits⟩
+end Sieve
