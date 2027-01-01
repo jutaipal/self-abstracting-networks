@@ -1,0 +1,10 @@
+noise	amplitude	metric	n	adaptive	fixed	original	more	fewer	discordance_p
+ar1	0	any_call	128	2	2	40	0	38	7.27595761e-12
+ar1	0.25	product	128	119	119	60	63	4	1.1067861e-14
+ar1	0.7	product	128	120	120	123	5	8	0.581054688
+ar2	0	any_call	128	2	0	26	2	26	3.0323863e-06
+ar2	0.25	product	128	108	0	80	38	10	6.16964078e-05
+ar2	0.7	product	128	112	0	127	1	16	0.000274658203
+white	0	any_call	128	3	3	4	0	1	1
+white	0.25	product	128	97	97	94	6	3	0.5078125
+white	0.7	product	128	128	128	128	0	0	1
