@@ -1,0 +1,1010 @@
+{
+ "source_bytes": 27243,
+ "design_bytes": 69332,
+ "terms": 557,
+ "bits_per_id": 10,
+ "rows": [
+  {
+   "key": "table.0.0",
+   "mode": "table",
+   "null": 0,
+   "k": 0,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 2905,
+   "message": 2906,
+   "with_source": 30149,
+   "programs": [],
+   "active": []
+  },
+  {
+   "key": "table.0.1",
+   "mode": "table",
+   "null": 0,
+   "k": 1,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 2186,
+   "message": 2187,
+   "with_source": 29430,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "K",
+    "Be",
+    "Rb",
+    "Cs",
+    "Mg",
+    "Ca",
+    "Sr",
+    "Ba",
+    "Li_III",
+    "Be_IV",
+    "B_III",
+    "C_IV",
+    "N_V",
+    "Ne_VIII",
+    "Al_III",
+    "Si_IV",
+    "P_V",
+    "S_VI",
+    "Sc_III",
+    "Ti_IV",
+    "V_V"
+   ]
+  },
+  {
+   "key": "table.0.2",
+   "mode": "table",
+   "null": 0,
+   "k": 2,
+   "optimum": false,
+   "max_sd": 0.09993134417958885,
+   "before_selector": 2115,
+   "message": 2116,
+   "with_source": 29359,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ],
+    [
+     "bias",
+     "T3(x0)",
+     "T5(x0)",
+     "T7(x0)",
+     "T8(x0)",
+     "1/x0",
+     "log(1+z)"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "K",
+    "Be",
+    "Rb",
+    "Cs",
+    "Mg",
+    "Ca",
+    "Sr",
+    "Ba",
+    "Pantheon",
+    "Li_III",
+    "Be_IV",
+    "B_III",
+    "C_IV",
+    "N_V",
+    "Ne_VIII",
+    "Al_III",
+    "Si_IV",
+    "P_V",
+    "S_VI",
+    "Sc_III",
+    "Ti_IV",
+    "V_V"
+   ]
+  },
+  {
+   "key": "table.0.3",
+   "mode": "table",
+   "null": 0,
+   "k": 3,
+   "optimum": true,
+   "max_sd": 0.09997784771589519,
+   "before_selector": 2114,
+   "message": 2115,
+   "with_source": 29358,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ],
+    [
+     "bias",
+     "T2(x0)",
+     "T3(x0)",
+     "T6(x0)",
+     "T2(x2)",
+     "T3(x2)",
+     "T4(x2)",
+     "T2(x3)",
+     "T3(x3)",
+     "x3*x1",
+     "x3*x2"
+    ],
+    [
+     "bias",
+     "T3(x0)",
+     "T5(x0)",
+     "T7(x0)",
+     "T8(x0)",
+     "1/x0",
+     "log(1+z)"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "K",
+    "Be",
+    "Rb",
+    "Cs",
+    "Mg",
+    "Ca",
+    "Sr",
+    "Ba",
+    "SPARC",
+    "Pantheon",
+    "Li_III",
+    "Be_IV",
+    "B_III",
+    "C_IV",
+    "N_V",
+    "Ne_VIII",
+    "Al_III",
+    "Si_IV",
+    "P_V",
+    "S_VI",
+    "Sc_III",
+    "Ti_IV",
+    "V_V"
+   ]
+  },
+  {
+   "key": "table.1.0",
+   "mode": "table",
+   "null": 1,
+   "k": 0,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 3631,
+   "message": 3632,
+   "with_source": 30875,
+   "programs": [],
+   "active": []
+  },
+  {
+   "key": "table.1.1",
+   "mode": "table",
+   "null": 1,
+   "k": 1,
+   "optimum": true,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 3583,
+   "message": 3584,
+   "with_source": 30827,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "Be",
+    "Sr",
+    "Be_IV",
+    "B_III",
+    "Ne_VIII",
+    "Al_III",
+    "S_VI",
+    "Sc_III",
+    "V_V"
+   ]
+  },
+  {
+   "key": "table.1.2",
+   "mode": "table",
+   "null": 1,
+   "k": 2,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 3586,
+   "message": 3587,
+   "with_source": 30830,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ],
+    [
+     "bias"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "Be",
+    "Sr",
+    "Be_IV",
+    "B_III",
+    "Ne_VIII",
+    "Al_III",
+    "S_VI",
+    "Sc_III",
+    "V_V"
+   ]
+  },
+  {
+   "key": "table.1.3",
+   "mode": "table",
+   "null": 1,
+   "k": 3,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 3601,
+   "message": 3602,
+   "with_source": 30845,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ],
+    [
+     "bias"
+    ],
+    [
+     "bias",
+     "T1(x3)"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "Be",
+    "Sr",
+    "Be_IV",
+    "B_III",
+    "Ne_VIII",
+    "Al_III",
+    "S_VI",
+    "Sc_III",
+    "V_V"
+   ]
+  },
+  {
+   "key": "packed.0.0",
+   "mode": "packed",
+   "null": 0,
+   "k": 0,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 2905,
+   "message": 2906,
+   "with_source": 30149,
+   "programs": [],
+   "active": []
+  },
+  {
+   "key": "packed.0.1",
+   "mode": "packed",
+   "null": 0,
+   "k": 1,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 2183,
+   "message": 2184,
+   "with_source": 29427,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "K",
+    "Be",
+    "Rb",
+    "Cs",
+    "Mg",
+    "Ca",
+    "Sr",
+    "Ba",
+    "Li_III",
+    "Be_IV",
+    "B_III",
+    "C_IV",
+    "N_V",
+    "Ne_VIII",
+    "Al_III",
+    "Si_IV",
+    "P_V",
+    "S_VI",
+    "Sc_III",
+    "Ti_IV",
+    "V_V"
+   ]
+  },
+  {
+   "key": "packed.0.2",
+   "mode": "packed",
+   "null": 0,
+   "k": 2,
+   "optimum": false,
+   "max_sd": 0.09993134417958885,
+   "before_selector": 2107,
+   "message": 2108,
+   "with_source": 29351,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ],
+    [
+     "bias",
+     "T3(x0)",
+     "T5(x0)",
+     "T7(x0)",
+     "T8(x0)",
+     "1/x0",
+     "log(1+z)"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "K",
+    "Be",
+    "Rb",
+    "Cs",
+    "Mg",
+    "Ca",
+    "Sr",
+    "Ba",
+    "Pantheon",
+    "Li_III",
+    "Be_IV",
+    "B_III",
+    "C_IV",
+    "N_V",
+    "Ne_VIII",
+    "Al_III",
+    "Si_IV",
+    "P_V",
+    "S_VI",
+    "Sc_III",
+    "Ti_IV",
+    "V_V"
+   ]
+  },
+  {
+   "key": "packed.0.3",
+   "mode": "packed",
+   "null": 0,
+   "k": 3,
+   "optimum": false,
+   "max_sd": 0.09997784771589519,
+   "before_selector": 2098,
+   "message": 2099,
+   "with_source": 29342,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ],
+    [
+     "bias",
+     "T2(x0)",
+     "T3(x0)",
+     "T6(x0)",
+     "T2(x2)",
+     "T3(x2)",
+     "T4(x2)",
+     "T2(x3)",
+     "T3(x3)",
+     "x3*x1",
+     "x3*x2"
+    ],
+    [
+     "bias",
+     "T3(x0)",
+     "T5(x0)",
+     "T7(x0)",
+     "T8(x0)",
+     "1/x0",
+     "log(1+z)"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "K",
+    "Be",
+    "Rb",
+    "Cs",
+    "Mg",
+    "Ca",
+    "Sr",
+    "Ba",
+    "SPARC",
+    "Pantheon",
+    "Li_III",
+    "Be_IV",
+    "B_III",
+    "C_IV",
+    "N_V",
+    "Ne_VIII",
+    "Al_III",
+    "Si_IV",
+    "P_V",
+    "S_VI",
+    "Sc_III",
+    "Ti_IV",
+    "V_V"
+   ]
+  },
+  {
+   "key": "packed.0.4",
+   "mode": "packed",
+   "null": 0,
+   "k": 4,
+   "optimum": true,
+   "max_sd": 0.09997784771589519,
+   "before_selector": 2095,
+   "message": 2096,
+   "with_source": 29339,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ],
+    [
+     "bias",
+     "T1(x0)",
+     "T3(x0)",
+     "T2(x3)",
+     "T4(x3)",
+     "x3*x1",
+     "T2(x4)",
+     "delta(l=0,n^-5)",
+     "delta(l=1,n^-5)",
+     "delta(l=2,n^-5)"
+    ],
+    [
+     "bias",
+     "T2(x0)",
+     "T3(x0)",
+     "T6(x0)",
+     "T2(x2)",
+     "T3(x2)",
+     "T4(x2)",
+     "T2(x3)",
+     "T3(x3)",
+     "x3*x1",
+     "x3*x2"
+    ],
+    [
+     "bias",
+     "T3(x0)",
+     "T5(x0)",
+     "T7(x0)",
+     "T8(x0)",
+     "1/x0",
+     "log(1+z)"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "K",
+    "Be",
+    "Rb",
+    "Cs",
+    "Mg",
+    "Ca",
+    "Sr",
+    "Ba",
+    "SPARC",
+    "Pantheon",
+    "Li_III",
+    "Be_IV",
+    "B_III",
+    "C_IV",
+    "N_V",
+    "Ne_VIII",
+    "Al_III",
+    "Si_IV",
+    "P_V",
+    "S_VI",
+    "Sc_III",
+    "Ti_IV",
+    "V_V"
+   ]
+  },
+  {
+   "key": "packed.1.0",
+   "mode": "packed",
+   "null": 1,
+   "k": 0,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 3631,
+   "message": 3632,
+   "with_source": 30875,
+   "programs": [],
+   "active": []
+  },
+  {
+   "key": "packed.1.1",
+   "mode": "packed",
+   "null": 1,
+   "k": 1,
+   "optimum": true,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 3580,
+   "message": 3581,
+   "with_source": 30824,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "Be",
+    "Sr",
+    "Be_IV",
+    "B_III",
+    "Ne_VIII",
+    "Al_III",
+    "S_VI",
+    "Sc_III",
+    "V_V"
+   ]
+  },
+  {
+   "key": "packed.1.2",
+   "mode": "packed",
+   "null": 1,
+   "k": 2,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 3583,
+   "message": 3584,
+   "with_source": 30827,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ],
+    [
+     "bias"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "Be",
+    "Sr",
+    "Be_IV",
+    "B_III",
+    "Ne_VIII",
+    "Al_III",
+    "S_VI",
+    "Sc_III",
+    "V_V"
+   ]
+  },
+  {
+   "key": "packed.1.3",
+   "mode": "packed",
+   "null": 1,
+   "k": 3,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 3597,
+   "message": 3598,
+   "with_source": 30841,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ],
+    [
+     "bias"
+    ],
+    [
+     "bias",
+     "T1(x3)"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "Be",
+    "Sr",
+    "Be_IV",
+    "B_III",
+    "Ne_VIII",
+    "Al_III",
+    "S_VI",
+    "Sc_III",
+    "V_V"
+   ]
+  },
+  {
+   "key": "names.0.0",
+   "mode": "names",
+   "null": 0,
+   "k": 0,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 2905,
+   "message": 2906,
+   "with_source": 30149,
+   "programs": [],
+   "active": []
+  },
+  {
+   "key": "names.0.1",
+   "mode": "names",
+   "null": 0,
+   "k": 1,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 2202,
+   "message": 2203,
+   "with_source": 29446,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "K",
+    "Be",
+    "Rb",
+    "Cs",
+    "Mg",
+    "Ca",
+    "Sr",
+    "Ba",
+    "Li_III",
+    "Be_IV",
+    "B_III",
+    "C_IV",
+    "N_V",
+    "Ne_VIII",
+    "Al_III",
+    "Si_IV",
+    "P_V",
+    "S_VI",
+    "Sc_III",
+    "Ti_IV",
+    "V_V"
+   ]
+  },
+  {
+   "key": "names.0.2",
+   "mode": "names",
+   "null": 0,
+   "k": 2,
+   "optimum": true,
+   "max_sd": 0.09993134417958885,
+   "before_selector": 2164,
+   "message": 2165,
+   "with_source": 29408,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ],
+    [
+     "bias",
+     "T3(x0)",
+     "T5(x0)",
+     "T7(x0)",
+     "T8(x0)",
+     "1/x0",
+     "log(1+z)"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "K",
+    "Be",
+    "Rb",
+    "Cs",
+    "Mg",
+    "Ca",
+    "Sr",
+    "Ba",
+    "Pantheon",
+    "Li_III",
+    "Be_IV",
+    "B_III",
+    "C_IV",
+    "N_V",
+    "Ne_VIII",
+    "Al_III",
+    "Si_IV",
+    "P_V",
+    "S_VI",
+    "Sc_III",
+    "Ti_IV",
+    "V_V"
+   ]
+  },
+  {
+   "key": "names.0.3",
+   "mode": "names",
+   "null": 0,
+   "k": 3,
+   "optimum": false,
+   "max_sd": 0.09993134417958885,
+   "before_selector": 2169,
+   "message": 2170,
+   "with_source": 29413,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ],
+    [
+     "bias"
+    ],
+    [
+     "bias",
+     "T3(x0)",
+     "T5(x0)",
+     "T7(x0)",
+     "T8(x0)",
+     "1/x0",
+     "log(1+z)"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "K",
+    "Be",
+    "Rb",
+    "Cs",
+    "Mg",
+    "Ca",
+    "Sr",
+    "Ba",
+    "Pantheon",
+    "Planck",
+    "Li_III",
+    "Be_IV",
+    "B_III",
+    "C_IV",
+    "N_V",
+    "Ne_VIII",
+    "Al_III",
+    "Si_IV",
+    "P_V",
+    "S_VI",
+    "Sc_III",
+    "Ti_IV",
+    "V_V"
+   ]
+  },
+  {
+   "key": "names.1.0",
+   "mode": "names",
+   "null": 1,
+   "k": 0,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 3631,
+   "message": 3632,
+   "with_source": 30875,
+   "programs": [],
+   "active": []
+  },
+  {
+   "key": "names.1.1",
+   "mode": "names",
+   "null": 1,
+   "k": 1,
+   "optimum": true,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 3599,
+   "message": 3600,
+   "with_source": 30843,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "Be",
+    "Sr",
+    "Be_IV",
+    "B_III",
+    "Ne_VIII",
+    "Al_III",
+    "S_VI",
+    "Sc_III",
+    "V_V"
+   ]
+  },
+  {
+   "key": "names.1.2",
+   "mode": "names",
+   "null": 1,
+   "k": 2,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 3605,
+   "message": 3606,
+   "with_source": 30849,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ],
+    [
+     "bias"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "Be",
+    "Sr",
+    "Be_IV",
+    "B_III",
+    "Ne_VIII",
+    "Al_III",
+    "S_VI",
+    "Sc_III",
+    "V_V"
+   ]
+  },
+  {
+   "key": "names.1.3",
+   "mode": "names",
+   "null": 1,
+   "k": 3,
+   "optimum": false,
+   "max_sd": 0.09999309346634624,
+   "before_selector": 3628,
+   "message": 3629,
+   "with_source": 30872,
+   "programs": [
+    [
+     "@flex",
+     "orb0",
+     "orb1",
+     "orb2",
+     "orb3"
+    ],
+    [
+     "bias"
+    ],
+    [
+     "bias",
+     "T1(x3)"
+    ]
+   ],
+   "active": [
+    "H",
+    "Li",
+    "Na",
+    "Be",
+    "Sr",
+    "Be_IV",
+    "B_III",
+    "Ne_VIII",
+    "Al_III",
+    "S_VI",
+    "Sc_III",
+    "V_V"
+   ]
+  }
+ ]
+}
