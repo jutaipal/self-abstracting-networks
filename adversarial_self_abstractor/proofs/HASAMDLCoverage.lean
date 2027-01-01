@@ -231,4 +231,116 @@ theorem diagonal_ceiling (hs : Sound E s) (hk : Kraft bits)
   exact single_atom bits hk _ _ s gap.1 (fun h => gap.2 (credit s h))
 end Programs
 
+
+/-! ## 3. A shared budget across many questions
+
+Use a finite, duplicate-free audit list from the target population. The
+best subset by MDL mass subject to additive charges is a 0/1 knapsack.
+The recurrence is a specification, intended only for tiny exact examples.
+-/
+
+def best (v c : α → Nat) : List α → Nat → Nat
+  | [], _ => 0
+  | x :: xs, B =>
+    if c x ≤ B then max (best v c xs B) (v x + best v c xs (B-c x))
+    else best v c xs B
+
+theorem best_upper (v c : α → Nat) {xs ys : List α} (sub : ys.Sublist xs)
+    (B : Nat) (paid : total c ys ≤ B) : total v ys ≤ best v c xs B := by
+  induction sub generalizing B with
+  | slnil => simp [total, best]
+  | cons x sub ih =>
+    have h := ih B paid
+    rw [best]
+    split <;> omega
+  | cons₂ x sub ih =>
+    rw [total] at paid
+    have h := ih (B-c x) (by omega)
+    rw [total, best, if_pos (by omega)]
+    omega
+
+theorem best_attained (v c : α → Nat) (xs : List α) (B : Nat) :
+    ∃ ys, ys.Sublist xs ∧ total c ys ≤ B ∧ total v ys = best v c xs B := by
+  induction xs generalizing B with
+  | nil => exact ⟨[], .slnil, Nat.zero_le _, rfl⟩
+  | cons x xs ih =>
+    obtain ⟨ys, sub, paid, val⟩ := ih B
+    rw [best]
+    split
+    next fit =>
+      obtain ⟨zs, sub', paid', val'⟩ := ih (B-c x)
+      by_cases better : best v c xs B ≤ v x + best v c xs (B-c x)
+      · exact ⟨x :: zs, .cons₂ x sub', by rw [total]; omega, by rw [total]; omega⟩
+      · exact ⟨ys, .cons x sub, paid, by omega⟩
+    next => exact ⟨ys, .cons x sub, paid, val⟩
+
+theorem total_sub (v : α → Nat) {xs ys : List α} (sub : ys.Sublist xs) :
+    total v ys ≤ total v xs := by
+  induction sub with
+  | slnil => exact Nat.le_refl _
+  | cons x sub ih => rw [total]; omega
+  | cons₂ x sub ih => rw [total, total]; omega
+
+theorem mass_split (N : Nat) (xs : List α) (f : α → Bool) :
+    mass L N (xs.filter f) + mass L N (xs.filter (fun x => !(f x))) = mass L N xs := by
+  unfold mass
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    cases h : f x <;> simp [h, total] <;> omega
+
+variable {Plan : Type}
+
+/-- A lower bound on the best feasible coverage. The premise is a
+constructive route or a verified cost upper bound for each chosen batch.
+A single shared setup charge may be reserved by subtracting it from B. -/
+theorem achievable (hk : Kraft L) (D : α → Prop) (N : Nat) (xs : List α)
+    (audit : Valid L D N xs) (B : Nat) (hi : α → Nat)
+    (feasible : Plan → Prop) (done : Plan → α → Bool)
+    (sufficesCost : ∀ ys, ys.Sublist xs → total hi ys ≤ B →
+      ∃ u, feasible u ∧ ∀ x ∈ ys, done u x = true) :
+    ∃ u, feasible u ∧ ShareLB L D (fun x => done u x = true)
+      (best (weight L N) hi xs B) (2^N) := by
+  obtain ⟨ys, sub, paid, optimum⟩ := best_attained (weight L N) hi xs B
+  obtain ⟨u, feas, covers⟩ := sufficesCost ys sub paid
+  refine ⟨u, feas, packet_bound L hk D _ (ys := ys) ?_ (Nat.le_of_eq optimum.symm)⟩
+  refine ⟨audit.1.sublist sub, ?_⟩
+  intro x hx
+  have ok := audit.2 x (sub.subset hx)
+  exact ⟨⟨ok.1, covers x hx⟩, ok.2⟩
+
+/-- Upper bound for any plan. The necessary charges must hold JOINTLY for
+this plan after all proof reuse. Individual stand-alone costs need not do so.
+For safety we grant every unaudited question to the solver. -/
+theorem ceiling (hk : Kraft L) (D : α → Prop) (N : Nat) (xs : List α)
+    (audit : Valid L D N xs) (B : Nat) (lo : α → Nat)
+    (done : α → Bool) (necessary : total lo (xs.filter done) ≤ B) :
+    ShareUB L D (fun x => done x = true)
+      (2^N - (mass L N xs - best (weight L N) lo xs B)) (2^N) := by
+  have cap := hk N xs ⟨audit.1, fun x hx => ⟨trivial, (audit.2 x hx).2⟩⟩
+  have bound : mass L N (xs.filter done) ≤ best (weight L N) lo xs B :=
+    best_upper _ _ (List.filter_sublist xs) B necessary
+  have part := mass_split L N xs done
+  refine ⟨by omega, ?_⟩
+  apply packet_bound L hk D _ (ys := xs.filter (fun x => !(done x)))
+  · refine ⟨audit.1.sublist (List.filter_sublist _), ?_⟩
+    intro x hx
+    obtain ⟨mem, off⟩ := List.mem_filter.mp hx
+    have ok := audit.2 x mem
+    exact ⟨⟨ok.1, by simpa using off⟩, ok.2⟩
+  · omega
+
+
+/-- Independent regression checks. Four weights 8,4,2,1 at resolution 16,
+two price lists and budget 4. The implied inclusive interval is [8,13]/16
+after allowing one unexamined unit. -/
+private def exampleLo (n : Nat) : Nat := if n = 0 then 3 else 1
+private def exampleHi (n : Nat) : Nat := if n = 0 then 4 else 2
+
+example : mass Nat.succ 4 [0,1,2,3] = 15 := by decide
+example : best (weight Nat.succ 4) exampleHi [0,1,2,3] 4 = 8 := by decide
+example : best (weight Nat.succ 4) exampleLo [0,1,2,3] 4 = 12 := by decide
+example : best (weight Nat.succ 4) exampleLo [0,1,2,3] 0 = 0 := by decide
+example : best (weight Nat.succ 4) exampleHi [0,1,2,3] 10 = 15 := by decide
+
 end HASAMDLCoverage
