@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,tikz,geometry,booktabs,array,hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\geometry{left=21mm,right=21mm,top=19mm,bottom=19mm}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{1D2C3D}
+\definecolor{teal}{HTML}{006D68}
+\definecolor{accent}{HTML}{884817}
+\definecolor{tint}{HTML}{EAF4F3}
+\definecolor{muted}{HTML}{42566B}
+\definecolor{light}{HTML}{B4C7C9}
+\definecolor{wire}{HTML}{222222}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+  pdftitle={Do dose and time share a biological clock?},pdfsubject={A single-cell RNA-seq practical with H-ASA, urH-ASA and Semantic Composer},pdfauthor={OpenAI Codex}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{4.5pt}\setlength{\belowdisplayskip}{4.5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\newcommand{\heading}[3]{\pdfbookmark[1]{#2}{sec#1}%
+  {\sffamily\bfseries\color{teal}\fontsize{10}{12}\selectfont SELF-ABSTRACTING NETWORKS\enspace / \enspace PRACTICAL\hfill #2\enspace / \enspace #1\par}
+  \vspace{6pt}{\color{teal}\hrule height .7pt}\vspace{8pt}
+  {\sffamily\bfseries\fontsize{20}{24}\selectfont #3\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\addvspace{9pt}{\sffamily\bfseries\fontsize{12}{14}\selectfont\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\term}[1]{{\sffamily\bfseries #1}}
+\newcommand{\note}[2]{\par\addvspace{7pt}\begingroup\setlength{\fboxsep}{8.5pt}%
+  \colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\sffamily\fontsize{10.5}{13.2}\selectfont\raggedright\textbf{#1}\enspace#2\end{minipage}}\par\endgroup}
+\newcommand{\tail}[2]{\par\vfill\noindent\textcolor{muted}{\rule{\linewidth}{.5pt}}\par
+ {\sffamily\fontsize{9.25}{11.35}\selectfont\color{muted}\raggedright #1\par
+ \vspace{1pt}#2\par}}
+\newcommand{\gh}[3]{\href{https://github.com/jutaipal/self-abstracting-networks/blob/#1/#2}{#3}}
+\newcommand{\ur}[2]{\gh{f8c91dd2ce80eb008292baffa1a98ddd8badf0c1}{#1}{#2}}
+\newcommand{\api}[2]{\gh{8f2c96e7354e1299323bd23cead54ade2191e2e8}{#1}{#2}}
+\newcommand{\trial}[2]{\gh{932ca5c9dcc56ac11576d7d3baed3f0a4a765658}{benchmarks/urhasa/sc_hasa/grounding/#1}{#2}}
+\newcommand{\sep}{\hspace{6pt}{\color{muted}/}\hspace{6pt}}
+\newcommand{\smalltable}{\sffamily\fontsize{10.4}{12.4}\selectfont}
+\newcommand{\head}[1]{\textbf{#1}}
+\newcommand{\tagg}[1]{\textcolor{teal}{\textsf{\textbf{#1}}}}
+\newcommand{\cmd}[1]{{\fontsize{10}{11.5}\selectfont\texttt{#1}}}
+\newcommand{\figfont}{\sffamily\fontsize{10.6}{12.6}\selectfont}
+\newcommand{\bench}[2]{\gh{634440c99c241e7b4d67b4baece0d9aa167ab5e7}{benchmarks/urhasa/single_cell_clock/#1}{#2}}
+\newcommand{\paper}{\href{https://doi.org/10.1126/science.aax6234}{Srivatsan et al., Science 367, 45--51 (2020)}}
+\newcommand{\geo}{\href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4150378}{GEO GSM4150378}}
+\newcommand{\bodytext}{\fontsize{10.6}{13.65}\selectfont}
+\newcommand{\newpg}{\newpage\bodytext}
+\begin{document}\color{ink}\bodytext
+\heading{1}{The question}{Do dose and time share a biological clock?}
+Would a cell exposed to a drug for three times as long respond as if it had received three times the dose? We used the sci-Plex 3 single-cell RNA-seq screen to ask whether one number can predict both changes in A549 cells.
+
+\par\medskip
+\begingroup\setlength{\fboxsep}{8pt}\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\centering\sffamily
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\textbf{\large 39 compounds}&\textbf{\large 99,704 cells}&\textbf{\large 4 doses, 2 times}\\
+Complete primary panel & Treated A549 cells & Two replicate labels
+\end{tabular*}\end{minipage}}\par\endgroup
+
+\sub{A clock makes a prediction}
+Let \(d\) be concentration in nM and \(t\) be exposure in hours. For compound \(c\) and gene \(g\), fit a smooth response \(f_{cg}\) to a shared coordinate
+\[
+ s_b(d,t)=\log_{10}(d/10)+b\log_{10}(t/24),\qquad
+ \widehat y_{cg}(d,t)=f_{cg}(s_b).
+\]
+At \(b=1\), 100 nM for 72 h maps to the same position as 300 nM for 24 h. The screen has no 300 nM measurement, so the curve must interpolate. At \(b=0\), waiting has no effect on the prediction. Each gene and compound gets its own curve. The exchange rate \(b\) is shared.
+
+\sub{What happened when we hid observations?}
+\begingroup\smalltable
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+\head{Held out} &\head{Zero change}&\head{Dose alone}&\head{Dose \(\times\) time}&\head{Separate axes}\\
+\midrule
+One dose at both times & 0.3099 & 0.2806 & 0.3078 & 0.2781\\
+One time at every dose & 0.3063 & 0.3089 & 0.3103 & 0.2814\\
+Both, scored at the crossing & 0.3063 & 0.3024 & 0.3154 & 0.2939\\
+\bottomrule
+\end{tabular*}\par\endgroup
+Root mean squared error (RMSE) in vehicle-adjusted log expression, averaged with equal weight per compound before taking the square root. Lower is better.
+
+\lead{The clearest result came from hiding doses.} The product clock lost to dose alone for all 39 compounds. Its RMSE was 10.7\% above the separate-axis model, outside the 5\% margin we set before viewing expression outcomes. Across held times it also failed to beat zero change.
+
+\begin{center}
+\begin{tikzpicture}[x=4.9cm,y=.058cm,font=\sffamily\fontsize{10.5}{12}\selectfont,text=wire]
+\draw[wire,line width=.8pt](0,39)--(0,0)--(2.07,0);
+\foreach \y/\lab in {5/0.28,25/0.30}{\draw[wire](0,\y)--(-.02,\y)node[left]{\lab};}
+\foreach \x in {0,1,2}{\draw[wire](\x,0)--(\x,-1.5)node[below]{\x};}
+\node[anchor=south west,font=\sffamily\bfseries\fontsize{11.5}{13}\selectfont] at (-.24,41){Held-dose RMSE};
+\node[anchor=west] at (2.15,-1.6){Speed \(b\)};
+\draw[teal,line width=1.3pt](0,5.607)--(.25,10.468)--(.5,19.789)--(1,32.757)--(2,38.575);
+\foreach \x/\y in {0/5.607,.25/10.468,.5/19.789,1/32.757,2/38.575}{
+\fill[teal](\x,\y)circle[radius=2.3pt];}
+\node[anchor=west] at (.08,5.6){Dose alone};
+\node[anchor=south east] at (1.06,34){Product clock};
+\end{tikzpicture}
+\end{center}
+\lead{Time still matters.} The time response varied with dose in a pattern shared across replicates. A later sample can differ from an earlier one even when moving along the dose curve fails to describe the change.
+
+\note{Scope of the result}{The experiment tests a specified family of smooth clocks for population averages. Two sampling times leave room for delayed, transient or compound-specific responses. The cells at 24 and 72 h are different cells.}
+
+\tail{Data \sep \paper\enspace\sep\enspace\geo. The original study examined response magnitude and progression for HDAC inhibitors. Here we test predictions for withheld conditions across a broader panel.}{Study materials \sep \bench{PROTOCOL.md}{Frozen protocol} \sep \bench{results/log20.tsv}{Full error table} \sep \bench{results/log20_trace.json}{Fold assignments}}
+\newpg
+\heading{2}{Study design}{How to hide a condition without leaking it}
+\sub{First define what counts as one observation}
+The processed A549 metadata contain 47 non-vehicle compounds at both times. For each compound we need four concentrations, two times and two replicate labels. Requiring at least 20 cells in all 16 blocks retained 39 compounds. We also used 5,857 vehicle cells. Each treated block is one sample. More cells improve the measurement of that sample.
+
+We pooled molecular counts within each block, a procedure called \term{pseudobulk}. For gene \(g\), let \(U_g\) be its count and \(U\) the sum over human genes. Subtract the vehicle measurement for the same time and replicate,
+\[
+ y_g=\log_2(1+10^4 U_g/U)-\log_2(1+10^4 U_{g,\mathrm{veh}}/U_{\mathrm{veh}}).
+\]
+Select the 256 most abundant eligible genes using only source-replicate vehicles at training times. Exclude the MT-, RPL and RPS prefixes. The target vehicle defines the answer only. Matching matters because the control profiles shifted strongly with time.
+
+\sub{Three ways to withhold a condition}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{10}{12}\selectfont,text=wire]
+\foreach \off/\lbl/\mytitle/\kind in {0/a/Whole time/4,5.6/b/Whole dose/6,11.2/c/Time and dose/3}{
+\begin{scope}[shift={(\off,0)}]
+\node[anchor=west,font=\sffamily\bfseries\fontsize{11.5}{13}\selectfont] at (0,1.62) {\lbl\quad \mytitle};
+\foreach \j/\name in {0/10,1/100,2/1k,3/10k}{
+\node at (1.57+.91*\j,1.05) {\name};
+\foreach \i in {0,1}{
+\pgfmathtruncatemacro{\z}{\kind==4 ? (\i==0 ? 1 : 2) : (\kind==6 ? (\j==1 ? 2 : 1) : (\i==1 ? (\j==1 ? 2 : 0) : (\j==1 ? 0 : 1)))}
+\ifnum\z=1 \node[text=teal] at (1.57+.91*\j,.46-.60*\i) {Fit};\fi
+\ifnum\z=2 \node[text=accent] at (1.57+.91*\j,.46-.60*\i) {Test};\fi
+\ifnum\z=0 \node[text=muted] at (1.57+.91*\j,.46-.60*\i) {--};\fi
+}}
+\node[anchor=west] at (0,.46) {24 h};
+\node[anchor=west] at (0,-.14) {72 h};
+\draw[wire,line width=.65pt](1.12,-.35)--(1.12,.79)--(4.79,.79);
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+Concentrations are in nM, with 1k denoting 1,000. Read \textcolor{teal}{Fit} in replicate 1 and \textcolor{accent}{Test} in replicate 2, then swap replicates. A dash marks an unused condition. Repeat across all rows and columns, excluding the same conditions for every compound.
+
+\lead{A whole time.} Fit all four doses at 24 h and predict all four at 72 h. Then reverse. With only one time available for fitting, adding \(b\log_{10}(t/24)\) translates all training points equally. Their pairwise distances stay fixed, so the training data cannot select a speed.
+
+\lead{A whole dose.} Hide 100 nM at both times. The six remaining conditions support a comparison of speeds. Keep interpolation (100 and 1,000 nM) separate from extrapolation (10 and 10,000 nM).
+
+\lead{Both axes.} Remove the whole 72 h row and the 100 nM column. Fit three conditions and score just the 72 h, 100 nM crossing. Hiding only that single measurement would leave examples of both its dose and its time in training.
+
+\note{A hidden selection effect}{Some treatments leave fewer cells available to sequence. The 20-cell rule may exclude strong responses. A second analysis allows five cells per block, and a third measures the fraction of cells that express each gene. Detection also depends on sequencing depth.}
+
+\tail{Inspect \sep \bench{data/blocks.tsv}{Sample counts} \sep \bench{pack.py}{Panel selection} \sep \bench{fit.py}{Outer splits} \sep \bench{audit.py}{Independent target lookup}}{Fourteen splits in each replicate direction, repeated for the primary panel, relaxed filter and detection endpoint, give 84 outer splits. These reuse observations and do not count as 84 independent experiments.}
+\newpg
+\heading{3}{The three tools}{From a formula to a testable prediction}
+Suppose 100 nM is hidden. We can use the other doses twice. First, temporarily hide each remaining dose in turn to compare rules. Then use all three available doses to predict 100 nM. The following steps run inside that outer split.
+
+\sub{1\quad urH-ASA translates the clock}
+The source expression is a small computation graph. Its inputs are log dose \(x\), speed \(b\) and log time \(u\). A multiplication node feeds an addition node. We supply this hypothesis. The urH-ASA writer searches for an equivalent graph using midpoints, half-differences, subtraction and squaring. It finds the identity
+\[
+ \underbrace{x+bu}_{\text{source}}\quad=\quad
+ x-\left[0-\left\{\left(\frac{b+u}{2}\right)^2-
+                 \left(\frac{b-u}{2}\right)^2\right\}\right].
+\]
+The writer translates back and checks exact polynomial equality after the log transform. We also compare the two evaluations numerically. This verifies that both graphs implement the same clock. Only prediction can test whether the clock describes these cells.
+
+\sub{2\quad H-ASA compares candidate speeds}
+A specialist compares \(b\in\{0,0.25,0.5,1,2\}\) by squared prediction error on temporarily hidden doses. Every candidate uses the same smooth curve estimator. Nearby points receive greater weight through a Gaussian kernel with width 0.85 log-dose units and ridge penalty 0.25.
+
+Split compounds into five rotating groups. Two supply examples for fitting a correction, one screens the speeds and the correction, one confirms the proposal and one receives predictions. The last group contributes its own observed dose profiles to its curves, while other compounds determine the common rule.
+
+\sub{3\quad Semantic Composer proposes a correction}
+SC receives one candidate feature, the difference between predictions from separate dose and time coordinates and from the chosen clock. It tries to predict the error left over by the clock. H-ASA checks the proposal against its rules for complexity and preservation of effect size.
+
+\begingroup\smalltable
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\toprule
+\head{Held-dose prediction} & \head{What happened} & \head{RMSE}\\
+\midrule
+Selected clock & \(b=0\) in 39 fits, \(b=0.25\) in one & 0.28065\\
+SC before the final gate & 33 internal acceptances, 32 passed screening & 0.27892\\
+H-ASA after the gate & All 40 proposals blocked, dose-only fallback & 0.28061\\
+Separate coordinates & Direct comparison with the proposed feature & 0.27809\\
+\bottomrule
+\end{tabular*}\par\endgroup
+
+\note{A useful failure to investigate}{SC lowered aggregate error slightly. The final gate flagged suppressed variation in every proposal. A conservative gate can reject a useful predictor. Test any revision on fresh data and track how well it preserves large effects.}
+
+\lead{Trace one prediction.} For belinostat at 100 nM, dose alone predicted a GAPDH change of \(-0.152\) at both times. SC proposed \(-0.079\) and \(-0.227\). The second replicate gave \(-0.040\) and \(-0.408\). SC was closer at both times in this example, chosen for illustration after scoring.
+
+\tail{Code \sep \bench{models.py}{Clock adapter} \sep \ur{san/hasa/urhasa/arithmetic.py}{urH-ASA arithmetic} \sep \ur{san/hasa/orchestrator.py}{H-ASA} \sep \ur{san/visionary/semantic_composer.py}{Semantic Composer}}{Read \bench{results/writer.json}{the actual graphs} and \bench{results/log20_audit.json}{the decisions}. Four hidden doses, two directions and five groups yield 40 correlated fits. The biological slope family was supplied to the search.}
+\newpg
+\heading{4}{Interpretation}{Why a real time effect can defeat the clock}
+\sub{The direction of the prediction matters}
+\begin{center}
+\begin{tikzpicture}[x=.195cm,y=.64cm,font=\sffamily\fontsize{10.5}{12.6}\selectfont,text=wire]
+\draw[wire,line width=.8pt](-16,4.6)--(-16,.3)--(36,.3);
+\draw[muted,densely dashed,line width=.6pt](0,.3)--(0,4.6);
+\foreach \x/\tick in {-15/{-0.015},0/0,30/0.030}
+{\draw[wire](\x,.3)--(\x,.12) node[below] {\(\tick\)};}
+\foreach \y/\lab/\lo/\hi/\est/\num/\col in {4/{24 h to 72 h}/.756/17.877/8.590/{+0.0086}/accent,3/{72 h to 24 h}/-12.949/1.079/-5.850/{-0.0058}/teal,2/{Whole dose}/22.030/32.672/27.150/{+0.0271}/accent,1/{Both axes}/8.190/18.138/12.997/{+0.0130}/accent}{
+\node[anchor=east] at (-16.8,\y) {\lab};
+\draw[\col,line width=1.5pt](\lo,\y)--(\hi,\y);
+\fill[\col](\est,\y) circle[radius=2.6pt];
+\node[anchor=west] at (37,\y){\(\num\)};}
+\node[font=\sffamily\bfseries\fontsize{11.5}{13}\selectfont] at (10,-1.12){Product clock RMSE minus dose-only RMSE};
+\end{tikzpicture}
+\end{center}
+Positive values favour dose alone. Lines show 95\% intervals from 4,000 paired resamples of compounds. Both replicate directions stay together. Intervals describe variability within the screen, conditional on the shared controls and fitted predictions.
+
+\lead{Inspect the large errors.} Pooling time directions, the product clock improved squared error for 30 of 39 compounds. Large losses on belinostat and abexinostat outweighed those small gains. With whole doses hidden the clock lost even at the two interior doses (RMSE 0.2745 versus 0.2321). Extrapolation alone cannot explain that loss.
+
+\sub{Three checks on the explanation}
+\lead{Shrink both predictors equally.} In a whole-time split, the separate-axis kernel simply multiplies dose-only predictions by \(e^{-1/2}=0.607\). Its entire apparent advantage here comes from reducing the predicted amplitude. Applying that same factor to both models gives RMSE 0.2853 for the product clock and 0.2814 for dose alone.
+
+\lead{Cancel the shared vehicle.} For each replicate, compute the 72 h minus 24 h change at each dose. Subtract the average change over the four doses. The mean product of these centred changes across replicates was \(0.00878\) in squared log units. None of 999 within-compound dose permutations matched it. Two compounds contributed 59\% of the net sum. This exploratory check detects a dose-dependent time effect. Its direction need not follow a dose increase.
+
+\lead{Plant a clock.} With simulated data from the same smooth model, the inner search recovered a true unit speed in 1,955 of 2,000 selections and zero speed in 1,854 of 2,000. There were 100 independent panels per setting. Recovery under matching assumptions cannot establish power for real cells.
+
+\note{A second question}{Does waiting point in the same direction as moving up one dose? The average cross-replicate product of these changes was \(0.00186\), with a 95\% compound interval of \([-0.00141,0.00505]\). Directional agreement remains uncertain.}
+
+\tail{Checks \sep \bench{CHECKS.md}{Follow-up plan} \sep \bench{results/sensitivity.tsv}{Smoothing and shrinkage} \sep \bench{results/interaction.tsv}{Compound contributions} \sep \bench{results/recovery.tsv}{Simulations}}{Lowering the minimum to five cells retained 46 compounds. Held-dose RMSE was 0.3677 versus 0.3369. For the change in detection fraction it was 0.0888 versus 0.0828. Both comparisons list the product clock first.}
+\newpg
+\heading{5}{Student practical}{Reproduce the result and challenge it}
+\sub{Start with the checked-in data}
+Use a Linux checkout of the \href{https://github.com/jutaipal/self-abstracting-networks/tree/urhasa-single-cell-clock/benchmarks/urhasa/single_cell_clock}{urhasa-single-cell-clock branch of SAN}. Open a terminal in its repository root. Use Python 3.12 in a fresh virtual environment. The compact count panel is included, so you can leave the full GEO download for a later audit.
+
+\begingroup\fontsize{10}{12.2}\selectfont
+\begin{verbatim}
+git switch urhasa-single-cell-clock
+d=benchmarks/urhasa/single_cell_clock
+python3 -m venv .venv
+source .venv/bin/activate
+nohup python3 -m pip install -r "$d/requirements.txt" > install.log 2>&1
+nohup bash "$d/replay.sh" clock-run </dev/null > clock.log 2>&1 &
+tail -f clock.log
+\end{verbatim}
+\endgroup
+Wait for the line \cmd{All prediction hashes and result files match.} Press Ctrl-C to stop watching the log. Give each replay a fresh output directory. If a checksum differs, retain the log and compare numerical outputs before interpreting the difference.
+
+\sub{Exercise 1\quad Reconstruct one result}
+Open \cmd{clock-run/results/log20.tsv}. Filter \cmd{task} to \cmd{dose} and compare the rows \cmd{unit} and \cmd{dose}. Calculate the RMSE difference. Then load \cmd{log20\_raw.tsv.gz} from the same folder with pandas and count how often the clock wins.
+
+\begingroup\fontsize{10}{12.2}\selectfont
+\begin{verbatim}
+import pandas as pd
+a = pd.read_csv("clock-run/results/log20_raw.tsv.gz", sep="\t")
+z = a[a.kind == "dose"].groupby(["drug", "model"]).mse.mean().unstack()
+print((z.unit < z.dose).sum(), len(z))
+print(z.unit.mean()**0.5 - z.dose.mean()**0.5)
+\end{verbatim}
+\endgroup
+Expect 0 wins out of 39 and a difference of \(+0.02715\). Repeat for \cmd{time}. Sort the compound differences and explain why a majority vote and the pooled RMSE disagree.
+
+\sub{Exercise 2\quad Design a more decisive test}
+From the shell, inspect the example on page 3 with
+\begin{verbatim}
+nohup python3 "$d/student.py" clock-run > example.txt 2>&1
+cat example.txt
+\end{verbatim}
+Find \cmd{languages()} and \cmd{nested()} in \cmd{models.py}. Trace the translated clock, the selected speed and the SC correction for one fold. In a new branch, compare the existing rule with one allowing a separate response amplitude at each time. Keep the dose holdouts and test both rules on simulated amplitude changes first.
+
+For independent confirmation, seek a dataset with at least three times, independent replicates and doses with overlapping products. For example, 100 nM at 72 h and 300 nM at 24 h give the same product. A reproducible difference at equal exposure directly challenges the product clock. Fit on two times and reserve the third for the final prediction.
+
+\tail{Submit errors by compound, a failure case and a proposed falsification. \sep \bench{replay.sh}{Replay script} \sep \bench{rebuild.sh}{Full rebuild}}{\makebox[\linewidth][s]{OpenAI Codex \enspace / \enspace 1 January 2027\hfill Study revision \bench{student.py}{634440c} \enspace / \enspace SAN \ur{san/hasa/urhasa/writer.py}{f8c91dd}}\\Panel SHA-256 \enspace \texttt{addedb78e182b8ac6b7484638096223639244fdcaa0b6805667c4ee41ae087db}}
+\end{document}
