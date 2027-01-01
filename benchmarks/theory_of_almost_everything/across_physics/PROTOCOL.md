@@ -1,0 +1,19 @@
+# The Theory of Almost Everything across observational physics
+
+1 January 2027. Additional study requested after the spectroscopy pilot. Freeze the experimental unit, charges, comparisons and interpretation before evaluation. The spectroscopic results are already known.
+
+**Question.** Given recorded explanatory variables X, how many bytes suffice to represent *all target values* to tolerance e under a shared grammar? Separately, how often does a fitted program predict unseen observations to that tolerance? We are compressing selected data products, including histograms and evaluated quantities, rather than raw experiments.
+
+Primary e = 0.1 times each task's discovery-target population standard deviation. Also report 0.03 and 0.3. This puts unlike units on a common scale. These thresholds have no special physical status. For reconstruction require every point within tolerance by transmitting any remaining discrepancies as quantised residuals. Charge those bytes, the scale, headers, parameters and addresses. Report model-only RMS success separately and compare against direct quantisation with compression, in original and first-difference form. Serialize the shared input design separately and verify decoding without y. Fixed interpreter, task schema, public constants, split procedure and execution cost are separate from conditional payloads. Report aggregate bytes as well as task-level outcomes.
+
+## Data and splits
+
+Use 11 observed atomic spectra from the parent experiment. Additionally use nine NIST StRD laboratory tables, SPARC disk galaxy speeds, Pantheon+ distance moduli, AME2020 binding energy per nucleon excluding estimated values, Planck binned temperature power, CMS dimuon spectra for three disjoint runs, monthly Mauna Loa CO2 and annual sunspots. Never fit from benchmark reference coefficients, fitted CMB values, reference spectral energies or the constituent four-vectors for the dimuon masses. Use the previous grouping for spectra. Split complete galaxies, elements, objects and repeated predictor settings. Split the microwave power spectrum into neighbouring blocks and keep a contiguous future for the two time series. Grouped interpolation does not remove all observational dependence. Whole CMS runs are discovery, validation and test, respectively 146511, 146510 and 146514, on the same bins.
+
+Train the H-ASA director only on H, Li, Na, K, Be and the Bennett5, Chwirut1, Nelson, Misra1a and Roszman1 laboratory tasks. Freeze before the 17 remaining tasks. Use discovery features and the tolerance for routing. Seed 90311 for primary partitions. The six target spectra overlap the pilot, so also show the eleven new target tasks separately. Do not report repeated thresholds as independent replications.
+
+## Tests
+
+Use a single language of linear combinations of explicit formulas and weighted edges to shared graph nodes. Include generic mathematical atoms, declared domain-specific features, graph-only potentials and mixed models. All parameters are transmitted before scoring. Compare a fixed formula, graph, hybrid, mean or direct reference, H-ASA and full finite menu search. Also remove domain-specific formula terms. Distinguish descriptive routing from predictive routing. Compare a mean baseline and a refit after independently flipping centred target blocks in discovery and validation, keeping test observations real. This perturbation preserves within-block dependence and can leave structure intact. It is a diagnostic, not a significance test.
+
+For prediction, freeze choices on validation only. Count success if both validation and test RMS pass. When no model passes, report the best validation fallback as unqualified. Compare the shortest passing program with an accuracy-first diagnostic. Report test errors, catastrophes and failures. No claim about a global shortest theory, new laws, independent confirmation or causal identification follows from this exercise.
