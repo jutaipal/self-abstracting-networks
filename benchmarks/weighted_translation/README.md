@@ -1,6 +1,6 @@
 # Can the MDL prices alone turn a neural network into a graph?
 
-[Research brief](Weighted_translation.pdf) · [Frozen protocol](PROTOCOL.md) · [Numerical summary](results/summary.json) · [Writer](../../san/hasa/weighted_translation.py) · [Reader](../../san/hasa/edge_program.py) · [Regression tests](../../tests/test_weighted_translation.py)
+[Latest research brief](return_code/Translation_and_storage.pdf) · [Stored codebook and direct comparison](return_code/README.md) · [First experiment](Weighted_translation.pdf) · [Frozen protocol](PROTOCOL.md) · [Numerical summary](results/summary.json) · [Writer](../../san/hasa/weighted_translation.py) · [Reader](../../san/hasa/edge_program.py) · [Regression tests](../../tests/test_weighted_translation.py)
 
 2027-01-01 · SAN `math-graph-rank-splits` · source checkpoints at `a3125e88` · EGP1 and protocol [011d3474](https://github.com/jutaipal/self-abstracting-networks/commit/011d3474ccfdec699002a00e01caa475acc795ef) · first eight sweeps [fb9facd6](https://github.com/jutaipal/self-abstracting-networks/commit/fb9facd656a1a3f410a87e503bddbf96cd94a9ba). J. Taipale proposed single-source price intervention. Codex implemented and tested a finite neural language. The initial 75201 trace informed the two intermediate prices.
 

@@ -1,6 +1,6 @@
 # Does keeping a learned code after translation help?
 
-[Original neural translation](../README.md) · [Protocol](PROTOCOL.md) · [Per-level and null results](results/summary.json) · [Reader](../../../san/hasa/prefix_reader.py) · [Encoder](../../../san/hasa/prefix_return.py) · [Tests](../../../tests/test_prefix_return.py)
+[Four-page research brief](Translation_and_storage.pdf) · [Original neural translation](../README.md) · [Protocol](PROTOCOL.md) · [Per-level and null results](results/summary.json) · [Reader](../../../san/hasa/prefix_reader.py) · [Encoder](../../../san/hasa/prefix_return.py) · [Tests](../../../tests/test_prefix_return.py)
 
 **The retained book saved 27,397 bytes versus the existing exact archive across 24 models, including a new decoder. Extracting the same patterns directly from float32 generated exactly the same bytes.** The book carries a useful frequency distribution. This experiment gives no evidence that the graph detour was necessary to learn it or that it recovered a new computational primitive.
 
@@ -82,3 +82,5 @@ done
 ```
 
 The initial isolated copy contained only seed 75201’s audit among the original eight. It stopped at missing 75202.json.gz. Adding the seven existing records completed the input set without a code change. Do not omit the prior study’s records when selecting a partial checkout.
+
+The isolated replay reproduced all eight result files byte for byte. The local neural and graph regression run passed 81 checks, including three new codec tests and the six translation tests. The check is scoped to these modules. To rebuild the PDF from the checked records, run `nohup python3 -m benchmarks.weighted_translation.return_code.report` from the repository root. An optional output path selects the standalone edition with a command-line guide.
