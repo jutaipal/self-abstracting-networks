@@ -218,4 +218,79 @@ theorem choose_spec (langs : List α) (pool : List β) (bill : α × List β →
     change Optimal bill xs t at h
     exact ⟨(mem t).1 h.1, fun u hu => h.2 u ((mem u).2 hu)⟩
 
+
+/-! ## Part III. What can the data identify?
+
+Fix the feasible plans, learned on the observed data. On an unaudited
+part of mass U, their additional coverage may lie anywhere in [0,U].
+All calculations are in the same integer mass units. An arbitrary
+correlation constraint could shrink this uncertainty set.
+-/
+
+def RegretAtMost (v : α → Nat) (xs : List α) (x : α) (U R : Nat) : Prop :=
+  ∀ bonus : α → Nat, (∀ a ∈ xs, bonus a ≤ U) →
+    ∀ y ∈ xs, v y + bonus y ≤ v x + bonus x + R
+
+/-- Sharp certificate for every possible completion. The reverse direction
+is witnessed by a completion giving all unseen wins to one rival. -/
+theorem regret_iff (v : α → Nat) (xs : List α) (x : α) (U R : Nat) :
+    RegretAtMost v xs x U R ↔
+      ∀ y ∈ xs, y ≠ x → v y + U ≤ v x + R := by
+  constructor
+  · intro robust y hy hne
+    classical
+    let extra := fun a => if a = y then U else 0
+    have bound (a : α) (_ : a ∈ xs) : extra a ≤ U := by
+      unfold extra
+      split <;> omega
+    have h := robust extra bound y hy
+    simpa [extra, Ne.symm hne] using h
+  · intro margin extra bound y hy
+    by_cases eq : y = x
+    · subst y; omega
+    have := margin y hy eq
+    have := bound y hy
+    omega
+
+/-- Setting R = 0 tests identification of a weak maximizer, not uniqueness. -/
+theorem identified_iff (v : α → Nat) (xs : List α) (x : α) (U : Nat) :
+    RegretAtMost v xs x U 0 ↔
+      ∀ y ∈ xs, y ≠ x → v y + U ≤ v x := by
+  simpa using regret_iff v xs x U 0
+
+theorem observed_regret (bill : α → Bill) (xs : List α) (x : α)
+    (opt : Optimal bill xs x) (U : Nat) :
+    RegretAtMost (fun t => (bill t).covered) xs x U U := by
+  rw [regret_iff]
+  exact fun y hy _ => Nat.add_le_add_right (opt.2 y hy).1 U
+
+/-- If any deterministic choice can guarantee a regret R, the observed
+maximizer guarantees it too. No random sampling assumption is made. -/
+theorem minimax (bill : α → Bill) (xs : List α) (x : α)
+    (opt : Optimal bill xs x) (U R : Nat) (z : α) (hz : z ∈ xs)
+    (possible : RegretAtMost (fun t => (bill t).covered) xs z U R) :
+    RegretAtMost (fun t => (bill t).covered) xs x U R := by
+  by_cases e : x = z
+  · exact e.symm ▸ possible
+  rw [regret_iff] at possible ⊢
+  intro y hy _
+  have hzBest := (opt.2 z hz).1
+  have hyBest := (opt.2 y hy).1
+  have h := possible x opt.1 e
+  omega
+
+/-- Equal observed scores, two feasible choices, one unseen unit.
+Whichever method is selected, a consistent completion favors its rival. -/
+theorem indistinguishable (pick : Bool) :
+    ¬ RegretAtMost (fun _ => 7) [true,false] pick 1 0 := by
+  rw [regret_iff]
+  cases pick <;> decide
+
+/-- No hard-coded best language is implied by the data. For example,
+adding a named assumption at an explicit price may displace work. -/
+theorem bit_price_threshold (b : Budget) (r : Bill) (h : r.checked = true) :
+    fits b r = true ↔
+      b.common + r.work + b.perBit * (r.language + r.axioms + r.auxiliary) ≤ b.limit := by
+  simp [fits, h, charge, Bill.bits]
+
 end UrHASAAxiomSelection
