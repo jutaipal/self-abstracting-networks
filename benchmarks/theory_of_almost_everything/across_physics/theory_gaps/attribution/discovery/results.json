@@ -1,0 +1,143 @@
+{
+  "12": {
+    "scores": {
+      "correct_cut": 0,
+      "wrong_cut": 0,
+      "abstain": 96,
+      "correct_tree": 0,
+      "baseline_tree": 0,
+      "baseline_cut": 0,
+      "negative_calls": 0
+    },
+    "residual": {},
+    "negative": {
+      "crossing / insufficient gain": 8,
+      "chain / insufficient gain": 8,
+      "forest / insufficient gain": 8,
+      "tie / insufficient gain": 8
+    }
+  },
+  "16": {
+    "scores": {
+      "correct_cut": 0,
+      "wrong_cut": 0,
+      "abstain": 96,
+      "correct_tree": 0,
+      "baseline_tree": 0,
+      "baseline_cut": 0,
+      "negative_calls": 0
+    },
+    "residual": {},
+    "negative": {
+      "crossing / insufficient gain": 8,
+      "chain / insufficient gain": 7,
+      "forest / insufficient gain": 8,
+      "tie / insufficient gain": 7,
+      "tie / unresolved contrast": 1,
+      "chain / unresolved contrast": 1
+    }
+  },
+  "20": {
+    "scores": {
+      "correct_cut": 0,
+      "wrong_cut": 0,
+      "abstain": 96,
+      "correct_tree": 0,
+      "baseline_tree": 57,
+      "baseline_cut": 57,
+      "negative_calls": 0
+    },
+    "residual": {},
+    "negative": {
+      "crossing / unresolved contrast": 6,
+      "chain / unresolved contrast": 7,
+      "forest / unresolved contrast": 7,
+      "chain / insufficient gain": 1,
+      "forest / insufficient gain": 1,
+      "tie / unresolved contrast": 6,
+      "crossing / insufficient gain": 2,
+      "tie / insufficient gain": 2
+    }
+  },
+  "22": {
+    "scores": {
+      "correct_cut": 13,
+      "wrong_cut": 0,
+      "abstain": 83,
+      "correct_tree": 13,
+      "baseline_tree": 66,
+      "baseline_cut": 68,
+      "negative_calls": 0,
+      "q_covered": 91,
+      "mass_covered": 91
+    },
+    "residual": {
+      "zero / undecided": 7,
+      "positive / undecided": 4,
+      "positive / positive": 2
+    },
+    "negative": {
+      "crossing / unresolved contrast": 7,
+      "chain / unresolved contrast": 8,
+      "forest / forest": 4,
+      "forest / unresolved contrast": 4,
+      "tie / unresolved contrast": 8,
+      "crossing / crossing footprints": 1
+    }
+  },
+  "25": {
+    "scores": {
+      "correct_cut": 96,
+      "wrong_cut": 0,
+      "abstain": 0,
+      "correct_tree": 96,
+      "baseline_tree": 66,
+      "baseline_cut": 68,
+      "negative_calls": 0,
+      "q_covered": 672,
+      "mass_covered": 672
+    },
+    "residual": {
+      "zero / zero": 43,
+      "positive / positive": 44,
+      "zero / undecided": 5,
+      "positive / undecided": 4
+    },
+    "negative": {
+      "crossing / crossing footprints": 8,
+      "chain / no fork": 8,
+      "forest / forest": 8,
+      "tie / equivalent handles": 8
+    },
+    "predictions": {
+      "n": 3360,
+      "mae_tree_drop3_maxgain": [
+        0.0013342273683134823,
+        0.00875529253944045,
+        0.06813473541821752
+      ],
+      "max_tree_drop3_maxgain": [
+        0.0033642927464396233,
+        0.14193621277809143,
+        0.256176620721817
+      ]
+    },
+    "ablation": {
+      "perfect": {
+        "inconsistent mass floor": 96
+      },
+      "floor0": {
+        "unresolved contrast": 96
+      },
+      "sticky": {
+        "inconsistent mass floor": 96
+      }
+    },
+    "permutation": {
+      "mean_exact": 0.8380952380952381,
+      "max_random": 6,
+      "replicates": 9999,
+      "p_plus_one": 0.0001
+    }
+  }
+}
