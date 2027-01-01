@@ -71,3 +71,5 @@ Test whether an outer writer can learn translations between supplied description
 [Finite discovery](benchmarks/urhasa/discovery/README.md) now reports correct coverage, abstention and table work under hidden correspondences. The next test is to preserve those exact decisions with fewer explicit maps.
 
 [One example and a new operation](benchmarks/urhasa/compose_one/README.md) tests identification of a callable composition from one scalar response without hints about the operands. Measure unique recovery separately from guesses. Test alternative grammars and false uniqueness before transferring a learned operation.
+
+[Learning the composition rules](benchmarks/urhasa/grammar_one/README.md) tests grammar transfer from short calculations to unseen chains and forks. Separate the ability to infer local substitutions from the assumption that substitutions in different branches are independent.
