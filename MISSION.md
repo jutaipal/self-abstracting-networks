@@ -103,3 +103,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Distinguish prediction from a change of language · 1 January 2027
 
 [Two-reading urHASA experiment](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/graph_origin/unanchored/README.md) on `rsgl-replicated-graph-injection` resolved the four scalar fits only after adding a mechanical reference. Relative impulse reversal defeats every case. Arbitrary task splits and within-formula vocabularies preserve predictions. [Observer-only control](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/graph_origin/unanchored/observer/README.md) detects memory in a scalar projection, yet a purely visible recurrence matches the hidden model exactly. Require an intervention on which the two accounts disagree before inferring the mechanism.
+
+## Test the information cost of changing resolution · 1 January 2027
+
+[Internal observer and kinetic gas](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/graph_origin/unanchored/observer/intervention/README.md) on `rsgl-replicated-graph-injection` shows how a projection can leave a directional residual fully explained by particle dynamics. The finite three-bit transfer fails on independent Gaussian clouds. Test new observables before declaring a description sufficient. The action-aware recurrence survived all 3,280 short interventions.

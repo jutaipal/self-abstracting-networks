@@ -1,5 +1,7 @@
 # What can be seen from inside a projection?
 
+**Follow-up** · [Active test of the recurrence, kinetic pressure and the information lost when averaging](intervention/README.md)
+
 An observer can detect that the present visible state is missing predictive information. That does not identify the hidden mechanism. The same visible sequence here has an exact explanation with hidden rotations and another using only a recurrence of visible readings.
 
 [Protocol](../OBSERVER.md) · [Simulator and learner](inside.py) · [Test results](summary.tsv) · [Coefficients](fits.tsv) · [Blocks](blocks.tsv) · [Visible triples](triples.tsv.gz)
