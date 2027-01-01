@@ -7,7 +7,7 @@ RESULTS = Path(__file__).with_name("results")
 
 
 def main():
-    data = [json.loads(f.read_text()) for f in sorted(RESULTS.glob("*_73*.json"))]
+    data = [json.loads(f.read_text()) for f in sorted(RESULTS.glob("n*_73*.json"))]
     resources = json.loads((RESULTS / "resources.json").read_text())
     for arm in data[0]["arms"]:
         results = [case["arms"][arm] for case in data]
@@ -18,6 +18,10 @@ def main():
         print("median native ops", median(row[3] for r in results for row in r["rows"]))
         print("attempts", sum(r["trace"][0]["attempts"] for r in results),
               "seconds", round(sum(t[arm] for t in resources["seconds_by_search"].values()), 4))
+    four = [json.loads(f.read_text()) for f in sorted(RESULTS.glob("four_*.json"))]
+    for cap in ("3", "12"):
+        counts = [d["results"][cap]["counts"] for d in four]
+        print("four inputs", cap, counts, "medians", list(map(median, zip(*counts))))
     graphs = json.loads((RESULTS / "graphs.json").read_text())
     print("graph bit medians", [median(x["passes"][0][i] for x in graphs["rows"]) for i in range(3)])
     print("graph identical codes", sum(p[3] for r in graphs["rows"] for p in r["passes"]))
