@@ -40,8 +40,9 @@ def jitter(seed):
         policies = ("tier0", "point", "stable", "bounded", "frozen")
         live = dict.fromkeys(policies, "0")
         paths = {a: ["0"] for a in policies}
-        guards = {a: StableRelease("0", target=target, catastrophic=TAIL)
-                  for a in ("stable", "bounded")}
+        guards = {a: StableRelease("0", target=target, catastrophic=TAIL,
+                                   policy="point" if a == "point" else "anytime")
+                  for a in ("stable", "bounded", "point")}
         for t, ev in enumerate(events, 1):
             if ev.accepted:
                 k = ev.proposal_name
@@ -57,9 +58,7 @@ def jitter(seed):
                 def loss(idx):
                     return np.abs(eps + .03*(truth(t) - int(idx) % 2)*z)/2
 
-                new, old = loss(k), loss(live["point"])
-                if new.mean() < old.mean() and np.mean(new >= TAIL) <= np.mean(old >= TAIL):
-                    live["point"] = k
+                new = loss(k)
                 for arm, g in guards.items():
                     g.review(candidate=k, against=g.live, group_ids=[f"{t}-{j}" for j in range(n)],
                              incumbent_loss=loss(g.live), candidate_loss=new)

@@ -87,10 +87,11 @@ class CalendarTests(unittest.TestCase):
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
         rng = np.random.default_rng(909)
-        ys, yc = rng.normal(size=(2, 128))
+        xs, xc = rng.normal(size=(2, 128))
+        ys, yc = (xs, xc) + rng.normal(scale=.05, size=(2, 128))
         gate = Tier0Gatekeeper(MissionSpec("test", "loss"), yc, y_screen=ys)
         self.ev = gate.evaluate_and_gate(
-            PillarProposal("v2", "2A_symbolic_asa", ys*.95, yc*.95), cycle_idx=1)
+            PillarProposal("v2", "2A_symbolic_asa", xs, xc), cycle_idx=1)
         self.assertTrue(self.ev.accepted)
         self.r = StableRelease("v1", target=.1, catastrophic=.8)
 
@@ -136,6 +137,15 @@ class ReleaseTests(unittest.TestCase):
         z = self.batch(["more"], [.6], [0])
         self.assertEqual((z.groups_seen, z.comparison, z.reason), (1, 2, "gather_more"))
         self.assertAlmostEqual(z.required_bits, math.log2(120))
+
+    def test_provisional_point_policy(self):
+        self.r = StableRelease("v1", target=.1, catastrophic=.8, policy="point")
+        self.r.begin(self.ev, against="v1")
+        x = self.batch(["a", "b"], [.7, .7], [1., 0.])
+        self.assertEqual(x.reason, "tail_regression")
+        y = self.batch(["c"], [.21], [.2])
+        self.assertEqual((y.policy, y.required_bits, y.reason), ("point", None, "promote"))
+        self.assertTrue(y.needs_review)
 
     def test_known_pair_scale_and_violation(self):
         ids = [f"unit{i}" for i in range(20)]

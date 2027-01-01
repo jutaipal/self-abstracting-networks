@@ -34,7 +34,8 @@ class ReleaseDecision:
     groups_seen: int
     paired_bound: float
     evidence_bits: float
-    required_bits: float
+    required_bits: Optional[float]
+    policy: str
     incumbent_loss: float
     candidate_loss: float
     incumbent_tail: float
@@ -49,11 +50,16 @@ class StableRelease:
     observing audit outcomes. Never recycle groups or change the loss scale.
     Retain this object for the entire campaign including changes of regime.
     Callers own the data split, checkpoint store and verification of identity.
+    'anytime' requires evidence. 'point' uses the current paired batch only
+    for a reversible, provisional recommendation with no error guarantee.
     """
     _bets = (0.05, 0.25, 0.50, 0.90)
 
     def __init__(self, initial_id: str, *, target: float, catastrophic: float,
-                 alpha: float = 0.05):
+                 alpha: float = 0.05, policy: str = "anytime"):
+        if policy not in ("anytime", "point"):
+            raise ValueError("choose 'anytime' or 'point' for the campaign")
+        self._policy = policy
         if not isinstance(initial_id, str) or not initial_id or not 0 < alpha < 1:
             raise ValueError("initial_id and alpha in (0,1) required")
         self._live = initial_id
@@ -83,7 +89,7 @@ class StableRelease:
         self._bet.reset()
 
     def begin(self, verdict: CandidateEvaluation, *, against: str, paired_bound: float = 1.) -> None:
-        """Allocate alpha/(j*(j+1)) to a new, prospectively chosen pair.
+        """Predeclare a pair. The anytime policy allocates alpha/(j*(j+1)).
 
         An optional smaller bound on |old_loss - new_loss| must hold on the
         entire audit population. Never estimate it from observed audit data.
@@ -136,7 +142,9 @@ class StableRelease:
         self._count += len(ids)
         increments = np.log2(1 + np.outer(self._bets, delta / self._bound)).sum(axis=1)
         bits = self._bet.update_log2_lr(increments)
-        required = math.log2(self._index * (self._index + 1)) - math.log2(self._alpha)
+        required = None
+        if self._policy == "anytime":
+            required = math.log2(self._index * (self._index + 1)) - math.log2(self._alpha)
         a, b = float(old.mean()), float(new.mean())
         p, q = float(np.mean(old >= self.catastrophic)), float(np.mean(new >= self.catastrophic))
         prior = self.live
@@ -144,13 +152,13 @@ class StableRelease:
             reason = "no_current_gain"
         elif q > p:
             reason = "tail_regression"
-        elif bits < required:
+        elif required is not None and bits < required:
             reason = "gather_more"
         else:
             reason = "promote"
             self._live = candidate
         result = ReleaseDecision(prior, candidate, self.live, reason, self._index, self._count,
-                                 self._bound, bits, required, a, b, p, q,
+                                 self._bound, bits, required, self._policy, a, b, p, q,
                                  (b if self.live == candidate else a) > self.target)
         self._history.append(result)
         if reason == "promote":

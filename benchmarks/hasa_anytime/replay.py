@@ -115,6 +115,7 @@ def verdicts(seed):
 
 def decide(seed, case, n, candidates, bounded=False):
     r = StableRelease("zero", target=TARGET, catastrophic=TAIL)
+    point = StableRelease("zero", target=TARGET, catastrophic=TAIL, policy="point")
     paths = {a: [(0, "zero")] for a in ("tier0", "point", "stable")}
     reasons, groups = [], 0
     for i, ev in enumerate(candidates):
@@ -128,15 +129,16 @@ def decide(seed, case, n, candidates, bounded=False):
         bound = (sum(abs(a-b) for a, b in zip(COEFF[k], COEFF[r.live]))/2 + 1e-12
                  if bounded else 1.)
         r.begin(ev, against=r.live, paired_bound=bound)
+        point.begin(ev, against=point.live)
         audit = data(seed, 20+i, n, case)
         groups += n
         new = losses(k, audit)
-        point = paths["point"][-1][1]
-        old = losses(point, audit)
-        if new.mean() < old.mean() and np.mean(new >= TAIL) <= np.mean(old >= TAIL):
-            point = k
-        paths["point"].append((day, point))
-        decision = r.review(candidate=k, against=r.live, group_ids=[f"{i}-{j}" for j in range(n)],
+        ids = [f"{i}-{j}" for j in range(n)]
+        point.review(candidate=k, against=point.live, group_ids=ids,
+                     incumbent_loss=losses(point.live, audit), candidate_loss=new)
+        paths["point"].append((day, point.live))
+        point.close()
+        decision = r.review(candidate=k, against=r.live, group_ids=ids,
                             incumbent_loss=losses(r.live, audit), candidate_loss=new)
         reasons.append(decision.reason)
         paths["stable"].append((day, r.live))
