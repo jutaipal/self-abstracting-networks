@@ -76,3 +76,16 @@ tie and gap-one performance, abstentions, calibration, worst errors, drift,
 confident failures, model size and cost. Re-evaluate discovered reasoning
 on held-out panels, retain per-row results and check a deterministic replay.
 Do not infer human or biological mechanisms from this task.
+
+### Exploratory additions before opening the test panels
+
+Keep the independent table solver free of any writer checks. On the same
+standard checkpoint, replay each learned prefix permutation on its
+inner singleton's probabilities. This hybrid intervenes on instruction
+execution while retaining the transformer's base decision. Count a
+wrong prediction with confidence at least 0.9 as catastrophic. Compare
+one randomly retained member per training swap pair with both members
+of half the pairs. The same sample size tests reliance on exact edits.
+Keep the specified whole-bundle null. Since the generator orders the
+twins by count, also test the symbolic solver with independent random
+orientations of each shuffled bundle. These controls are exploratory.
