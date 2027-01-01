@@ -1,0 +1,1864 @@
+{
+  "version": 1,
+  "repository": "jutaipal/self-abstracting-networks",
+  "as_of": "2027-01-01",
+  "baseline": "8e5597e2",
+  "baseline_lines": [
+    1,
+    5
+  ],
+  "base_code": "932ca5c9dcc56ac11576d7d3baed3f0a4a765658",
+  "scope": "Selected SAN contributions. Links give documentary context, not causal dependence. Prompt credit concerns the request. Input wording may reflect prior discussion.",
+  "actors": {
+    "JT": "Jussi Taipale",
+    "Claude": "Claude",
+    "Gemini": "Gemini (logged session)",
+    "Codex": "OpenAI Codex (GPT-6 session)",
+    "Antigravity": "Antigravity Agent (Git identity only)",
+    "Astra": "Astra (referenced review)",
+    "unknown": "Unresolved"
+  },
+  "outputs": {
+    "origins": [
+      "prototype",
+      "memory"
+    ],
+    "preamble": [
+      "scope_edit",
+      "prior"
+    ],
+    "testing": [
+      "trap_result",
+      "sign_trap"
+    ],
+    "adversary": [
+      "asa_loop",
+      "view_test"
+    ],
+    "inference": [
+      "inference_engine"
+    ],
+    "direction": [
+      "director"
+    ],
+    "decomposition": [
+      "peeler",
+      "extract"
+    ],
+    "composition": [
+      "sc_numeric"
+    ],
+    "duality": [
+      "duality"
+    ],
+    "translation": [
+      "grounding",
+      "common_language"
+    ],
+    "compression": [
+      "prices"
+    ],
+    "guide": [
+      "guide"
+    ]
+  },
+  "records": [
+    {
+      "id": "rewire",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "stated",
+      "claim": "Have a network rewire itself to generalise from particulars.",
+      "evidence": [
+        {
+          "ref": "early",
+          "first": 5,
+          "last": 16,
+          "span_sha256": "cf831d74635f86814fdfdfb777a11d4bc9818a6819e6573a3d3c05dae665070f"
+        },
+        {
+          "ref": "scope",
+          "first": 3,
+          "last": 5,
+          "span_sha256": "6ac26ac1a346e5444be99847313047662f70a8612f391c9f10824ee960c32cd2"
+        }
+      ],
+      "links": [],
+      "basis": "user_record"
+    },
+    {
+      "id": "dream",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Use a relaxed dream phase to inspect and replace local circuits with the same inputs and outputs.",
+      "evidence": [
+        {
+          "ref": "early",
+          "first": 19,
+          "last": 28,
+          "span_sha256": "d35d74bd09ca112cdcaf725776e46f3957fbe9fdb022270b5156d5c779dc2899"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "rewire"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "mdl",
+      "actor": "JT",
+      "role": "criterion",
+      "preamble": "additional",
+      "claim": "Use description length to choose between candidate replacements.",
+      "evidence": [
+        {
+          "ref": "early",
+          "first": 31,
+          "last": 40,
+          "span_sha256": "f5ba20dac6b3f9f316cedc4ab2d3f921b8bf031872a536eb30425d83eb2d4edb"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "dream"
+        }
+      ],
+      "note": "The prompt proposes MDL. It does not fix a code or threshold. The exact turn time is missing.",
+      "basis": "user_record"
+    },
+    {
+      "id": "memory",
+      "actor": "JT",
+      "role": "constraint",
+      "preamble": "additional",
+      "claim": "Limit particularisation driven by sampling noise and remember rejected generalisations.",
+      "evidence": [
+        {
+          "ref": "early",
+          "first": 71,
+          "last": 74,
+          "span_sha256": "ee52fd7fe64fb9008ef2debb3b2e25b16b1f23c0c7a141dccb021120008e3e83"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "rewire"
+        }
+      ],
+      "note": "No per-turn time in the recovered record.",
+      "basis": "user_record"
+    },
+    {
+      "id": "snapshot",
+      "actor": "unknown",
+      "role": "documentation",
+      "preamble": "record",
+      "claim": "The first README asks for reusable representations that keep supported particulars and improve prediction.",
+      "evidence": [
+        {
+          "ref": "ddc98fdc",
+          "first": 1,
+          "last": 3,
+          "span_sha256": "77a1ccf7c29a89fa0dc8022b21b7494c10c854975f3f6b6929dd3558a49714b9"
+        }
+      ],
+      "links": [
+        {
+          "kind": "parallels",
+          "to": "rewire"
+        }
+      ],
+      "note": "The repository began with a snapshot of earlier work. No per-file author is identified here.",
+      "basis": "unresolved"
+    },
+    {
+      "id": "prototype",
+      "actor": "unknown",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "The December 12 archive contains local circuit distillation with MDL and a separate algebraic rewrite experiment.",
+      "evidence": [
+        {
+          "ref": "dream",
+          "first": 1,
+          "last": 17,
+          "span_sha256": "ff566851b8602cddd1bd255787d2c30a2c0975e51abecc005a3dc408daabef23"
+        },
+        {
+          "ref": "rewrite",
+          "first": 1,
+          "last": 6,
+          "span_sha256": "734e30b798465c5d9c83bd717a3526c6a8408b80954961241284a165d85478b2"
+        },
+        {
+          "ref": "recovery",
+          "first": 5,
+          "last": 16,
+          "span_sha256": "448a6163e10d81916c3757ab01a613c55306398c3914d57ca7702530e0faf45d"
+        }
+      ],
+      "links": [
+        {
+          "kind": "parallels",
+          "to": "mdl"
+        },
+        {
+          "kind": "parallels",
+          "to": "snapshot"
+        }
+      ],
+      "note": "The archive identifies a recovery session. Its archiving model is insufficient to assign the earlier code.",
+      "basis": "unresolved"
+    },
+    {
+      "id": "benchmark_request",
+      "actor": "JT",
+      "role": "experiment_request",
+      "preamble": "additional",
+      "claim": "Test recovery on a long tail of motif frequencies against several learning approaches and a conventional CNN.",
+      "evidence": [
+        {
+          "ref": "mr",
+          "first": 29,
+          "last": 37,
+          "span_sha256": "058fca43bf51d19a21ee7386049e460421f3071f965ac291d1c4572a281a4849"
+        }
+      ],
+      "links": [],
+      "note": "Partial recovered prompt.",
+      "basis": "user_record"
+    },
+    {
+      "id": "trap_request",
+      "actor": "JT",
+      "role": "experiment_request",
+      "preamble": "additional",
+      "claim": "Diagnose CNN failures, test a proposed trap for holistic learning and examine leakage.",
+      "evidence": [
+        {
+          "ref": "claude",
+          "first": 23,
+          "last": 26,
+          "span_sha256": "554634adc7b484a3c7fc699e43d485e28052ef6a8de52b21f7e893e4b360c4f7"
+        },
+        {
+          "ref": "claude",
+          "first": 70,
+          "last": 81,
+          "span_sha256": "ebb12a6820dd438fbcea0bd07821b819f293c3cdb67e16c5e970fa1d03317517"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "benchmark_request"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "trap_design",
+      "actor": "Claude",
+      "role": "experiment_design",
+      "preamble": "additional",
+      "claim": "Construct the balanced-gate staircase benchmark, with marginally invisible children exposed by conditioning.",
+      "evidence": [
+        {
+          "ref": "claude",
+          "first": 5,
+          "last": 11,
+          "span_sha256": "8524e645cb7e0fe9b3b0f309a7fd7617aa213c14bac1d66ea9b60c07265a7a2b"
+        },
+        {
+          "ref": "trap",
+          "first": 1,
+          "last": 14,
+          "span_sha256": "b8a8baeb336329c44091e317036f40c01c6748a8820d92d65546817983a048f3"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "trap_request"
+        }
+      ],
+      "note": "The session log and the commit author both identify Claude. The session switched models.",
+      "basis": "linked_session"
+    },
+    {
+      "id": "trap_result",
+      "actor": "Claude",
+      "role": "measurement",
+      "preamble": "result",
+      "claim": "At 48,000 training examples the end-to-end network beat the conditional prototype on excess MSE. Residual screening failed badly.",
+      "evidence": [
+        {
+          "ref": "trap",
+          "first": 31,
+          "last": 52,
+          "span_sha256": "d2919ce9ce3c2dd006b20446134f951293d637e61b6154a7e913197639d162ba"
+        },
+        {
+          "ref": "raw",
+          "first": 1,
+          "last": 4,
+          "span_sha256": "336839bf65e85da619e512450db39cf949fec4c86fcfcba82285548ebd839c6c"
+        },
+        {
+          "ref": "claude",
+          "first": 5,
+          "last": 11,
+          "span_sha256": "8524e645cb7e0fe9b3b0f309a7fd7617aa213c14bac1d66ea9b60c07265a7a2b"
+        }
+      ],
+      "links": [
+        {
+          "kind": "measures",
+          "to": "trap_design"
+        }
+      ],
+      "note": "One synthetic construction, seed 71001. This goes against the proposed failure of holistic learning.",
+      "basis": "linked_session"
+    },
+    {
+      "id": "critique",
+      "actor": "Claude",
+      "role": "critique",
+      "preamble": "additional",
+      "claim": "Separate prediction, transfer, sample efficiency and compute. Isolate revision in a matched ablation.",
+      "evidence": [
+        {
+          "ref": "reach",
+          "first": 39,
+          "last": 49,
+          "span_sha256": "3f7fedb97cfd91fb99d2ef16a412a60dc2eace9bda1ef5d3cb0fb7dd762402a5"
+        }
+      ],
+      "links": [],
+      "note": "Reported as Claude text inside a user message. The original assistant message is absent.",
+      "basis": "quoted_in_prompt"
+    },
+    {
+      "id": "adoption",
+      "actor": "JT",
+      "role": "commission",
+      "preamble": "additional",
+      "claim": "Take up the criticism and request formal tests of computational and sample efficiency.",
+      "evidence": [
+        {
+          "ref": "reach",
+          "first": 51,
+          "last": 51,
+          "span_sha256": "7d18da189f294d90ba136479abf5f110fc6acf40226575e9353cf6e50ada7f37"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "critique"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "path",
+      "actor": "JT",
+      "role": "question",
+      "preamble": "additional",
+      "claim": "Separate information limits from path dependence and request an explicit obstacle to descent.",
+      "evidence": [
+        {
+          "ref": "reach",
+          "first": 102,
+          "last": 102,
+          "span_sha256": "e4d45d5150742a1460e704f436764de6288700b7ac449bb778f7fa5dc97ec89f"
+        },
+        {
+          "ref": "reach",
+          "first": 114,
+          "last": 122,
+          "span_sha256": "349fda247d170fc85627902226c0d7273de895e975f6d79d09ade6b3c469b937"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "adoption"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "sign_trap",
+      "actor": "unknown",
+      "role": "formalisation",
+      "preamble": "additional",
+      "claim": "Construct a fully observed two-context rank-one problem with a strict suboptimal minimum and a paired nonlocal edit.",
+      "evidence": [
+        {
+          "ref": "sign",
+          "first": 1,
+          "last": 10,
+          "span_sha256": "13df6b2151ca030c00ecfb017a1163bff57e1508d89a7035a2738b26a75423f2"
+        },
+        {
+          "ref": "sign",
+          "first": 18,
+          "last": 33,
+          "span_sha256": "a08836901fa74a1425f8564b4246a2bb788096394d2a50f3acd70006830fe05f"
+        },
+        {
+          "ref": "sign",
+          "first": 52,
+          "last": 55,
+          "span_sha256": "510ad99d3437e13b1ee5a50e0c416a82466395707ee409d3490b6dddb450c064"
+        },
+        {
+          "ref": "sign",
+          "first": 80,
+          "last": 88,
+          "span_sha256": "e202967d8cbc4cded0b36422dba625e8a8bf23e53b804b636fc05019be21f39e"
+        },
+        {
+          "ref": "reach",
+          "first": 5,
+          "last": 8,
+          "span_sha256": "8f2534112f0e40b65c057816193b87be7495db262f73f2234f3f3016f6a69716"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "path"
+        }
+      ],
+      "note": "The project account signed the commit. The archive does not identify the historical model for this turn.",
+      "basis": "unresolved"
+    },
+    {
+      "id": "draft",
+      "actor": "JT",
+      "role": "formulation",
+      "preamble": "stated",
+      "claim": "Distinguish algorithm from parameters, with a metaprogram revising the representation during or after fitting.",
+      "evidence": [
+        {
+          "ref": "claude",
+          "first": 83,
+          "last": 86,
+          "span_sha256": "3ffbc8a0fdccb8b72f8d7cf2446f8ccfbac87d60cabfa85f6ee4bf5c00c2b5c0"
+        },
+        {
+          "ref": "claude",
+          "first": 113,
+          "last": 116,
+          "span_sha256": "2af2dbd4ed64d879f72aa67f01019d0abd87946ef7b1c06d081f2a31971b6d89"
+        },
+        {
+          "ref": "claude",
+          "first": 149,
+          "last": 160,
+          "span_sha256": "f8cde3eb9050a8372d2196342603fe8e4fad9de380cc1c307ec9db3563544c9a"
+        },
+        {
+          "ref": "claude",
+          "first": 193,
+          "last": 193,
+          "span_sha256": "73149d9808f5798711084a4b32c8f0ecce87766b6f3dbd325c3a33e9462ae051"
+        }
+      ],
+      "links": [
+        {
+          "kind": "develops",
+          "to": "rewire"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "edits",
+      "actor": "JT",
+      "role": "formulation",
+      "preamble": "stated",
+      "claim": "Specify reversible pooling, splitting and extension of features as the mechanism of self-abstraction.",
+      "evidence": [
+        {
+          "ref": "b7fe9995",
+          "first": 1,
+          "last": 3,
+          "span_sha256": "0b6ee53ff0d47d0d6cf4ff77cc3c1b097427eee7baf6df0980334cca83f6552e"
+        },
+        {
+          "ref": "8e5597e2",
+          "first": 1,
+          "last": 5,
+          "span_sha256": "992c2b8542a305feb77556e63ac15fff8a797793263a70d3f415424f4b7aa640"
+        },
+        {
+          "ref": "claude",
+          "first": 6,
+          "last": 11,
+          "span_sha256": "520fc09697414c0faa636d483c091ee9a49c41ce10d535558501920e17e13ce2"
+        }
+      ],
+      "links": [
+        {
+          "kind": "develops",
+          "to": "draft"
+        }
+      ],
+      "note": "Concept and draft credit. Exact wording may include editorial assistance.",
+      "basis": "self_report"
+    },
+    {
+      "id": "prior",
+      "actor": "JT",
+      "role": "objective",
+      "preamble": "stated",
+      "claim": "Combine experimental priors with end-to-end measurement to improve prediction and sample efficiency.",
+      "evidence": [
+        {
+          "ref": "prior",
+          "first": 7,
+          "last": 7,
+          "span_sha256": "86a8e6a151236c5a71db5e409e56694e9a0e7480d3d6e2802a6cb0d5aec3fd02"
+        },
+        {
+          "ref": "b44fb82d",
+          "first": 5,
+          "last": 5,
+          "span_sha256": "b1f000da86d6ed0f3fb0a952f9261fa17023bdfe105880cfe6934f9bda774a06"
+        },
+        {
+          "ref": "8e5597e2",
+          "first": 5,
+          "last": 5,
+          "span_sha256": "7295fb55696f44032ebfdee115c4c3f3dc60d3aa343ccd60207f477c6587cbfa"
+        }
+      ],
+      "links": [],
+      "basis": "user_record"
+    },
+    {
+      "id": "asa_request",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Have a discriminator detect missing structure in an interpretable generator, revise it and suggest experiments.",
+      "evidence": [
+        {
+          "ref": "advice",
+          "first": 3,
+          "last": 5,
+          "span_sha256": "543d23969c9bd2e10cb940ee1f43a47206f64b298b002dbb7424b6a1dfbffd83"
+        },
+        {
+          "ref": "advice",
+          "first": 13,
+          "last": 18,
+          "span_sha256": "8f0e0e1db4134556f7615a6111bee8ac6645a7d125c3156b216e3040e5b714e7"
+        },
+        {
+          "ref": "advice",
+          "first": 30,
+          "last": 30,
+          "span_sha256": "f812df89214855c17247090397315cc929ed7d83ac112e2ba8833e5e78e7ac8b"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "prior"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "asa_loop",
+      "actor": "unknown",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement a synthetic adversarial loop with an omitted mechanism and active experimental design.",
+      "evidence": [
+        {
+          "ref": "loop",
+          "first": 1,
+          "last": 11,
+          "span_sha256": "a11e6e5be263b7c8e06091ba8f02fa3c32eaa128e2305c0f3fb5cf30cc78679d"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "asa_request"
+        }
+      ],
+      "note": "The account name alone does not identify the implementing model.",
+      "basis": "unresolved"
+    },
+    {
+      "id": "capacity_request",
+      "actor": "JT",
+      "role": "experiment_request",
+      "preamble": "additional",
+      "claim": "Ask whether model size, restricted views or several adversaries limit the detection of missed mechanisms.",
+      "evidence": [
+        {
+          "ref": "capacity",
+          "first": 3,
+          "last": 7,
+          "span_sha256": "b17f3855428548c6b56838b1d861c64471a8ffd40fbe1356a10cdbb328abb923"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "asa_request"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "view_test",
+      "actor": "Codex",
+      "role": "measurement",
+      "preamble": "result",
+      "claim": "Test a selector of specialised views. A single generalist won on cross-boundary interactions at fixed total hidden width.",
+      "evidence": [
+        {
+          "ref": "capacity",
+          "first": 3,
+          "last": 3,
+          "span_sha256": "163f078ce32945847222c91836827572cbc5575733539939a084bd18ee3e66aa"
+        },
+        {
+          "ref": "capacity",
+          "first": 15,
+          "last": 15,
+          "span_sha256": "d8aee986881df9173b38d33d753ce987828dfacdca57a1d756944ca0d8f20e6e"
+        },
+        {
+          "ref": "9c084fa6",
+          "first": 1,
+          "last": 5,
+          "span_sha256": "56dbeca21ac0b460e19b2041584f6396c917b4d3047d96c0526d609a17e4f2cb"
+        }
+      ],
+      "links": [
+        {
+          "kind": "measures",
+          "to": "capacity_request"
+        }
+      ],
+      "basis": "linked_session"
+    },
+    {
+      "id": "scope_edit",
+      "actor": "Codex",
+      "role": "editorial_session",
+      "preamble": "stated",
+      "claim": "The Codex-linked edit replaced the opening claim with the current sentence about data quality, capacity and search.",
+      "evidence": [
+        {
+          "ref": "capacity",
+          "first": 3,
+          "last": 7,
+          "span_sha256": "b17f3855428548c6b56838b1d861c64471a8ffd40fbe1356a10cdbb328abb923"
+        },
+        {
+          "ref": "capacity",
+          "first": 17,
+          "last": 17,
+          "span_sha256": "7da14575a0474cafff234106892f26092ca2971084943ef0b7e05785e54e4200"
+        },
+        {
+          "ref": "69700662",
+          "first": 1,
+          "last": 3,
+          "span_sha256": "4a24357b561b4ef0b306f72d036547e8fdd5be98b25d27e273f53ce2828673b8"
+        },
+        {
+          "ref": "8e5597e2",
+          "first": 1,
+          "last": 5,
+          "span_sha256": "992c2b8542a305feb77556e63ac15fff8a797793263a70d3f415424f4b7aa640"
+        },
+        {
+          "ref": "b44fb82d",
+          "first": 3,
+          "last": 3,
+          "span_sha256": "16a20f4aba62b515c2939612a196ed06422c1130f0c453e4ac88bfaad78ecc9e"
+        }
+      ],
+      "links": [
+        {
+          "kind": "revises",
+          "to": "edits"
+        },
+        {
+          "kind": "responds",
+          "to": "capacity_request"
+        }
+      ],
+      "note": "Session attribution for an edit authorised by the user. It cannot resolve who wrote each word.",
+      "basis": "linked_session"
+    },
+    {
+      "id": "inference_request",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Allow abstraction to change during inference when a counterexample exposes a bad generalisation.",
+      "evidence": [
+        {
+          "ref": "itsa",
+          "first": 9,
+          "last": 19,
+          "span_sha256": "17243609a2152045227062ecbeed8671722bc35980e2d2042b69318067be469c"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "edits"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "inference_engine",
+      "actor": "Gemini",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Introduce inference-time collision handling, reversible refinement and consolidation.",
+      "evidence": [
+        {
+          "ref": "itsa",
+          "first": 3,
+          "last": 7,
+          "span_sha256": "dd6b86c83f3d8c1b3d3a0dbb478c8db6c0dfcd54d674df2cc27bd4beea1239df"
+        },
+        {
+          "ref": "ad3eaba",
+          "first": 1,
+          "last": 5,
+          "span_sha256": "ba13a2ed672a788c0b57a049620998c02e80678385de2e02c9b1471a7202ccb6"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "inference_request"
+        }
+      ],
+      "basis": "linked_session"
+    },
+    {
+      "id": "session_request",
+      "actor": "JT",
+      "role": "commission",
+      "preamble": "additional",
+      "claim": "Request persistent rounds, checkpointing, rollback and human or algorithmic advisers.",
+      "evidence": [
+        {
+          "ref": "session",
+          "first": 122,
+          "last": 139,
+          "span_sha256": "c40f201e29f4736c48f246384edcc189c7daa95a34f6939f9529c422186ea6fb"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "asa_request"
+        }
+      ],
+      "note": "This is a user-supplied mission. Who drafted the mission text is unresolved.",
+      "basis": "user_record"
+    },
+    {
+      "id": "session_engine",
+      "actor": "Gemini",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement persistent SANSession and the adviser protocol.",
+      "evidence": [
+        {
+          "ref": "session",
+          "first": 163,
+          "last": 164,
+          "span_sha256": "50968041e1ee722dd9aaf09f8742eff4ce1ebfa22a8e570959691d4de1e5cb5e"
+        },
+        {
+          "ref": "301c820",
+          "first": 157,
+          "last": 167,
+          "span_sha256": "c0e1f51038ac08f2db1d160517c4cca25b5f89b07dfe0a727bb0580a022b726d"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "session_request"
+        }
+      ],
+      "basis": "linked_session"
+    },
+    {
+      "id": "hierarchy",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Ask for a hierarchy and explicitly place H-ASA outside the inner abstraction loop.",
+      "evidence": [
+        {
+          "ref": "session",
+          "first": 290,
+          "last": 291,
+          "span_sha256": "5bbccdac7b56dcc22017815fb1db3d28716bb3626113712d0cea6070b9f219e0"
+        },
+        {
+          "ref": "session",
+          "first": 296,
+          "last": 297,
+          "span_sha256": "d107a85194f44b5fda9a59573a2704df594fac5c9bb50d84b4820db8292e0efc"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "asa_request"
+        }
+      ],
+      "note": "The log and the outer-loop commit have inconsistent minute ordering. No priority conclusion follows.",
+      "basis": "user_record"
+    },
+    {
+      "id": "orchestrator",
+      "actor": "Gemini",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement an external H-ASA controller coordinating gates, a strategic audit, specialists and consolidation.",
+      "evidence": [
+        {
+          "ref": "session",
+          "first": 299,
+          "last": 301,
+          "span_sha256": "9478f9406b5ad4ad7e432f93d5590b358d675d85f84f1146bd3b984e8945e43c"
+        },
+        {
+          "ref": "8bc3e719",
+          "first": 579,
+          "last": 585,
+          "span_sha256": "f31e42ffce7494d6d97808df3070fa682ab2a2b088a71d3f6fccf023e6d553f5"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "hierarchy"
+        },
+        {
+          "kind": "builds_on",
+          "to": "session_engine"
+        }
+      ],
+      "basis": "linked_session"
+    },
+    {
+      "id": "review",
+      "actor": "Astra",
+      "role": "review",
+      "preamble": "record",
+      "claim": "The H-ASA mission refers to Astra advice and an independent design review.",
+      "evidence": [
+        {
+          "ref": "session",
+          "first": 303,
+          "last": 309,
+          "span_sha256": "ea85877ca79f33ae00a9ff87590b3288c600a00510979650139fda69a688cfe1"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "hierarchy"
+        }
+      ],
+      "note": "Indirect reference only. The attachment and any specific authorship of its ideas remain unresolved.",
+      "basis": "review_mention"
+    },
+    {
+      "id": "director_theory",
+      "actor": "Gemini",
+      "role": "formalisation",
+      "preamble": "additional",
+      "claim": "Formalise when direction beats a fixed action. The ideal benefit must exceed policy regret plus direction cost.",
+      "evidence": [
+        {
+          "ref": "session",
+          "first": 311,
+          "last": 312,
+          "span_sha256": "766f2cc8c7e19dbc198c9fc79d82547aaba1983d0a0285036633aa37dbcb60c1"
+        },
+        {
+          "ref": "2b2a9607",
+          "first": 217,
+          "last": 227,
+          "span_sha256": "94055ea3fd1c7f65b171bbb28ce9ecbd940885e60475ef797504c3e0e99791f1"
+        }
+      ],
+      "links": [
+        {
+          "kind": "develops",
+          "to": "hierarchy"
+        },
+        {
+          "kind": "cites",
+          "to": "review"
+        }
+      ],
+      "note": "Inspected Lean statement for a finite integer-valued decision model. Proof checking was outside this audit.",
+      "basis": "linked_session"
+    },
+    {
+      "id": "director",
+      "actor": "Gemini",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement a recursive director and critic that learn and then freeze action selection.",
+      "evidence": [
+        {
+          "ref": "session",
+          "first": 311,
+          "last": 314,
+          "span_sha256": "91451f3a8d7938d17abb9b8c0a48f1bf41d4766af580147eeb8bb65bcbcff92c"
+        },
+        {
+          "ref": "77664c8c",
+          "first": 383,
+          "last": 392,
+          "span_sha256": "909786b5462a5bd6ee4aa197388dba11456f7e47f0b25f1b56920f9cbaabfd9b"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "orchestrator"
+        },
+        {
+          "kind": "related",
+          "to": "director_theory"
+        }
+      ],
+      "basis": "linked_session"
+    },
+    {
+      "id": "peeler_review",
+      "actor": "Astra",
+      "role": "review",
+      "preamble": "record",
+      "claim": "The peeler implementation credits an Astra audit for a redesign.",
+      "evidence": [
+        {
+          "ref": "96d58090",
+          "first": 1178,
+          "last": 1190,
+          "span_sha256": "49f2cee360201c233dd06dea21ac9c87369c8eb5aaa4542aaa5162e7d0c84602"
+        }
+      ],
+      "links": [],
+      "note": "Indirect credit, with no independent record here of the reviewer identity or individual suggestions.",
+      "basis": "review_mention"
+    },
+    {
+      "id": "peeler",
+      "actor": "Antigravity",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Add reversible cumulative peeling and dormant recovery with separate discovery and verification.",
+      "evidence": [
+        {
+          "ref": "96d58090",
+          "first": 1178,
+          "last": 1194,
+          "span_sha256": "f4f7a7b9ad1d30a17fcf80ddcf7d18a09c58b73cd424606ce37c97ca1691aaad"
+        }
+      ],
+      "links": [
+        {
+          "kind": "cites",
+          "to": "peeler_review"
+        }
+      ],
+      "note": "Git author label for this implementation only. The underlying model is unresolved.",
+      "basis": "git_label"
+    },
+    {
+      "id": "sc_origin",
+      "actor": "unknown",
+      "role": "origin",
+      "preamble": "record",
+      "claim": "Who first proposed the general SemanticComposer interface is unresolved in this sample.",
+      "evidence": [
+        {
+          "ref": "88eb3591",
+          "first": 1,
+          "last": 7,
+          "span_sha256": "a3e86ba71ec3fbf7b4f15f533f707c10031d5eb4a7a1a85dde46c519ee453a4a"
+        },
+        {
+          "ref": "dual",
+          "first": 9,
+          "last": 14,
+          "span_sha256": "de3c6e6ebfcc9b0aa626818a570de8a6777f67f9fabf7e5d62125b0db1468d26"
+        }
+      ],
+      "links": [],
+      "note": "The implementation and a subsequent comparison request do not establish origin.",
+      "basis": "unresolved"
+    },
+    {
+      "id": "sc",
+      "actor": "Antigravity",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement SemanticComposer for combining structural concepts, invariants and context gates.",
+      "evidence": [
+        {
+          "ref": "88eb3591",
+          "first": 1,
+          "last": 7,
+          "span_sha256": "a3e86ba71ec3fbf7b4f15f533f707c10031d5eb4a7a1a85dde46c519ee453a4a"
+        },
+        {
+          "ref": "88eb3591",
+          "first": 17,
+          "last": 22,
+          "span_sha256": "3015b05428340b3621e2c35aa510907c9560b69de2491ec814cacbaae2e1e06d"
+        },
+        {
+          "ref": "88eb3591",
+          "first": 368,
+          "last": 378,
+          "span_sha256": "df18861133c03c2424a9193cc0cf34a7996ed86195ec46048558aa83a77b8b61"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "sc_origin"
+        }
+      ],
+      "note": "Git author label only. No inference about the underlying model.",
+      "basis": "git_label"
+    },
+    {
+      "id": "sc_numeric",
+      "actor": "Antigravity",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Separate semantic planning from a lazy call to H-ASA for numerical residual injection.",
+      "evidence": [
+        {
+          "ref": "9eebf544",
+          "first": 801,
+          "last": 829,
+          "span_sha256": "407f4b39744b1e24f9acaf81b55eb7652c69763337d9b442eddbb374c7a7956f"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "sc"
+        }
+      ],
+      "note": "The branch records Antigravity Agent. This does not establish novelty or statistical guarantees.",
+      "basis": "git_label"
+    },
+    {
+      "id": "duality_request",
+      "actor": "JT",
+      "role": "question",
+      "preamble": "additional",
+      "claim": "Ask when composition and decomposition are dual and whether a round trip can debug them.",
+      "evidence": [
+        {
+          "ref": "dual",
+          "first": 7,
+          "last": 15,
+          "span_sha256": "61ee667f6775fef197b3460319fec72af571a6ff819222dc6bf8d9d09eb67df1"
+        }
+      ],
+      "links": [
+        {
+          "kind": "compares",
+          "to": "sc"
+        },
+        {
+          "kind": "compares",
+          "to": "peeler"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "duality",
+      "actor": "Codex",
+      "role": "formalisation",
+      "preamble": "additional",
+      "claim": "Analyse shared representations, conflicting equations and the trace needed to reverse a transformation.",
+      "evidence": [
+        {
+          "ref": "dual",
+          "first": 3,
+          "last": 5,
+          "span_sha256": "4bd52c401ec3a14246f7a68285298decd913d8b9cfba01a6061b8f04d57cef99"
+        },
+        {
+          "ref": "dual",
+          "first": 17,
+          "last": 26,
+          "span_sha256": "fd859d571f0424cba6a9e1203749ccd4d4cf5fcfbbf526ba2ac6fad00f025c91"
+        },
+        {
+          "ref": "d0355d7a",
+          "first": 1,
+          "last": 12,
+          "span_sha256": "b86cdd42da58ccafb5fc2f303bc9e62c7a6346b5e362aecbac3e7c96f9321978"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "duality_request"
+        }
+      ],
+      "basis": "linked_session"
+    },
+    {
+      "id": "hierarchical_graph",
+      "actor": "JT",
+      "role": "experiment_request",
+      "preamble": "additional",
+      "claim": "Ask for hierarchical graph conversion, subgraph analysis and round-trip debugging.",
+      "evidence": [
+        {
+          "ref": "convert",
+          "first": 12,
+          "last": 24,
+          "span_sha256": "fe197b1e89640c295f956d2e13f7aed8b43303191ce5b338f5cd77de328e09ef"
+        }
+      ],
+      "links": [],
+      "basis": "user_record"
+    },
+    {
+      "id": "extract",
+      "actor": "Codex",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement a subgraph extractor with selectable output node and optional port boundary.",
+      "evidence": [
+        {
+          "ref": "convert",
+          "first": 3,
+          "last": 10,
+          "span_sha256": "03fc8b4986c67e9032090d4824893acda4fe41e422eb5b34a1c2a6668cb3b54f"
+        },
+        {
+          "ref": "f63315d5",
+          "first": 70,
+          "last": 79,
+          "span_sha256": "5fd6db750d3754e5b4106447a13ea954319c9c7ea965824c4f40c6bea78e9011"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "hierarchical_graph"
+        }
+      ],
+      "basis": "linked_session"
+    },
+    {
+      "id": "ur_request",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Ask for urHASA to abstract its own representations and translate between different axiomatic descriptions.",
+      "evidence": [
+        {
+          "ref": "ur",
+          "first": 9,
+          "last": 13,
+          "span_sha256": "eb54472a38a9f1265e312e593b6233f761a6a9a90ffdeef42ce4cdb48c921ad0"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "hierarchical_graph"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "writer",
+      "actor": "Codex",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement separate forward and backward writer searches with revisable rules.",
+      "evidence": [
+        {
+          "ref": "ur",
+          "first": 3,
+          "last": 6,
+          "span_sha256": "ebc13835103e2a946a0fe88f41df16bdd9f66114143564579dfbfb3fe4f444af"
+        },
+        {
+          "ref": "ur",
+          "first": 15,
+          "last": 23,
+          "span_sha256": "9f01659452d659a6345cd3cd8ad3f7b72065466d60bb6c1c78fe0ab280d07a22"
+        },
+        {
+          "ref": "ec922015",
+          "first": 224,
+          "last": 236,
+          "span_sha256": "1e524e6266e3d83920b19179eb35a2621729923e55dba7e537b6f190537c0269"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "ur_request"
+        },
+        {
+          "kind": "related",
+          "to": "extract"
+        }
+      ],
+      "note": "The finite examples and formal signatures are restricted. Arbitrary theories are out of scope.",
+      "basis": "linked_session"
+    },
+    {
+      "id": "common_request",
+      "actor": "JT",
+      "role": "experiment_request",
+      "preamble": "additional",
+      "claim": "Request discovery of a maximal common language from data and unseen nested tests.",
+      "evidence": [
+        {
+          "ref": "common",
+          "first": 10,
+          "last": 14,
+          "span_sha256": "b5a40f721b2df2b0152cf7f3da382dcc6a3a8520ec5c46559dcf8cdfa8f09017"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "ur_request"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "common_language",
+      "actor": "Codex",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement discovery over complete finite operation tables with optional anchors.",
+      "evidence": [
+        {
+          "ref": "common",
+          "first": 3,
+          "last": 7,
+          "span_sha256": "22a9b72f7c8a00c3f957ce6b3090b7b5a8179cd3c4fc80eca051921f547c85c6"
+        },
+        {
+          "ref": "common",
+          "first": 16,
+          "last": 20,
+          "span_sha256": "cf0ac1978e763282e60271240f3c15571c82db939dd7122d4bcd6ccc006c1e80"
+        },
+        {
+          "ref": "1aca9fa8",
+          "first": 329,
+          "last": 345,
+          "span_sha256": "64c65c6a372ace172496aeb51bbc1c95fc83e6ccb814280ec5e7b96f1caaa467"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "common_request"
+        },
+        {
+          "kind": "extends",
+          "to": "writer"
+        }
+      ],
+      "basis": "linked_session"
+    },
+    {
+      "id": "translation_request",
+      "actor": "JT",
+      "role": "experiment_request",
+      "preamble": "additional",
+      "claim": "Request a learned SC and H-ASA translation tested on unseen expressions with independent semantic checks.",
+      "evidence": [
+        {
+          "ref": "translate",
+          "first": 5,
+          "last": 9,
+          "span_sha256": "ca3f8f4a2a8c834ad552b36dd6f16e89e228f1c515ee280d2443299189205265"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "duality_request"
+        },
+        {
+          "kind": "related",
+          "to": "ur_request"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "translation",
+      "actor": "Codex",
+      "role": "measurement",
+      "preamble": "result",
+      "claim": "Report translation of 576 nested numerical expressions within 0.001, with a separate conflict-width limitation.",
+      "evidence": [
+        {
+          "ref": "translate",
+          "first": 3,
+          "last": 13,
+          "span_sha256": "e84d219c389f2663da60c92a8802abd33a52e78b31f8d13e8debcd465d59548e"
+        },
+        {
+          "ref": "fa3b0032",
+          "first": 1,
+          "last": 11,
+          "span_sha256": "9c8afaec429c61a40c34b4c4f6ed6308ce99140d434a78c4d85f725a2d5c1de7"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "translation_request"
+        },
+        {
+          "kind": "uses",
+          "to": "writer"
+        },
+        {
+          "kind": "uses",
+          "to": "sc"
+        },
+        {
+          "kind": "related",
+          "to": "duality"
+        }
+      ],
+      "note": "The observed operators form a restricted interface. This gives no full equivalence result.",
+      "basis": "linked_session"
+    },
+    {
+      "id": "grounding_request",
+      "actor": "JT",
+      "role": "experiment_request",
+      "preamble": "additional",
+      "claim": "Ask for an intervention to distinguish injection from peeling without action labels.",
+      "evidence": [
+        {
+          "ref": "ground",
+          "first": 5,
+          "last": 7,
+          "span_sha256": "d75ebea1121fb1f62328e5f38783d3700e87070aff822321cb0f6b919e203df7"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "translation_request"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "grounding",
+      "actor": "Codex",
+      "role": "measurement",
+      "preamble": "result",
+      "claim": "Show how external effects and a trusted membership sensor orient two anonymous actions. Without an orientation the distinction can remain ambiguous.",
+      "evidence": [
+        {
+          "ref": "ground",
+          "first": 3,
+          "last": 13,
+          "span_sha256": "0269e97e81d97281ba74ae1c125cecbd5d411a435ab491b2374e44e2aaf984e1"
+        },
+        {
+          "ref": "test",
+          "first": 1,
+          "last": 8,
+          "span_sha256": "ed7dbec6a180e8631db1abf582f74dc6c1fc6abe53b69d2fb84082e4411cc20c"
+        },
+        {
+          "ref": "effect",
+          "first": 1,
+          "last": 26,
+          "span_sha256": "1bdc20812ea33203f7f9dce0a559fb6ac1a845dca985acd743095c6235328d77"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "grounding_request"
+        },
+        {
+          "kind": "extends",
+          "to": "translation"
+        }
+      ],
+      "basis": "linked_session"
+    },
+    {
+      "id": "forms_request",
+      "actor": "JT",
+      "role": "experiment_request",
+      "preamble": "additional",
+      "claim": "Redirect attention to compressing constructed forms, including reciprocal teaching between representations.",
+      "evidence": [
+        {
+          "ref": "poly",
+          "first": 20,
+          "last": 28,
+          "span_sha256": "0776700e8a1fe3bdda8dab9119a33ca3a5daa4305cebeeb1391b77357e3c1cdb"
+        },
+        {
+          "ref": "poly",
+          "first": 38,
+          "last": 40,
+          "span_sha256": "c2d288deaf0699ec7d5a1991f784f7a16070d6e76b0ede80021caa0c587bb8dc"
+        }
+      ],
+      "links": [
+        {
+          "kind": "revisits",
+          "to": "edits"
+        },
+        {
+          "kind": "related",
+          "to": "mdl"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "forms",
+      "actor": "Codex",
+      "role": "experiment_design",
+      "preamble": "additional",
+      "claim": "Build a reversible dictionary for polynomial forms using powers and falling factorials with charged definitions.",
+      "evidence": [
+        {
+          "ref": "poly",
+          "first": 3,
+          "last": 15,
+          "span_sha256": "03be8a7bbd5d38fa74900499e9b415cea78973588e7b32ac0d01acd7cd1b832a"
+        },
+        {
+          "ref": "mixed",
+          "first": 3,
+          "last": 15,
+          "span_sha256": "f5cc9d833ae32853889c8b79c23cf3219f6378201d01a1e1180ab82fe1102854"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "forms_request"
+        }
+      ],
+      "note": "Uses the original SAN idea independently of H-ASA.",
+      "basis": "linked_session"
+    },
+    {
+      "id": "prices",
+      "actor": "Codex",
+      "role": "measurement",
+      "preamble": "result",
+      "claim": "Report different description lengths for the same exact cross-source polynomials with mixed storage or translation to powers.",
+      "evidence": [
+        {
+          "ref": "mixed",
+          "first": 15,
+          "last": 30,
+          "span_sha256": "38a70a015d2728157109489e4f080a5e8ccb3f0029aed381e569457d4bdb12b5"
+        },
+        {
+          "ref": "prices",
+          "first": 1,
+          "last": 1,
+          "span_sha256": "41697ed9923b5ad0ad26d1589083f8026643c90ac551ac57b5fdaf25ab85b7e5"
+        },
+        {
+          "ref": "poly",
+          "first": 3,
+          "last": 15,
+          "span_sha256": "03be8a7bbd5d38fa74900499e9b415cea78973588e7b32ac0d01acd7cd1b832a"
+        }
+      ],
+      "links": [
+        {
+          "kind": "measures",
+          "to": "forms"
+        }
+      ],
+      "note": "Six banks. The two decoders are shared, and storage prices can change the preferred choice.",
+      "basis": "linked_session"
+    },
+    {
+      "id": "guide",
+      "actor": "Codex",
+      "role": "editorial_session",
+      "preamble": "record",
+      "claim": "Summarise reversible languages, decomposition and composition in the main guide.",
+      "evidence": [
+        {
+          "ref": "poly",
+          "first": 3,
+          "last": 16,
+          "span_sha256": "b3d27a0a55f0cbafadaa4e717c19bcd04e339f4053ab40cef6b9d3ade78f1cf5"
+        },
+        {
+          "ref": "8e5597e2",
+          "first": 11,
+          "last": 23,
+          "span_sha256": "4cd0117cb77bff9cece6317f88e8b8502ae11099df9f3499380e10065572e6ba"
+        }
+      ],
+      "links": [
+        {
+          "kind": "summarises",
+          "to": "prices"
+        },
+        {
+          "kind": "summarises",
+          "to": "sc"
+        },
+        {
+          "kind": "summarises",
+          "to": "peeler"
+        }
+      ],
+      "note": "The user requested a README update. This is separate from the opening paragraphs.",
+      "basis": "linked_session"
+    }
+  ],
+  "sources": {
+    "69700662": {
+      "commit": "697006625ca722e1465a89085ce8312a17ce11bb",
+      "path": "README.md",
+      "git_author": "jutaipal",
+      "git_author_date": "2026-12-29T11:41:03Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/697006625ca722e1465a89085ce8312a17ce11bb/README.md"
+    },
+    "ad3eaba": {
+      "commit": "ad3eabaaa1f4ab04eb6d629feb0ca460f81aa60b",
+      "path": "inference_self_abstraction/README.md",
+      "git_author": "Antigravity Agent",
+      "git_author_date": "2026-12-29T14:43:11Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/ad3eabaaa1f4ab04eb6d629feb0ca460f81aa60b/inference_self_abstraction/README.md"
+    },
+    "301c820": {
+      "commit": "301c82023eadbc5d98ddda80e40d1222c4775dc3",
+      "path": "san/session/engine.py",
+      "git_author": "Antigravity Agent",
+      "git_author_date": "2026-12-30T10:31:52Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/301c82023eadbc5d98ddda80e40d1222c4775dc3/san/session/engine.py"
+    },
+    "88eb3591": {
+      "commit": "88eb3591187b9920ad12e8499760fed054bec1a1",
+      "path": "san/visionary/semantic_composer.py",
+      "git_author": "Antigravity Agent",
+      "git_author_date": "2027-01-01T10:46:14Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/88eb3591187b9920ad12e8499760fed054bec1a1/san/visionary/semantic_composer.py"
+    },
+    "9eebf544": {
+      "commit": "9eebf544cbc873fd13200f9c3fd4eca5a1369923",
+      "path": "san/visionary/semantic_composer.py",
+      "git_author": "Antigravity Agent",
+      "git_author_date": "2027-01-01T11:03:06Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/9eebf544cbc873fd13200f9c3fd4eca5a1369923/san/visionary/semantic_composer.py"
+    },
+    "96d58090": {
+      "commit": "96d58090fab81d7cca4c952fb49ab8a0fc814814",
+      "path": "san/hasa/topology.py",
+      "git_author": "Antigravity Agent",
+      "git_author_date": "2026-12-31T22:32:55Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/96d58090fab81d7cca4c952fb49ab8a0fc814814/san/hasa/topology.py"
+    },
+    "8bc3e719": {
+      "commit": "8bc3e7199d4b29a1568319db75168bfc95168050",
+      "path": "san/hasa/orchestrator.py",
+      "git_author": "Antigravity Agent",
+      "git_author_date": "2026-12-30T13:27:49Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/8bc3e7199d4b29a1568319db75168bfc95168050/san/hasa/orchestrator.py"
+    },
+    "2b2a9607": {
+      "commit": "2b2a960772212b3fcf47c0d316778b039e432c31",
+      "path": "adversarial_self_abstractor/proofs/HASADirectingTheory.lean",
+      "git_author": "Antigravity Agent",
+      "git_author_date": "2026-12-30T13:38:54Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/2b2a960772212b3fcf47c0d316778b039e432c31/adversarial_self_abstractor/proofs/HASADirectingTheory.lean"
+    },
+    "77664c8c": {
+      "commit": "77664c8c0cf2bbe2b1a54de72b47531f7d93979a",
+      "path": "san/hasa/director.py",
+      "git_author": "Antigravity Agent",
+      "git_author_date": "2026-12-30T13:42:32Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/77664c8c0cf2bbe2b1a54de72b47531f7d93979a/san/hasa/director.py"
+    },
+    "ec922015": {
+      "commit": "ec9220157a2bbf34304a014523563271c873d5f4",
+      "path": "san/hasa/urhasa/writer.py",
+      "git_author": "jutaipal",
+      "git_author_date": "2027-01-01T14:11:23Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/ec9220157a2bbf34304a014523563271c873d5f4/san/hasa/urhasa/writer.py"
+    },
+    "f63315d5": {
+      "commit": "f63315d5a6496dc214df009da3e949ee24b1790b",
+      "path": "san/hasa/polynomial_hierarchy.py",
+      "git_author": "jutaipal",
+      "git_author_date": "2027-01-01T13:59:52Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/f63315d5a6496dc214df009da3e949ee24b1790b/san/hasa/polynomial_hierarchy.py"
+    },
+    "fa3b0032": {
+      "commit": "fa3b00324c97356b8d818b32acabd25fbdda19b4",
+      "path": "benchmarks/urhasa/sc_hasa/README.md",
+      "git_author": "jutaipal",
+      "git_author_date": "2027-01-01T14:46:47Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/fa3b00324c97356b8d818b32acabd25fbdda19b4/benchmarks/urhasa/sc_hasa/README.md"
+    },
+    "9c084fa6": {
+      "commit": "9c084fa6c7f1d0a5196913fd5146d97a84cebb47",
+      "path": "adversarial_self_abstractor/particular/critics/README.md",
+      "git_author": "jutaipal",
+      "git_author_date": "2026-12-29T11:39:44Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/9c084fa6c7f1d0a5196913fd5146d97a84cebb47/adversarial_self_abstractor/particular/critics/README.md"
+    },
+    "d0355d7a": {
+      "commit": "d0355d7aedb541fbca074eb36db215348cfcdd48",
+      "path": "experiments/sc_hasa_duality/README.md",
+      "git_author": "jutaipal",
+      "git_author_date": "2027-01-01T14:17:36Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/d0355d7aedb541fbca074eb36db215348cfcdd48/experiments/sc_hasa_duality/README.md"
+    },
+    "1aca9fa8": {
+      "commit": "1aca9fa8e7b0c88706fb0748918fdf2047ee706e",
+      "path": "san/hasa/urhasa/discovery.py",
+      "git_author": "jutaipal",
+      "git_author_date": "2027-01-01T15:00:29Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1aca9fa8e7b0c88706fb0748918fdf2047ee706e/san/hasa/urhasa/discovery.py"
+    },
+    "8e5597e2": {
+      "commit": "8e5597e285354b650dc65cc89f862e914744dbbc",
+      "path": "README.md",
+      "git_author": "jutaipal",
+      "git_author_date": "2027-01-01T13:42:59Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/8e5597e285354b650dc65cc89f862e914744dbbc/README.md"
+    },
+    "b7fe9995": {
+      "commit": "b7fe99951cd1f489afa24752268eb855f7bf2095",
+      "path": "README.md",
+      "git_author": "jutaipal",
+      "git_author_date": "2026-12-18T09:44:42Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/b7fe99951cd1f489afa24752268eb855f7bf2095/README.md"
+    },
+    "ddc98fdc": {
+      "commit": "ddc98fdc733790b8588b02cfaee637d822666ad8",
+      "path": "README.md",
+      "git_author": "jutaipal",
+      "git_author_date": "2026-12-12T17:11:28Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/ddc98fdc733790b8588b02cfaee637d822666ad8/README.md"
+    },
+    "b44fb82d": {
+      "commit": "b44fb82db78fc4a40e8ae3698cc7c088707bf070",
+      "path": "README.md",
+      "git_author": "jutaipal",
+      "git_author_date": "2026-12-20T09:46:35Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/b44fb82db78fc4a40e8ae3698cc7c088707bf070/README.md"
+    },
+    "early": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2026-12-02-neural-network-rewiring/README.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-02-neural-network-rewiring/README.md"
+    },
+    "recovery": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2026-12-12-repository-recovery/README.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-12-repository-recovery/README.md"
+    },
+    "claude": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2026-12-17-cnn-scaling-trap-leakage/README.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-17-cnn-scaling-trap-leakage/README.md"
+    },
+    "mr": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2026-12-17-mechanism-resolved-recursive-accessibility/README.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-17-mechanism-resolved-recursive-accessibility/README.md"
+    },
+    "prior": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2026-12-20-matrix-feature-revision/README.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-20-matrix-feature-revision/README.md"
+    },
+    "session": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2026-12-30-san-unified-architecture.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-30-san-unified-architecture.md"
+    },
+    "itsa": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2026-12-29-inference-time-self-abstraction.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-29-inference-time-self-abstraction.md"
+    },
+    "ur": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2027-01-01-urhasa.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-urhasa.md"
+    },
+    "dual": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2027-01-01-sc-hasa-duality.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-sc-hasa-duality.md"
+    },
+    "translate": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2027-01-01-urhasa-sc-hasa-translation.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-urhasa-sc-hasa-translation.md"
+    },
+    "ground": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2027-01-01-urhasa-active-grounding.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-urhasa-active-grounding.md"
+    },
+    "poly": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2027-01-01-san-math-self-abstraction.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-san-math-self-abstraction.md"
+    },
+    "convert": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2027-01-01-hierarchical-conversion-roundtrips.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-hierarchical-conversion-roundtrips.md"
+    },
+    "common": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2027-01-01-urhasa-common-discovery.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-urhasa-common-discovery.md"
+    },
+    "scope": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/README.md",
+      "purpose": "Partial archive warning, lines 3–5. This early index does not enumerate later additions.",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/README.md"
+    },
+    "capacity": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "2026-12-29-adversary-capacity.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/2026-12-29-adversary-capacity.md"
+    },
+    "loop": {
+      "commit": "7fdb581b224987765bfa9db109ca3d4eada1715b",
+      "path": "adversarial_self_abstractor/run_synthetic_loop.py",
+      "git_author": "jutaipal",
+      "git_author_date": "2026-12-28T01:03:20Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/7fdb581b224987765bfa9db109ca3d4eada1715b/adversarial_self_abstractor/run_synthetic_loop.py"
+    },
+    "advice": {
+      "commit": "932ca5c9dcc56ac11576d7d3baed3f0a4a765658",
+      "path": "adversarial_self_abstractor/PROMPTS.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/932ca5c9dcc56ac11576d7d3baed3f0a4a765658/adversarial_self_abstractor/PROMPTS.md"
+    },
+    "dream": {
+      "commit": "95b78376d1a593f21bc21996bef713ddce038325",
+      "path": "archive/dream_rewire.py",
+      "git_author": "jutaipal",
+      "git_author_date": "2026-12-12T17:18:38Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/95b78376d1a593f21bc21996bef713ddce038325/archive/dream_rewire.py"
+    },
+    "rewrite": {
+      "commit": "95b78376d1a593f21bc21996bef713ddce038325",
+      "path": "archive/algebraic_graph_rewrite.py",
+      "git_author": "jutaipal",
+      "git_author_date": "2026-12-12T17:18:38Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/95b78376d1a593f21bc21996bef713ddce038325/archive/algebraic_graph_rewrite.py"
+    },
+    "trap": {
+      "commit": "5a2f4674a207574a64667d1e18fc8260f6f92c29",
+      "path": "benchmarks/mechanism_resolved/trap/README.md",
+      "git_author": "Claude",
+      "git_author_date": "2026-12-18T08:51:53Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/5a2f4674a207574a64667d1e18fc8260f6f92c29/benchmarks/mechanism_resolved/trap/README.md"
+    },
+    "raw": {
+      "commit": "5a2f4674a207574a64667d1e18fc8260f6f92c29",
+      "path": "benchmarks/mechanism_resolved/trap/models_71001_48000.tsv",
+      "git_author": "Claude",
+      "git_author_date": "2026-12-18T08:51:53Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/5a2f4674a207574a64667d1e18fc8260f6f92c29/benchmarks/mechanism_resolved/trap/models_71001_48000.tsv"
+    },
+    "mixed": {
+      "commit": "4429b8724f689154978db58dd0d2785d82a85412",
+      "path": "benchmarks/math_self_abstraction/README.md",
+      "git_author": "jutaipal",
+      "git_author_date": "2027-01-01T13:42:29Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/4429b8724f689154978db58dd0d2785d82a85412/benchmarks/math_self_abstraction/README.md"
+    },
+    "prices": {
+      "commit": "4429b8724f689154978db58dd0d2785d82a85412",
+      "path": "benchmarks/math_self_abstraction/results/compositions.json",
+      "git_author": "jutaipal",
+      "git_author_date": "2027-01-01T13:42:29Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/4429b8724f689154978db58dd0d2785d82a85412/benchmarks/math_self_abstraction/results/compositions.json"
+    },
+    "test": {
+      "commit": "932ca5c9dcc56ac11576d7d3baed3f0a4a765658",
+      "path": "benchmarks/urhasa/sc_hasa/grounding/README.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/932ca5c9dcc56ac11576d7d3baed3f0a4a765658/benchmarks/urhasa/sc_hasa/grounding/README.md"
+    },
+    "effect": {
+      "commit": "932ca5c9dcc56ac11576d7d3baed3f0a4a765658",
+      "path": "benchmarks/urhasa/sc_hasa/grounding/summary.json",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/932ca5c9dcc56ac11576d7d3baed3f0a4a765658/benchmarks/urhasa/sc_hasa/grounding/summary.json"
+    },
+    "sign": {
+      "commit": "557cd59f70d4451abbf4affce358bff578457141",
+      "path": "theory/REACHABILITY_TRAP.md",
+      "git_author": "jutaipal",
+      "git_author_date": "2026-12-18T00:10:39Z",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/557cd59f70d4451abbf4affce358bff578457141/theory/REACHABILITY_TRAP.md"
+    },
+    "reach": {
+      "commit": "eb683acf638c975c136c36105f9e0737344442f6",
+      "path": "prompts/2026-12-17-reachability-transfer-homology/README.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-17-reachability-transfer-homology/README.md"
+    }
+  }
+}
