@@ -56,6 +56,8 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 
 ## urHASA branch objective
 
+[Quantity and operation](benchmarks/urhasa/quantity/README.md) tests whether anonymous strings reveal distinct evidence and action rules. A signed sum with either local composition or the writer passed the unseen reversal test. Remove exact matched edits next and check how much evidence is needed to identify the operation.
+
 [Incomplete evidence](benchmarks/urhasa/noise/README.md) adds a worst-case test. Maximise coverage of a fixed expression catalogue under bounded observation corruption, translation error and acquisition cost. Verify every feasible branch against an independent oracle and expose failures when the assumed noise bound is wrong.
 
 Test whether an outer writer can learn translations between supplied descriptions, compress its own rules and reuse those abstractions under fixed search limits. Preserve the original rules, check every emitted result and record abstentions. Compare against native search with the same attempt allowance. The [compiler pilot](benchmarks/urhasa/README.md) measures coverage, size and work separately. Predictive transfer to the main scoreboard remains open.
