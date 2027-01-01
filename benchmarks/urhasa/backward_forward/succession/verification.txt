@@ -1,0 +1,36 @@
+[[7, 5, 1, 0], [0, 1, 5, 7]]
+[[0, 1, 5, 7]]
+[[7, 5, 1, 0], [0, 1, 5, 7]]
+[]
+'Succession.insert_iff' depends on axioms: [propext, Quot.sound]
+'Succession.orders_iff' depends on axioms: [propext, Quot.sound]
+'Succession.recover_iff' depends on axioms: [propext, Quot.sound]
+'Succession.input_order_irrelevant' depends on axioms: [propext, Quot.sound]
+'Succession.unique_iff' does not depend on any axioms
+'Succession.reverse_wins' depends on axioms: [propext]
+'Succession.no_arrow' depends on axioms: [propext]
+'Succession.oriented_iff' depends on axioms: [propext]
+'Succession.wrapper' depends on axioms: [propext]
+'Succession.no_universal_estimator' depends on axioms: [propext]
+'EdgeCost.snoc' does not depend on any axioms
+'EdgeCost.telescope' depends on axioms: [propext]
+'EdgeCost.symmetric_steps' depends on axioms: [propext]
+'EdgeCost.boundary_gap' does not depend on any axioms
+'Records.comparable_unique' depends on axioms: [propext]
+'Records.chain_selects' depends on axioms: [propext]
+'Middle.index_unique' depends on axioms: [propext]
+'Middle.fixed_iff_middle' depends on axioms: [propext]
+'Middle.consensus_iff' depends on axioms: [propext]
+'Present.unique_leg' does not depend on any axioms
+'Present.unbranched_iff' does not depend on any axioms
+'Present.deterministic_future' does not depend on any axioms
+'Present.reversible_past' does not depend on any axioms
+'Present.splice' does not depend on any axioms
+'Present.history_count' depends on axioms: [propext]
+'Present.two_sided' depends on axioms: [propext]
+'Present.hidden_cannot_splice' depends on axioms: [propext, Quot.sound]
+'Robust.separate' does not depend on any axioms
+'Robust.stable' does not depend on any axioms
+'Robust.cheap_reversal_caps_gap' depends on axioms: [propext]
+'Example.example_unique' depends on axioms: [propext]
+'Example.example_abstain' depends on axioms: [propext]

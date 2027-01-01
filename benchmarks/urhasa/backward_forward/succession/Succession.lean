@@ -94,7 +94,7 @@ theorem input_order_irrelevant (cost : List A → Nat) (raw : Nat) (u v w : List
 def Unique (cost : List A → Nat) (raw : Nat) (bag w : List A) :=
   wins cost raw bag w ∧ ∀ v, wins cost raw bag v → v = w
 
-theorem unique_iff (cost : List A → Nat) (raw : Nat) (bag w : List A) :
+theorem unique_iff [DecidableEq A] (cost : List A → Nat) (raw : Nat) (bag w : List A) :
     Unique cost raw bag w ↔
     w.Perm bag ∧ cost w < raw ∧ ∀ v, v.Perm bag → v ≠ w → cost w < cost v := by
   constructor
@@ -129,7 +129,7 @@ theorem no_arrow (cost : List A → Nat) (raw : Nat) (bag w : List A)
   exact apart (one _ (reverse_wins cost raw bag w hw (Nat.le_of_eq (balanced w))))
 
 -- When adjacency is settled, the directional gap is necessary and sufficient.
-theorem oriented_iff (cost : List A → Nat) (raw : Nat) (bag w : List A)
+theorem oriented_iff [DecidableEq A] (cost : List A → Nat) (raw : Nat) (bag w : List A)
     (hw : wins cost raw bag w) (apart : w.reverse ≠ w)
     (shape : ∀ v, wins cost raw bag v → v = w ∨ v = w.reverse) :
     Unique cost raw bag w ↔ cost w < cost w.reverse := by
@@ -161,3 +161,350 @@ theorem no_universal_estimator (choose : List A → List A)
   exact apart (y.symm.trans ((invariant _ _ (List.reverse_perm w)).trans x))
 
 end Succession
+
+namespace EdgeCost
+variable {A : Type}
+
+-- The total forward cost between distinct ends through a list of intermediate
+-- snapshots. Any model tag and first-snapshot cost can be added separately.
+def walk (c : A → A → Nat) (a b : A) : List A → Nat
+  | [] => c a b
+  | x :: xs => c a x + walk c x b xs
+
+theorem snoc (c : A → A → Nat) (a b x : A) (xs : List A) :
+    walk c a b (xs ++ [x]) = walk c a x xs + c x b := by
+  induction xs generalizing a with
+  | nil => rfl
+  | cons y ys ih =>
+    rw [List.cons_append, walk, ih, walk, Nat.add_assoc]
+
+-- If the edge asymmetry is a potential difference, its contribution depends
+-- only on endpoints, even on very long records. No logarithms or subtraction.
+theorem telescope (c : A → A → Nat) (φ : A → Nat)
+    (localLaw : ∀ x y, φ x + c x y = φ y + c y x) (a b : A) (xs : List A) :
+    φ a + walk c a b xs = φ b + walk c b a xs.reverse := by
+  induction xs generalizing a with
+  | nil => exact localLaw a b
+  | cons x xs ih =>
+    rw [walk, ← Nat.add_assoc, localLaw a x, Nat.add_assoc,
+        Nat.add_comm (c x a), ← Nat.add_assoc, ih x, List.reverse_cons,
+        snoc, Nat.add_assoc]
+
+theorem symmetric_steps (c : A → A → Nat) (symm : ∀ x y, c x y = c y x)
+    (initial : A → Nat) (a b : A) (xs : List A) :
+    initial a + walk c a b xs < initial b + walk c b a xs.reverse ↔
+    initial a < initial b := by
+  have eq := telescope c (fun _ => 0) (fun x y => congrArg (Nat.add 0) (symm x y)) a b xs
+  simp only [Nat.zero_add] at eq
+  rw [eq, Nat.add_lt_add_iff_right]
+
+-- A sufficient global certificate. The base price is paid for any orientation.
+-- All walks outside this undirected shape must pay the extra penalty.
+theorem boundary_gap (base penalty cheap dear : Nat)
+    (bias : cheap < dear) (limited : cheap < penalty) :
+    cheap + base < dear + base ∧
+    ∀ other start : Nat, base + penalty ≤ other → cheap + base < start + other := by
+  refine ⟨Nat.add_lt_add_iff_right.mpr bias, ?_⟩
+  intro other start lower
+  rw [Nat.add_comm]
+  exact Nat.lt_of_lt_of_le (Nat.add_lt_add_left limited base)
+    (Nat.le_trans lower (Nat.le_add_left _ _))
+
+end EdgeCost
+
+namespace Records
+variable {A : Type}
+
+-- R may be strict inclusion of retained records. Asymmetry suffices because
+-- every pair of snapshots in a valid chain is comparable in its listed order.
+theorem comparable_unique [DecidableEq A] (R : A → A → Prop) (asym : ∀ a b, R a b → ¬ R b a)
+    (u v : List A) (hp : u.Perm v) (hu : u.Pairwise R) (hv : v.Pairwise R) : u = v := by
+  induction u generalizing v with
+  | nil => exact hp.nil_eq
+  | cons a u ih =>
+    cases v with
+    | nil => cases hp.eq_nil
+    | cons b v =>
+      obtain ⟨left,lu⟩ := List.pairwise_cons.mp hu
+      obtain ⟨right,rv⟩ := List.pairwise_cons.mp hv
+      by_cases h : a = b
+      · subst b
+        exact congrArg (List.cons a) (ih v hp.cons_inv lu rv)
+      · have av := hp.mem_iff.mp (List.mem_cons_self a _)
+        have bu := hp.mem_iff.mpr (List.mem_cons_self b _)
+        have ab := left b ((List.mem_cons.mp bu).resolve_left (fun eq => h eq.symm))
+        have ba := right a ((List.mem_cons.mp av).resolve_left h)
+        exact False.elim (asym a b ab ba)
+
+-- One testable way in which internal observations can determine a direction.
+-- A violation of the specified retention law must cost at least the given floor.
+theorem chain_selects [DecidableEq A] (R : A → A → Prop) (asym : ∀ a b, R a b → ¬ R b a)
+    (cost : List A → Nat) (raw floor : Nat) (bag w : List A)
+    (data : w.Perm bag) (cheap : cost w < raw) (gain : cost w < floor)
+    (retained : ∀ v, v.Perm bag → cost v < floor → v.Pairwise R) :
+    Succession.Unique cost raw bag w := by
+  apply (Succession.unique_iff ..).mpr
+  refine ⟨data,cheap,?_⟩
+  intro v hv different
+  apply Nat.lt_of_not_le
+  intro better
+  exact different (comparable_unique R asym v w (hv.trans data.symm)
+    (retained v hv (Nat.lt_of_le_of_lt better gain)) (retained w data gain))
+
+end Records
+
+namespace Middle
+variable {A : Type}
+
+theorem index_unique (xs : List A) (distinct : xs.Nodup) (i j : Nat) (x : A)
+    (hi : xs[i]? = some x) (hj : xs[j]? = some x) : i = j := by
+  induction xs generalizing i j with
+  | nil => cases hi
+  | cons y ys ih =>
+    obtain ⟨absent,tail⟩ := List.nodup_cons.mp distinct
+    cases i with
+    | zero =>
+      cases j with
+      | zero => rfl
+      | succ j =>
+        rw [List.getElem?_cons_zero] at hi
+        rw [List.getElem?_cons_succ] at hj
+        have eq : y = x := Option.some.inj hi
+        have m : x ∈ ys := List.mem_of_getElem? (i := j) hj
+        exact False.elim (absent (eq.symm ▸ m))
+    | succ i =>
+      cases j with
+      | zero =>
+        rw [List.getElem?_cons_zero] at hj
+        rw [List.getElem?_cons_succ] at hi
+        have eq : y = x := Option.some.inj hj
+        have m : x ∈ ys := List.mem_of_getElem? (i := i) hi
+        exact False.elim (absent (eq.symm ▸ m))
+      | succ j =>
+        rw [List.getElem?_cons_succ] at hi hj
+        exact congrArg Nat.succ (ih tail i j hi hj)
+
+-- The only position invariant under reversal of a non-repeated record is
+-- the midpoint (if it exists). No premise singles out a physical "now".
+theorem fixed_iff_middle (xs : List A) (distinct : xs.Nodup) (i : Nat)
+    (inBounds : i < xs.length) :
+    xs.reverse[i]? = xs[i]? ↔ xs.length = i + i + 1 := by
+  rw [List.getElem?_reverse inBounds]
+  constructor
+  · intro e
+    have hi := List.getElem?_eq_getElem inBounds
+    have pos := index_unique xs distinct _ i _ (e.trans hi) hi
+    have le : i ≤ xs.length - 1 :=
+      Nat.le_sub_one_of_lt inBounds
+    have sum := Nat.sub_add_cancel le
+    rw [pos] at sum
+    exact (Nat.sub_add_cancel (Nat.le_trans (Nat.succ_pos i) inBounds)).symm.trans
+      (congrArg Nat.succ sum.symm)
+  · intro e
+    have pos : xs.length - 1 - i = i := by
+      rw [e, Nat.add_sub_cancel, Nat.add_sub_cancel]
+    rw [pos]
+
+-- All optimal orders agree on this position when there are exactly two
+-- orientations of one path. Repeated values are excluded.
+theorem consensus_iff (cost : List A → Nat) (raw : Nat) (bag w : List A)
+    (distinct : w.Nodup) (i : Nat) (inBounds : i < w.length)
+    (both : Succession.wins cost raw bag w.reverse)
+    (shape : ∀ v, Succession.wins cost raw bag v → v = w ∨ v = w.reverse) :
+    (∀ v, Succession.wins cost raw bag v → v[i]? = w[i]?) ↔ w.length = i+i+1 := by
+  constructor
+  · intro all
+    exact (fixed_iff_middle w distinct i inBounds).mp (all _ both)
+  · intro len v hv
+    rcases shape v hv with h | h
+    · rw [h]
+    · rw [h]
+      exact (fixed_iff_middle w distinct i inBounds).mpr len
+
+end Middle
+
+namespace Present
+variable {S : Type}
+
+-- List entries point away from the current state, nearest first.
+def leg (R : S → S → Prop) (x : S) : List S → Prop
+  | [] => True
+  | y::ys => R x y ∧ leg R y ys
+
+def rev (R : S → S → Prop) (x y : S) := R y x
+
+def through (R : S → S → Prop) (x : S) (past future : List S) :=
+  leg (rev R) x past ∧ leg R x future
+
+def Functional (R : S → S → Prop) :=
+  ∀ x y z, R x y → R x z → y = z
+
+theorem unique_leg (R : S → S → Prop) (det : Functional R) (x : S) (a b : List S)
+    (len : a.length = b.length) (u : leg R x a) (v : leg R x b) : a = b := by
+  induction a generalizing x b with
+  | nil =>
+    cases b with
+    | nil => rfl
+    | cons => cases len
+  | cons y a ih =>
+    cases b with
+    | nil => cases len
+    | cons z b =>
+      have yz := det x y z u.1 v.1
+      subst z
+      exact congrArg (List.cons y) (ih y b (Nat.succ.inj len) u.2 v.2)
+
+-- This is an iff, including the possibility that no path of this length exists.
+theorem unbranched_iff (R : S → S → Prop) :
+    Functional R ↔
+    ∀ x a b, a.length = b.length → leg R x a → leg R x b → a = b := by
+  constructor
+  · exact unique_leg R
+  · intro h x y z xy xz
+    exact (List.cons.inj (h x [y] [z] rfl ⟨xy,True.intro⟩ ⟨xz,True.intro⟩)).1
+
+theorem deterministic_future (f : S → S) (x : S) (a b : List S)
+    (len : a.length = b.length) (ha : leg (fun s t => f s = t) x a)
+    (hb : leg (fun s t => f s = t) x b) : a = b :=
+  unique_leg _ (fun _ _ _ h k => h.symm.trans k) x a b len ha hb
+
+theorem reversible_past (f : S → S) (injective : ∀ x y, f x = f y → x = y)
+    (x : S) (a b : List S) (len : a.length = b.length)
+    (ha : leg (rev (fun s t => f s = t)) x a)
+    (hb : leg (rev (fun s t => f s = t)) x b) : a = b :=
+  unique_leg _ (fun _ y z h k => injective y z (h.trans k.symm)) x a b len ha hb
+
+theorem splice (R : S → S → Prop) (x : S) (a b c d : List S)
+    (u : through R x a b) (v : through R x c d) : through R x a d := ⟨u.1,v.2⟩
+
+-- Count compatible pairs when there are no further path-wide constraints.
+def join (past future : List (List S)) :=
+  past.flatMap (fun p => future.map (fun q => (p,q)))
+
+theorem history_count (past future : List (List S)) :
+    (join past future).length = past.length * future.length := by
+  induction past with
+  | nil => simp [join]
+  | cons p ps ih =>
+    unfold join at *
+    rw [List.flatMap_cons, List.length_append, List.length_map, ih,
+      List.length_cons, Nat.succ_mul, Nat.add_comm]
+
+-- A single vertex with two incoming and two outgoing choices.
+def fork (s t : Nat) := (s < 2 ∧ t = 2) ∨ (s = 2 ∧ (t = 3 ∨ t = 4))
+
+theorem two_sided :
+    through fork 2 [0] [3] ∧ through fork 2 [1] [4] ∧
+    through fork 2 [0] [4] ∧ through fork 2 [1] [3] := by
+  simp [through, leg, rev, fork]
+
+-- A single observation can hide multiple states. Even identity dynamics
+-- permits two compatible histories, but the crossed histories are impossible.
+def hidden (p q : Bool) :=
+  ∃ s : Bool, (fun _ : Bool => ()) s = () ∧ through (fun x y => x = y) s [p] [q]
+
+theorem hidden_cannot_splice :
+    hidden false false ∧ hidden true true ∧ ¬hidden false true := by
+  simp [hidden, through, leg, rev]
+
+end Present
+
+namespace Robust
+variable {A : Type}
+
+-- All code charges, including direct unordered storage, may move by r bits.
+-- A gap greater than 2r protects all individual inequalities.
+theorem separate (x y x' y' r : Nat) (gap : x+r+r < y)
+    (up : x' ≤ x+r) (down : y ≤ y'+r) : x' < y' := by
+  exact Nat.add_lt_add_iff_right.mp
+    (Nat.lt_of_lt_of_le (Nat.lt_of_le_of_lt (Nat.add_le_add_right up r) gap) down)
+
+theorem stable [DecidableEq A] (c d : List A → Nat) (raw raw' r : Nat) (bag w : List A)
+    (data : w.Perm bag) (win : c w+r+r < raw)
+    (gap : ∀ v, v.Perm bag → v ≠ w → c w+r+r < c v)
+    (up : d w ≤ c w+r) (down : ∀ v, v.Perm bag → c v ≤ d v+r)
+    (rawDown : raw ≤ raw'+r) : Succession.Unique d raw' bag w := by
+  apply (Succession.unique_iff ..).mpr
+  exact ⟨data,separate _ _ _ _ _ win up rawDown,fun v hv ne =>
+    separate _ _ _ _ _ (gap v hv ne) up (down v hv)⟩
+
+-- If a decoder can reverse every candidate for at most k bits, a proposed
+-- preference by more than k bits over ALL rivals is impossible.
+theorem cheap_reversal_caps_gap (c : List A → Nat) (k : Nat) (bag w : List A)
+    (data : w.Perm bag) (apart : w.reverse ≠ w)
+    (wrap : ∀ v, c v.reverse ≤ c v + k) :
+    ¬ ∀ v, v.Perm bag → v ≠ w → c w + k < c v := by
+  intro gap
+  exact Nat.not_le_of_lt (gap _ ((List.reverse_perm w).trans data) apart) (wrap w)
+
+end Robust
+
+namespace Example
+open Succession
+
+-- A four-record example with the same one-bit toggle/escape code as the audit.
+def payload (x : Nat) : List Nat → Nat
+  | [] => 0
+  | y::ys =>
+    let d := x ^^^ y
+    (if d != 0 && (d &&& (d-1)) == 0 then 5 else 17) + payload y ys
+
+def literal : List Nat → Nat
+  | [] => 0
+  | x::xs => 18 + payload x xs
+
+def boundary : List Nat → Nat
+  | [] => 0
+  | x::xs => (if x == 0 || x == 65535 then 4 else 18) + payload x xs
+
+-- 1 + ceil(log2(binomial(65536,4))) = 61 bits for direct set storage.
+def bag := [7,0,5,1]
+def forward := [0,1,5,7]
+
+#eval recover literal 61 bag
+#eval recover boundary 61 bag
+#eval recover (symmetric boundary) 61 bag
+#eval recover boundary 61 [3,12,48,192]
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
+theorem example_unique : recover boundary 61 bag = [forward] := by decide
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 800000 in
+theorem example_abstain : recover boundary 61 [3,12,48,192] = [] := by decide
+
+end Example
+
+#print axioms Succession.insert_iff
+#print axioms Succession.orders_iff
+#print axioms Succession.recover_iff
+#print axioms Succession.input_order_irrelevant
+#print axioms Succession.unique_iff
+#print axioms Succession.reverse_wins
+#print axioms Succession.no_arrow
+#print axioms Succession.oriented_iff
+#print axioms Succession.wrapper
+#print axioms Succession.no_universal_estimator
+#print axioms EdgeCost.snoc
+#print axioms EdgeCost.telescope
+#print axioms EdgeCost.symmetric_steps
+#print axioms EdgeCost.boundary_gap
+#print axioms Records.comparable_unique
+#print axioms Records.chain_selects
+#print axioms Middle.index_unique
+#print axioms Middle.fixed_iff_middle
+#print axioms Middle.consensus_iff
+#print axioms Present.unique_leg
+#print axioms Present.unbranched_iff
+#print axioms Present.deterministic_future
+#print axioms Present.reversible_past
+#print axioms Present.splice
+#print axioms Present.history_count
+#print axioms Present.two_sided
+#print axioms Present.hidden_cannot_splice
+#print axioms Robust.separate
+#print axioms Robust.stable
+#print axioms Robust.cheap_reversal_caps_gap
+#print axioms Example.example_unique
+#print axioms Example.example_abstain
