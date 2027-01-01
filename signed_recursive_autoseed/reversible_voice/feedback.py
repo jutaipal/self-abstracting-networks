@@ -33,16 +33,27 @@ def envelope(x):
     return s-s[CORE].mean()
 
 
-def pitch(x):
+def pitch(x,*,legacy=False):
     z = centre(x)
     z = z-z.mean()
     a = correlate(z,z,mode='full',method='fft')[len(z)-1:]
-    a = a/a[0]
+    if a[0]<1e-12:
+        raise ValueError('silent pitch window')
+    if legacy:
+        a = a/a[0]
+    else:
+        # Normalize the overlapping segments at each lag. A common zero-lag
+        # denominator biases finite-window pitch estimates toward short lags.
+        sq = np.r_[0.,np.cumsum(z*z)]
+        lags = np.arange(212)
+        den = np.sqrt(sq[len(z)-lags]*(sq[-1]-sq[lags]))
+        a = a[:len(lags)]/np.maximum(den,1e-12)
     peaks = find_peaks(a)[0]
     peaks = peaks[(peaks>=40)&(peaks<=210)]
     if not len(peaks):
         raise ValueError('no periodic peak between 76 and 400 Hz')
-    p = peaks[np.argmax(a[peaks])]
+    p = (peaks[np.argmax(a[peaks])] if legacy else
+         peaks[a[peaks]>=.98*a[peaks].max()][0])
     if a[p]<.4:
         raise ValueError('unreliable pitch')
     shift = .5*(a[p-1]-a[p+1])/(a[p-1]-2*a[p]+a[p+1])
@@ -61,7 +72,7 @@ def utter(synth,vowel,hz,onset='',seed=SEED):
     return resample_poly(y,160,441)
 
 
-def acoustic_reference(root):
+def acoustic_reference(root,legacy=False):
     old = json.loads((HERE/'results/metrics.json').read_text())['atlas']['files']
     by_v = {k:[] for k in VOWELS}
     for name,digest in sorted(old.items()):
@@ -72,7 +83,7 @@ def acoustic_reference(root):
         if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
             raise ValueError(f'wrong recording: {path}')
         x = read(path)
-        by_v['u' if key=='ou' else key].append(dict(name=name,hz=pitch(x),s=envelope(x).tolist()))
+        by_v['u' if key=='ou' else key].append(dict(name=name,hz=pitch(x,legacy=legacy),s=envelope(x).tolist()))
     if any(len(r)!=4 for r in by_v.values()):
         raise ValueError('incomplete source')
     return by_v
@@ -206,8 +217,9 @@ def fit(ref,out):
 if __name__=='__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--data',type=Path,help='recompute calibration grids from Vocobox checkout')
+    ap.add_argument('--legacy-pitch',action='store_true',help='replay original frozen pitch estimates')
     ap.add_argument('--out',type=Path,required=True)
     args = ap.parse_args()
-    ref = (acoustic_reference(args.data) if args.data else
+    ref = (acoustic_reference(args.data,args.legacy_pitch) if args.data else
            json.loads((HERE/'vela_results/targets.json').read_text()))
     fit(ref,args.out)

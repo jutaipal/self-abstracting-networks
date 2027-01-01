@@ -7,16 +7,16 @@ import numpy as np
 from scipy.io import wavfile
 
 from .feedback import engine
-from .vela import Vela, VOWELS, LEXICON, CONSONANTS
+from .vela import Vela, LEXICON, CONSONANTS
 
 
 def comparison(path):
     rate = 44100
-    bank = Vela.load()
+    bank = Vela.for_singing()
     clips = []
     for control in [bank.rollback(),bank]:
         synth = engine(control)
-        for c,v in [('',v) for v in VOWELS]+[(c,'a') for c in CONSONANTS]:
+        for c,v in [(c,'a') for c in CONSONANTS]:
             audio = synth.synthesize_note(55,.43,lyric=c+'a' if c else '',
                                           vowel=LEXICON[v],choir_width=0,
                                           vibrato_cents=0,seed=78209)[0]

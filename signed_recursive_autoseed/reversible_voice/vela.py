@@ -39,6 +39,12 @@ class Vela:
         return Vela(self.rounds[:vowels],self.motion[:onsets],self.base,
                     self.source if keep_source else ORIGINAL)
 
+    @classmethod
+    def for_singing(cls):
+        """Use learned onset motion only. Leave isolated vowel spectra and source unchanged."""
+        full = cls.load()
+        return full.rollback(onsets=len(full.motion))
+
     def apply(self,grid,t,onsets,nucleus,nuc_end,reference):
         out = self.base.apply(grid,t,onsets,nucleus,nuc_end,reference)
         if len(onsets)>1 or (onsets and onsets[0] not in CONSONANTS):

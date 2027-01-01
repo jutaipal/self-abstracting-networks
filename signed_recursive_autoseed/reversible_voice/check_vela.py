@@ -57,14 +57,14 @@ def score_blocks(d):
                 perm_tail=float((null<=errors.mean()+1e-10).mean()))
 
 
-def compare_external(root,out,systems):
+def compare_external(root,out,systems,legacy=False):
     info=[]
     for speaker in SPEAKERS:
         for v in VOWELS:
             path = root/'external'/f'{v.upper()}_{speaker}.wav'
             x = external_audio(path)
             info.append(dict(speaker=speaker,vowel=v,sha256=sha256(path.read_bytes()).hexdigest(),
-                             hz=pitch(x),reference=envelope(x).tolist()))
+                             hz=pitch(x,legacy=legacy),reference=envelope(x).tolist()))
     write(out/'reference.json',info)
     report={}
     for variant,controller in systems.items():
@@ -137,8 +137,11 @@ if __name__=='__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--data',type=Path,required=True)
     ap.add_argument('--out',type=Path,required=True)
+    ap.add_argument('--legacy-pitch',action='store_true')
+    ap.add_argument('--vowels-only',action='store_true')
     args = ap.parse_args()
     args.out.mkdir(exist_ok=True,parents=True)
     systems=variants()
-    compare_external(args.data,args.out,systems)
-    recognize(args.data,args.out,systems)
+    compare_external(args.data,args.out,systems,args.legacy_pitch)
+    if not args.vowels_only:
+        recognize(args.data,args.out,systems)
