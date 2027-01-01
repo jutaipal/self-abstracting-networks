@@ -129,3 +129,5 @@ This is an engineering pilot. Predictive benefit, including the separate raw-seq
 urHASA-training-loop · [One controlled experiment](grammar_one/branch/README.md) compares global and local branch permissions, one-shot transfer and the strict anonymous one-number limit.
 
 urHASA-training-loop · [Shared composition rules](grammar_one/sharing/README.md) tests exact adaptive schedules, unlabelled subpanel induction and one-shot transfer after a reset.
+
+urHASA-training-loop · [Incomplete three-operation evidence](grammar_one/incomplete/README.md) tests minimal additional experiments, implication discovery, the limit of extrapolation and fresh one-shot calculations.

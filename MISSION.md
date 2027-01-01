@@ -77,3 +77,5 @@ Test whether an outer writer can learn translations between supplied description
 [One controlled branch experiment](benchmarks/urhasa/grammar_one/branch/README.md) separates testing a shared grammar rule from testing every local permission. Measure how much the intervention changes identification of a new computation.
 
 [Shared composition rules](benchmarks/urhasa/grammar_one/sharing/README.md) tests whether short calculations and controlled measurements can identify which operations change together. Track the setup cost and subsequent cost of a fresh state separately.
+
+[Sharing from incomplete data](benchmarks/urhasa/grammar_one/incomplete/README.md) distinguishes the cost of learning a compact implication, certifying a full response catalogue and testing a four-operation exception directly.
