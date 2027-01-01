@@ -1,0 +1,7217 @@
+{
+ "seeds": [
+  60107,
+  60119,
+  60131,
+  60149
+ ],
+ "anchor": [
+  {
+   "spec": [
+    "square",
+    0
+   ],
+   "n": 4106,
+   "nodes": [
+    2,
+    2
+   ]
+  },
+  {
+   "spec": [
+    "var",
+    0
+   ],
+   "n": 4106,
+   "nodes": [
+    2,
+    3
+   ]
+  },
+  {
+   "spec": [
+    "parity_tree",
+    [
+     0,
+     1
+    ]
+   ],
+   "n": 4106,
+   "nodes": [
+    5,
+    13
+   ]
+  },
+  {
+   "spec": [
+    "implicit_norm2d",
+    0,
+    1,
+    1.0
+   ],
+   "n": 4106,
+   "nodes": [
+    3,
+    6
+   ]
+  }
+ ],
+ "results": [
+  {
+   "task": "affine",
+   "seed": 60107,
+   "arm": "full",
+   "path": "full",
+   "expression": "((x0 + 1) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 3.204937810639273e-17,
+   "scale": 1.2737426010088149,
+   "id": {
+    "nrmse": 3.613557012400719e-17,
+    "max_error": 1.7432454936277557e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.307434120220817e-16,
+    "max_error": 6.972981974511023e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60107,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "((x0 + 1) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 3.204937810639273e-17,
+   "scale": 1.2737426010088149,
+   "id": {
+    "nrmse": 3.613557012400719e-17,
+    "max_error": 1.7432454936277557e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.307434120220817e-16,
+    "max_error": 6.972981974511023e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60107,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "((x0 + 1) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 3.204937810639273e-17,
+   "scale": 1.2737426010088149,
+   "id": {
+    "nrmse": 3.613557012400719e-17,
+    "max_error": 1.7432454936277557e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.307434120220817e-16,
+    "max_error": 6.972981974511023e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60107,
+   "arm": "cascade",
+   "path": "arithmetic",
+   "expression": "((x0 + 1) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 3.204937810639273e-17,
+   "scale": 1.2737426010088149,
+   "id": {
+    "nrmse": 3.613557012400719e-17,
+    "max_error": 1.7432454936277557e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.307434120220817e-16,
+    "max_error": 6.972981974511023e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60107,
+   "arm": "full",
+   "path": "full",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.2349440131044318,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60107,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.2349440131044318,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60107,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.2349440131044318,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60107,
+   "arm": "cascade",
+   "path": "arithmetic",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.2349440131044318,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60107,
+   "arm": "full",
+   "path": "full",
+   "expression": "(1 + -1*(x0)^2)",
+   "tier": "L1d_iterative_deepening",
+   "nodes": [
+    5,
+    6
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.1981441001012414,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60107,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(-1*(x0)^2 + 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    5,
+    6
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.1981441001012414,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60107,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "((((-5/7)*(x0)^2 + (21/22)*cos(x0)) + (5/18)*log(1+|x0|)) + SmoothResid\u22a5[r2_val=0.758, ood_gate])",
+   "tier": "L3a_orthogonal_smooth_residual",
+   "nodes": [
+    9,
+    12
+   ],
+   "tags": [
+    "add",
+    "cos",
+    "log1p_abs",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "cos",
+    "log1p_abs",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.012290980620479964,
+   "scale": 1.1981441001012414,
+   "id": {
+    "nrmse": 0.009862817013876908,
+    "max_error": 0.031247137251109867,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.2547087225520488,
+    "max_error": 2.8720931251168893,
+    "catastrophic": 0.40234375,
+    "severity": 1.8159584943338463,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60107,
+   "arm": "cascade",
+   "path": "arithmetic",
+   "expression": "(-1*(x0)^2 + 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    5,
+    6
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.1981441001012414,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60107,
+   "arm": "full",
+   "path": "full",
+   "expression": "FixPt(y^2=x0^2+x1^2)",
+   "tier": "L2b_implicit_fixed_point",
+   "nodes": [
+    3,
+    6
+   ],
+   "tags": [
+    "implicit_norm2d",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "implicit_quad_eq",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2018934092263328e-16,
+   "scale": 0.563870078135747,
+   "id": {
+    "nrmse": 2.0685616081530017e-16,
+    "max_error": 7.875736398680689e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 4.995624669091263e-16,
+    "max_error": 1.5751472797361377e-15,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60107,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(((2/3) + (7/22)*(x0)^2) + (7/22)*(x1)^2)",
+   "tier": "L1_unary",
+   "nodes": [
+    9,
+    11
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.16701802798850895,
+   "scale": 0.563870078135747,
+   "id": {
+    "nrmse": 0.21756841419467307,
+    "max_error": 0.9347560592534366,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 4.4164586999862445,
+    "max_error": 8.999059962928857,
+    "catastrophic": 0.9765625,
+    "severity": 4.112881818556572,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60107,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "FixPt(y^2=x0^2+x1^2)",
+   "tier": "L2b_implicit_fixed_point",
+   "nodes": [
+    3,
+    6
+   ],
+   "tags": [
+    "implicit_norm2d",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "implicit_quad_eq",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2018934092263328e-16,
+   "scale": 0.563870078135747,
+   "id": {
+    "nrmse": 2.0685616081530017e-16,
+    "max_error": 7.875736398680689e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 4.995624669091263e-16,
+    "max_error": 1.5751472797361377e-15,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60107,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "FixPt(y^2=x0^2+x1^2)",
+   "tier": "L2b_implicit_fixed_point",
+   "nodes": [
+    3,
+    6
+   ],
+   "tags": [
+    "implicit_norm2d",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "implicit_quad_eq",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2018934092263328e-16,
+   "scale": 0.563870078135747,
+   "id": {
+    "nrmse": 2.0685616081530017e-16,
+    "max_error": 7.875736398680689e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 4.995624669091263e-16,
+    "max_error": 1.5751472797361377e-15,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60107,
+   "arm": "full",
+   "path": "full",
+   "expression": "sin(x0)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7376865347473117,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60107,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(15/23)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.16398289649643638,
+   "scale": 0.7376865347473117,
+   "id": {
+    "nrmse": 0.22657263652013707,
+    "max_error": 0.5225946757809821,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 2.65298278754273,
+    "max_error": 4.559737072602211,
+    "catastrophic": 0.82421875,
+    "severity": 2.7062992241393222,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60107,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "sin(x0)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7376865347473117,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60107,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "sin(x0)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7376865347473117,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60107,
+   "arm": "full",
+   "path": "full",
+   "expression": "(x0/(1+|x0|))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "mm_sat",
+    "var"
+   ],
+   "lowered": [
+    "mm_sat",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.46653063786030624,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60107,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(5/12)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.09548175056211863,
+   "scale": 0.46653063786030624,
+   "id": {
+    "nrmse": 0.20264715679458026,
+    "max_error": 0.3513827012795863,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.123871596633605,
+    "max_error": 1.8565462615067156,
+    "catastrophic": 0.49609375,
+    "severity": 1.41442945285247,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60107,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(x0/(1+|x0|))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "mm_sat",
+    "var"
+   ],
+   "lowered": [
+    "mm_sat",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.46653063786030624,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60107,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(x0/(1+|x0|))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "mm_sat",
+    "var"
+   ],
+   "lowered": [
+    "mm_sat",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.46653063786030624,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60107,
+   "arm": "full",
+   "path": "full",
+   "expression": "sin((x0*x1))",
+   "tier": "L1d_iterative_deepening",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.5987994435440397,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60107,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(1/13)*x1",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.5595542003454926,
+   "scale": 0.5987994435440397,
+   "id": {
+    "nrmse": 1.0737653334918202,
+    "max_error": 1.895628390844538,
+    "catastrophic": 0.484375,
+    "severity": 1.4171427418149531,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.3018676245398604,
+    "max_error": 2.157269938399247,
+    "catastrophic": 0.59375,
+    "severity": 1.5659218875263872,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60107,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "((1/13)*x1 + SmoothResid\u22a5[r2_val=0.999, ood_gate])",
+   "tier": "L3a_orthogonal_smooth_residual",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.06718686787838674,
+   "scale": 0.5987994435440397,
+   "id": {
+    "nrmse": 0.08782162837261605,
+    "max_error": 0.4204889321517651,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 2.2334960403391535,
+    "max_error": 5.135632711986367,
+    "catastrophic": 0.703125,
+    "severity": 2.430474139708299,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60107,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "sin((x0*x1))",
+   "tier": "L1d_iterative_deepening",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.5987994435440397,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60107,
+   "arm": "full",
+   "path": "full",
+   "expression": "clamp(x0, 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "clamp",
+    "var"
+   ],
+   "lowered": [
+    "clamp",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7853732051132991,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60107,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(16/23)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.19299081619081435,
+   "scale": 0.7853732051132991,
+   "id": {
+    "nrmse": 0.2541373741334502,
+    "max_error": 0.49030046872187655,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.4239241969427263,
+    "max_error": 2.2685113940578296,
+    "catastrophic": 0.6796875,
+    "severity": 1.6065542639813852,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60107,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "clamp(x0, 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "clamp",
+    "var"
+   ],
+   "lowered": [
+    "clamp",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7853732051132991,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60107,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "clamp(x0, 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "clamp",
+    "var"
+   ],
+   "lowered": [
+    "clamp",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7853732051132991,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60107,
+   "arm": "full",
+   "path": "full",
+   "expression": "(x0*I(x1>=0))",
+   "tier": "L2d_context_gate",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7926889900653799,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60107,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "((1/2)*x0 + (3/8)*(x0*x1))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    6,
+    8
+   ],
+   "tags": [
+    "add",
+    "mul",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.32965192690345485,
+   "scale": 0.7926889900653799,
+   "id": {
+    "nrmse": 0.3600830284163586,
+    "max_error": 1.0951098822481653,
+    "catastrophic": 0.01171875,
+    "severity": 1.0634580297204,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 2.5428806129834287,
+    "max_error": 4.950329595736343,
+    "catastrophic": 0.94140625,
+    "severity": 2.4488042108301737,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60107,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(x0*I(x1>=0))",
+   "tier": "L2d_context_gate",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7926889900653799,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60107,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(x0*I(x1>=0))",
+   "tier": "L2d_context_gate",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7926889900653799,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60107,
+   "arm": "full",
+   "path": "full",
+   "expression": "((5/8)*x0 + SmoothResid\u22a5[r2_val=0.820, ood_gate])",
+   "tier": "L3a_orthogonal_smooth_residual",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.119456302081444,
+   "scale": 0.752979358915281,
+   "id": {
+    "nrmse": 0.2648627360459811,
+    "max_error": 1.350218428238265,
+    "catastrophic": 0.0234375,
+    "severity": 1.1791830308387843,
+    "rare_n": 17,
+    "rare_mae": 0.596790283405898
+   },
+   "shift": {
+    "nrmse": 1.0834775621499773,
+    "max_error": 2.476573628272787,
+    "catastrophic": 0.35546875,
+    "severity": 1.5742930709499925,
+    "rare_n": 59,
+    "rare_mae": 0.9165199778143985
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60107,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(5/8)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.2908050307733235,
+   "scale": 0.752979358915281,
+   "id": {
+    "nrmse": 0.6330161511391479,
+    "max_error": 2.3889567654919084,
+    "catastrophic": 0.06640625,
+    "severity": 2.3545380721268874,
+    "rare_n": 17,
+    "rare_mae": 2.3545380721268874
+   },
+   "shift": {
+    "nrmse": 1.1318628293028743,
+    "max_error": 2.323072967109399,
+    "catastrophic": 0.23046875,
+    "severity": 2.1726909439199145,
+    "rare_n": 59,
+    "rare_mae": 2.1726909439199145
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60107,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "((5/8)*x0 + SmoothResid\u22a5[r2_val=0.820, ood_gate])",
+   "tier": "L3a_orthogonal_smooth_residual",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.119456302081444,
+   "scale": 0.752979358915281,
+   "id": {
+    "nrmse": 0.2648627360459811,
+    "max_error": 1.350218428238265,
+    "catastrophic": 0.0234375,
+    "severity": 1.1791830308387843,
+    "rare_n": 17,
+    "rare_mae": 0.596790283405898
+   },
+   "shift": {
+    "nrmse": 1.0834775621499773,
+    "max_error": 2.476573628272787,
+    "catastrophic": 0.35546875,
+    "severity": 1.5742930709499925,
+    "rare_n": 59,
+    "rare_mae": 0.9165199778143985
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60107,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "((5/8)*x0 + SmoothResid\u22a5[r2_val=0.820, ood_gate])",
+   "tier": "L3a_orthogonal_smooth_residual",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.119456302081444,
+   "scale": 0.752979358915281,
+   "id": {
+    "nrmse": 0.2648627360459811,
+    "max_error": 1.350218428238265,
+    "catastrophic": 0.0234375,
+    "severity": 1.1791830308387843,
+    "rare_n": 17,
+    "rare_mae": 0.596790283405898
+   },
+   "shift": {
+    "nrmse": 1.0834775621499773,
+    "max_error": 2.476573628272787,
+    "catastrophic": 0.35546875,
+    "severity": 1.5742930709499925,
+    "rare_n": 59,
+    "rare_mae": 0.9165199778143985
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60107,
+   "arm": "full",
+   "path": "full",
+   "expression": "(-1/24)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2104522958912896,
+   "scale": 1.2349440131044318,
+   "id": {
+    "nrmse": 1.131554722863736,
+    "max_error": 3.1138102380559483,
+    "catastrophic": 0.34375,
+    "severity": 1.7408586859202708,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 7.486153201663899,
+    "max_error": 12.71516575872528,
+    "catastrophic": 1.0,
+    "severity": 7.201744501477402,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60107,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(-1/24)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2104522958912896,
+   "scale": 1.2349440131044318,
+   "id": {
+    "nrmse": 1.131554722863736,
+    "max_error": 3.1138102380559483,
+    "catastrophic": 0.34375,
+    "severity": 1.7408586859202708,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 7.486153201663899,
+    "max_error": 12.71516575872528,
+    "catastrophic": 1.0,
+    "severity": 7.201744501477402,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60107,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(-1/24)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2104522958912896,
+   "scale": 1.2349440131044318,
+   "id": {
+    "nrmse": 1.131554722863736,
+    "max_error": 3.1138102380559483,
+    "catastrophic": 0.34375,
+    "severity": 1.7408586859202708,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 7.486153201663899,
+    "max_error": 12.71516575872528,
+    "catastrophic": 1.0,
+    "severity": 7.201744501477402,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60107,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(-1/24)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2104522958912896,
+   "scale": 1.2349440131044318,
+   "id": {
+    "nrmse": 1.131554722863736,
+    "max_error": 3.1138102380559483,
+    "catastrophic": 0.34375,
+    "severity": 1.7408586859202708,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 7.486153201663899,
+    "max_error": 12.71516575872528,
+    "catastrophic": 1.0,
+    "severity": 7.201744501477402,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60119,
+   "arm": "full",
+   "path": "full",
+   "expression": "((x0 + 1) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.3800292886555596,
+   "id": {
+    "nrmse": 2.8443100294874483e-17,
+    "max_error": 1.608984727717987e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.0877394257298128e-16,
+    "max_error": 6.435938910871948e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60119,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "((x0 + 1) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.3800292886555596,
+   "id": {
+    "nrmse": 2.8443100294874483e-17,
+    "max_error": 1.608984727717987e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.0877394257298128e-16,
+    "max_error": 6.435938910871948e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60119,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "((x0 + 1) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.3800292886555596,
+   "id": {
+    "nrmse": 2.8443100294874483e-17,
+    "max_error": 1.608984727717987e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.0877394257298128e-16,
+    "max_error": 6.435938910871948e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60119,
+   "arm": "cascade",
+   "path": "arithmetic",
+   "expression": "((x0 + 1) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.3800292886555596,
+   "id": {
+    "nrmse": 2.8443100294874483e-17,
+    "max_error": 1.608984727717987e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.0877394257298128e-16,
+    "max_error": 6.435938910871948e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60119,
+   "arm": "full",
+   "path": "full",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.512623998498294,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60119,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.512623998498294,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60119,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.512623998498294,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60119,
+   "arm": "cascade",
+   "path": "arithmetic",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.512623998498294,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60119,
+   "arm": "full",
+   "path": "full",
+   "expression": "(1 + -1*(x0)^2)",
+   "tier": "L1d_iterative_deepening",
+   "nodes": [
+    5,
+    6
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.2314602622628235,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60119,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(-1*(x0)^2 + 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    5,
+    6
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.2314602622628235,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60119,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(((-8/11)*(x0)^2 + (16/17)*cos(x0)) + (7/22)*log(1+|x0|))",
+   "tier": "L1_unary",
+   "nodes": [
+    9,
+    12
+   ],
+   "tags": [
+    "add",
+    "cos",
+    "log1p_abs",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "cos",
+    "log1p_abs",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.01890528908347291,
+   "scale": 1.2314602622628235,
+   "id": {
+    "nrmse": 0.017279594594001368,
+    "max_error": 0.04763295454136776,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.2913245890736471,
+    "max_error": 2.5859365568342727,
+    "catastrophic": 0.46875,
+    "severity": 1.7549263566182074,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60119,
+   "arm": "cascade",
+   "path": "arithmetic",
+   "expression": "(-1*(x0)^2 + 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    5,
+    6
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.2314602622628235,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60119,
+   "arm": "full",
+   "path": "full",
+   "expression": "FixPt(y^2=x0^2+x1^2)",
+   "tier": "L2b_implicit_fixed_point",
+   "nodes": [
+    3,
+    6
+   ],
+   "tags": [
+    "implicit_norm2d",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "implicit_quad_eq",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2444953449536892e-16,
+   "scale": 0.601880327256054,
+   "id": {
+    "nrmse": 4.339924489259376e-12,
+    "max_error": 6.943879173247327e-11,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 5.833108858338063e-16,
+    "max_error": 1.475672786564219e-15,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60119,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(((7/10) + (7/23)*(x1)^2) + (5/16)*(x0)^2)",
+   "tier": "L1_unary",
+   "nodes": [
+    9,
+    11
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.14478425262302722,
+   "scale": 0.601880327256054,
+   "id": {
+    "nrmse": 0.25104126217363143,
+    "max_error": 1.1296692225404439,
+    "catastrophic": 0.01171875,
+    "severity": 1.0716264574348824,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 3.927580039486319,
+    "max_error": 7.804131661930003,
+    "catastrophic": 0.9765625,
+    "severity": 3.6882967585525512,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60119,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "FixPt(y^2=x0^2+x1^2)",
+   "tier": "L2b_implicit_fixed_point",
+   "nodes": [
+    3,
+    6
+   ],
+   "tags": [
+    "implicit_norm2d",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "implicit_quad_eq",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2444953449536892e-16,
+   "scale": 0.601880327256054,
+   "id": {
+    "nrmse": 4.339924489259376e-12,
+    "max_error": 6.943879173247327e-11,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 5.833108858338063e-16,
+    "max_error": 1.475672786564219e-15,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60119,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "FixPt(y^2=x0^2+x1^2)",
+   "tier": "L2b_implicit_fixed_point",
+   "nodes": [
+    3,
+    6
+   ],
+   "tags": [
+    "implicit_norm2d",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "implicit_quad_eq",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2444953449536892e-16,
+   "scale": 0.601880327256054,
+   "id": {
+    "nrmse": 4.339924489259376e-12,
+    "max_error": 6.943879173247327e-11,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 5.833108858338063e-16,
+    "max_error": 1.475672786564219e-15,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60119,
+   "arm": "full",
+   "path": "full",
+   "expression": "sin(x0)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7967398487854607,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60119,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(13/21)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.15792970338519896,
+   "scale": 0.7967398487854607,
+   "id": {
+    "nrmse": 0.22620862417887236,
+    "max_error": 0.4110708092318767,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 2.5138019775195666,
+    "max_error": 4.0161780099840145,
+    "catastrophic": 0.8359375,
+    "severity": 2.5688426339465655,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60119,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "sin(x0)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7967398487854607,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60119,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "sin(x0)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7967398487854607,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60119,
+   "arm": "full",
+   "path": "full",
+   "expression": "(x0/(1+|x0|))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "mm_sat",
+    "var"
+   ],
+   "lowered": [
+    "mm_sat",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.5019663953301349,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60119,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(2/5)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.09095293614605061,
+   "scale": 0.5019663953301349,
+   "id": {
+    "nrmse": 0.19575422040914695,
+    "max_error": 0.2690900275037645,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.0119422422772992,
+    "max_error": 1.5752071922808002,
+    "catastrophic": 0.46875,
+    "severity": 1.294349299874231,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60119,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(x0/(1+|x0|))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "mm_sat",
+    "var"
+   ],
+   "lowered": [
+    "mm_sat",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.5019663953301349,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60119,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(x0/(1+|x0|))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "mm_sat",
+    "var"
+   ],
+   "lowered": [
+    "mm_sat",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.5019663953301349,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60119,
+   "arm": "full",
+   "path": "full",
+   "expression": "sin((x0*x1))",
+   "tier": "L1d_iterative_deepening",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.6260288027386172,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60119,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(4/17)*(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    4,
+    5
+   ],
+   "tags": [
+    "mul",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.4170664433496346,
+   "scale": 0.6260288027386172,
+   "id": {
+    "nrmse": 0.7697825554859964,
+    "max_error": 2.56104467354589,
+    "catastrophic": 0.1953125,
+    "severity": 1.2053779247054137,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 3.6221234246995553,
+    "max_error": 5.77441239183912,
+    "catastrophic": 1.0,
+    "severity": 3.2923743444413405,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60119,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "((4/17)*(x0*x1) + SmoothResid\u22a5[r2_val=0.978, ood_gate])",
+   "tier": "L3a_orthogonal_smooth_residual",
+   "nodes": [
+    4,
+    5
+   ],
+   "tags": [
+    "mul",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.0465832170510391,
+   "scale": 0.6260288027386172,
+   "id": {
+    "nrmse": 0.09948903720261018,
+    "max_error": 0.5380007656131466,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 3.013681841650565,
+    "max_error": 7.359989030396986,
+    "catastrophic": 0.72265625,
+    "severity": 3.1724211707301038,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60119,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "sin((x0*x1))",
+   "tier": "L1d_iterative_deepening",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.6260288027386172,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60119,
+   "arm": "full",
+   "path": "full",
+   "expression": "clamp(x0, 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "clamp",
+    "var"
+   ],
+   "lowered": [
+    "clamp",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.8385857496093694,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60119,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(13/20)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.19416194822361746,
+   "scale": 0.8385857496093694,
+   "id": {
+    "nrmse": 0.2569138331171839,
+    "max_error": 0.4170055210561059,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.2484791949462608,
+    "max_error": 1.8879411897026863,
+    "catastrophic": 0.60546875,
+    "severity": 1.4714087120727424,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60119,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "clamp(x0, 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "clamp",
+    "var"
+   ],
+   "lowered": [
+    "clamp",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.8385857496093694,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60119,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "clamp(x0, 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "clamp",
+    "var"
+   ],
+   "lowered": [
+    "clamp",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.8385857496093694,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60119,
+   "arm": "full",
+   "path": "full",
+   "expression": "(x0*I(x1>=0))",
+   "tier": "L2d_context_gate",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.856600140549722,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60119,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "((1/2)*x0 + (8/23)*(x0*x1))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    6,
+    8
+   ],
+   "tags": [
+    "add",
+    "mul",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.26925733494144,
+   "scale": 0.856600140549722,
+   "id": {
+    "nrmse": 0.3308691396851186,
+    "max_error": 1.0861938523965318,
+    "catastrophic": 0.0078125,
+    "severity": 1.0640615411460645,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 2.036708108154077,
+    "max_error": 4.031669995406851,
+    "catastrophic": 0.875,
+    "severity": 2.041864660248653,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60119,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(x0*I(x1>=0))",
+   "tier": "L2d_context_gate",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.856600140549722,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60119,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(x0*I(x1>=0))",
+   "tier": "L2d_context_gate",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.856600140549722,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60119,
+   "arm": "full",
+   "path": "full",
+   "expression": "(((2/3)*x0 + (-3/20)*x1) + (1/6))",
+   "tier": "L0_affine",
+   "nodes": [
+    7,
+    9
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.3491055384291636,
+   "scale": 0.9411237054039332,
+   "id": {
+    "nrmse": 0.4994458467896305,
+    "max_error": 1.5915246705404598,
+    "catastrophic": 0.078125,
+    "severity": 1.4745771844042899,
+    "rare_n": 20,
+    "rare_mae": 1.4745771844042899
+   },
+   "shift": {
+    "nrmse": 0.6660009454820094,
+    "max_error": 1.269313567746752,
+    "catastrophic": 0.10546875,
+    "severity": 1.085956674495078,
+    "rare_n": 62,
+    "rare_mae": 0.94836796566938
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60119,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(((2/3)*x0 + (2/17)*(x0)^2) + (-3/22)*x1)",
+   "tier": "L1_unary",
+   "nodes": [
+    8,
+    11
+   ],
+   "tags": [
+    "add",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.3299735564681798,
+   "scale": 0.9411237054039332,
+   "id": {
+    "nrmse": 0.4505478239185426,
+    "max_error": 1.3820327313336371,
+    "catastrophic": 0.078125,
+    "severity": 1.2617376993886364,
+    "rare_n": 20,
+    "rare_mae": 1.2617376993886364
+   },
+   "shift": {
+    "nrmse": 0.9305513911231724,
+    "max_error": 2.2890850559656246,
+    "catastrophic": 0.28515625,
+    "severity": 1.4548932105220396,
+    "rare_n": 62,
+    "rare_mae": 0.4696000128985108
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60119,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(((2/3)*x0 + (-3/20)*x1) + (1/6))",
+   "tier": "L0_affine",
+   "nodes": [
+    7,
+    9
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.3491055384291636,
+   "scale": 0.9411237054039332,
+   "id": {
+    "nrmse": 0.4994458467896305,
+    "max_error": 1.5915246705404598,
+    "catastrophic": 0.078125,
+    "severity": 1.4745771844042899,
+    "rare_n": 20,
+    "rare_mae": 1.4745771844042899
+   },
+   "shift": {
+    "nrmse": 0.6660009454820094,
+    "max_error": 1.269313567746752,
+    "catastrophic": 0.10546875,
+    "severity": 1.085956674495078,
+    "rare_n": 62,
+    "rare_mae": 0.94836796566938
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60119,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(((2/3)*x0 + (-3/20)*x1) + (1/6))",
+   "tier": "L0_affine",
+   "nodes": [
+    7,
+    9
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.3491055384291636,
+   "scale": 0.9411237054039332,
+   "id": {
+    "nrmse": 0.4994458467896305,
+    "max_error": 1.5915246705404598,
+    "catastrophic": 0.078125,
+    "severity": 1.4745771844042899,
+    "rare_n": 20,
+    "rare_mae": 1.4745771844042899
+   },
+   "shift": {
+    "nrmse": 0.6660009454820094,
+    "max_error": 1.269313567746752,
+    "catastrophic": 0.10546875,
+    "severity": 1.085956674495078,
+    "rare_n": 62,
+    "rare_mae": 0.94836796566938
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60119,
+   "arm": "full",
+   "path": "full",
+   "expression": "(-2/19)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.535481057075913,
+   "scale": 1.512623998498294,
+   "id": {
+    "nrmse": 0.9499700553754269,
+    "max_error": 2.6464300993825223,
+    "catastrophic": 0.27734375,
+    "severity": 1.575530633607131,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 6.163945036020977,
+    "max_error": 10.323692297527938,
+    "catastrophic": 1.0,
+    "severity": 5.957221444297082,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60119,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(-2/19)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.535481057075913,
+   "scale": 1.512623998498294,
+   "id": {
+    "nrmse": 0.9499700553754269,
+    "max_error": 2.6464300993825223,
+    "catastrophic": 0.27734375,
+    "severity": 1.575530633607131,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 6.163945036020977,
+    "max_error": 10.323692297527938,
+    "catastrophic": 1.0,
+    "severity": 5.957221444297082,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60119,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(-2/19)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.535481057075913,
+   "scale": 1.512623998498294,
+   "id": {
+    "nrmse": 0.9499700553754269,
+    "max_error": 2.6464300993825223,
+    "catastrophic": 0.27734375,
+    "severity": 1.575530633607131,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 6.163945036020977,
+    "max_error": 10.323692297527938,
+    "catastrophic": 1.0,
+    "severity": 5.957221444297082,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60119,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(-2/19)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.535481057075913,
+   "scale": 1.512623998498294,
+   "id": {
+    "nrmse": 0.9499700553754269,
+    "max_error": 2.6464300993825223,
+    "catastrophic": 0.27734375,
+    "severity": 1.575530633607131,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 6.163945036020977,
+    "max_error": 10.323692297527938,
+    "catastrophic": 1.0,
+    "severity": 5.957221444297082,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60131,
+   "arm": "full",
+   "path": "full",
+   "expression": "((x0 + 1) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 4.5324665183683945e-17,
+   "scale": 1.2633102368131621,
+   "id": {
+    "nrmse": 2.906425849902425e-17,
+    "max_error": 1.7576411435180248e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.4067993258461816e-16,
+    "max_error": 7.030564574072099e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60131,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "((x0 + 1) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 4.5324665183683945e-17,
+   "scale": 1.2633102368131621,
+   "id": {
+    "nrmse": 2.906425849902425e-17,
+    "max_error": 1.7576411435180248e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.4067993258461816e-16,
+    "max_error": 7.030564574072099e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60131,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "((x0 + 1) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 4.5324665183683945e-17,
+   "scale": 1.2633102368131621,
+   "id": {
+    "nrmse": 2.906425849902425e-17,
+    "max_error": 1.7576411435180248e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.4067993258461816e-16,
+    "max_error": 7.030564574072099e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60131,
+   "arm": "cascade",
+   "path": "arithmetic",
+   "expression": "((x0 + 1) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 4.5324665183683945e-17,
+   "scale": 1.2633102368131621,
+   "id": {
+    "nrmse": 2.906425849902425e-17,
+    "max_error": 1.7576411435180248e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.4067993258461816e-16,
+    "max_error": 7.030564574072099e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60131,
+   "arm": "full",
+   "path": "full",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.3356525891789774,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60131,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.3356525891789774,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60131,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.3356525891789774,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60131,
+   "arm": "cascade",
+   "path": "arithmetic",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.3356525891789774,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60131,
+   "arm": "full",
+   "path": "full",
+   "expression": "(1 + -1*(x0)^2)",
+   "tier": "L1d_iterative_deepening",
+   "nodes": [
+    5,
+    6
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.185609270050039,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60131,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(-1*(x0)^2 + 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    5,
+    6
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.185609270050039,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60131,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(((((-15/19)*(x0)^2 + (17/23)*cos(x0)) + (5/19)*log(1+|x0|)) + (2/9)*cos(x1)) + (1/12)*(x1)^2)",
+   "tier": "L1_unary",
+   "nodes": [
+    16,
+    21
+   ],
+   "tags": [
+    "add",
+    "cos",
+    "log1p_abs",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "cos",
+    "log1p_abs",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.019532908634662796,
+   "scale": 1.185609270050039,
+   "id": {
+    "nrmse": 0.016184813842532474,
+    "max_error": 0.04502126037632221,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.2736929124343193,
+    "max_error": 2.8427945999653503,
+    "catastrophic": 0.48046875,
+    "severity": 1.6644250537526173,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60131,
+   "arm": "cascade",
+   "path": "arithmetic",
+   "expression": "(-1*(x0)^2 + 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    5,
+    6
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.185609270050039,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60131,
+   "arm": "full",
+   "path": "full",
+   "expression": "FixPt(y^2=x0^2+x1^2)",
+   "tier": "L2b_implicit_fixed_point",
+   "nodes": [
+    3,
+    6
+   ],
+   "tags": [
+    "implicit_norm2d",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "implicit_quad_eq",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.050809133373904e-16,
+   "scale": 0.5387364330769866,
+   "id": {
+    "nrmse": 2.0303789263505144e-16,
+    "max_error": 8.243162752399211e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 5.177672524141788e-16,
+    "max_error": 1.6486325504798423e-15,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60131,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(((5/7) + (5/16)*(x1)^2) + (6/19)*(x0)^2)",
+   "tier": "L1_unary",
+   "nodes": [
+    9,
+    11
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.13750226352676653,
+   "scale": 0.5387364330769866,
+   "id": {
+    "nrmse": 0.2501866865007601,
+    "max_error": 0.897634523730293,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 4.584936148326094,
+    "max_error": 9.24602636725797,
+    "catastrophic": 0.99609375,
+    "severity": 4.194156271294292,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60131,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "FixPt(y^2=x0^2+x1^2)",
+   "tier": "L2b_implicit_fixed_point",
+   "nodes": [
+    3,
+    6
+   ],
+   "tags": [
+    "implicit_norm2d",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "implicit_quad_eq",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.050809133373904e-16,
+   "scale": 0.5387364330769866,
+   "id": {
+    "nrmse": 2.0303789263505144e-16,
+    "max_error": 8.243162752399211e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 5.177672524141788e-16,
+    "max_error": 1.6486325504798423e-15,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60131,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "FixPt(y^2=x0^2+x1^2)",
+   "tier": "L2b_implicit_fixed_point",
+   "nodes": [
+    3,
+    6
+   ],
+   "tags": [
+    "implicit_norm2d",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "implicit_quad_eq",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.050809133373904e-16,
+   "scale": 0.5387364330769866,
+   "id": {
+    "nrmse": 2.0303789263505144e-16,
+    "max_error": 8.243162752399211e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 5.177672524141788e-16,
+    "max_error": 1.6486325504798423e-15,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60131,
+   "arm": "full",
+   "path": "full",
+   "expression": "sin(x0)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7796381399735489,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60131,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(11/17)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.1466891140308405,
+   "scale": 0.7796381399735489,
+   "id": {
+    "nrmse": 0.20173797619202904,
+    "max_error": 0.4524561101089475,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 2.581375685518867,
+    "max_error": 4.2713557754274145,
+    "catastrophic": 0.80859375,
+    "severity": 2.6729232854210285,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60131,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "sin(x0)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7796381399735489,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60131,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "sin(x0)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7796381399735489,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60131,
+   "arm": "full",
+   "path": "full",
+   "expression": "(x0/(1+|x0|))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "mm_sat",
+    "var"
+   ],
+   "lowered": [
+    "mm_sat",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.48857170123203053,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60131,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(9/22)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.09599511810791904,
+   "scale": 0.48857170123203053,
+   "id": {
+    "nrmse": 0.19447271513608222,
+    "max_error": 0.2915496950801749,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.0604616476614863,
+    "max_error": 1.7032162597087375,
+    "catastrophic": 0.484375,
+    "severity": 1.3491978250881287,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60131,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(x0/(1+|x0|))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "mm_sat",
+    "var"
+   ],
+   "lowered": [
+    "mm_sat",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.48857170123203053,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60131,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(x0/(1+|x0|))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "mm_sat",
+    "var"
+   ],
+   "lowered": [
+    "mm_sat",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.48857170123203053,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60131,
+   "arm": "full",
+   "path": "full",
+   "expression": "sin((x0*x1))",
+   "tier": "L1d_iterative_deepening",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.6392285406259427,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60131,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "((8/23)*(x0*x1) + (1/11)*x0)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    6,
+    8
+   ],
+   "tags": [
+    "add",
+    "mul",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.38903487607077014,
+   "scale": 0.6392285406259427,
+   "id": {
+    "nrmse": 0.6544194134767383,
+    "max_error": 3.0365753008082406,
+    "catastrophic": 0.0546875,
+    "severity": 1.648644485793374,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 4.941339984858567,
+    "max_error": 8.164755423454652,
+    "catastrophic": 1.0,
+    "severity": 4.599521791622034,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60131,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "((8/23)*(x0*x1) + SmoothResid\u22a5[r2_val=0.944, ood_gate])",
+   "tier": "L3a_orthogonal_smooth_residual",
+   "nodes": [
+    4,
+    5
+   ],
+   "tags": [
+    "mul",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.07355027321586481,
+   "scale": 0.6392285406259427,
+   "id": {
+    "nrmse": 0.12965168901440102,
+    "max_error": 1.0726031554875095,
+    "catastrophic": 0.00390625,
+    "severity": 1.0726031554875095,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 4.677587577566157,
+    "max_error": 9.180062087709667,
+    "catastrophic": 0.9765625,
+    "severity": 4.089083914605253,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60131,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "sin((x0*x1))",
+   "tier": "L1d_iterative_deepening",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.6392285406259427,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60131,
+   "arm": "full",
+   "path": "full",
+   "expression": "clamp(x0, 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "clamp",
+    "var"
+   ],
+   "lowered": [
+    "clamp",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.824599625284374,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60131,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(15/22)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.17538327187187594,
+   "scale": 0.824599625284374,
+   "id": {
+    "nrmse": 0.22418175920868283,
+    "max_error": 0.4157143728099313,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.344853165241243,
+    "max_error": 2.0852235260116307,
+    "catastrophic": 0.640625,
+    "severity": 1.5568598681996768,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60131,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "clamp(x0, 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "clamp",
+    "var"
+   ],
+   "lowered": [
+    "clamp",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.824599625284374,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60131,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "clamp(x0, 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "clamp",
+    "var"
+   ],
+   "lowered": [
+    "clamp",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.824599625284374,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60131,
+   "arm": "full",
+   "path": "full",
+   "expression": "(x0*I(x1>=0))",
+   "tier": "L2d_context_gate",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.8752514066158237,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60131,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "((4/7)*x0 + (7/19)*(x0*x1))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    6,
+    8
+   ],
+   "tags": [
+    "add",
+    "mul",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.22507984452125454,
+   "scale": 0.8752514066158237,
+   "id": {
+    "nrmse": 0.3710514332140067,
+    "max_error": 1.2354696475525142,
+    "catastrophic": 0.03125,
+    "severity": 1.1099450743335084,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 2.2013690703909066,
+    "max_error": 4.517994851431514,
+    "catastrophic": 0.8671875,
+    "severity": 2.2018435289225855,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60131,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(x0*I(x1>=0))",
+   "tier": "L2d_context_gate",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.8752514066158237,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60131,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(x0*I(x1>=0))",
+   "tier": "L2d_context_gate",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.8752514066158237,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60131,
+   "arm": "full",
+   "path": "full",
+   "expression": "((13/23)*x0 + SmoothResid\u22a5[r2_val=0.917, ood_gate])",
+   "tier": "L3a_orthogonal_smooth_residual",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.2162723330999357,
+   "scale": 0.759934242010128,
+   "id": {
+    "nrmse": 0.3389245370072077,
+    "max_error": 1.832032854359856,
+    "catastrophic": 0.04296875,
+    "severity": 1.3950014080032462,
+    "rare_n": 17,
+    "rare_mae": 1.0653855672551273
+   },
+   "shift": {
+    "nrmse": 1.4257094862683222,
+    "max_error": 3.8655915789805673,
+    "catastrophic": 0.36328125,
+    "severity": 2.0889617950897477,
+    "rare_n": 65,
+    "rare_mae": 2.0400152555889735
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60131,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(13/23)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.3909871794955287,
+   "scale": 0.759934242010128,
+   "id": {
+    "nrmse": 0.6447529453260626,
+    "max_error": 2.494466582754553,
+    "catastrophic": 0.06640625,
+    "severity": 2.478405595281045,
+    "rare_n": 17,
+    "rare_mae": 2.478405595281045
+   },
+   "shift": {
+    "nrmse": 1.2136608772737605,
+    "max_error": 2.4526853429830595,
+    "catastrophic": 0.25390625,
+    "severity": 2.3670772700794447,
+    "rare_n": 65,
+    "rare_mae": 2.3670772700794447
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60131,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "((13/23)*x0 + SmoothResid\u22a5[r2_val=0.917, ood_gate])",
+   "tier": "L3a_orthogonal_smooth_residual",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.2162723330999357,
+   "scale": 0.759934242010128,
+   "id": {
+    "nrmse": 0.3389245370072077,
+    "max_error": 1.832032854359856,
+    "catastrophic": 0.04296875,
+    "severity": 1.3950014080032462,
+    "rare_n": 17,
+    "rare_mae": 1.0653855672551273
+   },
+   "shift": {
+    "nrmse": 1.4257094862683222,
+    "max_error": 3.8655915789805673,
+    "catastrophic": 0.36328125,
+    "severity": 2.0889617950897477,
+    "rare_n": 65,
+    "rare_mae": 2.0400152555889735
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60131,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "((13/23)*x0 + SmoothResid\u22a5[r2_val=0.917, ood_gate])",
+   "tier": "L3a_orthogonal_smooth_residual",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.2162723330999357,
+   "scale": 0.759934242010128,
+   "id": {
+    "nrmse": 0.3389245370072077,
+    "max_error": 1.832032854359856,
+    "catastrophic": 0.04296875,
+    "severity": 1.3950014080032462,
+    "rare_n": 17,
+    "rare_mae": 1.0653855672551273
+   },
+   "shift": {
+    "nrmse": 1.4257094862683222,
+    "max_error": 3.8655915789805673,
+    "catastrophic": 0.36328125,
+    "severity": 2.0889617950897477,
+    "rare_n": 65,
+    "rare_mae": 2.0400152555889735
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60131,
+   "arm": "full",
+   "path": "full",
+   "expression": "(1/7)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.4202276728032286,
+   "scale": 1.3356525891789774,
+   "id": {
+    "nrmse": 0.957781679718633,
+    "max_error": 2.849301512569412,
+    "catastrophic": 0.27734375,
+    "severity": 1.6056213501108392,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 6.906458258428035,
+    "max_error": 11.872303937638264,
+    "catastrophic": 1.0,
+    "severity": 6.631458534684457,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60131,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(1/7)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.4202276728032286,
+   "scale": 1.3356525891789774,
+   "id": {
+    "nrmse": 0.957781679718633,
+    "max_error": 2.849301512569412,
+    "catastrophic": 0.27734375,
+    "severity": 1.6056213501108392,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 6.906458258428035,
+    "max_error": 11.872303937638264,
+    "catastrophic": 1.0,
+    "severity": 6.631458534684457,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60131,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(1/7)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.4202276728032286,
+   "scale": 1.3356525891789774,
+   "id": {
+    "nrmse": 0.957781679718633,
+    "max_error": 2.849301512569412,
+    "catastrophic": 0.27734375,
+    "severity": 1.6056213501108392,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 6.906458258428035,
+    "max_error": 11.872303937638264,
+    "catastrophic": 1.0,
+    "severity": 6.631458534684457,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60131,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(1/7)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.4202276728032286,
+   "scale": 1.3356525891789774,
+   "id": {
+    "nrmse": 0.957781679718633,
+    "max_error": 2.849301512569412,
+    "catastrophic": 0.27734375,
+    "severity": 1.6056213501108392,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 6.906458258428035,
+    "max_error": 11.872303937638264,
+    "catastrophic": 1.0,
+    "severity": 6.631458534684457,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60149,
+   "arm": "full",
+   "path": "full",
+   "expression": "((1 + x0) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.2213716395594996,
+   "id": {
+    "nrmse": 3.5931257068517244e-17,
+    "max_error": 1.817993784472628e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.391611602346648e-16,
+    "max_error": 7.271975137890512e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60149,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "((1 + x0) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.2213716395594996,
+   "id": {
+    "nrmse": 3.5931257068517244e-17,
+    "max_error": 1.817993784472628e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.391611602346648e-16,
+    "max_error": 7.271975137890512e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60149,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "((1 + x0) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.2213716395594996,
+   "id": {
+    "nrmse": 3.5931257068517244e-17,
+    "max_error": 1.817993784472628e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.391611602346648e-16,
+    "max_error": 7.271975137890512e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "affine",
+   "seed": 60149,
+   "arm": "cascade",
+   "path": "arithmetic",
+   "expression": "((1 + x0) + (-1/2)*x1)",
+   "tier": "L0_affine",
+   "nodes": [
+    6,
+    7
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.2213716395594996,
+   "id": {
+    "nrmse": 3.5931257068517244e-17,
+    "max_error": 1.817993784472628e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.391611602346648e-16,
+    "max_error": 7.271975137890512e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60149,
+   "arm": "full",
+   "path": "full",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.3373410863940807,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60149,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.3373410863940807,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60149,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.3373410863940807,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "bilinear",
+   "seed": 60149,
+   "arm": "cascade",
+   "path": "arithmetic",
+   "expression": "(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    3,
+    3
+   ],
+   "tags": [
+    "mul",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.3373410863940807,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60149,
+   "arm": "full",
+   "path": "full",
+   "expression": "(1 + -1*(x0)^2)",
+   "tier": "L1d_iterative_deepening",
+   "nodes": [
+    5,
+    6
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.1191171047241832,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60149,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(-1*(x0)^2 + 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    5,
+    6
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.1191171047241832,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60149,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(((-5/7)*(x0)^2 + (19/20)*cos(x0)) + (2/7)*log(1+|x0|))",
+   "tier": "L1_unary",
+   "nodes": [
+    9,
+    12
+   ],
+   "tags": [
+    "add",
+    "cos",
+    "log1p_abs",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "cos",
+    "log1p_abs",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.022551960324916277,
+   "scale": 1.1191171047241832,
+   "id": {
+    "nrmse": 0.019838348274762347,
+    "max_error": 0.05311230551814435,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.456909249575475,
+    "max_error": 3.026685547038032,
+    "catastrophic": 0.44921875,
+    "severity": 2.0091349578559363,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "quadratic",
+   "seed": 60149,
+   "arm": "cascade",
+   "path": "arithmetic",
+   "expression": "(-1*(x0)^2 + 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    5,
+    6
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 1.1191171047241832,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60149,
+   "arm": "full",
+   "path": "full",
+   "expression": "FixPt(y^2=x0^2+x1^2)",
+   "tier": "L2b_implicit_fixed_point",
+   "nodes": [
+    3,
+    6
+   ],
+   "tags": [
+    "implicit_norm2d",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "implicit_quad_eq",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.748087196078735e-16,
+   "scale": 0.5800959040113586,
+   "id": {
+    "nrmse": 2.1128455213132748e-16,
+    "max_error": 7.655444673530519e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 5.879479942713267e-16,
+    "max_error": 1.5310889347061037e-15,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60149,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(((5/8) + (1/3)*(x1)^2) + (1/3)*(x0)^2)",
+   "tier": "L1_unary",
+   "nodes": [
+    9,
+    11
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "square",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.11439627215240433,
+   "scale": 0.5800959040113586,
+   "id": {
+    "nrmse": 0.20553071798915648,
+    "max_error": 0.934030906055337,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 4.7509937524910315,
+    "max_error": 8.795143053446232,
+    "catastrophic": 0.9921875,
+    "severity": 4.4582211391563416,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60149,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "FixPt(y^2=x0^2+x1^2)",
+   "tier": "L2b_implicit_fixed_point",
+   "nodes": [
+    3,
+    6
+   ],
+   "tags": [
+    "implicit_norm2d",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "implicit_quad_eq",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.748087196078735e-16,
+   "scale": 0.5800959040113586,
+   "id": {
+    "nrmse": 2.1128455213132748e-16,
+    "max_error": 7.655444673530519e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 5.879479942713267e-16,
+    "max_error": 1.5310889347061037e-15,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "radial",
+   "seed": 60149,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "FixPt(y^2=x0^2+x1^2)",
+   "tier": "L2b_implicit_fixed_point",
+   "nodes": [
+    3,
+    6
+   ],
+   "tags": [
+    "implicit_norm2d",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "implicit_quad_eq",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.748087196078735e-16,
+   "scale": 0.5800959040113586,
+   "id": {
+    "nrmse": 2.1128455213132748e-16,
+    "max_error": 7.655444673530519e-16,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 5.879479942713267e-16,
+    "max_error": 1.5310889347061037e-15,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60149,
+   "arm": "full",
+   "path": "full",
+   "expression": "sin(x0)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7667383615175799,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60149,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(2/3)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.13725577880559248,
+   "scale": 0.7667383615175799,
+   "id": {
+    "nrmse": 0.20829207887528822,
+    "max_error": 0.5455799374389761,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 2.744823965183743,
+    "max_error": 4.451943476956998,
+    "catastrophic": 0.8984375,
+    "severity": 2.681947353066589,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60149,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "sin(x0)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7667383615175799,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "sine",
+   "seed": 60149,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "sin(x0)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7667383615175799,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60149,
+   "arm": "full",
+   "path": "full",
+   "expression": "(x0/(1+|x0|))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "mm_sat",
+    "var"
+   ],
+   "lowered": [
+    "mm_sat",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.47815397931581394,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60149,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(8/19)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.08019598765393457,
+   "scale": 0.47815397931581394,
+   "id": {
+    "nrmse": 0.1901726151742429,
+    "max_error": 0.3634792342841228,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.1768069765171598,
+    "max_error": 1.8431992263010657,
+    "catastrophic": 0.54296875,
+    "severity": 1.4294553108830128,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60149,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(x0/(1+|x0|))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "mm_sat",
+    "var"
+   ],
+   "lowered": [
+    "mm_sat",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.47815397931581394,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "saturating",
+   "seed": 60149,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(x0/(1+|x0|))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "mm_sat",
+    "var"
+   ],
+   "lowered": [
+    "mm_sat",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.47815397931581394,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60149,
+   "arm": "full",
+   "path": "full",
+   "expression": "sin((x0*x1))",
+   "tier": "L1d_iterative_deepening",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.6293261616633639,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60149,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(6/17)*(x0*x1)",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    4,
+    5
+   ],
+   "tags": [
+    "mul",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.3654287944857269,
+   "scale": 0.6293261616633639,
+   "id": {
+    "nrmse": 0.5947687571343686,
+    "max_error": 2.3465147416590737,
+    "catastrophic": 0.03125,
+    "severity": 1.6279993767367795,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 5.149242222601439,
+    "max_error": 7.855617152090605,
+    "catastrophic": 1.0,
+    "severity": 4.794494317818388,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60149,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "((6/17)*(x0*x1) + SmoothResid\u22a5[r2_val=0.928, ood_gate])",
+   "tier": "L3a_orthogonal_smooth_residual",
+   "nodes": [
+    4,
+    5
+   ],
+   "tags": [
+    "mul",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.08265695056912915,
+   "scale": 0.6293261616633639,
+   "id": {
+    "nrmse": 0.19293549780243574,
+    "max_error": 1.3041910028013162,
+    "catastrophic": 0.01171875,
+    "severity": 1.2076067147850635,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 4.324600491690574,
+    "max_error": 9.74701532507589,
+    "catastrophic": 0.8671875,
+    "severity": 4.112838855744106,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "composed",
+   "seed": 60149,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "sin((x0*x1))",
+   "tier": "L1d_iterative_deepening",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "sin",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.6293261616633639,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60149,
+   "arm": "full",
+   "path": "full",
+   "expression": "clamp(x0, 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "clamp",
+    "var"
+   ],
+   "lowered": [
+    "clamp",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.8125809646717517,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60149,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(12/17)*x0",
+   "tier": "L0_affine",
+   "nodes": [
+    2,
+    3
+   ],
+   "tags": [
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.16261417523835153,
+   "scale": 0.8125809646717517,
+   "id": {
+    "nrmse": 0.2314481026779026,
+    "max_error": 0.5021386438806339,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 1.4760830478882476,
+    "max_error": 2.237559385236486,
+    "catastrophic": 0.7265625,
+    "severity": 1.6195611664305758,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60149,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "clamp(x0, 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "clamp",
+    "var"
+   ],
+   "lowered": [
+    "clamp",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.8125809646717517,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "clipped",
+   "seed": 60149,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "clamp(x0, 1)",
+   "tier": "L1_unary",
+   "nodes": [
+    2,
+    2
+   ],
+   "tags": [
+    "clamp",
+    "var"
+   ],
+   "lowered": [
+    "clamp",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.8125809646717517,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60149,
+   "arm": "full",
+   "path": "full",
+   "expression": "(x0*I(x1>=0))",
+   "tier": "L2d_context_gate",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7041396946360119,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60149,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "((10/21)*x0 + (5/14)*(x0*x1))",
+   "tier": "L2_bilinear_rational",
+   "nodes": [
+    6,
+    8
+   ],
+   "tags": [
+    "add",
+    "mul",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 512,
+   "holdout_rmse": 0.30712219498977134,
+   "scale": 0.7041396946360119,
+   "id": {
+    "nrmse": 0.4259440564787712,
+    "max_error": 1.4477833519340049,
+    "catastrophic": 0.03125,
+    "severity": 1.1794404143754995,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 2.5864732573447133,
+    "max_error": 4.881903335154145,
+    "catastrophic": 0.94921875,
+    "severity": 2.4917339433194496,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60149,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(x0*I(x1>=0))",
+   "tier": "L2d_context_gate",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7041396946360119,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "gate",
+   "seed": 60149,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(x0*I(x1>=0))",
+   "tier": "L2d_context_gate",
+   "nodes": [
+    4,
+    4
+   ],
+   "tags": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "lowered": [
+    "mul",
+    "step",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.0,
+   "scale": 0.7041396946360119,
+   "id": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 0.0,
+    "max_error": 0.0,
+    "catastrophic": 0.0,
+    "severity": null,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60149,
+   "arm": "full",
+   "path": "full",
+   "expression": "(((15/23)*x0 + (-2/21)*x1) + (1/11))",
+   "tier": "L0_affine",
+   "nodes": [
+    7,
+    9
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.4007104266804298,
+   "scale": 0.811185367788187,
+   "id": {
+    "nrmse": 0.3920988772132521,
+    "max_error": 1.9778105205526713,
+    "catastrophic": 0.0234375,
+    "severity": 1.9225077205953303,
+    "rare_n": 6,
+    "rare_mae": 1.9225077205953303
+   },
+   "shift": {
+    "nrmse": 0.8335646490608793,
+    "max_error": 1.673824485505854,
+    "catastrophic": 0.234375,
+    "severity": 1.4274525149758965,
+    "rare_n": 60,
+    "rare_mae": 1.4274525149758965
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60149,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(((15/23)*x0 + (-2/21)*x1) + (1/11))",
+   "tier": "L0_affine",
+   "nodes": [
+    7,
+    9
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.4007104266804298,
+   "scale": 0.811185367788187,
+   "id": {
+    "nrmse": 0.3920988772132521,
+    "max_error": 1.9778105205526713,
+    "catastrophic": 0.0234375,
+    "severity": 1.9225077205953303,
+    "rare_n": 6,
+    "rare_mae": 1.9225077205953303
+   },
+   "shift": {
+    "nrmse": 0.8335646490608793,
+    "max_error": 1.673824485505854,
+    "catastrophic": 0.234375,
+    "severity": 1.4274525149758965,
+    "rare_n": 60,
+    "rare_mae": 1.4274525149758965
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60149,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(((15/23)*x0 + (-2/21)*x1) + (1/11))",
+   "tier": "L0_affine",
+   "nodes": [
+    7,
+    9
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.4007104266804298,
+   "scale": 0.811185367788187,
+   "id": {
+    "nrmse": 0.3920988772132521,
+    "max_error": 1.9778105205526713,
+    "catastrophic": 0.0234375,
+    "severity": 1.9225077205953303,
+    "rare_n": 6,
+    "rare_mae": 1.9225077205953303
+   },
+   "shift": {
+    "nrmse": 0.8335646490608793,
+    "max_error": 1.673824485505854,
+    "catastrophic": 0.234375,
+    "severity": 1.4274525149758965,
+    "rare_n": 60,
+    "rare_mae": 1.4274525149758965
+   }
+  },
+  {
+   "task": "rare",
+   "seed": 60149,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(((15/23)*x0 + (-2/21)*x1) + (1/11))",
+   "tier": "L0_affine",
+   "nodes": [
+    7,
+    9
+   ],
+   "tags": [
+    "add",
+    "const",
+    "scale",
+    "var"
+   ],
+   "lowered": [
+    "add",
+    "const",
+    "mul",
+    "var"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 0.4007104266804298,
+   "scale": 0.811185367788187,
+   "id": {
+    "nrmse": 0.3920988772132521,
+    "max_error": 1.9778105205526713,
+    "catastrophic": 0.0234375,
+    "severity": 1.9225077205953303,
+    "rare_n": 6,
+    "rare_mae": 1.9225077205953303
+   },
+   "shift": {
+    "nrmse": 0.8335646490608793,
+    "max_error": 1.673824485505854,
+    "catastrophic": 0.234375,
+    "severity": 1.4274525149758965,
+    "rare_n": 60,
+    "rare_mae": 1.4274525149758965
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60149,
+   "arm": "full",
+   "path": "full",
+   "expression": "(1/8)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2882849146036677,
+   "scale": 1.3373410863940807,
+   "id": {
+    "nrmse": 0.9340404743345455,
+    "max_error": 2.4609097177170547,
+    "catastrophic": 0.2890625,
+    "severity": 1.5212882875169842,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 6.936301093895418,
+    "max_error": 11.051840455580352,
+    "catastrophic": 1.0,
+    "severity": 6.719126710684664,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60149,
+   "arm": "arithmetic",
+   "path": "arithmetic",
+   "expression": "(1/8)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2882849146036677,
+   "scale": 1.3373410863940807,
+   "id": {
+    "nrmse": 0.9340404743345455,
+    "max_error": 2.4609097177170547,
+    "catastrophic": 0.2890625,
+    "severity": 1.5212882875169842,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 6.936301093895418,
+    "max_error": 11.051840455580352,
+    "catastrophic": 1.0,
+    "severity": 6.719126710684664,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60149,
+   "arm": "no_deep",
+   "path": "no_deep",
+   "expression": "(1/8)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2882849146036677,
+   "scale": 1.3373410863940807,
+   "id": {
+    "nrmse": 0.9340404743345455,
+    "max_error": 2.4609097177170547,
+    "catastrophic": 0.2890625,
+    "severity": 1.5212882875169842,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 6.936301093895418,
+    "max_error": 11.051840455580352,
+    "catastrophic": 1.0,
+    "severity": 6.719126710684664,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  },
+  {
+   "task": "shuffle",
+   "seed": 60149,
+   "arm": "cascade",
+   "path": "full",
+   "expression": "(1/8)",
+   "tier": "L4_tier4_noise_rejected",
+   "nodes": [
+    1,
+    1
+   ],
+   "tags": [
+    "const"
+   ],
+   "lowered": [
+    "const"
+   ],
+   "test_changed": 0,
+   "holdout_rmse": 1.2882849146036677,
+   "scale": 1.3373410863940807,
+   "id": {
+    "nrmse": 0.9340404743345455,
+    "max_error": 2.4609097177170547,
+    "catastrophic": 0.2890625,
+    "severity": 1.5212882875169842,
+    "rare_n": 0,
+    "rare_mae": null
+   },
+   "shift": {
+    "nrmse": 6.936301093895418,
+    "max_error": 11.051840455580352,
+    "catastrophic": 1.0,
+    "severity": 6.719126710684664,
+    "rare_n": 0,
+    "rare_mae": null
+   }
+  }
+ ]
+}

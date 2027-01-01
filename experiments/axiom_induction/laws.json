@@ -1,0 +1,1272 @@
+{
+  "seed": 18941,
+  "columns": [
+    1,
+    2,
+    0
+  ],
+  "targets": [
+    "L2",
+    "L1",
+    "Linf",
+    "L4",
+    "shuffle"
+  ],
+  "splits": [
+    617,
+    896,
+    3840
+  ],
+  "results": {
+    "1": {
+      "clause_count": 64,
+      "models": [
+        null,
+        {
+          "bits": 37,
+          "ids": [
+            58,
+            59,
+            62,
+            63
+          ],
+          "clauses": [
+            "-a+b-c >= 0",
+            "-a+b+c >= 0",
+            "a+b-c >= 0",
+            "a+b+c >= 0"
+          ],
+          "compatible_clauses": 16,
+          "dp_states": 5,
+          "train": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "confirm": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "test": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "bits": 33,
+          "ids": [
+            21,
+            23,
+            30,
+            31
+          ],
+          "clauses": [
+            "-a+b >= 0",
+            "a+b >= 0",
+            "b-c >= 0",
+            "b+c >= 0"
+          ],
+          "compatible_clauses": 12,
+          "dp_states": 5,
+          "train": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "confirm": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "test": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        null,
+        null
+      ],
+      "contexts": [
+        {
+          "optimum": null,
+          "partitions": [
+            {
+              "assignment": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "k": 1,
+              "routing_bits": 1,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                0
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                1
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "k": 4,
+              "routing_bits": 12,
+              "total_bits": null
+            }
+          ]
+        },
+        {
+          "optimum": null,
+          "partitions": [
+            {
+              "assignment": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "k": 1,
+              "routing_bits": 1,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                0
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                1
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "k": 4,
+              "routing_bits": 12,
+              "total_bits": null
+            }
+          ]
+        },
+        {
+          "optimum": null,
+          "partitions": [
+            {
+              "assignment": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "k": 1,
+              "routing_bits": 1,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                0
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                1
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "k": 4,
+              "routing_bits": 12,
+              "total_bits": null
+            }
+          ]
+        }
+      ]
+    },
+    "2": {
+      "clause_count": 1160,
+      "models": [
+        {
+          "bits": 15,
+          "ids": [
+            1066
+          ],
+          "clauses": [
+            "-a*a+b*b-c*c >= 0"
+          ],
+          "compatible_clauses": 161,
+          "dp_states": 2,
+          "train": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "confirm": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "test": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "bits": 57,
+          "ids": [
+            490,
+            491,
+            494,
+            495
+          ],
+          "clauses": [
+            "-a+b-c >= 0",
+            "-a+b+c >= 0",
+            "a+b-c >= 0",
+            "a+b+c >= 0"
+          ],
+          "compatible_clauses": 187,
+          "dp_states": 1845,
+          "train": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "confirm": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "test": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "bits": 23,
+          "ids": [
+            149,
+            194
+          ],
+          "clauses": [
+            "-a*a+b*b >= 0",
+            "b*b-c*c >= 0"
+          ],
+          "compatible_clauses": 128,
+          "dp_states": 766,
+          "train": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "confirm": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "test": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "bits": 57,
+          "ids": [
+            698,
+            702,
+            897,
+            901
+          ],
+          "clauses": [
+            "-a+b*b-c*c >= 0",
+            "a+b*b-c*c >= 0",
+            "-c-a*a+b*b >= 0",
+            "c-a*a+b*b >= 0"
+          ],
+          "compatible_clauses": 160,
+          "dp_states": 25,
+          "train": {
+            "errors": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "confirm": {
+            "errors": 4,
+            "fp": 4,
+            "fn": 0
+          },
+          "test": {
+            "errors": 32,
+            "fp": 32,
+            "fn": 0
+          }
+        },
+        null
+      ],
+      "contexts": [
+        {
+          "optimum": {
+            "assignment": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "k": 1,
+            "routing_bits": 1,
+            "total_bits": 16
+          },
+          "partitions": [
+            {
+              "assignment": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "k": 1,
+              "routing_bits": 1,
+              "total_bits": 16
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": 36
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": 36
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": 36
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": 56
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": 36
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": 36
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": 56
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": 36
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": 36
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": 56
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                0
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": 56
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                1
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": 56
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": 56
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "k": 4,
+              "routing_bits": 12,
+              "total_bits": 72
+            }
+          ]
+        },
+        {
+          "optimum": {
+            "assignment": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "k": 2,
+            "routing_bits": 6,
+            "total_bits": 78
+          },
+          "partitions": [
+            {
+              "assignment": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "k": 1,
+              "routing_bits": 1,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": 78
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": 140
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                0
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                1
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": 98
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "k": 4,
+              "routing_bits": 12,
+              "total_bits": 156
+            }
+          ]
+        },
+        {
+          "optimum": {
+            "assignment": [
+              0,
+              1,
+              2,
+              0
+            ],
+            "k": 3,
+            "routing_bits": 11,
+            "total_bits": 106
+          },
+          "partitions": [
+            {
+              "assignment": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "k": 1,
+              "routing_bits": 1,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                0,
+                1,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                0,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "k": 2,
+              "routing_bits": 6,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                1,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                0
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": 106
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                1
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                2
+              ],
+              "k": 3,
+              "routing_bits": 11,
+              "total_bits": null
+            },
+            {
+              "assignment": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "k": 4,
+              "routing_bits": 12,
+              "total_bits": 122
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
