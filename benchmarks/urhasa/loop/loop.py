@@ -196,9 +196,9 @@ def evidence(net,batch,proposals,arm,seed):
                      covariance=cov.tolist(),mean=mu.tolist(),shrinkage=shrink)
 
 
-def revise(net,memory,discovery,ev,confirmation,arm,seed):
+def revise(net,memory,discovery,ev,confirmation,arm,seed,screener=evidence):
     proposals,sc = propose(net,discovery,memory,arm,seed)
-    keep,shell = evidence(net,ev,proposals,arm,seed)
+    keep,shell = screener(net,ev,proposals,arm,seed)
     x,y = confirmation
     # Fix the order and slot choices before reading confirmation labels.
     free = [int(i) for i in np.argsort(net.compute(ev[0],True).var(0)) if i not in memory]
@@ -228,7 +228,7 @@ def revise(net,memory,discovery,ev,confirmation,arm,seed):
                 old=old_mse,new=new_mse,gain_bits=gain,price_bits=price)
 
 
-def fit(train,arm,seed):
+def fit(train,arm,seed,*,screeners=None):
     torch.manual_seed(seed)
     net = Graph(train['warm'][0].shape[1])
     memory,history = {},[]
@@ -239,7 +239,8 @@ def fit(train,arm,seed):
             j = t-1
             new = [train[f'{a}{j}'] for a in ('d','e','v')]
             if arm not in ('ordinary','double_steps'):
-                note = revise(net,memory,*new,arm,seed+701*j)
+                note = revise(net,memory,*new,arm,seed+701*j,
+                              screener=evidence if screeners is None else screeners[j])
             batches.extend(new)
         anchor = net.proj.detach().clone()
         losses,grads = gradient(net,batches,n*(2 if arm=='double_steps' else 1),
