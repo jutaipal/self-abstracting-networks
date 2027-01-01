@@ -33,7 +33,8 @@ def plans(root,cache,sources,horizons,offline):
     for k,meta in sorted(sources.items()):
         papers=query(root/'prior'/(k+'.json'),meta['topic']+' time series forecasting',offline,True)
         for h in horizons:
-            origins={j:pilots[j,h][:4] for j in sorted(rows) if j!=k}
+            origins={j:pilots[j,h][:4] for j in sorted(rows) if j!=k and
+                     sources[j].get('family',j)!=meta.get('family',k)}
             votes=collections.Counter(l for prefs in origins.values() for l in prefs)
             memory=[l for l,v in sorted(votes.items(),key=lambda kv:(-kv[1],kv[0])) if v>=2][:3]
             key=f'{k}-{h:03}'
@@ -55,7 +56,15 @@ def plans(root,cache,sources,horizons,offline):
 def cycle(root):
     cfg=load(root/'config.json')
     cache=Path(cfg['cache'])
-    sources=prepare(cache,root,cfg['offline'],cfg['extra'])
+    if cfg.get('survey'):
+        from papers import shared_cache
+        shared_cache(cache.parent/'titles')
+        sources=load(root/'evidence.json')['sources']
+        for k,v in sources.items():
+            if sha((cache/(k+'.train')).read_bytes())!=v['development']:
+                raise ValueError('survey input drift')
+    else:
+        sources=prepare(cache,root,cfg['offline'],cfg['extra'])
     print('Independent source files',len(sources),'(physical independence unknown)',flush=True)
     tasks=plans(root,cache,sources,cfg['horizons'],cfg['offline'])
     save(root/'jobs.json',tasks)

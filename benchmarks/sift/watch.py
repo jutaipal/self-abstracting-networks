@@ -74,6 +74,8 @@ def supervise(root,cfg):
     if not tmp.is_dir() or tmp.is_symlink() or tmp.stat().st_uid!=os.getuid():
         raise RuntimeError('temporary directory absent or unsafe')
     failures=0
+    def stopped():
+        return (root/'STOP').exists() or (cfg.get('survey') and (root.parents[1]/'STOP').exists())
     snap=lambda state,**more: save(root/'status.json',dict(state=state,time=time.time(),
                                        failures=failures,**more))
     proc=None
@@ -83,7 +85,7 @@ def supervise(root,cfg):
     try:
         while time.time()<cfg['deadline']:
             info,why=health(root,tmp)
-            if (root/'STOP').exists() or why=='quota':
+            if stopped() or why=='quota':
                 snap('quota reached' if why=='quota' else 'stopped',resources=info)
                 return 2
             if why=='pressure':
@@ -98,7 +100,7 @@ def supervise(root,cfg):
                 info,why=health(root,tmp)
                 snap('running',pid=proc.pid,resources=info)
                 expired=time.time()>=cfg['deadline']
-                if why!='ok' or expired or (root/'STOP').exists():
+                if why!='ok' or expired or stopped():
                     print('Stopping workers','deadline' if expired else 'requested' if why=='ok' else why,info,flush=True)
                     stop(proc)
                     proc=None
@@ -107,7 +109,7 @@ def supervise(root,cfg):
                         return 2
                     break
                 time.sleep(2)
-            if proc is None or why!='ok' or (root/'STOP').exists():
+            if proc is None or why!='ok' or stopped():
                 continue
             if proc.returncode==0 and (root/'REPORT.md').is_file():
                 snap('complete',resources=health(root,tmp)[0])
@@ -135,11 +137,19 @@ def main():
     p.add_argument('--cache',type=Path)
     p.add_argument('--small',action='store_true')
     p.add_argument('--cpu-only',action='store_true')
-    p.add_argument('--hours',type=float,default=8)
+    p.add_argument('--hours',type=float)
+    p.add_argument('--survey',action='store_true',help='Process new source panels until the deadline')
+    p.add_argument('--panels',type=int,default=0,help='Optional smaller survey run, 0 means no panel limit')
     p.add_argument('--per-arm',type=int,default=8)
     p.add_argument('--three-way',action='store_true')
     p.add_argument('--openai',action='store_true',help='Two optional post-freeze text requests, $1 local cap')
     a=p.parse_args()
+    if a.hours is None:
+        a.hours=4 if a.survey else 8
+    if not 0<a.hours<=24 or a.panels<0:
+        p.error('hours must be in (0,24] and panels must be nonnegative')
+    if a.survey:
+        a.three_way=True
     api_key=os.environ.pop('OPENAI_API_KEY','')
     if a.openai and (not api_key or a.offline):
         p.error('--openai needs a local key and cannot be combined with --offline')
@@ -152,8 +162,13 @@ def main():
 
 def locked_run(a,root,api_key,p):
     code={f.name:sha(f.read_bytes()) for f in list(HERE.glob('*.py'))+[HERE/'sources.json']}
+    if a.survey:
+        for name in ('M4.csv','NAB.txt'):
+            code[name]=sha((HERE/name).read_bytes())
     if (root/'config.json').exists():
         cfg=load(root/'config.json')
+        if bool(cfg.get('survey'))!=a.survey:
+            raise ValueError('survey mode differs from the saved run')
         if cfg['code']!=code:
             raise ValueError('changed code, start a new run')
         if a.openai and cfg['offline']:
@@ -168,8 +183,13 @@ def locked_run(a,root,api_key,p):
             extra=5,cores=layout(a.per_arm),code=code,
             gpu=not a.cpu_only and shutil.which('nvidia-smi') is not None,
             horizons=[1,6,12] if a.small else [1,2,3,4,5,6,8,10,12,16,20,24,32,40,48])
+    if a.survey:
+        cfg.update(survey=True,panels=a.panels)
     save(root/'config.json',cfg)
     print('Data and exact residues',cfg['cache'],flush=True)
+    if a.survey:
+        from survey import run
+        return run(root,cfg,api_key if a.openai else '')
     rc=0 if (root/'REPORT.md').exists() else supervise(root,cfg)
     if rc or not a.openai:
         return rc

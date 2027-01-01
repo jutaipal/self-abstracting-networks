@@ -138,6 +138,11 @@ def reserve(folder,run,stage,body,now):
 
 
 def post(key,body):
+    from transport import isolated
+    return json.loads(isolated(Path(__file__).with_name('send_advice.py'),28,dump([key,body.decode()])))
+
+
+def _post(key,body):
     # Direct HTTPS. No redirects, automatic retries, paid tools, custom proxies or alternate models.
     c=http.client.HTTPSConnection('api.openai.com',timeout=30)
     try:
@@ -182,7 +187,7 @@ def parse(answer,rows):
     return dict(status='ok',model=MODEL,input_tokens=n,output_tokens=m,ranked=out)
 
 
-def advise(root,cache,key,*,state=None,transport=post):
+def advise(root,cache,key,*,state=None,transport=post,survey_rows=None):
     if not key or not (root/'REPORT.md').exists() or not (root/'scores.json').exists():
         raise ValueError('requires credential and frozen local report')
     dest=root/'advice'
@@ -195,7 +200,7 @@ def advise(root,cache,key,*,state=None,transport=post):
         title='Candidate datasets' if stage=='scout' else 'Novelty checks for human review'
         report+=['## '+title,'']
         p=dest/(stage+'.json')
-        rows=extract()
+        rows=extract() if survey_rows is None else survey_rows[stage]
         if p.exists():
             outcome=load(p)
             if outcome['candidates']!=rows:

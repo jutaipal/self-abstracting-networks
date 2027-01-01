@@ -40,22 +40,9 @@ def load(p):
     return json.loads(Path(p).read_bytes())
 
 
-def get(url, limit=2*M):
-    if not url.startswith(('https://raw.githubusercontent.com/', 'https://api.crossref.org/works?')):
-        raise ValueError('unapproved endpoint')
-    req = urllib.request.Request(url, headers={'User-Agent':'SIFT-Research/0.1 (https://github.com/jutaipal/self-abstracting-networks)'})
-    for attempt in range(2):
-        try:
-            with urllib.request.urlopen(req,timeout=12) as f:
-                b = f.read(limit+1)
-            if len(b)>limit:
-                raise ValueError('response too large')
-            return b
-        except OSError as exc:
-            if attempt or getattr(exc,'code',None) in (400,401,403,404,429):
-                raise
-            print('Transient request failure. Retrying once.',repr(exc),flush=True)
-            time.sleep(3)
+def get(url,limit=2*M):
+    from transport import fetch,CROSS
+    return fetch(url,limit,8 if url.startswith(CROSS) else 15)
 
 
 def cached(p,url,offline):

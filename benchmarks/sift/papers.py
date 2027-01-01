@@ -15,15 +15,33 @@ def motifs(title):
     return [k for k,p in MOTIFS.items() if re.search(p,title.lower())]
 
 
+_cache=None
+_failures=0
+
+
+def shared_cache(directory):
+    global _cache,_failures
+    _cache=directory
+    _failures=0
+
+
 def query(path,topic,offline,prior=False):
+    global _failures
     if path.exists():
         old=load(path)
         if old['query']!=topic:
             raise ValueError('metadata cache key changed')
         return old
     result=dict(query=topic,items=[],source='Crossref',stage='prior' if prior else 'review')
-    if offline:
+    cached=_cache/(sha(dump([topic,prior]))+'.json') if _cache else None
+    if cached and cached.is_file():
+        result=load(cached)
+        if result['query']!=topic:
+            raise ValueError('literature cache mismatch')
+    elif offline:
         result['error']='No offline snapshot'
+    elif _failures>=2:
+        result['error']='Crossref paused after failures in this panel'
     else:
         params={'query.bibliographic':topic,'rows':15,'select':'DOI,title,published'}
         if prior:
@@ -36,7 +54,12 @@ def query(path,topic,offline,prior=False):
                 if title and row.get('DOI'):
                     result['items'].append(dict(title=title[:300],
                         url='https://doi.org/'+row['DOI'],date=row.get('published',{}).get('date-parts')))
-        except (OSError,ValueError,TypeError,KeyError) as e:
+            _failures=0
+            if cached:
+                save(cached,result)
+        except (OSError,ValueError,TypeError,KeyError,AttributeError) as e:
+            _failures+=2 if 'HTTP 429' in str(e) else 1
+            result['items']=[]
             result['error']=repr(e)
     save(path,result)
     return result
