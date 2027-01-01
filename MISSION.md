@@ -161,3 +161,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Conditional interaction optimality · 1 January 2027
 
 [Lean proofs and primitive selection audit](benchmarks/primitive_interactions/README.md) on `rsgl-replicated-graph-injection` examine the Wave 0 experiments on `optimal-wormhole-theory`. The original shared screen criterion has the unique minimum QHLF. Combining it with later screen measurements gives QHLFT regardless of missing results. Some SC fits require more input families for discovery than for frozen evaluation. H-ASA plus fixed and adaptive serial peelers maximizes exact weak recoveries under the recorded error constraints among 16 unions on all three panels, with a six-way tie on new simulations. The optimum need not generalize.
+
+## Which costs reveal native operations? · 1 January 2027
+
+[Internal clock and native primitives](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/native_cost/README.md) on `rsgl-replicated-graph-injection`. With bounded timing error and an unknown positive integer clock gain, a symmetric reference cuts the minimum workload from nine to three dials per reading in a four-symbol simulator. Lean proves the thresholds. urH-ASA found both designs. Permitting an implementation to wait defeated identification even with all permitted operations. Quote the decoder background for each MDL comparison and keep time and message length separate.
