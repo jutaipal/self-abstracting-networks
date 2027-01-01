@@ -273,6 +273,12 @@ class UrHASA:
     backward: Writer
 
     @staticmethod
+    def interventions(left, right, **options):
+        """Infer action correspondences from measured effects on paired cases."""
+        from .interventions import InterventionMap
+        return InterventionMap.fit(left, right, **options)
+
+    @staticmethod
     def noisy(left_rows, right_rows, **options):
         """Complete noisy observations and plan budgeted experiments."""
         from .noisy import NoisyLanguage
