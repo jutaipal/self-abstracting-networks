@@ -1,0 +1,17 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'Attribution.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepBoth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.interaction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.constant_iff' does not depend on any axioms
+'Attribution.residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.hidden_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimal.enumerate' depends on axioms: [Quot.sound]
+'Minimal.score_eq' depends on axioms: [Quot.sound]
+'Minimal.missing' depends on axioms: [Quot.sound]
+'Minimal.unique' does not depend on any axioms
+'Minimal.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimal.no_finite_certainty' depends on axioms: [Quot.sound]
