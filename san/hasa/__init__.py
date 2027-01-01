@@ -136,6 +136,7 @@ from .polynomial_graph import compile_polynomial, decode_written, interpolate_gr
 from .polynomial_hierarchy import analyse_subgraphs, decode_hierarchy, extract_subgraph
 from .polynomial_codec import expand_polynomial
 from .polynomial_worker import PolynomialGraphWorker
+from .residual_transfer import donor_template, encode_residual, decode_residual
 from .neuron_alignment import HiddenOrder, align_neurons, encode_ordered, decode_ordered
 from .primitive_transfer import (
     FrozenExpressions, TransferSession, TreeNetwork, Vocabulary, fixed_grid,
@@ -341,6 +342,9 @@ __all__ = [
     "FrozenExpressions",
     "HiddenOrder",
     "align_neurons",
+    "donor_template",
+    "encode_residual",
+    "decode_residual",
     "encode_ordered",
     "decode_ordered",
     "TransferSession",
