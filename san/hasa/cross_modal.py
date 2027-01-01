@@ -1372,7 +1372,7 @@ def merge_cross_modal_models(
             # --- Stage 1: Schwartz Hermite-Gaussian S(R^d) symbolic quadratic + radial basis ---
             base_sch_mse = float(np.mean(r_rem ** 2))
             best_sch_mse = base_sch_mse
-            best_sch_cfg: Optional[Tuple[float, float, np.ndarray, np.ndarray, List[str]]] = None
+            best_sch_cfg: Optional[Tuple[float, float, np.ndarray, np.ndarray, np.ndarray, np.ndarray, List[str]]] = None
             best_sch_oof = np.zeros(n, dtype=np.float64)
             for tau in (1.5, 3.0):
                 Phi_s, phi_names = _schwartz_poly2_basis(Zs_std, inv_cov_z, tau=tau)
@@ -1381,19 +1381,24 @@ def merge_cross_modal_models(
                 if has_unlab_nl and Zu_s_nl is not None and wu_nl is not None:
                     Phi_u, _ = _schwartz_poly2_basis(Zu_s_nl, inv_cov_z, tau=tau)
                     H_u_sch = scale_unlab_nl * ((Phi_u.T * wu_nl[None, :]) @ Phi_u)
+                # Precompute exact fold Gram matrices G_tr = G_full - G_va once per tau!
+                G_sch_full = Phi_s.T @ Phi_s
+                rhs_sch_full = Phi_s.T @ r_rem
+                sch_fold_gram = []
+                for _, va_i in folds:
+                    Pv = Phi_s[va_i]
+                    sch_fold_gram.append((va_i, G_sch_full - Pv.T @ Pv + H_u_sch, rhs_sch_full - Pv.T @ r_rem[va_i]))
                 I_p = np.eye(dp, dtype=np.float64)
                 for a_s in (0.1, 1.0, 5.0, 20.0, 80.0):
                     oof_p = np.zeros(n, dtype=np.float64)
-                    for tr_i, va_i in folds:
-                        wp = np.linalg.solve(
-                            Phi_s[tr_i].T @ Phi_s[tr_i] + a_s * I_p + H_u_sch,
-                            Phi_s[tr_i].T @ r_rem[tr_i],
-                        )
+                    aI = a_s * I_p
+                    for va_i, G_tr_u, rhs_tr in sch_fold_gram:
+                        wp = np.linalg.solve(G_tr_u + aI, rhs_tr)
                         oof_p[va_i] = Phi_s[va_i] @ wp
                     mse_p = float(np.mean((r_rem - oof_p) ** 2))
                     if mse_p < best_sch_mse:
                         best_sch_mse = mse_p
-                        best_sch_cfg = (tau, a_s, H_u_sch, Phi_s, phi_names)
+                        best_sch_cfg = (tau, a_s, H_u_sch, G_sch_full, rhs_sch_full, Phi_s, phi_names)
                         best_sch_oof = oof_p
 
             sch_gain_rem = (base_sch_mse - best_sch_mse) / var_y
@@ -1401,10 +1406,10 @@ def merge_cross_modal_models(
             sch_gain_vs_lin = (mse_lin_ref - mse_tot_sch) / var_y
             if best_sch_cfg is not None and sch_gain_rem >= nl_thresh and sch_gain_vs_lin >= nl_thresh:
                 use_schwartz = True
-                tau_sch, a_sch, H_u_sch, Phi_s_sch, phi_names_sch = best_sch_cfg
+                tau_sch, a_sch, H_u_sch, G_sch_full, rhs_sch_full, Phi_s_sch, phi_names_sch = best_sch_cfg
                 w_sch = np.linalg.solve(
-                    Phi_s_sch.T @ Phi_s_sch + a_sch * np.eye(Phi_s_sch.shape[1]) + H_u_sch,
-                    Phi_s_sch.T @ r_rem,
+                    G_sch_full + a_sch * np.eye(Phi_s_sch.shape[1]) + H_u_sch,
+                    rhs_sch_full,
                 )
                 # Extract top-3 symbolic Schwartz interaction terms by standardized contribution
                 contrib = np.abs(w_sch) * np.maximum(Phi_s_sch.std(axis=0), 1e-12)
@@ -1422,7 +1427,7 @@ def merge_cross_modal_models(
             base_rk_mse = float(np.mean(r_rem ** 2))
             mse_tot_before_rk = float(np.mean((resid_s - (base_oof_lin + oof_nl_accum)) ** 2))
             if (min(mse_lin_ref, mse_tot_before_rk) / var_y) >= nl_thresh:
-                m_cap = min(n, max(32, min(160, int(neural_hidden_dim) * 6)))
+                m_cap = min(n, max(32, min(96, int(neural_hidden_dim) * 4)))
                 if n <= m_cap:
                     Z_c_cand = Zs_std
                 else:
@@ -1433,7 +1438,7 @@ def merge_cross_modal_models(
                     Z_c_cand = Zs_std[idx_c]
                 m_rk = len(Z_c_cand)
                 best_rk_mse = base_rk_mse
-                best_rk_cfg: Optional[Tuple[float, float, np.ndarray, np.ndarray, np.ndarray]] = None
+                best_rk_cfg: Optional[Tuple[float, float, np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = None
                 best_rk_oof = np.zeros(n, dtype=np.float64)
                 for ell in (0.7, 1.1, 1.7):
                     K_sc = _mahalanobis_rbf_kernel(Zs_std, Z_c_cand, L_inv_cov, ell)
@@ -1442,16 +1447,23 @@ def merge_cross_modal_models(
                     if has_unlab_nl and Zu_s_nl is not None and wu_nl is not None:
                         K_uc = _mahalanobis_rbf_kernel(Zu_s_nl, Z_c_cand, L_inv_cov, ell)
                         H_u_rk = scale_unlab_nl * ((K_uc.T * wu_nl[None, :]) @ K_uc)
+                    # Precompute exact fold Gram matrices G_tr = G_full - G_va once per ell (~25x speedup!)
+                    G_rk_full = K_sc.T @ K_sc
+                    rhs_rk_full = K_sc.T @ r_rem
+                    rk_fold_gram = []
+                    for _, va_i in folds:
+                        Kv = K_sc[va_i]
+                        rk_fold_gram.append((va_i, G_rk_full - Kv.T @ Kv + H_u_rk, rhs_rk_full - Kv.T @ r_rem[va_i]))
                     for lam_k in (0.05, 0.3, 1.5, 8.0, 30.0):
                         oof_k = np.zeros(n, dtype=np.float64)
-                        for tr_i, va_i in folds:
-                            A_k = K_sc[tr_i].T @ K_sc[tr_i] + lam_k * K_cc + H_u_rk
-                            ck = np.linalg.solve(A_k, K_sc[tr_i].T @ r_rem[tr_i])
+                        lam_K = lam_k * K_cc
+                        for va_i, G_tr_u, rhs_tr in rk_fold_gram:
+                            ck = np.linalg.solve(G_tr_u + lam_K, rhs_tr)
                             oof_k[va_i] = K_sc[va_i] @ ck
                         mse_k = float(np.mean((r_rem - oof_k) ** 2))
                         if mse_k < best_rk_mse:
                             best_rk_mse = mse_k
-                            best_rk_cfg = (ell, lam_k, K_sc, K_cc, H_u_rk)
+                            best_rk_cfg = (ell, lam_k, G_rk_full, rhs_rk_full, K_cc, H_u_rk)
                             best_rk_oof = oof_k
 
                 rk_gain_rem = (base_rk_mse - best_rk_mse) / var_y
@@ -1459,11 +1471,11 @@ def merge_cross_modal_models(
                 rk_gain_vs_lin = (min(mse_lin_ref, mse_tot_before_rk) - mse_tot_rk) / var_y
                 if best_rk_cfg is not None and rk_gain_rem >= nl_thresh and rk_gain_vs_lin >= nl_thresh:
                     use_rkhs = True
-                    rkhs_ell, lam_rk, K_sc_rk, K_cc_rk, H_u_rk_f = best_rk_cfg
+                    rkhs_ell, lam_rk, G_rk_full, rhs_rk_full, K_cc_rk, H_u_rk_f = best_rk_cfg
                     Z_c_rk = Z_c_cand
                     rkhs_coef = np.linalg.solve(
-                        K_sc_rk.T @ K_sc_rk + lam_rk * K_cc_rk + H_u_rk_f,
-                        K_sc_rk.T @ r_rem,
+                        G_rk_full + lam_rk * K_cc_rk + H_u_rk_f,
+                        rhs_rk_full,
                     )
                     oof_nl_accum = oof_nl_accum + best_rk_oof
 
