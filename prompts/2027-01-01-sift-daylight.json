@@ -1,0 +1,17 @@
+{
+  "date": "2027-01-01",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "branch": "sift-science-loop",
+  "tested_code": "c2c31021f70506b20f67fd9158833d95e92e53b3",
+  "research_commits": [
+    "819d797beda29ab88a439b84662cbdf2e8f763d2",
+    "44c45427c39b86b17103aff1b268b772787020a5"
+  ],
+  "previous_prompt_commit": "36f954857ca4d96626f90e8fe4f73ace3f05b8ba",
+  "prompts": [
+    "can you start, and give it the key? or tell me where I can find it. then lets do a test run of 4 h during the day, evaluate if it works and does nothing stupid. can we give them the same seeds so they start from the same dataset? or does it not work that way"
+  ],
+  "report": "benchmarks/sift/daylight/README.md",
+  "packet_sha256": "af63a098c02a424e02568802206edf269b77aa84b6fd6bcf701f016e0432f128"
+}
