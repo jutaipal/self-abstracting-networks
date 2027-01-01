@@ -1,0 +1,86 @@
+{
+  "changed_vowel": {
+    "asr": {
+      "correct": 13,
+      "n": 60,
+      "null_mean": 12.0,
+      "p": 0.35
+    },
+    "nearest": {
+      "correct": 35,
+      "n": 60,
+      "null_mean": 12.0,
+      "p": 0.06666666666666667
+    }
+  },
+  "edit_pitch_max_cents": 5.613709526570119,
+  "edit_pitch_median_cents": 0.9868113678876379,
+  "no_onset_correct": 15,
+  "onset_correct": 24,
+  "onset_hits": {
+    "l": 8,
+    "m": 10,
+    "r": 3,
+    "w": 3
+  },
+  "onset_n": 60,
+  "packet_bytes": 404175,
+  "pcm_bytes": 2135088,
+  "per_shift": {
+    "-3": {
+      "asr": {
+        "correct": 5,
+        "n": 20,
+        "null_mean": 4.0,
+        "p": 0.26666666666666666
+      },
+      "nearest": {
+        "correct": 12,
+        "n": 20,
+        "null_mean": 4.0,
+        "p": 0.06666666666666667
+      }
+    },
+    "0": {
+      "asr": {
+        "correct": 4,
+        "n": 20,
+        "null_mean": 4.0,
+        "p": 0.8
+      },
+      "nearest": {
+        "correct": 11,
+        "n": 20,
+        "null_mean": 4.0,
+        "p": 0.06666666666666667
+      }
+    },
+    "4": {
+      "asr": {
+        "correct": 4,
+        "n": 20,
+        "null_mean": 4.0,
+        "p": 0.8
+      },
+      "nearest": {
+        "correct": 12,
+        "n": 20,
+        "null_mean": 4.0,
+        "p": 0.06666666666666667
+      }
+    }
+  },
+  "pitch_max_cents": 3.333115565633943,
+  "pitch_median_cents": 0.6122610573159983,
+  "raw_speech_critic": {
+    "a": "e",
+    "e": "u",
+    "i": "u",
+    "o": "u",
+    "u": "u"
+  },
+  "restored": 100,
+  "seed": 71023,
+  "selected_rank": 8,
+  "sidecar_bytes": 1824321
+}

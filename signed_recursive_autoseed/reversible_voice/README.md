@@ -175,3 +175,5 @@ voice-specific diagnostic makes no cross-domain architecture claim.
 ## Follow-up
 
 [Vela integration and acoustic feedback](VELA.md) adds an opt-in onset-only preset, a frozen English speech critic and a replay against real sustained vowels.
+
+[Start with real sung vowels](human/README.md) tests progressive waveform abstraction, backtracking and direct pitch and syllable edits. It is an independent experiment and leaves Vela's default path unchanged.
