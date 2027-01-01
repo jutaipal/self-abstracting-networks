@@ -22,7 +22,8 @@ for name, fn in runpy.run_path("tests/test_universal_math_graph_projector.py").i
 raise SystemExit(not unittest.TextTestRunner().run(suite).wasSuccessful())
 PY
 python3 -m benchmarks.urhasa.online.run "$out"
-for f in budget.tsv worlds.tsv summary.tsv policies.json.gz; do
+python3 -m benchmarks.urhasa.online.quotas > "$out/quotas.tsv"
+for f in quotas.tsv budget.tsv worlds.tsv summary.tsv policies.json.gz; do
     cmp "$root/online/results/$f" "$out/$f"
 done
 echo "Lean audit, focused tests and online policy records matched."

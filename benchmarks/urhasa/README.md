@@ -10,6 +10,8 @@ On the binary Boolean development example it invented `N(x,x)` while writing in 
 
 ## Use a pair of languages
 
+[Learn from the first paid reading](online/README.md) with `UrHASA.online`. This binary model estimates uncertainty while comparing repeats and new readings at every step.
+
 [Calibrate from archived repeats](calibration/README.md) with `UrHASA.calibrated` to compare a repeat, a new probe and stopping under one budget.
 
 For acoustic or other measured action effects, [UrHASA.interventions](voice/README.md) matches hidden controls and checks proposed edits on held-out cases.

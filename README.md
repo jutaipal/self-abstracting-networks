@@ -8,6 +8,8 @@ If successful, the program would improve predictive modelling, but also enable d
 
 ## urHASA research branch
 
+[Learn noise and allocate a single budget](benchmarks/urhasa/online/README.md) with `UrHASA.online`. All readings are paid. The archive-free binary pilot isolates the contributions of adaptive probe choice and flexible spending.
+
 [Learn a noise allowance and choose between repeating and measuring something new](benchmarks/urhasa/calibration/README.md) with `UrHASA.calibrated`. The estimate uses historical replicate pairs. Shared errors can make it overconfident.
 
 [Choose experiments under missing and noisy observations](benchmarks/urhasa/noise/README.md) with `UrHASA.noisy`. Lean 4 establishes a worst-case coverage optimum under explicit error and budget limits. The finite pilot compares adaptive, fixed-batch and greedy acquisition.

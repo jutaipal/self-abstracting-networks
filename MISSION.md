@@ -56,6 +56,8 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 
 ## urHASA branch objective
 
+[Online experiments](benchmarks/urhasa/online/README.md) start with no historical measurements. Compare adaptive and fixed spending limits, track simultaneous error coverage and retain persistent-fault failures.
+
 [Calibration and repeat choice](benchmarks/urhasa/calibration/README.md) tests whether independent repeats predict an error bound for an entire adaptive experiment. Keep calibration risk separate from allowed translation error and count failed predictions before evaluating optimality.
 
 [Incomplete evidence](benchmarks/urhasa/noise/README.md) adds a worst-case test. Maximise coverage of a fixed expression catalogue under bounded observation corruption, translation error and acquisition cost. Verify every feasible branch against an independent oracle and expose failures when the assumed noise bound is wrong.

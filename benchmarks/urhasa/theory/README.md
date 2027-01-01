@@ -8,6 +8,8 @@ This follow-up to the [urHASA writer](../README.md) studies the missing alignmen
 
 ## What is supplied and what is inferred
 
+[Online experiment design](Online.lean) proves a first-crossing inequality, a shared expenditure bound and expected coverage optimality. See the [assumptions, oracle and control tests](../online/README.md).
+
 [Calibrating the noise allowance](Calibration.lean) and [choosing whether to repeat](RepeatChoice.lean) cover historical replicate pairs and priced probes. See the [sampling assumptions and tests](../calibration/README.md).
 
 The [noisy observation extension](../noise/README.md) treats incomplete tables, bounded false answers, per-expression error and optimal adaptive acquisition. [Uncertain](Uncertain.lean), [NoisePlan](NoisePlan.lean) and [Repeat](Repeat.lean) have a [separate Lean audit](noise_audit.txt).
