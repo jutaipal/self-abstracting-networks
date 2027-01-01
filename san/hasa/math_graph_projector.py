@@ -1503,6 +1503,11 @@ class UniversalMathGraphProjector:
                 best_graph = cand_g
         return best_graph
 
+    def fit_contradictions(self, discovery, confirmation, *, error, interactions=True):
+        """Opt in to replicated-input contradiction discovery and active design."""
+        from .contradiction import discover
+        return discover(self, discovery, confirmation, error=error, interactions=interactions)
+
     def fit_empirical(
         self,
         X: np.ndarray,
