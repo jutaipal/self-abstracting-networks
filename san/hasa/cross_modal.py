@@ -1082,9 +1082,64 @@ class ModelMergeReport:
     used_neural_stabilizer: bool
     gigo_fallback_to_primary: bool
     stabilizer_disagreement_std: float
+    stabilizer_kind: str = "none"  # "none" | "schwartz" | "rkhs" | "schwartz+rkhs"
+    stabilizer_top_terms: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
+
+
+def _schwartz_poly2_basis(
+    Z: np.ndarray,
+    inv_cov: np.ndarray,
+    *,
+    tau: float = 2.0,
+    max_cross_dim: int = 16,
+) -> Tuple[np.ndarray, List[str]]:
+    """Deterministic Schwartz-space degree-2 Hermite-Gaussian basis:
+        phi_ii(z) = (z_i^2 - 1) * exp(-r^2 / (2 * tau * d))
+        phi_ij(z) = (z_i * z_j) * exp(-r^2 / (2 * tau * d))   (i < j, for d <= max_cross_dim)
+        phi_rad(z) = exp(-r^2 / (2 * d)) * exp(-r^2 / (2 * tau * d))
+    Every basis function is strictly in S(R^d) (decays super-exponentially to 0 as ||z|| -> inf),
+    strictly even (orthogonal to odd linear functions by parity), zero-RNG deterministic,
+    and directly readable as symbolic physical interaction terms.
+    """
+    n, d = Z.shape
+    d_safe = max(d, 1)
+    r2 = np.sum((Z @ inv_cov) * Z, axis=1)
+    env = np.exp(-r2 / (2.0 * float(tau) * d_safe))[:, None]
+    cols: List[np.ndarray] = []
+    names: List[str] = []
+    for i in range(d):
+        cols.append(Z[:, i] ** 2 - 1.0)
+        names.append(f"(z{i}^2-1)*env")
+    if d <= max_cross_dim:
+        for i in range(d):
+            for j in range(i + 1, d):
+                cols.append(Z[:, i] * Z[:, j])
+                names.append(f"z{i}*z{j}*env")
+    cols.append(np.exp(-0.5 * r2 / d_safe))
+    names.append("radial_bump*env")
+    return np.column_stack(cols) * env, names
+
+
+def _mahalanobis_rbf_kernel(
+    A: np.ndarray,
+    B: np.ndarray,
+    L_inv_cov: np.ndarray,
+    ell_scale: float,
+) -> np.ndarray:
+    """Analytic Mahalanobis-whitened RBF kernel (exact deterministic h -> inf kernel limit):
+        k(a, b) = exp(-||L^T (a - b)||^2 / (2 * d * ell_scale^2))
+    Strictly bounded in (0, 1] and vanishes super-exponentially to 0 far OOD.
+    """
+    d_safe = max(A.shape[1], 1)
+    Aw = A @ L_inv_cov
+    Bw = B @ L_inv_cov
+    na = np.sum(Aw ** 2, axis=1, keepdims=True)
+    nb = np.sum(Bw ** 2, axis=1, keepdims=True).T
+    d2 = np.maximum(0.0, na + nb - 2.0 * (Aw @ Bw.T))
+    return np.exp(-d2 / (2.0 * d_safe * (float(ell_scale) ** 2)))
 
 
 class ReconciledModel:
@@ -1266,86 +1321,165 @@ def merge_cross_modal_models(
         r2_lin_inc_gain = float((mse_baseline - best_oof_mse) / var_y)
         use_lin_bridge = r2_lin_inc_gain >= float(min_oof_gain_r2)
 
-        # Optional capacity-collapsing, orthogonal-deflated, OOD-anchored Red Plenty Neural Stabilizer!
-        # Bounded tanh basis on Zs_std, orthogonally deflated strictly INSIDE each CV fold against
-        # linear span [Zs_std, 1] (zero linear double-counting and zero pre-fold leakage),
-        # stabilized to 0 on unlabeled OOD Xu, and collapsed to exact 0 unless OOF MSE strictly improves!
-        use_nl_stab = False
-        W_nl_enc: Optional[np.ndarray] = None
-        b_nl_enc: Optional[np.ndarray] = None
-        P_defl_lin: Optional[np.ndarray] = None
-        w_nl_res: Optional[np.ndarray] = None
+        # Deterministic Two-Stage Pure-Math Nonlinear Stabilizer (replaces noisy random tanh):
+        #   Stage 1 — Schwartz Hermite-Gaussian S(R^d) symbolic quadratic + radial basis
+        #   Stage 2 — Analytic Mahalanobis RBF-RKHS (exact h -> inf deterministic kernel limit)
+        # Both live strictly in Schwartz space (vanish super-exponentially to exact 0 far OOD),
+        # carry Gol'shtein-Tret'yakov unlabeled OOD anchoring (Xu), have zero RNG variance, and
+        # collapse cleanly to exact 0 whenever residual is linear or pure noise!
+        use_schwartz = False
+        use_rkhs = False
+        tau_sch = 2.0
+        w_sch: Optional[np.ndarray] = None
+        rkhs_ell = 1.1
+        Z_c_rk: Optional[np.ndarray] = None
+        rkhs_coef: Optional[np.ndarray] = None
+        L_inv_cov = np.linalg.cholesky(inv_cov_z)
+        stab_top_terms: List[str] = []
+
         oof_total_corr = best_oof_corr.copy() if use_lin_bridge else (
             oof_b0.copy() if mse_b0_oof < mse_raw_primary else np.zeros(n, dtype=np.float64)
         )
         final_oof_mse = best_oof_mse if use_lin_bridge else mse_baseline
 
         if enable_neural_stabilizer and n >= 24 and neural_hidden_dim >= 4:
-            rng_nl = np.random.default_rng(seed + 777)
-            h_dim = int(neural_hidden_dim)
-            W_e = rng_nl.normal(0.0, 0.9 / math.sqrt(max(dz, 1)), size=(dz, h_dim))
-            b_e = rng_nl.uniform(-1.2, 1.2, size=(1, h_dim))
-            H_s_raw = np.tanh(Zs_std @ W_e + b_e)
+            # Strict linear-collapse reference: unshrunk in-fold linear OOF MSE on Zs_b.
+            # Neither nonlinear stage may fire on leftover linear slope caused by H_unlab shrinkage!
+            oof_lin_ref = np.zeros(n, dtype=np.float64)
+            I_ref = np.eye(dz + 1, dtype=np.float64) * 1e-2
+            I_ref[-1, -1] = 1e-6
+            for tr_i, va_i in folds:
+                w_rf = np.linalg.solve(Zs_b[tr_i].T @ Zs_b[tr_i] + I_ref, Zs_b[tr_i].T @ resid_s[tr_i])
+                oof_lin_ref[va_i] = Zs_b[va_i] @ w_rf
+            mse_lin_ref = min(mse_baseline, float(np.mean((resid_s - oof_lin_ref) ** 2)))
 
-            # Precompute unlabeled manifold weights once; project Hu inside each fold for strict hygiene
             has_unlab_nl = (Xu is not None) and bool(Z_blocks_u)
+            Zu_s_nl: Optional[np.ndarray] = None
+            wu_nl: Optional[np.ndarray] = None
+            scale_unlab_nl = 0.0
             if has_unlab_nl:
                 Z_u_nl = np.hstack(Z_blocks_u)
                 Zu_s_nl = (Z_u_nl - mu_z[None, :]) / sd_z[None, :]
-                Zu_b_nl = np.hstack([Zu_s_nl, np.ones((len(Zu_s_nl), 1))])
-                Hu_raw_nl = np.tanh(Zu_s_nl @ W_e + b_e)
                 m2_un = np.sum((Zu_s_nl @ inv_cov_z) * Zu_s_nl, axis=1)
-                wu_nl = np.minimum(3.0, 0.15 + np.maximum(0.0, m2_un / max(dz, 1) - 1.5))
-                scale_unlab_nl = float(unlabeled_stab_weight) * (n / max(len(Hu_raw_nl), 1))
+                wu_nl = np.minimum(2.0, 0.05 + np.maximum(0.0, m2_un / max(dz, 1) - 2.0))
+                scale_unlab_nl = float(unlabeled_stab_weight) * 0.5 * (n / max(len(Zu_s_nl), 1))
 
-            # Target strictly the remaining residual after linear bridge (or after intercept baseline)
+            nl_thresh = max(0.02, float(min_oof_gain_r2))
             base_oof_lin = oof_total_corr.copy()
-            r_after_lin = resid_s - base_oof_lin
-            base_nl_mse = float(np.mean(r_after_lin ** 2))
-            best_nl_mse = base_nl_mse
-            best_nl_alpha = 10.0
-            best_nl_oof = np.zeros(n, dtype=np.float64)
-            I_h = np.eye(h_dim, dtype=np.float64)
+            r_rem = resid_s - base_oof_lin
+            oof_nl_accum = np.zeros(n, dtype=np.float64)
 
-            # Precompute strict in-fold orthogonal deflation matrices once across alpha grid
-            fold_nl_cache = []
-            for tr_i, va_i in folds:
-                P_f = np.linalg.lstsq(Zs_b[tr_i], H_s_raw[tr_i], rcond=None)[0]
-                H_tr_def = H_s_raw[tr_i] - Zs_b[tr_i] @ P_f
-                H_va_def = H_s_raw[va_i] - Zs_b[va_i] @ P_f
-                if has_unlab_nl:
-                    Hu_def_f = Hu_raw_nl - Zu_b_nl @ P_f
-                    H_nl_u_f = scale_unlab_nl * ((Hu_def_f.T * wu_nl[None, :]) @ Hu_def_f)
+            # --- Stage 1: Schwartz Hermite-Gaussian S(R^d) symbolic quadratic + radial basis ---
+            base_sch_mse = float(np.mean(r_rem ** 2))
+            best_sch_mse = base_sch_mse
+            best_sch_cfg: Optional[Tuple[float, float, np.ndarray, np.ndarray, List[str]]] = None
+            best_sch_oof = np.zeros(n, dtype=np.float64)
+            for tau in (1.5, 3.0):
+                Phi_s, phi_names = _schwartz_poly2_basis(Zs_std, inv_cov_z, tau=tau)
+                dp = Phi_s.shape[1]
+                H_u_sch = np.zeros((dp, dp), dtype=np.float64)
+                if has_unlab_nl and Zu_s_nl is not None and wu_nl is not None:
+                    Phi_u, _ = _schwartz_poly2_basis(Zu_s_nl, inv_cov_z, tau=tau)
+                    H_u_sch = scale_unlab_nl * ((Phi_u.T * wu_nl[None, :]) @ Phi_u)
+                I_p = np.eye(dp, dtype=np.float64)
+                for a_s in (0.1, 1.0, 5.0, 20.0, 80.0):
+                    oof_p = np.zeros(n, dtype=np.float64)
+                    for tr_i, va_i in folds:
+                        wp = np.linalg.solve(
+                            Phi_s[tr_i].T @ Phi_s[tr_i] + a_s * I_p + H_u_sch,
+                            Phi_s[tr_i].T @ r_rem[tr_i],
+                        )
+                        oof_p[va_i] = Phi_s[va_i] @ wp
+                    mse_p = float(np.mean((r_rem - oof_p) ** 2))
+                    if mse_p < best_sch_mse:
+                        best_sch_mse = mse_p
+                        best_sch_cfg = (tau, a_s, H_u_sch, Phi_s, phi_names)
+                        best_sch_oof = oof_p
+
+            sch_gain_rem = (base_sch_mse - best_sch_mse) / var_y
+            mse_tot_sch = float(np.mean((resid_s - (base_oof_lin + best_sch_oof)) ** 2))
+            sch_gain_vs_lin = (mse_lin_ref - mse_tot_sch) / var_y
+            if best_sch_cfg is not None and sch_gain_rem >= nl_thresh and sch_gain_vs_lin >= nl_thresh:
+                use_schwartz = True
+                tau_sch, a_sch, H_u_sch, Phi_s_sch, phi_names_sch = best_sch_cfg
+                w_sch = np.linalg.solve(
+                    Phi_s_sch.T @ Phi_s_sch + a_sch * np.eye(Phi_s_sch.shape[1]) + H_u_sch,
+                    Phi_s_sch.T @ r_rem,
+                )
+                # Extract top-3 symbolic Schwartz interaction terms by standardized contribution
+                contrib = np.abs(w_sch) * np.maximum(Phi_s_sch.std(axis=0), 1e-12)
+                top_idx = np.argsort(contrib)[::-1][:3]
+                stab_top_terms = [
+                    f"{w_sch[idx]:+.3f}*{phi_names_sch[idx]}"
+                    for idx in top_idx
+                    if contrib[idx] > 1e-4
+                ]
+                oof_nl_accum = oof_nl_accum + best_sch_oof
+                r_rem = r_rem - best_sch_oof
+
+            # --- Stage 2: Analytic Mahalanobis RBF-RKHS (deterministic h -> inf limit) ---
+            # Only fires if genuinely non-linear variance remains beyond linear + Stage 1!
+            base_rk_mse = float(np.mean(r_rem ** 2))
+            mse_tot_before_rk = float(np.mean((resid_s - (base_oof_lin + oof_nl_accum)) ** 2))
+            if (min(mse_lin_ref, mse_tot_before_rk) / var_y) >= nl_thresh:
+                m_cap = min(n, max(32, min(160, int(neural_hidden_dim) * 6)))
+                if n <= m_cap:
+                    Z_c_cand = Zs_std
                 else:
-                    H_nl_u_f = np.zeros((h_dim, h_dim), dtype=np.float64)
-                fold_nl_cache.append((tr_i, va_i, H_tr_def, H_va_def, H_nl_u_f))
+                    # Strictly deterministic radius-stratified landmarks (zero RNG)
+                    r2_s = np.sum((Zs_std @ inv_cov_z) * Zs_std, axis=1)
+                    order = np.argsort(r2_s, kind="mergesort")
+                    idx_c = order[np.linspace(0, n - 1, m_cap, dtype=int)]
+                    Z_c_cand = Zs_std[idx_c]
+                m_rk = len(Z_c_cand)
+                best_rk_mse = base_rk_mse
+                best_rk_cfg: Optional[Tuple[float, float, np.ndarray, np.ndarray, np.ndarray]] = None
+                best_rk_oof = np.zeros(n, dtype=np.float64)
+                for ell in (0.7, 1.1, 1.7):
+                    K_sc = _mahalanobis_rbf_kernel(Zs_std, Z_c_cand, L_inv_cov, ell)
+                    K_cc = _mahalanobis_rbf_kernel(Z_c_cand, Z_c_cand, L_inv_cov, ell) + 1e-6 * np.eye(m_rk)
+                    H_u_rk = np.zeros((m_rk, m_rk), dtype=np.float64)
+                    if has_unlab_nl and Zu_s_nl is not None and wu_nl is not None:
+                        K_uc = _mahalanobis_rbf_kernel(Zu_s_nl, Z_c_cand, L_inv_cov, ell)
+                        H_u_rk = scale_unlab_nl * ((K_uc.T * wu_nl[None, :]) @ K_uc)
+                    for lam_k in (0.05, 0.3, 1.5, 8.0, 30.0):
+                        oof_k = np.zeros(n, dtype=np.float64)
+                        for tr_i, va_i in folds:
+                            A_k = K_sc[tr_i].T @ K_sc[tr_i] + lam_k * K_cc + H_u_rk
+                            ck = np.linalg.solve(A_k, K_sc[tr_i].T @ r_rem[tr_i])
+                            oof_k[va_i] = K_sc[va_i] @ ck
+                        mse_k = float(np.mean((r_rem - oof_k) ** 2))
+                        if mse_k < best_rk_mse:
+                            best_rk_mse = mse_k
+                            best_rk_cfg = (ell, lam_k, K_sc, K_cc, H_u_rk)
+                            best_rk_oof = oof_k
 
-            for a_nl in (1.0, 5.0, 20.0, 80.0):
-                oof_n = np.zeros(n, dtype=np.float64)
-                for tr_i, va_i, H_tr_def, H_va_def, H_nl_u_f in fold_nl_cache:
-                    A_nl = H_tr_def.T @ H_tr_def + a_nl * I_h + H_nl_u_f
-                    wn = np.linalg.solve(A_nl, H_tr_def.T @ r_after_lin[tr_i])
-                    oof_n[va_i] = H_va_def @ wn
-                mse_n = float(np.mean((r_after_lin - oof_n) ** 2))
-                if mse_n < best_nl_mse:
-                    best_nl_mse = mse_n
-                    best_nl_alpha = a_nl
-                    best_nl_oof = oof_n
+                rk_gain_rem = (base_rk_mse - best_rk_mse) / var_y
+                mse_tot_rk = float(np.mean((resid_s - (base_oof_lin + oof_nl_accum + best_rk_oof)) ** 2))
+                rk_gain_vs_lin = (min(mse_lin_ref, mse_tot_before_rk) - mse_tot_rk) / var_y
+                if best_rk_cfg is not None and rk_gain_rem >= nl_thresh and rk_gain_vs_lin >= nl_thresh:
+                    use_rkhs = True
+                    rkhs_ell, lam_rk, K_sc_rk, K_cc_rk, H_u_rk_f = best_rk_cfg
+                    Z_c_rk = Z_c_cand
+                    rkhs_coef = np.linalg.solve(
+                        K_sc_rk.T @ K_sc_rk + lam_rk * K_cc_rk + H_u_rk_f,
+                        K_sc_rk.T @ r_rem,
+                    )
+                    oof_nl_accum = oof_nl_accum + best_rk_oof
 
-            nl_gain_r2 = (base_nl_mse - best_nl_mse) / var_y
-            if nl_gain_r2 >= max(0.02, float(min_oof_gain_r2)):
-                use_nl_stab = True
-                P_defl = np.linalg.lstsq(Zs_b, H_s_raw, rcond=None)[0]
-                H_s_def = H_s_raw - Zs_b @ P_defl
-                if has_unlab_nl:
-                    Hu_def = Hu_raw_nl - Zu_b_nl @ P_defl
-                    H_nl_unlab = scale_unlab_nl * ((Hu_def.T * wu_nl[None, :]) @ Hu_def)
-                else:
-                    H_nl_unlab = np.zeros((h_dim, h_dim), dtype=np.float64)
-                W_nl_enc, b_nl_enc, P_defl_lin = W_e, b_e, P_defl
-                w_nl_res = np.linalg.solve(H_s_def.T @ H_s_def + best_nl_alpha * I_h + H_nl_unlab, H_s_def.T @ r_after_lin)
-                oof_total_corr = base_oof_lin + best_nl_oof
+            if use_schwartz or use_rkhs:
+                oof_total_corr = base_oof_lin + oof_nl_accum
                 final_oof_mse = float(np.mean((resid_s - oof_total_corr) ** 2))
+
+        use_nl_stab = use_schwartz or use_rkhs
+        if use_schwartz and use_rkhs:
+            stab_kind = "schwartz+rkhs"
+        elif use_schwartz:
+            stab_kind = "schwartz"
+        elif use_rkhs:
+            stab_kind = "rkhs"
+        else:
+            stab_kind = "none"
 
         r2_merged = float(1.0 - final_oof_mse / var_y)
         r2_inc_gain = float((mse_baseline - final_oof_mse) / var_y)
@@ -1366,6 +1500,8 @@ def merge_cross_modal_models(
                 used_neural_stabilizer=False,
                 gigo_fallback_to_primary=True,
                 stabilizer_disagreement_std=round(float(np.std(resid_s)), 4),
+                stabilizer_kind="none",
+                stabilizer_top_terms=[],
             )
             return ReconciledModel(
                 predict_fn=lambda X_in: _call_model(p_model, X_in).ravel(),
@@ -1379,9 +1515,10 @@ def merge_cross_modal_models(
             w_res = np.zeros(dz + 1, dtype=np.float64)
             if mse_b0_oof < mse_raw_primary:
                 w_res[-1] = float(np.mean(resid_s))
-        # Residual variance for Kantorovich OOD precision shrinkage of the injected correction
+        # Residual variance for Kantorovich OOD precision shrinkage of the linear correction
         v_sig_res = max(1e-6, float(np.var(resid_s) - final_oof_mse))
         v_err_res = max(1e-6, float(final_oof_mse))
+        base_alpha_k = kantorovich_optimal_alpha(v_sig_res, v_err_res)
 
         def _pred_cross(X_in: np.ndarray) -> np.ndarray:
             Xa = np.atleast_2d(np.asarray(X_in, dtype=np.float64))
@@ -1394,17 +1531,19 @@ def merge_cross_modal_models(
                 z_blks.append(zm)
             Zm = (np.hstack(z_blks) - mu_z[None, :]) / sd_z[None, :]
             Zb = np.hstack([Zm, np.ones((len(Xa), 1), dtype=np.float64)])
-            raw_corr = Zb @ w_res
-            if use_nl_stab and W_nl_enc is not None and b_nl_enc is not None and P_defl_lin is not None and w_nl_res is not None:
-                H_in = np.tanh(Zm @ W_nl_enc + b_nl_enc) - Zb @ P_defl_lin
-                raw_corr = raw_corr + H_in @ w_nl_res
-            # Smooth Kantorovich Mahalanobis shrinkage back to primary model far OOD!
+            # Smooth Kantorovich Mahalanobis shrinkage on the linear bridge back to primary far OOD
             m2 = np.sum((Zm @ inv_cov_z) * Zm, axis=1)
             ood_inf = 1.0 + 0.5 * (np.maximum(0.0, m2 / max(dz, 1) - 1.5) ** 2)
             shrink = np.array([kantorovich_optimal_alpha(v_sig_res, v_err_res * float(inf)) for inf in ood_inf])
-            base_alpha = kantorovich_optimal_alpha(v_sig_res, v_err_res)
-            rel_shrink = shrink / max(base_alpha, 1e-6)
-            return base + rel_shrink * raw_corr
+            rel_shrink = shrink / max(base_alpha_k, 1e-6)
+            corr = rel_shrink * (Zb @ w_res)
+            # Stage 1 & Stage 2 already live strictly in Schwartz space (super-exponential decay to 0 OOD)
+            if use_schwartz and w_sch is not None:
+                Phi_m, _ = _schwartz_poly2_basis(Zm, inv_cov_z, tau=tau_sch)
+                corr = corr + Phi_m @ w_sch
+            if use_rkhs and Z_c_rk is not None and rkhs_coef is not None:
+                corr = corr + _mahalanobis_rbf_kernel(Zm, Z_c_rk, L_inv_cov, rkhs_ell) @ rkhs_coef
+            return base + corr
 
         def _unc_cross(X_in: np.ndarray) -> np.ndarray:
             Xa = np.atleast_2d(np.asarray(X_in, dtype=np.float64))
@@ -1430,6 +1569,8 @@ def merge_cross_modal_models(
             used_neural_stabilizer=use_nl_stab,
             gigo_fallback_to_primary=False,
             stabilizer_disagreement_std=round(float(np.std(oof_total_corr)), 4),
+            stabilizer_kind=stab_kind,
+            stabilizer_top_terms=stab_top_terms,
         )
         return ReconciledModel(predict_fn=_pred_cross, uncertainty_fn=_unc_cross, report=rep)
 

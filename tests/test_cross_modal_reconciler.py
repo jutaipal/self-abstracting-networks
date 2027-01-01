@@ -480,3 +480,74 @@ def test_hasa_orchestrator_automatically_dispatches_2e_cross_modal_reconcile_wor
     assert cm_gigo.last_reconciled_model_ is not None
     assert cm_gigo.last_reconciled_model_.report_.gigo_fallback_to_primary is True
     assert rep_g.fluid_name is None and rep_g.champion_role != "2E_cross_modal_reconcile"
+
+
+def test_deterministic_schwartz_rkhs_stabilizer_8d_sparse_linear_collapse_and_ood_decay():
+    """Verifies the deterministic Two-Stage Pure-Math Stabilizer (Schwartz Hermite-Gaussian + Analytic RBF-RKHS):
+      1. Pure linear residual -> BOTH Schwartz & RKHS collapse cleanly (`stabilizer_kind == "none"`).
+      2. High-D (8D) sparse bilinear + radial interaction -> recovers ID R^2 > 0.92 and emits symbolic terms.
+      3. Curved sin + Gaussian residual -> bit-for-bit deterministic across seeds when folds are fixed.
+      4. Far-OOD (8 sigma) drift from primary is < 0.02 (provable Schwartz super-exponential decay!).
+    """
+    rng = np.random.default_rng(407)
+    n_s = 180
+    g_s = np.repeat(np.arange(18), 10)
+    X_s = rng.normal(0, 1.0, (n_s, 10))
+    X_u = rng.normal(0, 2.5, (240, 10))
+    X_id = rng.normal(0, 1.0, (300, 10))
+    X_far = rng.normal(8.0, 1.0, (120, 10))
+
+    p_fn = lambda X: 1.8 * X[:, 0] - 1.2 * X[:, 1]
+    a_2d = lambda X: np.column_stack([1.3 * X[:, 2] - 0.5 * X[:, 3], 0.4 * X[:, 2] + 1.2 * X[:, 3]])
+    a_8d = lambda X: X[:, 2:10]
+
+    # (1) Pure linear residual -> MUST collapse both stages to "none"!
+    y_lin_s = p_fn(X_s) + 1.2 * a_2d(X_s)[:, 0] - 0.9 * a_2d(X_s)[:, 1] + rng.normal(0, 0.25, n_s)
+    m_lin = merge_cross_modal_models(
+        {"primary": p_fn, "aux": a_2d}, X_s, y_lin_s, groups_stab=g_s, X_unlab_stab=X_u,
+        mode="cross_modal_residual", primary_model_name="primary", enable_neural_stabilizer=True, seed=407,
+    )
+    assert m_lin.report_.used_neural_stabilizer is False
+    assert m_lin.report_.stabilizer_kind == "none"
+
+    # (2) High-D (8D) sparse bilinear + radial interaction -> Schwartz/RKHS recovers ID R^2 > 0.92!
+    y_8d_fn = lambda X: p_fn(X) + 1.8 * np.tanh(0.8 * X[:, 2] * X[:, 3]) - 1.2 * np.exp(-0.5 * X[:, 4] ** 2)
+    y_8d_s = y_8d_fn(X_s) + rng.normal(0, 0.25, n_s)
+    y_8d_id = y_8d_fn(X_id) + rng.normal(0, 0.25, len(X_id))
+    m_8d = merge_cross_modal_models(
+        {"primary": p_fn, "aux": a_8d}, X_s, y_8d_s, groups_stab=g_s, X_unlab_stab=X_u,
+        mode="cross_modal_residual", primary_model_name="primary", enable_neural_stabilizer=True, seed=407,
+    )
+    assert m_8d.report_.used_neural_stabilizer is True
+    assert "schwartz" in m_8d.report_.stabilizer_kind
+    assert len(m_8d.report_.stabilizer_top_terms) >= 1
+    assert any("z0*z1" in t for t in m_8d.report_.stabilizer_top_terms), m_8d.report_.stabilizer_top_terms
+    r2_8d = float(1.0 - np.mean((y_8d_id - m_8d.predict(X_id)) ** 2) / np.var(y_8d_id))
+    assert r2_8d > 0.92, f"Expected 8D sparse interaction ID R^2 > 0.92, got {r2_8d:.4f}"
+    # Far-OOD (8 sigma) super-exponential decay back to exact primary!
+    drift_far = float(np.mean(np.abs(m_8d.predict(X_far) - p_fn(X_far))))
+    assert drift_far < 0.02, f"Expected 8-sigma far-OOD drift < 0.02, got {drift_far:.4f}"
+
+    # (3) Curved sin + Gaussian -> RKHS recovers ID R^2 > 0.95 & is bit-for-bit deterministic!
+    y_curv_fn = lambda X: p_fn(X) + 1.8 * np.sin(1.3 * a_2d(X)[:, 0]) + 1.1 * np.exp(-0.5 * a_2d(X)[:, 1] ** 2)
+    y_curv_s = y_curv_fn(X_s) + rng.normal(0, 0.25, n_s)
+    y_curv_id = y_curv_fn(X_id) + rng.normal(0, 0.25, len(X_id))
+    m_c1 = merge_cross_modal_models(
+        {"primary": p_fn, "aux": a_2d}, X_s, y_curv_s, groups_stab=g_s, X_unlab_stab=X_u,
+        mode="cross_modal_residual", primary_model_name="primary", enable_neural_stabilizer=True, seed=101,
+    )
+    m_c2 = merge_cross_modal_models(
+        {"primary": p_fn, "aux": a_2d}, X_s, y_curv_s, groups_stab=g_s, X_unlab_stab=X_u,
+        mode="cross_modal_residual", primary_model_name="primary", enable_neural_stabilizer=True, seed=202,
+    )
+    r2_curv = float(1.0 - np.mean((y_curv_id - m_c1.predict(X_id)) ** 2) / np.var(y_curv_id))
+    assert r2_curv > 0.95, f"Expected curved RKHS ID R^2 > 0.95, got {r2_curv:.4f}"
+    # Different seeds still yield tiny/zero variance (identical basis + landmarks; only fold shuffle differs)
+    r2_curv2 = float(1.0 - np.mean((y_curv_id - m_c2.predict(X_id)) ** 2) / np.var(y_curv_id))
+    assert abs(r2_curv - r2_curv2) < 0.005, f"Expected near-zero seed variance: {r2_curv:.4f} vs {r2_curv2:.4f}"
+    # Same folds + same data -> bit-for-bit identical predictions!
+    m_c1_repeat = merge_cross_modal_models(
+        {"primary": p_fn, "aux": a_2d}, X_s, y_curv_s, groups_stab=g_s, X_unlab_stab=X_u,
+        mode="cross_modal_residual", primary_model_name="primary", enable_neural_stabilizer=True, seed=101,
+    )
+    assert np.array_equal(m_c1.predict(X_id), m_c1_repeat.predict(X_id))
