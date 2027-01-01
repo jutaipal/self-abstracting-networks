@@ -1,0 +1,61 @@
+{
+  "dataset": {
+    "body-ann.feather": [
+      "https://storage.googleapis.com/flyem-male-cns/v0.9/connectome-data/flat-connectome/body-annotations-male-cns-v0.9-minconf-0.5.feather",
+      "f48c3143f0e8920fa1b4799c9ae51c8c"
+    ],
+    "weights.feather": [
+      "https://storage.googleapis.com/flyem-male-cns/v0.9/connectome-data/flat-connectome/connectome-weights-male-cns-v0.9-minconf-0.5.feather",
+      "041906b37b2c3f51267547a7c6d5cca7"
+    ],
+    "connectomics.zip": [
+      "https://data.caltech.edu/api/records/j5ncb-76c22/files/connectomics.zip/content",
+      "1d77943d8f6124bcdc1b1cc9e0d8154b"
+    ],
+    "2p.zip": [
+      "https://data.caltech.edu/api/records/j5ncb-76c22/files/2p.zip/content",
+      "e87f147b85bb860c5a37312ffcf79fc7"
+    ],
+    "free_flight.zip": [
+      "https://data.caltech.edu/api/records/j5ncb-76c22/files/free_flight.zip/content",
+      "2fcd8104007d4f6d1e0a5cb103ca2ce7"
+    ]
+  },
+  "base": "72597af4a5796ad8c5984a2a1a30d613530b7ffb",
+  "graph": "male CNS v0.9",
+  "archive": "10.22002/j5ncb-76c22",
+  "seeds": [
+    270646,
+    270647,
+    270648,
+    270649,
+    270650,
+    270651
+  ],
+  "repeated": "downstream from verified raw graph subset, every result byte compared",
+  "sha256": {
+    "blind.csv": "23cec6d69ff92afdc1b6077432ab47d567535e81a083b97a408739fc8bfc7a10",
+    "direct.csv": "b46cb06c96df9219095f3e93a98853a21c9b0db67d9da40f56433b10db3cf16d",
+    "flight.csv.gz": "087a0aaeba029d49e889da164b7694064623c78efb3d641f18d630ca90420a73",
+    "flight.json": "16dca8cb4042e5ee3b765f737aeb1f1ff7a390b34a9f628281af2015f4ad4c7e",
+    "fly_means.csv": "2ff4504227f3de5664521cf76200afed7c0e9bf19a0d0b6c7b759d8469db64b0",
+    "hidden.json": "7fff8756f34c216de82c5760fb0e140bcf2dd337de2bb6f01fdda93311297c35",
+    "hidden_models.json.gz": "80ffa997ee244cc0c2e4d3a2d62e78e3f130704ed882c7c4ea726f5b55251403",
+    "imaging.csv.gz": "86e05e5e1e4daf61cd7eda692d6ba89349ee1c7d823b8ee4c25cd1142fc111c7",
+    "interventions.json": "dac45e1dc17eb9a6c4dd60c6808ee1db8312c7defd960a26ecbec6ba6a872abb",
+    "laterality.csv": "52af8cd24e68b2eef76b5b36764c5015c6354b9f79f73b21876d4404a72f576c",
+    "motor_deltas.csv": "793ba66f043b6d02c433a402dd9d26613f43f0b08d4abb08eb69c4dd6c518b2f",
+    "motor_sessions.csv": "2e76d7486ae809392c1227cbbcff47435fb54e1834fee78663e47a2d1e49194d",
+    "motor_test.json": "5c849641eef42fced8be93fa60b979ec149e7271cebd36c5afa17740c4b4c45c",
+    "paired.json": "e38dd58e6e798dd2a8d23b179bc024ab327c69a16b113fa9e487165845c3e917",
+    "replication.json": "adac18dd7b9e389c600a7cf0ba18b03e2d871bb9b387cf661f159fdaf8cb2323",
+    "robustness.json": "677517a3738385980aa63e9922721039d0280ac59324c3aef840e1d266cfa4a9",
+    "scan.json": "b24a94a57bcafb91710112ad9b7c473edf925091c7a65e693b1e86d1d224435a",
+    "six_sites.json": "215af402c82bb954c40eadc5361560e35e5e71969fb3defab583bc66723c123b",
+    "survey.csv": "fb8d4c5cee9d9fd797050b22cee92a0af3cc340136922ef8625cbae04c6348f9",
+    "survey.json": "e637a2ef7cb5af670b29aad56b6aa538d833612b15740261ecaac0988131bb78",
+    "triples.csv": "0ccebd077f1e311f5cbe8ddb84dceaffb095a9bc49d432dd5d0a730e0f12b705",
+    "visual_partners.csv": "d2075168d165552c3b392193d2641f43e69ae4a8f1fce37d4bd134dedb998bef",
+    "witness.json": "4893a6d527a9682f5db55a8637f604c327a2a2c3ba45d86d6d8b34fd076379d6"
+  }
+}

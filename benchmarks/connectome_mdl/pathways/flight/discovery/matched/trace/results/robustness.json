@@ -1,0 +1,375 @@
+{
+ "maxrank": {
+  "1": 1,
+  "2": 2,
+  "3": 3
+ },
+ "mismatch": [
+  {
+   "sigma": 0,
+   "design": "1x4",
+   "ratio": 0.02420360611911264,
+   "gain_error": 0.06108093866821668,
+   "per_case_p95": 0.07166146598670417
+  },
+  {
+   "sigma": 0,
+   "design": "2x2",
+   "ratio": 0.025056971989093117,
+   "gain_error": 0.03337557516487714,
+   "per_case_p95": 0.07613537377425764
+  },
+  {
+   "sigma": 0,
+   "design": "1x6",
+   "ratio": 0.019753430181689513,
+   "gain_error": 0.04748876579926561,
+   "per_case_p95": 0.05816296704698025
+  },
+  {
+   "sigma": 0,
+   "design": "2x4",
+   "ratio": 0.00613045587950716,
+   "gain_error": 0.008320635019724321,
+   "per_case_p95": 0.01928205382334017
+  },
+  {
+   "sigma": 0,
+   "design": "2x6",
+   "ratio": 0.0058529137103416565,
+   "gain_error": 0.007855208670397457,
+   "per_case_p95": 0.019512019435927053
+  },
+  {
+   "sigma": 0.05,
+   "design": "1x4",
+   "ratio": 0.18042623515548958,
+   "gain_error": 0.45445767416610666,
+   "per_case_p95": 0.4201284860256487
+  },
+  {
+   "sigma": 0.05,
+   "design": "2x2",
+   "ratio": 0.08156349175870532,
+   "gain_error": 0.09552131563087082,
+   "per_case_p95": 0.16667647963353394
+  },
+  {
+   "sigma": 0.05,
+   "design": "1x6",
+   "ratio": 0.13339308773840916,
+   "gain_error": 0.31784422874645596,
+   "per_case_p95": 0.2980396431587877
+  },
+  {
+   "sigma": 0.05,
+   "design": "2x4",
+   "ratio": 0.05264562638713695,
+   "gain_error": 0.07208621057045127,
+   "per_case_p95": 0.12044922614760761
+  },
+  {
+   "sigma": 0.05,
+   "design": "2x6",
+   "ratio": 0.051226155103399486,
+   "gain_error": 0.07008869902659885,
+   "per_case_p95": 0.1187383891677726
+  },
+  {
+   "sigma": 0.1,
+   "design": "1x4",
+   "ratio": 0.34631979124039597,
+   "gain_error": 0.8773969454160935,
+   "per_case_p95": 0.759283290611177
+  },
+  {
+   "sigma": 0.1,
+   "design": "2x2",
+   "ratio": 0.15657187540206294,
+   "gain_error": 0.18131126363748373,
+   "per_case_p95": 0.32047460770058195
+  },
+  {
+   "sigma": 0.1,
+   "design": "1x6",
+   "ratio": 0.25259748670303056,
+   "gain_error": 0.603038257971902,
+   "per_case_p95": 0.5477262415649861
+  },
+  {
+   "sigma": 0.1,
+   "design": "2x4",
+   "ratio": 0.10119679186923257,
+   "gain_error": 0.14156290424114776,
+   "per_case_p95": 0.2228155123142563
+  },
+  {
+   "sigma": 0.1,
+   "design": "2x6",
+   "ratio": 0.09814118915597508,
+   "gain_error": 0.13795658102600283,
+   "per_case_p95": 0.22812282593981886
+  },
+  {
+   "sigma": 0.2,
+   "design": "1x4",
+   "ratio": 0.7329640026014171,
+   "gain_error": 1.934610441842476,
+   "per_case_p95": 1.5419288212210098
+  },
+  {
+   "sigma": 0.2,
+   "design": "2x2",
+   "ratio": 0.3096722667535347,
+   "gain_error": 0.3584077286061389,
+   "per_case_p95": 0.6180532183403955
+  },
+  {
+   "sigma": 0.2,
+   "design": "1x6",
+   "ratio": 0.5337467541765546,
+   "gain_error": 1.3216088834411501,
+   "per_case_p95": 1.0968539231978336
+  },
+  {
+   "sigma": 0.2,
+   "design": "2x4",
+   "ratio": 0.21590053695955083,
+   "gain_error": 0.3004580759487921,
+   "per_case_p95": 0.4446691651890773
+  },
+  {
+   "sigma": 0.2,
+   "design": "2x6",
+   "ratio": 0.20973789036770146,
+   "gain_error": 0.2920447957819337,
+   "per_case_p95": 0.4378624727535709
+  }
+ ],
+ "opposite": [
+  {
+   "train": "L",
+   "feature": "LPT27",
+   "candidate": "optic",
+   "reference": [
+    96,
+    91
+   ],
+   "held": [
+    122,
+    117
+   ],
+   "hits": 1
+  },
+  {
+   "train": "L",
+   "feature": "LPT49",
+   "candidate": "optic",
+   "reference": [
+    118,
+    11
+   ],
+   "held": [
+    119,
+    4
+   ],
+   "hits": 2
+  },
+  {
+   "train": "L",
+   "feature": "b3L",
+   "candidate": "motor",
+   "reference": [
+    40,
+    0
+   ],
+   "held": [
+    51,
+    0
+   ],
+   "hits": 2
+  },
+  {
+   "train": "L",
+   "feature": "b3R",
+   "candidate": "motor",
+   "reference": [
+    47,
+    19
+   ],
+   "held": [
+    51,
+    9
+   ],
+   "hits": 2
+  },
+  {
+   "train": "L",
+   "feature": "i1L",
+   "candidate": "motor",
+   "reference": [
+    33,
+    0
+   ],
+   "held": [
+    42,
+    0
+   ],
+   "hits": 2
+  },
+  {
+   "train": "L",
+   "feature": "i1R",
+   "candidate": "motor",
+   "reference": [
+    32,
+    56
+   ],
+   "held": [
+    36,
+    49
+   ],
+   "hits": 2
+  },
+  {
+   "train": "L",
+   "feature": "i2L",
+   "candidate": "motor",
+   "reference": [
+    162,
+    0
+   ],
+   "held": [
+    159,
+    0
+   ],
+   "hits": 2
+  },
+  {
+   "train": "L",
+   "feature": "i2R",
+   "candidate": "motor",
+   "reference": [
+    175,
+    0
+   ],
+   "held": [
+    173,
+    0
+   ],
+   "hits": 2
+  },
+  {
+   "train": "R",
+   "feature": "LPT27",
+   "candidate": "optic",
+   "reference": [
+    122,
+    117
+   ],
+   "held": [
+    96,
+    91
+   ],
+   "hits": 1
+  },
+  {
+   "train": "R",
+   "feature": "LPT49",
+   "candidate": "optic",
+   "reference": [
+    119,
+    4
+   ],
+   "held": [
+    118,
+    11
+   ],
+   "hits": 2
+  },
+  {
+   "train": "R",
+   "feature": "b3L",
+   "candidate": "motor",
+   "reference": [
+    51,
+    9
+   ],
+   "held": [
+    47,
+    19
+   ],
+   "hits": 2
+  },
+  {
+   "train": "R",
+   "feature": "b3R",
+   "candidate": "motor",
+   "reference": [
+    51,
+    0
+   ],
+   "held": [
+    40,
+    0
+   ],
+   "hits": 2
+  },
+  {
+   "train": "R",
+   "feature": "i1L",
+   "candidate": "motor",
+   "reference": [
+    36,
+    49
+   ],
+   "held": [
+    32,
+    56
+   ],
+   "hits": 2
+  },
+  {
+   "train": "R",
+   "feature": "i1R",
+   "candidate": "motor",
+   "reference": [
+    42,
+    0
+   ],
+   "held": [
+    33,
+    0
+   ],
+   "hits": 2
+  },
+  {
+   "train": "R",
+   "feature": "i2L",
+   "candidate": "motor",
+   "reference": [
+    173,
+    0
+   ],
+   "held": [
+    175,
+    0
+   ],
+   "hits": 2
+  },
+  {
+   "train": "R",
+   "feature": "i2R",
+   "candidate": "motor",
+   "reference": [
+    159,
+    0
+   ],
+   "held": [
+    162,
+    0
+   ],
+   "hits": 2
+  }
+ ]
+}

@@ -1,5 +1,7 @@
 # Distributed flight feedback in Drosophila melanogaster
 
+[Where is the circuit?](trace/README.md) · [Circuit brief](trace/Flight-circuits.pdf)
+
 [Independent replay and held-out six-axis forecasts](REPLAY.md) · [New three-page brief](Flight-replay.pdf)
 
 **1 January 2027 · SAN · urHASA-connectome-mdl · OpenAI Codex**

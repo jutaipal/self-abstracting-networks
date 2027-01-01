@@ -232,3 +232,12 @@ Integrated SI velocities and independently checked sums and agreement with posit
 - Root cause. NoisyLanguage.task_count reads len(model.menus). Supplying a model.task_count attribute does not implement this convention.
 - Temporary workaround. Keep the measured neural and flight analyses independent. No adaptive claim from the interrupted run.
 - Regression test. Check adaptive policy cost against independent enumeration and test every path with held-out labels.
+
+### CONN-R06 · Extra manual fixture for the left LPT49 column
+
+- ID CONN-R06. 1 January 2027 on urHASA-connectome-mdl after 47c2aabc. P2 extra test, status reported.
+- Location matched/trace/check.py draft, expected column totals. Reproduce by running the check after interventions.py.
+- Symptom. Assertion on direct_A stopped the extra check before manifest export. The measured entries 48,70,3,4 sum to 125. The manual fixture expected 129.
+- Root cause. A value of 8 from the next column was included instead of 4 when summing by hand. The underlying code and PDF use the original, correct counts.
+- Temporary workaround. Verified the results through a separate byte comparison of repeated analyses. No claim that the extra check passed.
+- Regression test. Check all four sums against independent dataframe grouping of the 14 original edges and retain total 237+15 across the two LPT49 columns.
