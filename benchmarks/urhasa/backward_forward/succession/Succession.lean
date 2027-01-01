@@ -476,6 +476,64 @@ theorem example_abstain : recover boundary 61 [3,12,48,192] = [] := by decide
 
 end Example
 
+namespace Succession
+variable {A : Type}
+
+-- If only the bag must be sent, mirroring a whole decoder requires no
+-- per-message flag. Its optimal message length is unchanged on EVERY bag.
+def mirrored (cost : List A → Nat) (w : List A) := cost w.reverse
+
+theorem mirror_winner (cost : List A → Nat) (raw : Nat) (bag w : List A)
+    (hw : wins cost raw bag w) :
+    wins (mirrored cost) raw bag w.reverse ∧ mirrored cost w.reverse = cost w := by
+  have same : mirrored cost w.reverse = cost w := by
+    simp only [mirrored, List.reverse_reverse]
+  refine ⟨⟨(List.reverse_perm w).trans hw.1, ?_, ?_⟩,same⟩
+  · rw [same]; exact hw.2.1
+  · intro v hv
+    rw [same]
+    exact hw.2.2 _ ((List.reverse_perm v).trans hv)
+
+-- The unordered objective can discard the orientation annotation entirely.
+-- This is a cost on orbits, not a prefix code assigning one message to two
+-- DISTINCT ordered outputs. Even a unique original winner suffers this loss.
+def orbitCost (cost : List A → Nat) (w : List A) := min (cost w) (cost w.reverse)
+
+theorem forget_direction (cost : List A → Nat) (raw : Nat) (bag w : List A)
+    (hw : wins cost raw bag w) :
+    orbitCost cost w = cost w ∧ wins (orbitCost cost) raw bag w ∧
+    wins (orbitCost cost) raw bag w.reverse := by
+  have eq : orbitCost cost w = cost w :=
+    Nat.min_eq_left (hw.2.2 _ ((List.reverse_perm w).trans hw.1))
+  have hw' : wins (orbitCost cost) raw bag w := by
+    refine ⟨hw.1,?_,?_⟩
+    · rw [eq]; exact hw.2.1
+    · intro v hv
+      rw [eq]
+      exact Nat.le_min.mpr ⟨hw.2.2 _ hv, hw.2.2 _ ((List.reverse_perm v).trans hv)⟩
+  refine ⟨eq,hw',reverse_wins _ _ _ _ hw' ?_⟩
+  simp only [orbitCost, List.reverse_reverse, Nat.min_comm (cost w.reverse), Nat.le_refl]
+
+-- The flag-free equality holds at every coding budget, including bags for
+-- which the direct unordered code wins or ties.
+theorem budget_iff (cost : List A → Nat) (bag : List A) (b : Nat) :
+    (∃ w : List A, w.Perm bag ∧ orbitCost cost w ≤ b) ↔
+    (∃ w : List A, w.Perm bag ∧ cost w ≤ b) := by
+  constructor
+  · rintro ⟨w,hp,h⟩
+    unfold orbitCost at h
+    rw [Nat.min_def] at h
+    split at h
+    · exact ⟨w,hp,h⟩
+    · exact ⟨w.reverse,(List.reverse_perm w).trans hp,h⟩
+  · rintro ⟨w,hp,h⟩
+    exact ⟨w,hp,Nat.le_trans (Nat.min_le_left _ _) h⟩
+
+end Succession
+
+#print axioms Succession.mirror_winner
+#print axioms Succession.forget_direction
+#print axioms Succession.budget_iff
 #print axioms Succession.insert_iff
 #print axioms Succession.orders_iff
 #print axioms Succession.recover_iff

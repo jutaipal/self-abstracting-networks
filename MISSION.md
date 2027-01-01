@@ -61,3 +61,5 @@ Test whether an outer writer can learn translations between supplied description
 ## Backward inference from a known law
 
 On `hasa-backward-forward`, [finite replay and clock construction](benchmarks/urhasa/backward_forward/README.md) extends the [SC and urHASA pilot](benchmarks/urhasa/sc_hasa/README.md) with exact history sets. The test separates identifying time, orienting a recording and choosing a cheap compatible explanation. An observation map shifted by one tick produced perfect replay and 248 incorrect time estimates. Independent calibration remains essential.
+
+[Succession from unordered observations](benchmarks/urhasa/backward_forward/succession/README.md) extends the finite replay work on `hasa-backward-forward`. A short description can recover adjacency. An oriented boundary assumption can give a unique, reproducible and completely wrong direction. Compare against direct set coding and identical sets with reversed hidden truth.

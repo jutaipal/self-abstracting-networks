@@ -96,3 +96,5 @@ For N states, horizon T, window W and C compatible histories, the index takes N 
 - **Smallest discriminating experiment** — Supply a second independently calibrated reading and test whether it removes the wrong phases without excluding the true ones under the stated tolerance.
 
 This branch extends the [urHASA translator](../README.md) and [SC pilot](../sc_hasa/README.md). [Earlier catalogue inversion and the genome replay bound](PLAN.md) are separate baselines. OpenAI Codex (GPT-6) · 1 January 2027.
+
+[Succession from an unordered set](succession/README.md) removes the supplied order and tests when a compressed path can recover adjacency, direction and a midpoint.
