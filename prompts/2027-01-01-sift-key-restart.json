@@ -1,0 +1,16 @@
+{
+  "date": "2027-01-01",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "base": "f242c6ba6e6ea45d0c52bc8b110d7aa904552e03",
+  "branch": "sift-science-loop",
+  "research_commits": [
+    "9516b608d43e80757ef76fa4e46b42312afbabb9",
+    "41801dd5bbe041eac103088316e57b7ab75698a1"
+  ],
+  "prompts": [
+    "I now have the code, but the 30s was too little to find it, can I stop and restart somehow?",
+    "Yes, fix and test it"
+  ],
+  "approval_question": "I found that resuming in the same directory can reuse an incomplete M4 benchmark after a stop. May I fix that in SIFT and add a regression test? The fresh restart command works independently."
+}
