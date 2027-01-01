@@ -1,0 +1,25 @@
+algebra matched raw test win/tie/loss [1, 0, 8] passes 0 control passes 1
+sets matched raw test win/tie/loss [4, 0, 5] passes 3 control passes 0
+iteration matched raw test win/tie/loss [3, 0, 6] passes 2 control passes 1
+radius matched raw test win/tie/loss [4, 3, 2] passes 1 control passes 1
+subtract matched raw test win/tie/loss [0, 3, 6] passes 1 control passes 1
+topology matched raw test win/tie/loss [2, 0, 7] passes 3 control passes 1
+mixed matched raw test win/tie/loss [4, 0, 5] passes 0 control passes 2
+1.05_raw 6101 raw RMSE test / screen limit 1.6615726854493176
+1.05_intrinsic 6101 raw RMSE test / screen limit 1.6615726854493176
+1.05_raw 7212 raw RMSE test / screen limit 1.3303099287568874
+1.05_intrinsic 7212 subtract RMSE test / screen limit 1.4241037314012848
+1.05_raw 8315 raw RMSE test / screen limit 1.178477255927457
+1.05_intrinsic 8316 subtract RMSE test / screen limit 1.2826405873236844
+1.05_raw 6101 raw RMSE test / screen limit 1.942594780596384
+1.05_intrinsic 6101 raw RMSE test / screen limit 1.942594780596384
+1.05_raw 7208 raw RMSE test / screen limit 1.5158028938442467
+1.05_intrinsic 7211 radius RMSE test / screen limit 1.5158028938442467
+1.05_raw 8311 raw RMSE test / screen limit 1.942594780596384
+1.05_intrinsic 8311 raw RMSE test / screen limit 1.942594780596384
+1.05_raw 6103 raw RMSE test / screen limit 1.2515197745815907
+1.05_intrinsic 6107 topology RMSE test / screen limit 1.297024362450376
+1.05_raw 7212 raw RMSE test / screen limit 1.2515197745815907
+1.05_intrinsic 7213 topology RMSE test / screen limit 1.297024362450376
+1.05_raw 8312 raw RMSE test / screen limit 1.2515197745815907
+1.05_intrinsic 8312 algebra RMSE test / screen limit 1.297024362450376

@@ -100,3 +100,49 @@ Clues — calibration, compute per candidate and temporal transfer dominate
 the small differences between tree and graph prices.
 Likely unlock — independent sites and rolling, training-only stability checks
 before allocating the remaining search budget. Keep confirmation untouched.
+
+## Replay
+
+From the repository root, use Python 3.12, NumPy 2.3.5, pandas 2.2.3,
+scikit-learn 1.8.0 and Lean 4.16. Use fresh directories for new runs.
+
+    export PYTHONPATH=$PWD OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+    cd benchmarks/urhasa/intrinsic
+    nohup lean -DwarningAsError=true Balance.lean
+    nohup python check.py > replay_checks.txt
+    nohup python audit.py > replay_audit.txt
+    cmp checks.txt replay_checks.txt
+    cmp audit.txt replay_audit.txt
+    nohup python run.py /path/to/AirQualityUCI.csv new_trial
+    nohup python timed.py /path/to/AirQualityUCI.csv new_timed
+
+The two audit scripts read the archived trial and timed directories.
+For the CSV use the mirror pinned by Wave 0 at
+https://raw.githubusercontent.com/reddyprasade/Machine-Learning-Problems-DataSets/d9d8bc1858a7073cf1c18799d797491e9805ea2b/Regression/AirQualityUCI.csv
+
+## Executable compact readout sensitivity
+
+    nohup python interactions.py
+    nohup python compact.py /path/to/AirQualityUCI.csv
+
+The latter reruns 72 symbolic searches using compiled_layer.dispatch. Its initial
+replay assertion required identical sensor and label availability. With user
+approval the check now admits training-period unlabelled rows and enforces
+the boundary before every later split. The original fit masks are unchanged.
+The executable code transmits only referenced matrices, gamma port IDs,
+three-bit operation tags, binary64 coefficients, intercept and hinge knots.
+A square, a self-product and a linear readout of the same algebra feature
+compile identically. Only the raw regression fragment observed here is
+supported. Reconstructing from independent calibration state matched every
+prediction within numerical tolerance and reproduced screen and test Rice
+lengths. Compact rescoring gave zero wins, three ties and six losses versus
+raw by test RMSE. No selected model passed. The earlier readout tariff thus
+matters but does not explain away failure. Compact output columns give gas,
+seed, distinct bit strings, lengths in VIEWS order, choice, gate, test RMSE
+and matched raw policy test RMSE.
+
+Individual proposals are diagnostics only. At matching restart seed, radius
+won/tied/lost 4/3/2, subtraction 0/3/6 and full topology 2/0/7 relative to
+raw. Those are separate fits, not causal attribution of the added columns.
+All selected raw and portfolio predictors exceeded the 1.05 screen threshold
+on later observations. Keep abstention active.
