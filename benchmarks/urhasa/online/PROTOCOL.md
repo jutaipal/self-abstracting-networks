@@ -37,3 +37,15 @@ by the identity, the native operation and its square in each direction.
   acquisition cost. Compare the observed costs with the original pilot
   that used 1,558 archived readings only as a resource reference. The
   tasks differ and their coverage scores are not interchangeable.
+
+## Follow-up after the 44 budget rows
+
+The best fixed batch fixes both the allocation and the identities of
+probes. To separate these effects, allow an adaptive competitor to
+choose the identities, sequence and stopping time under separate caps
+for new and repeat spending. At budget ten and unit prices, enumerate
+all integer caps K on new spending and 10−K on repeat spending. Neither
+allocation can borrow unused money from the other. Compare the best of
+these policies with the single flexible account, at both tolerances.
+Record ties and restrict conclusions to this stated definition of a
+fixed allocation.
