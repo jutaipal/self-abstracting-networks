@@ -1,0 +1,36 @@
+{
+ "tail_checks": 37,
+ "replayed": 54,
+ "invariants": {
+  "FRME": [
+   "unresolved",
+   "unresolved",
+   "source",
+   "source",
+   "detector",
+   "detector",
+   "both",
+   "both"
+  ],
+  "GALL2": [
+   "unresolved",
+   "unresolved",
+   "source",
+   "unresolved",
+   "detector",
+   "detector",
+   "both",
+   "detector"
+  ],
+  "ISCA": [
+   "unresolved",
+   "unresolved",
+   "source",
+   "unresolved",
+   "detector",
+   "detector",
+   "both",
+   "detector"
+  ]
+ }
+}

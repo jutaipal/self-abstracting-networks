@@ -9,7 +9,7 @@ import numpy as np
 from benchmark import KINDS, null_panel, row
 from controls import simulate
 from iron import catalog, transfers
-from transfer import panels
+from transfer import panels, designs
 from san.hasa.crossed_response import decide_matched, sign_probability
 
 
@@ -59,7 +59,19 @@ def check_invariants(parts):
     assert rev["detector"]==detail["source"] and rev["source"]==detail["detector"]
     s,d,x,y = parts[3]
     perturbed = parts[:3]+[(s,d,x,1000-y)]
-    assert row(perturbed)[:5]==row(parts)[:5]
+    # Columns 4 and 5 are outcome-dependent scores. All four decision labels
+    # and all four evidence values must be invariant to test responses.
+    before, after = row(parts), row(perturbed)
+    assert before[:4]==after[:4] and before[6:]==after[6:]
+    predictions = {k:a@coeff[k] for k,a in designs(parts[3],2).items()}
+    def losses(target):
+        return {k:np.mean((target-v)**2) for k,v in predictions.items()}
+    base, changed = losses(y), losses(perturbed[-1][-1])
+    assert base["common"]!=changed["common"]
+    for j,label in enumerate(before[:2]):
+        key = label if label in coeff else "common"
+        for stats,record in ((base,before),(changed,after)):
+            np.testing.assert_allclose(record[4+j],1-stats[key]/stats["common"],atol=1e-12)
     again,diag,coef = decide_matched(*perturbed[:3])
     assert again==call and diag==detail
     assert all(np.array_equal(coef[k],v) for k,v in coeff.items())
