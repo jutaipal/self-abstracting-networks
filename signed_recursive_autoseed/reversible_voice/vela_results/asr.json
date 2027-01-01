@@ -1,0 +1,177 @@
+{
+  "boost": {
+    "onset": {
+      "class_hits": {
+        "l": 13,
+        "m": 1,
+        "r": 18,
+        "w": 7
+      },
+      "hits": 39,
+      "n": 120,
+      "pitch_hits": [
+        11,
+        13,
+        15
+      ],
+      "reject": 0
+    },
+    "vowel": {
+      "class_hits": {
+        "a": 1,
+        "e": 6,
+        "i": 0,
+        "o": 0,
+        "u": 0
+      },
+      "hits": 7,
+      "n": 30,
+      "pitch_hits": [
+        3,
+        2,
+        2
+      ],
+      "reject": 0
+    }
+  },
+  "no_motion": {
+    "onset": {
+      "class_hits": {
+        "l": 17,
+        "m": 9,
+        "r": 16,
+        "w": 7
+      },
+      "hits": 49,
+      "n": 120,
+      "pitch_hits": [
+        16,
+        17,
+        16
+      ],
+      "reject": 4
+    },
+    "vowel": {
+      "class_hits": {
+        "a": 3,
+        "e": 5,
+        "i": 0,
+        "o": 0,
+        "u": 0
+      },
+      "hits": 8,
+      "n": 30,
+      "pitch_hits": [
+        2,
+        2,
+        4
+      ],
+      "reject": 0
+    }
+  },
+  "prior": {
+    "onset": {
+      "class_hits": {
+        "l": 13,
+        "m": 5,
+        "r": 20,
+        "w": 7
+      },
+      "hits": 45,
+      "n": 120,
+      "pitch_hits": [
+        14,
+        14,
+        17
+      ],
+      "reject": 0
+    },
+    "vowel": {
+      "class_hits": {
+        "a": 1,
+        "e": 6,
+        "i": 0,
+        "o": 0,
+        "u": 0
+      },
+      "hits": 7,
+      "n": 30,
+      "pitch_hits": [
+        3,
+        2,
+        2
+      ],
+      "reject": 0
+    }
+  },
+  "v4": {
+    "onset": {
+      "class_hits": {
+        "l": 6,
+        "m": 7,
+        "r": 5,
+        "w": 6
+      },
+      "hits": 24,
+      "n": 120,
+      "pitch_hits": [
+        9,
+        9,
+        6
+      ],
+      "reject": 0
+    },
+    "vowel": {
+      "class_hits": {
+        "a": 1,
+        "e": 5,
+        "i": 0,
+        "o": 0,
+        "u": 0
+      },
+      "hits": 6,
+      "n": 30,
+      "pitch_hits": [
+        2,
+        2,
+        2
+      ],
+      "reject": 0
+    }
+  },
+  "vela": {
+    "onset": {
+      "class_hits": {
+        "l": 22,
+        "m": 14,
+        "r": 22,
+        "w": 7
+      },
+      "hits": 65,
+      "n": 120,
+      "pitch_hits": [
+        24,
+        20,
+        21
+      ],
+      "reject": 3
+    },
+    "vowel": {
+      "class_hits": {
+        "a": 3,
+        "e": 5,
+        "i": 0,
+        "o": 0,
+        "u": 0
+      },
+      "hits": 8,
+      "n": 30,
+      "pitch_hits": [
+        2,
+        2,
+        4
+      ],
+      "reject": 0
+    }
+  }
+}
