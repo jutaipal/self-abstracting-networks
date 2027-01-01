@@ -2,9 +2,9 @@
 
 This archive preserves all 408 user prompts from the session **verbatim** (unedited, including original phrasing and typos) to support transparent provenance and attribution-vector analysis across:
 - **Human Direction, Framing & Taste** (Jussi Taipale & family feedback — including two-axiom duality, Kintsugi systematic-error vector, solo cello, Copyright/Patent/Tradeoff sonata, and auditory critique)
-- **Antigravity / Gemini Implementation** (Lean 4 proofs, H-ASA Certified Residual Injector, , HyperTone Studio dials & Kintsugi pedal, , H-ASA Singer v1–v4, and audio renders)
-- **Astra Implementation & Audit** (conflict-graph bipartiteness Lean 4 criterion &  reversible-primitive onset controller on )
-- **Open Public Voice & Music Data** ( MIT sung vowels,  speech,  CC0 voices)
+- **Antigravity / Gemini Implementation** (Lean 4 proofs, H-ASA Certified Residual Injector, `SemanticComposer`, HyperTone Studio dials & Kintsugi pedal, `SymbolicScore`, H-ASA Singer v1–v4, and audio renders)
+- **Astra Implementation & Audit** (conflict-graph bipartiteness Lean 4 criterion & `Vela` reversible-primitive onset controller on `singer-reversible-primitives`)
+- **Open Public Voice & Music Data** (`vocobox` MIT sung vowels, `voxserv` speech, `voice-zero` CC0 voices)
 
 ---
 
