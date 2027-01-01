@@ -1,0 +1,328 @@
+{
+  "cycles": {
+    "blind": {
+      "ambiguous": 248,
+      "contains_truth": 248,
+      "directions": {
+        "ambiguous": 248
+      },
+      "identified": 0,
+      "infeasible": 0,
+      "per_seed_identified": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "queries": 248,
+      "work_totals": {
+        "observation_tests": 53816,
+        "predecessor_edges": 276768,
+        "replay_observations": 53816,
+        "replay_steps": 161448
+      },
+      "wrong_unique": 0
+    },
+    "clean": {
+      "ambiguous": 0,
+      "contains_truth": 248,
+      "directions": {
+        "ambiguous": 6,
+        "recorded": 242
+      },
+      "identified": 248,
+      "infeasible": 0,
+      "per_seed_identified": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "queries": 248,
+      "work_totals": {
+        "observation_tests": 10978,
+        "predecessor_edges": 10730,
+        "replay_observations": 1736,
+        "replay_steps": 5208
+      },
+      "wrong_unique": 0
+    },
+    "one_error": {
+      "ambiguous": 5,
+      "contains_truth": 248,
+      "directions": {
+        "ambiguous": 12,
+        "recorded": 236
+      },
+      "identified": 243,
+      "infeasible": 0,
+      "per_seed_identified": [
+        30,
+        31,
+        28,
+        31,
+        31,
+        31,
+        31,
+        30
+      ],
+      "queries": 248,
+      "work_totals": {
+        "observation_tests": 20258,
+        "predecessor_edges": 20160,
+        "replay_observations": 1771,
+        "replay_steps": 5307
+      },
+      "wrong_unique": 0
+    },
+    "sensor_permutation": {
+      "ambiguous": 0,
+      "contains_truth": 0,
+      "directions": {
+        "neither": 248
+      },
+      "identified": 0,
+      "infeasible": 248,
+      "per_seed_identified": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "queries": 248,
+      "work_totals": {
+        "observation_tests": 9921,
+        "predecessor_edges": 2233,
+        "replay_observations": 0,
+        "replay_steps": 0
+      },
+      "wrong_unique": 0
+    },
+    "shifted_sensor": {
+      "ambiguous": 0,
+      "contains_truth": 0,
+      "directions": {
+        "ambiguous": 6,
+        "recorded": 242
+      },
+      "identified": 248,
+      "infeasible": 0,
+      "per_seed_identified": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "queries": 248,
+      "work_totals": {
+        "observation_tests": 10978,
+        "predecessor_edges": 10730,
+        "replay_observations": 1736,
+        "replay_steps": 5208
+      },
+      "wrong_unique": 248
+    }
+  },
+  "graph_classes": {
+    "cycle": 3193,
+    "order_only": 108,
+    "unit_clock": 283
+  },
+  "length": 7,
+  "sc": {
+    "distinct_readings": 4,
+    "multiplicities": {
+      "1": {
+        "6": 24
+      },
+      "2": {
+        "2": 24
+      },
+      "3": {
+        "1": 24
+      }
+    },
+    "programs": 24
+  },
+  "seeds": [
+    270101,
+    270102,
+    270103,
+    270104,
+    270105,
+    270106,
+    270107,
+    270108
+  ],
+  "states": 31,
+  "urhasa": {
+    "queries": {
+      "anchored": {
+        "histories": [
+          {
+            "bits": 3,
+            "elapsed": 3,
+            "loss": 0,
+            "start": 0
+          }
+        ],
+        "order": "recorded",
+        "reversed_histories": [],
+        "times": [
+          3
+        ]
+      },
+      "impossible": {
+        "histories": [],
+        "order": "neither",
+        "reversed_histories": [],
+        "times": []
+      },
+      "origin_free": {
+        "histories": [
+          {
+            "bits": 6,
+            "elapsed": 0,
+            "loss": 0,
+            "start": 3
+          },
+          {
+            "bits": 6,
+            "elapsed": 1,
+            "loss": 0,
+            "start": 2
+          },
+          {
+            "bits": 6,
+            "elapsed": 2,
+            "loss": 0,
+            "start": 1
+          },
+          {
+            "bits": 6,
+            "elapsed": 3,
+            "loss": 0,
+            "start": 0
+          },
+          {
+            "bits": 6,
+            "elapsed": 4,
+            "loss": 0,
+            "start": 6
+          },
+          {
+            "bits": 6,
+            "elapsed": 5,
+            "loss": 0,
+            "start": 5
+          },
+          {
+            "bits": 6,
+            "elapsed": 6,
+            "loss": 0,
+            "start": 4
+          }
+        ],
+        "order": "recorded",
+        "reversed_histories": [],
+        "times": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "reflection_anchored": {
+        "histories": [
+          {
+            "bits": 0,
+            "elapsed": 0,
+            "loss": 0,
+            "start": 0
+          }
+        ],
+        "order": "recorded",
+        "reversed_histories": [],
+        "times": [
+          0
+        ]
+      },
+      "reflection_hidden": {
+        "histories": [
+          {
+            "bits": 3,
+            "elapsed": 0,
+            "loss": 0,
+            "start": 0
+          }
+        ],
+        "order": "ambiguous",
+        "reversed_histories": [
+          {
+            "bits": 3,
+            "elapsed": 0,
+            "loss": 0,
+            "start": 4
+          }
+        ],
+        "times": [
+          0
+        ]
+      },
+      "repeat": {
+        "histories": [
+          {
+            "bits": 4,
+            "elapsed": 3,
+            "loss": 0,
+            "start": 0
+          },
+          {
+            "bits": 4,
+            "elapsed": 10,
+            "loss": 0,
+            "start": 0
+          }
+        ],
+        "order": "recorded",
+        "reversed_histories": [],
+        "times": [
+          3,
+          10
+        ]
+      }
+    },
+    "translated": [
+      "stride",
+      [
+        "stride",
+        [
+          "stride",
+          [
+            "stride",
+            0
+          ]
+        ]
+      ]
+    ]
+  }
+}

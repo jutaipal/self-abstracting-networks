@@ -11,7 +11,7 @@ self-abstraction loop (`SANSession`)**:
 """
 from __future__ import annotations
 
-from .backward_forward import BackwardForwardSolver
+from .backward_forward import BackwardForwardSolver, derive_clock
 from .adaptive_acquisition import (
     AdaptiveAcquisitionTrace,
     AdaptiveExplorationController,
@@ -263,6 +263,7 @@ from .types import (
 
 __all__ = [
     "BackwardForwardSolver",
+    "derive_clock",
     "AdaptiveAcquisitionTrace",
     "AdaptiveExplorationController",
     "AllPairsDataset",

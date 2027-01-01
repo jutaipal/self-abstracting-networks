@@ -2,7 +2,7 @@
 import itertools as it
 import unittest
 
-from san.hasa import BackwardForwardSolver
+from san.hasa import BackwardForwardSolver, derive_clock
 from san.hasa.urhasa import Language, Op
 from san.visionary import SemanticComposer
 
@@ -106,6 +106,37 @@ class ReplayTests(unittest.TestCase):
                 c.solve([0], max_elapsed=2, **kwargs)
         with self.assertRaises(ValueError):
             c.solve([], max_elapsed=1)
+
+    def test_clocks_exhaustive(self):
+        # Independent path sets through depth |V|. A path of that length
+        # in a finite graph repeats a vertex and witnesses a reachable cycle.
+        possible = list(it.product(range(3), repeat=2))
+        for graph in range(1 << len(possible)):
+            edges = [uv for i, uv in enumerate(possible) if (graph >> i) & 1]
+            for mask in range(1, 8):
+                origins = {x for x in range(3) if (mask >> x) & 1}
+                r = derive_clock(origins, edges)
+                layers = [origins]
+                for _ in range(3):
+                    layers.append({y for x, y in edges if x in layers[-1]})
+                lengths = {v: [n for n, layer in enumerate(layers) if v in layer]
+                           for v in set.union(*layers)}
+                self.assertEqual(r.earliest, {x: min(ts) for x, ts in lengths.items()})
+                if layers[-1]:
+                    self.assertIsNone(r.rank)
+                    self.assertIsNone(r.ticks)
+                else:
+                    self.assertEqual(r.rank, {x: max(ts) for x, ts in lengths.items()})
+                    self.assertEqual(r.ticks is not None, all(len(ts) == 1 for ts in lengths.values()))
+
+    def test_order_without_duration(self):
+        x = derive_clock(['a'], [('a','c'), ('a','b'), ('b','c'), ('b','c'), ('z','z')])
+        self.assertEqual(x.rank, {'a':0, 'b':1, 'c':2})
+        self.assertEqual(x.earliest['c'], 1)
+        self.assertEqual(x.status, 'order_only')
+        self.assertIsNone(x.ticks)
+        with self.assertRaises(ValueError):
+            derive_clock([], [])
 
     def test_urhasa_term(self):
         lang = Language.finite('cycle', range(7), [Op('step', 1, lambda x: (x+1) % 7)])

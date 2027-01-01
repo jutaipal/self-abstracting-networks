@@ -6,6 +6,7 @@ are nonnegative integers. Histories are never collapsed by a description-length 
 """
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass
 from typing import Callable, Generic, Hashable, Iterable, TypeVar
 
@@ -220,3 +221,61 @@ class BackwardForwardSolver(Generic[S, Y]):
         if kwargs.get("starts") is not None:
             kwargs["starts"] = tuple(kwargs["starts"])
         return Orientation(self.solve(trace, **kwargs), self.solve(reversed(trace), **kwargs))
+
+
+@dataclass(frozen=True)
+class GraphClock(Generic[S]):
+    """All maps are restricted to vertices reachable from an allowed origin."""
+    earliest: dict[S, int]
+    rank: dict[S, int] | None
+
+    @property
+    def ticks(self):
+        """Unique rooted path lengths if every admissible history agrees."""
+        return self.rank if self.rank == self.earliest else None
+
+    @property
+    def status(self):
+        if self.rank is None:
+            return "cycle"
+        return "order_only" if self.ticks is None else "unit_clock"
+
+
+def derive_clock(origins: Iterable[S], transitions: Iterable[tuple[S, S]]) -> GraphClock[S]:
+    """Derive a monotone rank and, if possible, a unit clock from untimed edges.
+
+    Each edge is directed, and every path from an origin is taken to be allowed.
+    If hidden constraints forbid concatenating edges, first refine the vertices
+    with enough state or use the forward generator directly instead.
+    """
+    earliest = dict.fromkeys(origins, 0)
+    if not earliest:
+        raise ValueError("at least one origin is required")
+    edges = {}
+    for u, v in transitions:
+        edges.setdefault(u, {})[v] = None
+
+    # Breadth-first discovery gives minimum lengths and reachable indegrees.
+    degree = dict.fromkeys(earliest, 0)
+    queue = deque(earliest)
+    while queue:
+        u = queue.popleft()
+        for v in edges.get(u, ()):
+            degree[v] = degree.get(v, 0) + 1
+            if v not in earliest:
+                earliest[v] = earliest[u] + 1
+                queue.append(v)
+
+    # Longest lengths on a DAG are the pointwise smallest nonnegative rising rank.
+    queue.extend(u for u, n in degree.items() if n == 0)
+    rank = dict.fromkeys(earliest, 0)
+    processed = 0
+    while queue:
+        u = queue.popleft()
+        processed += 1
+        for v in edges.get(u, ()):
+            rank[v] = max(rank[v], rank[u] + 1)
+            degree[v] -= 1
+            if degree[v] == 0:
+                queue.append(v)
+    return GraphClock(earliest, rank if processed == len(earliest) else None)
