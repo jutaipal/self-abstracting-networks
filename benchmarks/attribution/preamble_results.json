@@ -1381,6 +1381,8 @@
     "voice": "4299177257275133b7d44241c4432c1df057ed7f874a2a1797f59f4b538a65f6"
   },
   "schema_comparison": {
+    "active_credit_count": 142,
+    "active_records_and_credits_match": true,
     "full_registry_identical": false,
     "n_matching_records": 142,
     "omitted_keys": {
@@ -1388,7 +1390,13 @@
         "unknown"
       ]
     },
-    "output_roots_match": true
+    "original_registry_sha256": "e278b3c7024e48da65b3bb9ac6c8f143227fa19810c7873bb8aff1e8ee34c4a7",
+    "output_roots_match": true,
+    "restored_with_unassigned_labels_sha256": "e278b3c7024e48da65b3bb9ac6c8f143227fa19810c7873bb8aff1e8ee34c4a7",
+    "source_vocabulary_supplement": {
+      "unknown": "Unresolved"
+    },
+    "swapped_ASA_actors_rejected": true
   },
   "scope": [
     "origins",

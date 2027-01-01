@@ -136,7 +136,7 @@ for j,(name,label) in enumerate([('all','All recorded links'),('without_weak','O
     txt(219+20*val,y,str(val)+' of 15',10)
 paragraph(471,'All 17 assignments preserving actor and role counts reached the same twelve groups. Four fixed records already cover them. This check cannot identify a uniquely influential fifth contribution.')
 title(528,'What remains uncertain?')
-paragraph(548,'SC preserved all 142 acts and omitted the unused actor label “unknown” from its active registry. To measure rediscovery, randomly give matched teams the paragraph alone or add one dated prompt, then compare designs on held-out tasks. The archive alone cannot answer that question.')
+paragraph(548,'All 142 active credits survived. Restoring the unused “unknown” label reproduced the full registry exactly. To measure rediscovery, give matched teams the paragraph alone or add one dated prompt, then compare their designs on held-out tasks.')
 txt(54,607,'Original research request',10,True,teal)
 paragraph(623,'OK, can you now use SC and urH-ASA on the attribution set to determine how much of SAN follows from the original preamble, and which independent ideas were added along the way and by whom?',sz=9.5,lead=13)
 box(54,667,504,.7,line)

@@ -130,6 +130,39 @@ def analyse():
                                 for k,v in ledger.data.items() if isinstance(v,dict) and v!=projected.data[k]},
                   n_matching_records=sum(projected.rows.get(i)==v for i,v in rows.items()),
                   output_roots_match=projected.outputs==ledger.outputs)
+    # Two different contracts: lossless active records, and restoration of the
+    # entire source schema when its original actor vocabulary is available.
+    require(projected.packet(universe)==ledger.packet(universe) and
+            list(projected.rows)==list(ledger.rows) and schema["output_roots_match"],
+            "active record or output mismatch")
+    require(all(projected.credit(i)==ledger.credit(i) for i in universe),
+            "active credit mismatch")
+    require(digest(ledger.data)==FROZEN, "source ledger was mutated")
+    used = {r["actor"] for r in ledger.rows.values()}
+    vocabulary = ledger.data["actors"]
+    unused = {k:v for k,v in vocabulary.items() if k not in used}
+    require(set(projected.data["actors"])==used, "unexpected active vocabulary")
+    restored = {**projected.data, "actors":{**projected.data["actors"], **unused}}
+    require(digest(restored)==FROZEN, "failed to restore source vocabulary")
+    schema.update(active_records_and_credits_match=True, active_credit_count=len(universe),
+                  original_registry_sha256=digest(ledger.data),
+                  restored_with_unassigned_labels_sha256=digest(restored),
+                  source_vocabulary_supplement=unused)
+    from copy import deepcopy
+    forged = deepcopy(ledger.data)
+    by_id = {r["id"]:r for r in forged["records"]}
+    proposal,build = by_id["asa_request"],by_id["asa_loop"]
+    proposal["actor"],build["actor"] = build["actor"],proposal["actor"]
+    fake = Ledger(forged).sc(universe).to_dict()
+    require(fake["target_vector_7d"]==plan["target_vector_7d"] and fake["credits"]!=plan["credits"],
+            "actor test")
+    try:
+        ledger.restore(fake,universe)
+    except ValueError as exc:
+        require(str(exc)=="credit or evidence mismatch", "unexpected rejection")
+    else:
+        raise ValueError("swapped ASA attributions accepted")
+    schema["swapped_ASA_actors_rejected"] = True
     # Independently ask SC to compose the published research and control views.
     snapshots = {}
     memberships = {}
