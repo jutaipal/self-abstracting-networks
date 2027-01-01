@@ -1,0 +1,9 @@
+import RSGLv03Theory
+
+#print axioms RSGLv03.separating_bit_exists_for_distinct_landmarks
+#print axioms RSGLv03.xor_flip_iff_odd_subset_intersection
+#print axioms RSGLv03.binary_search_halves_landmark_interval
+#print axioms RSGLv03.chain_rule_adjoint_exact_duality
+#print axioms RSGLv03.strict_measure_decrease_implies_no_rewrite_cycle
+#print axioms RSGLv03.discrete_triangle_curl_of_gradient_vanishes
+#print axioms RSGLv03.multitask_pooled_snr_dominates_single_task
