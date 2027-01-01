@@ -1,0 +1,48 @@
+{
+  "fresh_n": 9656,
+  "reopened": [
+    {
+      "target": 3,
+      "quadratic_refit": null,
+      "expansions": [
+        {
+          "degree": 3,
+          "candidates": 9920,
+          "fit": null,
+          "fresh_errors": null
+        },
+        {
+          "degree": 4,
+          "candidates": 54810,
+          "fit": {
+            "ids": [
+              51844
+            ],
+            "clause": "-a*a*a*a+b*b*b*b-c*c*c*c >= 0",
+            "bits": 21,
+            "surviving_clauses": 1
+          },
+          "fresh_errors": 0
+        }
+      ],
+      "original_fresh_errors": 140,
+      "quadratic_refit_fresh_errors": null
+    },
+    {
+      "target": 4,
+      "quadratic_refit": null,
+      "expansions": [
+        {
+          "degree": 3,
+          "candidates": 9920,
+          "fit": null
+        },
+        {
+          "degree": 4,
+          "candidates": 54810,
+          "fit": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,924 @@
+{
+ "results": [
+  {
+   "seed": 70381,
+   "task": "affine",
+   "stage": "arithmetic",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     53236394,
+     37446597,
+     49924803
+    ],
+    [
+     2997813,
+     2239031,
+     2309954
+    ]
+   ]
+  },
+  {
+   "seed": 70381,
+   "task": "bilinear",
+   "stage": "arithmetic",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     38990440,
+     37733980,
+     36030728
+    ],
+    [
+     2026791,
+     2146839,
+     2482790
+    ]
+   ]
+  },
+  {
+   "seed": 70381,
+   "task": "quadratic",
+   "stage": "arithmetic",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     45486841,
+     41055318,
+     37869165
+    ],
+    [
+     2438283,
+     2043287,
+     1826040
+    ]
+   ]
+  },
+  {
+   "seed": 70381,
+   "task": "radial",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     41127046,
+     55507212,
+     45181916
+    ],
+    [
+     13785720,
+     14156554,
+     13055828
+    ]
+   ]
+  },
+  {
+   "seed": 70381,
+   "task": "sine",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     38216681,
+     47613716,
+     67057899
+    ],
+    [
+     7933656,
+     9500587,
+     7993443
+    ]
+   ]
+  },
+  {
+   "seed": 70381,
+   "task": "saturating",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     53325602,
+     69797314,
+     50417897
+    ],
+    [
+     12189885,
+     13163572,
+     14790742
+    ]
+   ]
+  },
+  {
+   "seed": 70381,
+   "task": "composed",
+   "stage": "full",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     53942955,
+     115851677,
+     57862899
+    ],
+    [
+     130105692,
+     66417167,
+     63109279
+    ]
+   ]
+  },
+  {
+   "seed": 70381,
+   "task": "clipped",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     32846290,
+     35638650,
+     30032042
+    ],
+    [
+     8533141,
+     8744872,
+     8186683
+    ]
+   ]
+  },
+  {
+   "seed": 70381,
+   "task": "gate",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     54088091,
+     47257543,
+     136534017
+    ],
+    [
+     15960815,
+     17011200,
+     17326355
+    ]
+   ]
+  },
+  {
+   "seed": 70381,
+   "task": "rare",
+   "stage": "full",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     45205041,
+     52681619,
+     47066302
+    ],
+    [
+     78234560,
+     66246693,
+     53745777
+    ]
+   ]
+  },
+  {
+   "seed": 70381,
+   "task": "shuffle",
+   "stage": "full",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     33593977,
+     42537212,
+     58023739
+    ],
+    [
+     57530174,
+     56741119,
+     59975948
+    ]
+   ]
+  },
+  {
+   "seed": 70393,
+   "task": "affine",
+   "stage": "arithmetic",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     38022585,
+     40960294,
+     43453987
+    ],
+    [
+     2509254,
+     3304662,
+     2810597
+    ]
+   ]
+  },
+  {
+   "seed": 70393,
+   "task": "bilinear",
+   "stage": "arithmetic",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     53506935,
+     65808889,
+     53238781
+    ],
+    [
+     2798611,
+     4332856,
+     1910678
+    ]
+   ]
+  },
+  {
+   "seed": 70393,
+   "task": "quadratic",
+   "stage": "arithmetic",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     42039581,
+     47335114,
+     39698206
+    ],
+    [
+     2065945,
+     1577298,
+     1596119
+    ]
+   ]
+  },
+  {
+   "seed": 70393,
+   "task": "radial",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     46503779,
+     45822710,
+     43089061
+    ],
+    [
+     11442210,
+     13068318,
+     15752608
+    ]
+   ]
+  },
+  {
+   "seed": 70393,
+   "task": "sine",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     29482187,
+     31128420,
+     33188195
+    ],
+    [
+     6865215,
+     8806472,
+     7923726
+    ]
+   ]
+  },
+  {
+   "seed": 70393,
+   "task": "saturating",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     31340008,
+     32927578,
+     33434599
+    ],
+    [
+     8572942,
+     9074782,
+     8102199
+    ]
+   ]
+  },
+  {
+   "seed": 70393,
+   "task": "composed",
+   "stage": "full",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     47649999,
+     52798312,
+     40339633
+    ],
+    [
+     63826502,
+     68307276,
+     123507534
+    ]
+   ]
+  },
+  {
+   "seed": 70393,
+   "task": "clipped",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     34375110,
+     40889506,
+     71168259
+    ],
+    [
+     7200300,
+     7181688,
+     7602077
+    ]
+   ]
+  },
+  {
+   "seed": 70393,
+   "task": "gate",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     86458058,
+     57890134,
+     37209206
+    ],
+    [
+     39698412,
+     18043409,
+     16285379
+    ]
+   ]
+  },
+  {
+   "seed": 70393,
+   "task": "rare",
+   "stage": "full",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     43931312,
+     48778828,
+     52607601
+    ],
+    [
+     112553883,
+     61024988,
+     57984828
+    ]
+   ]
+  },
+  {
+   "seed": 70393,
+   "task": "shuffle",
+   "stage": "full",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     47513335,
+     39995098,
+     44549137
+    ],
+    [
+     67623149,
+     59008567,
+     60457769
+    ]
+   ]
+  },
+  {
+   "seed": 70411,
+   "task": "affine",
+   "stage": "arithmetic",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     34098742,
+     33082171,
+     41930546
+    ],
+    [
+     3604844,
+     1974907,
+     1754304
+    ]
+   ]
+  },
+  {
+   "seed": 70411,
+   "task": "bilinear",
+   "stage": "arithmetic",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     47363186,
+     39985126,
+     35622215
+    ],
+    [
+     1835422,
+     2536052,
+     2169813
+    ]
+   ]
+  },
+  {
+   "seed": 70411,
+   "task": "quadratic",
+   "stage": "arithmetic",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     37334008,
+     39173843,
+     41365174
+    ],
+    [
+     1314565,
+     2008957,
+     1589099
+    ]
+   ]
+  },
+  {
+   "seed": 70411,
+   "task": "radial",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     33981534,
+     42508247,
+     48601366
+    ],
+    [
+     11094791,
+     15008423,
+     10981299
+    ]
+   ]
+  },
+  {
+   "seed": 70411,
+   "task": "sine",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     36389529,
+     31488605,
+     33854263
+    ],
+    [
+     6631319,
+     7845076,
+     6859015
+    ]
+   ]
+  },
+  {
+   "seed": 70411,
+   "task": "saturating",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     36954959,
+     40240640,
+     40330544
+    ],
+    [
+     10181780,
+     10167819,
+     10464650
+    ]
+   ]
+  },
+  {
+   "seed": 70411,
+   "task": "composed",
+   "stage": "full",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     45248502,
+     88945243,
+     74063312
+    ],
+    [
+     58591450,
+     60821994,
+     144293072
+    ]
+   ]
+  },
+  {
+   "seed": 70411,
+   "task": "clipped",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     54042469,
+     55142700,
+     57358251
+    ],
+    [
+     14106300,
+     19477644,
+     13360547
+    ]
+   ]
+  },
+  {
+   "seed": 70411,
+   "task": "gate",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     78248719,
+     76497432,
+     79522782
+    ],
+    [
+     33196968,
+     27261124,
+     28636856
+    ]
+   ]
+  },
+  {
+   "seed": 70411,
+   "task": "rare",
+   "stage": "full",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     79635324,
+     89734225,
+     97586163
+    ],
+    [
+     119811178,
+     116588661,
+     101951680
+    ]
+   ]
+  },
+  {
+   "seed": 70411,
+   "task": "shuffle",
+   "stage": "full",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     75519440,
+     74807206,
+     79466988
+    ],
+    [
+     103687397,
+     108612199,
+     107615495
+    ]
+   ]
+  },
+  {
+   "seed": 70417,
+   "task": "affine",
+   "stage": "arithmetic",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     62965836,
+     69208346,
+     97599022
+    ],
+    [
+     4072396,
+     3482458,
+     4148107
+    ]
+   ]
+  },
+  {
+   "seed": 70417,
+   "task": "bilinear",
+   "stage": "arithmetic",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     38837117,
+     33307506,
+     39349514
+    ],
+    [
+     3001060,
+     2299755,
+     2223951
+    ]
+   ]
+  },
+  {
+   "seed": 70417,
+   "task": "quadratic",
+   "stage": "arithmetic",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     37169279,
+     34472832,
+     37748506
+    ],
+    [
+     1966705,
+     1920368,
+     1576969
+    ]
+   ]
+  },
+  {
+   "seed": 70417,
+   "task": "radial",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     36070823,
+     36823674,
+     35745804
+    ],
+    [
+     19536825,
+     13728618,
+     12910955
+    ]
+   ]
+  },
+  {
+   "seed": 70417,
+   "task": "sine",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     31191969,
+     29743224,
+     33469422
+    ],
+    [
+     7486800,
+     6784027,
+     7524723
+    ]
+   ]
+  },
+  {
+   "seed": 70417,
+   "task": "saturating",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     43136806,
+     43234154,
+     39957501
+    ],
+    [
+     11808734,
+     9810518,
+     9124932
+    ]
+   ]
+  },
+  {
+   "seed": 70417,
+   "task": "composed",
+   "stage": "full",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     50006321,
+     64187686,
+     51207767
+    ],
+    [
+     80849052,
+     81340997,
+     71223251
+    ]
+   ]
+  },
+  {
+   "seed": 70417,
+   "task": "clipped",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     40176869,
+     45222355,
+     34304215
+    ],
+    [
+     11739061,
+     8079132,
+     8308611
+    ]
+   ]
+  },
+  {
+   "seed": 70417,
+   "task": "gate",
+   "stage": "shallow",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     63650708,
+     56068667,
+     51981087
+    ],
+    [
+     19543300,
+     17408130,
+     31658252
+    ]
+   ]
+  },
+  {
+   "seed": 70417,
+   "task": "rare",
+   "stage": "full",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     51717000,
+     58120242,
+     53132901
+    ],
+    [
+     91539633,
+     84441287,
+     86106472
+    ]
+   ]
+  },
+  {
+   "seed": 70417,
+   "task": "shuffle",
+   "stage": "full",
+   "bit_identical": true,
+   "changed": 0,
+   "max_difference": 0.0,
+   "train_ns": [
+    [
+     102945961,
+     53029230,
+     54210788
+    ],
+    [
+     71175391,
+     70125734,
+     62142381
+    ]
+   ]
+  }
+ ],
+ "alias_x": [
+  -3.0,
+  -2.0,
+  -0.5,
+  0.5,
+  2.0,
+  3.0
+ ],
+ "alias": {
+  "full": {
+   "path": "full",
+   "law": "|x0|",
+   "train_max_error": 0.0,
+   "predictions": [
+    3.0,
+    2.0,
+    0.5,
+    0.5,
+    2.0,
+    3.0
+   ],
+   "abs_world_mae": 0.0,
+   "square_world_mae": 2.75
+  },
+  "cascade": {
+   "path": "arithmetic",
+   "law": "(x0)^2",
+   "train_max_error": 0.0,
+   "predictions": [
+    9.0,
+    4.0,
+    0.25,
+    0.25,
+    4.0,
+    9.0
+   ],
+   "abs_world_mae": 2.75,
+   "square_world_mae": 0.0
+  }
+ }
+}
