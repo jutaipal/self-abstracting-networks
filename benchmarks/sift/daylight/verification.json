@@ -1,0 +1,665 @@
+{
+  "advisory_simulation": {
+    "attempted_replays": 1,
+    "calls": [
+      {
+        "bytes": 5562,
+        "candidates": 29,
+        "sha256": "08f829a5744f8e7ec4cb462a67acfc170d0267890631e76d443008affe1e44fc"
+      },
+      {
+        "bytes": 6154,
+        "candidates": 10,
+        "sha256": "fb2b8980d77874ed816a97cd594432cb61a36c2784ed062f13d01f8fdc59e443"
+      }
+    ],
+    "live_requests": 0,
+    "unchanged_review": true
+  },
+  "advisory_status": null,
+  "by_source": {
+    "DAAG_mdbAVtJtoD": {
+      "development": "7c4d4a416ca5c7674f08033fbbebdc8e855965f683010b3c2a0aae1e4fe126b4",
+      "seeds": {
+        "1": 254166489,
+        "2": 251337589,
+        "3": 235261561,
+        "4": 196434382,
+        "5": 59836736,
+        "6": 89078632,
+        "8": 264842710,
+        "10": 115917272,
+        "12": 160407935,
+        "16": 13342046,
+        "20": 180896504,
+        "24": 57472523,
+        "32": 213491432,
+        "40": 8382872,
+        "48": 154684875
+      },
+      "source": "7e0e5704c77e418fc633d79aa3bf442383701c4bdce43ad7abf01b46b608b1cf"
+    },
+    "air": {
+      "development": "4a2ca0750bf845941fca695cc961d06fa54a4667d797283db3f99d5d4d2f75ea",
+      "seeds": {
+        "1": 238946579,
+        "2": 37057741,
+        "3": 60340472,
+        "4": 46155565,
+        "5": 245425331,
+        "6": 51065698,
+        "8": 49586315,
+        "10": 225588603,
+        "12": 10498716,
+        "16": 55279821,
+        "20": 247635286,
+        "24": 261513256,
+        "32": 116522122,
+        "40": 40839543,
+        "48": 195937744
+      },
+      "source": "11ff5121d1e948c6b33487e9b901be5b292e0b76c87c9a0056f73acc3d454254"
+    },
+    "boot_manaus": {
+      "development": "3e49efa813bbb52eddff735dca7a7d72a56e3f1fc6e054ca20b4200d70933056",
+      "seeds": {
+        "1": 65674098,
+        "2": 198612550,
+        "3": 263507188,
+        "4": 163905808,
+        "5": 227610964,
+        "6": 198493098,
+        "8": 6002299,
+        "10": 193280449,
+        "12": 853216,
+        "16": 212792267,
+        "20": 105426828,
+        "24": 204581184,
+        "32": 262322647,
+        "40": 199232525,
+        "48": 72553490
+      },
+      "source": "8038836e2f197e15af6503f68d1ca050ae27a07612ae2c857ec7256342caadd6"
+    },
+    "forecast_gold": {
+      "development": "8dc6cf3fff33bccf7f1d3c1579fdafc0372ec50be4bbf14bd86f0d1a0757d6fb",
+      "seeds": {
+        "1": 35377973,
+        "2": 64512748,
+        "3": 198472458,
+        "4": 94666254,
+        "5": 83361613,
+        "6": 192228155,
+        "8": 74998695,
+        "10": 172547026,
+        "12": 63684677,
+        "16": 152162043,
+        "20": 167261162,
+        "24": 131177979,
+        "32": 189907711,
+        "40": 244321957,
+        "48": 112901408
+      },
+      "source": "56d5790d4bdbeb32c7d57f618c0da82bf5ba203d426263595536dcc805302ba9"
+    },
+    "fpp2_gasoline": {
+      "development": "7965ff08013309b6c7713987e4115c0450f7109ed673b3bf50df2515158fca84",
+      "seeds": {
+        "1": 210412481,
+        "2": 43282457,
+        "3": 73837091,
+        "4": 215339126,
+        "5": 66520129,
+        "6": 150212365,
+        "8": 231296731,
+        "10": 6411453,
+        "12": 158319003,
+        "16": 102421132,
+        "20": 22820546,
+        "24": 133155061,
+        "32": 85268577,
+        "40": 230064135,
+        "48": 63570696
+      },
+      "source": "0cba13dcc589355f5e4d91927500b26084b22b5aa928929f82f3a4c8b12396f7"
+    },
+    "market": {
+      "development": "d5691a3d54f163abcd0c4529d21023e11dfcda7f2665642163cd3873a2c58b9a",
+      "seeds": {
+        "1": 37355114,
+        "2": 152520267,
+        "3": 175153560,
+        "4": 250223404,
+        "5": 147430257,
+        "6": 192144323,
+        "8": 178673491,
+        "10": 120411331,
+        "12": 83099575,
+        "16": 158301533,
+        "20": 31510897,
+        "24": 53633088,
+        "32": 69925384,
+        "40": 165561029,
+        "48": 57848452
+      },
+      "source": "41f1f94b0c612b8a7b885c7c4e28d706eb31216e9d281cc0e76d82379bcf1e80"
+    },
+    "ocean": {
+      "development": "b4fdf915c42fb33a6fea47bf2896f0474d89566c820459d54f8c5045fe1fac21",
+      "seeds": {
+        "1": 10944366,
+        "2": 101869864,
+        "3": 123459804,
+        "4": 3603590,
+        "5": 179992537,
+        "6": 249870228,
+        "8": 181090335,
+        "10": 34617989,
+        "12": 201140357,
+        "16": 37810452,
+        "20": 59955501,
+        "24": 189422764,
+        "32": 197989797,
+        "40": 86809001,
+        "48": 229224351
+      },
+      "source": "9a09845ff2bc8470f24e2e00e5a37a9ddc407aa4e5b6088fa70c4cd8d488a978"
+    },
+    "quantreg_gasprice": {
+      "development": "4c5ea9a81a332402bc81ae1428ca8ce8284c433c1ae9ebc119e3517b1797032a",
+      "seeds": {
+        "1": 83992097,
+        "2": 151311021,
+        "3": 46165408,
+        "4": 257972632,
+        "5": 171226093,
+        "6": 259712848,
+        "8": 262979294,
+        "10": 153142094,
+        "12": 71104517,
+        "16": 128967348,
+        "20": 168284668,
+        "24": 40770442,
+        "32": 4339101,
+        "40": 62910983,
+        "48": 71198933
+      },
+      "source": "d0003aaa8e38b1430fec6d534eafa3f3517510a51ab6e0b1497caa9828d1e6dc"
+    },
+    "solar": {
+      "development": "1a4207bcfbc3feea2c20495d2f1ae33846411a8a871c9d49a9fccd0a912a3b72",
+      "seeds": {
+        "1": 210426316,
+        "2": 38611835,
+        "3": 119609073,
+        "4": 67718760,
+        "5": 12806457,
+        "6": 158852439,
+        "8": 188728463,
+        "10": 115085314,
+        "12": 97750634,
+        "16": 119240229,
+        "20": 103042603,
+        "24": 135306396,
+        "32": 176663083,
+        "40": 235706885,
+        "48": 4268135
+      },
+      "source": "2535f645e75059a7ff311ee7ff401b0bf517cc7e114b41b42b856c7a33d3bd18"
+    },
+    "tree": {
+      "development": "76940c0fc1530e03b0c703a4c51032fcde8d8aa22beadafc81bf0cb05ccf84d9",
+      "seeds": {
+        "1": 189268710,
+        "2": 94260098,
+        "3": 17932120,
+        "4": 129531491,
+        "5": 154626922,
+        "6": 176203144,
+        "8": 246524099,
+        "10": 95516433,
+        "12": 133383326,
+        "16": 150673004,
+        "20": 32606118,
+        "24": 152842008,
+        "32": 207558742,
+        "40": 103107678,
+        "48": 184055563
+      },
+      "source": "7789e7af1846b35586f6e8259e476bf8402be33e9f1ae040a3a40c0e8c326ba4"
+    },
+    "weather": {
+      "development": "5099ac928a9510a782d40174d75bb612c37e4728157811871575673727ab5155",
+      "seeds": {
+        "1": 50598980,
+        "2": 40228279,
+        "3": 16616362,
+        "4": 85073905,
+        "5": 176857492,
+        "6": 44100132,
+        "8": 91415819,
+        "10": 46746293,
+        "12": 260182328,
+        "16": 231350541,
+        "20": 160985801,
+        "24": 148337306,
+        "32": 11574784,
+        "40": 154389148,
+        "48": 122727547
+      },
+      "source": "75cbbd64f74883afe9775515176a2e273d894880dd853281f1ece8f677f49164"
+    }
+  },
+  "distinct_seeds": 165,
+  "matched_earlier_fits": {
+    "off": 33,
+    "on": 33
+  },
+  "packet_sha256": "af63a098c02a424e02568802206edf269b77aa84b6fd6bcf701f016e0432f128",
+  "pairs": 165,
+  "red_vs_control_by_source": {
+    "off": {
+      "half": {
+        "losses": 1,
+        "median_gain_pct": 3.847823112004023,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 47.90582745105797,
+          "air": 29.554840502675983,
+          "boot_manaus": 2.7726401814674673,
+          "forecast_gold": -5.82739508939778,
+          "fpp2_gasoline": 15.81184129551405,
+          "market": 32.86885061281466,
+          "ocean": 1.9757547186703084,
+          "quantreg_gasprice": 15.083177502188882,
+          "solar": 3.847823112004023,
+          "tree": 1.3659853171923197,
+          "weather": 1.218334628326645
+        },
+        "ties": 0,
+        "wins": 10
+      },
+      "longer": {
+        "losses": 0,
+        "median_gain_pct": 9.51476883909601,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.8238384548530542,
+          "air": 3.3768348891631716,
+          "boot_manaus": 23.25784105264368,
+          "forecast_gold": 30.162781300955455,
+          "fpp2_gasoline": 40.039676146367306,
+          "market": 54.102858098913195,
+          "ocean": 9.51476883909601,
+          "quantreg_gasprice": 48.43596102003289,
+          "solar": 1.3750431356947423,
+          "tree": 0.7795556053911579,
+          "weather": 3.134871798149863
+        },
+        "ties": 0,
+        "wins": 11
+      },
+      "loop": {
+        "losses": 0,
+        "median_gain_pct": 2.9682594424842224,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": 0.0,
+          "boot_manaus": 18.24377681255762,
+          "forecast_gold": 18.54023351794245,
+          "fpp2_gasoline": 36.50525431832692,
+          "market": 52.50487082284296,
+          "ocean": 2.9682594424842224,
+          "quantreg_gasprice": 41.91584304648579,
+          "solar": 0.9287179873743501,
+          "tree": 0.5250077539980524,
+          "weather": 1.6965514466019016
+        },
+        "ties": 2,
+        "wins": 9
+      },
+      "ordinary": {
+        "losses": 0,
+        "median_gain_pct": 2.9682594424842224,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": 0.0,
+          "boot_manaus": 18.24377681255762,
+          "forecast_gold": 18.54023351794245,
+          "fpp2_gasoline": 36.50525431832692,
+          "market": 52.50487082284296,
+          "ocean": 2.9682594424842224,
+          "quantreg_gasprice": 41.91584304648579,
+          "solar": 0.9287179873743501,
+          "tree": 0.5250077539980524,
+          "weather": 1.6965514466019016
+        },
+        "ties": 2,
+        "wins": 9
+      },
+      "prior": {
+        "losses": 1,
+        "median_gain_pct": 8.11934150222312,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 70.29465314507087,
+          "air": 55.15073060606011,
+          "boot_manaus": 1.35026263060809,
+          "forecast_gold": -0.9569441773356058,
+          "fpp2_gasoline": 0.0,
+          "market": 0.0,
+          "ocean": 27.816295588013308,
+          "quantreg_gasprice": 0.0,
+          "solar": 16.67787712416726,
+          "tree": 8.11934150222312,
+          "weather": 11.054114323456742
+        },
+        "ties": 3,
+        "wins": 7
+      },
+      "shrink": {
+        "losses": 2,
+        "median_gain_pct": 0.2488198518735052,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": 0.0,
+          "boot_manaus": 5.135648095063683,
+          "forecast_gold": -12.77823560784137,
+          "fpp2_gasoline": 5.550775607876746,
+          "market": -0.25407878210665924,
+          "ocean": 1.600780306782179,
+          "quantreg_gasprice": 5.774903376137763,
+          "solar": 0.2488198518735052,
+          "tree": 0.5417070364517662,
+          "weather": 0.19066588129367235
+        },
+        "ties": 2,
+        "wins": 7
+      },
+      "shuffle": {
+        "losses": 4,
+        "median_gain_pct": 0.0,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": 0.0,
+          "boot_manaus": 1.6224139173026564,
+          "forecast_gold": 2.7051987878888184,
+          "fpp2_gasoline": 23.382837921600252,
+          "market": 4.3021361998886505,
+          "ocean": 0.4068364275553904,
+          "quantreg_gasprice": -1.9939537053482281,
+          "solar": -0.09413961635664769,
+          "tree": -0.06780283853493607,
+          "weather": -0.1792876328978954
+        },
+        "ties": 2,
+        "wins": 5
+      }
+    },
+    "on": {
+      "half": {
+        "losses": 1,
+        "median_gain_pct": 3.722886726286523,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 48.700921724311605,
+          "air": 30.115210760371212,
+          "boot_manaus": 3.3346987692675634,
+          "forecast_gold": -5.171649999936578,
+          "fpp2_gasoline": 14.050011531030027,
+          "market": 27.367166806503242,
+          "ocean": 3.722886726286523,
+          "quantreg_gasprice": 15.083177502188882,
+          "solar": 2.971899213797169,
+          "tree": 1.1740508244844183,
+          "weather": 1.218334628326645
+        },
+        "ties": 0,
+        "wins": 10
+      },
+      "longer": {
+        "losses": 0,
+        "median_gain_pct": 13.73310930164877,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 1.4881489745559473,
+          "air": 1.8926740638031792,
+          "boot_manaus": 24.37434468863283,
+          "forecast_gold": 16.838502770823162,
+          "fpp2_gasoline": 39.264835963143874,
+          "market": 49.106448726443666,
+          "ocean": 13.73310930164877,
+          "quantreg_gasprice": 48.43596102003289,
+          "solar": 1.2418762455634225,
+          "tree": 0.690495035296923,
+          "weather": 3.134871798149863
+        },
+        "ties": 0,
+        "wins": 11
+      },
+      "loop": {
+        "losses": 0,
+        "median_gain_pct": 3.6165983477214225,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": 0.894788783392586,
+          "boot_manaus": 19.697170080681616,
+          "forecast_gold": 12.460292198084822,
+          "fpp2_gasoline": 33.54763986078444,
+          "market": 47.869140942363956,
+          "ocean": 3.6165983477214225,
+          "quantreg_gasprice": 41.91584304648579,
+          "solar": 0.6947523680353451,
+          "tree": 0.5492293631712442,
+          "weather": 1.6965514466019016
+        },
+        "ties": 1,
+        "wins": 10
+      },
+      "ordinary": {
+        "losses": 0,
+        "median_gain_pct": 3.6165983477214225,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": 0.894788783392586,
+          "boot_manaus": 19.697170080681616,
+          "forecast_gold": 12.460292198084822,
+          "fpp2_gasoline": 33.54763986078444,
+          "market": 47.869140942363956,
+          "ocean": 3.6165983477214225,
+          "quantreg_gasprice": 41.91584304648579,
+          "solar": 0.6947523680353451,
+          "tree": 0.5492293631712442,
+          "weather": 1.6965514466019016
+        },
+        "ties": 1,
+        "wins": 10
+      },
+      "prior": {
+        "losses": 1,
+        "median_gain_pct": 7.708099353232356,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 71.10974643439572,
+          "air": 55.42679407282123,
+          "boot_manaus": 1.8953601575526835,
+          "forecast_gold": -2.353192928856851,
+          "fpp2_gasoline": 0.0,
+          "market": 0.0,
+          "ocean": 27.137361173074193,
+          "quantreg_gasprice": 0.0,
+          "solar": 16.473719994781668,
+          "tree": 7.708099353232356,
+          "weather": 11.054114323456742
+        },
+        "ties": 3,
+        "wins": 7
+      },
+      "shrink": {
+        "losses": 2,
+        "median_gain_pct": 0.36259013773140003,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": 0.0,
+          "boot_manaus": 6.142674457586839,
+          "forecast_gold": -17.20124071883702,
+          "fpp2_gasoline": 4.504863882286436,
+          "market": -0.25407878210665924,
+          "ocean": 1.2395208236755328,
+          "quantreg_gasprice": 5.774903376137763,
+          "solar": 0.36259013773140003,
+          "tree": 0.584476271380796,
+          "weather": 0.19066588129367235
+        },
+        "ties": 2,
+        "wins": 7
+      },
+      "shuffle": {
+        "losses": 3,
+        "median_gain_pct": 0.010486452613467367,
+        "per_source": {
+          "DAAG_mdbAVtJtoD": 0.0,
+          "air": 0.0,
+          "boot_manaus": 1.9967874285294784,
+          "forecast_gold": 1.3736348668193954,
+          "fpp2_gasoline": 23.83995586630432,
+          "market": 4.3021361998886505,
+          "ocean": 0.2582126168674148,
+          "quantreg_gasprice": -1.9939537053482281,
+          "solar": -0.061612072359373826,
+          "tree": 0.010486452613467367,
+          "weather": -0.1792876328978954
+        },
+        "ties": 2,
+        "wins": 6
+      }
+    }
+  },
+  "resource_snapshot": {
+    "failures": 0,
+    "resources": {
+      "available_mib": 8471,
+      "cache_mib": 3,
+      "off_mib": 3,
+      "on_mib": 3,
+      "out_mib": 10,
+      "output_free_mib": 4916,
+      "tmp_free_mib": 4916,
+      "total_mib": 9967
+    },
+    "state": "complete",
+    "time": 1798828503.5614526
+  },
+  "runtime": {
+    "count": 89,
+    "elapsed_sec": 235.6,
+    "min_available_mib": 8091,
+    "min_free_mib": 4916,
+    "peak_cache_mib": 3,
+    "peak_output_mib": 10
+  },
+  "summary": {
+    "backend": "cpu",
+    "costs": {
+      "off": {
+        "cpu_s": 261.59,
+        "n": 165,
+        "peak_worker_mib": 79.8
+      },
+      "on": {
+        "cpu_s": 338.557,
+        "n": 165,
+        "peak_worker_mib": 79.8
+      }
+    },
+    "median_improvement_pct": 0.0,
+    "off_wins": 57,
+    "on_wins": 57,
+    "pairs": 165,
+    "prior": {
+      "DAAG_mdbAVtJtoD": {
+        "error": null,
+        "source": "Public search title snapshot for local pilot, no date filter",
+        "titles": 4
+      },
+      "air": {
+        "error": null,
+        "source": "Public search title snapshot for local pilot, no date filter",
+        "titles": 5
+      },
+      "boot_manaus": {
+        "error": null,
+        "source": "Public search title snapshot for local pilot, no date filter",
+        "titles": 4
+      },
+      "forecast_gold": {
+        "error": null,
+        "source": "Public search title snapshot for local pilot, no date filter",
+        "titles": 4
+      },
+      "fpp2_gasoline": {
+        "error": null,
+        "source": "Public search title snapshot for local pilot, no date filter",
+        "titles": 4
+      },
+      "market": {
+        "error": null,
+        "source": "Public search title snapshot for local pilot, no date filter",
+        "titles": 5
+      },
+      "ocean": {
+        "error": null,
+        "source": "Public search title snapshot for local pilot, no date filter",
+        "titles": 5
+      },
+      "quantreg_gasprice": {
+        "error": null,
+        "source": "Public search title snapshot for local pilot, no date filter",
+        "titles": 4
+      },
+      "solar": {
+        "error": null,
+        "source": "Public search title snapshot for local pilot, no date filter",
+        "titles": 5
+      },
+      "tree": {
+        "error": null,
+        "source": "Public search title snapshot for local pilot, no date filter",
+        "titles": 5
+      },
+      "weather": {
+        "error": null,
+        "source": "Public search title snapshot for local pilot, no date filter",
+        "titles": 5
+      }
+    },
+    "review_failures": 8,
+    "review_queries": 16,
+    "sources": 11,
+    "stats": {
+      "off": {
+        "adjusted_screen": 0,
+        "beat_reference": 93,
+        "memory_hurts": 52,
+        "memory_improves": 90,
+        "nonlinear": 10,
+        "sc_improves": 3,
+        "screen": 0,
+        "shorter": 0,
+        "tasks": 165
+      },
+      "on": {
+        "adjusted_screen": 0,
+        "beat_reference": 102,
+        "memory_hurts": 58,
+        "memory_improves": 51,
+        "nonlinear": 15,
+        "sc_improves": 5,
+        "screen": 0,
+        "shorter": 0,
+        "tasks": 165
+      }
+    },
+    "ties": 51,
+    "with_hints": 150
+  },
+  "unchanged_plans_without_titles": {
+    "off": 165,
+    "on": 15
+  },
+  "verified_residues": 330
+}
