@@ -46,9 +46,9 @@ def take_packet(raw,v):
     return raw[:n],raw[n:]
 
 
-def unpack(path):
+def unpack(path,pooled=False):
     graph=(path/"design.bin").read_bytes()
-    stream=(path/"theory100.bin").read_bytes()
+    stream=(path/("pooled100.bin" if pooled else "theory100.bin")).read_bytes()
     for s in DEV+TARGET:
         v,a,graph=take_graph(graph)
         raw,stream=take_packet(stream,v)
@@ -79,11 +79,13 @@ def build(path):
 
 
 if __name__=="__main__":
+    if sys.argv[1:] not in ([],["--pooled"],["--build"]):
+        raise SystemExit("usage: message.py [--pooled | --build]")
     if sys.argv[1:]==["--build"]:
         build(Path("results"))
     else:
         w=csv.writer(sys.stdout,delimiter="\t",lineterminator="\n")
         w.writerow(["species","lower_n_l_2j","upper_n_l_2j","pred_cm_inv"])
-        for name,v,a,values,raw in unpack(Path("results")):
+        for name,v,a,values,raw in unpack(Path("results"),pooled="--pooled" in sys.argv):
             for edge,p in zip(a,values):
                 w.writerow([name,str(v[edge.argmax()].tolist()),str(v[edge.argmin()].tolist()),p])
