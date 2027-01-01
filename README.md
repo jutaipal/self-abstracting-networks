@@ -8,6 +8,18 @@ If successful, the program would improve predictive modelling, but also enable d
 
 **Commander's Intent (*Auftragstaktik*):** Read [MISSION.md](MISSION.md) and [LEADERBOARD.tsv](LEADERBOARD.tsv) first. **Nothing is sacred except predictive performance**—all current architectures (Hasse lattices, wake–sleep, discrete graph edits) are expendable working hypotheses. See also [`reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md) and the mandatory [research provenance and prompt-logging instructions](AGENTS.md).
 
+## What SAN contributes
+
+**Can a model improve the language it uses to describe what it has already learned?** A model may construct `u × u` in several places. It can pool those occurrences into a reusable `square(u)` operation, retain exceptions separately and expand the definition again if the abstraction stops helping. This is the original self-abstraction question.
+
+- **Revise learned forms.** [Graph-language experiments](https://github.com/jutaipal/self-abstracting-networks/tree/4def241b57a20fc569e8743194d887b49b5912f6/benchmarks/self_abstracting_lang_v7) study how useful expressions become available on later problems. [A small reversible example](https://github.com/jutaipal/self-abstracting-networks/tree/4429b8724f689154978db58dd0d2785d82a85412/benchmarks/math_self_abstraction) learns four recurring arithmetic operations from fitted expressions, accounts for the cost of their definitions and reconstructs the original trees exactly.
+- **Decompose and compose.** [H-ASA’s reversible decomposition](https://github.com/jutaipal/self-abstracting-networks/blob/65ebd3ce548a2f71b6820e1cf6ae8c5597413342/san/hasa/topology.py#L1178) extracts candidate structure and tests what remains. [SemanticComposer](https://github.com/jutaipal/self-abstracting-networks/blob/65ebd3ce548a2f71b6820e1cf6ae8c5597413342/san/visionary/semantic_composer.py#L557) combines concepts and constraints into new proposals. Both are tools for the wider research programme.
+- **Check what survives compression.** The [benchmarks](LEADERBOARD.tsv) track rare mechanisms and prediction errors. [Primitive ablations](https://github.com/jutaipal/self-abstracting-networks/tree/3b6b362746ffbc1951fdaa24def2e8eda3434d54/experiments/axiom_induction) ask how much structure a solver was given up front.
+
+### When is a second representation worth keeping?
+
+In a [controlled polynomial experiment](https://github.com/jutaipal/self-abstracting-networks/tree/4429b8724f689154978db58dd0d2785d82a85412/benchmarks/math_self_abstraction), separate dictionaries worked well when each problem had one natural representation. When different parts of the **same expression** favoured different bases, learning in both and keeping both took **44.06 bits per expression**. Translating the jointly learned dictionary and data into powers took **47.87 bits**. All decoded predictions were exact within the degree bound. A neural network trained on combinations of learned parts proposed better edits, although full search was faster for this small dictionary. The two bases express the same mathematics. Whether a system can discover the bases themselves remains open.
+
 ## How this repository is organized
 
 > **`main` is the lightweight index, mission, and leaderboard hub** (`README.md`, `MISSION.md`, `LEADERBOARD.tsv`, `AGENTS.md`). Runnable Python code is developed on dedicated research branches pending independent review before merging into `main`:
