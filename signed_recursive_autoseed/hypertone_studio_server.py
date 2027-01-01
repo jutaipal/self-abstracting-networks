@@ -579,13 +579,15 @@ def project_orthogonal_musical_controls(params: Dict) -> Tuple[Dict, Dict]:
     rand = float(np.clip(params.get("randomness", 0.30), 0.0, 1.0))
     masterpiece = float(np.clip(params.get("masterpiece", 0.35), 0.0, 1.0))
     inspiration = float(np.clip(params.get("inspiration", 0.30), 0.0, 1.0))
+    kintsugi = float(np.clip(params.get("kintsugi", 0.25), 0.0, 1.0))
     nest_depth = float(np.clip(params.get("nestDepth", 0.50), 0.0, 1.0))
     subdiv = int(params.get("nestSubdiv", 3))
 
-    # 1. Orthogonalize Edgy & Random against Hit AND Inspiration against Random (coherent foreign structure != noise!)
+    # 1. Orthogonalize Edgy & Random against Hit, Inspiration & Kintsugi against Random (systematic signature != noise!)
     edgy_eff = edgy * (1.0 - 0.30 * lock * max(0.0, hit - 0.65))
-    rand_eff = rand * (1.0 - 0.45 * lock * max(0.0, hit - 0.55)) * (1.0 - 0.35 * lock * inspiration)
+    rand_eff = rand * (1.0 - 0.45 * lock * max(0.0, hit - 0.55)) * (1.0 - 0.35 * lock * inspiration) * (1.0 - 0.25 * lock * kintsugi)
     insp_eff = inspiration * (1.0 - 0.25 * lock * max(0.0, nest_depth - 0.70))
+    kin_eff = kintsugi * (1.0 - 0.20 * lock * max(0.0, rand - 0.75))
 
     # 2. Prevent density collision (Dim + Full Nest + ×4 at high BPM turns into noise mud!)
     bpm = float(np.clip(params.get("bpm", 104), 72, 140))
@@ -598,8 +600,8 @@ def project_orthogonal_musical_controls(params: Dict) -> Tuple[Dict, Dict]:
     breath_floor = (0.24 + 0.10 * masterpiece) * lock
 
     # Compute exact Mahalanobis-style control stress before vs. after orthogonal projection
-    raw_stress = math.sqrt((edgy * hit) ** 2 + (rand * hit) ** 2 + (inspiration * rand) ** 2 + max(0.0, nest_depth + (0.3 if params.get("motifDim") else 0) - 0.9) ** 2)
-    eff_stress = math.sqrt((edgy_eff * hit) ** 2 + (rand_eff * hit) ** 2 + (insp_eff * rand_eff) ** 2 + max(0.0, nest_eff - 0.85) ** 2)
+    raw_stress = math.sqrt((edgy * hit) ** 2 + (rand * hit) ** 2 + (inspiration * rand) ** 2 + (kintsugi * rand) ** 2 + max(0.0, nest_depth + (0.3 if params.get("motifDim") else 0) - 0.9) ** 2)
+    eff_stress = math.sqrt((edgy_eff * hit) ** 2 + (rand_eff * hit) ** 2 + (insp_eff * rand_eff) ** 2 + (kin_eff * rand_eff) ** 2 + max(0.0, nest_eff - 0.85) ** 2)
 
     eff = dict(params)
     eff.update({
@@ -609,6 +611,7 @@ def project_orthogonal_musical_controls(params: Dict) -> Tuple[Dict, Dict]:
         "randomness": rand_eff,
         "masterpiece": masterpiece,
         "inspiration": insp_eff,
+        "kintsugi": kin_eff,
         "nestDepth": nest_eff,
         "nestSubdiv": subdiv,
         "breathFloor": breath_floor,
@@ -621,6 +624,7 @@ def project_orthogonal_musical_controls(params: Dict) -> Tuple[Dict, Dict]:
         "breath_floor": round(breath_floor, 2),
         "masterpiece_pct": round(masterpiece * 100.0, 1),
         "inspiration_pct": round(insp_eff * 100.0, 1),
+        "kintsugi_pct": round(kin_eff * 100.0, 1),
     }
     return eff, audit
 
@@ -648,6 +652,50 @@ class HypertoneStudioEngine:
         self._last_user_sig: Optional[Tuple[int, ...]] = None
         self._user_key_age: int = 0
         self.rng = np.random.default_rng(42)
+        self._load_expanded_masterpiece_corpus()
+
+    def _load_expanded_masterpiece_corpus(self) -> None:
+        """Load 4 curated high-structure masterpiece 3-mer grammars (Bach Cello Suites,
+        Rachmaninoff Romantic, Coltrane Modal Sheets, Aphex IDM) into the studio's
+        Autoseed codec so the live engine draws from a richer 10-pot atlas!"""
+        curated_motifs = [
+            # M1: Bach Cello Suites (Suite No.1 G-major / No.2 D-minor compound broken arpeggio intervals)
+            ("M1", "Bach Cello", "Compound solo cello arpeggio grammar", [
+                7, 5, 4, -4, 4, -5, -7, 7, 5, 4, -4, 4, -5, -7,
+                9, 3, 2, -2, 2, -3, -9, 10, 2, 3, -3, -2, -5, -5,
+                3, 4, 5, -2, -3, -4, 7, -5, -2, 3, 4, -4, -3, -2,
+            ]),
+            # M2: Rachmaninoff Late-Romantic (sweeping stepwise chromatic arcs + soaring octave/6th leaps)
+            ("M2", "Rachmaninoff", "Sweeping late-romantic chromatic swell", [
+                -1, -2, 2, 1, 2, 3, -1, -2, -2, -1, 5, 2, 1, -1, -2, -3,
+                7, -1, -2, -2, 1, 2, 3, 2, -1, -2, -3, -2, 8, -1, -2, -2,
+                1, 2, 1, -1, -2, -2, 5, -2, -1, -2,
+            ]),
+            # M3: Coltrane Modal Sheets (rapid major-third/fourth harmonic sheets over pedal drones)
+            ("M3", "Coltrane Modal", "Modal sheets of sound & 3rd-cycle leaps", [
+                2, 2, 3, 2, 3, -2, -3, 4, 3, 2, 3, -4, -3, -2, 5, 2, 3,
+                -2, -3, -2, 4, 4, -3, -2, 5, 2, 3, 2, -3, -2, -4, 5, 2,
+                2, 3, -5, -2, 4, 3, -2,
+            ]),
+            # M4: Aphex IDM (fragile diatonic lullaby steps punctured by wide crystalline octave/9th jumps)
+            ("M4", "Aphex IDM", "Fragile ambient melody + wide crystalline skips", [
+                2, 3, -5, 12, -7, -3, -2, 5, 2, -2, -5, 9, -2, -5, 2,
+                0, 7, -2, -5, 12, -5, -4, -3, 2, 2, -4, 7, -7, 5, -2,
+                -3, 10, -3, -5, -2,
+            ]),
+        ]
+        for pid, name, sub, raw_ivs in curated_motifs:
+            shifted = [int(np.clip(iv, -12, 12)) + 12 for iv in raw_ivs]
+            tbl = build_compact_table_from_intervals(shifted)
+            self.codec["pots"].append(tbl)
+            self.graph.setdefault("pots", []).append({
+                "pot_id": pid,
+                "idx": len(self.codec["pots"]) - 1,
+                "name": name,
+                "sub": sub,
+                "builtin_corpus": True,
+            })
+        self.base_n_pots = len(self.codec["pots"])
 
     def ingest_music(self, filename: str, raw_bytes: bytes, mode: str = "new_pot") -> Dict:
         """
@@ -1211,9 +1259,10 @@ class HypertoneStudioEngine:
         active_theme = _slice_pwm(self.theme_intervals)
         active_user_nest = _slice_pwm(user_nest_intervals) if user_nest_intervals else []
 
-        # MASTERPIECE & INSPIRATION DIALS (Orthogonal Macro-Arc + Cross-Domain Residual Pedals!)
+        # MASTERPIECE, INSPIRATION & KINTSUGI DIALS (Macro-Arc + Cross-Domain Pedals + Systematic Golden Seam!)
         mp_dial = float(eff.get("masterpiece", 0.35))
         insp_dial = float(eff.get("inspiration", 0.30))
+        kin_dial = float(eff.get("kintsugi", 0.25))
         macro_phase = (self.bar_counter // max(1, n_bars)) % 4  # 0:SEED, 1:EXPAND, 2:VOLTA, 3:SLEEP
         macro_names = ("SEED", "EXPAND", "VOLTA", "SLEEP")
         macro_swell_map = (
@@ -1234,6 +1283,16 @@ class HypertoneStudioEngine:
             is_burst = (bar_in_4 == 3) or (arc == "build") or (sec_in_16 == 2) or (macro_phase == 2 and mp_dial > 0.45)
             swell = (1.0 + live * (0.20 if is_burst else -0.10)) * (1.22 if arc == "build" else (0.68 if arc == "breathe" else 1.0)) * macro_swell
             drum_sw = swell * sleep_drum_atten
+
+            # KINTSUGI PEDAL (Deterministic Systematic Signature — NOT random noise!):
+            # Consistent golden-seam harmonic chime (perfect 12th = +19 semitones) right on bar-3 turnaround seams!
+            if kin_dial > 0.10 and bar_in_4 == 3 and not sellout and len(ch["chord"]) >= 1:
+                seam_pitch = ch["chord"][0] + 19  # Luminous golden 3rd-harmonic overtone along the bar seam!
+                nest_b.add(
+                    synth_ji_crystal(seam_pitch, 1.35 * beat_s, 0.30 * kin_dial * macro_swell),
+                    bar_t + 3.5 * beat_s,
+                    pan=0.32 if (abs_bar % 2 == 0) else -0.32,
+                )
 
             # Cross-domain INSPIRATION PEDAL: orthogonal Pointillism crystal flecks + Hypersphere stereo orbit + DnB ghost turnaround!
             if insp_dial > 0.08 and not sellout:
@@ -1263,46 +1322,49 @@ class HypertoneStudioEngine:
                 sw_amt = 0.05 if r_bias <= -0.45 else (0.19 if r_bias >= 0.45 else 0.14)
                 sw = (sw_amt * 0.5 * beat_s) if (genre_a == "jazz" and abs((off_b * 2) % 2 - 1.0) < 0.1) else 0.0
                 j_scale = 0.35 if r_bias <= -0.45 else (1.35 if r_bias >= 0.45 else 1.0)
-                return bar_t + off_b * beat_s + sw + float(self.rng.uniform(0.0, 0.015 * live_r * sc * j_scale))
+                # Deterministic Kintsugi rubato signature: consistent slight back-beat layback (+14ms on beats 2 & 3)
+                kin_lag = (0.014 * kin_dial) if (off_b >= 1.5 and off_b <= 3.25) else 0.0
+                return bar_t + off_b * beat_s + sw + kin_lag + float(self.rng.uniform(0.0, 0.015 * live_r * sc * j_scale))
 
             # 1. DRUMS (Studio Acoustic Brushes / One-Drop / Metal Double-Kick / Rock + Per-Layer Rhythm Bias!)
             # Poetry caesura breath on Volta bar 0 when Inspiration + Masterpiece are both high!
+            # BUG FIX: use `drum_sw` (includes SLEEP attenuation!) across all main drum hits!
             caesura_drop = (insp_dial >= 0.65 and mp_dial >= 0.65 and macro_phase == 2 and bar == 0)
             if inst_on.get("drums", True) and not ji_pure and not caesura_drop:
                 if genre_a == "jazz" and not sellout:
                     for kb in (0.0, 2.0):
-                        drums_b.add(synth_drum_hit("kick", 0.55 * swell, bar * 11 + int(kb)), jit(kb, 0.4), pan=0.0)
+                        drums_b.add(synth_drum_hit("kick", 0.55 * drum_sw, bar * 11 + int(kb)), jit(kb, 0.4), pan=0.0)
                     for sb in (1.0, 3.0):
-                        drums_b.add(synth_drum_hit("brush", 0.72 * swell, bar * 13 + int(sb)), jit(sb, 0.8), pan=-0.08)
+                        drums_b.add(synth_drum_hit("brush", 0.72 * drum_sw, bar * 13 + int(sb)), jit(sb, 0.8), pan=-0.08)
                     for rb in (0.0, 1.0, 1.5, 2.0, 3.0, 3.5):
-                        drums_b.add(synth_drum_hit("ride_open" if rb in (1.5, 3.5) else "ride", 0.65 * swell, bar * 17 + int(rb * 10)), jit(rb, 0.9), pan=0.22)
+                        drums_b.add(synth_drum_hit("ride_open" if rb in (1.5, 3.5) else "ride", 0.65 * drum_sw, bar * 17 + int(rb * 10)), jit(rb, 0.9), pan=0.22)
                 elif genre_a == "reggae" and not sellout:
-                    drums_b.add(synth_drum_hit("kick", 0.90 * swell, bar + 1), jit(2.0, 0.4), pan=0.0)
-                    drums_b.add(synth_drum_hit("rim", 0.75 * swell, bar + 2), jit(2.0, 0.7), pan=-0.12)
+                    drums_b.add(synth_drum_hit("kick", 0.90 * drum_sw, bar + 1), jit(2.0, 0.4), pan=0.0)
+                    drums_b.add(synth_drum_hit("rim", 0.75 * drum_sw, bar + 2), jit(2.0, 0.7), pan=-0.12)
                     for hb in (0.5, 1.5, 2.5, 3.5):
-                        drums_b.add(synth_drum_hit("ride", 0.50 * swell, bar * 7 + int(hb * 10)), jit(hb, 0.9), pan=0.20)
+                        drums_b.add(synth_drum_hit("ride", 0.50 * drum_sw, bar * 7 + int(hb * 10)), jit(hb, 0.9), pan=0.20)
                 elif genre_a == "metal" and not sellout:
                     for kb in (0.0, 1.5, 2.0, 3.5):
-                        drums_b.add(synth_drum_hit("kick", 0.92 * swell, bar * 9 + int(kb * 2)), jit(kb, 0.3), pan=0.0)
+                        drums_b.add(synth_drum_hit("kick", 0.92 * drum_sw, bar * 9 + int(kb * 2)), jit(kb, 0.3), pan=0.0)
                     for sb in (1.0, 3.0):
-                        drums_b.add(synth_drum_hit("snare", 0.88 * swell, bar * 19 + int(sb)), jit(sb, 0.6), pan=0.0)
+                        drums_b.add(synth_drum_hit("snare", 0.88 * drum_sw, bar * 19 + int(sb)), jit(sb, 0.6), pan=0.0)
                     for hb in np.arange(0.0, 4.0, 0.5):
-                        drums_b.add(synth_drum_hit("ride", 0.48 * swell, bar * 23 + int(hb * 4)), jit(float(hb), 0.7), pan=0.18)
+                        drums_b.add(synth_drum_hit("ride", 0.48 * drum_sw, bar * 23 + int(hb * 4)), jit(float(hb), 0.7), pan=0.18)
                 else:
                     for kb in (0.0, 2.0):
-                        drums_b.add(synth_drum_hit("kick", 0.84 * swell, bar * 5 + int(kb)), jit(kb, 0.4), pan=0.0)
+                        drums_b.add(synth_drum_hit("kick", 0.84 * drum_sw, bar * 5 + int(kb)), jit(kb, 0.4), pan=0.0)
                     for sb in (1.0, 3.0):
-                        drums_b.add(synth_drum_hit("snare", 0.78 * swell, bar * 7 + int(sb)), jit(sb, 0.7), pan=0.0)
+                        drums_b.add(synth_drum_hit("snare", 0.78 * drum_sw, bar * 7 + int(sb)), jit(sb, 0.7), pan=0.0)
                     for hb in (0.5, 1.5, 2.5, 3.5):
-                        drums_b.add(synth_drum_hit("ride", 0.50 * swell, bar * 11 + int(hb * 4)), jit(hb, 0.8), pan=0.18)
+                        drums_b.add(synth_drum_hit("ride", 0.50 * drum_sw, bar * 11 + int(hb * 4)), jit(hb, 0.8), pan=0.18)
                 if r_bias >= 0.45 and not sellout and "sync" not in v_cut_feats:
                     # Syncopated ghost kicks & rim anticipations when Rhythm layer is biased adventurous!
-                    drums_b.add(synth_drum_hit("kick", 0.62 * swell, abs_bar * 29 + 1), jit(2.5, 0.6), pan=0.0)
-                    drums_b.add(synth_drum_hit("rim", 0.56 * swell, abs_bar * 29 + 2), jit(3.5, 0.9), pan=-0.16)
+                    drums_b.add(synth_drum_hit("kick", 0.62 * drum_sw, abs_bar * 29 + 1), jit(2.5, 0.6), pan=0.0)
+                    drums_b.add(synth_drum_hit("rim", 0.56 * drum_sw, abs_bar * 29 + 2), jit(3.5, 0.9), pan=-0.16)
                 if bar_in_4 == 3 and not sellout and "sync" not in v_cut_feats:
                     # Turnaround fill on every 4th bar (breaks 1-bar drum loop monotony!)
-                    drums_b.add(synth_drum_hit("snare" if genre_a != "jazz" else "brush", 0.64 * swell, abs_bar * 37 + 1), jit(3.25, 0.8), pan=-0.12)
-                    drums_b.add(synth_drum_hit("ride_open", 0.58 * swell, abs_bar * 37 + 2), jit(3.75, 0.8), pan=0.22)
+                    drums_b.add(synth_drum_hit("snare" if genre_a != "jazz" else "brush", 0.64 * drum_sw, abs_bar * 37 + 1), jit(3.25, 0.8), pan=-0.12)
+                    drums_b.add(synth_drum_hit("ride_open", 0.58 * drum_sw, abs_bar * 37 + 2), jit(3.75, 0.8), pan=0.22)
 
             # 2. WALKING UPRIGHT / DRIVE BASS
             if inst_on.get("bass", True):
@@ -1773,7 +1835,8 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
         <div class="row" style="gap:4px;">
           <input type="text" id="sc-prompt" placeholder="e.g. Masterpiece + inspiration vector, cello lead..." style="flex:1;min-width:140px;background:#0d0f0c;color:#e7e5e4;border:1px solid #444a3e;border-radius:3px;padding:4px 6px;font-family:inherit;font-size:10px;" />
           <select id="sc-voice" style="background:#0d0f0c;color:#fbbf24;border:1px solid #444a3e;border-radius:3px;padding:3px 5px;font-family:inherit;font-size:10px;">
-            <option value="cello">Cello</option>
+            <option value="cello_original">Cello (Original Mix)</option>
+            <option value="cello">Cello (Chamber)</option>
             <option value="guitar">Guitar</option>
           </select>
           <button type="button" class="vbtn sm lit-cyan" id="btn-sc-render" title="Render full multi-movement track via SemanticComposer + Semantic Pedalboard (/api/semantic_pedal)">RENDER SC</button>
@@ -2005,7 +2068,7 @@ const ST = {{
   a:[0.72,0.55,0.10,0.25,0.45,0.30], b:[0.20,0.30,0.15,0.65,0.55,0.40],
   nestMode:'pocket', nestDepth:0.50, nestSubdiv:3,
   mix:{{ drums:0.78, bass:0.82, chords:0.76, lead:0.88, reverb:0.34, tone:0.75 }},
-  relax:0.15, hit:0.68, edgy:0.52, live:0.65, randomness:0.30, masterpiece:0.35, inspiration:0.30, bpm:104,
+  relax:0.15, hit:0.68, edgy:0.52, live:0.65, randomness:0.30, masterpiece:0.35, inspiration:0.30, kintsugi:0.25, bpm:104,
   visionEnabled:true, vision:1, sellout:false, jiPure:false, guard:true,
   inst:{{ drums:true, bass:true, chords:true, lead:true }},
   keySteer:'both', absLevel:1, phraseBars:2, keyTarget:'main', keySplit:false, keyVisionEnabled:true, keyVision:2, keyHit:0.20, keyEdgy:0.80,
@@ -2115,6 +2178,7 @@ mkCell(metaG, "edgy",  "Edgy",      0, 1, ST.edgy,  "cyan", pct, v => {{ ST.edgy
 mkCell(metaG, "live",  "LIVE! 88°", 0, 1, ST.live,  "amber", pct, v => {{ ST.live = v; }});
 mkCell(metaG, "masterpiece", "Masterpiece", 0, 1, ST.masterpiece, "amber", pct, v => {{ ST.masterpiece = v; }});
 mkCell(metaG, "inspiration", "Inspiration", 0, 1, ST.inspiration, "cyan",  pct, v => {{ ST.inspiration = v; }});
+mkCell(metaG, "kintsugi",    "Kintsugi 金", 0, 1, ST.kintsugi,    "amber", pct, v => {{ ST.kintsugi = v; }});
 mkCell(metaG, "rand",  "Random",    0, 1, ST.randomness, "cyan", pct, v => {{ ST.randomness = v; }});
 mkCell(metaG, "bpm",   "BPM",      74, 138, ST.bpm, "", v => Math.round(v), v => {{ ST.bpm = Math.round(v); }});
 

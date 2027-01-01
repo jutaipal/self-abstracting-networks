@@ -647,14 +647,21 @@ def render_semantic_pedal_track(
     """Compose and render a complete, multi-movement stereo 44.1 kHz WAV driven by
     `SemanticComposer` + `SemanticPedalboard`.
 
-    Supports `lead_instrument="guitar"` (Karplus-Strong + 12AX7 tube lead) OR
-    `lead_instrument="cello"` (physical-modeling bowed solo cello with Red-Plenty
-    chamber-string spectral rebalancing & smooth unified-pulse transitions!)."""
+    Supports 3 lead modes:
+      - `guitar`: Karplus-Strong + 12AX7 tube electric guitar lead + power chords
+      - `cello`: physical-modeling bowed solo cello + Red-Plenty chamber-string ensemble
+      - `cello_original`: keeps the full original rock/electronic arrangement & power-chord/DnB drive,
+        swapping ONLY the solo lead to a passionate high-presence concert/amplified solo cello
+        with Kintsugi golden-seam micro-rubato and harmonic seam highlights!"""
     pedals = blueprint_to_pedals(instruction, max_duration_override=max_duration_override)
     voice = str(lead_instrument or "guitar").strip().lower()
     if "cello" in instruction.lower() and voice == "guitar":
-        voice = "cello"
-    is_cello = (voice == "cello")
+        voice = "cello_original" if "original" in instruction.lower() else "cello"
+    is_cello_chamber = (voice == "cello")
+    is_cello_orig = (voice == "cello_original")
+    is_any_cello = is_cello_chamber or is_cello_orig
+    is_cello = is_cello_chamber  # controls chamber-vs-power-chord backing!
+    kintsugi_on = ("kintsugi" in instruction.lower()) or is_cello_orig
 
     # Target duration strictly <= pedals.max_duration_s (aim ~108s for 120s cap!)
     target_cap = min(pedals.max_duration_s, 120.0)
@@ -708,8 +715,8 @@ def render_semantic_pedal_track(
         gain: float = 1.0,
         seed_i: int = 1,
     ) -> np.ndarray:
-        if is_cello:
-            # Place cello in its warm, resonant concert baritone/tenor register (-12 semitones down from high guitar!)
+        if is_cello_chamber:
+            # Place chamber cello in its warm, resonant concert baritone/tenor register (-12 semitones down)
             m0 = midi_start - 12.0
             m1 = None if midi_bend_to is None else (midi_bend_to - 12.0)
             bp = float(np.clip(0.50 + 0.05 * drive, 0.55, 0.96))
@@ -718,6 +725,21 @@ def render_semantic_pedal_track(
                 vib_depth_semi=vib_depth_semi * 0.85, vib_rate_hz=vib_rate_hz,
                 bow_pressure=bp, gain=gain * 1.18, seed=seed_i,
             )
+        if is_cello_orig:
+            # Original-mix Concert/Amplified Solo Cello: keeps warm cello register in low phrases,
+            # soars on the upper A-string (-5 semitones in high climax, never buried!) with subtle
+            # warm Class-A tube-mic bite & repeatable Kintsugi bow-rosin expressiveness!
+            shift = -12.0 if midi_start < 76 else -7.0
+            m0 = midi_start + shift
+            m1 = None if midi_bend_to is None else (midi_bend_to + shift)
+            bp = float(np.clip(0.66 + 0.05 * drive, 0.68, 1.0))
+            raw_c = synth_bowed_cello(
+                m0, dur_s, midi_bend_to=m1, bend_delay_s=bend_delay_s + (0.018 if kintsugi_on else 0.0),
+                bend_time_s=bend_time_s, vib_depth_semi=vib_depth_semi * 0.92, vib_rate_hz=vib_rate_hz,
+                bow_pressure=bp, gain=gain * 1.24, seed=seed_i,
+            )
+            # Subtle Class-A tube-mic warmth (lets acoustic cello cut right through rock/DnB mix!)
+            return np.tanh(1.55 * raw_c) / math.tanh(1.55)
         return synth_singing_lead_guitar(
             midi_start, dur_s, midi_bend_to=midi_bend_to, bend_delay_s=bend_delay_s, bend_time_s=bend_time_s,
             vib_depth_semi=vib_depth_semi, vib_rate_hz=vib_rate_hz, drive=drive, gain=gain, seed=seed_i,
@@ -1109,6 +1131,19 @@ def render_semantic_pedal_track(
         )
         bus_lead.add_mono(sig, t_m3b + sb * b3, pan=0.0, gain=0.76)
 
+    # Graceful singing solo bridge note floating right across the M1 -> M2 seam (eliminates M1->M2 breath dip!)
+    m1_m2_bridge = _render_solo_note(
+        69, 2.6 * b1, midi_bend_to=74, bend_delay_s=0.4 * b1, bend_time_s=1.2 * b1,
+        vib_depth_semi=0.20, vib_rate_hz=4.9, drive=3.4, gain=0.48, seed_i=seed + 1999
+    )
+    bus_lead.add_mono(m1_m2_bridge, t_m2 - 0.85 * b1, pan=0.0, gain=0.72)
+
+    # Kintsugi Golden Seams: deliberate luminous 3rd-harmonic (+19 semitones) gold chimes right on movement fractures!
+    if kintsugi_on:
+        for seam_i, (st_seam, root_m) in enumerate([(t_m2, 62), (t_m3a, 62), (t_gap, 66), (t_m3b, 66), (t_m4, 62)]):
+            gold = synth_crystal_bell(root_m + 19, 2.2 * b_master, vel=0.52, glassy=0.40)
+            bus_shards.add_mono(gold, max(0.0, st_seam - 0.12 * b_master), pan=0.35 if seam_i % 2 == 0 else -0.35, gain=0.68)
+
     # Graceful singing solo bridge note floating right across the M3B -> Sleep Consolidation seam!
     bridge_solo = _render_solo_note(
         78, 5.2 * b4, midi_bend_to=74, bend_delay_s=1.8 * b4, bend_time_s=1.4 * b4,
@@ -1173,7 +1208,7 @@ def render_semantic_pedal_track(
     # ==========================================================================
     # 4. ORTHOGONAL SPECTRAL CARVING, RED-PLENTY REBALANCING & STUDIO MASTERING
     # ==========================================================================
-    if is_cello:
+    if is_cello_chamber:
         # Red Plenty Chamber Mastering: preserve warm cello body (80 Hz - 4.8 kHz), carve sub < 115 Hz & gentle drums!
         lead_L = fft_filter(bus_lead.L, hp_hz=62.0, lp_hz=5400.0, order=2)
         lead_R = fft_filter(bus_lead.R, hp_hz=62.0, lp_hz=5400.0, order=2)
@@ -1190,6 +1225,23 @@ def render_semantic_pedal_track(
         # Red-Plenty central-planner bus allocation: solo cello leads clearly without fighting rhythm or sub!
         mix_L = 1.38 * ac_L + 1.12 * sh_L + 0.86 * pad_L + 1.24 * lead_L + 0.78 * rhy_L + 0.76 * bass_L + 0.64 * drm_L
         mix_R = 1.38 * ac_R + 1.12 * sh_R + 0.86 * pad_R + 1.24 * lead_R + 0.78 * rhy_R + 0.76 * bass_R + 0.64 * drm_R
+    elif is_cello_orig:
+        # Original-Mix Amplified Cello Mastering: keeps full original rock power-chords & DnB punch,
+        # while carving a surgical 580 Hz pocket in the rhythm guitars so the bowed cello soars front-and-center!
+        lead_L = fft_filter(bus_lead.L, hp_hz=72.0, lp_hz=6200.0, order=2)
+        lead_R = fft_filter(bus_lead.R, hp_hz=72.0, lp_hz=6200.0, order=2)
+        rhy_L = fft_filter(cabinet_ir_eq(bus_rhythm_g.L, lp_hz=3300.0, hp_hz=165.0, mid_hz=760.0, mid_boost=1.08), notch_hz=580.0, notch_depth=0.35, notch_bw_oct=0.65)
+        rhy_R = fft_filter(cabinet_ir_eq(bus_rhythm_g.R, lp_hz=3300.0, hp_hz=165.0, mid_hz=760.0, mid_boost=1.08), notch_hz=580.0, notch_depth=0.35, notch_bw_oct=0.65)
+        lead_L, lead_R = stereo_space_reverb(lead_L, lead_R, tail_s=2.6, wet=0.30, decay_s=0.66)
+        ac_L, ac_R = stereo_space_reverb(bus_acoustic.L, bus_acoustic.R, tail_s=2.8, wet=0.34, decay_s=0.72)
+        sh_L, sh_R = stereo_space_reverb(bus_shards.L, bus_shards.R, tail_s=3.0, wet=0.38, decay_s=0.78)
+        pad_L, pad_R = stereo_space_reverb(bus_pad.L, bus_pad.R, tail_s=2.6, wet=0.24, decay_s=0.68)
+        rhy_L, rhy_R = stereo_space_reverb(rhy_L, rhy_R, tail_s=1.4, wet=0.12, decay_s=0.34)
+        drm_L, drm_R = stereo_space_reverb(bus_drums.L, bus_drums.R, tail_s=1.0, wet=0.09, decay_s=0.24)
+        bass_L = fft_filter(bus_bass.L, hp_hz=30.0, lp_hz=160.0, order=2)
+        bass_R = fft_filter(bus_bass.R, hp_hz=30.0, lp_hz=160.0, order=2)
+        mix_L = 1.40 * ac_L + 1.15 * sh_L + 0.90 * pad_L + 1.32 * lead_L + 0.62 * rhy_L + 0.84 * bass_L + 0.82 * drm_L
+        mix_R = 1.40 * ac_R + 1.15 * sh_R + 0.90 * pad_R + 1.32 * lead_R + 0.62 * rhy_R + 0.84 * bass_R + 0.82 * drm_R
     else:
         # Guitar speaker cabinet EQ on lead & rhythm electric guitars
         lead_L = cabinet_ir_eq(bus_lead.L, lp_hz=3750.0, hp_hz=125.0, mid_hz=960.0, mid_boost=1.52, pres_hz=2550.0, pres_boost=1.28)
@@ -1262,7 +1314,8 @@ def render_semantic_pedal_track(
     return {
         "title": pedals.title,
         "lead_instrument": voice,
-        "red_plenty_chamber_rebalance": is_cello,
+        "red_plenty_chamber_rebalance": is_cello_chamber,
+        "kintsugi_golden_seams": kintsugi_on,
         "wav_path": str(out_path),
         "sample_rate": SR,
         "channels": 2,
@@ -1299,7 +1352,7 @@ def main() -> None:
     ap.add_argument("--instruction", required=True, help="Natural-language SemanticComposer directive")
     ap.add_argument("--out", required=True, help="Output 44.1 kHz stereo WAV path")
     ap.add_argument("--max-duration", type=float, default=None, help="Optional override max duration in seconds")
-    ap.add_argument("--voice", default="guitar", choices=["guitar", "cello"], help="Solo lead voice (guitar or cello)")
+    ap.add_argument("--voice", default="guitar", choices=["guitar", "cello", "cello_original"], help="Solo lead voice (guitar, cello chamber, or cello_original)")
     ap.add_argument("--seed", type=int, default=2027)
     args = ap.parse_args()
     meta = render_semantic_pedal_track(
