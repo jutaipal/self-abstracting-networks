@@ -1,0 +1,176 @@
+{
+  "ALYS": {
+    "train": 64,
+    "test": 16,
+    "levels": [
+      null,
+      null,
+      null,
+      "full",
+      null
+    ],
+    "groups": 4,
+    "on_real": {
+      "onset": 63,
+      "vowel": 93,
+      "both": 62,
+      "n": 96
+    },
+    "on_generated": {
+      "onset": 19,
+      "vowel": 20,
+      "both": 12,
+      "n": 29
+    },
+    "by_training": {
+      "onset": 22,
+      "vowel": 26,
+      "both": 19,
+      "n": 29
+    },
+    "pitches": 28,
+    "listened": 5,
+    "errors": {
+      "vowel": {
+        "local": 22.950809833757155,
+        "global_db": 15.433338985610249
+      },
+      "group": {
+        "local": 14.774410381085378,
+        "global_db": 15.113880082836726
+      },
+      "label": {
+        "local": 14.2543752336117,
+        "global_db": 15.042495349676583
+      },
+      "full": {
+        "local": 14.254587710405012,
+        "global_db": 15.043186781329322
+      },
+      "context": {
+        "local": 14.467787435057055,
+        "global_db": 15.108490144928266
+      },
+      "wrong": {
+        "local": 20.603170710385,
+        "global_db": 16.317199379704704
+      }
+    }
+  },
+  "Doro": {
+    "train": 48,
+    "test": 32,
+    "levels": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "groups": 5,
+    "on_real": {
+      "onset": 128,
+      "vowel": 167,
+      "both": 101,
+      "n": 224
+    },
+    "on_generated": {
+      "onset": 18,
+      "vowel": 19,
+      "both": 10,
+      "n": 29
+    },
+    "by_training": {
+      "onset": 28,
+      "vowel": 22,
+      "both": 21,
+      "n": 29
+    },
+    "pitches": 28,
+    "listened": 5,
+    "errors": {
+      "vowel": {
+        "local": 17.064420147033534,
+        "global_db": 16.751350726734046
+      },
+      "group": {
+        "local": 20.066732580727727,
+        "global_db": 16.694330791405495
+      },
+      "label": {
+        "local": 20.007185007761137,
+        "global_db": 16.687724097664436
+      },
+      "full": {
+        "local": 20.02026430620016,
+        "global_db": 16.69318014298711
+      },
+      "context": {
+        "local": 20.081325812486092,
+        "global_db": 16.80330267729404
+      },
+      "wrong": {
+        "local": 22.779509572841143,
+        "global_db": 17.84217104822038
+      }
+    }
+  },
+  "Kumi": {
+    "train": 48,
+    "test": 32,
+    "levels": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "groups": 4,
+    "on_real": {
+      "onset": 142,
+      "vowel": 157,
+      "both": 105,
+      "n": 224
+    },
+    "on_generated": {
+      "onset": 11,
+      "vowel": 18,
+      "both": 6,
+      "n": 29
+    },
+    "by_training": {
+      "onset": 24,
+      "vowel": 17,
+      "both": 12,
+      "n": 29
+    },
+    "pitches": 28,
+    "listened": 5,
+    "errors": {
+      "vowel": {
+        "local": 24.003297263255597,
+        "global_db": 15.09191208675247
+      },
+      "group": {
+        "local": 18.332242166986624,
+        "global_db": 13.562649354503165
+      },
+      "label": {
+        "local": 17.69588777304706,
+        "global_db": 13.42252992087048
+      },
+      "full": {
+        "local": 17.694097371962897,
+        "global_db": 13.42287507044561
+      },
+      "context": {
+        "local": 17.788700206548988,
+        "global_db": 13.661457654024897
+      },
+      "wrong": {
+        "local": 22.80743279506219,
+        "global_db": 15.481851775630453
+      }
+    }
+  }
+}
