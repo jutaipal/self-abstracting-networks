@@ -1,0 +1,398 @@
+{
+  "_-a-c3-2.wav": {
+    "archive_capped_at_pcm": [
+      {
+        "archive_bytes": 145091,
+        "level": "24",
+        "live_bytes": 56527,
+        "outcome": "archive limit"
+      }
+    ],
+    "no_listener": [
+      {
+        "archive_bytes": 145091,
+        "level": "24",
+        "live_bytes": 56527,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 117017,
+        "level": "8",
+        "live_bytes": 19981,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 110928,
+        "level": "3",
+        "live_bytes": 8616,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 112966,
+        "level": "1",
+        "live_bytes": 4010,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 126340,
+        "level": "0",
+        "live_bytes": 3518,
+        "outcome": "accepted"
+      }
+    ],
+    "original_bytes": 108670,
+    "selected": "8",
+    "trace": [
+      {
+        "archive_bytes": 145091,
+        "level": "24",
+        "live_bytes": 56527,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 117017,
+        "level": "8",
+        "live_bytes": 19981,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 110928,
+        "level": "3",
+        "live_bytes": 8616,
+        "outcome": "failed perception"
+      }
+    ]
+  },
+  "_-a-c3-3.wav": {
+    "original_bytes": 111984,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 145579,
+        "level": "24",
+        "live_bytes": 57187,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-a-c3-4.wav": {
+    "archive_capped_at_pcm": [
+      {
+        "archive_bytes": 151780,
+        "level": "24",
+        "live_bytes": 57168,
+        "outcome": "archive limit"
+      }
+    ],
+    "no_listener": [
+      {
+        "archive_bytes": 151780,
+        "level": "24",
+        "live_bytes": 57168,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 124333,
+        "level": "8",
+        "live_bytes": 20258,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 118331,
+        "level": "3",
+        "live_bytes": 8691,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 118092,
+        "level": "1",
+        "live_bytes": 4008,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 133720,
+        "level": "0",
+        "live_bytes": 3529,
+        "outcome": "accepted"
+      }
+    ],
+    "original_bytes": 111982,
+    "selected": "8",
+    "trace": [
+      {
+        "archive_bytes": 151780,
+        "level": "24",
+        "live_bytes": 57168,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 124333,
+        "level": "8",
+        "live_bytes": 20258,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 118331,
+        "level": "3",
+        "live_bytes": 8691,
+        "outcome": "failed perception"
+      }
+    ]
+  },
+  "_-a-c3-5.wav": {
+    "original_bytes": 107742,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 149690,
+        "level": "24",
+        "live_bytes": 57324,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-e-c3-2.wav": {
+    "original_bytes": 108934,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 137933,
+        "level": "24",
+        "live_bytes": 56928,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-e-c3-3.wav": {
+    "original_bytes": 103898,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 134800,
+        "level": "24",
+        "live_bytes": 56693,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-e-c3-4.wav": {
+    "original_bytes": 102176,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 133007,
+        "level": "24",
+        "live_bytes": 56567,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-e-c3.wav": {
+    "original_bytes": 103500,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 137657,
+        "level": "24",
+        "live_bytes": 57354,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-i-c3-2.wav": {
+    "archive_capped_at_pcm": [
+      {
+        "archive_bytes": 136609,
+        "level": "24",
+        "live_bytes": 56523,
+        "outcome": "archive limit"
+      }
+    ],
+    "no_listener": [
+      {
+        "archive_bytes": 136609,
+        "level": "24",
+        "live_bytes": 56523,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 106814,
+        "level": "8",
+        "live_bytes": 20152,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 101319,
+        "level": "3",
+        "live_bytes": 8634,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 102688,
+        "level": "1",
+        "live_bytes": 4005,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 119445,
+        "level": "0",
+        "live_bytes": 3551,
+        "outcome": "accepted"
+      }
+    ],
+    "original_bytes": 100320,
+    "selected": "8",
+    "trace": [
+      {
+        "archive_bytes": 136609,
+        "level": "24",
+        "live_bytes": 56523,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 106814,
+        "level": "8",
+        "live_bytes": 20152,
+        "outcome": "accepted"
+      },
+      {
+        "archive_bytes": 101319,
+        "level": "3",
+        "live_bytes": 8634,
+        "outcome": "failed perception"
+      }
+    ]
+  },
+  "_-i-c3-3.wav": {
+    "original_bytes": 102572,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 139151,
+        "level": "24",
+        "live_bytes": 56583,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-i-c3-4.wav": {
+    "original_bytes": 94358,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 132524,
+        "level": "24",
+        "live_bytes": 56779,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-i-c3.wav": {
+    "original_bytes": 93828,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 130526,
+        "level": "24",
+        "live_bytes": 55949,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-o-c3-2.wav": {
+    "original_bytes": 116222,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 140680,
+        "level": "24",
+        "live_bytes": 57870,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-o-c3-3.wav": {
+    "original_bytes": 118344,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 148657,
+        "level": "24",
+        "live_bytes": 57391,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-o-c3-4.wav": {
+    "original_bytes": 109730,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 143048,
+        "level": "24",
+        "live_bytes": 57833,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-o-c3-5.wav": {
+    "original_bytes": 122982,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 155244,
+        "level": "24",
+        "live_bytes": 58426,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-ou-c3-2.wav": {
+    "original_bytes": 101380,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 128649,
+        "level": "24",
+        "live_bytes": 56970,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-ou-c3-3.wav": {
+    "original_bytes": 109598,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 136151,
+        "level": "24",
+        "live_bytes": 57326,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-ou-c3-4.wav": {
+    "original_bytes": 102970,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 129737,
+        "level": "24",
+        "live_bytes": 56613,
+        "outcome": "missing perception"
+      }
+    ]
+  },
+  "_-ou-c3.wav": {
+    "original_bytes": 103898,
+    "selected": "original",
+    "trace": [
+      {
+        "archive_bytes": 130395,
+        "level": "24",
+        "live_bytes": 56924,
+        "outcome": "missing perception"
+      }
+    ]
+  }
+}

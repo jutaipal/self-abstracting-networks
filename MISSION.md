@@ -49,3 +49,7 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 1. **Zero data leakage:** Strict independence between discovery, validation/selection, and test splits, including homology filtering on biological sequences. Never select hyperparameters or models on test outcomes.
 2. **No proxy gaming:** Report overall error alongside rare-mechanism recall, 1-bp VEP calibration, catastrophic error rate, and matched baseline comparisons (strong ridge/sparse, tuned CNNs, and oracle controls). State explicitly what prior information each method sees.
 3. **Full reproducibility and provenance:** Commit code, seeds, raw numerical outputs, negative results, and verbatim prompts per [AGENTS.md](AGENTS.md). Keep scientific scope strictly to computational modelling and understanding of biological data.
+
+## Reversible abstraction with perceptual constraints
+
+The [voice replay](benchmarks/perceptual_voice/README.md) tests an opt-in H-ASA controller against previously recorded judgments. Retain exact rollback and stop when any required criterion fails or lacks evidence. The [urHASA companion](https://github.com/jutaipal/self-abstracting-networks/tree/urHASA/benchmarks/urhasa/voice) tests whether translated edits preserve their intended effects.
