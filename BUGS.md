@@ -192,7 +192,7 @@ The patch preserves input order when a DAG is already lowered and favours regene
 ## PRS-01 · Plain dictionary read as a gzip file
 
 - **Date and branch** 2027-01-01, math-graph-rank-splits, af58678a
-- **Severity and status** Blocks calibration. Reported before recipient scoring.
+- **Severity and status** Blocked calibration. Corrected with approval using plain JSON. The six-term regression passed.
 - **Location** `benchmarks/part_residuals/dictionary.py:134`, function `restore`.
 - **Minimal reproducer** Run the dictionary stage then the calibration stage on the same output directory.
 - **Symptom and impact** `gzip.BadGzipFile` while restoring dictionary.json. The donor writer and measurements already existed.
@@ -203,7 +203,7 @@ The patch preserves input order when a DAG is already lowered and favours regene
 ## PRS-02 · Reported stream length after consuming the symbol counter
 
 - **Date and branch** 2027-01-01, math-graph-rank-splits, new encoder draft after af58678a
-- **Severity and status** Blocks storage measurement. Reported during a synthetic byte test.
+- **Severity and status** Blocked storage measurement. Corrected with approval by retaining the buffer capacity. The 7,140-word exact round trip passed at scales 1, 17 and 255.
 - **Location** `benchmarks/part_residuals/pack.c:18`, function `pack`.
 - **Minimal reproducer** Encode 7,140 random float bit patterns at scale 1 and seed 6.
 - **Symptom and impact** The bounds guard raised `ArithmeticError("encoder failure")`. No archive was accepted or scored.

@@ -130,8 +130,8 @@ def run(out):
 
 
 def restore(out):
-    from .panels import read
-    d = read(out/"dictionary.json")
+    import json
+    d = json.loads((out/"dictionary.json").read_text())
     p = CODE.decode(d["code"],schema(6),OPS)
     t = [expand(r,p.definitions) for r in p.rules]
     return {k:t[2*i:2*i+2] for i,k in enumerate(("centre","horizontal","checkerboard"))}

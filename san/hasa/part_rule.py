@@ -40,3 +40,13 @@ def predict(rule,parts):
     if len(code) or not np.isfinite(value).all():
         raise ValueError("bad prediction")
     return value
+
+
+def restore(packet,parts):
+    """Restore a score archive when the two score arrays are available."""
+    import struct
+    from .logit_stream import decode
+    if len(packet)<2:
+        raise ValueError("short model")
+    size, = struct.unpack_from("<H",packet)
+    return decode(packet[2+size:],predict(packet[2:2+size],parts))

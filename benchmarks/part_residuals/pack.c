@@ -3,7 +3,8 @@
 #include <stdint.h>
 size_t pack(const uint32_t *base, const uint32_t *freq, size_t n, uint8_t *dst) {
     uint32_t s = 1u << 23;
-    size_t end = 3*n + 4;
+    const size_t capacity = 3*n + 4;
+    size_t end = capacity;
     while(n) {
         --n;
         uint32_t f = freq[n];
@@ -15,5 +16,5 @@ size_t pack(const uint32_t *base, const uint32_t *freq, size_t n, uint8_t *dst) 
         s = ((s/f)<<18)+(s%f)+base[n];
     }
     for(int j=3;j>=0;--j) dst[--end] = (uint8_t)(s>>(8*j));
-    return 3*(n+1)+1-end;
+    return capacity-end;
 }
