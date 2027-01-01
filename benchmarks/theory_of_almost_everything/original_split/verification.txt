@@ -1,0 +1,46 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'OriginalSplit.exact_iff' does not depend on any axioms
+'OriginalSplit.unavoidable' does not depend on any axioms
+'OriginalSplit.refine' does not depend on any axioms
+'OriginalSplit.subset_bound' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.enumerate' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.split_count' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.capacity' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.binary_bound' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.sharp' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.width_bound' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.saving_and_error' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.reversible_binary' does not depend on any axioms
+'OriginalSplit.two_bits' depends on axioms: [propext]
+'OriginalSplit.one_iff' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.tag_iff' does not depend on any axioms
+'OriginalSplit.tag_two' depends on axioms: [propext]
+'OriginalSplit.more_cannot_repair' does not depend on any axioms
+'OriginalSplit.exactly_two' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.pair_iff' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.witness_bound' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.any_count' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.one_two_three' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.local_agreement_trap' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.extensional' does not depend on any axioms
+'OriginalSplit.bundle' depends on axioms: [propext]
+'OriginalSplit.unobserved' depends on axioms: [propext]
+'OriginalSplit.Binary.ask_recovers' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.Binary.binary_optimum' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.Binary.root_matters' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.Binary.same_record' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.Economy.leaf_len' does not depend on any axioms
+'OriginalSplit.Economy.header_len' depends on axioms: [propext]
+'OriginalSplit.Economy.record_count' depends on axioms: [propext]
+'OriginalSplit.Economy.repair_lower' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.Economy.repair_attained' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.Economy.exact_price' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.Economy.floor_attained' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.Economy.floor_lower' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.Economy.frontier' depends on axioms: [propext, Quot.sound]
+'OriginalSplit.Economy.same_data' does not depend on any axioms
+'OriginalSplit.Economy.shorter_presentation' depends on axioms: [propext, Quot.sound]
+Checked 41 Lean theorems
+404 trees, 6464 verified tree packets, direct table and alternate 20-bit run packet
+494 nonconstant cuts on 2 through 8 states, all state decoders and Boolean questions
+Numerical tables match

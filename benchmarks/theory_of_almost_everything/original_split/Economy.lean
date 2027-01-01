@@ -195,4 +195,39 @@ theorem frontier (e k : Nat) :
       unfold floorCost
       split <;> split <;> (try split) <;> (try split) <;> omega
 
+/-- Sensitivity check. Add a run format on prefix 01, move raw to 00,
+    and keep the tree prefix 1. This decoder reads four length bits and a
+    two-bit letter per run. The caller checks the known total row count. -/
+def runs : List Bool → Option (List Letter)
+  | [] => some []
+  | w :: x :: y :: z :: u :: v :: rest => do
+    let n := w.toNat * 8 + x.toNat * 4 + y.toNat * 2 + z.toNat
+    let l := if u then (if v then d else c) else (if v then b else a)
+    if n = 0 then none else return List.replicate n l ++ (← runs rest)
+  | _ => none
+
+def packet : List Bool :=
+  [false,true,
+   true,false,false,false,false,false,
+   false,true,false,false,false,true,
+   false,false,true,true,true,false]
+
+def observed := List.replicate 8 a ++ List.replicate 4 b ++ List.replicate 3 c
+
+/-- Bind the encoded target to the cells used by the tree example. -/
+theorem same_data :
+    observed = List.replicate 4 a ++ List.replicate 4 a ++
+      List.replicate 4 b ++ List.replicate 3 c := by rfl
+
+theorem shorter_presentation :
+    packet.take 2 = [false,true] ∧ packet.length = 20 ∧
+    runs (packet.drop 2) = some observed ∧
+    ∀ p, 20 < price p 0 := by
+  refine ⟨rfl,rfl,by decide,?_⟩
+  intro p
+  obtain ⟨h,g,lower⟩ := floor_lower p 0
+  apply Nat.lt_of_lt_of_le _ lower
+  unfold floorCost
+  split <;> (try split) <;> omega
+
 end OriginalSplit.Economy
