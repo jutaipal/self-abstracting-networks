@@ -1,0 +1,11 @@
+test_basis (test_math.Contracts.test_basis) ... ok
+test_dictionary (test_math.Contracts.test_dictionary) ... ok
+test_identity_disjoint (test_math.Contracts.test_identity_disjoint) ... ok
+test_negative_control (test_math.Contracts.test_negative_control) ... ok
+test_price_and_rollback (test_math.Contracts.test_price_and_rollback) ... ok
+test_teacher_and_replay (test_math.Contracts.test_teacher_and_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.683s
+
+OK
