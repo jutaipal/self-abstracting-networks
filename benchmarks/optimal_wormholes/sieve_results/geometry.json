@@ -1,0 +1,41 @@
+{
+  "columns": [
+    8,
+    8,
+    2,
+    10,
+    10,
+    1,
+    4
+  ],
+  "dormant": [
+    7
+  ],
+  "features": [
+    "m1_ring_r",
+    "m1_ring_r2",
+    "m1_ring_cos",
+    "m1_ring_sin"
+  ],
+  "forms": [
+    {
+      "beta_0": 1,
+      "beta_1": 0,
+      "dims": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "manifold_id": 1,
+      "n_dims": 7,
+      "seed_dim": 1,
+      "seed_p_value": 5.806961594617799e-78,
+      "topological_form": "hollow_shell"
+    }
+  ],
+  "radius": 3.84830443958918
+}
