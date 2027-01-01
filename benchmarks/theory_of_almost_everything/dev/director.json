@@ -1,0 +1,126 @@
+{
+ "critic_history": [
+  {
+   "critic_residual_r2": 0.3992,
+   "mean_regret": 0.03402,
+   "n_audited": 150,
+   "n_high_regret": 43,
+   "overlooked_source_rate": 0.2867,
+   "summary": "Audited 150 decisions: wasted_effort=18.0%, overlooked=28.7%, mean_regret=0.0340, critic_R2=0.399.",
+   "wasted_effort_rate": 0.18
+  },
+  {
+   "critic_residual_r2": 0.0469,
+   "mean_regret": 0.02333,
+   "n_audited": 150,
+   "n_high_regret": 25,
+   "overlooked_source_rate": 0.1667,
+   "summary": "Audited 150 decisions: wasted_effort=9.3%, overlooked=16.7%, mean_regret=0.0233, critic_R2=0.047.",
+   "wasted_effort_rate": 0.0933
+  }
+ ],
+ "frozen": true,
+ "n_experiences": 150,
+ "n_human_hint_experiences": 0,
+ "rules": {
+  "formula": {
+   "action": "formula",
+   "intercept": 0.08336,
+   "n_samples": 150,
+   "struct_bits": 12.5,
+   "terms": [
+    {
+     "expr": "group_bias_ratio*remaining_budget_frac",
+     "indices": [
+      8,
+      11
+     ],
+     "weight": 2.56539
+    },
+    {
+     "expr": "unexplained_var",
+     "indices": [
+      1
+     ],
+     "weight": -0.6875
+    },
+    {
+     "expr": "local_rbb_r2*remaining_budget_frac",
+     "indices": [
+      2,
+      11
+     ],
+     "weight": -0.98211
+    }
+   ],
+   "train_r2": 0.668
+  },
+  "graph": {
+   "action": "graph",
+   "intercept": -0.29689,
+   "n_samples": 150,
+   "struct_bits": 10.0,
+   "terms": [
+    {
+     "expr": "unexplained_var*local_rbb_r2",
+     "indices": [
+      1,
+      2
+     ],
+     "weight": 2.26714
+    },
+    {
+     "expr": "local_rbb_r2*remaining_budget_frac",
+     "indices": [
+      2,
+      11
+     ],
+     "weight": 0.50017
+    }
+   ],
+   "train_r2": 0.5077
+  },
+  "hybrid": {
+   "action": "hybrid",
+   "intercept": 0.10807,
+   "n_samples": 150,
+   "struct_bits": 14.0,
+   "terms": [
+    {
+     "expr": "group_bias_ratio*remaining_budget_frac",
+     "indices": [
+      8,
+      11
+     ],
+     "weight": 2.514
+    },
+    {
+     "expr": "unexplained_var*group_bias_ratio",
+     "indices": [
+      1,
+      8
+     ],
+     "weight": -0.74311
+    },
+    {
+     "expr": "local_rbb_r2*remaining_budget_frac",
+     "indices": [
+      2,
+      11
+     ],
+     "weight": -1.0842
+    }
+   ],
+   "train_r2": 0.5863
+  },
+  "stop": {
+   "action": "stop",
+   "intercept": 0.0,
+   "n_samples": 0,
+   "struct_bits": 0.0,
+   "terms": [],
+   "train_r2": 0.0
+  }
+ },
+ "total_director_bits": 36.5
+}
