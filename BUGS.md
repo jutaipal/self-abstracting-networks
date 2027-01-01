@@ -222,3 +222,11 @@ The patch preserves input order when a DAG is already lowered and favours regene
 ### UR-BR-01 resolution, 2027-01-01
 
 The parent policy now prefers unaliased requests before comparing separation margins. Reran all three cohorts and the complete independent audit. All 48 input and tree identities matched the frozen choices, the original transfer files were byte-identical, and the two new stress files also reproduced exactly. No test remains excluded.
+
+## UR-SH-01 · Standalone control panel generation
+
+- **Date and branch** 2027-01-01, urHASA-training-loop after 84b88c8. Optional follow-up, pending.
+- **Location and reproducer** A three-operation draft calls grammar_one/data.py past(85803,0,abc) to get input coordinates with only three coefficient rows.
+- **Impact and cause** The earlier sampler also evaluates the historical four-operation task, raising IndexError at operation 3. No independent three-operation dataset was collected. This does not affect the four-operation experiment.
+- **Temporary handling** Keep that draft outside the scored pipeline. The separate retrospective experiment projects a measured four-operation panel onto three sites and explicitly withholds the calibration bank from testing.
+- **Regression needed** Sample coordinates independently of operator count. Verify the original four-operation coordinates, full rank, a genuine three-operation history and disjoint tests.
