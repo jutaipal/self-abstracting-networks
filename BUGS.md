@@ -162,3 +162,14 @@
 - **Required regression test** Recompile the decoded output at fixed and shifted prices. Check identical codewords as well as coefficients at each return to the same price.
 
 The patch preserves input order when a DAG is already lowered and favours regenerated routes on ties. A further witness at seed 73559 went from 175 to 171 bits once after decoding a paid body, then stabilised. The deterministic learned-body writer now tries up to four strict improvements before returning. Tests cover both cases. The observed same-price codeword discrepancies fell from 11/40 to 0/40 sequences. All 60 follow-up expressions were stable across five passes. This is a bounded check, not a proof for every graph.
+
+## RH-01 · Session screen metrics are invisible to the reasoning adviser’s F45 check
+
+- **Date and revision** 1 January 2027, `san-attribution-audit` at `4fee2568848df02bee7bc1da2f95af6230e2af75`.
+- **Severity and status** Medium, open. The test harness only observes the existing behaviour. No engine changes.
+- **Location** `san/session/engine.py` lines 1353–1405 and 2162–2163. `san/advisers/reasoning_helper.py` lines 381–393 and 418–425.
+- **Minimal reproducer** Run `helper_trials.block(('linear',712300))` with the module in `benchmarks/attribution` on PYTHONPATH and inspect the helper row’s second event. The screen reports R² 0.8862 and error rate 0.1282 at threshold 1.5. No F45 flag.
+- **Observed symptom and impact** Zero F45 triggers in 80 eligible consultations from 20 independent sessions. The high-fit and high-error condition is missed. The R² input to maturity assessment also follows this lookup. No causal prediction penalty has been measured.
+- **Root cause** The session supplies `val_metrics.r2` and `val_metrics.cat_rate`. The adviser reads `val_r2` or `metrics.val_r2` and `catastrophic_rate`. Direct tests pass hand-constructed adviser fields.
+- **Temporary workaround** None in this experiment. Review the screen table separately. Keep confirmation and test labels private.
+- **Required regression test** Exercise an actual session through inspection and advice on both sides of the two thresholds. Verify F45 and the saturation decision, preserving direct-field callers and excluding confirmation metrics. Check a high-fit low-error negative control.
