@@ -1,0 +1,9 @@
+import RSGLv04Theory
+
+#print axioms RSGLv04.egraph_congruence_preserves_semantics
+#print axioms RSGLv04.egraph_min_cost_extraction_optimal
+#print axioms RSGLv04.implicit_fixed_point_adjoint_equation
+#print axioms RSGLv04.eb_pooled_mean_variance_reduction
+#print axioms RSGLv04.random_sign_zero_mean_blocks_mean_pooling
+#print axioms RSGLv04.general_dag_vjp_branch_sum_linearity
+#print axioms RSGLv04.unified_mdl_gate_preserves_null_zero_regret

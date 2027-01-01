@@ -1,0 +1,28 @@
+# RSGL v0.4 Benchmark Leaderboard (5 Fresh Seeds: 7070, 18071, 22072, 31415, 27182)
+
+## Exp 1: General AST Autodiff + IFT Loop Adjoint (IFT err=4.28e-12, Diamond err=6.31e-11)
+Regime	R2_Mean	RMSE_Mean	Injected	Solve_Rate	Work_Mean
+F1_PreEquilibriumCycle_IFT	+1.0000	0.0000	100%	100%	12309
+F2_DiamondBranchMultiPath	+1.0000	0.0000	100%	100%	2980
+F3_EquilibriumPureNoiseNull	-0.0028	0.1452	0%	100%	3110
+
+## Exp 2: Union-Find E-Graph Bidirectional AC Saturation
+OrigCost=14	OptCost=2	Speedup=7.0x	SemErr=8.88e-16	AC_Comm=True	AC_Assoc=True	Pool_Dedup=69.39% (98->30)
+
+## Exp 3: Ultra-Weak 0.6x SNR (M=8) — Empirical-Bayes Shrinkage vs. Independent OLS
+Mode	Arm	Both_Rec	Any_Rec	FWER	R2_Mean
+SharedSign_Correlated	IndepOLS_v03	0%	0%	0%	-0.0035
+SharedSign_Correlated	EmpiricalBayesShrink_v04	100%	100%	0%	+0.0489
+RandomSign_ZeroMean_CEx	IndepOLS_v03	0%	0%	0%	-0.0040
+RandomSign_ZeroMean_CEx	EmpiricalBayesShrink_v04	0%	0%	0%	-0.0040
+R5_PureNull	IndepOLS_v03	100%	100%	0%	-0.0048
+R5_PureNull	EmpiricalBayesShrink_v04	100%	100%	0%	-0.0048
+
+## Exp 4: Unified End-to-End RSGLv04Engine (30/30 = 100.0%, FDs=0)
+Family	Solve_Rate	FDs	R2_Mean	Work_Mean	Module_Seed0
+U1_PreEquilibriumCycle_IFT	100%	0	+1.0000	12309	general_autodiff_ift
+U2_HiddenDegScale_Distill	100%	0	+1.0000	142	primitive_distill(node_degree)
+U3_PermutedHubLeafXOR_Active	100%	0	+1.0000	2233	active_group_test(structural_hub_leaf)
+U4_BloatedAlgebraic_EGraph	100%	0	+1.0000	26	egraph_ac_optimize
+U5_AlienSmoothSpectrum_Neural	100%	0	+0.9239	398	neural_residual
+U6_PureNoiseNull_AllGuard	100%	0	+0.0523	593	abstain_zero_regret

@@ -1,0 +1,183 @@
+{
+  "seeds": [
+    7070,
+    18071,
+    22072,
+    31415,
+    27182
+  ],
+  "exp1_autodiff_ift": {
+    "finite_diff_verification": {
+      "ift_vjp_max_err": 4.2808812050765255e-12,
+      "diamond_vjp_max_err": 6.312683709097655e-11,
+      "ift_forward_iters": 26
+    },
+    "regimes": {
+      "F1_PreEquilibriumCycle_IFT": {
+        "r2_mean": 1.0,
+        "rmse_mean": 0.0,
+        "injected_rate": 1.0,
+        "solve_rate": 1.0,
+        "work_mean": 12309.4
+      },
+      "F2_DiamondBranchMultiPath": {
+        "r2_mean": 1.0,
+        "rmse_mean": 0.0,
+        "injected_rate": 1.0,
+        "solve_rate": 1.0,
+        "work_mean": 2980.0
+      },
+      "F3_EquilibriumPureNoiseNull": {
+        "r2_mean": -0.0028034629319685367,
+        "rmse_mean": 0.14515825580394617,
+        "injected_rate": 0.0,
+        "solve_rate": 1.0,
+        "work_mean": 3109.8
+      }
+    }
+  },
+  "exp2_egraph_ac": {
+    "bloated_orig_cost": 14,
+    "extracted_opt_cost": 2,
+    "cost_reduction_ratio": 7.0,
+    "extracted_expr": "UnaryOp(op='nbr_sum', arg=UnaryOp(op='sq', arg=InputField(name='x')))",
+    "semantic_err": 8.881784197001252e-16,
+    "saturation_iters": 6,
+    "ac_commutativity_and_algebra_merged": true,
+    "ac_associativity_and_comm_merged": true,
+    "ac_pool_raw": 98,
+    "ac_pool_unique_eclasses": 30,
+    "ac_pool_dedup_pct": 69.39
+  },
+  "exp3_eb_ultra_weak": {
+    "SharedSign_Correlated": {
+      "IndepOLS_v03": {
+        "both_rate": 0.0,
+        "any_rate": 0.0,
+        "fwer": 0.0,
+        "r2_mean": -0.0034625014651031016
+      },
+      "EmpiricalBayesShrink_v04": {
+        "both_rate": 1.0,
+        "any_rate": 1.0,
+        "fwer": 0.0,
+        "r2_mean": 0.048871544667707045
+      }
+    },
+    "RandomSign_ZeroMean_CEx": {
+      "IndepOLS_v03": {
+        "both_rate": 0.0,
+        "any_rate": 0.0,
+        "fwer": 0.0,
+        "r2_mean": -0.00398687749118381
+      },
+      "EmpiricalBayesShrink_v04": {
+        "both_rate": 0.0,
+        "any_rate": 0.0,
+        "fwer": 0.0,
+        "r2_mean": -0.00398687749118381
+      }
+    },
+    "R5_PureNull": {
+      "IndepOLS_v03": {
+        "both_rate": 1.0,
+        "any_rate": 1.0,
+        "fwer": 0.0,
+        "r2_mean": -0.004801015010352683
+      },
+      "EmpiricalBayesShrink_v04": {
+        "both_rate": 1.0,
+        "any_rate": 1.0,
+        "fwer": 0.0,
+        "r2_mean": -0.004801015010352683
+      }
+    }
+  },
+  "exp4_unified_engine": {
+    "total_tasks": 30,
+    "total_solved": 30,
+    "overall_solve_pct": 100.0,
+    "total_false_discoveries": 0,
+    "by_family": {
+      "U1_PreEquilibriumCycle_IFT": {
+        "solve_rate": 1.0,
+        "false_discoveries": 0,
+        "r2_mean": 1.0,
+        "work_mean": 12309.4,
+        "modules_chosen": [
+          "general_autodiff_ift",
+          "general_autodiff_ift",
+          "general_autodiff_ift",
+          "general_autodiff_ift",
+          "general_autodiff_ift"
+        ]
+      },
+      "U2_HiddenDegScale_Distill": {
+        "solve_rate": 1.0,
+        "false_discoveries": 0,
+        "r2_mean": 0.9999996492966332,
+        "work_mean": 142.0,
+        "modules_chosen": [
+          "primitive_distill(node_degree)",
+          "primitive_distill(node_degree)",
+          "primitive_distill(node_degree)",
+          "primitive_distill(node_degree)",
+          "primitive_distill(node_degree)"
+        ]
+      },
+      "U3_PermutedHubLeafXOR_Active": {
+        "solve_rate": 1.0,
+        "false_discoveries": 0,
+        "r2_mean": 1.0,
+        "work_mean": 2233.0,
+        "modules_chosen": [
+          "active_group_test(structural_hub_leaf)",
+          "active_group_test(structural_hub_leaf)",
+          "active_group_test(structural_hub_leaf)",
+          "active_group_test(structural_hub_leaf)",
+          "active_group_test(structural_hub_leaf)"
+        ]
+      },
+      "U4_BloatedAlgebraic_EGraph": {
+        "solve_rate": 1.0,
+        "false_discoveries": 0,
+        "r2_mean": 1.0,
+        "work_mean": 26.0,
+        "modules_chosen": [
+          "egraph_ac_optimize",
+          "egraph_ac_optimize",
+          "egraph_ac_optimize",
+          "egraph_ac_optimize",
+          "egraph_ac_optimize"
+        ]
+      },
+      "U5_AlienSmoothSpectrum_Neural": {
+        "solve_rate": 1.0,
+        "false_discoveries": 0,
+        "r2_mean": 0.9239173912326409,
+        "work_mean": 398.0,
+        "modules_chosen": [
+          "neural_residual",
+          "neural_residual",
+          "neural_residual",
+          "neural_residual",
+          "neural_residual"
+        ]
+      },
+      "U6_PureNoiseNull_AllGuard": {
+        "solve_rate": 1.0,
+        "false_discoveries": 0,
+        "r2_mean": 0.05229748149012747,
+        "work_mean": 593.0,
+        "modules_chosen": [
+          "abstain_zero_regret",
+          "abstain_zero_regret",
+          "abstain_zero_regret",
+          "abstain_zero_regret",
+          "abstain_zero_regret"
+        ]
+      }
+    }
+  },
+  "wall_seconds": 21.41
+}
