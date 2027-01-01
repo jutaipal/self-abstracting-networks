@@ -1,0 +1,11 @@
+policy	matched_length	matched_subset	fits	gap_bits	n_accepted	test_gain
+forward	8	8	63	6	0	0
+backward	7	6	67	5	0	0
+withdraw	5	5	72	23	0	0
+halves	9	9	72	0	1	-58
+orthogonal	9	8	63	0	1	-58
+layers	6	6	72	20	0	0
+short	9	9	72	0	1	-58
+expr_short	8	8	72	9	0	0
+cheap_all	9	9	288	0	1	-58
+exhaustive	9	9	576	0	1	-58

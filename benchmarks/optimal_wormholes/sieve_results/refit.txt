@@ -1,0 +1,15 @@
+Shared feasible on screen ['QHLF', 'QHLFG', 'QHLFT', 'QHLFGT'] smallest QHLF
+withdraw_refit sizes [2, 0, 2, 0, 0, 2, 1, 0, 1] fits 72 within 1% or better 7 8 8 worst test increase % 23.889
+adaptive_drop sizes [1, 0, 1, 0, 0, 4, 1, 0, 1] fits 192 within 1% or better 9 9 9 worst test increase % 0.0
+minimum sizes [1, 0, 1, 0, 0, 4, 1, 0, 1] fits 576 within 1% or better 9 9 9 worst test increase % 0.0
+shared sizes [4, 4, 4, 4, 4, 4, 4, 4, 4] fits 576 within 1% or better 9 9 9 worst test increase % 0.0
+Fresh repeats within 1% or better 21 of 24 worst ratio 1.0891672276510902
+CO QHLF vs QHLFGT wins/ties/losses 0 7 1
+CO QHLFGT vs QHLFG wins/ties/losses 1 7 0
+CO QHLF vs raw wins/ties/losses 5 1 2
+NOx QHLF vs QHLFGT wins/ties/losses 1 6 1
+NOx QHLFGT vs QHLFG wins/ties/losses 1 6 1
+NOx QHLF vs raw wins/ties/losses 3 4 1
+NO2 QHLF vs QHLFGT wins/ties/losses 0 6 2
+NO2 QHLFGT vs QHLFG wins/ties/losses 2 6 0
+NO2 QHLF vs raw wins/ties/losses 3 0 5
