@@ -1,0 +1,10 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+nohup lean -j1 -DwarningAsError=true DualEconomy.lean
+6e9ea57f91d60b26198e2b256d222fd48a6d524996fa1f53a142c4c1c376907f  DualEconomy.lean
+'DualEconomy.bill_A' depends on axioms: [propext, Quot.sound]
+'DualEconomy.bill_B' depends on axioms: [propext, Quot.sound]
+'DualEconomy.pair_iff' depends on axioms: [propext, Quot.sound]
+'DualEconomy.additive_iff' depends on axioms: [propext, Quot.sound]
+'DualEconomy.all_rivals' depends on axioms: [propext, Quot.sound]
+'DualEconomy.regime' depends on axioms: [propext]
+Exit code 0
