@@ -1,0 +1,1198 @@
+{
+  "ledger_sha256": "ffcc31cf0ea7c9fe4d492ce4ca574c64cbb5c3835c5ab4f4a94673a36d5d344d",
+  "records": 52,
+  "references": 47,
+  "groups": {
+    "origins": {
+      "ids": [
+        "dream",
+        "mdl",
+        "memory",
+        "prototype",
+        "rewire",
+        "snapshot"
+      ],
+      "code": "000001101000001101000000000000000001000000010000000011000000100000000101100000001100000011100000100100001001101000101100110010001010100011110111100",
+      "max_paths": 3,
+      "packet_sha256": "0459dd5806be1fd3216089708cc040bc97e208819b3773e63bb8277f1e341b3e"
+    },
+    "preamble": {
+      "ids": [
+        "asa_request",
+        "capacity_request",
+        "draft",
+        "edits",
+        "prior",
+        "rewire",
+        "scope_edit"
+      ],
+      "code": "00000110100000111000000000000000111000000111100001000000001000100001001100001010110000000110001110010000100111100010110001000110100110010101011100001111001101",
+      "max_paths": 2,
+      "packet_sha256": "a387c94c0724027df56f2b4a9565deb4ce560a1ba827dd90d5e48c097ce00665"
+    },
+    "testing": {
+      "ids": [
+        "adoption",
+        "benchmark_request",
+        "critique",
+        "path",
+        "sign_trap",
+        "trap_design",
+        "trap_request",
+        "trap_result"
+      ],
+      "code": "0000011010000011110000001100000001110000010000000010010000010100000010110000011000000011011000000011000100010110000101000100011010011000011101010001111011100110011011110",
+      "max_paths": 1,
+      "packet_sha256": "77203d90c55be737cbd8d6a9b79d1c109ffa14cf07d24d2c2621aff0f41d3fca"
+    },
+    "adversary": {
+      "ids": [
+        "asa_loop",
+        "asa_request",
+        "capacity_request",
+        "prior",
+        "view_test"
+      ],
+      "code": "000001101000001010000010000000010001000010010000010011000010100100000001100010101100011101100100111100011010001001",
+      "max_paths": 2,
+      "packet_sha256": "3b729117fac1873aa4f6224b5fa03272796c428f68ee45608119d77cbaed7140"
+    },
+    "inference": {
+      "ids": [
+        "draft",
+        "edits",
+        "inference_engine",
+        "inference_request",
+        "rewire"
+      ],
+      "code": "0000011010000010010000000000000011100000011110000101100000101111000000011000101011000111101001001111000",
+      "max_paths": 1,
+      "packet_sha256": "73c6642f91195c7f88249cbd614c089ac039fcef3f1ccdd1ef9d13a9fead6643"
+    },
+    "direction": {
+      "ids": [
+        "asa_request",
+        "director",
+        "director_theory",
+        "hierarchy",
+        "orchestrator",
+        "prior",
+        "review",
+        "session_engine",
+        "session_request"
+      ],
+      "code": "00000110100000010100000010000000010001000011000000011001000011010000011011000011100000011101000011110100000000011000010100110001001001100001110101000101101110001101011100011110111001100110110001110011111000100010000100100011001010011",
+      "max_paths": 4,
+      "packet_sha256": "5faca20577ccf1131378f9c1b3ed2d1c8fbb3ff847fadbb70f3d6735cea922f3"
+    },
+    "decomposition": {
+      "ids": [
+        "extract",
+        "hierarchical_graph",
+        "peeler",
+        "peeler_review"
+      ],
+      "code": "00000110100001110000111110001000000001001100001001111000001100010011100100101110",
+      "max_paths": 1,
+      "packet_sha256": "aecdccac131f3f4548931335c261452097521933ecc59f0fc1a4ef2c0e31abd9"
+    },
+    "composition": {
+      "ids": [
+        "sc",
+        "sc_numeric",
+        "sc_origin"
+      ],
+      "code": "000001101000010100010000100010001000010001110000011001011100",
+      "max_paths": 1,
+      "packet_sha256": "49369ad890ef5c901e8198f837b9d8680e0378ba08f0aa85772f1b4fe0c33442"
+    },
+    "duality": {
+      "ids": [
+        "duality",
+        "duality_request",
+        "peeler",
+        "peeler_review",
+        "sc",
+        "sc_origin"
+      ],
+      "code": "00000110100000101100001111100010000000010000100010001000010010000010010110000000110001001110010011110001101000100010110011010",
+      "max_paths": 1,
+      "packet_sha256": "c65c777911da3914911017732921e97f3e9bb29fa90f5b4fab2194bc21c9b437"
+    },
+    "translation": {
+      "ids": [
+        "common_language",
+        "common_request",
+        "duality",
+        "duality_request",
+        "extract",
+        "grounding",
+        "grounding_request",
+        "hierarchical_graph",
+        "peeler",
+        "peeler_review",
+        "sc",
+        "sc_origin",
+        "translation",
+        "translation_request",
+        "ur_request",
+        "writer"
+      ],
+      "code": "0000011010000000100110000011111000100000000100001000100010000100100000100101000100110000100111000101000000101001000101010000101011000101100000101101000101110000101111100000000011000001000011100001100011110000110010001000010010001100010011001110001010100111000101110110100100001010010010010101011000010111000100011001100010010111110011001001111011100011011110110001110111011000111111111100011001011110100010001100001100011010100010100100000100011100011100100100100101",
+      "max_paths": 7,
+      "packet_sha256": "767ea6d66ea1c64f1947e221676605eab6f72e5b6479023a030c91b7419cc3b1"
+    },
+    "compression": {
+      "ids": [
+        "draft",
+        "dream",
+        "edits",
+        "forms",
+        "forms_request",
+        "mdl",
+        "prices",
+        "rewire"
+      ],
+      "code": "00000110100000010000000000000000000001000000010000001110000001111000110000000110001000110010100000001100000000111000010100010001001001100010110111001010110010001101101100011111101111",
+      "max_paths": 2,
+      "packet_sha256": "1d72cd70257ee91488b5bef29236392423c321de253deb8aecb484d31907c80a"
+    },
+    "guide": {
+      "ids": [
+        "draft",
+        "dream",
+        "edits",
+        "forms",
+        "forms_request",
+        "guide",
+        "mdl",
+        "peeler",
+        "peeler_review",
+        "prices",
+        "rewire",
+        "sc",
+        "sc_origin"
+      ],
+      "code": "000001101000000110100000000000000000010000000100000011100000011110000111110001000000001000010001000100001100000001100010001100100001100111000000000110000000011100010101101000111100010000010011011000010001110100010011001010010001100111000101010100100010111010110001100101101001000010111100011111100011001",
+      "max_paths": 2,
+      "packet_sha256": "fe78725675bace892e2359ed04e57334c20476424c838e393210141fce11831a"
+    }
+  },
+  "actors_unresolved": [
+    "asa_loop",
+    "prototype",
+    "sc_origin",
+    "sign_trap",
+    "snapshot"
+  ],
+  "record_occurrences": 90,
+  "membership": {
+    "sets": {
+      "triples": 1728,
+      "boolean_rows": 8,
+      "term": [
+        "peel",
+        [
+          "union",
+          0,
+          1
+        ],
+        [
+          "intersect",
+          1,
+          2
+        ]
+      ],
+      "translation": [
+        "xor",
+        [
+          "xor",
+          0,
+          [
+            "xor",
+            1,
+            [
+              "mul",
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          "mul",
+          [
+            "xor",
+            0,
+            [
+              "xor",
+              1,
+              [
+                "mul",
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            "mul",
+            1,
+            2
+          ]
+        ]
+      ],
+      "reverse": [
+        "union",
+        [
+          "peel",
+          [
+            "union",
+            [
+              "peel",
+              0,
+              [
+                "union",
+                [
+                  "peel",
+                  1,
+                  [
+                    "intersect",
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  "peel",
+                  [
+                    "intersect",
+                    0,
+                    1
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              "peel",
+              [
+                "union",
+                [
+                  "peel",
+                  1,
+                  [
+                    "intersect",
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  "peel",
+                  [
+                    "intersect",
+                    0,
+                    1
+                  ],
+                  1
+                ]
+              ],
+              0
+            ]
+          ],
+          [
+            "intersect",
+            [
+              "union",
+              [
+                "peel",
+                0,
+                [
+                  "union",
+                  [
+                    "peel",
+                    1,
+                    [
+                      "intersect",
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "peel",
+                    [
+                      "intersect",
+                      0,
+                      1
+                    ],
+                    1
+                  ]
+                ]
+              ],
+              [
+                "peel",
+                [
+                  "union",
+                  [
+                    "peel",
+                    1,
+                    [
+                      "intersect",
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "peel",
+                    [
+                      "intersect",
+                      0,
+                      1
+                    ],
+                    1
+                  ]
+                ],
+                0
+              ]
+            ],
+            [
+              "intersect",
+              1,
+              2
+            ]
+          ]
+        ],
+        [
+          "peel",
+          [
+            "intersect",
+            [
+              "union",
+              [
+                "peel",
+                0,
+                [
+                  "union",
+                  [
+                    "peel",
+                    1,
+                    [
+                      "intersect",
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "peel",
+                    [
+                      "intersect",
+                      0,
+                      1
+                    ],
+                    1
+                  ]
+                ]
+              ],
+              [
+                "peel",
+                [
+                  "union",
+                  [
+                    "peel",
+                    1,
+                    [
+                      "intersect",
+                      0,
+                      1
+                    ]
+                  ],
+                  [
+                    "peel",
+                    [
+                      "intersect",
+                      0,
+                      1
+                    ],
+                    1
+                  ]
+                ],
+                0
+              ]
+            ],
+            [
+              "intersect",
+              1,
+              2
+            ]
+          ],
+          [
+            "union",
+            [
+              "peel",
+              0,
+              [
+                "union",
+                [
+                  "peel",
+                  1,
+                  [
+                    "intersect",
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  "peel",
+                  [
+                    "intersect",
+                    0,
+                    1
+                  ],
+                  1
+                ]
+              ]
+            ],
+            [
+              "peel",
+              [
+                "union",
+                [
+                  "peel",
+                  1,
+                  [
+                    "intersect",
+                    0,
+                    1
+                  ]
+                ],
+                [
+                  "peel",
+                  [
+                    "intersect",
+                    0,
+                    1
+                  ],
+                  1
+                ]
+              ],
+              0
+            ]
+          ]
+        ]
+      ],
+      "rules": {
+        "union": [
+          "xor",
+          0,
+          [
+            "xor",
+            1,
+            [
+              "mul",
+              0,
+              1
+            ]
+          ]
+        ],
+        "peel": [
+          "xor",
+          0,
+          [
+            "mul",
+            0,
+            1
+          ]
+        ],
+        "intersect": [
+          "mul",
+          0,
+          1
+        ]
+      }
+    },
+    "ring": {
+      "triples": 1728,
+      "boolean_rows": 8,
+      "term": [
+        "xor",
+        [
+          "mul",
+          0,
+          1
+        ],
+        2
+      ],
+      "translation": [
+        "union",
+        [
+          "peel",
+          [
+            "intersect",
+            0,
+            1
+          ],
+          2
+        ],
+        [
+          "peel",
+          2,
+          [
+            "intersect",
+            0,
+            1
+          ]
+        ]
+      ],
+      "reverse": [
+        "xor",
+        [
+          "xor",
+          [
+            "mul",
+            0,
+            1
+          ],
+          [
+            "mul",
+            [
+              "mul",
+              0,
+              1
+            ],
+            2
+          ]
+        ],
+        [
+          "xor",
+          [
+            "xor",
+            2,
+            [
+              "mul",
+              2,
+              [
+                "mul",
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            "mul",
+            [
+              "xor",
+              [
+                "mul",
+                0,
+                1
+              ],
+              [
+                "mul",
+                [
+                  "mul",
+                  0,
+                  1
+                ],
+                2
+              ]
+            ],
+            [
+              "xor",
+              2,
+              [
+                "mul",
+                2,
+                [
+                  "mul",
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "rules": {
+        "xor": [
+          "union",
+          [
+            "peel",
+            0,
+            1
+          ],
+          [
+            "peel",
+            1,
+            0
+          ]
+        ],
+        "mul": [
+          "intersect",
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "pairs_name_name_union_overlap": [
+    [
+      "origins",
+      "preamble",
+      12,
+      1
+    ],
+    [
+      "origins",
+      "testing",
+      14,
+      0
+    ],
+    [
+      "origins",
+      "adversary",
+      11,
+      0
+    ],
+    [
+      "origins",
+      "inference",
+      10,
+      1
+    ],
+    [
+      "origins",
+      "direction",
+      15,
+      0
+    ],
+    [
+      "origins",
+      "decomposition",
+      10,
+      0
+    ],
+    [
+      "origins",
+      "composition",
+      9,
+      0
+    ],
+    [
+      "origins",
+      "duality",
+      12,
+      0
+    ],
+    [
+      "origins",
+      "translation",
+      22,
+      0
+    ],
+    [
+      "origins",
+      "compression",
+      11,
+      3
+    ],
+    [
+      "origins",
+      "guide",
+      16,
+      3
+    ],
+    [
+      "preamble",
+      "testing",
+      15,
+      0
+    ],
+    [
+      "preamble",
+      "adversary",
+      9,
+      3
+    ],
+    [
+      "preamble",
+      "inference",
+      9,
+      3
+    ],
+    [
+      "preamble",
+      "direction",
+      14,
+      2
+    ],
+    [
+      "preamble",
+      "decomposition",
+      11,
+      0
+    ],
+    [
+      "preamble",
+      "composition",
+      10,
+      0
+    ],
+    [
+      "preamble",
+      "duality",
+      13,
+      0
+    ],
+    [
+      "preamble",
+      "translation",
+      23,
+      0
+    ],
+    [
+      "preamble",
+      "compression",
+      12,
+      3
+    ],
+    [
+      "preamble",
+      "guide",
+      17,
+      3
+    ],
+    [
+      "testing",
+      "adversary",
+      13,
+      0
+    ],
+    [
+      "testing",
+      "inference",
+      13,
+      0
+    ],
+    [
+      "testing",
+      "direction",
+      17,
+      0
+    ],
+    [
+      "testing",
+      "decomposition",
+      12,
+      0
+    ],
+    [
+      "testing",
+      "composition",
+      11,
+      0
+    ],
+    [
+      "testing",
+      "duality",
+      14,
+      0
+    ],
+    [
+      "testing",
+      "translation",
+      24,
+      0
+    ],
+    [
+      "testing",
+      "compression",
+      16,
+      0
+    ],
+    [
+      "testing",
+      "guide",
+      21,
+      0
+    ],
+    [
+      "adversary",
+      "inference",
+      10,
+      0
+    ],
+    [
+      "adversary",
+      "direction",
+      12,
+      2
+    ],
+    [
+      "adversary",
+      "decomposition",
+      9,
+      0
+    ],
+    [
+      "adversary",
+      "composition",
+      8,
+      0
+    ],
+    [
+      "adversary",
+      "duality",
+      11,
+      0
+    ],
+    [
+      "adversary",
+      "translation",
+      21,
+      0
+    ],
+    [
+      "adversary",
+      "compression",
+      13,
+      0
+    ],
+    [
+      "adversary",
+      "guide",
+      18,
+      0
+    ],
+    [
+      "inference",
+      "direction",
+      14,
+      0
+    ],
+    [
+      "inference",
+      "decomposition",
+      9,
+      0
+    ],
+    [
+      "inference",
+      "composition",
+      8,
+      0
+    ],
+    [
+      "inference",
+      "duality",
+      11,
+      0
+    ],
+    [
+      "inference",
+      "translation",
+      21,
+      0
+    ],
+    [
+      "inference",
+      "compression",
+      10,
+      3
+    ],
+    [
+      "inference",
+      "guide",
+      15,
+      3
+    ],
+    [
+      "direction",
+      "decomposition",
+      13,
+      0
+    ],
+    [
+      "direction",
+      "composition",
+      12,
+      0
+    ],
+    [
+      "direction",
+      "duality",
+      15,
+      0
+    ],
+    [
+      "direction",
+      "translation",
+      25,
+      0
+    ],
+    [
+      "direction",
+      "compression",
+      17,
+      0
+    ],
+    [
+      "direction",
+      "guide",
+      22,
+      0
+    ],
+    [
+      "decomposition",
+      "composition",
+      7,
+      0
+    ],
+    [
+      "decomposition",
+      "duality",
+      8,
+      2
+    ],
+    [
+      "decomposition",
+      "translation",
+      16,
+      4
+    ],
+    [
+      "decomposition",
+      "compression",
+      12,
+      0
+    ],
+    [
+      "decomposition",
+      "guide",
+      15,
+      2
+    ],
+    [
+      "composition",
+      "duality",
+      7,
+      2
+    ],
+    [
+      "composition",
+      "translation",
+      17,
+      2
+    ],
+    [
+      "composition",
+      "compression",
+      11,
+      0
+    ],
+    [
+      "composition",
+      "guide",
+      14,
+      2
+    ],
+    [
+      "duality",
+      "translation",
+      16,
+      6
+    ],
+    [
+      "duality",
+      "compression",
+      14,
+      0
+    ],
+    [
+      "duality",
+      "guide",
+      15,
+      4
+    ],
+    [
+      "translation",
+      "compression",
+      24,
+      0
+    ],
+    [
+      "translation",
+      "guide",
+      25,
+      4
+    ],
+    [
+      "compression",
+      "guide",
+      13,
+      8
+    ]
+  ],
+  "translation_control_missing": [
+    "intersect",
+    "peel"
+  ],
+  "altered_histories": [
+    {
+      "pair": [
+        "hierarchy",
+        "orchestrator"
+      ],
+      "same_style": true,
+      "self_consistent": true,
+      "rejected_by_pin": true
+    },
+    {
+      "pair": [
+        "ur_request",
+        "writer"
+      ],
+      "same_style": true,
+      "self_consistent": true,
+      "rejected_by_pin": true
+    },
+    {
+      "pair": [
+        "trap_request",
+        "trap_design"
+      ],
+      "same_style": true,
+      "self_consistent": true,
+      "rejected_by_pin": true
+    },
+    {
+      "pair": [
+        "inference_request",
+        "inference_engine"
+      ],
+      "same_style": true,
+      "self_consistent": true,
+      "rejected_by_pin": true
+    }
+  ],
+  "malformed_plans_rejected": 36,
+  "malformed_ledgers_rejected": 4,
+  "shared_example": {
+    "shared": [
+      "sc",
+      "sc_origin"
+    ],
+    "composition_only": [
+      "sc_numeric"
+    ],
+    "removed_if_naive": [
+      "sc",
+      "sc_origin"
+    ],
+    "restored": [
+      "common_language",
+      "common_request",
+      "duality",
+      "duality_request",
+      "extract",
+      "grounding",
+      "grounding_request",
+      "hierarchical_graph",
+      "peeler",
+      "peeler_review",
+      "sc",
+      "sc_origin",
+      "translation",
+      "translation_request",
+      "ur_request",
+      "writer"
+    ]
+  },
+  "historical": {
+    "distinct_source_ranges": 98,
+    "source_files": 47,
+    "prices": [
+      {
+        "seed": 73001,
+        "calls": 512,
+        "mixed": 22247,
+        "translate_power": 23848
+      },
+      {
+        "seed": 73003,
+        "calls": 512,
+        "mixed": 22367,
+        "translate_power": 23936
+      },
+      {
+        "seed": 73007,
+        "calls": 512,
+        "mixed": 22427,
+        "translate_power": 23265
+      },
+      {
+        "seed": 73009,
+        "calls": 512,
+        "mixed": 22705,
+        "translate_power": 24134
+      },
+      {
+        "seed": 73013,
+        "calls": 512,
+        "mixed": 22845,
+        "translate_power": 23933
+      },
+      {
+        "seed": 73019,
+        "calls": 512,
+        "mixed": 22769,
+        "translate_power": 27936
+      }
+    ],
+    "mean_bits": {
+      "mixed": 44.0625,
+      "translate_power": 47.868489583333336
+    },
+    "per_bank_saving": 1948.6666666666679,
+    "staircase": [
+      {
+        "seed": "71001",
+        "n_train": "48000",
+        "method": "recursive64",
+        "n_terms": "64",
+        "test_excess": "36.71847978437213",
+        "R": "1",
+        "A": "1",
+        "B": "1",
+        "C": "4",
+        "Z": "0",
+        "best_epoch": "",
+        "epochs_run": ""
+      },
+      {
+        "seed": "71001",
+        "n_train": "48000",
+        "method": "conditional",
+        "n_terms": "1808",
+        "test_excess": "1.1972853230758345",
+        "R": "1",
+        "A": "4",
+        "B": "4",
+        "C": "4",
+        "Z": "0",
+        "best_epoch": "",
+        "epochs_run": ""
+      },
+      {
+        "seed": "71001",
+        "n_train": "48000",
+        "method": "mini_ag",
+        "n_terms": "36417",
+        "test_excess": "0.9077894591067127",
+        "R": "",
+        "A": "",
+        "B": "",
+        "C": "",
+        "Z": "",
+        "best_epoch": "28",
+        "epochs_run": "40"
+      }
+    ]
+  }
+}
