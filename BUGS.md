@@ -278,3 +278,12 @@ call in benchmarks/urhasa/calibration/exact.py now passes p. All 90
 values matched the independent minimum-survival calculation exactly.
 All previous columns were unchanged. The original 71 tests and 3,420
 policy replays passed. The comparator exceeded 10% risk on 52/90 rows.
+
+## VC-02 · Spectrum endpoint, split metadata and standalone nasal
+
+- **Date / branch / severity / status** 1 January 2027, urHASA after fa990cb7. Moderate. Three draft failures stopped before scores were published. Corrected with approval.
+- **Location** benchmarks/urhasa/voice/multisinger/phrases/analysis.py (BINS), fit.py (check_split) and external.py (rotate_onsets).
+- **Reproducer** Index a 513-column one-sided spectrum using a grid ending at 513. Check a dictionary of labels by iterating string keys. Rotate the consonant in a sequence with a standalone N.
+- **Impact and cause** A one-past-the-end geometric endpoint, a string where the split check needed a metadata record and an erroneous assumption that every mora has a CV onset. Each raised an exception. The original external panels have no standalone N.
+- **Resolution** Derive endpoint 512 from the spectrum length, verify every training key and metadata record against the complement of the held bank, and keep N fixed in the otherwise cyclic negative control. The independent full-spectrum DCT design remains primary. The geometric-grid analysis is an auxiliary run on all 80 recordings.
+- **Regression** tests/test_urhasa_phrases.py covers both endpoints, mismatched metadata, a leaked row, duplicate audio, standalone nasals and unknown onsets. No silent skipping. A separate attempted branching factor of 20 exceeded urH-ASA's exact permutation budget. The study limits each search to six children and records the failed development hypothesis.
