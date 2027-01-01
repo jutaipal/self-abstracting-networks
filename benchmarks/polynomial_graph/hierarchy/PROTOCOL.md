@@ -1,0 +1,8 @@
+# Converting a fixed graph into a hierarchy
+
+2027-01-01, from math-graph-rank-splits at 5e007a1e. Small exact compiler experiment. No fitting to observations or changes to the gate.
+
+1. Freeze one input DAG per case. Compare the inline form, one definition, up to two independent definitions and up to two definitions that may call earlier ones. Use a common code, pay every header, call, port, operand and literal. Give the flat ablation access to every non-nested result in the same catalogue. Check actual executable readback and exact arithmetic. A single binding mismatch fails.
+2. Generate a recurring two-input calculation with both direct uses and repeated larger expressions that wrap it. Vary the constants in the smaller calculation across uses as a negative control. Include ordinary repeated expressions and a graph without repetition. Use seeds 72101–72106. These are positive and negative construction tests. They cannot establish transfer.
+3. Reprice each fixed catalogue. Compare weights (wiring, operators) of (1,1), (1/8,1), (8,1) and vary the relative price of storing a definition from 0 through 1 to 8. Check whether the selected operations change, whether the same weights recover the same code and whether the charged size stays literal. Keep the same bit budget when comparing prices. Distinguish conditional compression, actual code size and execution cost.
+4. Examine subgraphs by their original node number with optional explicit input ports. Check shared intermediates, repeated arguments and an incompatible primitive beyond a local boundary. Check numerical outputs on independent seeded points and coefficient equality on small graphs. Preserve negative cases, codewords and seeds. Re-run for deterministic replay.
