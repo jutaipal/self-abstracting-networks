@@ -1,0 +1,43 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Python 3.12.16 NumPy 2.3.5
+'SAN.SCConflictWidth.exclusive' depends on axioms: [propext]
+'SAN.SCConflictWidth.different_bits' depends on axioms: [propext, Quot.sound]
+'SAN.SCConflictWidth.width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAN.SCConflictWidth.five_required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAN.SCConflictWidth.no_fixed_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAN.SCConflictWidth.five_suffice' depends on axioms: [propext, Quot.sound]
+81231 192 7
+81232 192 7
+81233 192 7
+81231 5e-05 336
+81232 5e-05 336
+81233 5e-05 336
+Independent replay matches the original fits, raw results and summary byte for byte.
+d4e2858705740eada7a23df8929a9fbac0bc1c5d62303b6c3bca034d7e6f3881  benchmarks/urhasa/sc_hasa/boundary.py
+9750c38d1a19a41267b9d1a85520ad2ecb3732371f60951d9bd0f00d480bc116  benchmarks/urhasa/sc_hasa/check.py
+29fbf54a16c3cbae4e41ec7d044e893ab14db7154fd285d7be786019b70c6969  benchmarks/urhasa/sc_hasa/fit.py
+f245b20a27a3b1c15a3cc3d4266334c9db3a9a862f3c5233d1a28e45fc225ebd  benchmarks/urhasa/sc_hasa/induce.py
+f9ea7e12047b7c35926743e457d97b002015ed5208c2bb331b149d1c61d65286  benchmarks/urhasa/sc_hasa/native.py
+05403caabdf64e38d80d2e4cdbd2a0618265821da60e20ccea68b976f8590ba2  benchmarks/urhasa/sc_hasa/summarize.py
+d1a5b699f77bb3a4789b11931c604a0a2179024dd766cc9dca94ccacdb01ea6d  benchmarks/urhasa/sc_hasa/SCConflictWidth.lean
+4cf4661ff13b381b822af6db99e54d7052c0bdea9fb4eaf5c8c7f68ff3b1f17c  benchmarks/urhasa/sc_hasa/replay.sh
+44016af3f44faa404f793558f720e1f6fc049d9c5f4c93848baecb02f2678ab4  benchmarks/urhasa/sc_hasa/frozen/fit_81231.json
+7f9dccb74da4f81eae24852a29e3f8c120701e5f54154cc2e3630ebeea45308f  benchmarks/urhasa/sc_hasa/frozen/fit_81232.json
+f00718db52c61ac09433c07f65a2f59e4a4d3d05459269c15cd87dea2a758fac  benchmarks/urhasa/sc_hasa/frozen/fit_81233.json
+de809cb6a7489ad7d4f41c73a89499c6dc367a5e3d1862054efff29db267cd77  benchmarks/urhasa/sc_hasa/results/boundary_81231.json
+8734a35fd820e2d1668ce2b1711d2834bf8c1699d83f2edea894b6a7fff7c5af  benchmarks/urhasa/sc_hasa/results/boundary_81232.json
+b6bb2aa3b0bd37f6d780ca0885c9d81b0f312105026327c5a428e203d8a8018c  benchmarks/urhasa/sc_hasa/results/boundary_81233.json
+ab75d38a61f3949b13b90704ce5ab0f02fc2e607384bd82958d886a88a5a467f  benchmarks/urhasa/sc_hasa/results/test_81231.json
+543eda85c2692f55065acca1f5e9f86c5fdc8f8bea030c899efab09412086c7f  benchmarks/urhasa/sc_hasa/results/test_81232.json
+9df8dcca40d8e08650280610ea8e3f477359fa1f0857f031c9758d7d7efb1173  benchmarks/urhasa/sc_hasa/results/test_81233.json
+b19a6625f715375a4032ed52a2c2baaf931a0440430a71f8cb7f046d304b83f2  benchmarks/urhasa/sc_hasa/summary.json
+0b0a894497ee552d0abb6a2b9c73da067270bc92a11b8fa6ba18351f33fae0cb  san/hasa/urhasa/__init__.py
+9a171da835c221f6ad727db702984c73064cc9398fef35596687d1852ca89c4c  san/hasa/urhasa/writer.py
+25f4c4407dff2bdcb81b8cbe802a43d1cdbed3ad743c31ef0d3c84e200adca29  san/hasa/urhasa/terms.py
+b3e3fb81e7ee73dda71ae89beb9d8e8e087bada7ab3864831dd09c801b2d0946  san/hasa/urhasa/abstract.py
+6fafdc7fb679066ea2a3419684dbf3b296ee84a4aec0c4cb1371540c52253943  san/hasa/frame_consolidator.py
+58fedb359611d30287d2515d74535b1eee23f0b40a7e1390505be15785eef29f  san/hasa/red_plenty.py
+3361e5651300352c9851b10d3510acca49b02c8202e9708af5d4d3d671e47fe6  san/hasa/polynomial_codec.py
+dafe0730cb1061b04f7ec1af93de1037d0d9e012fba9c5997f01d226ea1a5f6c  san/hasa/math_graph_projector.py
+1aa08f5536a35983a5a4566e6f51963e8e40c15195bc7ddacb2d4c687a6d9d49  san/hasa/finitist_graph_mdl.py
+74e706331206e6702afd866b7782a68e70be517e7e1dd4a0c688f003ed02ca19  san/visionary/semantic_composer.py
