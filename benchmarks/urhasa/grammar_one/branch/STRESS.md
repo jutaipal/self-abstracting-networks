@@ -1,0 +1,7 @@
+# Follow-up after primary and replication
+
+The global decision error in bank 85305 came from a proposed operation that neither world licensed. Operators 0 and 3 agree on the diagonal because 13+7 = 8+12 and the product coefficient is the same. They disagree off it. The deterministic parser gave a spurious rule in the presence of ambiguous parses.
+
+Freeze a conservative alternative before generating the stress banks. For each observed function intersect the local production sets of all its shortest representations, then take the union over functions. Demand this evidence for every production in the proposed query. Run the same separation criterion on surviving trees. No change to the old scores. Test whether that removes the decision error, how many requests are lost and whether any local grammar gain transfers to new expressions. A proof of local necessity needs faithful *shortest* parses and the assumed context language.
+
+Add 8 fresh banks, seeds 85501–85508, with two different source operations per pair engineered to agree on the diagonal. Exclude normalized pairs from earlier banks. Use two original local-grammar draws per bank, open and jointly restricted as before. Refit from observations. Compare original and conservative selection on these cases, keeping all failures and abstentions. Also stress what the decision means with different permissions per parent. A mixed rule should remain unresolved after one locally successful question. This is a targeted challenge, not another estimate of the original error rate.
