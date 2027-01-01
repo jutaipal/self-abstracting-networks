@@ -1,0 +1,36 @@
+import StopReplay
+
+#print axioms Wormhole.Nested.Stop.path_snoc
+#print axioms Wormhole.Nested.Stop.root_path
+#print axioms Wormhole.Nested.Stop.push_growth
+#print axioms Wormhole.Nested.Stop.edge_growth
+#print axioms Wormhole.Nested.Stop.path_growth
+#print axioms Wormhole.Nested.Stop.zip_mono
+#print axioms Wormhole.Nested.Stop.prefix_faithful
+#print axioms Wormhole.Nested.Stop.lower
+#print axioms Wormhole.Nested.Stop.lit_reach
+#print axioms Wormhole.Nested.Stop.lit_tape
+#print axioms Wormhole.Nested.Stop.lit_ok
+#print axioms Wormhole.Nested.Stop.initial
+#print axioms Wormhole.Nested.Stop.bound
+#print axioms Wormhole.Nested.Stop.passes_spec
+#print axioms Wormhole.Nested.Stop.improvement
+#print axioms Wormhole.Nested.Stop.survives
+#print axioms Wormhole.Nested.Stop.visit_safe
+#print axioms Wormhole.Nested.Stop.step_safe
+#print axioms Wormhole.Nested.Stop.anytime
+#print axioms Wormhole.Nested.Stop.search_safe
+#print axioms Wormhole.Nested.Stop.finished
+#print axioms Wormhole.Nested.Stop.certificate
+#print axioms Wormhole.Nested.Stop.exact_mdl
+#print axioms Wormhole.Nested.Stop.worth_iff
+#print axioms Wormhole.Nested.Stop.empty_loss
+#print axioms Wormhole.Nested.Stop.bellman
+#print axioms Wormhole.Nested.Stop.continue_iff
+#print axioms Wormhole.Nested.Stop.ambiguous
+#print axioms Wormhole.Nested.Stop.play_safe
+#print axioms Wormhole.Nested.Stop.additive
+#print axioms Wormhole.Nested.Stop.stalled
+#print axioms Wormhole.Nested.Stop.actual
+#print axioms Wormhole.Nested.Stop.trained_clip
+#print axioms Wormhole.Nested.Stop.realised
