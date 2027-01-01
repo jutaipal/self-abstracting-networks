@@ -14,3 +14,13 @@ Fit Red Plenty using independent calibration outcomes and compare the
 two unblended predictions and their mixture on new test episodes.
 Include a calibration-to-test reversal to expose dependence on reliability.
 Score one and eight examples. Calibration never uses target query labels.
+
+## One deliberately chosen label
+
+To separate knowing the sign from knowing the feature, take two stored
+source routes with their fitted signs fixed. Choose one at random per
+episode but hide its identity. Compare one random support observation
+with one chosen by predicting where the two routes disagree. This
+exploratory test reuses the follow-up inputs, with a new target family.
+Report how often the route itself is determined, rather than scoring
+only query accuracy. The sign restriction is essential.
