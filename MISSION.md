@@ -71,3 +71,5 @@ Test whether an outer writer can learn translations between supplied description
 [Held-out physiology](benchmarks/connectome_mdl/responses/README.md) on urHASA-connectome-mdl tests unsegmented mathematical compositions on actual recordings. Worm pair prediction is close to the mean baseline. Larval olfactory timing transfers, while amplitude and the downstream fly circuit remain unresolved.
 
 [Visual inputs to motor cells](benchmarks/connectome_mdl/pathways/README.md) on urHASA-connectome-mdl tests explicit error budgets and preserves rare source responses. The adult flow model supplies an R7 contrast for the right middle-leg tibia flexor motor neuron. Matched recordings from sight to muscle remain the next discriminating test.
+
+[Flight control](benchmarks/connectome_mdl/pathways/flight/README.md) separates adult wing motor contrasts from mechanical controllability. The next validation requires matched wingbeat, torque and neural responses to new perturbations.
