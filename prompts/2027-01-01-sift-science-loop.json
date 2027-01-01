@@ -1,0 +1,28 @@
+{
+  "date": "2027-01-01",
+  "timezone": "Europe/London",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": "unknown",
+  "author": "Jussi Taipale",
+  "provenance": "Verbatim human prompts. Code, numerical checks and reports produced by Codex.",
+  "branch": "sift-science-loop",
+  "parent": "0bba98e02d6df2c205dac132d0d1d875520a0c2a",
+  "commits": [
+    "34020bbe392f6a6109522628661ee28c5888577f",
+    "9b465b1ef698f42cf1aefdb9c0109322f1b543c9",
+    "43b1a444bd40622c32db8f52fe9fdedae01784f7"
+  ],
+  "prompts": [
+    "can we now design autonomous sciece loop that extracts data across domains and builds a corpus of knowledge, according to some principles in solving biology and composable science? light compute please, tmp folder for data. leave residue of data, which cannot be compressed. is that the missing piece also for H-ASA and urH-ASA. Implement also the SC and H-ASA or urH-ASA directly at training stage if feasible, like in the other repo. So autonomous self-abstractor for science. Think of name",
+    "idea is to leave it running on my linux overnight, and then report its findings",
+    "remember to build a ranker that uses existing literature as novelty detector after the pure data-driven run. then tomorrow, we will check if it has discovered anything new.",
+    "should we implement 2 versions, EKI on and EKI off from the web?",
+    "and run them on parallel, with similar GPU and CPU budgets?",
+    "and drive and RAM space, there is fair amount of space hopefully",
+    "you can use say 50% of the power available, make it so that it restarts if it fails, and monitors RAM and drive space so that it does not get kernel panic or some other problem. I do not want it to use my credits, I want it to run on my Linux",
+    "the interpretation stage can run on LLM of course, we will look at it tomorrow",
+    "you can use GPU, 50% of it, and 50% of threads",
+    "but can it identify datasets without LLM API?",
+    "would a lightweight call to the OpenAI api, using weak model consume a lot of my pro credits?"
+  ]
+}
