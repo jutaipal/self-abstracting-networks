@@ -54,3 +54,23 @@ done
 sed -i '394s/simp \[Nat.mul_comm\]/simp/' compat/BimodalGaugeTypeTheory.lean
 sed -i '338s/simp \[hi, h\]/simp [h]/' compat/NoUniqueAxiomSystemTheory.lean
 ```
+
+## Deciding whether any affordable pair works
+
+[BudgetCover.lean](BudgetCover.lean) gives a finite decision rule. [Verification](BudgetCover-verification.txt) records the Lean version, command and logical dependencies. The code is a reference specification. The production implementation remains unchanged.
+
+Let P be an admissible bundle of frames, H(P) its fixed setup cost, and R_i the list of checked alternatives for obligation i. Retain only routes within the per-route resource and error contract, all evaluated by the same checker. Let c_ir be their nonnegative additive cost in integer ticks. For a budget B compute
+
+    C(P) = H(P) + Σ_i min({B+1} ∪ {c_ir | r ∈ R_i, at least one frame in P accepts r}).
+
+**Criterion.** An affordable assignment exists in the declared catalog iff some P has C(P) ≤ B. A feasible assignment pays at least each row minimum. Conversely, if the sum fits, no sentinel was needed and each minimum is attained by a compatible checked route. Pick one per row. This argument uses the independence of route choices once the bundle is fixed. The proof includes empty rows and unaffordable defaults. It does not require a choice axiom.
+
+**Algorithm.** For two frames, scan singletons and unordered pairs when setup and acceptance ignore order. Include the empty bundle if admissible. With F available frames, the nonempty search then takes F(F+1)/2 bundle evaluations, each linear in the total number of offers at constant acceptance cost. For the five Boolean profile keys at ed531be5, even allowing every valuation gives 32 frames and 528 such bundles. This avoids the product of route-list sizes. For a larger vocabulary, enumerate or bound bundles adaptively. For success, publish the bundle, selected routes, costs and checker results. For failure, distinguish the following cases.
+
+- A complete scan excludes affordable pairs **in that catalog**. To claim a minimum of three, also supply an affordable triple. Without the triple, the whole problem may be infeasible.
+- A partial scan with no witness is unresolved. For an exclusion proof, every missing bundle must be ruled out and omitted routes must be unable to change the conclusion. A lower bound valid over all routes for each row can suffice. An odd cycle for one choice does not do this.
+- If routes share modules, cause interference, or consume joint memory beyond H(P), account for these decisions in the bundle or solve a coupled problem. Do not apply the sum blindly. The formalization assumes integer prices. For approximate prices use conservative upper bounds on witnesses and lower bounds for exclusions, leaving ambiguous cases open.
+
+**Exact example.** Obligations A and B each cost 1 and respectively require frames a and b. C costs 1 using c or 4 using a. Setup is free. At budget 3 all three frames are necessary and sufficient. At budget 6 two suffice, and one remains impossible. The Lean kernel checks both budgets and the exclusion at 5. The tasks, error allowance and available frames never changed. Only the cost of permitting the rewrite matters here.
+
+**Scope for foundations.** Multiple witnesses for a theorem do not entail multiple axiom systems. A single common checker can accept them all. The result concerns finite admissible implementations and conditional assumptions. Deriving universal coverage in Martin-Löf type theory, HoTT or set theory would require additional hypotheses. The actionable SAN question is which additional language features reduce the total cost of solving new tasks under independently specified contracts.
