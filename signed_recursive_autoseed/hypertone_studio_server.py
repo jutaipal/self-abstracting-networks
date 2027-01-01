@@ -1879,8 +1879,9 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
             <option value="cello">Kael · Cello (Chamber)</option>
             <option value="guitar">Sable · Guitar</option>
           </select>
-          <select id="sc-singer" style="background:#0d0f0c;color:#38bdf8;border:1px solid #444a3e;border-radius:3px;padding:3px 5px;font-family:inherit;font-size:10px;" title="Choose Singer: Vela (Astra reversible primitives), Echo (Original H-ASA v4 preserved), or Formant Choir">
-            <option value="vela">Vela (Singer)</option>
+          <select id="sc-singer" style="background:#0d0f0c;color:#38bdf8;border:1px solid #444a3e;border-radius:3px;padding:3px 5px;font-family:inherit;font-size:10px;" title="Choose Singer: Vela Human (cycle-packet real voice), Vela (reversible onset), Echo (Original H-ASA v4 preserved), or Formant Choir">
+            <option value="vela_human">Vela Human (Cycle)</option>
+            <option value="vela">Vela (Onset)</option>
             <option value="hasa">Echo (Orig v4)</option>
             <option value="formant">Formant Choir</option>
             <option value="none">Instrumental</option>
@@ -3670,7 +3671,7 @@ def make_handler(engine: HypertoneStudioEngine, html_bytes: bytes):
                         safe_name += ".wav"
                     out_wav = Path(__file__).resolve().parent / "results" / safe_name
                     singer_mode = str(req.get("singer", "none")).strip().lower()
-                    if singer_mode in ("vela", "hasa", "formant"):
+                    if singer_mode in ("vela_human", "vela", "hasa", "formant"):
                         from render_the_golden_bargain import compose_the_golden_bargain_score, render_score_to_wav
                         score = compose_the_golden_bargain_score()
                         info = render_score_to_wav(score, out_wav, vocal_backend=singer_mode, seed=int(req.get("seed", 2027)))

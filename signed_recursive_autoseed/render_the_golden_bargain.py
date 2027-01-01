@@ -533,6 +533,87 @@ def _centroid_hz(L: np.ndarray, R: np.ndarray, t0: float, t1: float) -> float:
     return float(np.sum(freqs * mag) / (float(np.sum(mag)) + 1e-12))
 
 
+class VelaHumanSingerAdapter:
+    """Clean H-ASA Domain Adapter for Astra's `reversible_voice.human` cycle-packet singer
+    (`voice.npz` + `palette.npz` + `edit()`). Starts from a real human sung vowel packet
+    and applies exact pitch-clock shifting + iterative vowel recoloring while preserving
+    real human phase, micro-timing, and vocal-fold texture!"""
+
+    _VOWEL_MAP = {
+        "ah": "a", "ao": "a", "aw": "a", "ay": "a",
+        "eh": "e", "er": "e",
+        "iy": "i", "ih": "i",
+        "oh": "o", "ow": "o",
+        "oo": "u", "mm": "u",
+    }
+
+    def __init__(self):
+        from reversible_voice.human.cycles import Packet
+        from reversible_voice.human.edit import HERE, edit
+        self._edit = edit
+        self._packet = Packet.load((HERE / "results" / "voice.npz").read_bytes())
+        with np.load(HERE / "results" / "palette.npz", allow_pickle=False) as pal:
+            self._palette = {k: pal[k].copy() for k in pal.files}
+        self._cache: Dict[Tuple[str, float], np.ndarray] = {}
+
+    def synthesize_note(
+        self,
+        midi: float,
+        dur_s: float,
+        *,
+        vowel: str = "ah",
+        vel: float = 0.85,
+        choir_width: float = 0.30,
+    ) -> Tuple[np.ndarray, np.ndarray]:
+        # Fold cleanly by exact octaves into Vela Human's validated 1-octave cycle range [-5, +7] around C3 (MIDI 43..55)
+        m_nat = float(midi)
+        while m_nat > 55.0:
+            m_nat -= 12.0
+        while m_nat < 43.0:
+            m_nat += 12.0
+        steps = float(np.clip(round(m_nat - 48.0, 2), -5.0, 7.0))
+        v_ch = self._VOWEL_MAP.get((vowel or "ah").lower(), "a")
+        key = (v_ch, steps)
+        if key not in self._cache:
+            self._cache[key] = self._edit(self._packet, self._palette, source="a", target=v_ch, steps=steps)
+        base = self._cache[key]
+
+        n_want = max(256, int(round(dur_s * SR)))
+        if n_want <= len(base):
+            y = base[:n_want].copy()
+        else:
+            # Smoothly extend steady middle sustain via overlap-add (zero click!)
+            i0 = int(0.28 * len(base))
+            i1 = int(0.72 * len(base))
+            loop = base[i0:i1]
+            xf = min(int(0.06 * SR), len(loop) // 4)
+            y = base[:i1].copy()
+            while len(y) < n_want:
+                w = np.linspace(0.0, 1.0, xf)
+                y[-xf:] = y[-xf:] * (1.0 - w) + loop[:xf] * w
+                y = np.concatenate([y, loop[xf:]])
+            y = y[:n_want]
+
+        # Smooth natural vocal attack & release envelope
+        na = min(int(0.045 * SR), n_want // 5)
+        nr = min(int(0.11 * SR), n_want // 3)
+        if na > 1:
+            y[:na] *= np.linspace(0.0, 1.0, na)
+        if nr > 1:
+            y[-nr:] *= np.linspace(1.0, 0.0, nr)
+        y = 0.42 * vel * y
+
+        L, R = y.copy(), y.copy()
+        if choir_width > 0.02:
+            d1, d2 = int(0.007 * SR), int(0.011 * SR)
+            ws = 0.16 * choir_width
+            if d1 < len(y):
+                L[d1:] += ws * y[:-d1]
+            if d2 < len(y):
+                R[d2:] += ws * y[:-d2]
+        return L, R
+
+
 def render_score_to_wav(
     score: SymbolicScore,
     out_wav_path: str | Path,
@@ -544,12 +625,14 @@ def render_score_to_wav(
     Supports:
       - `vocal_backend='formant'`: wordless cathedral choir preview
       - `vocal_backend='hasa'`: original self-extracted H-ASA v4 singer (preserved identically!)
-      - `vocal_backend='vela'`: Astra's reversible-primitive singer `HASASingingEngine(learned_voice=Vela.for_singing())`"""
+      - `vocal_backend='vela'`: Astra's onset-controller Vela (`HASASingingEngine(learned_voice=Vela.for_singing())`)
+      - `vocal_backend='vela_human'`: Astra's human-first cycle-packet Vela (`reversible_voice.human`, commit `9ffc540d`)"""
     bs = score.beat_s
     total_s = score.total_s
     n_tot = int(round(total_s * SR))
 
     hasa_engine = None
+    vela_human = None
     hasa_orth_vals: List[float] = []
     singer_name = "Formant Choir"
     if vocal_backend == "hasa":
@@ -561,6 +644,9 @@ def render_score_to_wav(
         from reversible_voice.vela import Vela
         hasa_engine = HASASingingEngine(learned_voice=Vela.for_singing(), seed=seed)
         singer_name = "Vela (Reversible Primitives)"
+    elif vocal_backend == "vela_human":
+        vela_human = VelaHumanSingerAdapter()
+        singer_name = "Vela Human (Cycle-Packet Sung Voice)"
 
     buses = {k: StereoBus(n_tot) for k in ("harp", "bells", "organ", "strings", "pad", "cello", "vocal", "bass", "perc")}
 
@@ -598,7 +684,11 @@ def render_score_to_wav(
             buses["cello"].add_mono(sig, t_s, pan=ev.pan, gain=1.02)
         elif ev.track == "vocal":
             cw = float(ev.meta.get("choir_width", 0.55))
-            if hasa_engine is not None:
+            if vela_human is not None:
+                vL, vR = vela_human.synthesize_note(
+                    ev.midi, d_s, vowel=ev.vowel, vel=min(1.0, ev.velocity * 1.15), choir_width=cw,
+                )
+            elif hasa_engine is not None:
                 # Place H-ASA singer in prime human-formant alto/tenor range (MIDI 55..69 -> f0 < F1 so ALL 3 formants ring!)
                 m_sing = ev.midi - 12.0 if ev.midi >= 70.0 else ev.midi
                 b_sing = None if ev.bend_to is None else (ev.bend_to - 12.0 if ev.midi >= 70.0 else ev.bend_to)
@@ -617,7 +707,8 @@ def render_score_to_wav(
             if ev.darkness > 0.60:
                 vL = fft_filter(vL, lp_hz=2400.0, order=2)
                 vR = fft_filter(vR, lp_hz=2400.0, order=2)
-            buses["vocal"].add_stereo(vL, vR, t_s, gain=1.55 if hasa_engine is not None else 0.92)
+            v_gain = 1.65 if vela_human is not None else (1.55 if hasa_engine is not None else 0.92)
+            buses["vocal"].add_stereo(vL, vR, t_s, gain=v_gain)
         elif ev.track == "bass":
             sig = synth_sub_bass(ev.midi, d_s, vel=ev.velocity, warmth=0.22)
             buses["bass"].add_mono(sig, t_s, pan=0.0, gain=0.82)
@@ -648,7 +739,7 @@ def render_score_to_wav(
     bsL = fft_filter(buses["bass"].L, hp_hz=28.0, lp_hz=126.0, order=2)
     bsR = fft_filter(buses["bass"].R, hp_hz=28.0, lp_hz=126.0, order=2)
 
-    if hasa_engine is not None:
+    if hasa_engine is not None or vela_human is not None:
         # Automatic smooth sidechain vocal pocket (-3.5 dB gentle duck on backing while singer sings!)
         v_env = np.sqrt(fft_filter(0.5 * (buses["vocal"].L ** 2 + buses["vocal"].R ** 2), lp_hz=4.5, order=1).clip(0.0))
         v_env = np.clip(v_env / max(float(np.percentile(v_env, 98)), 1e-4), 0.0, 1.0)
@@ -752,7 +843,7 @@ def render_score_to_wav(
 def main() -> None:
     import argparse
     ap = argparse.ArgumentParser(description="Render The Golden Bargain (SymbolicScore -> MIDI + Singer Manifest + WAV)")
-    ap.add_argument("--vocal-backend", default="vela", choices=["formant", "hasa", "vela"])
+    ap.add_argument("--vocal-backend", default="vela_human", choices=["formant", "hasa", "vela", "vela_human"])
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     res_dir = THIS_DIR / "results"
@@ -760,6 +851,7 @@ def main() -> None:
     mid_path = score.export_midi(res_dir / "the_golden_bargain.mid")
     manifest_path = score.export_singer_manifest(res_dir / "the_golden_bargain_singer_manifest.json")
     default_map = {
+        "vela_human": "the_golden_bargain_vela_human.wav",
         "vela": "the_golden_bargain_vela.wav",
         "hasa": "the_golden_bargain_hasa_v4.wav",
         "formant": "the_golden_bargain_v2.wav",
