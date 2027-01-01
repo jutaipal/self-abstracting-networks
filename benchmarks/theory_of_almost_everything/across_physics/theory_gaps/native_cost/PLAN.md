@@ -1,0 +1,12 @@
+# Native cost experiment
+
+1 January 2027 · SAN research branch `rsgl-replicated-graph-injection` at `c89d8268b83d8fc493195f0e3d26169561a79fc6`. [Question archive](https://github.com/jutaipal/self-abstracting-networks/blob/prompts/prompts/2027-01-01-native-cost.md).
+
+## Before observing results
+
+* Test whether an internal observer can recover a primitive signature from the extra cost of writing a reference program relative to performing the same transformation. Use integer ticks. Separate timing, program length and physical interpretation.
+* Prove the exact batch condition with an arbitrary shared timing offset and bounded errors. Try to defeat it with a second implementation that has the same observations under all allowed probes. Derive a robustness condition for Occam comparisons when a decoder is supplied.
+* Use rotations of four symbols. Three instruction sets provide forward, backward or both unit moves. Test independent cells requesting one, two or three quarter turns. All paths must agree on outputs. A trusted meter counts issued primitive steps and reference symbols. The reference uses one direction, with a second run reversing it. Restrict the implementations to shortest paths, no fusion across cells. Each record has unknown common offset, an additional shared signed timing difference per cell in {−1,0,1}, and up to one tick of error per reading. This is a synthetic world.
+* Ask ExperimentalUrHASA to compose probes of up to four cells and find one or two readings. Supply feasible profiles including nuisance rows, never test answers. Use offsets −8 through 8 for planning. Independently enumerate the worst-case criterion with unrestricted offsets for the chosen batch and all alternatives. Expect one reading to fail, opposing actions to help and overlap at equality to defeat a guarantee. Check outputs alone and a padded implementation of a richer instruction set.
+* Enumerate all allowed error pairs, and test unseen offsets on 120 independent balanced blocks of three implementations with seed 791671. Shuffle labels within blocks 999 times with seed 791672. Repeat the entire run. Report ambiguity and failure under model misspecification. No biological, physical or hardware data and no statistical claim about nature.
+* Encode the same outputs under one shared decoder and under different resident dictionaries. Check for ranking changes, decode the bits and include a direct encoding. These are finite codes, with no claim of an absolute shortest description.
