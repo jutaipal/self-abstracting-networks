@@ -17,3 +17,15 @@ within the previous range. Certify transfer after augmentation only on
 11–17 and the separate long stress inputs, outside the new examples.
 This intervention is exploratory. The first inspection suggested lengths
 9 and 10 before running the algorithm.
+
+## Exploratory discrimination of equally small comparators
+
+After inspecting the frozen rule tables (ten tied ternary readouts),
+try to falsify observational equivalence. Use the learned outputs of
+the registers, with no numerical decoder or scorer in selection. Rank
+two-block repeated-symbol words with block lengths 1–20 and their
+relabellings by the largest number of surviving readouts, then by
+shortest total length. Pay for the two lists with all eight training
+questions. Compare to a matched orbit with the same length but no
+predicted disagreement. Test on fresh layout pairs with both counts
+18–26. This is an exploratory challenge outside the primary evaluation.
