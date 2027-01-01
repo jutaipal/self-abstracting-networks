@@ -1,0 +1,8 @@
+'Discrimination.separated' depends on axioms: [propext, Quot.sound]
+'Discrimination.meet' depends on axioms: [propext, Quot.sound]
+'Discrimination.necessary' depends on axioms: [propext, Quot.sound]
+'Discrimination.sufficient' depends on axioms: [propext, Quot.sound]
+'Discrimination.robust_iff' depends on axioms: [propext, Quot.sound]
+'Discrimination.family_iff' depends on axioms: [propext, Quot.sound]
+'Discrimination.four_insufficient' depends on axioms: [propext, Quot.sound]
+'Discrimination.affine_cancel' depends on axioms: [propext, Quot.sound]
