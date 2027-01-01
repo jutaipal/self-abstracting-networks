@@ -8,6 +8,8 @@ On the binary Boolean development example it invented `N(x,x)` while writing in 
 
 ## Use a pair of languages
 
+For acoustic or other measured action effects, [UrHASA.interventions](voice/README.md) matches hidden controls and checks proposed edits on held-out cases.
+
 For missing or contradictory measurements, [UrHASA.noisy](noise/README.md) derives the uniformly translatable expressions and selects the next experiment under a hard budget and permitted translation error.
 
 For unaligned finite data, see [UrHASA.discover](discovery/README.md). It identifies common operations and selects an exact batch of paired-value queries. The examples below use the original aligned writer.

@@ -1,0 +1,3055 @@
+{
+  "alternate": {
+    "separate_templates": {
+      "changed_correct": 24,
+      "fraction_at_least_observed": 0.03333333333333333,
+      "permutation_counts": [
+        24,
+        24,
+        16,
+        16,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        0,
+        0,
+        8,
+        8,
+        16,
+        16,
+        0,
+        0,
+        0,
+        0,
+        8,
+        8,
+        0,
+        0,
+        21,
+        21,
+        13,
+        13,
+        5,
+        5,
+        13,
+        13,
+        13,
+        13,
+        5,
+        5,
+        13,
+        13,
+        21,
+        21,
+        5,
+        5,
+        5,
+        5,
+        13,
+        13,
+        5,
+        5,
+        8,
+        8,
+        8,
+        8,
+        0,
+        0,
+        16,
+        16,
+        16,
+        16,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        11,
+        11,
+        19,
+        19,
+        3,
+        3,
+        19,
+        19,
+        27,
+        27,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        11,
+        11,
+        0,
+        0,
+        8,
+        8,
+        0,
+        0,
+        8,
+        8,
+        16,
+        16,
+        8,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        8
+      ],
+      "raw_correct": 5
+    },
+    "speech_critic": {
+      "changed_correct": 8,
+      "fraction_at_least_observed": 0.6416666666666667,
+      "permutation_counts": [
+        8,
+        5,
+        7,
+        5,
+        8,
+        9,
+        8,
+        5,
+        8,
+        6,
+        9,
+        10,
+        8,
+        6,
+        9,
+        7,
+        10,
+        10,
+        7,
+        8,
+        8,
+        9,
+        8,
+        8,
+        10,
+        7,
+        9,
+        7,
+        10,
+        11,
+        10,
+        7,
+        10,
+        7,
+        11,
+        11,
+        10,
+        8,
+        11,
+        8,
+        12,
+        11,
+        9,
+        10,
+        10,
+        10,
+        10,
+        9,
+        8,
+        5,
+        8,
+        6,
+        9,
+        10,
+        8,
+        5,
+        8,
+        5,
+        9,
+        9,
+        9,
+        7,
+        9,
+        6,
+        11,
+        10,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        7,
+        5,
+        8,
+        6,
+        9,
+        9,
+        7,
+        5,
+        8,
+        5,
+        9,
+        8,
+        8,
+        6,
+        8,
+        5,
+        10,
+        9,
+        8,
+        8,
+        8,
+        7,
+        9,
+        8,
+        6,
+        7,
+        7,
+        8,
+        7,
+        7,
+        6,
+        7,
+        7,
+        7,
+        7,
+        6,
+        7,
+        8,
+        7,
+        7,
+        8,
+        7,
+        8,
+        8,
+        8,
+        7,
+        9,
+        8
+      ],
+      "raw_correct": 1
+    }
+  },
+  "both_release": 19,
+  "by_target": {
+    "a": {
+      "abstained": 0,
+      "independent_passes": [
+        8,
+        8,
+        8
+      ],
+      "key_match": 8,
+      "max_abs_cents": 4.564854000000025,
+      "median_abs_cents": 1.2404004999999927,
+      "released": 8,
+      "requests": 8,
+      "unedited": 0
+    },
+    "e": {
+      "abstained": 0,
+      "independent_passes": [
+        8,
+        8,
+        8
+      ],
+      "key_match": 8,
+      "max_abs_cents": 3.593437999999992,
+      "median_abs_cents": 1.3124969999999792,
+      "released": 8,
+      "requests": 8,
+      "unedited": 0
+    },
+    "i": {
+      "abstained": 0,
+      "independent_passes": [
+        8,
+        3,
+        8
+      ],
+      "key_match": 8,
+      "max_abs_cents": 4.094687000000022,
+      "median_abs_cents": 1.1051490000000115,
+      "released": 3,
+      "requests": 8,
+      "unedited": 0
+    },
+    "o": {
+      "abstained": 0,
+      "independent_passes": [
+        8,
+        8,
+        8
+      ],
+      "key_match": 8,
+      "max_abs_cents": 4.894094999999993,
+      "median_abs_cents": 1.7887054999999918,
+      "released": 8,
+      "requests": 8,
+      "unedited": 0
+    },
+    "u": {
+      "abstained": 0,
+      "independent_passes": [
+        8,
+        8,
+        8
+      ],
+      "key_match": 8,
+      "max_abs_cents": 3.3120870000000195,
+      "median_abs_cents": 0.9626175000000217,
+      "released": 8,
+      "requests": 8,
+      "unedited": 0
+    }
+  },
+  "calibration_errors": 7,
+  "cells": 210,
+  "fraction_at_least_observed": 0.008333333333333333,
+  "maps": 1,
+  "missing_vowel": {
+    "maps": 120,
+    "translation": {
+      "a": null,
+      "down": "k5",
+      "e": null,
+      "i": null,
+      "o": null,
+      "u": null,
+      "up": "k2"
+    }
+  },
+  "null_mean": 8.0,
+  "permutation_counts": [
+    35,
+    19,
+    24,
+    16,
+    21,
+    29,
+    24,
+    8,
+    16,
+    8,
+    13,
+    21,
+    16,
+    8,
+    19,
+    11,
+    13,
+    13,
+    8,
+    16,
+    11,
+    19,
+    8,
+    8,
+    19,
+    3,
+    8,
+    0,
+    5,
+    13,
+    16,
+    0,
+    8,
+    0,
+    5,
+    13,
+    8,
+    0,
+    11,
+    3,
+    5,
+    5,
+    0,
+    8,
+    3,
+    11,
+    0,
+    0,
+    16,
+    0,
+    8,
+    0,
+    5,
+    13,
+    24,
+    8,
+    16,
+    8,
+    13,
+    21,
+    8,
+    0,
+    8,
+    0,
+    5,
+    5,
+    0,
+    8,
+    0,
+    8,
+    0,
+    0,
+    8,
+    0,
+    11,
+    3,
+    5,
+    5,
+    16,
+    8,
+    19,
+    11,
+    13,
+    13,
+    8,
+    0,
+    8,
+    0,
+    5,
+    5,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    8,
+    3,
+    11,
+    0,
+    0,
+    8,
+    16,
+    11,
+    19,
+    8,
+    8,
+    0,
+    8,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3
+  ],
+  "raw_vowel_hits": 10,
+  "summary": {
+    "compound": {
+      "abstained": 0,
+      "independent_passes": [
+        40,
+        35,
+        40
+      ],
+      "key_match": 40,
+      "max_abs_cents": 4.894094999999993,
+      "median_abs_cents": 1.2249675000000195,
+      "released": 35,
+      "requests": 40,
+      "unedited": 0
+    },
+    "identity_vowel": {
+      "abstained": 0,
+      "independent_passes": [
+        15,
+        14,
+        15
+      ],
+      "key_match": 15,
+      "max_abs_cents": 3.333116000000018,
+      "median_abs_cents": 0.5933979999999792,
+      "released": 14,
+      "requests": 15,
+      "unedited": 4
+    },
+    "pitch": {
+      "abstained": 0,
+      "independent_passes": [
+        10,
+        10,
+        10
+      ],
+      "key_match": 10,
+      "max_abs_cents": 2.0533360000000016,
+      "median_abs_cents": 0.6789854999999818,
+      "released": 10,
+      "requests": 10,
+      "unedited": 0
+    },
+    "vowel": {
+      "abstained": 0,
+      "independent_passes": [
+        20,
+        18,
+        20
+      ],
+      "key_match": 20,
+      "max_abs_cents": 2.202644,
+      "median_abs_cents": 0.4016255,
+      "released": 18,
+      "requests": 20,
+      "unedited": 1
+    }
+  },
+  "translation": {
+    "a": "k3",
+    "down": "k5",
+    "e": "k0",
+    "i": "k1",
+    "o": "k4",
+    "u": "k6",
+    "up": "k2"
+  },
+  "trials": {
+    "compound": [
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "e",
+          53871
+        ],
+        "group": "_-a-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          -300.678759,
+          "e",
+          53871
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k0"
+        ],
+        "request": [
+          "down",
+          "e"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "i",
+          53871
+        ],
+        "group": "_-a-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          -302.89135,
+          "i",
+          53871
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k1"
+        ],
+        "request": [
+          "down",
+          "i"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          -300,
+          "o",
+          53871
+        ],
+        "group": "_-a-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          -301.61264,
+          "o",
+          53871
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k4"
+        ],
+        "request": [
+          "down",
+          "o"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "u",
+          53871
+        ],
+        "group": "_-a-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          -302.465327,
+          "u",
+          53871
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k6"
+        ],
+        "request": [
+          "down",
+          "u"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "e",
+          53871
+        ],
+        "group": "_-a-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          397.887484,
+          "e",
+          53871
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k0"
+        ],
+        "request": [
+          "up",
+          "e"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "i",
+          53871
+        ],
+        "group": "_-a-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          395.905313,
+          "i",
+          53871
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k1"
+        ],
+        "request": [
+          "up",
+          "i"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          400,
+          "o",
+          53871
+        ],
+        "group": "_-a-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          398.035229,
+          "o",
+          53871
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k4"
+        ],
+        "request": [
+          "up",
+          "o"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "u",
+          53871
+        ],
+        "group": "_-a-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          396.687913,
+          "u",
+          53871
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k6"
+        ],
+        "request": [
+          "up",
+          "u"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          -300,
+          "a",
+          51750
+        ],
+        "group": "_-e-c3.wav",
+        "key_match": true,
+        "observed": [
+          -299.474013,
+          "a",
+          51750
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k3"
+        ],
+        "request": [
+          "down",
+          "a"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          -300,
+          "i",
+          51750
+        ],
+        "group": "_-e-c3.wav",
+        "key_match": true,
+        "observed": [
+          -300.03434,
+          "u",
+          51750
+        ],
+        "passed": [
+          true,
+          false,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k1"
+        ],
+        "request": [
+          "down",
+          "i"
+        ],
+        "separate_release": true,
+        "status": "reject",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          -300,
+          "o",
+          51750
+        ],
+        "group": "_-e-c3.wav",
+        "key_match": true,
+        "observed": [
+          -299.483985,
+          "o",
+          51750
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k4"
+        ],
+        "request": [
+          "down",
+          "o"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "u",
+          51750
+        ],
+        "group": "_-e-c3.wav",
+        "key_match": true,
+        "observed": [
+          -299.84366,
+          "u",
+          51750
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k6"
+        ],
+        "request": [
+          "down",
+          "u"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          400,
+          "a",
+          51750
+        ],
+        "group": "_-e-c3.wav",
+        "key_match": true,
+        "observed": [
+          400.446658,
+          "a",
+          51750
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k3"
+        ],
+        "request": [
+          "up",
+          "a"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          400,
+          "i",
+          51750
+        ],
+        "group": "_-e-c3.wav",
+        "key_match": true,
+        "observed": [
+          399.204117,
+          "u",
+          51750
+        ],
+        "passed": [
+          true,
+          false,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k1"
+        ],
+        "request": [
+          "up",
+          "i"
+        ],
+        "separate_release": true,
+        "status": "reject",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          400,
+          "o",
+          51750
+        ],
+        "group": "_-e-c3.wav",
+        "key_match": true,
+        "observed": [
+          399.815367,
+          "o",
+          51750
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k4"
+        ],
+        "request": [
+          "up",
+          "o"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "u",
+          51750
+        ],
+        "group": "_-e-c3.wav",
+        "key_match": true,
+        "observed": [
+          399.484822,
+          "u",
+          51750
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k6"
+        ],
+        "request": [
+          "up",
+          "u"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          -300,
+          "a",
+          46914
+        ],
+        "group": "_-i-c3.wav",
+        "key_match": true,
+        "observed": [
+          -295.435146,
+          "a",
+          46914
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k3"
+        ],
+        "request": [
+          "down",
+          "a"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "e",
+          46914
+        ],
+        "group": "_-i-c3.wav",
+        "key_match": true,
+        "observed": [
+          -296.406562,
+          "e",
+          46914
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k0"
+        ],
+        "request": [
+          "down",
+          "e"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          -300,
+          "o",
+          46914
+        ],
+        "group": "_-i-c3.wav",
+        "key_match": true,
+        "observed": [
+          -295.105905,
+          "o",
+          46914
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k4"
+        ],
+        "request": [
+          "down",
+          "o"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "u",
+          46914
+        ],
+        "group": "_-i-c3.wav",
+        "key_match": true,
+        "observed": [
+          -298.574865,
+          "u",
+          46914
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k6"
+        ],
+        "request": [
+          "down",
+          "u"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          400,
+          "a",
+          46914
+        ],
+        "group": "_-i-c3.wav",
+        "key_match": true,
+        "observed": [
+          404.161544,
+          "a",
+          46914
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k3"
+        ],
+        "request": [
+          "up",
+          "a"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "e",
+          46914
+        ],
+        "group": "_-i-c3.wav",
+        "key_match": true,
+        "observed": [
+          401.007685,
+          "e",
+          46914
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k0"
+        ],
+        "request": [
+          "up",
+          "e"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          400,
+          "o",
+          46914
+        ],
+        "group": "_-i-c3.wav",
+        "key_match": true,
+        "observed": [
+          402.141416,
+          "o",
+          46914
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k4"
+        ],
+        "request": [
+          "up",
+          "o"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "u",
+          46914
+        ],
+        "group": "_-i-c3.wav",
+        "key_match": true,
+        "observed": [
+          398.96448,
+          "u",
+          46914
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k6"
+        ],
+        "request": [
+          "up",
+          "u"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          -300,
+          "a",
+          61491
+        ],
+        "group": "_-o-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          -299.186679,
+          "a",
+          61491
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k3"
+        ],
+        "request": [
+          "down",
+          "a"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "e",
+          61491
+        ],
+        "group": "_-o-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          -299.413818,
+          "e",
+          61491
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k0"
+        ],
+        "request": [
+          "down",
+          "e"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "i",
+          61491
+        ],
+        "group": "_-o-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          -300.729807,
+          "i",
+          61491
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k1"
+        ],
+        "request": [
+          "down",
+          "i"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "u",
+          61491
+        ],
+        "group": "_-o-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          -300.219207,
+          "u",
+          61491
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k6"
+        ],
+        "request": [
+          "down",
+          "u"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          400,
+          "a",
+          61491
+        ],
+        "group": "_-o-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          400.329881,
+          "a",
+          61491
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k3"
+        ],
+        "request": [
+          "up",
+          "a"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "e",
+          61491
+        ],
+        "group": "_-o-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          399.54124,
+          "e",
+          61491
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k0"
+        ],
+        "request": [
+          "up",
+          "e"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          400,
+          "i",
+          61491
+        ],
+        "group": "_-o-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          398.585585,
+          "u",
+          61491
+        ],
+        "passed": [
+          true,
+          false,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k1"
+        ],
+        "request": [
+          "up",
+          "i"
+        ],
+        "separate_release": true,
+        "status": "reject",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "u",
+          61491
+        ],
+        "group": "_-o-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          399.110285,
+          "u",
+          61491
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k6"
+        ],
+        "request": [
+          "up",
+          "u"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          -300,
+          "a",
+          51949
+        ],
+        "group": "_-ou-c3.wav",
+        "key_match": true,
+        "observed": [
+          -301.66748,
+          "a",
+          51949
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k3"
+        ],
+        "request": [
+          "down",
+          "a"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "e",
+          51949
+        ],
+        "group": "_-ou-c3.wav",
+        "key_match": true,
+        "observed": [
+          -298.382691,
+          "e",
+          51949
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k0"
+        ],
+        "request": [
+          "down",
+          "e"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          -300,
+          "i",
+          51949
+        ],
+        "group": "_-ou-c3.wav",
+        "key_match": true,
+        "observed": [
+          -299.615335,
+          "u",
+          51949
+        ],
+        "passed": [
+          true,
+          false,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k1"
+        ],
+        "request": [
+          "down",
+          "i"
+        ],
+        "separate_release": true,
+        "status": "reject",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          -300,
+          "o",
+          51949
+        ],
+        "group": "_-ou-c3.wav",
+        "key_match": true,
+        "observed": [
+          -299.428525,
+          "o",
+          51949
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k4"
+        ],
+        "request": [
+          "down",
+          "o"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          400,
+          "a",
+          51949
+        ],
+        "group": "_-ou-c3.wav",
+        "key_match": true,
+        "observed": [
+          398.308108,
+          "a",
+          51949
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k3"
+        ],
+        "request": [
+          "up",
+          "a"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "e",
+          51949
+        ],
+        "group": "_-ou-c3.wav",
+        "key_match": true,
+        "observed": [
+          397.781396,
+          "e",
+          51949
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k0"
+        ],
+        "request": [
+          "up",
+          "e"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          400,
+          "i",
+          51949
+        ],
+        "group": "_-ou-c3.wav",
+        "key_match": true,
+        "observed": [
+          397.729502,
+          "u",
+          51949
+        ],
+        "passed": [
+          true,
+          false,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k1"
+        ],
+        "request": [
+          "up",
+          "i"
+        ],
+        "separate_release": true,
+        "status": "reject",
+        "unedited_pass": false
+      },
+      {
+        "both_release": false,
+        "expected": [
+          400,
+          "o",
+          51949
+        ],
+        "group": "_-ou-c3.wav",
+        "key_match": true,
+        "observed": [
+          397.389386,
+          "o",
+          51949
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k4"
+        ],
+        "request": [
+          "up",
+          "o"
+        ],
+        "separate_release": false,
+        "status": "release",
+        "unedited_pass": false
+      }
+    ],
+    "identity_vowel": [
+      {
+        "expected": [
+          0,
+          "a",
+          55991
+        ],
+        "group": "_-a-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -0.069471,
+          "a",
+          55991
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k3"
+        ],
+        "request": [
+          "a"
+        ],
+        "status": "release",
+        "unedited_pass": true
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "a",
+          53871
+        ],
+        "group": "_-a-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          -300.740953,
+          "a",
+          53871
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k3"
+        ],
+        "request": [
+          "down",
+          "a"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "a",
+          53871
+        ],
+        "group": "_-a-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          399.797916,
+          "a",
+          53871
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k3"
+        ],
+        "request": [
+          "up",
+          "a"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "e",
+          51088
+        ],
+        "group": "_-e-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          0.304159,
+          "e",
+          51088
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k0"
+        ],
+        "request": [
+          "e"
+        ],
+        "status": "release",
+        "unedited_pass": true
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "e",
+          51750
+        ],
+        "group": "_-e-c3.wav",
+        "key_match": true,
+        "observed": [
+          -299.875811,
+          "e",
+          51750
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k0"
+        ],
+        "request": [
+          "down",
+          "e"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "e",
+          51750
+        ],
+        "group": "_-e-c3.wav",
+        "key_match": true,
+        "observed": [
+          399.377386,
+          "e",
+          51750
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k0"
+        ],
+        "request": [
+          "up",
+          "e"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "i",
+          47179
+        ],
+        "group": "_-i-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          0.090832,
+          "u",
+          47179
+        ],
+        "passed": [
+          true,
+          false,
+          true
+        ],
+        "proposed": [
+          "k1"
+        ],
+        "request": [
+          "i"
+        ],
+        "status": "reject",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "i",
+          46914
+        ],
+        "group": "_-i-c3.wav",
+        "key_match": true,
+        "observed": [
+          -302.252347,
+          "i",
+          46914
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k1"
+        ],
+        "request": [
+          "down",
+          "i"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "i",
+          46914
+        ],
+        "group": "_-i-c3.wav",
+        "key_match": true,
+        "observed": [
+          396.666884,
+          "i",
+          46914
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k1"
+        ],
+        "request": [
+          "up",
+          "i"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "o",
+          54865
+        ],
+        "group": "_-o-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          0.126654,
+          "o",
+          54865
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k4"
+        ],
+        "request": [
+          "o"
+        ],
+        "status": "release",
+        "unedited_pass": true
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "o",
+          61491
+        ],
+        "group": "_-o-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          -299.406602,
+          "o",
+          61491
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k4"
+        ],
+        "request": [
+          "down",
+          "o"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "o",
+          61491
+        ],
+        "group": "_-o-c3-5.wav",
+        "key_match": true,
+        "observed": [
+          400.114927,
+          "o",
+          61491
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k4"
+        ],
+        "request": [
+          "up",
+          "o"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "u",
+          51485
+        ],
+        "group": "_-ou-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -0.714447,
+          "u",
+          51485
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k6"
+        ],
+        "request": [
+          "u"
+        ],
+        "status": "release",
+        "unedited_pass": true
+      },
+      {
+        "both_release": true,
+        "expected": [
+          -300,
+          "u",
+          51949
+        ],
+        "group": "_-ou-c3.wav",
+        "key_match": true,
+        "observed": [
+          -300.900534,
+          "u",
+          51949
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5",
+          "k6"
+        ],
+        "request": [
+          "down",
+          "u"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "both_release": true,
+        "expected": [
+          400,
+          "u",
+          51949
+        ],
+        "group": "_-ou-c3.wav",
+        "key_match": true,
+        "observed": [
+          397.858393,
+          "u",
+          51949
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2",
+          "k6"
+        ],
+        "request": [
+          "up",
+          "u"
+        ],
+        "separate_release": true,
+        "status": "release",
+        "unedited_pass": false
+      }
+    ],
+    "pitch": [
+      {
+        "expected": [
+          -300,
+          "a",
+          55991
+        ],
+        "group": "_-a-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -300.228437,
+          "a",
+          55991
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5"
+        ],
+        "request": [
+          "down"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          400,
+          "a",
+          55991
+        ],
+        "group": "_-a-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          399.890906,
+          "a",
+          55991
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2"
+        ],
+        "request": [
+          "up"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          -300,
+          "e",
+          51088
+        ],
+        "group": "_-e-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -300.547989,
+          "e",
+          51088
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5"
+        ],
+        "request": [
+          "down"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          400,
+          "e",
+          51088
+        ],
+        "group": "_-e-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          397.946664,
+          "e",
+          51088
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2"
+        ],
+        "request": [
+          "up"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          -300,
+          "i",
+          47179
+        ],
+        "group": "_-i-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -300.775532,
+          "i",
+          47179
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5"
+        ],
+        "request": [
+          "down"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          400,
+          "i",
+          47179
+        ],
+        "group": "_-i-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          399.021931,
+          "i",
+          47179
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2"
+        ],
+        "request": [
+          "up"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          -300,
+          "o",
+          54865
+        ],
+        "group": "_-o-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -300.660087,
+          "o",
+          54865
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5"
+        ],
+        "request": [
+          "down"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          400,
+          "o",
+          54865
+        ],
+        "group": "_-o-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          399.725675,
+          "o",
+          54865
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2"
+        ],
+        "request": [
+          "up"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          -300,
+          "u",
+          51485
+        ],
+        "group": "_-ou-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -300.697884,
+          "u",
+          51485
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k5"
+        ],
+        "request": [
+          "down"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          400,
+          "u",
+          51485
+        ],
+        "group": "_-ou-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          398.937968,
+          "u",
+          51485
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k2"
+        ],
+        "request": [
+          "up"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      }
+    ],
+    "vowel": [
+      {
+        "expected": [
+          0,
+          "e",
+          55991
+        ],
+        "group": "_-a-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -0.049318,
+          "e",
+          55991
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k0"
+        ],
+        "request": [
+          "e"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "i",
+          55991
+        ],
+        "group": "_-a-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -0.256361,
+          "i",
+          55991
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k1"
+        ],
+        "request": [
+          "i"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "o",
+          55991
+        ],
+        "group": "_-a-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -0.186599,
+          "o",
+          55991
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k4"
+        ],
+        "request": [
+          "o"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "u",
+          55991
+        ],
+        "group": "_-a-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -0.288142,
+          "u",
+          55991
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k6"
+        ],
+        "request": [
+          "u"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "a",
+          51088
+        ],
+        "group": "_-e-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          1.157819,
+          "a",
+          51088
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k3"
+        ],
+        "request": [
+          "a"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "i",
+          51088
+        ],
+        "group": "_-e-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -1.645144,
+          "i",
+          51088
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k1"
+        ],
+        "request": [
+          "i"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "o",
+          51088
+        ],
+        "group": "_-e-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          0.477632,
+          "o",
+          51088
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k4"
+        ],
+        "request": [
+          "o"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "u",
+          51088
+        ],
+        "group": "_-e-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -0.997051,
+          "u",
+          51088
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k6"
+        ],
+        "request": [
+          "u"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "a",
+          47179
+        ],
+        "group": "_-i-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -0.268195,
+          "a",
+          47179
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k3"
+        ],
+        "request": [
+          "a"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "e",
+          47179
+        ],
+        "group": "_-i-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -1.467015,
+          "e",
+          47179
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k0"
+        ],
+        "request": [
+          "e"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "o",
+          47179
+        ],
+        "group": "_-i-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -2.202644,
+          "o",
+          47179
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k4"
+        ],
+        "request": [
+          "o"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "u",
+          47179
+        ],
+        "group": "_-i-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -0.242212,
+          "u",
+          47179
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k6"
+        ],
+        "request": [
+          "u"
+        ],
+        "status": "release",
+        "unedited_pass": true
+      },
+      {
+        "expected": [
+          0,
+          "a",
+          54865
+        ],
+        "group": "_-o-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          0.402554,
+          "a",
+          54865
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k3"
+        ],
+        "request": [
+          "a"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "e",
+          54865
+        ],
+        "group": "_-o-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          1.542074,
+          "e",
+          54865
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k0"
+        ],
+        "request": [
+          "e"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "i",
+          54865
+        ],
+        "group": "_-o-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -0.146116,
+          "u",
+          54865
+        ],
+        "passed": [
+          true,
+          false,
+          true
+        ],
+        "proposed": [
+          "k1"
+        ],
+        "request": [
+          "i"
+        ],
+        "status": "reject",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "u",
+          54865
+        ],
+        "group": "_-o-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -0.053543,
+          "u",
+          54865
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k6"
+        ],
+        "request": [
+          "u"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "a",
+          51485
+        ],
+        "group": "_-ou-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          0.420111,
+          "a",
+          51485
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k3"
+        ],
+        "request": [
+          "a"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "e",
+          51485
+        ],
+        "group": "_-ou-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          0.400697,
+          "e",
+          51485
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k0"
+        ],
+        "request": [
+          "e"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "i",
+          51485
+        ],
+        "group": "_-ou-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          -1.03922,
+          "u",
+          51485
+        ],
+        "passed": [
+          true,
+          false,
+          true
+        ],
+        "proposed": [
+          "k1"
+        ],
+        "request": [
+          "i"
+        ],
+        "status": "reject",
+        "unedited_pass": false
+      },
+      {
+        "expected": [
+          0,
+          "o",
+          51485
+        ],
+        "group": "_-ou-c3-4.wav",
+        "key_match": true,
+        "observed": [
+          0.138448,
+          "o",
+          51485
+        ],
+        "passed": [
+          true,
+          true,
+          true
+        ],
+        "proposed": [
+          "k4"
+        ],
+        "request": [
+          "o"
+        ],
+        "status": "release",
+        "unedited_pass": false
+      }
+    ]
+  },
+  "within_one_error": {
+    "maps": 1,
+    "translation": {
+      "a": "k3",
+      "down": "k5",
+      "e": "k0",
+      "i": "k1",
+      "o": "k4",
+      "u": "k6",
+      "up": "k2"
+    }
+  }
+}
