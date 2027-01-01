@@ -184,3 +184,14 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** The source producer and consumer used different keys. The local adapter assumed a unary special method on formal polynomials and expected the SAN mixer to preserve array shape.
 - **Temporary workaround** The independent audit regenerated evidence and used one-dimensional probability vectors. It remains an optional cross-check.
 - **Required regression test** Check the two record schemas and conflicting inputs, negation on scalars, arrays and generators, shape and value preservation, then verify all manifests using the standalone command.
+
+## UR-ONE-02 · Replaying a confidence boundary
+
+- **ID** UR-ONE-02, **date** 2027-01-01, **branch/base** urHASA-training-loop at 5f6639d.
+- **Severity** Small discrepancy in a secondary metric. **Status** Adapter uses the original accumulator and order.
+- **Location** benchmarks/urhasa/compose_one/infer.py, compose and posteriors.
+- **Minimal reproducer** Seed 84312, repeated ports, seventh input (12,16,−1), output −64, assignments 57 and 267. Use the plain frequency prior.
+- **Observed symptom and impact** One question in the wide condition gave a maximum probability of 0.9 in the draft and 0.8999999999999999 in the numerical reference. The reversed-frequency confident-error rate differed by 0.004838 on that question. The top choice and unique-identification result were unchanged.
+- **Root cause** Coefficient order and row-wise summation differed from grid order and grouped accumulation. The values straddled the ≥0.9 threshold.
+- **Temporary workaround** None. Retain the original threshold and reproduce its floating-point convention. This is a replay convention, not an exact mathematical comparison with 9/10.
+- **Required regression test** Replay both assignments from their archived input, then compare the full score vector on every replicate.

@@ -77,7 +77,12 @@ def compose(memory, *, repeat=False, stored_only=False):
                 for side,args in enumerate(((t,z),(z,t))):
                     offer(call(op,args),prior[i]*prior[j]/(54 if repeat else 12),
                           [i,j,side,x,y,z])
-    keys = sorted(expr)
+    # Use the numerical catalogue's lexicographic order for summation only.
+    # Semantic equality is still computed from exact formal coefficients.
+    grid = np.indices((4,)*3).reshape(3,-1).T
+    keys = list(expr)
+    values = np.asarray(keys) @ features(grid).T
+    keys = [keys[i] for i in np.lexsort(values[:,::-1].T)]
     return Search([expr[k] for k in keys],np.array(keys),np.array([freq[k] for k in keys]),
                   [ways[k] for k in keys],trials)
 
@@ -96,8 +101,12 @@ def posteriors(predicted,mass,answer):
     """Rows are mutually isolated one-shot tasks. Empty rows mean abstention."""
     matches = (answer[:,None]==predicted[None,:])
     n = np.maximum(matches.sum(1,keepdims=True),1)
-    prior = matches * mass[None,:]
-    return matches/n,prior/np.maximum(prior.sum(1,keepdims=True),1.e-99)
+    # Match the reference accumulator at exact reporting boundaries such
+    # as confidence >= 0.9. Do not change the threshold or round scores.
+    groups = np.unique(predicted,return_inverse=True)[1]
+    totals = np.bincount(groups,weights=mass)
+    conditional = mass/totals[groups]
+    return matches/n,matches*conditional[None,:]
 
 
 def fit_red(blocks):
