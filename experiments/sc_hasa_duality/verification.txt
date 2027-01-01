@@ -1,0 +1,48 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Python 3.12.16 NumPy 2.3.5
+'SAN.CompositionDuality.deterministic_iff_unique' does not depend on any axioms
+'SAN.CompositionDuality.dual_iff_fibres' does not depend on any axioms
+'SAN.CompositionDuality.strict_iff_injective' does not depend on any axioms
+'SAN.CompositionDuality.recoverable_iff_factors' does not depend on any axioms
+'SAN.CompositionDuality.exists_dual_iff' depends on axioms: [Classical.choice]
+'SAN.CompositionDuality.tag_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAN.CompositionDuality.normal_form' does not depend on any axioms
+'SAN.CompositionDuality.same_normal_form_iff' does not depend on any axioms
+'SAN.CompositionDuality.context_iff_executable' does not depend on any axioms
+'SAN.CompositionDuality.safe_nesting' does not depend on any axioms
+'SAN.CompositionDuality.swapped_code' does not depend on any axioms
+'SAN.CompositionDuality.hidden_bit' does not depend on any axioms
+'SAN.CompositionDuality.drift_le' depends on axioms: [propext]
+'SAN.CompositionDuality.drift_sharp' depends on axioms: [propext, Quot.sound]
+'SAN.CompositionDuality.separate_fits' depends on axioms: [propext]
+'SAN.CompositionDuality.common_iff_no_clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAN.CompositionDuality.tagged_always_fits' depends on axioms: [propext]
+'SAN.CompositionDuality.split_required_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAN.CompositionDuality.collision_blocks_both' does not depend on any axioms
+'SAN.CompositionDuality.toy_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAN.CompositionDuality.primitive_test_iff' depends on axioms: [propext]
+'SAN.CompositionDuality.quotient_iff' does not depend on any axioms
+'SAN.CompositionDuality.transport_iff' does not depend on any axioms
+'SAN.CompositionDuality.reverse_preserves' does not depend on any axioms
+'SAN.CompositionDuality.reflect_law' depends on axioms: [propext]
+'SAN.CompositionDuality.law_iff' depends on axioms: [propext]
+'SAN.CompositionDuality.common_model' depends on axioms: [propext]
+'SAN.CompositionDuality.separating_law' depends on axioms: [propext]
+'SAN.CompositionDuality.no_joint_model' does not depend on any axioms
+'SAN.CompositionDuality.or_and' does not depend on any axioms
+'SAN.CompositionDuality.or_idempotent' does not depend on any axioms
+'SAN.CompositionDuality.xor_not_idempotent' does not depend on any axioms
+'SAN.CompositionDuality.or_xor_separated' depends on axioms: [propext]
+'SAN.CompositionDuality.or_xor_two_models' does not depend on any axioms
+'SAN.CompositionDuality.trace_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAN.CompositionDuality.rank_correct' depends on axioms: [propext]
+'SAN.CompositionDuality.trace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAN.CompositionDuality.six_needs_three' depends on axioms: [propext, Quot.sound]
+Verified 38 public theorems. No unexpected axioms.
+Both runs match the reference byte for byte.
+ff9689c17d85d7c72492cfefe9a917a6367ea4ceae7fc6a8a4546e1991feaf40  adversarial_self_abstractor/proofs/CompositionDuality.lean
+f48b6d4236a7320b53e152113b37f991a8573a1e368ab9698d54322464b75ff5  adversarial_self_abstractor/proofs/CompositionLaws.lean
+8723b191eb4ef2dd1ca87ad1fb3f6640099d464f48b01397e305ebbd92f82398  adversarial_self_abstractor/proofs/CompositionTrace.lean
+998ae671c35f88877ba479b13128d6bcec81e53945a28ed399cdeec7eb564c63  experiments/sc_hasa_duality/loops.py
+0df8311d3dcae86149939ee3ce5dc7e3b0e2919f387f26047e5c5f2a0f394148  experiments/sc_hasa_duality/replay.sh
+7dcf6d36dae728db2bd61f9b269cebd007724a865050c62a2efb554d2cca0c8a  experiments/sc_hasa_duality/results.json
