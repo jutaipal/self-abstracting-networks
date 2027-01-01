@@ -136,6 +136,7 @@ from .polynomial_graph import compile_polynomial, decode_written, interpolate_gr
 from .polynomial_hierarchy import analyse_subgraphs, decode_hierarchy, extract_subgraph
 from .polynomial_codec import expand_polynomial
 from .polynomial_worker import PolynomialGraphWorker
+from .neuron_alignment import HiddenOrder, align_neurons, encode_ordered, decode_ordered
 from .primitive_transfer import (
     FrozenExpressions, TransferSession, TreeNetwork, Vocabulary, fixed_grid,
     learn_vocabulary, read_tree, select_tree, transfer_sweep,
@@ -338,6 +339,10 @@ __all__ = [
     "guarded_classes",
     "make_class_guard",
     "FrozenExpressions",
+    "HiddenOrder",
+    "align_neurons",
+    "encode_ordered",
+    "decode_ordered",
     "TransferSession",
     "TreeNetwork",
     "Vocabulary",
