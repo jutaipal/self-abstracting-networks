@@ -89,6 +89,21 @@ class RevisionTests(unittest.TestCase):
         self.assertFalse(q.guaranteed_split)
         self.assertEqual(q.radius,3.)
 
+    def test_history_challenge(self):
+        s = RevisionSession(self.d,self.box,mode="old",seed=4)
+        with self.assertRaises(ValueError):
+            s.propose_counterexample(.01)
+        s.record([1,.5],.5,.01)
+        q = s.propose(.01)
+        x,b = q.settings
+        s.record(q.settings,x*x*b,.01)
+        old = np.array([row[0] for row in s.history])
+        np.testing.assert_array_equal(s._challenge(old,True),np.zeros(len(old)))
+        u = s.propose_counterexample(.01)
+        self.assertGreater(u.score,0.)
+        self.assertEqual(s.record(u.settings,100.,u.radius),"incompatible")
+        self.assertIsNone(s.solution)
+
     def test_repeat(self):
         a,b = [RevisionSession(self.d,self.box,seed=42) for _ in range(2)]
         self.assertEqual(a.propose(.025),b.propose(.025))

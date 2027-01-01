@@ -233,13 +233,20 @@ class RevisionSession:
                 + np.mean(delta/(delta+max(radius,1e-14)),axis=1)
                 + minimum/(1+minimum))
 
-    def _challenge(self,z):
+    def _challenge(self,z,anchored=False):
         # Challenge even a previously unique solution. Prefer points sensitive
         # to a local gate perturbation that leaves the endpoints unchanged.
         h, = self.pool
         r = self.discovery.rivals[h.rival]
         t = h.gate(r.control(z[:,1:]))
         dx = .25*t*(1-t)
+        if anchored:
+            # Generate two shadow programs that exactly reproduce the survivor
+            # on every prior query and both endpoints. Each factor has modulus
+            # <= 1 on [0,1]. These are probes, not additions to the fitted pool.
+            past = np.array([point for point,_,_ in self.history])
+            for a in h.gate(r.control(past[:,1:])):
+                dx *= (t-a)/max(a,1-a)
         return abs(self._evaluate(r,z[:,0],t+dx)-self._evaluate(r,z[:,0],t-dx))
 
     def propose(self, radius, *, feasible=None):
@@ -262,10 +269,19 @@ class RevisionSession:
             raise ValueError("precision selection requires scored settings")
         return self._propose(levels[-1], feasible, levels)
 
-    def _propose(self, radius, feasible, levels):
+    def propose_counterexample(self, radius, *, feasible=None):
+        """Try to break an already confirmed law with history-dependent alternatives."""
+        if self.status!="confirmed":
+            raise ValueError("need a confirmed program")
+        e = float(radius)
+        if not math.isfinite(e) or e<0 or self.random_design:
+            raise ValueError("a valid radius and scored design are required")
+        return self._propose(e,feasible,[e],anchored=True)
+
+    def _propose(self, radius, feasible, levels, anchored=False):
         if self.pending is not None:
             raise ValueError("record the pending result first")
-        if self.status not in ("ambiguous","provisional"):
+        if not anchored and self.status not in ("ambiguous","provisional"):
             return None
         points = self.rng.uniform(*self.box.T,size=(self.budget,len(self.box)))
         if feasible is not None:
@@ -284,7 +300,7 @@ class RevisionSession:
             points = points[:1]
             scores = np.zeros(1)
         elif kind=="challenge":
-            scores = self._challenge(points)
+            scores = self._challenge(points,anchored)
             self.evaluations += 2*len(points)
         else:
             pred = self.predictions(points)
