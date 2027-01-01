@@ -79,3 +79,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Nested fields and the self · 1 January 2027
 
 [Finite optimal counts, physical bit budgets and longitudinal tests](benchmarks/theory_of_almost_everything/across_physics/nested_fields/README.md) on `rsgl-replicated-graph-injection` examine sharing across levels. In the clinical example, one common update with individual state ties two separate rules under one code. Its order invariance is a negative control for claims about recovery. In sequence prediction the analogous test is to ask whether context needs its own rule or whether tracking state within a shared rule predicts equally well on new groups. That transfer remains untested.
+
+## Precision and contradictory predictions · 1 January 2027
+
+[Quantum clock test](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/README.md) and [phase intervention](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/CONFLICT.md) on `rsgl-replicated-graph-injection` check whether composition generalises across physical settings. Two representations that agree at every training endpoint predicted opposite outcomes under partial cancellation. Preserving the phase resolved this synthetic case. A source flag can mimic an intervention during training. Require an independently settable condition or a discriminating observation before treating a disagreement as explained.

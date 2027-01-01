@@ -1,5 +1,7 @@
 # The Theory of Almost Everything across physics
 
+**Can the separate rules predict a combined signal?** [Precision test](precision_bridge/README.md) checks a quantum clock in a prescribed metric alongside nine observational summaries. [Contradictory predictions](precision_bridge/CONFLICT.md) shows how a partial intervention separates two perfect endpoint fits.
+
 **How many bits could a unification save?** [Nested fields and the self](nested_fields/README.md) encodes the two actions and free inputs at published tolerances, proves the finite module-count criterion in Lean and tests a shared rule with personal memory against separate rules in two clinics.
 
 **Does two emerge without a size cap?** [Total description length and continuous parameters](total_mdl/README.md) compares one, two and freely chosen numbers of programs on the existing measurements. The 29-table spectroscopy and gravity optimum shifts from six programs to three under a change in spectral notation. Two come within one byte. The five separate laboratory measurements favour the fixed physical predictions under the Gaussian measurement model.
