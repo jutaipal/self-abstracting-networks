@@ -28,6 +28,9 @@ python observations.py
 python programs.py
 python joint.py
 python audit.py | tee out/verification.txt
+python conflict.py
+python intervene.py
+python verify_conflict.py | tee out/conflict_verification.txt
 sha256sum --check "$src/OUTPUTS.sha256"
 diff -qr "$src/out" out
 echo "All outputs reproduced."
