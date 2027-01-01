@@ -221,3 +221,14 @@ The patch preserves input order when a DAG is already lowered and favours regene
 ### CONN-R03 and CONN-R04 · Approved reruns on 1 January 2027
 
 Integrated SI velocities and independently checked sums and agreement with positions in all eight groups. Repeated all original analyses. The new stress test loads the original frozen models and checks full, own-history and linear predictions in two layouts to absolute tolerance 1e-10 before 1,999 reassignments. No refitting in this test. See matched/results/translation_checks.json and stress.json. The raw position scale and tie-breaking in fresh fits remain open.
+
+### CONN-R05 · New finite query adapter, task count
+
+- ID CONN-R05. 1 January 2027 on urHASA-connectome-mdl, after 72597af4.
+- P2, new benchmark only. Status reported for approval.
+- Location matched/trace/design.py Finite, invoked by policy. Original SAN code unaffected.
+- Minimal reproducer. Call NoisyLanguage(...).plan with the new adapter on the left descending signatures.
+- Impact. AttributeError on menus stopped the adaptive experiment before it emitted any result.
+- Root cause. NoisyLanguage.task_count reads len(model.menus). Supplying a model.task_count attribute does not implement this convention.
+- Temporary workaround. Keep the measured neural and flight analyses independent. No adaptive claim from the interrupted run.
+- Regression test. Check adaptive policy cost against independent enumeration and test every path with held-out labels.
