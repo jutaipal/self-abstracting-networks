@@ -195,8 +195,11 @@ the time under the independent model. If both copies always share their
 error, the archive shows perfect agreement and the predicted bound is
 zero. It fails with probability 1 − 0.9¹⁰ = 65.13%. An exactly clean
 archive followed by a change to 10% noise gives the same failure rate.
-The separate optional minimum-disagreement baseline is pending under
-[UR-N02](../../../BUGS.md#ur-n02--minimum-disagreement-comparison).
+The corrected [minimum-disagreement baseline](../../../BUGS.md#ur-n02--minimum-disagreement-comparison)
+exceeded the 10% risk target in 52/90 settings. Its failure probability
+in the same ten-reading example was 62.80%. With no historical blocks both
+rules use the full horizon. A separate survival calculation verifies all
+90 baseline values exactly.
 
 ## Reproduction and remaining limits
 

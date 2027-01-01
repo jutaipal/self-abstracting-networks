@@ -270,3 +270,11 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** Vectorised conjunction evaluates all operands.
 - **Temporary workaround and resolution** Require the entire window from −18 through +15 frames before indexing. No padding or extrapolation of a missing transition. Doro-nu has no qualifying change and is an explicit abstention, included in the held denominator.
 - **Required regression test** test_incomplete_never_indexed exercises both edges and the last admissible frame. All 80 takes were retested.
+
+### UR-N02 resolution · 2027-01-01
+
+Approved and fixed on urHASA after 8b42afa. The minimum-order-statistic
+call in benchmarks/urhasa/calibration/exact.py now passes p. All 90
+values matched the independent minimum-survival calculation exactly.
+All previous columns were unchanged. The original 71 tests and 3,420
+policy replays passed. The comparator exceeded 10% risk on 52/90 rows.

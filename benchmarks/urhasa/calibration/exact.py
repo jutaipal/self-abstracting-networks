@@ -34,11 +34,17 @@ def grid():
         k = ceil(F(9, 10)*(m+1))
         miss, mean = failure(h, m, k, p)
         assert miss <= F(m+1-k, m+1) <= F(1, 10)
+        # With no reference blocks, both rules return the full horizon.
+        minimum = failure(h, m, 1, p)[0] if m else F(0)
+        # Independent check via survival of the minimum of m scores.
+        d = pmf(h, 2*p*(1-p))
+        direct = sum(mass*(1-sum(d[w:])**m) for w, mass in enumerate(pmf(h, p)))
+        assert minimum == direct and minimum >= miss
         # Correlated copies and clean-to-noisy shift both give all-zero
         # calibration disagreements, without changing the target noise.
         shifted = 1-(1-p)**h if k <= m else F(0)
         yield dict(horizon=h, blocks=m, historical_readings=2*h*m, flip=str(p), rank=k,
-                   failure=float(miss), expected_bound=float(mean),
+                   failure=float(miss), expected_bound=float(mean), minimum_failure=float(minimum),
                    shared_error_failure=float(shifted), clean_to_noisy_failure=float(shifted))
 
 
