@@ -136,6 +136,8 @@ from .polynomial_graph import compile_polynomial, decode_written, interpolate_gr
 from .polynomial_hierarchy import analyse_subgraphs, decode_hierarchy, extract_subgraph
 from .polynomial_codec import expand_polynomial
 from .polynomial_worker import PolynomialGraphWorker
+from .neural_archive import DenseReLU, read_archive, write_archive
+from .neural_graph import SumNetwork, read_sums, write_sums
 from .mdl_node_codec import (
     BitAttributionCertificate,
     DualAutoseedNodeRegistry,
@@ -327,6 +329,12 @@ __all__ = [
     "TwoPartMDLReport",
     "UniversalMathGraphProjector",
     "PolynomialGraphWorker",
+    "DenseReLU",
+    "SumNetwork",
+    "read_archive",
+    "write_archive",
+    "read_sums",
+    "write_sums",
     "compile_polynomial",
     "analyse_subgraphs",
     "decode_hierarchy",
