@@ -1,0 +1,44 @@
+sources 3840 test per task 1024
+kept per seed [10, 7, 8, 5, 7, 7, 6, 5] max reconstruction error 4.440892098500626e-16
+Block RMSE
+task zero raw oval hard peeled topology squares group local spectral trace trace_group mixed baseline simple group_policy policy
+magnitude 1.1218 0.9484 0.6343 1.0513 0.9446 0.6273 0.629 0.6238 0.6343 0.6316 0.6316 0.6212 0.6212 0.6343 0.6309 0.6309 0.6309
+ring 1.0336 0.9505 0.9505 0.9505 0.6625 0.6625 0.4701 0.6684 0.9505 0.9505 0.9505 0.6684 0.6625 0.9566 0.5068 0.4482 0.4482
+linear 1.0741 0.4163 0.4163 0.8232 0.8232 0.4163 0.4163 0.4163 0.4163 0.4163 0.4163 0.4163 0.4163 0.4163 0.4163 0.4163 0.4163
+product 1.1063 0.4323 0.4343 1.0613 1.0613 0.4343 0.4343 0.4343 0.4343 0.4343 0.4343 0.4343 0.4343 0.4323 0.4323 0.4323 0.4323
+local 1.0457 1.0312 1.0274 1.0312 1.0312 1.0274 1.0267 1.0274 0.4872 1.0014 0.4908 0.4855 0.4924 1.0191 0.5572 0.5572 0.5572
+spectral 1.0863 0.6725 0.6725 0.6725 0.6725 0.6725 0.6745 0.6725 0.596 0.4922 0.4922 0.4922 0.4922 0.6725 0.4922 0.4922 0.4922
+mixed 1.0416 0.7946 0.7994 0.7913 0.6871 0.6871 0.6837 0.6866 0.7633 0.7959 0.7867 0.6621 0.6579 0.7994 0.7572 0.6553 0.6503
+noise 0.4135 0.416 0.416 0.416 0.416 0.416 0.416 0.416 0.416 0.416 0.416 0.416 0.416 0.4135 0.4135 0.4135 0.4135
+shuffled 1.0561 1.0653 1.0653 1.0653 1.0653 1.0653 1.0653 1.0653 1.0653 1.0653 1.0653 1.0653 1.0653 1.0558 1.0558 1.0558 1.0558
+Pooled block RMSE over signal tasks (same sources reused)
+zero 1.07322
+raw 0.78468
+oval 0.73819
+hard 0.9223
+peeled 0.85548
+topology 0.67339
+squares 0.64973
+group 0.67369
+local 0.63729
+spectral 0.71141
+trace 0.62863
+trace_group 0.54913
+mixed 0.54827
+baseline 0.73751
+simple 0.55305
+group_policy 0.52661
+policy 0.52572
+simple signal promotions 26 / 56 improved 26 worse 0 {'squares': 11, 'local': 6, 'spectral': 8, 'trace': 1}
+simple control promotions 0 / 16 improved 0 worse 0 {}
+group_policy signal promotions 30 / 56 improved 30 worse 0 {'squares': 8, 'local': 6, 'spectral': 8, 'trace_group': 5, 'group': 2, 'trace': 1}
+group_policy control promotions 0 / 16 improved 0 worse 0 {}
+policy signal promotions 30 / 56 improved 30 worse 0 {'squares': 8, 'local': 6, 'spectral': 8, 'trace_group': 4, 'topology': 2, 'mixed': 1, 'trace': 1}
+policy control promotions 0 / 16 improved 0 worse 0 {}
+simple vs baseline W/T/L 26 30 0 seeds with lower mean MSE 8
+group_policy vs simple W/T/L 6 49 1 seeds with lower mean MSE 5
+policy vs group_policy W/T/L 1 54 1 seeds with lower mean MSE 1
+Local event blocks, RMSE
+[('baseline', 2.4906), ('simple', 0.9558), ('group_policy', 0.9558), ('policy', 0.9558)]
+Measurements outside unit error across synthetic signal tasks
+[('baseline', 807101), ('simple', 407909), ('group_policy', 346802), ('policy', 343220)]

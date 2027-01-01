@@ -1,0 +1,413 @@
+{
+ "batch_sha256": "a734c037fbc06082599435d28a3b882f5ae4b9367041bdb18e814cffcd28ef0d",
+ "blanks_sha256": "8dc38ebe58e60939361de16b5daf489547f82106d9d7f8a6453cfedd6db227b8",
+ "dormant": [
+  2,
+  3,
+  4,
+  5,
+  8
+ ],
+ "features": [
+  "m1_ring_r",
+  "m1_ring_r2",
+  "m1_ring_cos",
+  "m1_ring_sin",
+  "m2_shard0_prox",
+  "m2_shard1_prox",
+  "m2_shard2_prox",
+  "m3_abs",
+  "m3_log1p_abs"
+ ],
+ "kept": [
+  0,
+  1,
+  6,
+  7,
+  9
+ ],
+ "models": {
+  "linear": {
+   "group": [
+    "+1.0408 * lin(x2)"
+   ],
+   "hard": [],
+   "local": [
+    "+1.0408 * lin(x2)"
+   ],
+   "mixed": [
+    "+1.0408 * lin(x2)"
+   ],
+   "oval": [
+    "+1.0408 * lin(x2)"
+   ],
+   "peeled": [],
+   "raw": [
+    "+1.0408 * lin(x2)"
+   ],
+   "spectral": [
+    "+1.0408 * lin(x2)"
+   ],
+   "squares": [
+    "+1.0408 * lin(x2)"
+   ],
+   "topology": [
+    "+1.0408 * lin(x2)"
+   ],
+   "trace": [
+    "+1.0408 * lin(x2)"
+   ],
+   "trace_group": [
+    "+1.0408 * lin(x2)"
+   ]
+  },
+  "local": {
+   "group": [
+    "+0.2729 * lin(x9)",
+    "+0.4031 * x10 * I(x9 > 0.000)"
+   ],
+   "hard": [
+    "+0.3181 * lin(x4)"
+   ],
+   "local": [
+    "+0.9700 * lin(x12)"
+   ],
+   "mixed": [
+    "+0.9700 * lin(x12)"
+   ],
+   "oval": [
+    "+0.2729 * lin(x9)",
+    "+0.4031 * x10 * I(x9 > 0.000)"
+   ],
+   "peeled": [
+    "+0.3181 * lin(x4)"
+   ],
+   "raw": [
+    "+0.3181 * lin(x9)"
+   ],
+   "spectral": [
+    "+0.2729 * lin(x9)",
+    "+0.4031 * x10 * I(x9 > 0.000)"
+   ],
+   "squares": [
+    "+0.2651 * lin(x21)",
+    "+0.4014 * x10 * I(x9 > 0.000)"
+   ],
+   "topology": [
+    "+0.2729 * lin(x9)",
+    "+0.4031 * x10 * I(x9 > 0.000)"
+   ],
+   "trace": [
+    "+0.9700 * lin(x12)"
+   ],
+   "trace_group": [
+    "+0.9700 * lin(x12)"
+   ]
+  },
+  "magnitude": {
+   "group": [
+    "+0.9759 * lin(x10)",
+    "-1.0348 * hill2(x8)"
+   ],
+   "hard": [],
+   "local": [
+    "+0.9759 * lin(x10)",
+    "-1.0348 * hill2(x8)"
+   ],
+   "mixed": [
+    "+0.9759 * lin(x10)",
+    "-1.0348 * hill2(x8)"
+   ],
+   "oval": [
+    "+0.9759 * lin(x10)",
+    "-1.0348 * hill2(x8)"
+   ],
+   "peeled": [],
+   "raw": [
+    "+1.1114 * hill2(x4)",
+    "+1.3549 * hill2(x2)",
+    "+1.1519 * hill2(x6)"
+   ],
+   "spectral": [
+    "+0.9759 * lin(x10)",
+    "-1.0348 * hill2(x8)"
+   ],
+   "squares": [
+    "+0.9966 * lin(x10)",
+    "-0.3290 * lin(x20)"
+   ],
+   "topology": [
+    "+0.9759 * lin(x10)",
+    "-1.0348 * hill2(x8)"
+   ],
+   "trace": [
+    "+0.9759 * lin(x10)",
+    "-1.0348 * hill2(x8)"
+   ],
+   "trace_group": [
+    "+0.9759 * lin(x10)",
+    "-1.0348 * hill2(x8)"
+   ]
+  },
+  "mixed": {
+   "group": [
+    "+0.6944 * lin(x9)",
+    "+0.5881 * lin(x12)"
+   ],
+   "hard": [
+    "+0.6547 * lin(x4)",
+    "+1.1888 * hill2(x1)"
+   ],
+   "local": [
+    "+0.6180 * lin(x9)",
+    "+1.0906 * hill2(x1)",
+    "+0.3613 * x13 * I(x1 > 0.000)"
+   ],
+   "mixed": [
+    "+0.6944 * lin(x9)",
+    "+0.5881 * lin(x16)"
+   ],
+   "oval": [
+    "+0.6403 * lin(x9)",
+    "+1.1214 * hill2(x1)",
+    "+0.2112 * dormant(x10)"
+   ],
+   "peeled": [
+    "+0.6944 * lin(x4)",
+    "+0.5881 * lin(x5)"
+   ],
+   "raw": [
+    "+0.6547 * lin(x9)",
+    "+1.1888 * hill2(x1)"
+   ],
+   "spectral": [
+    "+0.6547 * lin(x9)"
+   ],
+   "squares": [
+    "+0.6955 * lin(x9)",
+    "+0.7465 * lin(x13)",
+    "+0.6352 * lin(x12)"
+   ],
+   "topology": [
+    "+0.6944 * lin(x9)",
+    "+0.5881 * lin(x12)"
+   ],
+   "trace": [
+    "+0.6547 * lin(x9)"
+   ],
+   "trace_group": [
+    "+0.6944 * lin(x9)",
+    "+0.5881 * lin(x16)"
+   ]
+  },
+  "noise": {
+   "group": [],
+   "hard": [],
+   "local": [],
+   "mixed": [],
+   "oval": [],
+   "peeled": [],
+   "raw": [],
+   "spectral": [],
+   "squares": [],
+   "topology": [],
+   "trace": [],
+   "trace_group": []
+  },
+  "product": {
+   "group": [
+    "+0.0716 * lin(x11)",
+    "+0.9624 * x3 * x4"
+   ],
+   "hard": [],
+   "local": [
+    "+0.0716 * lin(x11)",
+    "+0.9624 * x3 * x4"
+   ],
+   "mixed": [
+    "+0.0716 * lin(x11)",
+    "+0.9624 * x3 * x4"
+   ],
+   "oval": [
+    "+0.0716 * lin(x11)",
+    "+0.9624 * x3 * x4"
+   ],
+   "peeled": [],
+   "raw": [
+    "+0.9368 * x3 * x4"
+   ],
+   "spectral": [
+    "+0.0716 * lin(x11)",
+    "+0.9624 * x3 * x4"
+   ],
+   "squares": [
+    "+0.0716 * lin(x11)",
+    "+0.9624 * x3 * x4"
+   ],
+   "topology": [
+    "+0.0716 * lin(x11)",
+    "+0.9624 * x3 * x4"
+   ],
+   "trace": [
+    "+0.0716 * lin(x11)",
+    "+0.9624 * x3 * x4"
+   ],
+   "trace_group": [
+    "+0.0716 * lin(x11)",
+    "+0.9624 * x3 * x4"
+   ]
+  },
+  "ring": {
+   "group": [
+    "+0.9374 * lin(x12)"
+   ],
+   "hard": [
+    "+1.7536 * hill2(x1)"
+   ],
+   "local": [
+    "+1.7536 * hill2(x1)"
+   ],
+   "mixed": [
+    "+0.9627 * lin(x16)",
+    "-0.1801 * x0 * x18"
+   ],
+   "oval": [
+    "+1.7536 * hill2(x1)"
+   ],
+   "peeled": [
+    "+0.9627 * lin(x5)",
+    "-0.1801 * x0 * x7"
+   ],
+   "raw": [
+    "+1.7536 * hill2(x1)"
+   ],
+   "spectral": [
+    "+1.7536 * hill2(x1)"
+   ],
+   "squares": [
+    "+1.1802 * lin(x13)",
+    "+1.0333 * lin(x12)"
+   ],
+   "topology": [
+    "+0.9627 * lin(x12)",
+    "-0.1801 * x0 * x14"
+   ],
+   "trace": [
+    "+1.7536 * hill2(x1)"
+   ],
+   "trace_group": [
+    "+0.9374 * lin(x16)"
+   ]
+  },
+  "shuffled": {
+   "group": [],
+   "hard": [],
+   "local": [],
+   "mixed": [],
+   "oval": [],
+   "peeled": [],
+   "raw": [],
+   "spectral": [],
+   "squares": [],
+   "topology": [],
+   "trace": [],
+   "trace_group": []
+  },
+  "spectral": {
+   "group": [
+    "+0.9004 * lin(x9)"
+   ],
+   "hard": [
+    "+0.9004 * lin(x4)"
+   ],
+   "local": [
+    "+0.9214 * lin(x9)",
+    "-1.3958 * hill2(x12)"
+   ],
+   "mixed": [
+    "+1.0149 * lin(x15)"
+   ],
+   "oval": [
+    "+0.9004 * lin(x9)"
+   ],
+   "peeled": [
+    "+0.9004 * lin(x4)"
+   ],
+   "raw": [
+    "+0.9004 * lin(x9)"
+   ],
+   "spectral": [
+    "+1.0149 * lin(x13)"
+   ],
+   "squares": [
+    "+0.9004 * lin(x9)"
+   ],
+   "topology": [
+    "+0.9004 * lin(x9)"
+   ],
+   "trace": [
+    "+1.0149 * lin(x15)"
+   ],
+   "trace_group": [
+    "+1.0149 * lin(x15)"
+   ]
+  }
+ },
+ "reconstruction": 4.440892098500626e-16,
+ "reference_sha256": "61ed35869763bf8a77bbf20651c2ff0d30c274f0db0cbf92a0823a9944b6f320",
+ "shapes": [
+  {
+   "beta_0": 1,
+   "beta_1": 1,
+   "dims": [
+    0,
+    1
+   ],
+   "manifold_id": 1,
+   "n_dims": 2,
+   "seed_dim": 1,
+   "seed_p_value": 1.4520645392738255e-49,
+   "topological_form": "toroidal_holed"
+  },
+  {
+   "beta_0": 3,
+   "beta_1": 0,
+   "dims": [
+    6,
+    7
+   ],
+   "manifold_id": 2,
+   "n_dims": 2,
+   "seed_dim": 6,
+   "seed_p_value": 2.8551945702123127e-30,
+   "topological_form": "splintered_shards"
+  },
+  {
+   "beta_0": 1,
+   "beta_1": 0,
+   "dims": [
+    9
+   ],
+   "manifold_id": 3,
+   "n_dims": 1,
+   "seed_dim": 9,
+   "seed_p_value": 0.002724524154267583,
+   "topological_form": "1d_non_gaussian"
+  }
+ ],
+ "sizes": {
+  "group": 15,
+  "hard": 5,
+  "local": 14,
+  "mixed": 25,
+  "oval": 12,
+  "peeled": 14,
+  "raw": 10,
+  "spectral": 14,
+  "squares": 22,
+  "topology": 21,
+  "trace": 16,
+  "trace_group": 19
+ },
+ "threshold": 4.288703459452491
+}
