@@ -1,0 +1,38 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'UrHASAAxiomSelection.sum_bound' depends on axioms: [propext]
+'UrHASAAxiomSelection.sum_scale' depends on axioms: [propext]
+'UrHASAAxiomSelection.joint_kraft' depends on axioms: [propext, Quot.sound]
+'UrHASAAxiomSelection.amortize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASAAxiomSelection.Prefer.refl' does not depend on any axioms
+'UrHASAAxiomSelection.Prefer.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASAAxiomSelection.Prefer.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASAAxiomSelection.subsets_spec' depends on axioms: [propext, Quot.sound]
+'UrHASAAxiomSelection.proposals_spec' depends on axioms: [propext, Quot.sound]
+'UrHASAAxiomSelection.select_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASAAxiomSelection.choose_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASAAxiomSelection.regret_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASAAxiomSelection.identified_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASAAxiomSelection.observed_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASAAxiomSelection.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASAAxiomSelection.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASAAxiomSelection.bit_price_threshold' depends on axioms: [propext]
+'UrHASAAxiomSelection.Tables.holds_spec' depends on axioms: [propext, Quot.sound]
+'UrHASAAxiomSelection.Tables.transitive' depends on axioms: [propext, Quot.sound]
+'UrHASAAxiomSelection.Tables.step_sound' depends on axioms: [propext, Quot.sound]
+'UrHASAAxiomSelection.Tables.derived_sound' depends on axioms: [propext, Quot.sound]
+'UrHASAAxiomSelection.Tables.learn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASAAxiomSelection.Tables.put_size' depends on axioms: [propext, Quot.sound]
+'UrHASAAxiomSelection.Tables.exact_bits' depends on axioms: [propext, Quot.sound]
+'UrHASAAxiomSelection.Tables.address_ok' depends on axioms: [propext, Quot.sound]
+'UrHASAAxiomSelection.Tables.rule_roundtrip' depends on axioms: [propext, Quot.sound]
+'UrHASAAxiomSelection.Tables.roundtrip' depends on axioms: [propext, Quot.sound]
+'UrHASAAxiomSelection.Tables.direct_sound' depends on axioms: [propext]
+'UrHASAAxiomSelection.Tables.direct_dominates' depends on axioms: [propext, Quot.sound]
+29
+6
+da2859d4daff524ebed988c56370209d50e396d906c8c934c608b99f4ba4c9a4  UrHASAAxiomSelection.lean
+
+diamond verified 11 budgets, 64 admissible codes, all 24 index permutations
+diamond at 444 units, priced vs free headers: 3 5
+chain verified 5 budgets, 64 admissible codes, all 24 index permutations
+Verified 16 reconstructed truth tables and every reported optimum
