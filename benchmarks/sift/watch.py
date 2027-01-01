@@ -133,19 +133,26 @@ def main():
     p.add_argument('--hours',type=float,default=8)
     p.add_argument('--per-arm',type=int,default=8)
     p.add_argument('--three-way',action='store_true')
+    p.add_argument('--openai',action='store_true',help='Two optional post-freeze text requests, $1 local cap')
     a=p.parse_args()
+    api_key=os.environ.pop('OPENAI_API_KEY','')
+    if a.openai and (not api_key or a.offline):
+        p.error('--openai needs a local key and cannot be combined with --offline')
     root=a.root.resolve()
     root.mkdir(exist_ok=True,mode=0o700,parents=True)
-    lock=(root/'lock').open('a')
-    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    with (root/'lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        return locked_run(a,root,api_key,p)
+
+
+def locked_run(a,root,api_key,p):
     code={f.name:sha(f.read_bytes()) for f in list(HERE.glob('*.py'))+[HERE/'sources.json']}
     if (root/'config.json').exists():
         cfg=load(root/'config.json')
         if cfg['code']!=code:
             raise ValueError('changed code, start a new run')
-        if (root/'REPORT.md').exists():
-            print('Already complete',root,flush=True)
-            return 0
+        if a.openai and cfg['offline']:
+            p.error('cannot enable the API on a saved offline run')
         if cfg['deadline']<time.time():
             cfg['deadline']=time.time()+3600*a.hours
     else:
@@ -158,7 +165,21 @@ def main():
             horizons=[1,6,12] if a.small else [1,2,3,4,5,6,8,10,12,16,20,24,32,40,48])
     save(root/'config.json',cfg)
     print('Data and exact residues',cfg['cache'],flush=True)
-    return supervise(root,cfg)
+    rc=0 if (root/'REPORT.md').exists() else supervise(root,cfg)
+    if rc or not a.openai:
+        return rc
+    cache=Path(cfg['cache'])
+    if (root/'STOP').exists() or time.time()+70>cfg['deadline'] or health(root,cache)[1]!='ok':
+        print('Advisory stage skipped. Check STOP, remaining time and resources.',flush=True)
+        return 2
+    # No training process exists here. Nothing from advice goes into the solver.
+    from advice import advise
+    save(root/'advice-status.json',dict(state='reviewing'))
+    advise(root,cache,api_key)
+    stages={k:load(root/'advice'/(k+'.json'))['status'] for k in ('scout','review')}
+    save(root/'advice-status.json',dict(state='finished',stages=stages))
+    print('Advisory statuses',stages,root/'morning.zip',flush=True)
+    return 0
 
 
 if __name__=='__main__':

@@ -173,3 +173,18 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** Language.evaluate expects individual indices. The simultaneous evaluator supplied a tuple of indices, one per completion. The new code now calls terms.evaluate with the simultaneous environment.
 - **Temporary workaround** None needed.
 - **Required regression test** The missing-constant test checks a projection before any observations and a closed term after learning both constants and a pairing.
+
+---
+
+## BUG-SIFT-20270101-01 • Supervisor file lifetime and incomplete advisory simulation fixture
+
+- **Date** 2027-01-01
+- **Branch / base commit** sift-science-loop at e7ad95a96e507f8368a96347ba7daefcb741df16, including the new advisory draft.
+- **Severity** Local test failures and resource warning. No external request, numerical failure or leaked key.
+- **Status** Fixed with approval. All six offline tests passed with resource warnings promoted to errors.
+- **Location** `benchmarks/sift/watch.py:143–148` and `benchmarks/sift/tests/test_field.py:44`.
+- **Minimal reproducer** Run `nohup python3 -W error::ResourceWarning benchmarks/sift/tests/test_field.py` on the draft without a source URL and with the lock left to implicit cleanup.
+- **Observed symptom and impact** Two simulation tests stopped at catalogue exclusion with KeyError for the URL, and a simulated stopped worker left a warning about an open lock file.
+- **Root cause** Test metadata lacked a required production field. The supervisor relied on automatic file disposal.
+- **Temporary workaround** None needed. The fixture now supplies an example source URL and the supervisor holds the nonblocking exclusive lock within a context manager.
+- **Required regression test** Keep the advisory replay, lost reply and stopped worker checks in test_field.py. Verify that no warning occurs and no worker inherits the API key.

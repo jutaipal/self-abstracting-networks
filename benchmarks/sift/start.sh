@@ -11,6 +11,19 @@ cd "$repo"
 export PYTHONPATH="$repo"
 export PYTHONDONTWRITEBYTECODE=1
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 BLIS_NUM_THREADS=1
+advisory=0
+for arg in "$@"; do
+  if [[ "$arg" == --openai ]]; then advisory=1; fi
+done
+credential=""
+if (( advisory )); then
+  credential="${OPENAI_API_KEY:-}"
+  if [[ -z "$credential" && -t 0 ]]; then
+    read -r -s -p "OpenAI API key (hidden, optional run only): " credential
+    printf '\n'
+  fi
+  [[ -n "$credential" ]] || { echo 'Set OPENAI_API_KEY locally or omit --openai.' >&2; exit 2; }
+fi
 unset OPENAI_API_KEY ANTHROPIC_API_KEY GOOGLE_API_KEY
 command -v taskset >/dev/null
 nohup python3 -c 'import sys
@@ -21,8 +34,12 @@ from san.hasa.certified_injector import CertifiedResidualInjector' </dev/null > 
   cat "$dir/check.log" >&2
   exit 1
 }
-nohup nice -n 10 python3 -u "$here/watch.py" --root "$dir" "$@" </dev/null >>"$dir/log" 2>&1 &
+OPENAI_API_KEY="$credential" nohup nice -n 10 python3 -u "$here/watch.py" --root "$dir" "$@" </dev/null >>"$dir/log" 2>&1 &
 monitor=$!
+unset credential
 echo "$monitor" > "$dir/watch.pid"
 printf 'Supervisor %s\nLog %s/log\nReport %s/REPORT.md\nReview packet %s/review.zip\n' "$monitor" "$dir" "$dir" "$dir"
+if (( advisory )); then
+  printf 'Advisory packet %s/morning.zip (after the local report)\n' "$dir"
+fi
 printf 'Stop with touch %q/STOP\n' "$dir"

@@ -10,7 +10,7 @@ from san.hasa.urhasa import Language, Op, UrHASA
 from learn import WIDTH, encode, fit_eq, inputs, parameter_bytes, predict, proposal, split, unique
 
 MAIN=('ordinary','loop','red')
-CONTROLS=('longer','prior','half','rotated','direct')
+CONTROLS=('longer','prior','half','rotated','direct','shrink','shuffle')
 CELLS=tuple(itertools.product((-1,1),repeat=2))
 
 
@@ -168,6 +168,14 @@ def fit_graphs(row,plan):
         x[c]-x[c-h],groups=np.arange(len(c))*4//len(c))
     record['mixer']=mixer.to_dict()
     cost['red_increment']=time.process_time()-t
+    # Matched post-hoc controls, never fed back into training or candidate selection.
+    perm=np.random.default_rng(seed+119).permutation(depth)+1
+    random_lags=[int(perm[j-1]) for j in memory]
+    scramble=fit_eq(inputs(x,i,h,random_lags),y,random_lags) if memory else prior
+    record['scramble']=scramble
+    for key,alt in [('shrink',np.zeros(len(c))),('shuffle',predict(scramble,x,c,h)-x[c-h])]:
+        record[key]=fit_kantorovich_continuous_mixer(graph(x,c,h,record,'loop'),alt,x[c]-x[c-h],
+            groups=np.arange(len(c))*4//len(c)).to_dict()
     record['cost']=cost
     return record
 
@@ -179,12 +187,25 @@ def predictions(x,idx,h,record):
     out['prior']=prior_change(x,idx,h,record)
     out['red']=(1-a)*out['loop']+a*out['prior']
     out['half']=.5*(out['loop']+out['prior'])
+    for key,alt in [('shrink',np.zeros(len(idx))),
+                    ('shuffle',predict(record['scramble'],x,idx,h)-x[idx-h])]:
+        b=record[key]['alpha_star']
+        out[key]=(1-b)*out['loop']+b*alt
     return {n:np.rint(np.clip(x[idx-h]+v,-2**48,2**48)) for n,v in out.items()}
 
 
 def bill(record,name):
     if name=='prior' or (name=='red' and record['mixer']['alpha_star']==1):
         return parameter_bytes(record['prior'])
+    if name in ('shrink','shuffle'):
+        weight=record[name]['alpha_star']
+        if weight==0:
+            return bill(record,'loop')
+        prior=record['scramble'] if name=='shuffle' else 'persistence'
+        if weight==1:
+            return parameter_bytes(prior)
+        return parameter_bytes(dict(graph=record['models']['loop'],scale=record['transform'],
+                                    prior=prior,weight=weight))
     graph_name='loop' if name in ('red','half') else name
     transform='rotated_transform' if name=='rotated' else 'transform'
     state=dict(graph=record['models'][graph_name],scale=record[transform])
@@ -228,7 +249,7 @@ def leaderboard(data):
         pairs={}
         for left,right in [('loop','ordinary'),('loop','longer'),('loop','direct'),
                            ('red','loop'),('red','ordinary'),('red','half'),('red','prior'),
-                           ('red','longer'),('loop','rotated')]:
+                           ('red','longer'),('loop','rotated'),('red','shrink'),('red','shuffle')]:
             diff=[r['field']['rmse'][right]-r['field']['rmse'][left] for r in rows]
             pairs[left+'_vs_'+right]=dict(win=sum(d>0 for d in diff),tie=diff.count(0),
                 loss=sum(d<0 for d in diff))
@@ -253,11 +274,11 @@ def display(board):
                          f"{v['beat_best_baseline']}/{m['tasks']} | {v['beats_best_code']}/{m['tasks']} |")
     lines+=['','Ordinary and loop have matched gradient steps. The loop adds SC and H-ASA proposals '
             'and urH-ASA translation. Red adds separate calibration and a transferable lag model. '
-            'Longer doubles gradient steps. Direct bypasses translation. Half fixes the prior weight at 50%.','']
+            'Longer doubles gradient steps. Direct bypasses translation. Half fixes the prior weight at 50%. Shrink and shuffle recalibrate with persistence or shuffled lag labels.','']
     for a,m in board.items():
         lines.append(f"EKI {a} retained edits on {m['edited']} tasks and used the prior on "
                      f"{m['accepted_prior']} of {m['tasks']}.")
-        for k in ('loop_vs_ordinary','loop_vs_longer','red_vs_loop','red_vs_half'):
+        for k in ('loop_vs_ordinary','loop_vs_longer','red_vs_loop','red_vs_half','red_vs_shrink','red_vs_shuffle'):
             q=m['paired'][k]
             lines.append(f"* {k.replace('_',' ')} had {q['win']} wins, {q['tie']} ties and {q['loss']} losses.")
         lines.append('')
