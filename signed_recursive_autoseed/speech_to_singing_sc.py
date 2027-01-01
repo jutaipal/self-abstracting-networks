@@ -549,10 +549,10 @@ class SpeechToSingingSC:
         pcm_probe, sr = self._speak_word(phrase_text, length_scale=1.0)
         dur_base = max(0.20, len(pcm_probe) / sr)
         if self.style == "golden_bargain":
-            # Stay strictly inside Piper's sweet-spot natural neural vocal range (1.35..1.85)
-            # and keep TD-PSOLA stretch ultra-light (<=1.28x) so ZERO metallic vocoder buzz occurs!
-            target_ls = float(np.clip((dur_musical / dur_base) * 0.88, 1.35, 1.88))
-            max_stretch = 1.28
+            # Natural vocal phrasing (length_scale 1.48..2.02) + gentle stretch (<=1.38x)
+            # so phrases fill their musical bars cleanly without robotic TD-PSOLA buzz!
+            target_ls = float(np.clip((dur_musical / dur_base) * 0.94, 1.48, 2.02))
+            max_stretch = 1.38
             lam_pitch = 0.88
             micro_keep = 0.22
         else:

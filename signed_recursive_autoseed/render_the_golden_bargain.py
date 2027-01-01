@@ -984,23 +984,24 @@ def render_score_to_wav(
             if golden_halo_mode and vela_human is not None:
                 prev_hb = True
                 for hi, ev in enumerate(v_evs):
-                    d_s = max(0.18, ev.dur_beats * bs)
-                    if d_s >= 0.45:
-                        hL, hR = vela_human.synthesize_note(
-                            ev.midi, d_s, vowel=ev.vowel, vel=min(1.0, ev.velocity * 0.95),
-                            choir_width=0.75, lyric="", bend_to=ev.bend_to,
-                            vibrato_cents=ev.vibrato_cents, breath_after=ev.breath_after,
-                            phrase_start=prev_hb, seed=seed + hi * 29,
-                        )
-                        # Soft 110 ms swell-in so halo NEVER touches crisp consonant attacks!
-                        ns = min(int(0.11 * SR), len(hL) // 2)
-                        if ns > 1:
-                            sw = 0.5 - 0.5 * np.cos(np.pi * np.linspace(0.0, 1.0, ns))
-                            hL[:ns] *= sw
-                            hR[:ns] *= sw
-                        hL = fft_filter(hL, hp_hz=140.0, lp_hz=2800.0, order=2)
-                        hR = fft_filter(hR, hp_hz=140.0, lp_hz=2800.0, order=2)
-                        buses["vocal"].add_stereo(hL, hR, ev.start_beat * bs + 0.065, gain=0.68)
+                    d_s = max(0.24, ev.dur_beats * bs)
+                    # Carry real-human sung sustain cleanly to the full bar end (+0.22s smooth release tail)
+                    d_halo = d_s + (0.26 if ev.breath_after else 0.10)
+                    hL, hR = vela_human.synthesize_note(
+                        ev.midi, d_halo, vowel=ev.vowel, vel=min(1.0, ev.velocity * 1.05),
+                        choir_width=0.72, lyric="", bend_to=ev.bend_to,
+                        vibrato_cents=ev.vibrato_cents, breath_after=ev.breath_after,
+                        phrase_start=prev_hb, seed=seed + hi * 29,
+                    )
+                    # Soft 105 ms swell-in so halo NEVER blurs crisp consonants, then blooms seamlessly across full sustain!
+                    ns = min(int(0.105 * SR), len(hL) // 2)
+                    if ns > 1:
+                        sw = 0.5 - 0.5 * np.cos(np.pi * np.linspace(0.0, 1.0, ns))
+                        hL[:ns] *= sw
+                        hR[:ns] *= sw
+                    hL = fft_filter(hL, hp_hz=135.0, lp_hz=3100.0, order=2)
+                    hR = fft_filter(hR, hp_hz=135.0, lp_hz=3100.0, order=2)
+                    buses["vocal"].add_stereo(hL, hR, ev.start_beat * bs + 0.055, gain=0.92)
                     prev_hb = bool(ev.breath_after)
         else:
             word_groups = sc_speech.group_score_words(v_evs)
@@ -1035,15 +1036,19 @@ def render_score_to_wav(
     bsR = fft_filter(buses["bass"].R, hp_hz=28.0, lp_hz=126.0, order=2)
 
     if hasa_engine is not None or vela_human is not None or sc_speech is not None:
-        # Automatic smooth sidechain vocal pocket (-3.5 dB gentle duck on backing while singer sings!)
+        # Automatic smooth sidechain vocal pocket (-3.5 dB on backing pads/strings, while Kael's Solo Cello
+        # stays proud in a true duet pocket at +3.0 dB / gentle -1.0 dB duck!)
         v_env = np.sqrt(fft_filter(0.5 * (buses["vocal"].L ** 2 + buses["vocal"].R ** 2), lp_hz=4.5, order=1).clip(0.0))
         v_env = np.clip(v_env / max(float(np.percentile(v_env, 98)), 1e-4), 0.0, 1.0)
         duck = 1.0 - 0.36 * v_env
-        # Carve 1.6 kHz presence pocket in pad & strings so sung lyrics sit cleanly in front!
+        cello_duck = 1.0 - 0.12 * v_env
+        # Carve 1.6 kHz presence pocket in pad so sung lyrics + cello sit cleanly in front!
         pL = fft_filter(pL, notch_hz=1650.0, notch_depth=0.38, notch_bw_oct=0.85)
         pR = fft_filter(pR, notch_hz=1650.0, notch_depth=0.38, notch_bw_oct=0.85)
-        mix_L = duck * (1.02 * hL + 0.90 * bL + 0.86 * oL + 0.72 * sL + 0.76 * pL + 1.00 * cL) + 1.95 * vL + 0.82 * bsL + 0.68 * dL
-        mix_R = duck * (1.02 * hR + 0.90 * bR + 0.86 * oR + 0.72 * sR + 0.76 * pR + 1.00 * cR) + 1.95 * vR + 0.82 * bsR + 0.68 * dR
+        cello_gain = 1.44 if golden_halo_mode else 1.24
+        vocal_mix_gain = 1.78 if golden_halo_mode else 1.95
+        mix_L = duck * (1.00 * hL + 0.88 * bL + 0.84 * oL + 0.70 * sL + 0.74 * pL) + cello_duck * (cello_gain * cL) + vocal_mix_gain * vL + 0.82 * bsL + 0.68 * dL
+        mix_R = duck * (1.00 * hR + 0.88 * bR + 0.84 * oR + 0.70 * sR + 0.74 * pR) + cello_duck * (cello_gain * cR) + vocal_mix_gain * vR + 0.82 * bsR + 0.68 * dR
     else:
         mix_L = 1.16 * hL + 1.04 * bL + 0.94 * oL + 0.80 * sL + 0.84 * pL + 1.24 * cL + 1.18 * vL + 0.82 * bsL + 0.72 * dL
         mix_R = 1.16 * hR + 1.04 * bR + 0.94 * oR + 0.80 * sR + 0.84 * pR + 1.24 * cR + 1.18 * vR + 0.82 * bsR + 0.72 * dR
