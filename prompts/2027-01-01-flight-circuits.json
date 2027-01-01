@@ -1,0 +1,17 @@
+{
+  "date": "2027-01-01",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "base": "72597af4a5796ad8c5984a2a1a30d613530b7ffb",
+  "branch": "urHASA-connectome-mdl",
+  "research_commits": [
+    "f08f5242f58544dd59448ee93d6dde614b54078c",
+    "47c2aabc091e762caea5175037665838de34f902",
+    "4355619d6e711218b3a005e54ef4b582dded3cad"
+  ],
+  "prompts": [
+    "OK, can you use urH-ASA to derive the minimum set of perturbations and recordings needed to distinguish the alternative distributed flight controllers and identify all 6 DOF? Test first by hiding known observations.",
+    "but have you now detached from connectome? where is the circuit is the mission"
+  ],
+  "attachment": "Flight-replay.pdf"
+}
