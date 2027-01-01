@@ -32,6 +32,7 @@ class ReleaseDecision:
     reason: str
     comparison: int
     groups_seen: int
+    paired_bound: float
     evidence_bits: float
     required_bits: float
     incumbent_loss: float
@@ -60,6 +61,7 @@ class StableRelease:
         self.catastrophic = _unit(catastrophic)
         self._alpha = float(alpha)
         self._index = 0
+        self._bound = 1.
         self._used = set()
         self._bet = UniversalVilleSwitch(len(self._bets))
         self._candidate = None
@@ -80,8 +82,14 @@ class StableRelease:
         self._count = 0
         self._bet.reset()
 
-    def begin(self, verdict: CandidateEvaluation, *, against: str) -> None:
-        """Allocate alpha/(j*(j+1)) to a new, prospectively chosen pair."""
+    def begin(self, verdict: CandidateEvaluation, *, against: str, paired_bound: float = 1.) -> None:
+        """Allocate alpha/(j*(j+1)) to a new, prospectively chosen pair.
+
+        An optional smaller bound on |old_loss - new_loss| must hold on the
+        entire audit population. Never estimate it from observed audit data.
+        """
+        if not 0 < paired_bound <= 1:
+            raise ValueError("paired_bound must be in (0,1]")
         if not isinstance(verdict, CandidateEvaluation) or not verdict.accepted:
             raise ValueError("an accepted Tier 0 candidate is required")
         name = verdict.proposal_name
@@ -89,6 +97,7 @@ class StableRelease:
             raise ValueError("use distinct frozen IDs and the current released baseline")
         if self._candidate is not None:
             raise ValueError("close the previous comparison first")
+        self._bound = float(paired_bound)
         self._index += 1
         self._candidate = name
 
@@ -120,8 +129,12 @@ class StableRelease:
         old = _losses(incumbent_loss, len(ids))
         new = _losses(candidate_loss, len(ids))
         self._consume(ids)
+        delta = old - new
+        if np.any(np.abs(delta) > self._bound):
+            self.close()
+            raise ValueError("paired bound violated, comparison closed. Recheck prior guarantees")
         self._count += len(ids)
-        increments = np.log2(1 + np.outer(self._bets, old - new)).sum(axis=1)
+        increments = np.log2(1 + np.outer(self._bets, delta / self._bound)).sum(axis=1)
         bits = self._bet.update_log2_lr(increments)
         required = math.log2(self._index * (self._index + 1)) - math.log2(self._alpha)
         a, b = float(old.mean()), float(new.mean())
@@ -137,7 +150,7 @@ class StableRelease:
             reason = "promote"
             self._live = candidate
         result = ReleaseDecision(prior, candidate, self.live, reason, self._index, self._count,
-                                 bits, required, a, b, p, q,
+                                 self._bound, bits, required, a, b, p, q,
                                  (b if self.live == candidate else a) > self.target)
         self._history.append(result)
         if reason == "promote":

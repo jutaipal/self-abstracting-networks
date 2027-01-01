@@ -137,6 +137,18 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual((z.groups_seen, z.comparison, z.reason), (1, 2, "gather_more"))
         self.assertAlmostEqual(z.required_bits, math.log2(120))
 
+    def test_known_pair_scale_and_violation(self):
+        ids = [f"unit{i}" for i in range(20)]
+        self.r.begin(self.ev, against="v1", paired_bound=.01)
+        with self.assertRaisesRegex(ValueError, "bound violated"):
+            self.batch(["bad"], [.3], [.1])
+        with self.assertRaisesRegex(ValueError, "open comparison"):
+            self.batch(ids, [.01]*20, [0]*20)
+        self.r.begin(self.ev, against="v1", paired_bound=.01)
+        with self.assertRaisesRegex(ValueError, "fresh"):
+            self.batch(["bad"], [0], [0])
+        self.assertEqual(self.batch(ids, [.01]*20, [0]*20).reason, "promote")
+
     def test_trajectory(self):
         pts = [(0, .8), (1, .1), (5, .2), (7, .05)]
         t = score_trajectory(pts, horizon_days=10, target=.1)
