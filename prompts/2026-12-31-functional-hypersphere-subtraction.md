@@ -111,3 +111,12 @@
 > OK, is there now coherent language that works? what are the limits?
 
 > OK, work together with the other thread to improve, solve easy stuff first, then harder, and leave hardest to stronger models of the future if needed
+
+## Follow-up Prompt (FHS Wall 4 Rotated 3D Tensor CP-FHS & SGL Wall 3 GPU-Leashed Continuous Parameters)
+
+- **Date:** 2026-12-31
+- **Model / Reasoning Level:** unknown
+- **Research Branch:** `fhs-sgl-synthesis`
+- **Follow-up Commit:** `c3bfbe3` — Break FHS Wall 4 (`S6_NestedIntrinsicDim`: `fhs_tensor3_cp_subspace` + `fhs_stein_data_subspaces` with exact closed-form `SO(3)` Givens alignment recovering all 3 rotated nested modes on 3/3 seeds, `FHS_Crystal_Tensor3CP` `ID 1.565 -> 0.975` / `OOD 3.107 -> 1.691` at 115 FLOPs, `IterativeFHSLoop_Tensor3CP` `ID 0.805 / OOD 1.480`, `FHS_BiDir_Tensor3CP` `ID 0.698 / OOD 1.311 / OOD Cat 43.7% -> 12.9%`, `0.00` nodes on `S1_PureNoise`) and SGL Wall 3 (`U7_unseen_bootstrap_percolation`, $\theta^* = 1.5$: GPU-leashed continuous parameters inside promoted macros via `with_leashed_param`, `fit_leashed_step_programs_gpu`, and continuous-parameter MDL bit tax cutting RMSE `0.7830 -> 0.1977` / `Cat 26.1% -> 0.0%` on 3/3 seeds with `0.00` terms & `0` leashed proposals on `U5` clean & outlier nulls); `33/33` tests pass + zero-torch import check.
+
+> please go on
