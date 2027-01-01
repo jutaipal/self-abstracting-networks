@@ -35,12 +35,14 @@ class Decision:
         return x + g @ self.weights
 
 
-def admit(y, base, deltas, *, alpha=.05, priorities=None, permutations=0, seed=None):
+def admit(y, base, deltas, *, alpha=.05, priorities=None, permutations=0, seed=None, reserve=1.):
     """Fit bounded nonnegative gates with a simultaneous lower confidence bound.
 
     y and base have the same shape. Axis 0 is the independent sampling unit
     for a global permutation veto. deltas has one additional, final edit axis.
     Set priorities before seeing confirmation responses. They need not sum to 1.
+    A reserve below 1 moves towards the empirical optimum on the accepted
+    support while retaining at least this fraction of the original lower bound.
     The Gaussian guarantee concerns the confirmation design. The optional
     permutation veto targets the complete row-exchangeable null only.
     """
@@ -49,6 +51,8 @@ def admit(y, base, deltas, *, alpha=.05, priorities=None, permutations=0, seed=N
         raise ValueError("expected y, base and deltas shaped like y + (k,)")
     if not all(np.isfinite(x).all() for x in (y, base, g)):
         raise ValueError("nonfinite input")
+    if not 0 < reserve <= 1:
+        raise ValueError("reserve must be in (0,1]")
     if not 0 < alpha < .5:
         raise ValueError("invalid alpha")
     if not isinstance(permutations, (int, np.integer)) or permutations < 0:
@@ -106,6 +110,32 @@ def admit(y, base, deltas, *, alpha=.05, priorities=None, permutations=0, seed=N
     a = np.clip(result.x / length[use], 0., 1.)
     a[a < 1e-9] = 0.
     z = a * length[use]
+    if reserve < 1 and a.any():
+        # A simultaneous statement permits choosing another point on the
+        # same confirmation data. Do not add any new coordinates.
+        def empirical(v):
+            qv = gram @ v
+            return float(v @ (qv - 2*score)), 2*(qv - score)
+        alt = minimize(empirical, z, jac=True, method="L-BFGS-B",
+                       bounds=[(0., float(s) if ai else 0.) for ai,s in zip(a,length[use])],
+                       options=dict(maxiter=1000, ftol=1e-13, gtol=1e-9, maxls=50))
+        if not alt.success:
+            raise RuntimeError(alt.message)
+        target = reserve * (-objective(z)[0])
+        # Concavity makes the feasible part of this segment an interval.
+        lo, hi = 0., 1.
+        if -objective(alt.x)[0] >= target:
+            lo = 1.
+        else:
+            for _ in range(48):
+                mid = (lo + hi) / 2
+                if -objective(z + mid * (alt.x-z))[0] >= target:
+                    lo = mid
+                else:
+                    hi = mid
+        z = z + lo * (alt.x-z)
+        a = np.clip(z / length[use], 0., 1.)
+        z = a * length[use]
     weights[use] = a
     step = raw @ weights
     cost = float(step @ step)
