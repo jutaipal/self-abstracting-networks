@@ -1,0 +1,17 @@
+{
+  "date": "2027-01-01",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "base": "9689348843f10e22d937755e59b939faf83a233a",
+  "branch": "urHASA-connectome-mdl",
+  "research_commits": [
+    "27ddf2eee6deb413bb498ab2df4d5b259d78822e",
+    "004b391970c2c217bd280042c4380d0be791cfd3",
+    "ecc604f40165edae0ebdaac930fe83a4b8db773f",
+    "28ba49bb11baa78611d971c5a0c4c04cbca8d2d0"
+  ],
+  "prompts": [
+    "OK, fix the array shape and rerun. Can you find matched D. melanogaster flight recordings with sensory perturbations and wing movements, and use urH-ASA to separate the flight controller from the body mechanics?",
+    "do not assume that the flight computer is spatially compressed, it is abstract, and distributed in the best auftraugtaktik way"
+  ]
+}
