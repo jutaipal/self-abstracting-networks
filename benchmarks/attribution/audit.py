@@ -1,5 +1,8 @@
 """Deterministic interoperability and source checks. Run from the repo root with PYTHONPATH=."""
 import argparse
+import hashlib
+from fractions import Fraction
+from statistics import mean
 import re
 import csv
 from copy import deepcopy
@@ -64,7 +67,9 @@ def audit():
     # connected pairs, holding claims and graph fixed. Both actors still exist in the data.
     swaps = []
     for a, b in [("hierarchy", "orchestrator"), ("ur_request", "writer"),
-                 ("trap_request", "trap_design"), ("inference_request", "inference_engine")]:
+                 ("trap_request", "trap_design"), ("inference_request", "inference_engine"),
+                 ("mdl", "prototype"), ("path_early", "sign_trap"),
+                 ("review", "director_theory"), ("layer_request", "layer_code")]:
         altered = Ledger(deepcopy(ledger.data))
         x, y = altered.rows[a], altered.rows[b]
         for field in ("actor", "basis"):
@@ -136,7 +141,16 @@ def audit():
     keep = evaluate_set(R, bridge.forward.write(term), ledger.rows, (a, b))
     require(keep == a and a & b and b-a, "shared parent protection")
     unknown = sorted(ledger.restrict(union, actor="unknown"))
-    require("prototype" in unknown and "asa_loop" in unknown, "missing origin retained")
+    require(unknown == ["asa_loop"], "review any changed gaps")
+    for key, basis in (("prototype", "artifact_match"), ("snapshot", "artifact_match"),
+                       ("sign_trap", "conversation_match"), ("global_certificate", "conversation_match"),
+                       ("review", "document_match")):
+        row = ledger.rows[key]
+        refs = {e["ref"] for e in row["evidence"]}
+        require(row["actor"] == "ChatGPT" and row["basis"] == basis and
+                "receipts" in refs and len(refs) > 1, "lost recovery evidence for " + key)
+    require({"sign_trap", "global_certificate", "escape_control"} <= groups["testing"]
+            and ledger.rows["trap_design"]["actor"] == "Claude", "lost separate traps")
     require(ledger.rows["sc_origin"]["actor"] == "JT" and ledger.rows["sc"]["actor"] == "Gemini"
             and ledger.rows["api_advice"]["actor"] == "API", "lost music provenance")
     return dict(ledger_sha256=digest(ledger.data), records=len(union),
@@ -147,6 +161,68 @@ def audit():
                 malformed_plans_rejected=3*len(groups), malformed_ledgers_rejected=4,
                 shared_example=dict(shared=sorted(a&b), composition_only=sorted(b-a),
                                     removed_if_naive=sorted(a&b), restored=sorted(keep)))
+
+
+def recovery_checks(ledger, raw):
+    """Check public evidence. Private session identity cannot be reconstructed from Git."""
+    for key, body in raw.items():
+        data = body.encode()
+        blob = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+        require(blob == ledger.sources[key]["blob"], "changed evidence file " + key)
+    manifest = {path: h for h, path in (line.split("  ", 1)
+                                        for line in raw["manifest"].splitlines())}
+    early = ("ddc98fdc", "dream", "bool", "continuous", "discrete", "localruns", "gateruns",
+             "hasse", "weighted", "wake", "wake2", "rewrite", "algruns")
+    for key in early:
+        path = ledger.sources[key]["path"]
+        require(hashlib.sha256(raw[key].encode()).hexdigest() == manifest[path], "snapshot " + key)
+    for key, copy in ledger.data["revision"]["priority_copies"].items():
+        require(copy["blob"] == ledger.sources[key]["blob"], "inconsistent archive pins")
+    bodies, sizes = [], []
+    for i in range(1, 5):
+        blocks = re.split(r"^## Thread [^\n]+ \((\d+) prompts\)$", raw[f"priority{i}"], flags=re.M)
+        for n, block in zip(blocks[1::2], blocks[2::2]):
+            entries = re.findall(r"^### Prompt (\d+)\n~~~text\n([\s\S]*?)\n~~~\s*$", block, re.M)
+            require([int(j) for j, _ in entries] == list(range(1, int(n)+1)), "archive numbering")
+            sizes.append(int(n))
+            bodies.extend(t for _, t in entries)
+    truncations = [int(n) for t in bodies for n in re.findall(r"<truncated (\d+) bytes>", t)]
+    require((len(sizes), len(bodies), len(set(bodies))) == (17, 527, 480)
+            and truncations == [596, 3616, 6211], "archive coverage")
+
+    def tsv(key):
+        return list(csv.DictReader(raw[key].splitlines(), delimiter="\t"))
+
+    gates = tsv("gateruns")
+    require(len(gates) == 3 and all(int(r["new_edges"]) == 0 for r in gates), "gate control")
+    local = {(r["mode"], int(r["seed"])): r for r in tsv("localruns")}
+    edges = {m: mean(int(local[m, i]["edges"]) for i in range(3)) for m in ("plastic", "prune")}
+    require(edges == {"plastic": 24, "prune": 54} and
+            float(local["plastic", 2]["RMSE"]) > float(local["prune", 2]["RMSE"]), "local edits")
+    alg = [r for r in tsv("algruns") if r["method"] == "adaptive_rewrite"]
+    require(len(alg) == len({(r["kind"], r["noise"], r["seed"]) for r in alg}) == 80, "rewrite cells")
+    mixed = [mean(float(r["rmse"]) for r in alg if r["kind"] == "mixed" and float(r["noise"]) == n)
+             for n in (0.25, 1.0)]
+    require([round(x, 3) for x in mixed] == [0.185, 0.868], "mixed results")
+    losses = {tuple(r["ix"]): r["mse"] for r in json.loads(raw["proxydata"])}
+    require(losses[0, 1] == 0 < losses[2, 3] < min(losses[i, j] for i in (0, 1)
+            for j in (2, 3)), "proxy swap comparison")
+    control = json.loads(raw["equal"], parse_float=Fraction)
+    config = control["config"]
+    gap = config["trap"] - config["optimum"]
+    require(gap == Fraction(61, 80) and config["seed"] == 27831, "reachability values")
+    paired = tsv("equaltsv")
+    require([int(r["i"]) for r in paired] == list(range(100)), "unpaired trials")
+    counts = {}
+    for col, label in zip(list(paired[0])[1:], ["trapLocal", "trapContinued", "trapRewrite"]):
+        counts[label] = sum(abs(float(r[col]) - config["optimum"]) <= 1e-7 for r in paired)
+        require(counts[label] == control["summary"][label]["global"], "wrong endpoint count")
+    counts["random"] = json.loads(raw["reachdata"])["summary"]["random"]["global"]
+    require(list(counts.values()) == [0, 0, 100, 81], "initialisation control")
+    return dict(snapshot_files_checked=len(early), prompts_by_thread=sizes,
+                prompt_entries=len(bodies), distinct_texts=len(set(bodies)),
+                marked_missing_bytes=truncations, mean_edges=edges, mixed_rmse=mixed,
+                proxy_pair_mse=losses[2, 3], gap=str(gap), global_counts=counts, seed=config["seed"])
 
 
 def historical(cache):
@@ -181,7 +257,7 @@ def historical(cache):
                 positive_rank_untagged_then_labelled=counts,
                 distinct_source_ranges=n, source_files=len(raw), prices=prices,
                 mean_bits=means, per_bank_saving=(means["translate_power"]-means["mixed"])*512,
-                staircase=trap)
+                staircase=trap, recovery=recovery_checks(ledger, raw))
 
 
 def index():
@@ -189,16 +265,20 @@ def index():
     lines = ["# SAN contribution index", "",
              "Each link points to a fixed file revision. The labels describe documented acts. "
              "The same person or system can contribute at several stages.", "",
-             "[Interpretation and tests](README.md) · [Machine-readable records](attribution.json)", "",
+             "[Interpretation and tests](README.md) · [Session evidence](RECOVERY.md) · [Gaps](GAPS.md) · [Machine-readable records](attribution.json)", "",
              "| Record | Actor and role | Contribution | Evidence |", "|---|---|---|---|"]
     for key, row in ledger.rows.items():
         refs = []
         for e in row["evidence"]:
             s = ledger.sources[e["ref"]]
             refs.append(f"[{len(refs)+1}]({s['url']}#L{e['first']}-L{e['last']})")
+        if "external_source" in row:
+            refs.append(f"[upstream]({row['external_source']['url']})")
         desc = (row["claim"] + " " + row.get("note","")).strip()
         actor = ledger.data["actors"][row["actor"]]
         role = row["role"].replace("_"," ")
+        if row["basis"].endswith("_match"):
+            role += " · " + row["basis"].replace("_", " ")
         lines.append(f"| {key} | {actor} · {role} | {desc} | {' '.join(refs)} |")
     return "\n".join(lines) + "\n"
 

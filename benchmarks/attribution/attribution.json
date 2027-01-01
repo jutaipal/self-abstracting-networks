@@ -8,7 +8,7 @@
     5
   ],
   "base_code": "932ca5c9dcc56ac11576d7d3baed3f0a4a765658",
-  "scope": "Selected evidence about SAN. One ID per documented act. Links include noncausal context. The music archive is a user-side record with occasional pasted advice. Its copies share one Git blob.",
+  "scope": "Selected evidence about SAN. One ID per documented act. Links include noncausal context. The music archive is a user-side record with occasional pasted advice. Its copies share one Git blob. The four additional archives contain user turns, repetitions, omissions and relayed drafts. ChatGPT attributions distinguish delivered files from historical conversation matches.",
   "actors": {
     "JT": "Jussi Taipale",
     "Claude": "Claude",
@@ -18,11 +18,12 @@
     "Astra": "Astra (referenced review)",
     "unknown": "Unresolved",
     "API": "API thread (relayed advice)",
-    "family": "Family feedback (reported by J. Taipale)"
+    "family": "Family feedback (reported by J. Taipale)",
+    "ChatGPT": "ChatGPT (historical session, variant unknown)"
   },
   "outputs": {
     "origins": [
-      "prototype",
+      "archive_delivery",
       "memory"
     ],
     "preamble": [
@@ -31,21 +32,27 @@
     ],
     "testing": [
       "trap_result",
-      "sign_trap"
+      "proxy_trap",
+      "sign_bench",
+      "anchor_bench",
+      "escape_control"
     ],
     "adversary": [
       "asa_loop",
-      "view_test"
+      "view_test",
+      "recursive_build",
+      "rule_conversion"
     ],
     "inference": [
       "inference_engine"
     ],
     "direction": [
-      "director"
+      "director_test"
     ],
     "decomposition": [
       "peeler",
-      "extract"
+      "extract",
+      "primitive_adoption"
     ],
     "composition": [
       "sc_numeric",
@@ -69,7 +76,8 @@
       "music_extraction",
       "deep_transfer",
       "perceptual_guidance",
-      "music_compression"
+      "music_compression",
+      "layer_feedback"
     ],
     "planning": [
       "planning",
@@ -145,6 +153,12 @@
           "first": 31,
           "last": 40,
           "span_sha256": "f5ba20dac6b3f9f316cedc4ab2d3f921b8bf031872a536eb30425d83eb2d4edb"
+        },
+        {
+          "ref": "receipts",
+          "first": 15,
+          "last": 15,
+          "span_sha256": "c1007bb044292bea514a7f63f33d7d3e70adaadd0964ba23a8cf210270d6e157"
         }
       ],
       "links": [
@@ -153,7 +167,7 @@
           "to": "dream"
         }
       ],
-      "note": "The prompt proposes MDL. It does not fix a code or threshold. The exact turn time is missing.",
+      "note": "The public prompt lacks a timestamp. The retrieved exchange places it around 08:25 UTC on 2 December. The code and threshold were left open.",
       "basis": "user_record"
     },
     {
@@ -181,16 +195,28 @@
     },
     {
       "id": "snapshot",
-      "actor": "unknown",
-      "role": "documentation",
+      "actor": "ChatGPT",
+      "role": "document_preparation",
       "preamble": "record",
-      "claim": "The first README asks for reusable representations that keep supported particulars and improve prediction.",
+      "claim": "Prepare the 12 December research snapshot and its README on reusable representations and supported particulars.",
       "evidence": [
         {
           "ref": "ddc98fdc",
           "first": 1,
           "last": 3,
           "span_sha256": "77a1ccf7c29a89fa0dc8022b21b7494c10c854975f3f6b6929dd3558a49714b9"
+        },
+        {
+          "ref": "receipts",
+          "first": 23,
+          "last": 25,
+          "span_sha256": "1177f5424d0e7188f43665d8f706cba5aa80fb269ffebc497e143c0fd203475c"
+        },
+        {
+          "ref": "manifest",
+          "first": 2,
+          "last": 2,
+          "span_sha256": "e0aa7166e7e37e63bed8e57be161b9afcbcc694444e4cce7078fc7b7576ba64a"
         }
       ],
       "links": [
@@ -199,21 +225,341 @@
           "to": "rewire"
         }
       ],
-      "note": "The repository began with a snapshot of earlier work. No per-file author is identified here.",
-      "basis": "unresolved"
+      "note": "The delivered README matches the initial Git blob. This credits preparation, leaving word-level authorship open.",
+      "basis": "artifact_match"
     },
     {
       "id": "prototype",
-      "actor": "unknown",
+      "actor": "ChatGPT",
       "role": "implementation",
       "preamble": "additional",
-      "claim": "The December 12 archive contains local circuit distillation with MDL and a separate algebraic rewrite experiment.",
+      "claim": "Implement the dream rewiring pilot with a frozen circuit, Gaussian probes, low-rank candidates and an explicit two-part MDL score.",
       "evidence": [
         {
+          "ref": "early",
+          "first": 27,
+          "last": 41,
+          "span_sha256": "a62febb7257e8c842285b6d5d28e2e33561975c1906094b786a00c78c43cac24"
+        },
+        {
+          "ref": "receipts",
+          "first": 15,
+          "last": 15,
+          "span_sha256": "c1007bb044292bea514a7f63f33d7d3e70adaadd0964ba23a8cf210270d6e157"
+        },
+        {
+          "ref": "receipts",
+          "first": 25,
+          "last": 29,
+          "span_sha256": "5a26da988b957e7c79b84405b2dcec0365fac0b8d49ed1f3c540b74b298040b0"
+        },
+        {
           "ref": "dream",
-          "first": 1,
+          "first": 11,
           "last": 17,
-          "span_sha256": "ff566851b8602cddd1bd255787d2c30a2c0975e51abecc005a3dc408daabef23"
+          "span_sha256": "59cefffa65d3c729af2318f9f37494495140de54bf6d5e87c358483edad5c2e1"
+        },
+        {
+          "ref": "dream",
+          "first": 25,
+          "last": 55,
+          "span_sha256": "d60993f2c59cff0793a2d06b0d71d043e2768522d7245a2ccefc09254d587d4a"
+        },
+        {
+          "ref": "manifest",
+          "first": 38,
+          "last": 38,
+          "span_sha256": "67226cf9d2e733ced1a47b3891688562b91ef445aa56b73dd81fd129be5c0b8f"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "mdl"
+        }
+      ],
+      "note": "Delivered on 2 December. Algebraic rewriting on 12 December is now a separate record.",
+      "basis": "artifact_match"
+    },
+    {
+      "id": "boolean",
+      "actor": "ChatGPT",
+      "role": "experiment",
+      "preamble": "result",
+      "claim": "Factor a Boolean circuit by local rewrites. The seed-0 rerun reduced 36 gates to 14 and preserved all 4,096 input cases.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 17,
+          "last": 17,
+          "span_sha256": "78123432313c3d1ac97037f9296544ace70925ba0f4e8007dc251e7742de831d"
+        },
+        {
+          "ref": "receipts",
+          "first": 30,
+          "last": 30,
+          "span_sha256": "004dcd6e9d0f535f08e2580fb53d75d95bb0c007daa14ec43c2f657fe2b2517f"
+        },
+        {
+          "ref": "bool",
+          "first": 7,
+          "last": 19,
+          "span_sha256": "e39fd121f6b428fc99b5ba8dc050896acf48fac6ef591927fee8bc450be947be"
+        },
+        {
+          "ref": "bool",
+          "first": 65,
+          "last": 86,
+          "span_sha256": "8e7612255c95436eae2f666fdc5dca82fb51682a89af3fe0bcc7555660471074"
+        },
+        {
+          "ref": "manifest",
+          "first": 115,
+          "last": 115,
+          "span_sha256": "2feedecaa0f51c26e4fb981d2db1b5da89fe541508f978c084995892c2d5b47f"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "prototype"
+        }
+      ],
+      "basis": "artifact_match"
+    },
+    {
+      "id": "soft_gates",
+      "actor": "ChatGPT",
+      "role": "experiment",
+      "preamble": "result",
+      "claim": "Try continuous gates. No new connections survived in any of the three modes of the archived seed-0 pilot.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 17,
+          "last": 17,
+          "span_sha256": "78123432313c3d1ac97037f9296544ace70925ba0f4e8007dc251e7742de831d"
+        },
+        {
+          "ref": "receipts",
+          "first": 32,
+          "last": 34,
+          "span_sha256": "1b8abb06ba794e34f61906328e6a391b0444177ba6b7930c355fb99bff5dec97"
+        },
+        {
+          "ref": "continuous",
+          "first": 49,
+          "last": 64,
+          "span_sha256": "7ef11a52abcc557567fa97506d9e32301f85e31d7ef1e772c354519c956f4724"
+        },
+        {
+          "ref": "gateruns",
+          "first": 1,
+          "last": 4,
+          "span_sha256": "b50750c40aeff1fb8d55187b0f4da4a803bfc7b238b222d53c653b8710eddbff"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "dream"
+        }
+      ],
+      "basis": "artifact_match"
+    },
+    {
+      "id": "local_edits",
+      "actor": "ChatGPT",
+      "role": "experiment",
+      "preamble": "result",
+      "claim": "Compare discrete local rewiring with pruning. The rewired arm averaged 24 edges versus 54 over three seeds. It lost on RMSE at seed 2.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 17,
+          "last": 17,
+          "span_sha256": "78123432313c3d1ac97037f9296544ace70925ba0f4e8007dc251e7742de831d"
+        },
+        {
+          "ref": "receipts",
+          "first": 31,
+          "last": 33,
+          "span_sha256": "d65f6627dc7153fb6b7204f4b2ba0f779e4ad45339375f352f9f1a49e7ea3000"
+        },
+        {
+          "ref": "discrete",
+          "first": 40,
+          "last": 65,
+          "span_sha256": "2623a156ccdd34e6452bef70fb025d7564d96b0f142245123b431ca2353738cb"
+        },
+        {
+          "ref": "localruns",
+          "first": 1,
+          "last": 10,
+          "span_sha256": "423defeb79468862b57646d586f077da6fc0b6e35d0028f050cf06eadc2263aa"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "dream"
+        },
+        {
+          "kind": "contrasts",
+          "to": "soft_gates"
+        }
+      ],
+      "basis": "artifact_match"
+    },
+    {
+      "id": "hasse_graph",
+      "actor": "ChatGPT",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement partition merges and weighted-set abstraction in the Hasse experiments.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 19,
+          "last": 19,
+          "span_sha256": "5014777f391ee0cd1dd2c0bd5f2d4dbda07e9e9f0b8e4dfca2847b906bac1f6d"
+        },
+        {
+          "ref": "receipts",
+          "first": 35,
+          "last": 36,
+          "span_sha256": "5a36fde42b0fa07b93901389ca97652a1212fce4f1a99d568a499fc8c7351df7"
+        },
+        {
+          "ref": "early",
+          "first": 49,
+          "last": 55,
+          "span_sha256": "c19b2de7db7f7cc966d7821cb92a06d88a5322be81e058f0229f9a809cdd246c"
+        },
+        {
+          "ref": "hasse",
+          "first": 4,
+          "last": 22,
+          "span_sha256": "bc31cbe25b4a09ac7238b834536420c7cd4ad15b4697d24fdebab5f049e656ce"
+        },
+        {
+          "ref": "weighted",
+          "first": 1,
+          "last": 11,
+          "span_sha256": "bfd3475554bc022e38eff370671d5096db0292ac3d48111434b560e613e35fad"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "mdl"
+        }
+      ],
+      "basis": "artifact_match",
+      "note": "The first person to name the diagram is unclear from the fragment."
+    },
+    {
+      "id": "wake_sleep",
+      "actor": "ChatGPT",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Deliver alternating wake and sleep programs. Both extracted sources match the 9 December package.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 19,
+          "last": 19,
+          "span_sha256": "5014777f391ee0cd1dd2c0bd5f2d4dbda07e9e9f0b8e4dfca2847b906bac1f6d"
+        },
+        {
+          "ref": "receipts",
+          "first": 37,
+          "last": 37,
+          "span_sha256": "cc9669548f8277600ab4bdb65aeb5fc0e6fd5c7e8b3011e4b5c2453be0cd98ae"
+        },
+        {
+          "ref": "manifest",
+          "first": 76,
+          "last": 80,
+          "span_sha256": "65c30abfab0608a1f39589a131e91104ef9424d1ab7bfd1f8a5920e431f39ca0"
+        },
+        {
+          "ref": "wake",
+          "first": 16,
+          "last": 27,
+          "span_sha256": "059fabd6dc26e248a01a3f84a688a8cf265333f5d2b573e778f2feb6216a60e0"
+        },
+        {
+          "ref": "wake",
+          "first": 75,
+          "last": 82,
+          "span_sha256": "c2df02b20ba6a70ad15ec4edff7cdacb1fe5a1eb5f8292d9f4385461cc9e9b14"
+        },
+        {
+          "ref": "wake2",
+          "first": 1,
+          "last": 6,
+          "span_sha256": "84144c22e1d372bfdb7efc32b246b5651c73010b3ea27c0d04c6f63c1bbae931"
+        }
+      ],
+      "links": [
+        {
+          "kind": "uses",
+          "to": "hasse_graph"
+        },
+        {
+          "kind": "related",
+          "to": "dream"
+        }
+      ],
+      "basis": "artifact_match"
+    },
+    {
+      "id": "algebra_request",
+      "actor": "JT",
+      "role": "commission",
+      "preamble": "additional",
+      "claim": "Ask to try algebraic graph rewriting and assess promising practical and theoretical directions.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 21,
+          "last": 21,
+          "span_sha256": "b8626247c2d4eecc78572bd86cf23459426104c6ae8110484f9fb074f4c36a5d"
+        },
+        {
+          "ref": "rewrite",
+          "first": 1,
+          "last": 6,
+          "span_sha256": "734e30b798465c5d9c83bd717a3526c6a8408b80954961241284a165d85478b2"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "rewire"
+        }
+      ],
+      "basis": "conversation_match"
+    },
+    {
+      "id": "algebra_rewrite",
+      "actor": "ChatGPT",
+      "role": "experiment",
+      "preamble": "additional",
+      "claim": "Compare low-rank factors with sparse residuals, pure factors, pruning and the teacher in 80 contextual bilinear cases.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 21,
+          "last": 21,
+          "span_sha256": "b8626247c2d4eecc78572bd86cf23459426104c6ae8110484f9fb074f4c36a5d"
+        },
+        {
+          "ref": "receipts",
+          "first": 38,
+          "last": 39,
+          "span_sha256": "48ed2f2f0731ddba861d72852f0f00c370e01090eecfa20a4fbd35a64f1d12c8"
         },
         {
           "ref": "rewrite",
@@ -222,24 +568,116 @@
           "span_sha256": "734e30b798465c5d9c83bd717a3526c6a8408b80954961241284a165d85478b2"
         },
         {
-          "ref": "recovery",
-          "first": 5,
-          "last": 16,
-          "span_sha256": "448a6163e10d81916c3757ab01a613c55306398c3914d57ca7702530e0faf45d"
+          "ref": "rewrite",
+          "first": 66,
+          "last": 84,
+          "span_sha256": "41c5212f0c27267e30fe55a4f554e0f852a78365265c04a030dc8e0f832b77cc"
+        },
+        {
+          "ref": "algruns",
+          "first": 1,
+          "last": 6,
+          "span_sha256": "211767767c554bcc60a90760273d334129b9f8ac2beeb31041802a808846d2f9"
+        },
+        {
+          "ref": "manifest",
+          "first": 9,
+          "last": 10,
+          "span_sha256": "3b57aa8a8813c60fd8bed2d29e68657e7f73ec8cfa24a7f05bb35e331099f77b"
         }
       ],
       "links": [
         {
-          "kind": "parallels",
-          "to": "mdl"
+          "kind": "responds",
+          "to": "algebra_request"
         },
         {
-          "kind": "parallels",
+          "kind": "related",
+          "to": "wake_sleep"
+        }
+      ],
+      "basis": "artifact_match"
+    },
+    {
+      "id": "preserve",
+      "actor": "JT",
+      "role": "archive_request",
+      "preamble": "record",
+      "claim": "Request a full codebase commit after the first README upload.",
+      "evidence": [
+        {
+          "ref": "recovery",
+          "first": 13,
+          "last": 17,
+          "span_sha256": "eac1ff20dd8eb56cb04f42e6d2f2aa001e47e33ecc74d70a91f795f9694d296c"
+        },
+        {
+          "ref": "receipts",
+          "first": 23,
+          "last": 23,
+          "span_sha256": "f3be6e3556a2ce6e01acc4097bb52d93a1a1e06a9aab361f1be90b9fa29e6880"
+        }
+      ],
+      "links": [
+        {
+          "kind": "follows",
           "to": "snapshot"
         }
       ],
-      "note": "The archive identifies a recovery session. Its archiving model is insufficient to assign the earlier code.",
-      "basis": "unresolved"
+      "basis": "user_record"
+    },
+    {
+      "id": "archive_delivery",
+      "actor": "ChatGPT",
+      "role": "preservation",
+      "preamble": "record",
+      "claim": "Deliver the original 166-file research package and preserve its contents in Git. All paths and blobs matched the completed snapshot.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 23,
+          "last": 25,
+          "span_sha256": "1177f5424d0e7188f43665d8f706cba5aa80fb269ffebc497e143c0fd203475c"
+        },
+        {
+          "ref": "ddc98fdc",
+          "first": 5,
+          "last": 9,
+          "span_sha256": "0338f6eed4fb2a64af287f843a54fa602d4f79d119b42c14e9aad88e6cb5a305"
+        },
+        {
+          "ref": "manifest",
+          "first": 1,
+          "last": 3,
+          "span_sha256": "0713f8c758a994affa8247b241e7fdf76ab366c9d786f4c9681ae2d3ed5b4803"
+        },
+        {
+          "ref": "manifest",
+          "first": 76,
+          "last": 80,
+          "span_sha256": "65c30abfab0608a1f39589a131e91104ef9424d1ab7bfd1f8a5920e431f39ca0"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "preserve"
+        },
+        {
+          "kind": "archives",
+          "to": "boolean"
+        },
+        {
+          "kind": "archives",
+          "to": "local_edits"
+        },
+        {
+          "kind": "archives",
+          "to": "algebra_rewrite"
+        }
+      ],
+      "basis": "artifact_match",
+      "note": "The ZIP predates the full-code request. Recovery is separate from invention."
     },
     {
       "id": "benchmark_request",
@@ -392,6 +830,88 @@
       "basis": "user_record"
     },
     {
+      "id": "proxy_request",
+      "actor": "JT",
+      "role": "question",
+      "preamble": "additional",
+      "claim": "Ask for a failure and escape on the same data distribution.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 43,
+          "last": 43,
+          "span_sha256": "a2a90c68975a9c554b8480ea1b4c6f6389a79697d1fae75f7af92d215602199d"
+        },
+        {
+          "ref": "proxy",
+          "first": 1,
+          "last": 3,
+          "span_sha256": "272dabb94434cec83151aaffd1d2e7501fb86cb9bd33514d28117010671cd045"
+        }
+      ],
+      "links": [],
+      "basis": "conversation_match"
+    },
+    {
+      "id": "proxy_trap",
+      "actor": "ChatGPT",
+      "role": "counterexample",
+      "preamble": "additional",
+      "claim": "Construct two correlated proxies for a sum. All four single-feature swaps increase the population loss. Replacing the pair takes MSE from 0.02114 to zero.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 43,
+          "last": 43,
+          "span_sha256": "a2a90c68975a9c554b8480ea1b4c6f6389a79697d1fae75f7af92d215602199d"
+        },
+        {
+          "ref": "proxy",
+          "first": 1,
+          "last": 10,
+          "span_sha256": "f0011a6630ce79fc0bbeda569e612ea2b330d29d3b5affb0227c8ad51c82fb54"
+        },
+        {
+          "ref": "proxydata",
+          "first": 1,
+          "last": 44,
+          "span_sha256": "99ba633defd3595b2d786fbea75954325e3bc5d501ab42e89e7b4cd08526c45e"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "proxy_request"
+        }
+      ],
+      "basis": "conversation_match",
+      "note": "This 16 December discrete search problem is separate from the rank-one and staircase tests."
+    },
+    {
+      "id": "path_early",
+      "actor": "JT",
+      "role": "question",
+      "preamble": "additional",
+      "claim": "Ask when a constraint on learning paths prevents local optimisation from reaching an available computation.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 45,
+          "last": 45,
+          "span_sha256": "75f0f6253783c75402d343b608debb27233b07b76ba4297d3557d78eab525f72"
+        },
+        {
+          "ref": "reach",
+          "first": 99,
+          "last": 107,
+          "span_sha256": "86a00364b20d2b56bcb4fc6c64e3f0b6b29dfaf9b16b6655798b3924e3a4476a"
+        }
+      ],
+      "links": [],
+      "basis": "conversation_match",
+      "note": "The earlier exchange is paraphrased. The public prompt records a later return to the question."
+    },
+    {
       "id": "path",
       "actor": "JT",
       "role": "question",
@@ -415,17 +935,40 @@
         {
           "kind": "related",
           "to": "adoption"
+        },
+        {
+          "kind": "revisits",
+          "to": "path_early"
         }
       ],
-      "basis": "user_record"
+      "basis": "user_record",
+      "note": "This later request for a clear example is distinct from the earlier discussion of local learning paths."
     },
     {
       "id": "sign_trap",
-      "actor": "unknown",
+      "actor": "ChatGPT",
       "role": "formalisation",
       "preamble": "additional",
-      "claim": "Construct a fully observed two-context rank-one problem with a strict suboptimal minimum and a paired nonlocal edit.",
+      "claim": "Construct the nonzero rank-one sign trap and prove strict locality and the paired sign edit in SharedTrap.lean. The edit lowers loss by 9/16.",
       "evidence": [
+        {
+          "ref": "receipts",
+          "first": 45,
+          "last": 47,
+          "span_sha256": "50c8339aabdc004fb0e514cd38f071e5fb694ed5c688496eae8c183b9f8fb016"
+        },
+        {
+          "ref": "shared",
+          "first": 7,
+          "last": 15,
+          "span_sha256": "e7e9c1bdffb814dc19715e2612443000022d94a8fa65d84c017b08318f0b1bd5"
+        },
+        {
+          "ref": "shared",
+          "first": 60,
+          "last": 99,
+          "span_sha256": "ba059073c345b2007f560544afc587c3e6436096e1b4f3bb4dac122d86ba4029"
+        },
         {
           "ref": "sign",
           "first": 1,
@@ -437,34 +980,239 @@
           "first": 18,
           "last": 33,
           "span_sha256": "a08836901fa74a1425f8564b4246a2bb788096394d2a50f3acd70006830fe05f"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "path_early"
+        }
+      ],
+      "note": "The 17 December response matches the construction and the attached benchmark. The global certificate came later.",
+      "basis": "conversation_match"
+    },
+    {
+      "id": "sign_bench",
+      "actor": "ChatGPT",
+      "role": "experiment",
+      "preamble": "result",
+      "claim": "Compare local, rewrite and spectral methods in a separate 16-dimensional benchmark. Spectral initialisation matched the rewrite objective in the uniform noiseless case.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 47,
+          "last": 47,
+          "span_sha256": "3041f8a0490a3e10bb1a4a7aad5059f2471942a35dd2a0bcebc8d9f8cf173a4b"
+        },
+        {
+          "ref": "sbench",
+          "first": 8,
+          "last": 21,
+          "span_sha256": "eb5b88c43211cc344a9c21c7da57b6df35a7cbe821b0a08eec66a14b6dc60d11"
+        },
+        {
+          "ref": "sresults",
+          "first": 1,
+          "last": 7,
+          "span_sha256": "bca82fa2bf35098b5969040c3af7b44236ec0f5662b4cdcabf7a08b47bd9bcbf"
+        },
+        {
+          "ref": "sresults",
+          "first": 11,
+          "last": 11,
+          "span_sha256": "55c9547eac3ae3bcf418ef899fe6f4be15d92c0b5a8a81e5df99707bc3b7c948"
+        }
+      ],
+      "links": [
+        {
+          "kind": "tests",
+          "to": "sign_trap"
+        }
+      ],
+      "basis": "artifact_match",
+      "note": "The saved program matches exactly. One restart-risk entry differs in the last decimal."
+    },
+    {
+      "id": "anchor_path",
+      "actor": "ChatGPT",
+      "role": "formalisation",
+      "preamble": "additional",
+      "claim": "Show how an expanded path can preserve shared anchors using interpolation and rotation. The chord bound assumes a better endpoint.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 45,
+          "last": 47,
+          "span_sha256": "50c8339aabdc004fb0e514cd38f071e5fb694ed5c688496eae8c183b9f8fb016"
+        },
+        {
+          "ref": "anchors",
+          "first": 9,
+          "last": 31,
+          "span_sha256": "cfcfdbf6908058b83d73b443f61994a70032c09a69145d33aa853d35e641f34b"
+        },
+        {
+          "ref": "anchors",
+          "first": 37,
+          "last": 66,
+          "span_sha256": "1fef075681023a04aa571eefd54f0e7def61e42af3cc4dde1dfc07df82f8e171"
+        },
+        {
+          "ref": "anchors",
+          "first": 69,
+          "last": 89,
+          "span_sha256": "4c1f8080ce35e301278c0f2fbbd7db857968107d1b59a4d6958ae3421b2c12a0"
         },
         {
           "ref": "sign",
-          "first": 52,
-          "last": 55,
-          "span_sha256": "510ad99d3437e13b1ee5a50e0c416a82466395707ee409d3490b6dddb450c064"
+          "first": 74,
+          "last": 85,
+          "span_sha256": "a2763bec52433863bcfa8ddacb495052e185f35221a2a31c8111cdc69a92b4ce"
+        }
+      ],
+      "links": [
+        {
+          "kind": "develops",
+          "to": "sign_trap"
+        }
+      ],
+      "basis": "conversation_match"
+    },
+    {
+      "id": "anchor_bench",
+      "actor": "ChatGPT",
+      "role": "experiment",
+      "preamble": "additional",
+      "claim": "Test expansion with an unknown partition and supplied unit diagonal. Use a residual graph to propose the split.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 47,
+          "last": 47,
+          "span_sha256": "3041f8a0490a3e10bb1a4a7aad5059f2471942a35dd2a0bcebc8d9f8cf173a4b"
+        },
+        {
+          "ref": "abench",
+          "first": 1,
+          "last": 21,
+          "span_sha256": "0499def4b2adcb1e2ac0f709448344fde022a4d3a53828e6976be31b98fa1772"
+        },
+        {
+          "ref": "aresults",
+          "first": 1,
+          "last": 4,
+          "span_sha256": "5dbca84ab92aa266224acf1bd72facacdc1520ece9c1acab1f19b0869d0be101"
+        }
+      ],
+      "links": [
+        {
+          "kind": "tests",
+          "to": "anchor_path"
+        }
+      ],
+      "basis": "artifact_match"
+    },
+    {
+      "id": "global_certificate",
+      "actor": "ChatGPT",
+      "role": "algebraic_proof",
+      "preamble": "additional",
+      "claim": "Strengthen the example on 18 December with a square decomposition proving the global loss 471/5120. The exact gap is 61/80.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 49,
+          "last": 51,
+          "span_sha256": "3e22bc62264bfc963cf0c99f3d1a95e6abe1c73ddbb0203c9c390c4fb52fc7b5"
         },
         {
           "ref": "sign",
-          "first": 80,
-          "last": 88,
-          "span_sha256": "e202967d8cbc4cded0b36422dba625e8a8bf23e53b804b636fc05019be21f39e"
+          "first": 1,
+          "last": 10,
+          "span_sha256": "13df6b2151ca030c00ecfb017a1163bff57e1508d89a7035a2738b26a75423f2"
+        },
+        {
+          "ref": "sign",
+          "first": 35,
+          "last": 57,
+          "span_sha256": "7dfaebe0177adab2decac0bb476f641c22180590dbd4c23f19e267141edbb666"
+        },
+        {
+          "ref": "sign",
+          "first": 60,
+          "last": 65,
+          "span_sha256": "60d2e33d510548369c5ee299c6942258d1d9692ff6eb28c28b52f09878516fb3"
         },
         {
           "ref": "reach",
-          "first": 5,
-          "last": 8,
-          "span_sha256": "8f2534112f0e40b65c057816193b87be7495db262f73f2234f3f3016f6a69716"
+          "first": 111,
+          "last": 117,
+          "span_sha256": "678fdb20ab34c260688aac4f9a7fb8d602fcef035b025154459d072d11928a1d"
         }
       ],
       "links": [
         {
           "kind": "responds",
           "to": "path"
+        },
+        {
+          "kind": "strengthens",
+          "to": "sign_trap"
+        },
+        {
+          "kind": "cites",
+          "to": "anchor_path"
         }
       ],
-      "note": "The project account signed the commit. The archive does not identify the historical model for this turn.",
-      "basis": "unresolved"
+      "basis": "conversation_match",
+      "note": "Written algebra. The pinned Lean sources cover the local trap and anchor identities."
+    },
+    {
+      "id": "escape_control",
+      "actor": "ChatGPT",
+      "role": "measurement",
+      "preamble": "result",
+      "claim": "From 100 starts near the trap, 0 reached the optimum by continued descent versus 100 with a coordinated rewrite at equal gradient steps. Ordinary random starts reached it 81/100 times in the initial protocol.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 49,
+          "last": 51,
+          "span_sha256": "3e22bc62264bfc963cf0c99f3d1a95e6abe1c73ddbb0203c9c390c4fb52fc7b5"
+        },
+        {
+          "ref": "sign",
+          "first": 94,
+          "last": 106,
+          "span_sha256": "73a15409636c93a5ea7fa9329ac00bbed23991221e512385123c17fd99895f07"
+        },
+        {
+          "ref": "reachdata",
+          "first": 1,
+          "last": 36,
+          "span_sha256": "ae6ba9a83a4a812c9e805cfc00dbe9d6ebd59cb9c15c80755ff8a64fa8bf87e8"
+        },
+        {
+          "ref": "equal",
+          "first": 1,
+          "last": 36,
+          "span_sha256": "4ac15cf2c020ea1150a600dc46d55b30ff09b8f4635521fd6709e7bb9a51abf0"
+        },
+        {
+          "ref": "equaltsv",
+          "first": 1,
+          "last": 101,
+          "span_sha256": "45115ce901536062be402ec3bd6a61373544dae87b9f64a86e7fad91e4d2a91d"
+        }
+      ],
+      "links": [
+        {
+          "kind": "tests",
+          "to": "global_certificate"
+        }
+      ],
+      "basis": "conversation_match",
+      "note": "Seed 27831. The local starts were deliberately selected. This does not measure trap prevalence."
     },
     {
       "id": "draft",
@@ -616,6 +1364,30 @@
           "first": 1,
           "last": 11,
           "span_sha256": "a11e6e5be263b7c8e06091ba8f02fa3c32eaa128e2305c0f3fb5cf30cc78679d"
+        },
+        {
+          "ref": "loop",
+          "first": 29,
+          "last": 37,
+          "span_sha256": "1a4b6530341cc118e083bccfaef16fd28db699ea2f40dda84acef028af1a717b"
+        },
+        {
+          "ref": "priority1",
+          "first": 12,
+          "last": 20,
+          "span_sha256": "eb00ed20aa6504dccaf87bc8d2b2dcafaa3672478b9e7147e217f8e4c92633e5"
+        },
+        {
+          "ref": "priority1",
+          "first": 207,
+          "last": 213,
+          "span_sha256": "37a46650cc1ae2e03445122c8d7ed8dff91ade6a36ad3275e5e6566606460c45"
+        },
+        {
+          "ref": "receipts",
+          "first": 57,
+          "last": 57,
+          "span_sha256": "240b0080a8b813debc528885757342d503413ee634503daa3ea297a1f4308b64"
         }
       ],
       "links": [
@@ -624,8 +1396,174 @@
           "to": "asa_request"
         }
       ],
-      "note": "The account name alone does not identify the implementing model.",
+      "note": "The 01:03 commit points to an Antigravity working directory. Its account and the later missions do not identify the initial implementing session.",
       "basis": "unresolved"
+    },
+    {
+      "id": "critic_invention",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Require the system to invent a different discriminator when the current one fails, and explicitly include residual analysis and uncertainty.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 57,
+          "last": 57,
+          "span_sha256": "240b0080a8b813debc528885757342d503413ee634503daa3ea297a1f4308b64"
+        },
+        {
+          "ref": "priority1",
+          "first": 225,
+          "last": 240,
+          "span_sha256": "879d3ae9470f9a6308d9d740116ecddc4d0efdcf88e894037d4494288ee3d6cd"
+        },
+        {
+          "ref": "advice",
+          "first": 149,
+          "last": 152,
+          "span_sha256": "788890c8d1a128adf0dc359be300e2760ea89fc9684084c0978d1a3640e9fd0e"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "asa_request"
+        }
+      ],
+      "basis": "conversation_match",
+      "note": "The exchange supports the request. The later handoff includes drafted prose."
+    },
+    {
+      "id": "discovery_brief",
+      "actor": "ChatGPT",
+      "role": "drafting",
+      "preamble": "additional",
+      "claim": "Draft and revise the recursive discovery brief, including preserving effective critics as regression tests.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 57,
+          "last": 57,
+          "span_sha256": "240b0080a8b813debc528885757342d503413ee634503daa3ea297a1f4308b64"
+        },
+        {
+          "ref": "priority1",
+          "first": 229,
+          "last": 241,
+          "span_sha256": "7dcc33b91d486c8b518435998af019542c0974a885f579a1f351387bb3294b80"
+        },
+        {
+          "ref": "rdoc",
+          "first": 37,
+          "last": 46,
+          "span_sha256": "b443d8074dbd91470bd26738f8272d95657565feae9794803044ce0eb321c76a"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "critic_invention"
+        }
+      ],
+      "basis": "conversation_match",
+      "note": "The drafting exchange is a content match. Complete verbatim authorship of the pasted specification is unverified."
+    },
+    {
+      "id": "recursive_spec",
+      "actor": "JT",
+      "role": "handoff",
+      "preamble": "additional",
+      "claim": "Ask the receiving session to review the seven-part discovery design and implement it after checking its assumptions.",
+      "evidence": [
+        {
+          "ref": "priority0",
+          "first": 8,
+          "last": 8,
+          "span_sha256": "e3fc022415528e34069bdc05f494c61cfe443463aa3ef5e41e20d7c86be6e659"
+        },
+        {
+          "ref": "priority1",
+          "first": 209,
+          "last": 217,
+          "span_sha256": "16b7210f7fdeef4256293f7b44d296fa36d841aa8c8263a44f11e955bd537a9f"
+        },
+        {
+          "ref": "priority1",
+          "first": 236,
+          "last": 266,
+          "span_sha256": "02983b1c0691431630f8f7b7dc797063318f7052e5214cc41cea77d6018138bd"
+        },
+        {
+          "ref": "advice",
+          "first": 149,
+          "last": 152,
+          "span_sha256": "788890c8d1a128adf0dc359be300e2760ea89fc9684084c0978d1a3640e9fd0e"
+        }
+      ],
+      "links": [
+        {
+          "kind": "relays",
+          "to": "discovery_brief"
+        },
+        {
+          "kind": "extends",
+          "to": "asa_loop"
+        }
+      ],
+      "basis": "user_record",
+      "note": "The archive marks 3,616 missing bytes. The specification in the design document is a reviewed version."
+    },
+    {
+      "id": "recursive_build",
+      "actor": "Antigravity",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Add the reviewed discovery engine, calibrated discriminator checks, out-of-fold residual analysis and experimental design.",
+      "evidence": [
+        {
+          "ref": "rdoc",
+          "first": 10,
+          "last": 24,
+          "span_sha256": "e4bdebab90d8e692eee1f72bb78320ed772262c30451006d467d4dd983e7ee72"
+        },
+        {
+          "ref": "rdoc",
+          "first": 129,
+          "last": 138,
+          "span_sha256": "a80ec311ad5dba33f92750ea7d1ab501560712c555ad32c6ec128a3cf840bc2a"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "recursive_spec"
+        }
+      ],
+      "basis": "git_label"
+    },
+    {
+      "id": "rule_conversion",
+      "actor": "JT",
+      "role": "commission",
+      "preamble": "additional",
+      "claim": "Commission a separate self-extraction study of how to convert discriminative residuals into explicit reusable rules.",
+      "evidence": [
+        {
+          "ref": "priority1",
+          "first": 8,
+          "last": 30,
+          "span_sha256": "c80974c95ab8c88fef4b31269e48d1a49e6f0e08b7f4a585bda1e08557017b6e"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "asa_request"
+        }
+      ],
+      "basis": "user_record",
+      "note": "The mission presupposes an existing adversarial self-abstractor."
     },
     {
       "id": "capacity_request",
@@ -746,6 +1684,12 @@
           "first": 9,
           "last": 19,
           "span_sha256": "17243609a2152045227062ecbeed8671722bc35980e2d2042b69318067be469c"
+        },
+        {
+          "ref": "priority2",
+          "first": 8,
+          "last": 17,
+          "span_sha256": "a7346f11772b001fccc9315f9cf4a53275b86830344bb094a45d5ba8bede6a1c"
         }
       ],
       "links": [
@@ -783,6 +1727,39 @@
         }
       ],
       "basis": "linked_session"
+    },
+    {
+      "id": "api_mission",
+      "actor": "JT",
+      "role": "handoff",
+      "preamble": "additional",
+      "claim": "Commission consolidation of the generative, predictive and joint modes under ASA while keeping specialist interfaces independently usable.",
+      "evidence": [
+        {
+          "ref": "priority3",
+          "first": 10,
+          "last": 36,
+          "span_sha256": "bf5813cf7c62834b521333c0d48cfa3cccab68db8690bc8ca6bcbdcc84a7fed7"
+        },
+        {
+          "ref": "session",
+          "first": 3,
+          "last": 12,
+          "span_sha256": "ae47fd10a9e447593c30bea91f347c8d8b4f0594153b1dc112ee87ce4ecc062e"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "asa_loop"
+        },
+        {
+          "kind": "related",
+          "to": "inference_engine"
+        }
+      ],
+      "basis": "user_record",
+      "note": "Credit for directing the integration. The prompt may include drafted language."
     },
     {
       "id": "session_request",
@@ -831,6 +1808,10 @@
         {
           "kind": "responds",
           "to": "session_request"
+        },
+        {
+          "kind": "related",
+          "to": "api_mission"
         }
       ],
       "basis": "linked_session"
@@ -853,6 +1834,24 @@
           "first": 296,
           "last": 297,
           "span_sha256": "d107a85194f44b5fda9a59573a2704df594fac5c9bb50d84b4820db8292e0efc"
+        },
+        {
+          "ref": "priority2",
+          "first": 299,
+          "last": 299,
+          "span_sha256": "e59e9fb7f34b37bc9a08f082693766657b951d64be1e77411e19f10bbcbbda2a"
+        },
+        {
+          "ref": "priority2",
+          "first": 333,
+          "last": 335,
+          "span_sha256": "c15b0364f739d746bb6df32cb1e426684522dff3032bbb7ca4968a766a010d72"
+        },
+        {
+          "ref": "receipts",
+          "first": 61,
+          "last": 61,
+          "span_sha256": "3ae7e4960b3ae5f5b55b2e3cb0e18b84aebaff8156c966a9fd38b11cce5ce66e"
         }
       ],
       "links": [
@@ -898,16 +1897,34 @@
     },
     {
       "id": "review",
-      "actor": "Astra",
-      "role": "review",
+      "actor": "ChatGPT",
+      "role": "design_review",
       "preamble": "record",
-      "claim": "The H-ASA mission refers to Astra advice and an independent design review.",
+      "claim": "Deliver the independent H-ASA design review. Specify a learned director and critic, matched decoys, reversible removal tests, the ideal value of directing and a hierarchy-by-hint comparison.",
       "evidence": [
+        {
+          "ref": "receipts",
+          "first": 61,
+          "last": 63,
+          "span_sha256": "d1bc7116cc42ff320f1e634d36fdd2c6bb2c0a6c171e94db7f904a1258af36e9"
+        },
         {
           "ref": "session",
           "first": 303,
           "last": 309,
           "span_sha256": "ea85877ca79f33ae00a9ff87590b3288c600a00510979650139fda69a688cfe1"
+        },
+        {
+          "ref": "priority2",
+          "first": 338,
+          "last": 347,
+          "span_sha256": "4fb00b63b4538a960328960853267768ab0c0faa6ef2be9775bfc8a209849f66"
+        },
+        {
+          "ref": "agentreport",
+          "first": 51,
+          "last": 62,
+          "span_sha256": "2b52d723fd769268377726340b476e1b5893844d0c9e69db34db6a7ad587cb19"
         }
       ],
       "links": [
@@ -916,8 +1933,75 @@
           "to": "hierarchy"
         }
       ],
-      "note": "Indirect reference only. The attachment and any specific authorship of its ideas remain unresolved.",
-      "basis": "review_mention"
+      "note": "The project calls this review Astra. The saved three-page ChatGPT document and agent report agree on the hidden-sign example. Count the review once.",
+      "basis": "document_match",
+      "attributed_as": "Astra"
+    },
+    {
+      "id": "director_brief",
+      "actor": "ChatGPT",
+      "role": "drafting",
+      "preamble": "additional",
+      "claim": "Draft the mission to learn direction from human advice, delegate recursively and test whether hierarchy pays under limited resources.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 63,
+          "last": 63,
+          "span_sha256": "33bed8e816297b09cb8a6a1a65228fa89c57a2a26e1872054bdc2091e347a9e6"
+        },
+        {
+          "ref": "priority2",
+          "first": 342,
+          "last": 383,
+          "span_sha256": "db1032c2aa6fdbd77248c443cbc11be4a4c3f60b21b17c6abe409793fdc5652b"
+        },
+        {
+          "ref": "priority2",
+          "first": 398,
+          "last": 424,
+          "span_sha256": "7254791415e5784480f54552c2dab4666261b0f9a0ad81885ce8d10ebe29a72a"
+        }
+      ],
+      "links": [
+        {
+          "kind": "develops",
+          "to": "review"
+        }
+      ],
+      "basis": "conversation_match"
+    },
+    {
+      "id": "director_handoff",
+      "actor": "JT",
+      "role": "handoff",
+      "preamble": "additional",
+      "claim": "Send the design review and recursive mission to the implementation thread alongside the existing proposal.",
+      "evidence": [
+        {
+          "ref": "priority2",
+          "first": 338,
+          "last": 347,
+          "span_sha256": "4fb00b63b4538a960328960853267768ab0c0faa6ef2be9775bfc8a209849f66"
+        },
+        {
+          "ref": "session",
+          "first": 303,
+          "last": 311,
+          "span_sha256": "0fb9d652f7536fbbc64dc40bea1fcc367127c09ecef65672f8681b38554d7eb7"
+        }
+      ],
+      "links": [
+        {
+          "kind": "relays",
+          "to": "director_brief"
+        },
+        {
+          "kind": "related",
+          "to": "hierarchy"
+        }
+      ],
+      "basis": "user_record"
     },
     {
       "id": "director_theory",
@@ -937,6 +2021,12 @@
           "first": 217,
           "last": 227,
           "span_sha256": "94055ea3fd1c7f65b171bbb28ce9ecbd940885e60475ef797504c3e0e99791f1"
+        },
+        {
+          "ref": "agentreport",
+          "first": 51,
+          "last": 57,
+          "span_sha256": "0781cc053ab27d3a57ac40b60925f81631abfa0615dc781ee1e9fa15997d145a"
         }
       ],
       "links": [
@@ -947,6 +2037,10 @@
         {
           "kind": "cites",
           "to": "review"
+        },
+        {
+          "kind": "responds",
+          "to": "director_handoff"
         }
       ],
       "note": "Inspected Lean statement for a finite integer-valued decision model. Proof checking was outside this audit.",
@@ -980,6 +2074,38 @@
         {
           "kind": "related",
           "to": "director_theory"
+        }
+      ],
+      "basis": "linked_session"
+    },
+    {
+      "id": "director_test",
+      "actor": "Gemini",
+      "role": "measurement",
+      "preamble": "result",
+      "claim": "Run the matched flat versus hierarchical, with versus without human advice test on 120 synthetic tasks. The earlier design and the experiment have separate credits.",
+      "evidence": [
+        {
+          "ref": "session",
+          "first": 311,
+          "last": 314,
+          "span_sha256": "91451f3a8d7938d17abb9b8c0a48f1bf41d4766af580147eeb8bb65bcbcff92c"
+        },
+        {
+          "ref": "agentreport",
+          "first": 29,
+          "last": 38,
+          "span_sha256": "e530ad17dc42afe18c03ca9665d6559ab3b7ed27687f78ef9cd80b7381c586fb"
+        }
+      ],
+      "links": [
+        {
+          "kind": "tests",
+          "to": "director"
+        },
+        {
+          "kind": "uses",
+          "to": "review"
         }
       ],
       "basis": "linked_session"
@@ -1100,6 +2226,127 @@
       "note": "This assignment is a documented proposal. It cannot establish which parts Gemini received."
     },
     {
+      "id": "music_landscape",
+      "actor": "JT",
+      "role": "experiment_request",
+      "preamble": "additional",
+      "claim": "Request a music test of compression minima and a feature that bridges local optima. Attribute the motivating theory to Astra.",
+      "evidence": [
+        {
+          "ref": "priority0",
+          "first": 21,
+          "last": 22,
+          "span_sha256": "d7b487e71cf53133025065080a49ce07b959b377fdc9b888a3a50c66ff93d86e"
+        },
+        {
+          "ref": "priority4",
+          "first": 419,
+          "last": 428,
+          "span_sha256": "e55dab1e4fc4cb8976d7c166902b53a501e860b43066e33bf544b25b6721b75b"
+        },
+        {
+          "ref": "priority4",
+          "first": 714,
+          "last": 723,
+          "span_sha256": "a2555f46079c4ac8cf7f40bd55e56c440c0683a9c476be7975513a86ec91de47"
+        },
+        {
+          "ref": "wormreport",
+          "first": 1,
+          "last": 5,
+          "span_sha256": "0dd4be3ad39a0ebdc60c1c6251f84594b1470536e106905daff1f334841c62e7"
+        }
+      ],
+      "links": [],
+      "basis": "user_record",
+      "note": "Repeated opening turns count as one request."
+    },
+    {
+      "id": "layer_request",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Extract and subtract successive layers of features. Reconstruct by solving across layers, test mutual information and stop at the sampling-error limit.",
+      "evidence": [
+        {
+          "ref": "priority4",
+          "first": 461,
+          "last": 478,
+          "span_sha256": "3146753b47e7790f4a16007c55ba8c6d2a9230de2348b3645c694502630806c4"
+        },
+        {
+          "ref": "receipts",
+          "first": 59,
+          "last": 59,
+          "span_sha256": "9a48e6cff2aa6791c6a90e3e390144a2e62b09ed476c99938c94aa72a9f0e771"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "music_landscape"
+        }
+      ],
+      "basis": "user_record",
+      "note": "This specifies the procedure and stopping principle. The detailed conditional test and one-bit switch are additional choices."
+    },
+    {
+      "id": "layer_code",
+      "actor": "Antigravity",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement conditional-information screening, a resampled floor, optional joint refitting and a one-bit model switch in Autoseed Graph.",
+      "evidence": [
+        {
+          "ref": "receipts",
+          "first": 59,
+          "last": 59,
+          "span_sha256": "9a48e6cff2aa6791c6a90e3e390144a2e62b09ed476c99938c94aa72a9f0e771"
+        },
+        {
+          "ref": "wormreport",
+          "first": 131,
+          "last": 141,
+          "span_sha256": "5493d4c75de7f8ee8862be6f6a4a42eb103f9d34958fb9da638b964834bc60df"
+        },
+        {
+          "ref": "priority3",
+          "first": 103,
+          "last": 111,
+          "span_sha256": "69b4c40ef01a879745e8935048d6f8324a56f39c2b340e03cdceba09ba160869"
+        },
+        {
+          "ref": "wormreport",
+          "first": 165,
+          "last": 168,
+          "span_sha256": "a266c588c14ed830455c9bd06a81591f17cb0406b3f6f73bb37b9ec95b6b7680"
+        },
+        {
+          "ref": "wormreport",
+          "first": 176,
+          "last": 176,
+          "span_sha256": "99aa1595db1d84e48f0af7376d9cc3bb40d5e1bd21c2d2d47b4c12d9fc384040"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "layer_request"
+        }
+      ],
+      "basis": "git_label",
+      "note": "The external source is pinned separately in the record. First proposal of the exact calibration and switch is open.",
+      "external_source": {
+        "commit": "c204afc5abab8081859eba421b7dac7900f77e7f",
+        "path": "autoseed_graph/layer_cake.py",
+        "url": "https://github.com/jutaipal/autoseed_graph/blob/c204afc5abab8081859eba421b7dac7900f77e7f/autoseed_graph/layer_cake.py",
+        "blob": "744650b5c9db82bb380be1ec946b5a5fe0bb3bcc",
+        "repository": "jutaipal/autoseed_graph",
+        "git_author": "Antigravity Agent",
+        "git_author_date": "2026-12-29T20:33:25Z"
+      }
+    },
+    {
       "id": "music_compression",
       "actor": "Antigravity",
       "role": "experiment_design",
@@ -1117,16 +2364,65 @@
           "first": 131,
           "last": 141,
           "span_sha256": "5493d4c75de7f8ee8862be6f6a4a42eb103f9d34958fb9da638b964834bc60df"
+        },
+        {
+          "ref": "priority4",
+          "first": 471,
+          "last": 483,
+          "span_sha256": "9d785883be9c339f7dbc209a461d2e7a37c04abdb5ae7371cab1614843f16c56"
+        },
+        {
+          "ref": "wormreport",
+          "first": 143,
+          "last": 150,
+          "span_sha256": "b9e8dae4c9b10f0de3dde294cb26fc5db8d9081fc9ebd96a970f5ed9a36a31b7"
+        },
+        {
+          "ref": "wormreport",
+          "first": 165,
+          "last": 168,
+          "span_sha256": "a266c588c14ed830455c9bd06a81591f17cb0406b3f6f73bb37b9ec95b6b7680"
         }
       ],
       "links": [
         {
           "kind": "related",
           "to": "hierarchy_design"
+        },
+        {
+          "kind": "responds",
+          "to": "layer_request"
+        },
+        {
+          "kind": "uses",
+          "to": "layer_code"
         }
       ],
       "basis": "git_label",
-      "note": "The report credits the earlier theory. The conversation that selected the Layer Cake algorithm remains a separate recovery target."
+      "note": "The music report compares methods. The earlier feature-subtraction request and the cross-repository code are credited separately."
+    },
+    {
+      "id": "layer_feedback",
+      "actor": "JT",
+      "role": "handoff",
+      "preamble": "additional",
+      "claim": "Relay a rare-class failure from another musical application back to the Layer Cake thread for investigation.",
+      "evidence": [
+        {
+          "ref": "priority4",
+          "first": 498,
+          "last": 504,
+          "span_sha256": "2e91a30a25e0a795f2548674677574f8780ad34f6aecb12405b67fa911abe2c9"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "layer_code"
+        }
+      ],
+      "basis": "user_record",
+      "note": "A relayed diagnostic. No independent replication or origin claim."
     },
     {
       "id": "mix_request",
@@ -1582,6 +2878,52 @@
       "basis": "git_label"
     },
     {
+      "id": "vision_request",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Define novelty in terms of new features or unusual combinations, then request an earlier-era test against later work and an out-of-distribution comparison.",
+      "evidence": [
+        {
+          "ref": "priority4",
+          "first": 8,
+          "last": 17,
+          "span_sha256": "3458a8a403004a579660f2ee29bf06b2ef9bde28f343d9f920da52b2771c4d87"
+        },
+        {
+          "ref": "receipts",
+          "first": 65,
+          "last": 65,
+          "span_sha256": "4d051dbfd1ec61ea1dcaf1c258ee6bfa43d18c80f8904beebdf518e1f89100af"
+        }
+      ],
+      "links": [],
+      "basis": "user_record",
+      "note": "The second prompt adopts a plan. The exact origin of the retrodiction test is open."
+    },
+    {
+      "id": "vision_design",
+      "actor": "Antigravity",
+      "role": "experiment_design",
+      "preamble": "additional",
+      "claim": "Specify historical cutoffs, operators with controls and a separate out-of-distribution study for the visionary branch.",
+      "evidence": [
+        {
+          "ref": "vision",
+          "first": 3,
+          "last": 18,
+          "span_sha256": "d4d19308398fa19ae44f0d553cb688eb62bd5d05cb504611fda5b245cc1a76cf"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "vision_request"
+        }
+      ],
+      "basis": "git_label"
+    },
+    {
       "id": "vision_handoff",
       "actor": "JT",
       "role": "commission",
@@ -1595,9 +2937,14 @@
           "span_sha256": "a950f3a6e68c96adf41fb0afd9ef7186847e7f337b269e7707d3a9f6aaee5cf1"
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "kind": "related",
+          "to": "vision_design"
+        }
+      ],
       "basis": "user_record",
-      "note": "The message explicitly relays another thread. It leaves the origin of the earlier method open."
+      "note": "This is a transfer into the music session. The earlier creative hypothesis has its own record."
     },
     {
       "id": "ordinary_vision",
@@ -1988,6 +3335,64 @@
       "note": "Implementation is pinned to the Git label. The music log supplies closely matching instructions but no per-commit model receipt."
     },
     {
+      "id": "primitive_code",
+      "actor": "Antigravity",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Expose periodic transforms and composition of already accepted features in the adviser protocol.",
+      "evidence": [
+        {
+          "ref": "prims",
+          "first": 75,
+          "last": 103,
+          "span_sha256": "848022f9a6ff64a685b20396d1eebb549f12b473bfe5afb34417e3639bbad55e"
+        },
+        {
+          "ref": "prims",
+          "first": 390,
+          "last": 398,
+          "span_sha256": "fa3c4993daeea55e62047364bce20129bbcb933e1f2080c3cee6353ffbb52303"
+        }
+      ],
+      "links": [],
+      "basis": "git_label",
+      "note": "The implementation is pinned. Who chose the original set of operators is open."
+    },
+    {
+      "id": "primitive_adoption",
+      "actor": "JT",
+      "role": "commission",
+      "preamble": "additional",
+      "claim": "Ask what the existing lens and composition branch contains and request adoption and further primitives.",
+      "evidence": [
+        {
+          "ref": "priority1",
+          "first": 461,
+          "last": 463,
+          "span_sha256": "3a94d81cd290c0251c37ca67ceeb894f0797e166fdbc8109e3436a529a5c50ad"
+        },
+        {
+          "ref": "priority1",
+          "first": 485,
+          "last": 497,
+          "span_sha256": "bab9b903ab1fe09a4ff524c3c08795e8d9d204e318ec3218dcbaedee3fcf9c87"
+        },
+        {
+          "ref": "priority1",
+          "first": 507,
+          "last": 512,
+          "span_sha256": "866a6c928be48f493c8334fa292520c6e125cd71b8deb376b7a4bef569ef4c8c"
+        }
+      ],
+      "links": [
+        {
+          "kind": "refers_to",
+          "to": "primitive_code"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
       "id": "sc_origin",
       "actor": "JT",
       "role": "proposal",
@@ -2096,6 +3501,28 @@
       "note": "The archive names Gemini/Antigravity for SC. The commit has the matching Git label."
     },
     {
+      "id": "api_review_request",
+      "actor": "JT",
+      "role": "commission",
+      "preamble": "additional",
+      "claim": "Ask the unified API thread to inspect SemanticComposer and provide a prompt for a simpler interface for people and AI.",
+      "evidence": [
+        {
+          "ref": "priority3",
+          "first": 280,
+          "last": 292,
+          "span_sha256": "247201518db4fd032edf0ea9150a90a3601e10452159b48d42c0ed1542bacc9f"
+        }
+      ],
+      "links": [
+        {
+          "kind": "reviews",
+          "to": "sc"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
       "id": "api_advice",
       "actor": "API",
       "role": "review",
@@ -2107,16 +3534,32 @@
           "first": 2265,
           "last": 2285,
           "span_sha256": "89e0ad0d9a05e9f42060d0634203de7c2703919edecee9fc2bc2a3c3e6d754eb"
+        },
+        {
+          "ref": "priority3",
+          "first": 280,
+          "last": 292,
+          "span_sha256": "247201518db4fd032edf0ea9150a90a3601e10452159b48d42c0ed1542bacc9f"
+        },
+        {
+          "ref": "receipts",
+          "first": 65,
+          "last": 65,
+          "span_sha256": "4d051dbfd1ec61ea1dcaf1c258ee6bfa43d18c80f8904beebdf518e1f89100af"
         }
       ],
       "links": [
         {
           "kind": "reviews",
           "to": "sc"
+        },
+        {
+          "kind": "related",
+          "to": "api_review_request"
         }
       ],
       "basis": "relayed_advice",
-      "note": "The source thread is named. The reviewer and model are not independently identified."
+      "note": "The sending request and the receiving quotation agree on the API thread. The originating assistant reply and exact model remain missing."
     },
     {
       "id": "sc_numeric",
@@ -2875,290 +4318,337 @@
       "path": "README.md",
       "git_author": "jutaipal",
       "git_author_date": "2026-12-29T11:41:03Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/697006625ca722e1465a89085ce8312a17ce11bb/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/697006625ca722e1465a89085ce8312a17ce11bb/README.md",
+      "blob": "2ce593734420b97a1885e9ad71c386264e8ef7f1"
     },
     "ad3eaba": {
       "commit": "ad3eabaaa1f4ab04eb6d629feb0ca460f81aa60b",
       "path": "inference_self_abstraction/README.md",
       "git_author": "Antigravity Agent",
       "git_author_date": "2026-12-29T14:43:11Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/ad3eabaaa1f4ab04eb6d629feb0ca460f81aa60b/inference_self_abstraction/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/ad3eabaaa1f4ab04eb6d629feb0ca460f81aa60b/inference_self_abstraction/README.md",
+      "blob": "4ed9bbab4e701025dce31793e1a771b89a4b0309"
     },
     "301c820": {
       "commit": "301c82023eadbc5d98ddda80e40d1222c4775dc3",
       "path": "san/session/engine.py",
       "git_author": "Antigravity Agent",
       "git_author_date": "2026-12-30T10:31:52Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/301c82023eadbc5d98ddda80e40d1222c4775dc3/san/session/engine.py"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/301c82023eadbc5d98ddda80e40d1222c4775dc3/san/session/engine.py",
+      "blob": "7eb0cca5b48c776b2aa3a7eedefe2a16862fa711"
     },
     "88eb3591": {
       "commit": "88eb3591187b9920ad12e8499760fed054bec1a1",
       "path": "san/visionary/semantic_composer.py",
       "git_author": "Antigravity Agent",
       "git_author_date": "2027-01-01T10:46:14Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/88eb3591187b9920ad12e8499760fed054bec1a1/san/visionary/semantic_composer.py"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/88eb3591187b9920ad12e8499760fed054bec1a1/san/visionary/semantic_composer.py",
+      "blob": "6d85000ef6a04f5226d0beb36c47c3e436ca007e"
     },
     "9eebf544": {
       "commit": "9eebf544cbc873fd13200f9c3fd4eca5a1369923",
       "path": "san/visionary/semantic_composer.py",
       "git_author": "Antigravity Agent",
       "git_author_date": "2027-01-01T11:03:06Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/9eebf544cbc873fd13200f9c3fd4eca5a1369923/san/visionary/semantic_composer.py"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/9eebf544cbc873fd13200f9c3fd4eca5a1369923/san/visionary/semantic_composer.py",
+      "blob": "e73fe6f8755eac7ac70680eb1725929289711665"
     },
     "96d58090": {
       "commit": "96d58090fab81d7cca4c952fb49ab8a0fc814814",
       "path": "san/hasa/topology.py",
       "git_author": "Antigravity Agent",
       "git_author_date": "2026-12-31T22:32:55Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/96d58090fab81d7cca4c952fb49ab8a0fc814814/san/hasa/topology.py"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/96d58090fab81d7cca4c952fb49ab8a0fc814814/san/hasa/topology.py",
+      "blob": "df349cc082b8cf81c6a6b22b02c0f2600cff63bc"
     },
     "8bc3e719": {
       "commit": "8bc3e7199d4b29a1568319db75168bfc95168050",
       "path": "san/hasa/orchestrator.py",
       "git_author": "Antigravity Agent",
       "git_author_date": "2026-12-30T13:27:49Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/8bc3e7199d4b29a1568319db75168bfc95168050/san/hasa/orchestrator.py"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/8bc3e7199d4b29a1568319db75168bfc95168050/san/hasa/orchestrator.py",
+      "blob": "993cfac964189d2bc6ae6a0d2e25c387b5cb8e2a"
     },
     "2b2a9607": {
       "commit": "2b2a960772212b3fcf47c0d316778b039e432c31",
       "path": "adversarial_self_abstractor/proofs/HASADirectingTheory.lean",
       "git_author": "Antigravity Agent",
       "git_author_date": "2026-12-30T13:38:54Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/2b2a960772212b3fcf47c0d316778b039e432c31/adversarial_self_abstractor/proofs/HASADirectingTheory.lean"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/2b2a960772212b3fcf47c0d316778b039e432c31/adversarial_self_abstractor/proofs/HASADirectingTheory.lean",
+      "blob": "7edddd40c0e8b971d2c1d7d0bfd40c525fec29bd"
     },
     "77664c8c": {
       "commit": "77664c8c0cf2bbe2b1a54de72b47531f7d93979a",
       "path": "san/hasa/director.py",
       "git_author": "Antigravity Agent",
       "git_author_date": "2026-12-30T13:42:32Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/77664c8c0cf2bbe2b1a54de72b47531f7d93979a/san/hasa/director.py"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/77664c8c0cf2bbe2b1a54de72b47531f7d93979a/san/hasa/director.py",
+      "blob": "4a097d70d3b5f7d7e08533eda211a6166fc9729a"
     },
     "ec922015": {
       "commit": "ec9220157a2bbf34304a014523563271c873d5f4",
       "path": "san/hasa/urhasa/writer.py",
       "git_author": "jutaipal",
       "git_author_date": "2027-01-01T14:11:23Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/ec9220157a2bbf34304a014523563271c873d5f4/san/hasa/urhasa/writer.py"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/ec9220157a2bbf34304a014523563271c873d5f4/san/hasa/urhasa/writer.py",
+      "blob": "56b3119c743c17fb40124885af7a53031ba1e1c9"
     },
     "f63315d5": {
       "commit": "f63315d5a6496dc214df009da3e949ee24b1790b",
       "path": "san/hasa/polynomial_hierarchy.py",
       "git_author": "jutaipal",
       "git_author_date": "2027-01-01T13:59:52Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/f63315d5a6496dc214df009da3e949ee24b1790b/san/hasa/polynomial_hierarchy.py"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/f63315d5a6496dc214df009da3e949ee24b1790b/san/hasa/polynomial_hierarchy.py",
+      "blob": "644e941d7a57a740a2558750de00889b53b33361"
     },
     "fa3b0032": {
       "commit": "fa3b00324c97356b8d818b32acabd25fbdda19b4",
       "path": "benchmarks/urhasa/sc_hasa/README.md",
       "git_author": "jutaipal",
       "git_author_date": "2027-01-01T14:46:47Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/fa3b00324c97356b8d818b32acabd25fbdda19b4/benchmarks/urhasa/sc_hasa/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/fa3b00324c97356b8d818b32acabd25fbdda19b4/benchmarks/urhasa/sc_hasa/README.md",
+      "blob": "ea013869f6b76ba18b6d36f4cf02c276cefa8b78"
     },
     "9c084fa6": {
       "commit": "9c084fa6c7f1d0a5196913fd5146d97a84cebb47",
       "path": "adversarial_self_abstractor/particular/critics/README.md",
       "git_author": "jutaipal",
       "git_author_date": "2026-12-29T11:39:44Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/9c084fa6c7f1d0a5196913fd5146d97a84cebb47/adversarial_self_abstractor/particular/critics/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/9c084fa6c7f1d0a5196913fd5146d97a84cebb47/adversarial_self_abstractor/particular/critics/README.md",
+      "blob": "8a0a8c315319188269e24b4dad71c2c4c341bbc3"
     },
     "d0355d7a": {
       "commit": "d0355d7aedb541fbca074eb36db215348cfcdd48",
       "path": "experiments/sc_hasa_duality/README.md",
       "git_author": "jutaipal",
       "git_author_date": "2027-01-01T14:17:36Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/d0355d7aedb541fbca074eb36db215348cfcdd48/experiments/sc_hasa_duality/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/d0355d7aedb541fbca074eb36db215348cfcdd48/experiments/sc_hasa_duality/README.md",
+      "blob": "d4874747202d1fd1f24b77c6b5d145d7a1a62d77"
     },
     "1aca9fa8": {
       "commit": "1aca9fa8e7b0c88706fb0748918fdf2047ee706e",
       "path": "san/hasa/urhasa/discovery.py",
       "git_author": "jutaipal",
       "git_author_date": "2027-01-01T15:00:29Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1aca9fa8e7b0c88706fb0748918fdf2047ee706e/san/hasa/urhasa/discovery.py"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1aca9fa8e7b0c88706fb0748918fdf2047ee706e/san/hasa/urhasa/discovery.py",
+      "blob": "b17e924698b77a77bc407d9766e5ede08e1664ce"
     },
     "8e5597e2": {
       "commit": "8e5597e285354b650dc65cc89f862e914744dbbc",
       "path": "README.md",
       "git_author": "jutaipal",
       "git_author_date": "2027-01-01T13:42:59Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/8e5597e285354b650dc65cc89f862e914744dbbc/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/8e5597e285354b650dc65cc89f862e914744dbbc/README.md",
+      "blob": "4ebbc9c974c6a3d116be736283560cede2a35692"
     },
     "b7fe9995": {
       "commit": "b7fe99951cd1f489afa24752268eb855f7bf2095",
       "path": "README.md",
       "git_author": "jutaipal",
       "git_author_date": "2026-12-18T09:44:42Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/b7fe99951cd1f489afa24752268eb855f7bf2095/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/b7fe99951cd1f489afa24752268eb855f7bf2095/README.md",
+      "blob": "2e9bd7ce5192f3c6dcee66a31a14b9e1d3c357aa"
     },
     "ddc98fdc": {
       "commit": "ddc98fdc733790b8588b02cfaee637d822666ad8",
       "path": "README.md",
       "git_author": "jutaipal",
       "git_author_date": "2026-12-12T17:11:28Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/ddc98fdc733790b8588b02cfaee637d822666ad8/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/ddc98fdc733790b8588b02cfaee637d822666ad8/README.md",
+      "blob": "44db47afb40ef0ed0fdeadfa093c50429bc65acb"
     },
     "b44fb82d": {
       "commit": "b44fb82db78fc4a40e8ae3698cc7c088707bf070",
       "path": "README.md",
       "git_author": "jutaipal",
       "git_author_date": "2026-12-20T09:46:35Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/b44fb82db78fc4a40e8ae3698cc7c088707bf070/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/b44fb82db78fc4a40e8ae3698cc7c088707bf070/README.md",
+      "blob": "b9557c9e181c696693a164147511f53a8290b012"
     },
     "early": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2026-12-02-neural-network-rewiring/README.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-02-neural-network-rewiring/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-02-neural-network-rewiring/README.md",
+      "blob": "81f14b3c24c6e918ede775ce05573aa1a45f9ac5"
     },
     "recovery": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2026-12-12-repository-recovery/README.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-12-repository-recovery/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-12-repository-recovery/README.md",
+      "blob": "9bf50c2263287b896cd5e59b7e07936e1c946cc6"
     },
     "claude": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2026-12-17-cnn-scaling-trap-leakage/README.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-17-cnn-scaling-trap-leakage/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-17-cnn-scaling-trap-leakage/README.md",
+      "blob": "b51e34a727aa867e2d4a6ce2f5a76405ee238496"
     },
     "mr": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2026-12-17-mechanism-resolved-recursive-accessibility/README.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-17-mechanism-resolved-recursive-accessibility/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-17-mechanism-resolved-recursive-accessibility/README.md",
+      "blob": "42cabe593f15719620cfb9349fef9a235ddfdab2"
     },
     "prior": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2026-12-20-matrix-feature-revision/README.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-20-matrix-feature-revision/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-20-matrix-feature-revision/README.md",
+      "blob": "a082092ce36d474603e6442ae0cd126edca08684"
     },
     "session": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2026-12-30-san-unified-architecture.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-30-san-unified-architecture.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-30-san-unified-architecture.md",
+      "blob": "e7df1f0bba8e428ef825dde84b08d581cf0ae707"
     },
     "itsa": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2026-12-29-inference-time-self-abstraction.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-29-inference-time-self-abstraction.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-29-inference-time-self-abstraction.md",
+      "blob": "e270d426b614fa20b9d2b18a3aea9d2fce4fd189"
     },
     "ur": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2027-01-01-urhasa.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-urhasa.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-urhasa.md",
+      "blob": "3a2e2ade0bbc568bf77f618b1ae55b715495b468"
     },
     "dual": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2027-01-01-sc-hasa-duality.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-sc-hasa-duality.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-sc-hasa-duality.md",
+      "blob": "b3383ee2d9ee4d9673240ef71680751dfb9bb1f5"
     },
     "translate": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2027-01-01-urhasa-sc-hasa-translation.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-urhasa-sc-hasa-translation.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-urhasa-sc-hasa-translation.md",
+      "blob": "3d578cfc1aacd59f6acc1aacd7b48c40f05e9af9"
     },
     "ground": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2027-01-01-urhasa-active-grounding.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-urhasa-active-grounding.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-urhasa-active-grounding.md",
+      "blob": "5eac480ffc1c3e49c6f9bb1e3a56ab8bf0e47048"
     },
     "poly": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2027-01-01-san-math-self-abstraction.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-san-math-self-abstraction.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-san-math-self-abstraction.md",
+      "blob": "6f1f9e940665719008f8862833df5c4dbeb01f37"
     },
     "convert": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2027-01-01-hierarchical-conversion-roundtrips.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-hierarchical-conversion-roundtrips.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-hierarchical-conversion-roundtrips.md",
+      "blob": "bc0cd0ee3b4815b0f39dff5a05043fd0a78f3a31"
     },
     "common": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2027-01-01-urhasa-common-discovery.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-urhasa-common-discovery.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-urhasa-common-discovery.md",
+      "blob": "c1c8607045efdad75a36c8be9a05594cb63655cd"
     },
     "scope": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/README.md",
       "purpose": "Partial archive warning, lines 3–5. This early index does not enumerate later additions.",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/README.md",
+      "blob": "afc7c94e6a4300cbd51d3126cc3847c8df9fd9a2"
     },
     "capacity": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "2026-12-29-adversary-capacity.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/2026-12-29-adversary-capacity.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/2026-12-29-adversary-capacity.md",
+      "blob": "dbe0ce6ba4b9137cd86fd705b073b87f297a2889"
     },
     "loop": {
       "commit": "7fdb581b224987765bfa9db109ca3d4eada1715b",
       "path": "adversarial_self_abstractor/run_synthetic_loop.py",
       "git_author": "jutaipal",
       "git_author_date": "2026-12-28T01:03:20Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/7fdb581b224987765bfa9db109ca3d4eada1715b/adversarial_self_abstractor/run_synthetic_loop.py"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/7fdb581b224987765bfa9db109ca3d4eada1715b/adversarial_self_abstractor/run_synthetic_loop.py",
+      "blob": "44ae9ef4e2d9515e0dea89ee90608ef8b0f036c4"
     },
     "advice": {
       "commit": "932ca5c9dcc56ac11576d7d3baed3f0a4a765658",
       "path": "adversarial_self_abstractor/PROMPTS.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/932ca5c9dcc56ac11576d7d3baed3f0a4a765658/adversarial_self_abstractor/PROMPTS.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/932ca5c9dcc56ac11576d7d3baed3f0a4a765658/adversarial_self_abstractor/PROMPTS.md",
+      "blob": "8f5f025093eed286b39da39d08b8b02685dba51c"
     },
     "dream": {
       "commit": "95b78376d1a593f21bc21996bef713ddce038325",
       "path": "archive/dream_rewire.py",
       "git_author": "jutaipal",
       "git_author_date": "2026-12-12T17:18:38Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/95b78376d1a593f21bc21996bef713ddce038325/archive/dream_rewire.py"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/95b78376d1a593f21bc21996bef713ddce038325/archive/dream_rewire.py",
+      "blob": "09f2514cb19aa874b8e8a483f06f4025c84c3f0a"
     },
     "rewrite": {
       "commit": "95b78376d1a593f21bc21996bef713ddce038325",
       "path": "archive/algebraic_graph_rewrite.py",
       "git_author": "jutaipal",
       "git_author_date": "2026-12-12T17:18:38Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/95b78376d1a593f21bc21996bef713ddce038325/archive/algebraic_graph_rewrite.py"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/95b78376d1a593f21bc21996bef713ddce038325/archive/algebraic_graph_rewrite.py",
+      "blob": "1615e4fc8bb8587b165deebff73b188bdbc9d81a"
     },
     "trap": {
       "commit": "5a2f4674a207574a64667d1e18fc8260f6f92c29",
       "path": "benchmarks/mechanism_resolved/trap/README.md",
       "git_author": "Claude",
       "git_author_date": "2026-12-18T08:51:53Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/5a2f4674a207574a64667d1e18fc8260f6f92c29/benchmarks/mechanism_resolved/trap/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/5a2f4674a207574a64667d1e18fc8260f6f92c29/benchmarks/mechanism_resolved/trap/README.md",
+      "blob": "b7eb97b8ffec95ae40d84bed2a401ac4bcfe8f8e"
     },
     "raw": {
       "commit": "5a2f4674a207574a64667d1e18fc8260f6f92c29",
       "path": "benchmarks/mechanism_resolved/trap/models_71001_48000.tsv",
       "git_author": "Claude",
       "git_author_date": "2026-12-18T08:51:53Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/5a2f4674a207574a64667d1e18fc8260f6f92c29/benchmarks/mechanism_resolved/trap/models_71001_48000.tsv"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/5a2f4674a207574a64667d1e18fc8260f6f92c29/benchmarks/mechanism_resolved/trap/models_71001_48000.tsv",
+      "blob": "f2d374aefaefeeaea2cf16c88a5fef0a8d8a8fb8"
     },
     "mixed": {
       "commit": "4429b8724f689154978db58dd0d2785d82a85412",
       "path": "benchmarks/math_self_abstraction/README.md",
       "git_author": "jutaipal",
       "git_author_date": "2027-01-01T13:42:29Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/4429b8724f689154978db58dd0d2785d82a85412/benchmarks/math_self_abstraction/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/4429b8724f689154978db58dd0d2785d82a85412/benchmarks/math_self_abstraction/README.md",
+      "blob": "7b853833a03eda94308288741fd4fc3984272ab3"
     },
     "prices": {
       "commit": "4429b8724f689154978db58dd0d2785d82a85412",
       "path": "benchmarks/math_self_abstraction/results/compositions.json",
       "git_author": "jutaipal",
       "git_author_date": "2027-01-01T13:42:29Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/4429b8724f689154978db58dd0d2785d82a85412/benchmarks/math_self_abstraction/results/compositions.json"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/4429b8724f689154978db58dd0d2785d82a85412/benchmarks/math_self_abstraction/results/compositions.json",
+      "blob": "17ca0686277fde9889b1f3924a86bf06eaf017f1"
     },
     "test": {
       "commit": "932ca5c9dcc56ac11576d7d3baed3f0a4a765658",
       "path": "benchmarks/urhasa/sc_hasa/grounding/README.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/932ca5c9dcc56ac11576d7d3baed3f0a4a765658/benchmarks/urhasa/sc_hasa/grounding/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/932ca5c9dcc56ac11576d7d3baed3f0a4a765658/benchmarks/urhasa/sc_hasa/grounding/README.md",
+      "blob": "f9ae249c2f05cfd2c6ec7152b42d83a2a74d2d48"
     },
     "effect": {
       "commit": "932ca5c9dcc56ac11576d7d3baed3f0a4a765658",
       "path": "benchmarks/urhasa/sc_hasa/grounding/summary.json",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/932ca5c9dcc56ac11576d7d3baed3f0a4a765658/benchmarks/urhasa/sc_hasa/grounding/summary.json"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/932ca5c9dcc56ac11576d7d3baed3f0a4a765658/benchmarks/urhasa/sc_hasa/grounding/summary.json",
+      "blob": "28f1d8303f87164c13abb12bbc1a4169e6e26c97"
     },
     "sign": {
       "commit": "557cd59f70d4451abbf4affce358bff578457141",
       "path": "theory/REACHABILITY_TRAP.md",
       "git_author": "jutaipal",
       "git_author_date": "2026-12-18T00:10:39Z",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/557cd59f70d4451abbf4affce358bff578457141/theory/REACHABILITY_TRAP.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/557cd59f70d4451abbf4affce358bff578457141/theory/REACHABILITY_TRAP.md",
+      "blob": "c9d783708f162f15117e162dbef0d60253189b8c"
     },
     "reach": {
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2026-12-17-reachability-transfer-homology/README.md",
-      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-17-reachability-transfer-homology/README.md"
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-17-reachability-transfer-homology/README.md",
+      "blob": "3a61cc6aff342a8c3f37c341305b04bb1c4e22de"
     },
     "music": {
       "commit": "d4e10a5fe706a0caadb663b5e7f038d8bcd168db",
@@ -3351,19 +4841,239 @@
       "path": "adversarial_self_abstractor/particular/music_demo/README.md",
       "blob": "c2ca906e6ab7976c82d565fc58f0c648e6d1c2dd",
       "url": "https://github.com/jutaipal/self-abstracting-networks/blob/e890128019585d93a205693daab7df5136b39369/adversarial_self_abstractor/particular/music_demo/README.md"
+    },
+    "bool": {
+      "commit": "1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d",
+      "path": "archive/nonlinear_dream.py",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d/archive/nonlinear_dream.py",
+      "blob": "9afffdf2fe7b7c15303dfa6b58e4619847a472ca"
+    },
+    "discrete": {
+      "commit": "1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d",
+      "path": "archive/local_dream.py",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d/archive/local_dream.py",
+      "blob": "6d3e911060b1441d4f8bedea5a03bbc6f7b6ebba"
+    },
+    "continuous": {
+      "commit": "1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d",
+      "path": "archive/plastic_dream.py",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d/archive/plastic_dream.py",
+      "blob": "6460e4c505040157e35a29c37f61c915480ef6bf"
+    },
+    "localruns": {
+      "commit": "1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d",
+      "path": "archive/local_results.tsv",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d/archive/local_results.tsv",
+      "blob": "628b02e424f443f779cda79cbbaa73e15d76951b"
+    },
+    "gateruns": {
+      "commit": "1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d",
+      "path": "archive/plastic_results.tsv",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d/archive/plastic_results.tsv",
+      "blob": "60ea23896ea7a66c41569788fe67eeb2891c46c1"
+    },
+    "wake": {
+      "commit": "1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d",
+      "path": "archive/hasse_wake_sleep.py",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d/archive/hasse_wake_sleep.py",
+      "blob": "e3a6691457b721399135ac6320ea929075227b0d"
+    },
+    "wake2": {
+      "commit": "1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d",
+      "path": "archive/hasse_wake_sleep_extra.py",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d/archive/hasse_wake_sleep_extra.py",
+      "blob": "f9029c82c470f72003d7bf0c87f4104859c870e5"
+    },
+    "manifest": {
+      "commit": "1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d",
+      "path": "SHA256SUMS",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d/SHA256SUMS",
+      "blob": "bc347904e69fff46057c48d3ac1902adaa88ebad"
+    },
+    "algruns": {
+      "commit": "1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d",
+      "path": "archive/algebraic_graph_rewrite.tsv",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d/archive/algebraic_graph_rewrite.tsv",
+      "blob": "eb82f372ad57178b793aeb9f875730283afcd64e"
+    },
+    "hasse": {
+      "commit": "1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d",
+      "path": "archive/hasse_dream.py",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d/archive/hasse_dream.py",
+      "blob": "b2765ba875145c73b37fb59ab2b50ce1571bf108"
+    },
+    "priority0": {
+      "commit": "33b7adc0d275ccbe1d16a2f2c9494f26e6cbdcad",
+      "path": "docs/prompt_archives/INDEX.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/33b7adc0d275ccbe1d16a2f2c9494f26e6cbdcad/docs/prompt_archives/INDEX.md",
+      "blob": "1bea96f555aa50f1db27f708c5741759d1e50fc8"
+    },
+    "priority1": {
+      "commit": "33b7adc0d275ccbe1d16a2f2c9494f26e6cbdcad",
+      "path": "docs/prompt_archives/priority_1_adversarial_self_abstractor.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/33b7adc0d275ccbe1d16a2f2c9494f26e6cbdcad/docs/prompt_archives/priority_1_adversarial_self_abstractor.md",
+      "blob": "8dd922cfa1c8a0e9bdb130dc51d285a2f9d0c7e2"
+    },
+    "priority2": {
+      "commit": "33b7adc0d275ccbe1d16a2f2c9494f26e6cbdcad",
+      "path": "docs/prompt_archives/priority_2_autoseed_graph_layer_cake.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/33b7adc0d275ccbe1d16a2f2c9494f26e6cbdcad/docs/prompt_archives/priority_2_autoseed_graph_layer_cake.md",
+      "blob": "bf41a76b52540b9e686d6d65c3680932225b2319"
+    },
+    "priority3": {
+      "commit": "33b7adc0d275ccbe1d16a2f2c9494f26e6cbdcad",
+      "path": "docs/prompt_archives/priority_3_hasa_unified_api.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/33b7adc0d275ccbe1d16a2f2c9494f26e6cbdcad/docs/prompt_archives/priority_3_hasa_unified_api.md",
+      "blob": "516faa8eefe8bd28056fc29ff2026b80c65b22e0"
+    },
+    "priority4": {
+      "commit": "33b7adc0d275ccbe1d16a2f2c9494f26e6cbdcad",
+      "path": "docs/prompt_archives/priority_4_visionary_creativity_primitives.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/33b7adc0d275ccbe1d16a2f2c9494f26e6cbdcad/docs/prompt_archives/priority_4_visionary_creativity_primitives.md",
+      "blob": "938f7357b50b26c5767686d83635abef75340e89"
+    },
+    "receipts": {
+      "commit": "b9f8ff49d700e5d072b9cf085e2a6dfc306849ce",
+      "path": "benchmarks/attribution/RECOVERY.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/b9f8ff49d700e5d072b9cf085e2a6dfc306849ce/benchmarks/attribution/RECOVERY.md",
+      "blob": "9233cdee0c7b04d0f28ad07622bae1b08a45533a"
+    },
+    "proxy": {
+      "commit": "eaa072127007a9880887ae27d2bdbc8ed1c0e6f1",
+      "path": "experiments/shard_iid_proxy_trap.js",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eaa072127007a9880887ae27d2bdbc8ed1c0e6f1/experiments/shard_iid_proxy_trap.js",
+      "blob": "65bdd4d0c592eee3295e5812f4d439ed7368be97"
+    },
+    "proxydata": {
+      "commit": "eaa072127007a9880887ae27d2bdbc8ed1c0e6f1",
+      "path": "results/shard_iid_proxy_population.json",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eaa072127007a9880887ae27d2bdbc8ed1c0e6f1/results/shard_iid_proxy_population.json",
+      "blob": "a77c6ebd14f5478899546bf3fe9a2ab40a6fc546"
+    },
+    "shared": {
+      "commit": "1b91bb053e7ece3d7d77b6c876009b0fd78fe485",
+      "path": "theory/SelfAbstraction/SharedTrap.lean",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b91bb053e7ece3d7d77b6c876009b0fd78fe485/theory/SelfAbstraction/SharedTrap.lean",
+      "blob": "dd8b021781350b57a8c771a606f6f1590afbdc85"
+    },
+    "anchors": {
+      "commit": "cd781c02ce1d8ac742fae364a8e83360d49ad694",
+      "path": "theory/SelfAbstraction/AnchorPaths.lean",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/cd781c02ce1d8ac742fae364a8e83360d49ad694/theory/SelfAbstraction/AnchorPaths.lean",
+      "blob": "2c04c4c6ff62d8f3b1060d2ba2217d8a9d38e13e"
+    },
+    "sbench": {
+      "commit": "5b0d706861d29e07af490877098836d46c1f1f58",
+      "path": "theory/experiments/shared_sign_trap/experiment.py",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/5b0d706861d29e07af490877098836d46c1f1f58/theory/experiments/shared_sign_trap/experiment.py",
+      "blob": "b8fd3c54b31b79299c4dc3bc0e16cada095f2674"
+    },
+    "abench": {
+      "commit": "bd89d5416dd9c7b1e76b2ecb127993440279d9eb",
+      "path": "theory/experiments/anchor_paths/experiment.py",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/bd89d5416dd9c7b1e76b2ecb127993440279d9eb/theory/experiments/anchor_paths/experiment.py",
+      "blob": "28469b31ff84d11aed9f254d7c149420813680d9"
+    },
+    "sresults": {
+      "commit": "1b91bb053e7ece3d7d77b6c876009b0fd78fe485",
+      "path": "theory/experiments/shared_sign_trap/summary.tsv",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b91bb053e7ece3d7d77b6c876009b0fd78fe485/theory/experiments/shared_sign_trap/summary.tsv",
+      "blob": "1e4bb202c07c183578db5ee59b27ab3d4bc57102"
+    },
+    "aresults": {
+      "commit": "bd89d5416dd9c7b1e76b2ecb127993440279d9eb",
+      "path": "theory/experiments/anchor_paths/selected_risk.tsv",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/bd89d5416dd9c7b1e76b2ecb127993440279d9eb/theory/experiments/anchor_paths/selected_risk.tsv",
+      "blob": "bf1337d3c24cb1255770397f5da2474b46f334e4"
+    },
+    "reachdata": {
+      "commit": "da4309ae17bdba2dfa087b44c6aa7be0907380b1",
+      "path": "theory/experiments/reachability_trap/summary.json",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/da4309ae17bdba2dfa087b44c6aa7be0907380b1/theory/experiments/reachability_trap/summary.json",
+      "blob": "efb55fbcbc594fd4b2b4ae831fea9b9f01b0e0c7"
+    },
+    "equal": {
+      "commit": "144d9a30661647d84c1ab4532b1193f618b9f1bc",
+      "path": "theory/experiments/reachability_trap/equal_budget_summary.json",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/144d9a30661647d84c1ab4532b1193f618b9f1bc/theory/experiments/reachability_trap/equal_budget_summary.json",
+      "blob": "3d906eb7f206c57cfaa2b2057669b58368ee83ca"
+    },
+    "equaltsv": {
+      "commit": "c87e98c35c3063241e024f8ba107126d4b65a5d5",
+      "path": "theory/experiments/reachability_trap/equal_budget.tsv",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c87e98c35c3063241e024f8ba107126d4b65a5d5/theory/experiments/reachability_trap/equal_budget.tsv",
+      "blob": "ec9571e8dc87df0436e860066d837ced94e12f00"
+    },
+    "rdoc": {
+      "commit": "3831658401fec1cd5e2918036821ca020b9363c2",
+      "path": "adversarial_self_abstractor/RECURSIVE_DISCOVERY_DESIGN.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/3831658401fec1cd5e2918036821ca020b9363c2/adversarial_self_abstractor/RECURSIVE_DISCOVERY_DESIGN.md",
+      "blob": "a407589cdd5bb9a308234047471499d41579b2b8"
+    },
+    "prims": {
+      "commit": "79f257c870c538c1b4e097a6fd900e6e3843b2a0",
+      "path": "san/advisers/protocol.py",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/79f257c870c538c1b4e097a6fd900e6e3843b2a0/san/advisers/protocol.py",
+      "blob": "c321b9448ab60580d1b5d2c2264d1bbf58c6b4f9"
+    },
+    "vision": {
+      "commit": "c1d599be93ac07448b4e323e3fd3600c28a4fa79",
+      "path": "visionary_creativity/MISSION.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c1d599be93ac07448b4e323e3fd3600c28a4fa79/visionary_creativity/MISSION.md",
+      "blob": "617266ce9d512ce074ec8699bfd72842bc6d12cf"
+    },
+    "agentreport": {
+      "commit": "78df0a9022fb767dfdad39948506594a11ea1d52",
+      "path": "HASA_Recursive_Director_Agent_Report.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/78df0a9022fb767dfdad39948506594a11ea1d52/HASA_Recursive_Director_Agent_Report.md",
+      "blob": "e229996cee7fd0837afcabe059365dc217655b35"
+    },
+    "weighted": {
+      "commit": "1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d",
+      "path": "archive/weighted_hasse_dream.py",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d/archive/weighted_hasse_dream.py",
+      "blob": "8bb56a6626417a347219cae9070671bfa93b7e17"
     }
   },
   "revision": {
-    "previous": "4567ddcf74bef9da7829f3bff0227e18b5086be3",
+    "previous": "78df0a9022fb767dfdad39948506594a11ea1d52",
     "changes": [
-      "sc_origin now records the documented human proposal. Earliest coinage is open.",
-      "The music log ties sc and sc_numeric to Gemini and records an API review. The request, review and implementation have separate IDs.",
-      "peeler_review now includes the relayed Astra text. The initial design request is separate."
+      "Split prototype into the original dream trial and later rewrites. Credit snapshot preparation separately from intellectual origin.",
+      "Distinguish the proxy pair, strict local sign trap, expanded path, global certificate, numerical control and Claude staircase.",
+      "Match the independent H-ASA design and mission to their handoff. Separate user, drafting, review, formalisation and implementation roles.",
+      "Cross-check four Antigravity archives including the Layer Cake prompts in the music compression session. Keep the first ASA implementation unresolved."
     ],
     "archive_copy": {
       "commit": "82371f1e84506e475fd33e22ea5fb77fc657f98b",
       "path": "signed_recursive_autoseed/PROMPTS_ARCHIVE_2027_01_01.md",
       "blob": "56d668686896e1355fb77aaf05864bceefb16172"
+    },
+    "priority_copies": {
+      "priority0": {
+        "commit": "97e5eae8bf2de2a9994ec44158bc5c41225c8b0b",
+        "path": "signed_recursive_autoseed/prompt_archives/INDEX.md",
+        "blob": "1bea96f555aa50f1db27f708c5741759d1e50fc8"
+      },
+      "priority1": {
+        "commit": "97e5eae8bf2de2a9994ec44158bc5c41225c8b0b",
+        "path": "signed_recursive_autoseed/prompt_archives/priority_1_adversarial_self_abstractor.md",
+        "blob": "8dd922cfa1c8a0e9bdb130dc51d285a2f9d0c7e2"
+      },
+      "priority2": {
+        "commit": "97e5eae8bf2de2a9994ec44158bc5c41225c8b0b",
+        "path": "signed_recursive_autoseed/prompt_archives/priority_2_autoseed_graph_layer_cake.md",
+        "blob": "bf41a76b52540b9e686d6d65c3680932225b2319"
+      },
+      "priority3": {
+        "commit": "97e5eae8bf2de2a9994ec44158bc5c41225c8b0b",
+        "path": "signed_recursive_autoseed/prompt_archives/priority_3_hasa_unified_api.md",
+        "blob": "516faa8eefe8bd28056fc29ff2026b80c65b22e0"
+      },
+      "priority4": {
+        "commit": "97e5eae8bf2de2a9994ec44158bc5c41225c8b0b",
+        "path": "signed_recursive_autoseed/prompt_archives/priority_4_visionary_creativity_primitives.md",
+        "blob": "938f7357b50b26c5767686d83635abef75340e89"
+      }
     }
   }
 }
