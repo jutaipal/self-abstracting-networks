@@ -271,3 +271,79 @@ theorem off_centre : Shared.Unique sample 9 ∧ Closed sample ∧
 #eval Shared.candidates ([[0,1],[2,3]] : List (List Nat))
 
 end Arrow
+
+namespace Example
+
+-- Here every reading has two representatives. All eight fine paths in
+-- the supplied base graph project to the same unordered observations.
+def sensor (x : Nat) := if x < 8 then x % 4 else 4
+
+def routes : List (List Nat) :=
+  [[0,9,1,2,3],[0,9,5,6,7],[3,2,1,9,0],[3,2,1,9,4],
+   [4,9,1,2,3],[4,9,5,6,7],[7,6,5,9,0],[7,6,5,9,4]]
+
+def extra : List (List Nat) := [[0,8,1,2,3],[3,2,1,8,0]]
+
+theorem compatible (h : List Nat) (mem : h ∈ routes ++ extra) :
+    (h.map sensor).Perm [0,4,1,2,3] := by
+  simp only [routes,extra,List.cons_append,List.nil_append,List.mem_cons,
+    List.not_mem_nil, or_false] at mem
+  have normal : ([0,4,1,2,3] : List Nat).Perm [0,4,1,2,3] := List.Perm.refl _
+  have backwards : ([3,2,1,4,0] : List Nat).Perm [0,4,1,2,3] :=
+    List.reverse_perm [0,4,1,2,3]
+  rcases mem with h|h|h|h|h|h|h|h|h|h <;> subst_vars <;>
+    first | exact normal | exact backwards
+
+theorem singleton : Shared.Unique routes 9 := by
+  have result : Shared.candidates routes = [9] := by decide
+  constructor
+  · rw [← Shared.candidates_iff,result]; exact List.mem_cons_self ..
+  · intro x hx
+    rw [← Shared.candidates_iff,result] at hx
+    simpa using hx
+
+theorem no_midpoint : ∀ h ∈ routes, h[2]? ≠ some 9 := by
+  simp [routes]
+
+theorem reversed : Arrow.Closed routes := by
+  simp [Arrow.Closed,routes]
+
+theorem no_preferred_side (score : List Nat → Nat) : ¬ Arrow.oriented routes 9 score :=
+  Arrow.no_strict_arrow routes 9 singleton reversed score
+
+theorem lost : ¬∃ x, Shared.Common (routes ++ extra) x := by
+  rintro ⟨x,hx⟩
+  have result : Shared.candidates (routes ++ extra) = [] := by decide
+  rw [← Shared.candidates_iff,result] at hx
+  cases hx
+
+#eval Shared.candidates routes
+#eval Shared.candidates (routes.map (List.map sensor))
+#eval Shared.candidates (routes ++ extra)
+end Example
+
+#print axioms Shared.candidates_iff
+#print axioms Shared.permutations_share_everything
+#print axioms Shared.bypass_iff
+#print axioms Shared.forced_iff
+#print axioms Shared.unique_iff
+#print axioms Shared.more_histories
+#print axioms Shared.reverse_invariant
+#print axioms Shared.nodup_once
+#print axioms Shared.repetition
+#print axioms Shared.tag_iff
+#print axioms Shared.false_agreement
+#print axioms Arrow.exchange
+#print axioms Arrow.same_sides
+#print axioms Arrow.has_view
+#print axioms Arrow.no_strict_arrow
+#print axioms Arrow.symmetric_admission
+#print axioms Arrow.arrow_iff_exclude
+#print axioms Arrow.prefix_refinement
+#print axioms Arrow.off_centre
+#print axioms Example.compatible
+#print axioms Example.singleton
+#print axioms Example.no_midpoint
+#print axioms Example.reversed
+#print axioms Example.no_preferred_side
+#print axioms Example.lost

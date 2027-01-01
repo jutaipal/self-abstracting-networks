@@ -1,0 +1,65 @@
+{
+  "all_pairs": 1024,
+  "blueprint_count": 1,
+  "consistent_joint_rank_bits": 10,
+  "consistent_nested_bits": 10,
+  "consistent_pairs": 267,
+  "consistent_triples": 384,
+  "incompatible_pairs": 757,
+  "independent_oracle_mismatches": 0,
+  "mean_joint_bits": 10.7392578125,
+  "mean_nested_bits": 10.7392578125,
+  "mean_tagged_literal_bits": 11,
+  "mean_untagged_literal_bits": 10,
+  "multiple_valid_maps": 99,
+  "possible_maps": [
+    [
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0
+    ]
+  ],
+  "reversible_consistent": 19,
+  "reversible_pairs": 96,
+  "reversible_to_merging": 0,
+  "swap_coarse_laws_by_stride": [
+    [],
+    [
+      [
+        0,
+        1
+      ]
+    ]
+  ]
+}

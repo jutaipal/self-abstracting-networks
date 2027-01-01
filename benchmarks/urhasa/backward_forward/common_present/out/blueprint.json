@@ -1,0 +1,60 @@
+{
+  "base": "macro",
+  "conflicts": [
+    {
+      "axis": "timescale",
+      "concept_a": "macro",
+      "concept_b": "micro",
+      "resolution_rule": "Nested two-speed hierarchy: 'macro' anchors the slow macro cadence while 'micro' fires in fast micro-bursts strictly inside residual/turnaround windows.",
+      "value_a": "slow_macro",
+      "value_b": "fast_micro"
+    }
+  ],
+  "context_gates": [
+    "Active gate: P(F(x)) = G(P(x)) for every state x"
+  ],
+  "credits": [],
+  "gigo_coherence_checks": [
+    "Target intelligibility: output MUST remain natively coherent as 'science' (zero word-salad / random noise).",
+    "Orthogonality check: every source concept must remain individually recognizable on its assigned scale without cancelling another source.",
+    "Crystal preservation check: stripping the injected micro-motifs must still leave the intact macro skeleton of 'macro'."
+  ],
+  "guarantee_summary": "Cross-domain semantic composition: structural orthogonality & conflict nesting audited; NO statistical FWER/MDL guarantee (no numeric target y).",
+  "guarantee_tier": "structural_heuristic_no_fwer",
+  "has_formal_guarantee": false,
+  "injected": [
+    "micro"
+  ],
+  "inspiration_associations": [],
+  "instruction": "nested_inject(['macro', 'micro'] -> science)",
+  "kintsugi_shift_7d": null,
+  "kintsugi_vector_applied": false,
+  "locked_crystal_invariants": [
+    "preserve the large-scale update"
+  ],
+  "masterpiece_shift_7d": null,
+  "masterpiece_vector_applied": false,
+  "max_duration_s": null,
+  "mode": "nested_inject",
+  "nested_injection_rules": [
+    "Orthogonally nest [micro] 'within-fibre state choice' inside residual/transitional slots of [macro] without altering [macro]'s macro target landmarks."
+  ],
+  "orthogonality_score": 0.7418,
+  "redundant_warning": false,
+  "rendered_output": null,
+  "target_medium": "science",
+  "target_projections": [
+    "[macro -> science] Map granularity=hierarchical, timescale=slow_macro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'.",
+    "[micro -> science] Map granularity=discrete_atomic, timescale=fast_micro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'."
+  ],
+  "target_vector_7d": [
+    0.0,
+    -1.0,
+    -0.5,
+    -0.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "title": null
+}

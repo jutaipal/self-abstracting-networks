@@ -1,0 +1,48 @@
+[9]
+[0, 1, 2]
+[]
+[9]
+[0, 4, 1, 2, 3]
+[]
+'Shared.candidates_iff' depends on axioms: [propext, Quot.sound]
+'Shared.permutations_share_everything' depends on axioms: [propext]
+'Shared.bypass_iff' depends on axioms: [propext, Quot.sound]
+'Shared.forced_iff' depends on axioms: [propext, Quot.sound]
+'Shared.unique_iff' depends on axioms: [propext, Quot.sound]
+'Shared.more_histories' does not depend on any axioms
+'Shared.reverse_invariant' depends on axioms: [propext, Quot.sound]
+'Shared.nodup_once' depends on axioms: [propext]
+'Shared.repetition' depends on axioms: [propext, Quot.sound]
+'Shared.tag_iff' depends on axioms: [propext, Quot.sound]
+'Shared.false_agreement' depends on axioms: [propext, Quot.sound]
+'Arrow.exchange' depends on axioms: [propext]
+'Arrow.same_sides' depends on axioms: [propext]
+'Arrow.has_view' depends on axioms: [propext]
+'Arrow.no_strict_arrow' depends on axioms: [propext]
+'Arrow.symmetric_admission' depends on axioms: [propext]
+'Arrow.arrow_iff_exclude' depends on axioms: [propext]
+'Arrow.prefix_refinement' depends on axioms: [propext]
+'Arrow.off_centre' depends on axioms: [propext, Quot.sound]
+'Example.compatible' depends on axioms: [propext]
+'Example.singleton' depends on axioms: [propext, Quot.sound]
+'Example.no_midpoint' depends on axioms: [propext, Quot.sound]
+'Example.reversed' depends on axioms: [propext, Quot.sound]
+'Example.no_preferred_side' depends on axioms: [propext, Quot.sound]
+'Example.lost' depends on axioms: [propext, Quot.sound]
+'Scales.required' does not depend on any axioms
+'Scales.exact_iff' does not depend on any axioms
+'Scales.unique_rule' does not depend on any axioms
+'Scales.agreement_all_steps' does not depend on any axioms
+'Scales.coarse_period' does not depend on any axioms
+'Scales.run_first' does not depend on any axioms
+'Scales.no_coarse_merger' does not depend on any axioms
+'Scales.two_as_one' does not depend on any axioms
+'Scales.stride_matters' does not depend on any axioms
+'Scales.assemble_correct' does not depend on any axioms
+'Scales.decompose' does not depend on any axioms
+'Expansion.replay' does not depend on any axioms
+'Expansion.message_size' depends on axioms: [propext]
+'Expansion.output_size' depends on axioms: [propext]
+'Expansion.compose_code' does not depend on any axioms
+'Scales.no_strict_growth_on_return' does not depend on any axioms
+'Scales.coarse_onto' does not depend on any axioms
