@@ -114,6 +114,8 @@ class CompositionBlueprint:
     credits: List[str] = field(default_factory=list)
     masterpiece_vector_applied: bool = False
     masterpiece_shift_7d: Optional[List[float]] = None
+    kintsugi_vector_applied: bool = False
+    kintsugi_shift_7d: Optional[List[float]] = None
     inspiration_associations: List[Tuple[str, float]] = field(default_factory=list)
     target_vector_7d: Optional[List[float]] = None
     has_formal_guarantee: bool = False
@@ -141,6 +143,8 @@ class CompositionBlueprint:
             "redundant_warning": self.redundant_warning,
             "masterpiece_vector_applied": self.masterpiece_vector_applied,
             "masterpiece_shift_7d": self.masterpiece_shift_7d,
+            "kintsugi_vector_applied": self.kintsugi_vector_applied,
+            "kintsugi_shift_7d": self.kintsugi_shift_7d,
             "inspiration_associations": [[n, round(s, 4)] for n, s in self.inspiration_associations],
             "target_vector_7d": self.target_vector_7d,
             "conflicts": [c.to_dict() for c in self.conflicts],
@@ -400,6 +404,142 @@ def _default_concept_library() -> Dict[str, StructuralConcept]:
             },
             aliases=("masterpiece", "masterpieces", "magnum opus"),
         ),
+        StructuralConcept(
+            name="kintsugi",
+            domain="craft",
+            granularity="discrete_atomic",
+            timescale="dual_nested",
+            topology="branched_tree",
+            density=0.44,
+            syncopation=0.68,
+            tension=0.74,
+            macro_invariants=(
+                "Preserve repeatable systematic imperfections as the artist's unmistakable signature rather than smoothing them to the mean",
+                "Highlight every structural fracture seam with deliberate golden harmonic/timbral emphasis (kintsugi gold seam)",
+            ),
+            injectable_motifs=(
+                "Consistent micro-rubato drag/push and bruised blue-note/Lydian crack recurring across every movement",
+                "Golden-seam harmonic chime/bow-rosin grit spotlighting phrase transitions instead of hiding seams",
+            ),
+            medium_projections={
+                "music": "Repeatable human micro-rubato asymmetry, bow-rosin grit, and golden overtone highlights along phrase seams.",
+                "visual_art": "Visible fracture seams traced with luminous gold leaf rather than invisible repair.",
+                "poetry": "Intentional prosodic stutter or slant-rhyme recurring as a structural signature.",
+            },
+            aliases=("kintsugi", "golden seam", "systematic imperfection", "systematic error", "wabi-sabi"),
+        ),
+        StructuralConcept(
+            name="bach_cello_suites",
+            domain="music",
+            granularity="continuous",
+            timescale="slow_macro",
+            topology="linear_arc",
+            density=0.42,
+            syncopation=0.30,
+            tension=0.68,
+            macro_invariants=(
+                "Sustain resonant bowed-cello compound polyphony (bass pedal + singing tenor line implied by one voice)",
+                "Preserve woody low-mid gravity (65–880 Hz) and natural bow-stroke breathing space",
+            ),
+            injectable_motifs=(
+                "Broken-chord cello prelude arpeggio ascending from open D/C string into singing upper A-string lament",
+                "Expressive cello portamento slide and warm bridge-formant vibrato on long cadence holds",
+            ),
+            medium_projections={
+                "music": "Resonant solo bowed cello combining bass gravity, vocal portamento, and compound Baroque arpeggios.",
+                "poetry": "Single unadorned voice carrying simultaneous inner bass refrain and upper lyrical line.",
+            },
+            aliases=("bach cello", "cello suite", "cello suites", "solo cello", "cello"),
+        ),
+        StructuralConcept(
+            name="rachmaninoff_romantic",
+            domain="music",
+            granularity="continuous",
+            timescale="slow_macro",
+            topology="linear_arc",
+            density=0.72,
+            syncopation=0.35,
+            tension=0.90,
+            macro_invariants=(
+                "Build sweeping long-breathed chromatic arcs that surge toward overwhelming emotional peaks before subsiding",
+                "Interweave dark inner counter-melodies beneath a soaring cantabile top voice",
+            ),
+            injectable_motifs=(
+                "Lush minor-to-major chromatic suspension swelling across 4 bars into a radiant bell-like climax",
+                "Rolling low-register arpeggiated accompaniment lifting a slow singing string melody",
+            ),
+            medium_projections={
+                "music": "Late-romantic sweeping string & piano swells, dark inner counter-lines, and cathartic climaxes.",
+            },
+            aliases=("rachmaninoff", "late romantic", "romantic strings"),
+        ),
+        StructuralConcept(
+            name="coltrane_sheets",
+            domain="music",
+            granularity="hierarchical",
+            timescale="dual_nested",
+            topology="cyclic_loop",
+            density=0.84,
+            syncopation=0.78,
+            tension=0.88,
+            macro_invariants=(
+                "Anchor deep hypnotic modal pedal drones while upper voices ascend in ecstatic harmonic waves",
+                "Escalate harmonic substitution density smoothly without losing spiritual pulse",
+            ),
+            injectable_motifs=(
+                "Rapid cascading 'sheets of sound' modal arpeggio runs strictly over held drone pedals",
+                "Major-third cyclic modulation steps lifting tension into luminous modal release",
+            ),
+            medium_projections={
+                "music": "Modal pedal drones supporting dense cascading arpeggio waves and ecstatic spiritual ascent.",
+            },
+            aliases=("coltrane", "sheets of sound", "modal jazz"),
+        ),
+        StructuralConcept(
+            name="aphex_idm",
+            domain="music",
+            granularity="discrete_atomic",
+            timescale="fast_micro",
+            topology="syncopated_grid",
+            density=0.78,
+            syncopation=0.94,
+            tension=0.76,
+            macro_invariants=(
+                "Juxtapose hyper-intricate micro-sliced percussion grids against fragile, warm, nostalgic ambient harmony",
+                "Keep micro-glitch transients razor-crisp so emotional melodic pads remain untouched beneath",
+            ),
+            injectable_motifs=(
+                "Micro-stuttered breakbeat ratchets tucked into offbeat pockets around a gentle lullaby chord",
+                "Warm analog tape pitch-drift paired with surgical sub-10ms percussive precision",
+            ),
+            medium_projections={
+                "music": "Fragile warm ambient chords contrasted orthogonally with surgical micro-sliced IDM percussion.",
+            },
+            aliases=("aphex", "aphex twin", "idm", "glitch ambient"),
+        ),
+        StructuralConcept(
+            name="gothic_cathedral",
+            domain="architecture",
+            granularity="hierarchical",
+            timescale="slow_macro",
+            topology="branched_tree",
+            density=0.46,
+            syncopation=0.18,
+            tension=0.66,
+            macro_invariants=(
+                "Use vast vertical acoustic space and long reverberant decay as an active structural voice",
+                "Frame intricate ribbed details inside towering, calm geometric symmetry",
+            ),
+            injectable_motifs=(
+                "Long cathedral stone reverberation tails uniting separate phrases into overlapping harmonic halos",
+                "Pointed vertical harmonic voicings opening wide intervals between bass foundation and high overtones",
+            ),
+            medium_projections={
+                "music": "Long cathedral acoustic decay, open fifth/octave vertical voicings, and unhurried stone stillness.",
+                "visual_art": "Soaring ribbed vaults casting colored light across deep shadow.",
+            },
+            aliases=("cathedral", "gothic cathedral", "stone acoustics"),
+        ),
     ]
     return {c.name: c for c in concepts}
 
@@ -536,6 +676,40 @@ class SemanticComposer:
         )
         return c_mp.to_vector() - c_ord.to_vector()
 
+    def kintsugi_vector(
+        self,
+        base: Optional[Any] = None,
+        *,
+        crack_strength: float = 0.35,
+    ) -> np.ndarray:
+        """Compute the 7D **Kintsugi Vector** (`v_kintsugi = b_crack + λ · Π_⊥(b_crack)`):
+        a deterministic, non-zero-mean systematic-error + golden-seam signature vector.
+
+        Unlike zero-mean sampling noise (`E[ε] = 0`, which is anonymous and averages out),
+        systematic error (`b ≠ 0`) is repeatable across movements — turning an artist's
+        consistent imperfection/constraint into an incompressible personal signature
+        highlighted with gold strictly along the orthogonal seam."""
+        c_kin = self.library["kintsugi"]
+        c_ord = self.library["ordinary_work"]
+        v_base = (
+            self.library["ordinary_work"].to_vector()
+            if base is None
+            else (base.to_vector() if isinstance(base, StructuralConcept) else self.resolve_concept(str(base)).to_vector())
+        )
+        # Raw systematic directional fracture away from sterile ordinary symmetry
+        b_crack = c_kin.to_vector() - c_ord.to_vector()
+        # Orthogonal golden seam component (highlights the crack without flattening base identity!)
+        b_norm2 = float(np.dot(v_base, v_base))
+        if b_norm2 > 1e-12:
+            b_orth = b_crack - (float(np.dot(b_crack, v_base)) / b_norm2) * v_base
+        else:
+            b_orth = b_crack
+        v_kin = 0.45 * b_crack + 0.55 * b_orth
+        n_v = float(np.linalg.norm(v_kin))
+        if n_v > 1e-12:
+            v_kin = v_kin * (float(np.clip(crack_strength, 0.05, 1.5)) * float(np.sqrt(7.0)) / n_v)
+        return v_kin
+
     def inspiration_vector_retrieve(
         self,
         base: Optional[StructuralConcept],
@@ -600,12 +774,14 @@ class SemanticComposer:
 
         use_masterpiece = ("masterpiece vector" in low) or ("towards masterpieces" in low) or ("compose your first masterpiece" in low)
         use_inspiration = ("inspiration vector" in low) or ("associate freely" in low)
+        use_kintsugi = ("kintsugi" in low) or ("systematic error" in low) or ("systematic imperfection" in low) or ("golden seam" in low)
         return {
             "title": title,
             "max_duration_s": max_dur_s,
             "credits": credits,
             "use_masterpiece_vector": use_masterpiece,
             "use_inspiration_vector": use_inspiration,
+            "use_kintsugi_vector": use_kintsugi,
         }
 
     def parse_instruction(self, instruction: str) -> Dict[str, Any]:
@@ -619,8 +795,8 @@ class SemanticComposer:
         low = text.lower()
         meta = self._extract_directive_metadata(text)
 
-        # Pattern 0: Free / Vector Masterpiece Composition ("Compose ... masterpiece vector / inspiration vector")
-        if meta["use_masterpiece_vector"] or meta["use_inspiration_vector"]:
+        # Pattern 0: Free / Vector Masterpiece Composition ("Compose ... masterpiece / inspiration / kintsugi vector")
+        if meta["use_masterpiece_vector"] or meta["use_inspiration_vector"] or meta["use_kintsugi_vector"]:
             # Resolve any explicitly mentioned library concepts + credited concepts
             mentioned: List[StructuralConcept] = []
             seen_n: set[str] = set()
@@ -635,7 +811,12 @@ class SemanticComposer:
                 if len(al) >= 5 and al in low:
                     seen_n.add(cc.name)
                     mentioned.append(cc)
-            base_c = self.library["gary_moore_solo"] if any(k in low for k in ("guitar", "solo", "song", "music", "compose")) else (mentioned[0] if mentioned else self.library["ordinary_work"])
+            if "cello" in low:
+                base_c = self.library["bach_cello_suites"]
+            elif any(k in low for k in ("guitar", "solo", "song", "music", "compose")):
+                base_c = self.library["gary_moore_solo"]
+            else:
+                base_c = mentioned[0] if mentioned else self.library["ordinary_work"]
             if base_c.name in seen_n:
                 mentioned = [c for c in mentioned if c.name != base_c.name]
             t_med = self._infer_target_medium("music" if ("minute" in low or "compose" in low) else None, base_c, mentioned)
@@ -847,6 +1028,7 @@ class SemanticComposer:
         context_gate: Optional[str] = None,
         use_masterpiece_vector: Optional[bool] = None,
         use_inspiration_vector: Optional[bool] = None,
+        use_kintsugi_vector: Optional[bool] = None,
         inspiration_top_k: int = 3,
         title: Optional[str] = None,
         max_duration_s: Optional[float] = None,
@@ -872,6 +1054,7 @@ class SemanticComposer:
         eff_credits = list(credits) if credits is not None else list(parsed_meta.get("credits", []))
         eff_mp = bool(parsed_meta.get("use_masterpiece_vector", False)) if use_masterpiece_vector is None else bool(use_masterpiece_vector)
         eff_insp = bool(parsed_meta.get("use_inspiration_vector", False)) if use_inspiration_vector is None else bool(use_inspiration_vector)
+        eff_kin = bool(parsed_meta.get("use_kintsugi_vector", False)) if use_kintsugi_vector is None else bool(use_kintsugi_vector)
 
         instruction_str = instruction or ""
         base_c: Optional[StructuralConcept] = None
@@ -894,7 +1077,7 @@ class SemanticComposer:
 
         eff_mode = mode
         if eff_mode == "auto":
-            if eff_mp or eff_insp:
+            if eff_mp or eff_insp or eff_kin:
                 eff_mode = "vector_compose"
             else:
                 eff_mode = "nested_inject" if (base_c is not None and len(inj_cs) >= 1) else "orthogonal_fuse"
@@ -904,14 +1087,18 @@ class SemanticComposer:
         eff_medium = self._infer_target_medium(target_medium, base_c, inj_cs)
         all_concepts = ([base_c] if base_c is not None else []) + inj_cs
 
-        # Compute 7D target structural vector (+ optional Masterpiece Vector shift `v_mp - v_ord`!)
+        # Compute 7D target structural vector (+ Masterpiece Vector + Kintsugi Systematic-Error Vector!)
         v_base = base_c.to_vector() if base_c is not None else np.mean([c.to_vector() for c in inj_cs], axis=0)
         mp_shift_vec: Optional[np.ndarray] = None
+        kin_shift_vec: Optional[np.ndarray] = None
+        v_acc = v_base.copy()
         if eff_mp:
             mp_shift_vec = self.masterpiece_vector()
-            v_target = np.clip(v_base + 0.65 * mp_shift_vec, -1.0, 1.0)
-        else:
-            v_target = v_base.copy()
+            v_acc = v_acc + 0.65 * mp_shift_vec
+        if eff_kin:
+            kin_shift_vec = self.kintsugi_vector(base=base_c)
+            v_acc = v_acc + kin_shift_vec
+        v_target = np.clip(v_acc, -1.0, 1.0)
 
         # Pairwise domain-neutral structural orthogonality (7D vector: 1 - |cos|)
         orth_scores: List[float] = []
@@ -969,6 +1156,13 @@ class SemanticComposer:
                 op_rules.append(
                     "MASTERPIECE VECTOR (v_masterpiece - v_ordinary): amplify macro-to-micro dynamic contrast, "
                     "sharpen tension-release arc, eliminate redundant filler, and earn a climactic liberation turn."
+                )
+            if eff_kin:
+                locked.extend(self.library["kintsugi"].macro_invariants)
+                op_rules.append(
+                    "KINTSUGI VECTOR (systematic error b != 0 + golden seam Π_⊥(b)): preserve a consistent, repeatable "
+                    "human asymmetry (micro-rubato lag, bruised harmonic inflection, bow-rosin grit) and spotlight seams "
+                    "with luminous golden overtones instead of averaging flaws away to sterile perfection."
                 )
 
             for c in inj_cs:
@@ -1093,6 +1287,8 @@ class SemanticComposer:
             credits=eff_credits,
             masterpiece_vector_applied=eff_mp,
             masterpiece_shift_7d=None if mp_shift_vec is None else [round(float(x), 4) for x in mp_shift_vec],
+            kintsugi_vector_applied=eff_kin,
+            kintsugi_shift_7d=None if kin_shift_vec is None else [round(float(x), 4) for x in kin_shift_vec],
             inspiration_associations=insp_pairs,
             target_vector_7d=[round(float(x), 4) for x in v_target],
             has_formal_guarantee=False,

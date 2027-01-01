@@ -245,3 +245,29 @@ def test_semantic_composer_masterpiece_and_inspiration_vectors_directive():
     assert "MAX DURATION: 120s" in bp.structured_prompt
     assert "CREDITS: Autoseed, Hierarchical Self Abstractors, Splintered Hyperspheres" in bp.structured_prompt
 
+
+def test_semantic_composer_kintsugi_vector_and_expanded_cello_atlas():
+    """Verify the Kintsugi Vector (systematic-error golden seam) and expanded masterpiece atlas."""
+    comp = SemanticComposer()
+    assert len(comp.library) >= 17
+    assert {"kintsugi", "bach_cello_suites", "rachmaninoff_romantic", "coltrane_sheets", "aphex_idm", "gothic_cathedral"}.issubset(comp.library.keys())
+
+    # Deterministic, non-zero systematic signature vector
+    kv1 = comp.kintsugi_vector(base="bach_cello_suites")
+    kv2 = comp.kintsugi_vector(base="bach_cello_suites")
+    np.testing.assert_allclose(kv1, kv2, atol=1e-12)
+    assert float(np.linalg.norm(kv1)) > 0.25
+
+    bp = comp.compose(
+        "Compose with solo cello, use masterpiece vector, inspiration vector, and kintsugi systematic imperfection. "
+        "Call it Golden Seam. 2 minutes max."
+    )
+    assert bp.mode == "vector_compose"
+    assert bp.base_concept is not None and bp.base_concept.name == "bach_cello_suites"
+    assert bp.masterpiece_vector_applied is True
+    assert bp.kintsugi_vector_applied is True
+    assert bp.kintsugi_shift_7d is not None and len(bp.kintsugi_shift_7d) == 7
+    assert any("KINTSUGI VECTOR" in r for r in bp.nested_injection_rules)
+    assert bp.has_formal_guarantee is False
+
+
