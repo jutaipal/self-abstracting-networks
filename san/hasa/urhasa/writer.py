@@ -273,6 +273,12 @@ class UrHASA:
     backward: Writer
 
     @staticmethod
+    def discover_f45(traces, groups, **options):
+        """Propose a repeatable local contrast from anonymous aligned arrays."""
+        from .f45 import discover
+        return discover(traces, groups, **options)
+
+    @staticmethod
     def primitives(left, right, **options):
         """Discover recurrent paired-view primitives without class labels."""
         from .primitives import SharedPrimitives

@@ -187,6 +187,7 @@ from .red_plenty import (
     kraft_shadow_price_accept,
     nested_macro_invariant_augment,
 )
+from .f45 import Contrast, F45Report, audit_contrasts, f45_check, sequence_probes
 from .perceptual import DetailPacket, PerceptualResult, backtrack_perceptual
 from .reversible_abstractor import (
     ContextAbstractionState,
@@ -394,6 +395,7 @@ __all__ = [
     "RedPlentyPriorMixerWorker",
     "RentalSlotDecision",
     "ResidualArtifactReport",
+    "Contrast", "F45Report", "audit_contrasts", "f45_check", "sequence_probes",
     "DetailPacket",
     "PerceptualResult",
     "backtrack_perceptual",
