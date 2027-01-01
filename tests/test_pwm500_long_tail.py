@@ -49,9 +49,12 @@ def test_pwm500_long_tail_dormant_recovery_context_gate_and_beats_ridge():
     null_fps = set(rep.all_selected_feature_indices()) & set(data["null_decoys"])
     assert len(null_fps) <= 2
 
-    # 4. Dormant recovery strictly improves untouched confirm RMSE over Stage-1 Crystal alone!
+    # 4. Dormant recovery strictly improves untouched confirm RMSE & Two-Part MDL monotonically!
     assert rep.confirm_rmse_after_dormant < rep.confirm_rmse_crystal_only
     assert rep.confirm_rmse_final < rep.confirm_rmse_after_dormant
+    assert rep.mdl_monotone_ok is True
+    assert rep.confirm_mdl_final_bits < rep.confirm_mdl_after_gates_bits < rep.confirm_mdl_crystal_bits < rep.confirm_mdl_null_bits
+    assert abs((rep.alpha_budget_gates + rep.alpha_budget_dormant + rep.alpha_budget_prior) - rep.fwer_alpha_global) < 1e-12
 
 
 def test_pwm500_orthogonal_prior_injection_helps_good_and_blocks_corrupted():
