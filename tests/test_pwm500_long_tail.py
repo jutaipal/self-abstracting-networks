@@ -10,9 +10,15 @@ from __future__ import annotations
 import numpy as np
 
 from san.hasa import (
+    HASAOrchestrator,
     LongTailPWMStabilizer,
+    MissionSpec,
+    ParallelEKIScoutWorker,
+    SymbolicASAWorker,
+    build_long_tail_pwm_pillar,
     make_pwm500_long_tail_benchmark,
 )
+from san.session import SANSession, SessionBudget
 
 
 def test_pwm500_long_tail_dormant_recovery_context_gate_and_beats_ridge():
@@ -154,3 +160,30 @@ def test_fp_tolerance_discovery_dial_unlocks_weak_rare_and_respects_pfer():
         rn = LongTailPWMStabilizer(fp_tolerance=1.0).fit(data["X"][:600], y_n, seed=9200 + s)
         fps_null.append(len(rn.all_selected_feature_indices()))
     assert float(np.mean(fps_null)) <= 1.25
+
+
+def test_build_long_tail_pwm_pillar_integrates_leak_free_in_hasa_orchestrator():
+    """Verify `build_long_tail_pwm_pillar` fits strictly on `X_train` and integrates
+    cleanly inside `HASAOrchestrator` on `PWM500` (`D=500`)."""
+    data = make_pwm500_long_tail_benchmark(n_samples=1500, n_pwms=500, noise_std=0.25, seed=2027)
+    X_tr, y_tr = data["X"][:900], data["y_noisy"][:900]
+    X_sc, y_sc = data["X"][900:1100], data["y_noisy"][900:1100]
+    X_cf, y_cf = data["X"][1100:1300], data["y_noisy"][1100:1300]
+    X_te, y_te = data["X"][1300:], data["y_clean"][1300:]
+
+    pillar = build_long_tail_pwm_pillar(X_tr, y_tr, X_sc, y_sc, fp_tolerance=0.05, seed=2027)
+    assert pillar.provenance["mdl_monotone_ok"] is True
+    assert pillar.provenance["screen_r2_untouched"] > 0.93
+    r2_te = float(1.0 - np.mean((y_te - pillar.predictor_fn(X_te)) ** 2) / np.var(y_te))
+    assert r2_te > 0.94
+
+    sess = SANSession(X_tr, y_tr, X_sc, y_sc, strategy={"interaction_order": 1}, budget=SessionBudget(max_rounds=2), seed=2027)
+    orch = HASAOrchestrator(
+        MissionSpec(mission_name="pwm500_hasa", objective="Long-tail PWM pillar test", max_cycles=3, rbb_ceiling_threshold=0.999),
+        X_train=X_tr, y_train=y_tr, X_screen=X_sc, y_screen=y_sc, X_confirm=X_cf, y_confirm=y_cf,
+        asa_worker=SymbolicASAWorker(sess, rounds_per_dispatch=2, warm_start_ridge_block=False),
+        parallel_eki_worker=ParallelEKIScoutWorker([pillar]),
+    )
+    rep = orch.run()
+    assert rep.champion_eval is not None
+    assert rep.champion_eval.confirm_r2 > 0.92

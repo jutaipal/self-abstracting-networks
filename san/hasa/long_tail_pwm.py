@@ -31,6 +31,8 @@ import math
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
+from .orchestrator import ExternalEKIPillar
+
 
 def _normal_two_sided_p_approx(z_abs: float) -> float:
     """Fast pure-stdlib upper tail `2 * (1 - Phi(|z|))` using `math.erfc` (exact!)."""
@@ -833,8 +835,77 @@ def make_pwm500_long_tail_benchmark(
     }
 
 
+def build_long_tail_pwm_pillar(
+    X_train: np.ndarray,
+    y_train: np.ndarray,
+    X_screen: Optional[np.ndarray] = None,
+    y_screen: Optional[np.ndarray] = None,
+    *,
+    name: str = "LongTail_SAHA_Pillar",
+    prior_weights: Optional[np.ndarray] = None,
+    groups_train: Optional[np.ndarray] = None,
+    max_common_terms: int = 24,
+    max_dormant_recoveries: int = 24,
+    max_context_gates: int = 12,
+    fwer_alpha: float = 0.05,
+    fp_tolerance: Optional[float] = None,
+    seed: int = 2027,
+) -> ExternalEKIPillar:
+    """Wrap `LongTailPWMStabilizer` as a leak-free `ExternalEKIPillar` for `HASAOrchestrator`.
+
+    Fits strictly on `(X_train, y_train)` ONLY (NEVER fitting weights on `X_screen` or
+    `X_confirm`!), keeping `HASAOrchestrator`'s `screen_confirm_mae_gap` audit and
+    `Tier0Gatekeeper` 100% leak-free.
+    """
+    Xtr = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
+    ytr = np.asarray(y_train, dtype=np.float64).ravel()
+    g_fit = None if groups_train is None else np.asarray(groups_train).ravel()
+
+    stab = LongTailPWMStabilizer(
+        max_common_terms=max_common_terms,
+        max_dormant_recoveries=max_dormant_recoveries,
+        max_context_gates=max_context_gates,
+        fwer_alpha=fwer_alpha,
+        fp_tolerance=fp_tolerance,
+    )
+    rep = stab.fit(Xtr, ytr, prior_weights=prior_weights, groups=g_fit, seed=seed)
+    n_terms = len(stab.term_specs_)
+    n_params = 1 + n_terms + (1 if rep.prior_injection_alpha > 0.0 else 0)
+    log2_d = math.log2(max(float(Xtr.shape[1]), 2.0))
+    struct_bits = 1.0 + sum(
+        (3.0 + 2.0 * log2_d) if k == "gate" else ((3.0 + log2_d) if k == "dormant" else (1.0 + log2_d))
+        for k, _ in stab.term_specs_
+    ) + (2.0 if rep.prior_injection_alpha > 0.0 else 0.0)
+
+    screen_r2 = None
+    if X_screen is not None and y_screen is not None and len(X_screen) > 0:
+        ysc = np.asarray(y_screen, dtype=np.float64).ravel()
+        psc = stab.predict(X_screen)
+        screen_r2 = float(1.0 - np.mean((ysc - psc) ** 2) / (np.var(ysc) + 1e-12))
+
+    return ExternalEKIPillar(
+        name=name,
+        predictor_fn=lambda X_in, m=stab: m.predict(X_in),
+        n_params=int(n_params),
+        struct_bits=float(struct_bits),
+        provenance={
+            "n_terms": n_terms,
+            "n_gates": len(rep.context_gate_pairs),
+            "n_dormant": len(rep.dormant_recovered_indices),
+            "prior_alpha": round(rep.prior_injection_alpha, 6),
+            "fp_tolerance": round(rep.fp_tolerance, 6),
+            "mdl_monotone_ok": rep.mdl_monotone_ok,
+            "confirm_r2_internal": round(rep.confirm_r2_final, 6),
+            "screen_r2_untouched": None if screen_r2 is None else round(screen_r2, 6),
+            "strict_verified_indices": list(rep.strict_verified_indices),
+            "exploratory_discovery_indices": list(rep.exploratory_discovery_indices),
+        },
+    )
+
+
 __all__ = [
     "LongTailPWMReport",
     "LongTailPWMStabilizer",
+    "build_long_tail_pwm_pillar",
     "make_pwm500_long_tail_benchmark",
 ]

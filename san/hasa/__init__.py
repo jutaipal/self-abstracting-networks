@@ -111,6 +111,7 @@ from .kantorovich_novozhilov import (
 from .long_tail_pwm import (
     LongTailPWMReport,
     LongTailPWMStabilizer,
+    build_long_tail_pwm_pillar,
     make_pwm500_long_tail_benchmark,
 )
 from .math_graph_projector import (
@@ -319,6 +320,7 @@ __all__ = [
     "EmpiricalProjectionResult",
     "analyze_two_part_graph_mdl",
     "build_cross_modal_pillar",
+    "build_long_tail_pwm_pillar",
     "build_topological_peeler_pillar",
     "certify_finite_horizon_expanding_shadowing",
     "certify_finite_horizon_nonlinear_shadowing",
