@@ -73,3 +73,5 @@ Test whether an outer writer can learn translations between supplied description
 [Visual inputs to motor cells](benchmarks/connectome_mdl/pathways/README.md) on urHASA-connectome-mdl tests explicit error budgets and preserves rare source responses. The adult flow model supplies an R7 contrast for the right middle-leg tibia flexor motor neuron. Matched recordings from sight to muscle remain the next discriminating test.
 
 [Flight control](benchmarks/connectome_mdl/pathways/flight/README.md) separates adult wing motor contrasts from mechanical controllability. The next validation requires matched wingbeat, torque and neural responses to new perturbations.
+
+[Free-flight discovery](benchmarks/connectome_mdl/pathways/flight/discovery/README.md) on urHASA-connectome-mdl forecasts 135 measured manoeuvres from their first 20 ms. It fails the yaw and wiring-specificity tests. Matched sensory perturbations with wing, neural and pose recordings would probe whether the learned terms describe a controller or body dynamics.
