@@ -18,6 +18,22 @@ The hidden prompt accepts a locally created [OpenAI API key](https://platform.op
 
 `--gpu` explicitly requests paced CUDA sign-flip evaluation through PyTorch. The instrumental transforms and training use CPUs. If CUDA is missing, busy or fails during evaluation, the CPU handles sign flips and the log records the fallback. Check `evaluation_backends` in `progress.json` or `summary.json`. The optional adviser is billed separately and uses the shared rolling limit described below. The original packet is always `review.zip`. An attempted adviser stage can additionally produce `morning.zip`. Check `advice-status.json` and the two stage statuses before relying on it.
 
+### Add a key after missing the prompt
+
+If the survey is still running in the original checkout, keep that checkout unchanged. Fetching just the helper lets a run started before the fix retain its original code hashes. From the same Ubuntu account and an interactive terminal, use
+
+```bash
+cd ~/sift-san &&
+git fetch --no-tags origin sift-science-loop &&
+git show FETCH_HEAD:benchmarks/sift/tools/resume_key.py | nohup python3 - 2>&1 | cat
+```
+
+Select one run explicitly if needed by replacing `python3 -` with `python3 - "$HOME/sift-runs/RUN_DIRECTORY"`. Automatic selection requires exactly one active run. The helper only handles online instrument surveys that skipped the key and have more than 90 seconds remaining. It checks the code and scratch directory before touching STOP. The hidden input has no timer. An empty answer cancels the restart. Leave the terminal open until the supervisor acquires the lock.
+
+The helper requests a graceful stop after initial acquisition, waits for the lock, archives STOP and the previous M4 summary under `pause-*/`, then relaunches with the same run directory and settings. Completed panels and their seeds remain intact. An unfinished unit may be repeated. The original deadline stands. The existing missing-key status file can remain until review starts. The new supervisor confirms startup only. Check the final stage statuses for actual API completion.
+
+A Linux terminal test on the original launcher and watcher used a simulated survey and dummy key with a 32-second wait. The first process kept running during the wait. The restarted process received the key, the saved configuration was identical and the key was absent from the terminal transcript and run files. No paid call was made. The full offline test suite passed 25 tests, including ambiguous runs, blank cancellation, changed code, lock handoff and benchmark recovery.
+
 **Restart validation (BUG-SIFT-20270101-03).** A stop can end benchmark scoring before the first eligible forecast. Earlier code reused that partial summary on restart. The scorer now checks the archives again and rebuilds the report from all completed panels at close. On the saved instrument pilot, stopping and resuming restored all 12 forecasts across H1 and W1 and reproduced the original M4 report byte for byte. The synthetic test also appends a new panel and rejects an altered ZIP.
 
 ## Four-hour cross-domain run
