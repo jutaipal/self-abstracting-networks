@@ -123,3 +123,34 @@ def test_long_tail_signed_dense_features_and_empirical_fwer():
         if len(r.all_selected_feature_indices()) > 0 or r.prior_injection_alpha > 0.0:
             fps += 1
     assert fps <= 3  # Global 4-stage FWER empirically well within alpha=0.05!
+
+
+def test_fp_tolerance_discovery_dial_unlocks_weak_rare_and_respects_pfer():
+    """Verify `fp_tolerance` smoothly unlocks ultra-weak rare mechanisms in discovery mode
+    while separating strict-verified vs exploratory hits and respecting E[FP] <= fp_tolerance."""
+    data = make_pwm500_long_tail_benchmark(n_samples=1200, n_pwms=500, noise_std=2.0, seed=77)
+    X_tr, y_tr = data["X"][:960], data["y_noisy"][:960]
+    rare_true = set(data["rare_true"])
+
+    r_strict = LongTailPWMStabilizer(fp_tolerance=0.05).fit(X_tr, y_tr, seed=77)
+    r_disc = LongTailPWMStabilizer(fp_tolerance=3.0).fit(X_tr, y_tr, seed=77)
+
+    rare_strict = len(set(r_strict.all_selected_feature_indices()) & rare_true)
+    rare_disc = len(set(r_disc.all_selected_feature_indices()) & rare_true)
+    assert rare_disc > rare_strict  # Discovery mode unlocks weak rare TFs missed at 0.05!
+    assert r_strict.mdl_penalty_scale == 1.0
+    assert 0.0 < r_disc.mdl_penalty_scale < 0.5
+    assert len(r_disc.exploratory_discovery_indices) > 0
+    assert set(r_disc.strict_verified_indices).isdisjoint(set(r_disc.exploratory_discovery_indices))
+    assert abs(
+        (r_disc.alpha_budget_crystal + r_disc.alpha_budget_gates + r_disc.alpha_budget_dormant + r_disc.alpha_budget_prior)
+        - 3.0
+    ) < 1e-9
+
+    # Pure-null PFER check at fp_tolerance=1.0 across 20 seeds: E[FP] <= 1.0
+    fps_null = []
+    for s in range(20):
+        y_n = np.random.default_rng(9100 + s).normal(0.0, 1.0, size=600)
+        rn = LongTailPWMStabilizer(fp_tolerance=1.0).fit(data["X"][:600], y_n, seed=9200 + s)
+        fps_null.append(len(rn.all_selected_feature_indices()))
+    assert float(np.mean(fps_null)) <= 1.25

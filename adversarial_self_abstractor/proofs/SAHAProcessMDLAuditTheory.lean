@@ -143,4 +143,28 @@ theorem saha_sleep_consolidation_strict_mdl_and_check_preservation
     0 < (mdl_c1 + mdl_f1) - mdl_c2 := by
   exact ⟨hCheck, hShorter, Nat.sub_pos_of_lt hShorter⟩
 
+-- ==============================================================================
+-- THEOREM 6: DISCOVERY MODE PFER BUDGET (`fp_tolerance`) & MONOTONE RECALL
+-- ==============================================================================
+
+/-- **THEOREM 6 (Discovery Mode Expected False-Positive Budget & Monotone Recall — Zero Axioms!):**
+    Let `fp_tol` be the user-chosen expected false-positive budget (PFER) scaled by `S`
+    across all 4 stages (`B1 + B2 + B3 + B4 ≤ fp_tol`), valid BOTH for strict confirmatory
+    FWER (`fp_tol < S`, e.g. `0.05`) AND exploratory discovery (`fp_tol ≥ S`, e.g. `2.0`).
+    1. If each stage `s` keeps expected false positives `efp_s ≤ B_s`, then total expected
+       false positives across the entire 4-stage run satisfy
+         `efp1 + efp2 + efp3 + efp4 ≤ fp_tol` (ZERO independence assumption!).
+    2. Widening the discovery dial (`B_strict ≤ B_disc`) preserves every hypothesis verified
+       at `B_strict` (`p ≤ B_strict → p ≤ B_disc`), separating strictly verified discoveries
+       from newly unlocked exploratory candidates (`B_strict < p ≤ B_disc`)! -/
+theorem saha_discovery_pfer_budget_and_monotone_recall
+    (efp1 efp2 efp3 efp4 B1 B2 B3 B4 fp_tol B_strict B_disc p : Nat)
+    (h1 : efp1 ≤ B1) (h2 : efp2 ≤ B2) (h3 : efp3 ≤ B3) (h4 : efp4 ≤ B4)
+    (hSum : B1 + B2 + B3 + B4 ≤ fp_tol)
+    (hWiden : B_strict ≤ B_disc) :
+    efp1 + efp2 + efp3 + efp4 ≤ fp_tol ∧
+    (p ≤ B_strict → p ≤ B_disc) := by
+  refine ⟨?_, fun hp => Nat.le_trans hp hWiden⟩
+  exact Nat.le_trans (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add h1 h2) h3) h4) hSum
+
 end SAHAProcessMDLAudit

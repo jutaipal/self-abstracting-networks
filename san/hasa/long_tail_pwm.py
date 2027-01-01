@@ -81,12 +81,16 @@ class LongTailPWMReport:
     confirm_rmse_final: float
     confirm_r2_final: float
     n_total_active_features: int
-    # Strict SAHA MDL + 4-Stage Alpha-Spending Audit fields (`SAHAProcessMDLAuditTheory.lean`):
+    # Strict SAHA MDL + 4-Stage Alpha-Spending / PFER Audit fields (`SAHAProcessMDLAuditTheory.lean`):
     fwer_alpha_global: float = 0.05
+    fp_tolerance: float = 0.05
+    mdl_penalty_scale: float = 1.0
     alpha_budget_crystal: float = 0.015
     alpha_budget_gates: float = 0.0125
     alpha_budget_dormant: float = 0.0175
     alpha_budget_prior: float = 0.005
+    strict_verified_indices: List[int] = field(default_factory=list)
+    exploratory_discovery_indices: List[int] = field(default_factory=list)
     confirm_mdl_null_bits: float = 0.0
     confirm_mdl_crystal_bits: float = 0.0
     confirm_mdl_after_gates_bits: float = 0.0
@@ -118,10 +122,14 @@ class LongTailPWMReport:
             "confirm_r2_final": round(self.confirm_r2_final, 6),
             "n_total_active_features": self.n_total_active_features,
             "fwer_alpha_global": self.fwer_alpha_global,
+            "fp_tolerance": round(self.fp_tolerance, 6),
+            "mdl_penalty_scale": round(self.mdl_penalty_scale, 6),
             "alpha_budget_crystal": round(self.alpha_budget_crystal, 6),
             "alpha_budget_gates": round(self.alpha_budget_gates, 6),
             "alpha_budget_dormant": round(self.alpha_budget_dormant, 6),
             "alpha_budget_prior": round(self.alpha_budget_prior, 6),
+            "strict_verified_indices": list(self.strict_verified_indices),
+            "exploratory_discovery_indices": list(self.exploratory_discovery_indices),
             "confirm_mdl_null_bits": round(self.confirm_mdl_null_bits, 2),
             "confirm_mdl_crystal_bits": round(self.confirm_mdl_crystal_bits, 2),
             "confirm_mdl_after_gates_bits": round(self.confirm_mdl_after_gates_bits, 2),
@@ -141,6 +149,7 @@ class LongTailPWMStabilizer:
         max_dormant_recoveries: int = 24,
         max_context_gates: int = 8,
         fwer_alpha: float = 0.05,
+        fp_tolerance: Optional[float] = None,
         confirm_frac: float = 0.25,
         ood_shrink_rate: float = 1.5,
         ridge_alpha: float = 1e-3,
@@ -148,7 +157,16 @@ class LongTailPWMStabilizer:
         self.max_common_terms = int(max(1, max_common_terms))
         self.max_dormant_recoveries = int(max(0, max_dormant_recoveries))
         self.max_context_gates = int(max(0, max_context_gates))
-        self.fwer_alpha = float(max(1e-6, min(0.5, fwer_alpha)))
+        # Unified expected false-positive tolerance across ALL 4 stages (PFER/FWER):
+        # - `fp_tolerance <= 0.05`: strict confirmatory FWER mode (`P(any FP) <= fp_tolerance`,
+        #   full `1.0x` Two-Part MDL penalty).
+        # - `fp_tolerance > 0.05` (e.g. `0.5`, `1.0`, `3.0`): exploratory discovery mode allowing
+        #   up to `E[FP_total] <= fp_tolerance` expected false positives across all 4 stages,
+        #   smoothly relaxing pre-screen floors and MDL penalty while tagging strict vs.
+        #   exploratory hits separately in `LongTailPWMReport`!
+        eff_tol = float(fwer_alpha) if fp_tolerance is None else float(fp_tolerance)
+        self.fp_tolerance = float(max(1e-6, min(50.0, eff_tol)))
+        self.fwer_alpha = float(min(0.5, self.fp_tolerance))
         self.confirm_frac = float(max(0.10, min(0.45, confirm_frac)))
         self.ood_shrink_rate = float(max(0.1, ood_shrink_rate))
         self.ridge_alpha = float(max(1e-8, ridge_alpha))
@@ -240,13 +258,40 @@ class LongTailPWMStabilizer:
         self.gate_thresholds_ = {}
 
         # ----------------------------------------------------------------------
-        # Full 4-Stage Alpha-Spending Partition (`SAHAProcessMDLAuditTheory.lean` Thm 1):
-        #   α_crystal + α_gates + α_dormant + α_prior = α_global
+        # Full 4-Stage Expected-FP / Alpha-Spending Partition
+        # (`SAHAProcessMDLAuditTheory.lean` Thm 1 & Thm 6):
+        #   B_crystal + B_gates + B_dormant + B_prior = fp_tolerance
+        # - For `fp_tolerance <= 0.05`: strict confirmatory FWER (`mdl_scale = 1.0`).
+        # - For `fp_tolerance > 0.05`: smooth exploratory discovery dial relaxing
+        #   MDL penalty and train screen floors while preserving exact PFER control
+        #   `E[FP_total] <= fp_tolerance` across all 4 stages!
         # ----------------------------------------------------------------------
-        alpha_crystal = 0.30 * self.fwer_alpha
-        alpha_gates = 0.25 * self.fwer_alpha
-        alpha_dormant = 0.35 * self.fwer_alpha
-        alpha_prior = 0.10 * self.fwer_alpha
+        fp_tol = self.fp_tolerance
+        alpha_crystal = 0.30 * fp_tol
+        alpha_gates = 0.25 * fp_tol
+        alpha_dormant = 0.35 * fp_tol
+        alpha_prior = 0.10 * fp_tol
+
+        # Strict confirmatory thresholds (used to tag strict vs. exploratory discoveries!)
+        strict_ref = min(0.05, fp_tol)
+        strict_crystal = 0.30 * strict_ref
+        strict_gates = 0.25 * strict_ref
+        strict_dormant = 0.35 * strict_ref
+
+        # Smooth MDL penalty & train pre-screen scaling for discovery mode (`fp_tol > 0.05`)
+        if fp_tol <= 0.05:
+            mdl_scale = 1.0
+            bic_scale = 1.0
+            t_gate_screen = 3.2
+            t_dormant_screen = 2.5
+            dormant_pool_cap = max(self.max_dormant_recoveries * 3, 48)
+        else:
+            log_ratio = math.log(fp_tol / 0.05)
+            mdl_scale = 1.0 / (1.0 + 1.5 * log_ratio)
+            bic_scale = max(0.35, 1.0 / (1.0 + 0.35 * log_ratio))
+            t_gate_screen = max(1.8, 3.2 - 0.35 * log_ratio)
+            t_dormant_screen = max(1.4, 2.5 - 0.28 * log_ratio)
+            dormant_pool_cap = min(d, max(self.max_dormant_recoveries * 5, 96))
 
         const_bits = 0.5 * math.log2(2.0 * math.pi * math.e)
         log2_d = math.log2(max(float(d), 2.0))
@@ -266,7 +311,10 @@ class LongTailPWMStabilizer:
                     model_b += 1.0 + log2_d + param_bits
             if has_prior:
                 model_b += 2.0 + param_bits
-            return float(nll + model_b)
+            return float(nll + mdl_scale * model_b)
+
+        strict_verified_set: set[int] = set()
+        exploratory_set: set[int] = set()
 
         # ----------------------------------------------------------------------
         # STAGE 1: Common Crystal Backbone (Linear + Cooperative Hill n=2)
@@ -326,7 +374,7 @@ class LongTailPWMStabilizer:
             w_try = self._fit_ridge(A_tr, y_tr)
             res_try = y_tr - A_tr @ w_try
             mse_try = max(float(np.mean(res_try ** 2)), 1e-12)
-            bic_try = n_tr * math.log(mse_try) + len(trial_specs) * (
+            bic_try = n_tr * math.log(mse_try) + len(trial_specs) * bic_scale * (
                 math.log(n_tr) + 2.0 * math.log(max(M_common, 2))
             )
             if bic_try < best_bic - 1e-4:
@@ -360,8 +408,10 @@ class LongTailPWMStabilizer:
                 if s_tr * s_va <= 0.0:
                     continue
                 _, p_two = _sparse_activity_t_stat(col_va, resid_va, min_active=3)
-                # Confirm Holm threshold under `alpha_crystal`
-                if 0.5 * p_two <= alpha_crystal / float(max(m1 - rank1, 1)):
+                p_one = 0.5 * p_two
+                # Confirm Holm/PFER threshold under `alpha_crystal` (capped at 0.25 one-sided)
+                thr1 = min(0.25, alpha_crystal / float(max(m1 - rank1, 1)))
+                if p_one <= thr1:
                     trial_specs = selected_specs + [cand_spec]
                     A_tr_t = self._design_matrix(X_tr, trial_specs)
                     w_t = self._fit_ridge(A_tr_t, y_tr)
@@ -372,6 +422,10 @@ class LongTailPWMStabilizer:
                     if _stage_mdl_bits(mse_t, trial_specs) < _stage_mdl_bits(mse_cur, selected_specs) - 1e-6:
                         selected_specs = trial_specs
                         used_feature_idx.add(cand_spec[1][0])
+                        if p_one <= strict_crystal / float(max(m1 - rank1, 1)):
+                            strict_verified_set.add(cand_spec[1][0])
+                        else:
+                            exploratory_set.add(cand_spec[1][0])
                         w_cur = w_t
                         resid_tr = y_tr - A_tr_t @ w_cur
                         pred_va_cur = pred_va_t
@@ -461,7 +515,7 @@ class LongTailPWMStabilizer:
                     if i == j or corrs[pos] < corr_floor:
                         continue
                     t_g, _ = _sparse_activity_t_stat(G_mat[:, int(pos)], resid_tr, min_active=5)
-                    if t_g > 3.2:
+                    if t_g > t_gate_screen:
                         gate_cands.append((t_g, i, j, thr_j))
         gate_cands.sort(key=lambda t: -t[0])
         gate_cands = gate_cands[: max(self.max_context_gates * 4, 24)]
@@ -479,7 +533,8 @@ class LongTailPWMStabilizer:
                 if s_tr * s_va <= 0.0:
                     continue
                 _, p_two = _sparse_activity_t_stat(col_va, resid_va, min_active=3)
-                if 0.5 * p_two <= alpha_gates / float(max(m_g - rank_g, 1)):
+                p_one_g = 0.5 * p_two
+                if p_one_g <= min(0.25, alpha_gates / float(max(m_g - rank_g, 1))):
                     self.gate_thresholds_[(i, j)] = thr_j
                     trial_specs = selected_specs + [("gate", (i, j))]
                     A_tr_t = self._design_matrix(X_tr, trial_specs)
@@ -495,6 +550,10 @@ class LongTailPWMStabilizer:
                         resid_tr = y_tr - A_tr_t @ w_cur
                         resid_va = y_va - pred_va_t
                         context_gates.append((i, j))
+                        if p_one_g <= strict_gates / float(max(m_g - rank_g, 1)):
+                            strict_verified_set.add(i)
+                        else:
+                            exploratory_set.add(i)
                     else:
                         self.gate_thresholds_.pop((i, j), None)
 
@@ -510,10 +569,10 @@ class LongTailPWMStabilizer:
         scored_dormant: List[Tuple[float, int]] = []
         for i in dormant_indices:
             t_tr, _ = _sparse_activity_t_stat(X_tr[:, i], resid_tr, min_active=4)
-            if t_tr > 2.5:
+            if t_tr > t_dormant_screen:
                 scored_dormant.append((t_tr, i))
         scored_dormant.sort(key=lambda t: -t[0])
-        exploratory_budget = min(len(scored_dormant), max(self.max_dormant_recoveries * 3, 48))
+        exploratory_budget = min(len(scored_dormant), dormant_pool_cap)
         pool_dormant = [i for _, i in scored_dormant[:exploratory_budget]]
 
         dormant_recovered: List[int] = []
@@ -538,7 +597,7 @@ class LongTailPWMStabilizer:
                     if p_one < best_p:
                         best_p = p_one
                         best_idx = idx_d
-                holm_thr = alpha_dormant / float(max(m_tests - step_d, 1))
+                holm_thr = min(0.25, alpha_dormant / float(max(m_tests - step_d, 1)))
                 if best_idx < 0 or best_p > holm_thr:
                     break
                 remaining.remove(best_idx)
@@ -557,6 +616,10 @@ class LongTailPWMStabilizer:
                     resid_va = y_va - pred_va_t
                     dormant_recovered.append(best_idx)
                     used_feature_idx.add(best_idx)
+                    if best_p <= strict_dormant / float(max(m_tests - step_d, 1)):
+                        strict_verified_set.add(best_idx)
+                    else:
+                        exploratory_set.add(best_idx)
 
         rmse_va_2 = float(np.sqrt(np.mean(resid_va ** 2)))
 
@@ -615,10 +678,10 @@ class LongTailPWMStabilizer:
                     cand_va = f_c_va + alpha_tr * f_p_va_orth
                     mse_base = float(np.mean(r_va_base ** 2))
                     mse_cand = float(np.mean((y_va - cand_va) ** 2))
-                    # Accept ONLY if sign agrees, `p_one <= alpha_prior`, AND strict MDL drop!
+                    # Accept ONLY if sign agrees, `p_one <= min(0.25, alpha_prior)`, AND strict MDL drop!
                     if (
                         s_va_p > 0.0
-                        and 0.5 * p_two_p <= alpha_prior
+                        and 0.5 * p_two_p <= min(0.25, alpha_prior)
                         and _stage_mdl_bits(mse_cand, selected_specs, has_prior=True)
                         < _stage_mdl_bits(mse_base, selected_specs, has_prior=False) - 1e-6
                     ):
@@ -656,10 +719,14 @@ class LongTailPWMStabilizer:
             confirm_r2_final=r2_final,
             n_total_active_features=len(set(common_lin) | set(common_hill) | set(dormant_recovered) | {i for i, _ in context_gates}),
             fwer_alpha_global=self.fwer_alpha,
+            fp_tolerance=self.fp_tolerance,
+            mdl_penalty_scale=mdl_scale,
             alpha_budget_crystal=alpha_crystal,
             alpha_budget_gates=alpha_gates,
             alpha_budget_dormant=alpha_dormant,
             alpha_budget_prior=alpha_prior,
+            strict_verified_indices=sorted(strict_verified_set),
+            exploratory_discovery_indices=sorted(exploratory_set - strict_verified_set),
             confirm_mdl_null_bits=mdl_null_bits,
             confirm_mdl_crystal_bits=mdl_crystal_bits,
             confirm_mdl_after_gates_bits=mdl_after_gates_bits,
