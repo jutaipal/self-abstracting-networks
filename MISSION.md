@@ -57,3 +57,5 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 [Hierarchical graph conversion](benchmarks/polynomial_graph/hierarchy/README.md) extends this branch to paid nested definitions, local cone inspection and reversible repricing. The benchmark isolates storage, with no task-transfer claim.
 
 [Reversible neural compilation](benchmarks/neural_graph/README.md) tests bit-exact archives and executable nested signed sums on trained ReLU networks. The strongest tested execution plan uses equal prices. The benchmark distinguishes reusable arithmetic from compression due to weight distributions.
+
+[Float32 primitive discovery](benchmarks/float_primitives/README.md) extends the neural graph writer to approximate pair sharing. It separates a coefficient-error limit, held-out predictive checks, optional class deferral and actual runtime. The price-cycle comparison covers independently optimized interval proposals.

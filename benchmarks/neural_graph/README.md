@@ -1,5 +1,7 @@
 # Reversible compression of trained neural networks
 
+[Follow-up on ordinary float32 networks](../float_primitives/README.md) learns shared directions at a specified error limit and measures class changes, probability quality, deferral and speed.
+
 [Three-page research brief](Neural_graphs.pdf) · [Frozen protocol](PROTOCOL.md) · [Call-price follow-up](CALLS.md) · [Machine records](results/) · [Neural archive](../../san/hasa/neural_archive.py) · [Shared signed sums](../../san/hasa/neural_graph.py)
 
 **Practical recommendation.** For a trained float32 ReLU multilayer perceptron, save the smallest lossless archive and execute the original arithmetic after decoding. For an already ternary network, save packed weights and compile the executable graph once with `prices=(1.,)`. Reuse the plan for repeated inference. Keep the original model as the reference. On these networks hierarchy paid, cycling did not improve it. There is no change to default H-ASA activity, prediction, or model selection.
