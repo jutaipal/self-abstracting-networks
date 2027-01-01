@@ -408,6 +408,14 @@ theorem score_all (n k : Nat) :
     have := ih (k+1)
     omega
 
+theorem score_le (f : Nat → Bool) (n k : Nat) : score f k n ≤ 2^n := by
+  induction n generalizing k with
+  | zero => simp [score]
+  | succ n ih =>
+    rw [score, Nat.pow_succ]
+    have := ih (k+1)
+    split <;> omega
+
 theorem score_bound (f : Nat → Bool) (n k B : Nat) (hB : B ≤ n)
     (qs : List Nat) (size : qs.length ≤ B)
     (support : ∀ i ≥ k, f i = true → i ∈ qs) :
@@ -435,15 +443,7 @@ theorem score_bound (f : Nat → Bool) (n k B : Nat) (hB : B ≤ n)
         have small := ih (k+1) 0 (by omega) qs size tail
         simp only [Nat.sub_zero] at small ⊢
         omega
-      · have ceiling : score f (k+1) n ≤ 2^n := by
-          have weak (m j : Nat) : score f j m ≤ 2^m := by
-            induction m generalizing j with
-            | zero => simp [score]
-            | succ m rec =>
-              rw [score, Nat.pow_succ]
-              have := rec (j+1)
-              split <;> omega
-          exact weak _ _
+      · have ceiling := score_le f n (k+1)
         have tailWeight : 2^(n+1-B) ≤ 2^n :=
           Nat.pow_le_pow_right (by decide) (by omega)
         rw [Nat.pow_succ]
@@ -515,4 +515,56 @@ example : score (found (scan 0)) 0 4 = 0 := by decide
 example : score (found (scan 4)) 0 4 = 15 := by decide
 example : score (found (scan 4)) 0 8 = 240 := by decide
 example : score (found (scan 10)) 0 10 = 1023 := by decide
+
+/-! ## 5. The coding choice alone can reverse the answer
+
+Use prefix 0 for a chosen instance, then 1, k zeroes and a unary index for
+every other instance. The unused prefix space is discarded by conditioning.
+In units of 2^(-(k+n+1)), the heavy atom weighs 2^k * 2^n, and the other
+atoms together weigh 2^n. Their first n weigh 2^n - 1 by score_all.
+These are full-support distributions on exactly the same hidden traces.
+-/
+
+def tilted (a : Method) (heavy : Trace) (rest : Nat → Trace) (k n : Nat) : Nat :=
+  (if (a heavy).isSome then 2^k * 2^n else 0) +
+    score (fun i => (a (rest i)).isSome) 0 n
+
+def restAfterFirst : Nat → Trace
+  | 0 => quiet
+  | i+1 => spike (i+1)
+
+def normalizer (k n : Nat) := (2^k + 1) * 2^n
+
+theorem tilted_total (k n : Nat) :
+    2^k * 2^n + score (fun _ => true) 0 n + 1 = normalizer k n := by
+  rw [Nat.add_assoc, score_all, normalizer, Nat.add_mul, Nat.one_mul]
+
+/-- For any integer tolerance denominator m and B ≥ 1, two fixed codes
+make the optimum at most 1/m or at least 1-1/m. The inequalities hold
+at every truncation n using the full denominator. For the first bound
+every finite subsum lies in some truncation. For the second, the heavy
+atom alone suffices. -/
+theorem no_code_free_fraction (B m : Nat) (pos : 0 < B) (hm : 0 < m) :
+    ∃ k, (∀ a, Honest a → Probes a B → ∀ n,
+      m * tilted a quiet spike k n ≤ normalizer k n) ∧
+    (Honest (scan B) ∧ Probes (scan B) B ∧ ∀ n,
+      (m-1) * normalizer k n ≤ m * tilted (scan B) (spike 0) restAfterFirst k n) := by
+  have big : m < 2^m := Nat.lt_pow_self (by decide)
+  refine ⟨m, ?_, scan_honest B, scan_cost B, ?_⟩
+  · intro a ha hb n
+    simp only [tilted, quiet_open ha hb, Option.isSome_none, Bool.false_eq_true,
+      if_false, Nat.zero_add, normalizer]
+    exact Nat.mul_le_mul (by omega) (score_le _ _ _)
+  · intro n
+    have foundZero : (scan B (spike 0)).isSome = true := (scan_found B 0).2 pos
+    rw [tilted, if_pos foundZero, normalizer]
+    have arith : (m-1)*(2^m+1) ≤ m*2^m := by
+      rw [Nat.mul_add, Nat.mul_one]
+      have expand := Nat.add_mul (m-1) 1 (2^m)
+      rw [Nat.sub_add_cancel hm, Nat.one_mul] at expand
+      omega
+    have h := Nat.mul_le_mul_right (2^n) arith
+    rw [Nat.mul_assoc, Nat.mul_assoc m] at h
+    exact Nat.le_trans h (Nat.mul_le_mul_left m (Nat.le_add_right _ _))
+
 end HASAMDLCoverage
