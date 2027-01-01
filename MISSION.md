@@ -73,3 +73,5 @@ On `hasa-backward-forward`, [finite replay and clock construction](benchmarks/ur
 [Predictive constraints from connected measurements](benchmarks/urhasa/backward_forward/common_present/physics/loops/README.md) asks when a shared representation rules out an observation. Eleven mercury lines test transfer of a coordinate. The direct solution ties the compositional tools.
 
 [Hidden mercury levels](benchmarks/urhasa/backward_forward/common_present/physics/loops/residuals/README.md) tests when disagreement can locate a missing distinction. The nominal check abstained on all 70 masks. Six supplied sites allowed accurate separation forecasts within a single source. Independent calibration is the next test.
+
+[Choosing a gravity measurement](benchmarks/urhasa/backward_forward/common_present/physics/design/README.md) masks known neutron and clock observations before planning a six-transition test. An unmodelled starting-state offset can imitate the proposed short-range force. Establish the relative calibration before interpreting improved precision.

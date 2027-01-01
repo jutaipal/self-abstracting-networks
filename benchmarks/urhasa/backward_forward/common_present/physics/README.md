@@ -96,3 +96,5 @@ The [replay](replay.sh) runs twice, compares the forecasts before reading target
 Jussi Taipale posed the questions and requested the comparison. OpenAI Codex (GPT-6) selected these datasets, designed and executed the checks and wrote the report. The physical laws and measurements come from the cited work. No claim of novelty or physical unification is made.
 
 [When composition predicts missing observations](loops/README.md) separates what the neutron graph fixes from what comes from the supplied law and tests a learned relation on measured mercury lines.
+
+[Experiment design with hidden neutron and clock observations](design/README.md) follows up the scale ambiguity and derives a calibrated six-line test for six specified perturbations. The catalogue alone does not require an additional force.

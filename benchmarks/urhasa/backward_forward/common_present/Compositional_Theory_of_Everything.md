@@ -12,6 +12,8 @@
 
 [Can disagreement locate a missing distinction?](physics/loops/residuals/README.md) A coherent change to every transition involving one level disappears from every loop check. Merging distinct levels can create a measurable disagreement. On 70 deliberate mergers the nominal diagnostic made no calls. Relaxing the uncertainty assumption identified seven, six also found by the graph shortcut. Once the location was given, separations transferred between neighbouring measurements within a single experimental reference.
 
+[Which gravity experiments would expose a missing term?](physics/design/README.md) The known measurements allow the standard spectrum and all six tested short-range perturbations. The proposed six-transition experiment first requires an independent check of the relative calibration of the two neutron starting states. A hidden calibration error can look like new physics even when the individual measurements are precise.
+
 ## What would count as a prediction?
 
 Suppose the fine state evolves by $F$, the large-scale state by $G$, and $P$ tells an observer which large-scale state a fine state represents. An exact composition must satisfy
