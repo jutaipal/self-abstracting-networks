@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "sensor": {
+      "2": 1920,
+      "3": 1920
+    },
+    "sensor_plus_graph": {
+      "2": 2,
+      "3": 8
+    }
+  },
+  "masked_update": {
+    "all_pairs": {
+      "ambiguous": 96,
+      "cases": 2048,
+      "copy_correct_at_same_coverage": 438,
+      "correct": 438,
+      "flip_correct_at_same_coverage": 438,
+      "issued": 876,
+      "rejected": 1076
+    },
+    "compatible_pairs": {
+      "ambiguous": 96,
+      "cases": 534,
+      "copy_correct_at_same_coverage": 304,
+      "correct": 438,
+      "flip_correct_at_same_coverage": 134,
+      "issued": 438,
+      "rejected": 0
+    }
+  }
+}
