@@ -1,0 +1,105 @@
+{
+  "backend": "cpu",
+  "costs": {
+    "off": {
+      "cpu_s": 23.694,
+      "n": 33,
+      "peak_worker_mib": 79.4
+    },
+    "on": {
+      "cpu_s": 30.371,
+      "n": 33,
+      "peak_worker_mib": 79.4
+    }
+  },
+  "median_improvement_pct": 0,
+  "off_wins": 13,
+  "on_wins": 9,
+  "pairs": 33,
+  "prior": {
+    "DAAG_mdbAVtJtoD": {
+      "error": null,
+      "source": "Public search title snapshot for local pilot, no date filter",
+      "titles": 4
+    },
+    "air": {
+      "error": null,
+      "source": "Public search title snapshot for local pilot, no date filter",
+      "titles": 5
+    },
+    "boot_manaus": {
+      "error": null,
+      "source": "Public search title snapshot for local pilot, no date filter",
+      "titles": 4
+    },
+    "forecast_gold": {
+      "error": null,
+      "source": "Public search title snapshot for local pilot, no date filter",
+      "titles": 4
+    },
+    "fpp2_gasoline": {
+      "error": null,
+      "source": "Public search title snapshot for local pilot, no date filter",
+      "titles": 4
+    },
+    "market": {
+      "error": null,
+      "source": "Public search title snapshot for local pilot, no date filter",
+      "titles": 5
+    },
+    "ocean": {
+      "error": null,
+      "source": "Public search title snapshot for local pilot, no date filter",
+      "titles": 5
+    },
+    "quantreg_gasprice": {
+      "error": null,
+      "source": "Public search title snapshot for local pilot, no date filter",
+      "titles": 4
+    },
+    "solar": {
+      "error": null,
+      "source": "Public search title snapshot for local pilot, no date filter",
+      "titles": 5
+    },
+    "tree": {
+      "error": null,
+      "source": "Public search title snapshot for local pilot, no date filter",
+      "titles": 5
+    },
+    "weather": {
+      "error": null,
+      "source": "Public search title snapshot for local pilot, no date filter",
+      "titles": 5
+    }
+  },
+  "review_failures": 0,
+  "review_queries": 12,
+  "sources": 11,
+  "stats": {
+    "off": {
+      "adjusted_screen": 0,
+      "beat_reference": 18,
+      "memory_hurts": 8,
+      "memory_improves": 20,
+      "nonlinear": 0,
+      "sc_improves": 0,
+      "screen": 0,
+      "shorter": 0,
+      "tasks": 33
+    },
+    "on": {
+      "adjusted_screen": 0,
+      "beat_reference": 18,
+      "memory_hurts": 12,
+      "memory_improves": 10,
+      "nonlinear": 1,
+      "sc_improves": 1,
+      "screen": 0,
+      "shorter": 0,
+      "tasks": 33
+    }
+  },
+  "ties": 11,
+  "with_hints": 30
+}

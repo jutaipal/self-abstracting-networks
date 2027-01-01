@@ -118,5 +118,6 @@ def finish(root,cache,sources,offline):
         'The residue is what this model left unexplained. Other models may compress it.',
         '', 'See `corpus.json`, `paired.json`, `summary.json`, `evidence.json`, '
         '`review_queue.json` and the arm-specific fits. Rejected proposals remain in those fits.','']
-    save(root/'REPORT.md','\n'.join(lines).encode())
+    from packet import bundle
+    bundle(root,cache,'\n'.join(lines))
     print('Report ready',root/'REPORT.md',flush=True)
