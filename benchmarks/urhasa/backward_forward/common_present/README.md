@@ -1,6 +1,6 @@
 # Can two observations identify a present without a clock?
 
-1 January 2027 · [Plan](PLAN.md) · [Histories](Present.lean) · [Scales](Scales.lean) · [Lean checks](verification.txt) · [Earlier solver](../README.md) · [Unordered succession](../succession/README.md)
+1 January 2027 · [Compositional Theory of Everything](Compositional_Theory_of_Everything.md) · [Plan](PLAN.md) · [Histories](Present.lean) · [Scales](Scales.lean) · [Lean checks](verification.txt) · [Earlier solver](../README.md) · [Unordered succession](../succession/README.md)
 
 **Two unordered measurements can identify one unavoidable state while leaving every direction and every position possible.** This is an operational candidate for a present. The interpretation as the observer's actual now needs another premise. A common state might equally be a shared origin, a terminal state or a persistent bottleneck.
 
