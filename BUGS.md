@@ -177,10 +177,11 @@ The patch preserves input order when a DAG is already lowered and favours regene
 ## UR-V01 · Comparing motion scores during audio export
 
 - **ID** UR-V01, **date** 2027-01-01, **branch/base** urHASA at cbd659b0.
-- **Severity** Export blocked in development. **Status** Reproduced in the first draft.
+- **Severity** Export blocked in development. **Status** FIXED. Both demo exports reproduced exactly.
 - **Location** benchmarks/urhasa/voice/recovery/finalize.py, draft lines 73–74.
 - **Minimal reproducer** Compare the first record from motion.json to the dictionary returned by render.score on the same waveform.
 - **Observed symptom and impact** The export raised an assertion before writing either listening file. The upstream measurements and the listening votes were already committed.
 - **Root cause** The saved record includes a trial ID. The score function returns the acoustic fields alone. A diagnostic comparison on all seven trials showed precisely this one extra field and zero differences in the actual scores or PCM hashes.
 - **Temporary workaround** None. Keep the integrity checks enabled.
 - **Required regression test** Check the full expected record including its trial ID. Reject a wrong ID, altered measurement or different waveform hash.
+- **Resolution** Validate the trial IDs, panel keys and all measured fields including the PCM hash. Import the omitted dataclasses.asdict required to serialize retry decisions, which stopped the first re-run after the comparison. tests/test_urhasa_voice_recovery.py exercises mutations of the saved ID and every score field.

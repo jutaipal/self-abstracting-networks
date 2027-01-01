@@ -52,3 +52,14 @@ class VoiceRecoveryTest(unittest.TestCase):
         self.assertEqual({r["step"] for r in rows}, {-2, 2})
         self.assertEqual(sum(r["old"]["passed"] for r in rows), 20)
         self.assertEqual(sum(r["project8"]["passed"] for r in rows), 40)
+
+    def test_motion_export_integrity(self):
+        from benchmarks.urhasa.voice.recovery.finalize import verify_motion
+        for stored in load("motion"):
+            measured = stored.copy()
+            i = measured.pop('id')
+            verify_motion(i, measured, stored)
+            for key, change in (('id', i+1), ('sha', 'changed'), ('n', -1),
+                                ('cents', 100), ('labels', []), ('passed', not stored['passed'])):
+                with self.assertRaises(AssertionError):
+                    verify_motion(i, measured, {**stored, key: change})

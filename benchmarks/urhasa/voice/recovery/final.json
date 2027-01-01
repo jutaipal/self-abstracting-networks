@@ -1,0 +1,650 @@
+{
+  "audio": [
+    {
+      "file": "Vela-vowel-comparison.wav",
+      "index": [
+        [
+          "8 a reference",
+          0.0
+        ],
+        [
+          "8 old",
+          1.5096
+        ],
+        [
+          "8 project8",
+          2.9231
+        ],
+        [
+          "38 i reference",
+          4.9466
+        ],
+        [
+          "38 old",
+          6.2564
+        ],
+        [
+          "38 motion",
+          7.6744
+        ],
+        [
+          "2 o reference",
+          9.7024
+        ],
+        [
+          "2 old",
+          11.1865
+        ],
+        [
+          "2 motion",
+          12.648
+        ],
+        [
+          "24 a reference",
+          14.7196
+        ],
+        [
+          "24 old",
+          16.2292
+        ],
+        [
+          "24 abstain",
+          17.8636
+        ]
+      ],
+      "sha": "0aba0c01ac5b0303bbbfe252262f30941a38af9f36e9a0e076b6cfcb2492947f"
+    },
+    {
+      "file": "Vela-17-repairs.wav",
+      "index": [
+        [
+          "2 o",
+          0.0
+        ],
+        [
+          "6 o",
+          1.5716
+        ],
+        [
+          "8 a",
+          3.1431
+        ],
+        [
+          "9 i",
+          4.6666
+        ],
+        [
+          "12 a",
+          6.1901
+        ],
+        [
+          "13 i",
+          7.7135
+        ],
+        [
+          "14 o",
+          9.237
+        ],
+        [
+          "16 a",
+          10.7605
+        ],
+        [
+          "18 o",
+          12.1743
+        ],
+        [
+          "20 a",
+          13.5881
+        ],
+        [
+          "22 o",
+          15.0019
+        ],
+        [
+          "30 i",
+          16.4157
+        ],
+        [
+          "32 a",
+          18.1601
+        ],
+        [
+          "35 o",
+          19.688
+        ],
+        [
+          "36 a",
+          21.216
+        ],
+        [
+          "38 i",
+          22.744
+        ],
+        [
+          "39 o",
+          24.272
+        ]
+      ],
+      "sha": "fd3d2b42647cdcc6a1e37aae68d0073490d7f4d92ea46d071d8d9b02ddfd02ff"
+    }
+  ],
+  "auditions": [
+    {
+      "accepted": false,
+      "heard": "a",
+      "id": 24,
+      "method": "repeat",
+      "rating": "B",
+      "target": "a"
+    },
+    {
+      "accepted": true,
+      "heard": "a",
+      "id": 32,
+      "method": "motion",
+      "rating": "H",
+      "target": "a"
+    },
+    {
+      "accepted": false,
+      "heard": "i",
+      "id": 34,
+      "method": "motion",
+      "rating": "B",
+      "target": "i"
+    },
+    {
+      "accepted": true,
+      "heard": "i",
+      "id": 38,
+      "method": "motion",
+      "rating": "H",
+      "target": "i"
+    },
+    {
+      "accepted": false,
+      "heard": "i",
+      "id": 34,
+      "method": "repeat",
+      "rating": "B",
+      "target": "i"
+    },
+    {
+      "accepted": true,
+      "heard": "u",
+      "id": null,
+      "method": "reference",
+      "rating": "H",
+      "target": "u"
+    },
+    {
+      "accepted": true,
+      "heard": "i",
+      "id": null,
+      "method": "reference",
+      "rating": "H",
+      "target": "i"
+    },
+    {
+      "accepted": false,
+      "heard": "i",
+      "id": 38,
+      "method": "repeat",
+      "rating": "B",
+      "target": "i"
+    },
+    {
+      "accepted": false,
+      "heard": "a",
+      "id": 24,
+      "method": "motion",
+      "rating": "B",
+      "target": "a"
+    },
+    {
+      "accepted": true,
+      "heard": "a",
+      "id": null,
+      "method": "reference",
+      "rating": "H",
+      "target": "a"
+    },
+    {
+      "accepted": false,
+      "heard": "a",
+      "id": 32,
+      "method": "repeat",
+      "rating": "B",
+      "target": "a"
+    },
+    {
+      "accepted": true,
+      "heard": "e",
+      "id": null,
+      "method": "reference",
+      "rating": "H",
+      "target": "e"
+    },
+    {
+      "accepted": true,
+      "heard": "o",
+      "id": 2,
+      "method": "motion",
+      "rating": "H",
+      "target": "o"
+    },
+    {
+      "accepted": true,
+      "heard": "o",
+      "id": null,
+      "method": "reference",
+      "rating": "H",
+      "target": "o"
+    },
+    {
+      "accepted": false,
+      "heard": "a",
+      "id": 28,
+      "method": "repeat",
+      "rating": "B",
+      "target": "a"
+    },
+    {
+      "accepted": false,
+      "heard": "a",
+      "id": 28,
+      "method": "motion",
+      "rating": "B",
+      "target": "a"
+    },
+    {
+      "accepted": false,
+      "heard": "o",
+      "id": 10,
+      "method": "repeat",
+      "rating": "B",
+      "target": "o"
+    },
+    {
+      "accepted": false,
+      "heard": "o",
+      "id": 10,
+      "method": "motion",
+      "rating": "B",
+      "target": "o"
+    },
+    {
+      "accepted": true,
+      "heard": "o",
+      "id": 2,
+      "method": "repeat",
+      "rating": "H",
+      "target": "o"
+    }
+  ],
+  "choices": [
+    {
+      "id": 0,
+      "sha": "144a99a56cb51e9508a23841920f43409ff6c580f697edc089cebc0037096770",
+      "source": "a",
+      "state": "old",
+      "steps": -3,
+      "target": "e"
+    },
+    {
+      "id": 1,
+      "sha": "c1b81e050327d94447ee6672c1d8e9e88e573b79be452af04b821d9f2361d8a5",
+      "source": "a",
+      "state": "old",
+      "steps": -3,
+      "target": "i"
+    },
+    {
+      "id": 2,
+      "retry": {
+        "archive_bytes": 149690,
+        "level": "24-motion",
+        "live_bytes": 57324,
+        "outcome": "accepted"
+      },
+      "sha": "74902f27d34d976ab4bb10739f6e472233d33f50db0f5d1e0c25abe19d25b835",
+      "source": "a",
+      "state": "motion",
+      "steps": -3,
+      "target": "o"
+    },
+    {
+      "id": 3,
+      "sha": "80b17660316a81cc50f61c92abb6e14e6262d5d5fdd8fec194b61e2c131026ea",
+      "source": "a",
+      "state": "old",
+      "steps": -3,
+      "target": "u"
+    },
+    {
+      "id": 4,
+      "sha": "5396b121be0b02270d8cdb6b5bd2738a6c5eb39f869969fb3d51f10337060d26",
+      "source": "a",
+      "state": "old",
+      "steps": 4,
+      "target": "e"
+    },
+    {
+      "id": 5,
+      "sha": "8ea370bde39b7d5c2a059688f8fd0460219c48787baaf9bb647222154fbf57d5",
+      "source": "a",
+      "state": "old",
+      "steps": 4,
+      "target": "i"
+    },
+    {
+      "id": 6,
+      "sha": "728253388f0f9379fd9aa6c8c4c42065fd64de6c23f9f79690a0e89f7309c72a",
+      "source": "a",
+      "state": "project8",
+      "steps": 4,
+      "target": "o"
+    },
+    {
+      "id": 7,
+      "sha": "b211adc653013b4ac6de00166b932441a1e9e5a3c57545e7a76c31d4fae8e689",
+      "source": "a",
+      "state": "old",
+      "steps": 4,
+      "target": "u"
+    },
+    {
+      "id": 8,
+      "sha": "e9b38bc2a7fbefe0def16faa73edc32f11d6315abeaa6856fe7ca23cc165069c",
+      "source": "e",
+      "state": "project8",
+      "steps": -3,
+      "target": "a"
+    },
+    {
+      "id": 9,
+      "sha": "ff1b3a8bfcf6a832b6006ce4d879db336e0c40eb02a3537e5ccfca08d65594dd",
+      "source": "e",
+      "state": "project8",
+      "steps": -3,
+      "target": "i"
+    },
+    {
+      "id": 10,
+      "retry": {
+        "archive_bytes": 137657,
+        "level": "24-motion",
+        "live_bytes": 57354,
+        "outcome": "failed perception"
+      },
+      "rollback_sha": "58e95e3972106973dcd3c16f84dd0c0348611521c0a978f8ed02c4e3899b0a6f",
+      "source": "e",
+      "state": "abstain",
+      "steps": -3,
+      "target": "o"
+    },
+    {
+      "id": 11,
+      "sha": "0814d619e1b82b0126f4e21c8ff97f03ac491bed0a2c8460c16970619bc71d54",
+      "source": "e",
+      "state": "old",
+      "steps": -3,
+      "target": "u"
+    },
+    {
+      "id": 12,
+      "sha": "06b890de1fe919edf6c7590095ae722daf974e44386b02af4b5ab959744cf31f",
+      "source": "e",
+      "state": "project8",
+      "steps": 4,
+      "target": "a"
+    },
+    {
+      "id": 13,
+      "sha": "5c3ec7a9b73bbb9e6f303c46e0ec471bfda1a1fdc8a0bc610001a615678e4679",
+      "source": "e",
+      "state": "project8",
+      "steps": 4,
+      "target": "i"
+    },
+    {
+      "id": 14,
+      "sha": "e3d56b585a86e9397fcf4fe5649b4172774eaa790157a86917f1a2cc22636acc",
+      "source": "e",
+      "state": "project8",
+      "steps": 4,
+      "target": "o"
+    },
+    {
+      "id": 15,
+      "sha": "5f0edcab7c8003edfe8a1d6ef1d12b0e6a9babaa3309055de98997722d1a49eb",
+      "source": "e",
+      "state": "old",
+      "steps": 4,
+      "target": "u"
+    },
+    {
+      "id": 16,
+      "sha": "5268af264f1fbd2624c554b7f6d57c7c7f3abe6381c15cb33df17a3c4f68f431",
+      "source": "i",
+      "state": "project8",
+      "steps": -3,
+      "target": "a"
+    },
+    {
+      "id": 17,
+      "sha": "1a7ce01cd78501535f0bd189c4c62f1dfaae031dbf3331a3d4751b55c8e00c9a",
+      "source": "i",
+      "state": "old",
+      "steps": -3,
+      "target": "e"
+    },
+    {
+      "id": 18,
+      "sha": "0de813b6243917b7b1682e601b206550e56ca5305c3659b9e10091632a2e16ae",
+      "source": "i",
+      "state": "project8",
+      "steps": -3,
+      "target": "o"
+    },
+    {
+      "id": 19,
+      "sha": "08c976f84b447f893468f36ce46df445dba974f6e518b6b795eeae47f7c072f4",
+      "source": "i",
+      "state": "old",
+      "steps": -3,
+      "target": "u"
+    },
+    {
+      "id": 20,
+      "sha": "3f0f074ca2597e0db771d904e522c43afdd629609cf0857e9ec7296ada0239fc",
+      "source": "i",
+      "state": "project8",
+      "steps": 4,
+      "target": "a"
+    },
+    {
+      "id": 21,
+      "sha": "9aa5e07400c942f62fc5258dfa2f80220be59b33a4bbc2bb62514af6538c35c9",
+      "source": "i",
+      "state": "old",
+      "steps": 4,
+      "target": "e"
+    },
+    {
+      "id": 22,
+      "sha": "2adcb34dd77756e3ec91e4850b54e0a3493cf65a4e226d1e3f857ea183ed8566",
+      "source": "i",
+      "state": "project8",
+      "steps": 4,
+      "target": "o"
+    },
+    {
+      "id": 23,
+      "sha": "76c2d342ba343139007b43eca9b58523976ca2129344e24c4b398824d33f6697",
+      "source": "i",
+      "state": "old",
+      "steps": 4,
+      "target": "u"
+    },
+    {
+      "id": 24,
+      "retry": {
+        "archive_bytes": 155244,
+        "level": "24-motion",
+        "live_bytes": 58426,
+        "outcome": "failed perception"
+      },
+      "rollback_sha": "6818233e83578b8a8526c3d849a8bf7ce366c0c6463e830d167dde1d940c4551",
+      "source": "o",
+      "state": "abstain",
+      "steps": -3,
+      "target": "a"
+    },
+    {
+      "id": 25,
+      "sha": "3ea21e128b1c735ddcf1a32c13f879e8f4eec475be47ef4d645fbd8cf99a91f0",
+      "source": "o",
+      "state": "old",
+      "steps": -3,
+      "target": "e"
+    },
+    {
+      "id": 26,
+      "sha": "64845fcc4cb57ec74865437afb99332573e4b486ab613defeb5635877d3b4fa5",
+      "source": "o",
+      "state": "old",
+      "steps": -3,
+      "target": "i"
+    },
+    {
+      "id": 27,
+      "sha": "5f872fe7837fb806be15c2bf77b73e27f9ce907f8b5769213ce27c828568526b",
+      "source": "o",
+      "state": "old",
+      "steps": -3,
+      "target": "u"
+    },
+    {
+      "id": 28,
+      "retry": {
+        "archive_bytes": 155244,
+        "level": "24-motion",
+        "live_bytes": 58426,
+        "outcome": "failed perception"
+      },
+      "rollback_sha": "6818233e83578b8a8526c3d849a8bf7ce366c0c6463e830d167dde1d940c4551",
+      "source": "o",
+      "state": "abstain",
+      "steps": 4,
+      "target": "a"
+    },
+    {
+      "id": 29,
+      "sha": "1d07d02b99ea65f0d8057926f1c4b93e2aabc288421929e44402cf177190ef43",
+      "source": "o",
+      "state": "old",
+      "steps": 4,
+      "target": "e"
+    },
+    {
+      "id": 30,
+      "sha": "3a41539e909fa3d8404a12a6d59a1cc67cf4ba698d6a81d490e6677f08e1ead3",
+      "source": "o",
+      "state": "project24",
+      "steps": 4,
+      "target": "i"
+    },
+    {
+      "id": 31,
+      "sha": "8c4826a995ae7b153ff27c95e7e98f86cf62969516e01ed8d2d3e9408148fbec",
+      "source": "o",
+      "state": "old",
+      "steps": 4,
+      "target": "u"
+    },
+    {
+      "id": 32,
+      "retry": {
+        "archive_bytes": 130395,
+        "level": "24-motion",
+        "live_bytes": 56924,
+        "outcome": "accepted"
+      },
+      "sha": "f62f4de78311d8db9de2727aa3fcc1d8bc81e96ecc7739ce4e65ea97fcaf2fdb",
+      "source": "u",
+      "state": "motion",
+      "steps": -3,
+      "target": "a"
+    },
+    {
+      "id": 33,
+      "sha": "dba6ef57a00f319829630c78c3f43f8c6ff25b53ebcc9976374511fe846c3c2f",
+      "source": "u",
+      "state": "old",
+      "steps": -3,
+      "target": "e"
+    },
+    {
+      "id": 34,
+      "retry": {
+        "archive_bytes": 130395,
+        "level": "24-motion",
+        "live_bytes": 56924,
+        "outcome": "failed perception"
+      },
+      "rollback_sha": "cf585651706adf0dea826ae36f5340a82704015dd6a95c7c59170aa39d8b35c5",
+      "source": "u",
+      "state": "abstain",
+      "steps": -3,
+      "target": "i"
+    },
+    {
+      "id": 35,
+      "sha": "d426c1e443a89d871e65cf7c9aff9a280b6893eed81c43cb922be7546a03b1aa",
+      "source": "u",
+      "state": "project8",
+      "steps": -3,
+      "target": "o"
+    },
+    {
+      "id": 36,
+      "sha": "3a173d45cd004bbc6d18ad7f072ae2b25a5aa588d40223fae5ee9a71f67dfa6e",
+      "source": "u",
+      "state": "project8",
+      "steps": 4,
+      "target": "a"
+    },
+    {
+      "id": 37,
+      "sha": "5654c538ed68750913bab23b145d7f85a656f27e5107b818320db1684b1ab762",
+      "source": "u",
+      "state": "old",
+      "steps": 4,
+      "target": "e"
+    },
+    {
+      "id": 38,
+      "retry": {
+        "archive_bytes": 130395,
+        "level": "24-motion",
+        "live_bytes": 56924,
+        "outcome": "accepted"
+      },
+      "sha": "3cf87c0bb13c99b9234d1688955a09e0eeefeaef313c8fe751a131dde655d3ba",
+      "source": "u",
+      "state": "motion",
+      "steps": 4,
+      "target": "i"
+    },
+    {
+      "id": 39,
+      "sha": "fd45a9646aa82f5dfc75170ca5a3eccbc808450a1049c7c744411f8b794f5053",
+      "source": "u",
+      "state": "project8",
+      "steps": 4,
+      "target": "o"
+    }
+  ]
+}
