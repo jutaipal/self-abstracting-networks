@@ -21,3 +21,4 @@ Archived verbatim user prompts across all 4 priority threads requested for prove
 | `priority_4_visionary_creativity_primitives.md` | `6e1a1c83-eadf-4158-ab97-e81345abca42` | 50 | can we test Astras expanded Kolmogorov theory on music, are there local minima in compress... |
 | `priority_4_visionary_creativity_primitives.md` | `94dd05a9-4c06-4579-8ce8-d26a4a01a32b` | 34 | can we test Astras expanded Kolmogorov theory on music, are there local minima in compress... |
 | `priority_4_visionary_creativity_primitives.md` | `aa73ffce-999c-4b77-8443-1c0391e7fe45` | 39 | can we mint NFTs out of Autoseed & Adversarial self extractors art pieces? from autoseed g... |
+| `priority_1_adversarial_self_abstractor.md` | `52369521-981c-41cd-83f7-2a4eb6c1c113` | 85 | can you improve on the genint approach on motifscan? I want to preserve motif co-occurrenc... (ORIGIN OF 7fdb581b) |
