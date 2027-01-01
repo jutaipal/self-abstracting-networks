@@ -1,0 +1,9 @@
+import RSGLv06Theory
+
+#print axioms RSGLv06Theory.bp_reconvergence_counterexample
+#print axioms RSGLv06Theory.tropical_max_depth_strictly_monotone
+#print axioms RSGLv06Theory.se3_translation_invariance
+#print axioms RSGLv06Theory.wt_self_mutation_exact_zero_bias
+#print axioms RSGLv06Theory.forward_reverse_and_cycle_antisymmetry
+#print axioms RSGLv06Theory.hse_hemisphere_strict_partition
+#print axioms RSGLv06Theory.vc_eb_large_m_overcomes_threshold
