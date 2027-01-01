@@ -56,6 +56,8 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 
 ## urHASA branch objective
 
+[Primitive induction](benchmarks/urhasa/induction/README.md) recovers digit transitions, comparison and role exchange from opaque answers. The next test is whether active observation can identify the same operations from sparse evidence when no query exposes a complete register.
+
 [Quantity and operation](benchmarks/urhasa/quantity/README.md) tests whether anonymous strings reveal distinct evidence and action rules. A signed sum with either local composition or the writer passed the unseen reversal test. Remove exact matched edits next and check how much evidence is needed to identify the operation.
 
 [Incomplete evidence](benchmarks/urhasa/noise/README.md) adds a worst-case test. Maximise coverage of a fixed expression catalogue under bounded observation corruption, translation error and acquisition cost. Verify every feasible branch against an independent oracle and expose failures when the assumed noise bound is wrong.
