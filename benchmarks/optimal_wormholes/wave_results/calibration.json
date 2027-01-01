@@ -1,0 +1,35 @@
+[
+  {
+    "null_terms": [],
+    "seed": 173,
+    "selected": "sc",
+    "terms": [
+      "-2.5994 * lin(context_A)",
+      "+1.7999 * lin(context_B)"
+    ],
+    "truth_sha256": "c20379b6c7d393b7b2d347c92e27381fd4a2ad9c0d7becbf4cbca57d666e4023",
+    "validation_mse_gain": 3.235874082386733
+  },
+  {
+    "null_terms": [],
+    "seed": 401,
+    "selected": "sc",
+    "terms": [
+      "-2.5997 * lin(context_A)",
+      "+1.7993 * lin(context_B)"
+    ],
+    "truth_sha256": "49a79cd84ca9f7e1ba9c9c25471455136701954dab7b3a0bdf120fc9bc669c63",
+    "validation_mse_gain": 3.2641971772317318
+  },
+  {
+    "null_terms": [],
+    "seed": 991,
+    "selected": "sc",
+    "terms": [
+      "-2.5997 * lin(context_A)",
+      "+1.7997 * lin(context_B)"
+    ],
+    "truth_sha256": "a2a9dd5d616dae19e3e09926ad57de6152e0a7b5fc1db794ebeba48e826080fc",
+    "validation_mse_gain": 3.3539619799145193
+  }
+]

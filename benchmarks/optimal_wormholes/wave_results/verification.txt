@@ -1,0 +1,21 @@
+Input identities 252 held out 72
+anchor RMSE 1.824649 max error 4.45382 exact blocks after rounding 0
+permuted RMSE 1.824649 max error 4.45382 exact blocks after rounding 0
+raw RMSE 17.637963 max error 50.19126 exact blocks after rounding 0
+sc RMSE 0.214283 max error 0.63035 exact blocks after rounding 39
+wrong_anchor RMSE 19.826289 max error 76.48557 exact blocks after rounding 0
+anchor 72 block decisions on 55296 values 0 buys
+shared buys 0 of 36
+unrelated buys 0 of 36
+previous 5720.222222
+reuse 5720.222222
+exhaustive 5747.722222
+model_gap 0.0
+sc 72 block decisions on 55296 values 36 buys
+shared buys 36 of 36
+unrelated buys 0 of 36
+previous 3114.416667
+reuse 2093.791667
+exhaustive 2119.041667
+model_gap 0.0
+All wave outputs verified against exhaustive histories and per-coordinate integer boxes.
