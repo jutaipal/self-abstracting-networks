@@ -1,0 +1,12 @@
+{
+  "thresholds": {
+    "fixed": 1.4361337130194654,
+    "common": 1.4031321856433072,
+    "probe": 0.5774966043783116
+  },
+  "seed": 120701,
+  "n": 100000,
+  "common_fails_at_one": 0.77878,
+  "split_only_at_one": 0.09832,
+  "common_at_least_observed": 0.49723
+}

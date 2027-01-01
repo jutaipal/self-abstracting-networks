@@ -1,0 +1,125 @@
+{
+  "condition": "conventional action notation, ASCII, four-byte length",
+  "header_bytes": 53,
+  "sm_bytes": 328,
+  "junction_bytes": 1,
+  "gr_bytes": 43,
+  "joined_bits": 3400,
+  "split_bits": 3400,
+  "sm_slots": [
+    "gs",
+    "gw",
+    "gy",
+    "theta",
+    "mu2",
+    "lambda",
+    "yu",
+    "yc",
+    "yt",
+    "a12",
+    "a13",
+    "a23",
+    "delta",
+    "yd",
+    "ys",
+    "yb",
+    "ye",
+    "ymu",
+    "ytau"
+  ],
+  "gr_slots": [
+    "G",
+    "Lambda"
+  ],
+  "independent_example": [
+    {
+      "noise": 1,
+      "matter": 9.5,
+      "gravity": 1.0,
+      "joint": 10.5,
+      "increment_halving_noise": 13.880244996317302
+    },
+    {
+      "noise": 0.3,
+      "matter": 34.183463571678836,
+      "gravity": 3.5982593233346143,
+      "joint": 37.78172289501345,
+      "increment_halving_noise": 20.031613435730616
+    },
+    {
+      "noise": 0.1,
+      "matter": 63.25300908614205,
+      "gravity": 6.658211482751795,
+      "joint": 69.91122056889384,
+      "increment_halving_noise": 20.887092908882842
+    },
+    {
+      "noise": 0.03,
+      "matter": 96.13130958717645,
+      "gravity": 10.119085219702784,
+      "joint": 106.25039480687923,
+      "increment_halving_noise": 20.98978064689605
+    },
+    {
+      "noise": 0.01,
+      "matter": 126.23463809748516,
+      "gravity": 13.287856641840545,
+      "joint": 139.5224947393257,
+      "increment_halving_noise": 20.99886394865806
+    },
+    {
+      "noise": 0.001,
+      "matter": 189.34991511417567,
+      "gravity": 19.931570012018494,
+      "joint": 209.28148512619416,
+      "increment_halving_noise": 20.999988638783623
+    }
+  ],
+  "codata_scales": [
+    {
+      "quantity": "G",
+      "value": 6.6743e-11,
+      "uncertainty": 1.5e-15,
+      "relative": 2.2474266964325848e-05,
+      "log_prior_sd": 1,
+      "precision_bits": 15.4413664141973
+    },
+    {
+      "quantity": "alpha",
+      "value": 0.0072973525643,
+      "uncertainty": 1.1e-12,
+      "relative": 1.5073959909534913e-10,
+      "log_prior_sd": 1,
+      "precision_bits": 32.62722248804993
+    },
+    {
+      "quantity": "R_inf",
+      "value": 10973731.568157,
+      "uncertainty": 1.2e-05,
+      "relative": 1.0935204606991638e-12,
+      "log_prior_sd": 1,
+      "precision_bits": 39.734156923956846
+    }
+  ],
+  "check_seed": 11012027,
+  "checks": [
+    {
+      "noise": 1,
+      "rank": 9,
+      "precision_bits": 27.290075386835113,
+      "increment_halving_noise": 8.818119595168511
+    },
+    {
+      "noise": 0.1,
+      "rank": 9,
+      "precision_bits": 56.94463361502683,
+      "increment_halving_noise": 8.998073501207813
+    },
+    {
+      "noise": 0.01,
+      "rank": 9,
+      "precision_bits": 86.83944319096116,
+      "increment_halving_noise": 8.999980723305157
+    }
+  ]
+}
