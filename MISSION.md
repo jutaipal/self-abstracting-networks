@@ -69,3 +69,5 @@ Test whether an outer writer can learn translations between supplied description
 [Vela vowel recovery](benchmarks/urhasa/voice/recovery/README.md) derives an acoustic vocabulary from two measurements of each anonymous recording. Check recovery, reversibility and perceptual vetoes separately. The current trial leaves connected singing and independent listeners open.
 
 [Sung consonants and transitions](benchmarks/urhasa/voice/syllables/README.md) test inferred acoustic units against provided labels under the same H-ASA rollback. Keep whole-sequence statistics, crossing k-mers, label fidelity and listening separate. The next challenge is control over both consonants and vowels on an independently assessed changing pitch contour.
+
+[MIT voicebank transfer](benchmarks/urhasa/voice/multisinger/README.md) separates a new voice from a new recording by a known voice. Retain local profiles until a pooled model beats them on both error and identity, including consonants.

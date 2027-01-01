@@ -1,5 +1,7 @@
 # Can a translated edit keep its meaning?
 
+[Training on three MIT voicebanks](multisinger/README.md) compares whole-bank transfer with adapting the editor to known voices. It includes the fitted profiles, release hashes, notices and a local replay.
+
 [Consonants and vowel transitions in sung exercises](syllables/README.md) compares supplied and inferred identities under the same H-ASA listening rule. The source is Milk by Xepheris, a different voice from Vela.
 
 [Learn vowel primitives and backtrack on the 21 rejected edits](recovery/README.md). This follow-up separates acoustic success from shuffled listening judgments.
