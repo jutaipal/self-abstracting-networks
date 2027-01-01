@@ -1,0 +1,23 @@
+{
+  "bodies": 242,
+  "pieces": 283,
+  "hidden": 0,
+  "max_depth": 1,
+  "deepest_candidate": 2,
+  "inline_bits": 65296,
+  "chosen_bits": 63838,
+  "per_use_depth": {
+    "0": 219,
+    "1": 64
+  },
+  "per_use_defs": {
+    "0": 219,
+    "1": 55,
+    "2": 9
+  },
+  "predicted_outputs": 279,
+  "bytes": 12386,
+  "wrong_entries": 0,
+  "entries": 77841,
+  "integer_probes": 8
+}
