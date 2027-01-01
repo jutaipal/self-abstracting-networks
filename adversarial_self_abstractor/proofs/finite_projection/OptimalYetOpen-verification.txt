@@ -1,0 +1,10 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+nohup lean -j1 -DwarningAsError=true OptimalYetOpen.lean
+62e17c415586dfa02ee104067efa16c06e00afe00dfcba336af9d0fe4c5d1222  OptimalYetOpen.lean
+'OptimalYetOpen.prefix_headers' does not depend on any axioms
+'OptimalYetOpen.prices' does not depend on any axioms
+'OptimalYetOpen.shortest_disagree' does not depend on any axioms
+'OptimalYetOpen.shortest_uses_both' does not depend on any axioms
+'OptimalYetOpen.unique_can_fail' does not depend on any axioms
+'OptimalYetOpen.no_guarantee' does not depend on any axioms
+Exit code 0
