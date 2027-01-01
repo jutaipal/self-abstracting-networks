@@ -1,0 +1,6 @@
+'CompensatingTail.centred' depends on axioms: [propext, Quot.sound]
+'CompensatingTail.total' depends on axioms: [propext]
+'CompensatingTail.finite_coupling' depends on axioms: [propext]
+'CompensatingTail.union_bound' depends on axioms: [propext, Quot.sound]
+'CompensatingTail.no_excess' depends on axioms: [propext, Quot.sound]
+'CompensatingTail.no_uniform_mean_power' depends on axioms: [propext, Quot.sound]
