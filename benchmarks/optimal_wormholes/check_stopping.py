@@ -170,6 +170,7 @@ def run(root):
     folds = 0
     paid_train = 0
     full_count = 0
+    fits = []
     for key, items in groups.items():
         B, e, q, p = key
         assert items.keys() == set(product(range(81), ("full", "learn")))
@@ -194,6 +195,8 @@ def run(root):
             mask, count = spectrum(train)
             full_count += count
             assert opt == (mask & -mask).bit_length()-1
+            fits.append([*key, test, len(train), count, mask.bit_count(), opt,
+                         sum(fulls[j]["paid"] for j in traces if fold(j) != test), code])
             plan_live = parse(code)
             fixed = min(range(12), key=lambda j: sum(x[0][j] for x in train))
             for i, x in traces.items():
@@ -210,6 +213,13 @@ def run(root):
     print(len(summary), "grid jobs with two live policies checked against exhaustive models")
     print(folds, "folds verified at horizon 11,", small_count, "policies enumerated at horizon 7")
     print("Full cost spectra checked over", full_count, "trees across folds at horizon 11")
+    with (root/"policies.tsv").open("w") as f:
+        out = csv.writer(f, delimiter="\t", lineterminator="\n")
+        out.writerow("B e q p fold ntrain trees distinct_costs opt history_work plan".split())
+        out.writerows(fits)
+    assert len(fits) == 480
+    assert list(load(root/"policies.tsv")) == [dict(zip(
+        "B e q p fold ntrain trees distinct_costs opt history_work plan".split(), r)) for r in fits]
     print("Historical read/probe units for one trace per grid job", paid_train)
     with (root/"heldout.tsv").open("w") as f:
         out = csv.writer(f, delimiter="\t", lineterminator="\n")
