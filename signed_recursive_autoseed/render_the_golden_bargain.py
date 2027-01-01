@@ -636,7 +636,12 @@ class VelaHumanSingerAdapter:
             y[:na] *= np.linspace(0.0, 1.0, na)
         if nr > 1:
             y[-nr:] *= np.linspace(1.0, 0.0, nr)
-        y = 0.42 * vel * y
+        # Match urHASA norm-preserved loudness (~0.046 raw RMS) to front-of-mix vocal level (~0.11 RMS)
+        lvl = (0.98 if self._editor == "urhasa" else 0.42) * vel
+        y = lvl * y
+        pk = float(np.max(np.abs(y)))
+        if pk > 0.95:
+            y *= 0.95 / pk
 
         L, R = y.copy(), y.copy()
         if choir_width > 0.02:
