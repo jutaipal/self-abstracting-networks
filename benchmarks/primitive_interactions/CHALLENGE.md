@@ -1,0 +1,5 @@
+# Independent noise check
+
+The previous two 3,264-row panels are known. On those records adding fixed AR(1) decisions to H-ASA plus adaptive peeling increased weak exact counts by two and six, with no strong loss or absent term. Freeze this three-way union and the existing H-ASA plus adaptive comparator. Enumerate all 16 unions of H-ASA, the original peeler product search, fixed and adaptive serial proposals for context. Maximize weak exact count among rules with no false component calls and all strong cases correct. Report any ties and charge more components qualitatively. If no rule is eligible, report that. This criterion addresses recorded decisions only.
+
+Use 16 new draws per condition on each of the same three schedules, with the earlier generators and amplitudes. Paired seeds 810000 + 1000 × site + 0..15. Stress seeds 830000 + 10000 × site + 1000 × noise type + 0..15. Reuse the original three development periods and reserve the last period for comparing the two selected forecasts. No additional repetitions, threshold changes or altered legacy code. These simulated trials cannot establish general validity on an unseen apparatus.

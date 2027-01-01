@@ -1,0 +1,4 @@
+'Measured.four_is_minimum' depends on axioms: [propext, Quot.sound]
+'Measured.robust_minimum' depends on axioms: [propext]
+'Measured.both_limits' does not depend on any axioms
+'Measured.gate_pattern' depends on axioms: [propext]
