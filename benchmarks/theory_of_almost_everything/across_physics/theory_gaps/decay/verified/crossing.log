@@ -1,0 +1,5 @@
+'Crossing.fixed' depends on axioms: [propext, Quot.sound]
+'Crossing.ambiguous' depends on axioms: [propext, Quot.sound]
+'Crossing.propagate' depends on axioms: [propext, Quot.sound]
+'Crossing.connected' depends on axioms: [propext, Quot.sound]
+'Crossing.anchored' depends on axioms: [propext, Quot.sound]

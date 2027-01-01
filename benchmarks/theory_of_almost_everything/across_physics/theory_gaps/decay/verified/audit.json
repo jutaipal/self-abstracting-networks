@@ -1,0 +1,18 @@
+{
+ "spectra": {
+  "Co60": 5592,
+  "Mn54": 5438
+ },
+ "fixed": {
+  "rank": 6,
+  "required": 11,
+  "call": "unidentified",
+  "test_rows": 4758,
+  "max_gap": 0.0
+ },
+ "seeds": {
+  "fresh_replayed": 3,
+  "holdout_perturbations": 3,
+  "crossings_replayed": 7
+ }
+}
