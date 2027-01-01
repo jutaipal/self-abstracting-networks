@@ -4,6 +4,10 @@
 
 **Could the unity of physics lie in the rules for composing descriptions at different scales?** Different fields could use different primitives. The proposal earns predictive content when agreement across their overlap rules out a measurement that each field would allow on its own.
 
+## Tests with published observations
+
+[Read the four-page brief](physics/Compositional_Theory_of_Everything.pdf) or [inspect the measurements, predictions and ablations](physics/README.md). Combining the ingredients recovered standard neutron physics. Frequencies alone could not distinguish the two scales. Heights supplied the missing constraint. The composed clock prediction tied weak-field gravity, and a simple mass and temperature regression performed better on 16 held-out stellar radii. Direct algebra reproduced all three sets of forecasts.
+
 ## What would count as a prediction?
 
 Suppose the fine state evolves by $F$, the large-scale state by $G$, and $P$ tells an observer which large-scale state a fine state represents. An exact composition must satisfy

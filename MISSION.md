@@ -67,3 +67,5 @@ On `hasa-backward-forward`, [finite replay and clock construction](benchmarks/ur
 [A shared state across histories](benchmarks/urhasa/backward_forward/common_present/README.md) tests how combining two unordered measurements can identify an event without identifying a direction. It also checks when a Semantic Composer plan gives exact cross-scale dynamics. In the finite comparison the composed and joint codes tied.
 
 [Compositional Theory of Everything](benchmarks/urhasa/backward_forward/common_present/Compositional_Theory_of_Everything.md) asks whether agreement across scales can predict unseen measurements. A masked finite-table test separates prediction conditional on exact compatibility from prediction on unrestricted laws. Independent physical validation remains open.
+
+[Compositional Theory of Everything on measured data](benchmarks/urhasa/backward_forward/common_present/physics/README.md) compares quantum systems in gravity across neutron, white dwarf and clock measurements. Direct algebra matches the tools at fixed scientific inputs. Test discovery separately by withholding the choice of primitives.

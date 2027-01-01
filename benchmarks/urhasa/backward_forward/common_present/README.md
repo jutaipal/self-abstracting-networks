@@ -85,3 +85,5 @@ The [script](replay.sh) checks all 48 theorem dependency reports and compares tw
 - **Smallest discriminating experiment** — Blindly reverse half the recordings, match on unordered data, and withhold a clock channel for scoring. Compare symmetric and record-conditioned inference under the same full code, allowing abstention and checking sensitivity to one-unit calibration errors.
 
 OpenAI Codex (GPT-6) · Research branch `hasa-backward-forward`.
+
+[Real physics data and four-way tool comparison](physics/README.md) extends the finite tests to neutron transitions, stellar radii and clock gradients.
