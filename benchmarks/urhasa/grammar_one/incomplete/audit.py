@@ -98,6 +98,27 @@ class Audit(unittest.TestCase):
                 self.assertEqual(len({(i,j) for i,j,*_ in logs}),len(logs))
                 self.assertEqual(len(logs)-128,r[arm]['cost'])
 
+    def test_ledger(self):
+        study=read('derived')
+        self.assertEqual(study['on']['model'],study['off']['model'])
+        model=study['on']['model']
+        self.assertEqual((model['label']['exact']['worst'],model['proof'][1][0]),(7,9))
+        n=count=0
+        for record in read('checkpoint')['records'].values():
+            for w,t in zip(model['worlds'],record['trials'],strict=True):
+                self.assertEqual(t['found'],w['group'])
+                n+=1
+                for j in t['resets']:
+                    reset=record['resets'][j]
+                    self.assertEqual(w['group'],model['worlds'][j]['group'])
+                    self.assertEqual(reset['inferred'],model['worlds'][j]['bits'])
+                    self.assertEqual(len(reset['observations']),len(set(w['group'])))
+                    count+=1
+        self.assertEqual((n,count),(752,6048))
+
+    def test_runner_equivalence(self):
+        self.assertEqual(read('four_paths'),read('checkpoint')['records'])
+
     def test_sources_and_function_identity(self):
         def signatures(seq):
             return {tuple(sorted((a*c,b*c))) for _,abc in seq for a,b,c in abc}

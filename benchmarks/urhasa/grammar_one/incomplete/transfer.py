@@ -80,9 +80,15 @@ def evaluate():
         tests=run(study,record,reader,s,abc)
         seen={}
         for d in tests:
-            for item in d.pop('resets'):
+            steps=d['resets']
+            d['resets']=[item['id'] for item in steps]
+            for item in steps:
                 assert seen.setdefault(item['id'],item)==item
         resets=[seen[i] for i in range(len(seen))]
+        # The model is already in its JSON representation. Match it before
+        # the strict permission-vector equality check in sharing.transfer.
+        for item in resets:
+            item['inferred']=list(item['inferred'])
         result=dict(trials=tests,resets=resets)
         records[str(s)]=result
         rows.append(run_bank(s,abc,record,result,data.pools(s,0)[1:5],study['worlds'],mix,arr))

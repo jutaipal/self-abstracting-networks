@@ -258,3 +258,7 @@ The sampler now draws coordinates from the two observed task counts without cons
 - **Symptom and cause** TypeError after all 752 classifications. No additional JSON export. The default JSON encoder requires built-in integers.
 - **Temporary workflow** Use the original four-site profiles stored in checkpoint.json. test_witness.py checks every observation and independently tests each witness against the 92 alternatives. No additional export needed for reproduction.
 - **Required regression** Round-trip the two positive signatures and every scalar, verifying identity against the saved profiles.
+
+### UR-IN-01, UR-IN-02, UR-IN-03 resolved · 1 January 2027
+
+On urHASA-training-loop after fdd08c2, the authorized replay normalized the in-memory reset vectors to lists, retained trial-to-reset references, checked the empirical fixed cost in proof row 1, and converted the NumPy signatures to native integers before witness export. Both scoring routes give byte-identical summaries, rows and arrays and identical parsed ledgers. The regression compares all 6,048 resets, both positive signatures and every four-read outcome against 752 observed profiles. Both export and proof audits are now included. All 38 benchmark and 35 SAN tests passed. See incomplete/REPAIRS.sha256.

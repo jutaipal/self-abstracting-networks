@@ -31,3 +31,19 @@ class Distinguish(unittest.TestCase):
                 self.assertEqual(positive,len(set(w['group']))==1)
                 outcomes.append(positive)
         self.assertEqual((len(outcomes),sum(outcomes)),(752,16))
+
+    def test_serialized_witness(self):
+        witness=read('witness')
+        self.assertEqual(witness['positive'],[[0,1,1,1],[1,0,0,0]])
+        self.assertEqual(len(witness['ledger']),752)
+        records=read('checkpoint')['records']
+        model=read('derived')['off']['model']
+        for row in witness['ledger']:
+            t=records[str(row['seed'])]['trials'][row['case']]
+            values=[t['profiles'][j][0 if i is None else i+1] for j,i in witness['actions']]
+            self.assertEqual(row['bits'],values)
+            self.assertEqual(row['all_linked'],values in witness['positive'])
+            for q,z,_ in t['id']+t['label']:
+                action=model['actions'][q]
+                if action in witness['actions']:
+                    self.assertEqual(z,row['observations'][witness['actions'].index(action)])

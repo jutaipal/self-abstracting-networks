@@ -80,7 +80,7 @@ Here Red Plenty separately controls ranking using the previously frozen [short-t
 
 ## Reproduction and open limits
 
-Run from the repository root in a disposable checkout. The saved-file path is the verified workflow. [UR-IN-01 through UR-IN-03](../../../../BUGS.md) document a separate optional in-memory tuple/list mismatch and two unpublished draft checks. No assertion in the existing evaluator was relaxed. The optional `incomplete.transfer score` shortcut is pending correction. All data below reproduced byte for byte.
+Run from the repository root in a disposable checkout. The saved-file path is the verified workflow. [UR-IN-01 through UR-IN-03](../../../../BUGS.md) are resolved in the follow-up. The in-memory and saved-file routes now agree on all records, the empirical proof is checked directly, and both positive witness signatures round-trip through JSON. All data below reproduced byte for byte.
 
 ```bash
 export PYTHONPATH="$PWD" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -98,9 +98,11 @@ python -m incomplete.challenge
 python -m incomplete.transfer fit /tmp/sharing-audit
 python -m incomplete.checkpoints collect
 python -m incomplete.checkpoints score
+python -m incomplete.transfer score
+python -m incomplete.witness
 python -m incomplete.implications /tmp/incomplete-min
 sha256sum -c sharing/{FROZEN,SCORES,ARCHIVE,STANDALONE}.sha256
-sha256sum -c incomplete/{INPUTS,PLANS,TRANSFER,REPLAY,IMPLICATIONS}.sha256
+sha256sum -c incomplete/{INPUTS,PLANS,TRANSFER,REPLAY,IMPLICATIONS,REPAIRS}.sha256
 python -m unittest -q verify_grammar branch.tests sharing.tests sharing.test_sampler incomplete.audit incomplete.test_implications incomplete.test_witness
 cd ../../..
 python -m pytest -q tests/test_urhasa.py tests/test_urhasa_discovery.py tests/test_red_plenty_hasa.py tests/test_semantic_composer.py
