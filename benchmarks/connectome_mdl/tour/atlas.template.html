@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connectome atlas · Neuron equations and contact counts</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1230px;padding:26px 34px 60px;font:16px/1.5 Arial,Helvetica,sans-serif;color:#222;background:#fff}
+:root{--t:#006b63;--b:#465c8d;--l:#cfdbda}
+header{border-top:5px solid var(--t);padding-top:16px}h1{font-size:34px;letter-spacing:-1px;line-height:1.12;margin:8px 0 10px}h2{font-size:23px;line-height:1.28;margin:15px 0 8px}h3{font-size:18px;margin:16px 0 5px}
+a,button.link{color:var(--t);text-decoration:underline;text-underline-offset:3px}p{margin:7px 0 12px}.small,small{font-size:14px;color:#475550}.caps{color:var(--t);font-size:13px;font-weight:bold;letter-spacing:1.3px;text-transform:uppercase}
+input,button,select{font:inherit;color:#222;background:#fff;border:1px solid #9baead;border-radius:4px;padding:7px;max-width:100%}button{cursor:pointer}button:hover,button:focus-visible,.on{background:#ecf6f4;color:var(--t)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b77600;outline-offset:2px}
+.controls{display:grid;grid-template-columns:1.05fr 1fr 1.15fr;gap:14px;padding:15px 0;border-top:1px solid var(--l)}label{font-size:14px;font-weight:bold}label select,label input{display:block;width:100%;margin-top:4px;font-size:16px;font-weight:400}
+nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center}nav button{font-size:14px;padding:5px 8px;color:var(--t)}
+.layout{display:grid;grid-template-columns:258px minmax(0,1fr);gap:32px;border-top:1px solid var(--l);margin-top:19px;align-items:start}aside{min-width:0;padding-top:15px;position:sticky;top:0}#matches{margin-top:5px;max-height:64vh;overflow:auto;border-bottom:1px solid var(--l)}#matches button{display:block;text-align:left;width:100%;border:0;border-top:1px solid #e0e7e6;padding:6px 8px;border-radius:0}#matches button.on{border-left:4px solid var(--t)}#matches small{display:block;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+article{min-width:0}button.link{padding:0;border:0;border-radius:0;font-weight:600}table{border-collapse:collapse;width:100%;text-align:left;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:7px 6px;border-bottom:1px solid #e0e7e6;vertical-align:top}th{font-size:14px;border-color:#8aa19e}td.num,th.num{text-align:right}.muted{color:#50615f}.bar{height:6px;background:#e4ebea;margin-top:8px}.bar i{display:block;background:var(--t);height:100%}.stats{display:flex;flex-wrap:wrap;gap:15px 28px;margin:15px 0}.stats div{min-width:110px}.stats b{display:block;font-size:24px;color:var(--t);line-height:1.2}
+.eq{line-height:1.95;border-left:3px solid var(--b);padding:7px 11px;margin:8px 0 14px;overflow-wrap:anywhere;background:#f7f9fb;font-variant-numeric:tabular-nums}.sym{color:var(--b);font-weight:600}
+details{border-top:1px solid var(--l);padding:9px 0}summary{cursor:pointer;color:var(--t);font-weight:bold}summary:hover{text-decoration:underline}.probe{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0}.probe button{font-size:14px;padding:5px 9px}.probe b{color:var(--t);font-size:18px}
+input.x{width:66px;padding:4px 6px;text-align:right}footer{border-top:2px solid var(--t);padding-top:10px;margin-top:28px}#page button{padding:3px 8px}
+@media(max-width:760px){body{padding:12px 15px 40px}.layout{display:block}.controls{grid-template-columns:1fr 1fr;gap:8px}.controls label:last-child{grid-column:span 2}aside{position:static}#matches{max-height:150px}h1{font-size:28px}.stats{gap:10px}th,td{font-size:13px;padding:6px 3px}.eq{font-size:14px}td{overflow-wrap:anywhere}.layout{margin-top:12px}table{table-layout:fixed}td:first-child,th:first-child{width:24%}td:last-child,th:last-child{width:21%}input.x{width:100%}}
+@media print{body{padding:0;font-size:11pt}.layout{display:block}aside,.controls,nav,.probe button,#download{display:none}button.link{color:#222;text-decoration:none}tr{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head>
+<body><header><div class="caps">Circuit atlas &nbsp; / &nbsp; Supplementary data &nbsp; / &nbsp; 1 January 2027</div>
+<h1>Which inputs does this neuron share?</h1>
+<p>Explore every connection in four published matrices. Choose a cell to see its complete count-weighted sum, its shared terms and its downstream partners. All calculations run offline.</p></header>
+<div class="controls">
+<label>Wiring map<select id="map"><option value="fly">Larval fly · axon to dendrite</option><option value="worm">C. elegans · chemical</option><option value="gap">C. elegans · gap junctions</option><option value="all">Larval fly · all compartments</option></select></label>
+<label>Representation<select id="mode"><option value="selected">Shortest tested program</option><option value="neutral">Equal storage prices</option><option value="mixed">Twice the graph price</option></select></label>
+<label>Find a neuron or annotation<input id="search" type="search" placeholder="Try 4230749, KC or 94a" autocomplete="off"></label></div>
+<nav id="tour" aria-label="Guided examples"></nav>
+<div class="layout">
+<aside><label>Cell class<select id="filter"></select></label><div id="page" class="small"></div><div id="matches"></div></aside>
+<article><div id="focus"></div><div id="content"></div></article></div>
+<footer class="small"><b>How to read this atlas</b>
+<p>The recorded number is a contact count. A shared term is an arithmetic substitution that recovers several counts exactly. Its label is local to this map and representation. Changing representation changes the grouping, while the complete sum is invariant. A zero indicates no entry in this matrix. A neuron with no listed inputs may receive input outside the map.</p>
+<p>The selected program also groups equal gains. Here the nonshared inputs are written separately to preserve their identities. Neuron IDs and classes follow the source files. The fly labels come from the pair-level S1 annotation table. Multiple names are retained without choosing among them. The worm categories follow the source type codes, with multiple roles grouped together. No coordinates, neurotransmitter signs, time courses or behavioural outputs have been inferred.</p>
+<p>Data from <a href="https://doi.org/10.1126/science.add9330">Winding et al. (2023), data S1</a> and <a href="https://doi.org/10.1371/journal.pcbi.1001066">Varshney et al. (2011)</a>. <a href="https://github.com/jutaipal/self-abstracting-networks/tree/1f06acaaa184bf8f7dd4a9a1ac6f7e36f856a941/benchmarks/connectome_mdl">SAN code, frozen models and controls</a>. This is one larval fly reconstruction and the 279-cell worm dataset. The four maps overlap.</p></footer>
+<script id="dataset" type="application/json">%%ATLAS%%</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById('dataset').textContent);
+const el=id=>document.getElementById(id), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const sum=arr=>arr.reduce((v,p)=>v+p[1],0),mul=(g,s)=>g===1?s:g+' × '+s;
+let tag,mode,d,cell,outs,byCell,terms,values=[],results=[],start=0;
+const steps={fly:[['94a/94b PN','4651929'],['Lateral horn','3814853'],['Kenyon cell','16627838'],['MB output','4230749'],['Convergence','4411542'],['Descending','15897280']],worm:[['Sensory input','AVDL'],['AVA pair','AVAL'],['Motor copy','AS04'],['VA10','VA10']],gap:[['VA10','VA10'],['VB07','VB07'],['AVBL','AVBL']]};
+steps.all=steps.fly;
+function note(i){const [c,s,a]=d.classes[i];return [c,s,a&&a!=='no official annotation'&&a!==c?a:''].filter(Boolean).join(' · ')}
+function cellLink(i){return '<button type="button" class="link" data-cell="'+i+'" title="'+esc(note(i))+'">'+esc(d.ids[i])+'</button>'}
+function termLink(t){return '<a class="sym" href="#term'+t+'">f'+t+'</a>'}
+function line(u){return u.map(([i,v])=>mul(v,cellLink(i))).join(' + ')||'0'}
+function loadMap(name,key,id){
+ tag=name;mode=key;d=data[tag];el('map').value=name;el('mode').value=mode;
+ terms=d[mode];byCell=d.ids.map(()=>[]);outs=d.ids.map(()=>[]);
+ terms.forEach(([u,v],t)=>v.forEach(([j,g])=>byCell[j].push([t,g])));
+ d.incoming.forEach((row,j)=>row.forEach(([i,g])=>outs[i].push([j,g])));
+ el('search').value='';el('search').placeholder=tag==='worm'||tag==='gap'?'Try VA10, AVA or ADLR':'Try 4230749, KC or 94a';
+ const counts={};d.classes.forEach(([k])=>counts[k]=(counts[k]||0)+1);
+ el('filter').innerHTML='<option value="">All '+d.ids.length+' cells</option>'+Object.keys(data.labels).filter(k=>counts[k]).map(k=>'<option value="'+esc(k)+'">'+esc(k)+' · '+counts[k]+' · '+esc(data.labels[k])+'</option>').join('');
+ el('tour').innerHTML='<span class="small">Follow the guide</span>'+steps[tag].map(([s,n])=>'<button data-cell="'+d.ids.indexOf(n)+'">'+s+'</button>').join('');
+ let k=d.ids.indexOf(id);cell=k>=0?k:0;searchCells();show(cell)
+}
+function searchCells(){
+ const q=el('search').value.toLowerCase().trim(),filter=el('filter').value;
+ results=d.ids.map((_,i)=>i).filter(i=>(!filter||d.classes[i][0]===filter)&&(!q||[d.ids[i],note(i),data.labels[d.classes[i][0]]].join(' ').toLowerCase().includes(q)));
+ results.sort((a,b)=>Number(d.ids[b].toLowerCase()===q)-Number(d.ids[a].toLowerCase()===q));start=0;listPage()
+}
+function listPage(){
+ const slice=results.slice(start,start+50);
+ el('page').innerHTML='<div style="margin-top:10px">'+(slice.length?(start+1)+'–'+(start+slice.length)+' of '+results.length:'No matches')+' &nbsp; '+(start?'<button id="prev" aria-label="Previous cells">←</button>':'')+' '+(start+50<results.length?'<button id="next" aria-label="More cells">→</button>':'')+'</div>';
+ el('matches').innerHTML=slice.map(i=>'<button class="'+(i===cell?'on':'')+'" data-cell="'+i+'">'+esc(d.ids[i])+'<small>'+esc(note(i))+'</small></button>').join('');
+ if(el('prev'))el('prev').onclick=()=>{start-=50;listPage()};if(el('next'))el('next').onclick=()=>{start+=50;listPage()};
+ el('matches').scrollTop=0
+}
+function show(j){
+ cell=j;const row=d.incoming[j],blocks=byCell[j],mapped=new Map(),total=sum(row),isGap=tag==='gap';
+ let shared=0;
+ for(const [t,g] of blocks)for(const [i,v] of terms[t][0]){if(mapped.has(i))throw Error('overlap');mapped.set(i,[t,v*g]);shared+=v*g}
+ const residual=row.filter(([i])=>!mapped.has(i));
+ if(shared+sum(residual)!==total||row.some(([i,v])=>mapped.has(i)&&mapped.get(i)[1]!==v))throw Error('coefficient mismatch');
+ const [cl,side,extra]=d.classes[j];
+ const titles=[data.labels[cl],side==='L'?'Left':side==='R'?'Right':'',extra&&extra!=='no official annotation'&&extra!==cl?extra:''].filter(Boolean);
+ el('focus').innerHTML='<h2 tabindex="-1" id="neuron">'+esc(d.ids[j])+' &nbsp;·&nbsp; '+esc(cl)+'</h2><p>'+titles.map(esc).join(' &nbsp;·&nbsp; ')+'</p><div class="small">'+esc(el('map').selectedOptions[0].text)+' &nbsp; / &nbsp; '+esc(el('mode').selectedOptions[0].text)+'</div>'+
+ '<div class="stats">'+[[row.length,isGap?'Partners':'Input cells'],[total,'Contacts'],[blocks.length,'Shared terms'],[total?(100*shared/total).toFixed(1)+'%':'—','Contacts in terms']].map(([n,s])=>'<div><b>'+n+'</b><small>'+s+'</small></div>').join('')+'</div><div class="bar"><i style="width:'+(total?100*shared/total:0)+'%"></i></div>'+
+ '<p class="small">'+shared+' contacts in shared terms and '+(total-shared)+' in remaining connections.'+(isGap?' This symmetric adjacency sum is a wiring description. Electrical current would depend on voltage differences.':'')+'</p>';
+ let body='<h3>Complete '+(isGap?'partner':'input')+' sum</h3><p class="small">A cell name in an equation stands for its input value. Select it to open that cell. Blue labels jump to a shared term.</p>';
+ let eq=blocks.map(([t,g])=>mul(g,termLink(t)));if(residual.length)eq.push(line(residual));
+ body+='<div class="eq"><b>y['+esc(d.ids[j])+']</b> = '+(eq.join(' + ')||'0')+'</div>';
+ if(!terms.length)body+='<p>No cross-cell terms were retained at this price. Choose <b>Twice the graph price</b> to view an alternative grouping of the same connections.</p>';
+ for(const [t,g] of blocks){
+   const [u,v]=terms[t];body+='<details id="term'+t+'" open><summary>f'+t+' &nbsp;·&nbsp; '+u.length+' inputs &nbsp;·&nbsp; '+g*sum(u)+' contacts here</summary><div class="eq">f'+t+' = '+line(u)+'</div><div class="small">Contribution to each target</div>'+v.map(([k,b])=>cellLink(k)+' receives '+mul(b,'f'+t)).join(' &nbsp; · &nbsp; ')+'</details>'
+ }
+ values=[];const ranked=row.slice().sort((a,b)=>b[1]-a[1]);
+ if(row.length){
+ body+='<h3>Test the arithmetic</h3><p class="small">Set the inputs to small integers. With every input at 1, the sum equals the contact count. This is one linear readout. It does not propagate activity.</p><div class="probe"><button id="one">All 1</button><button id="zero">All 0</button><b id="result" aria-live="polite"></b></div>';
+ body+='<table><thead><tr><th>Source</th><th>Class</th><th>Term</th><th class="num">Count</th><th class="num">Input</th></tr></thead><tbody>'+ranked.map(([i,v])=>{values[i]=1;return '<tr><td>'+cellLink(i)+'</td><td>'+esc(d.classes[i][0])+'</td><td>'+(mapped.has(i)?termLink(mapped.get(i)[0]):'Direct')+'</td><td class="num">'+v+'</td><td class="num"><input class="x" type="number" min="-99" max="99" step="1" value="1" aria-label="Value of '+esc(d.ids[i])+'" data-source="'+i+'"></td></tr>'}).join('')+'</tbody></table>'
+ }
+ const seq=outs[j].slice().sort((a,b)=>b[1]-a[1]);
+ if(!isGap)body+='<details><summary>Outgoing connections · '+seq.length+' cells, '+sum(seq)+' contacts</summary><table><thead><tr><th>Target</th><th>Annotation</th><th class="num">Count</th></tr></thead><tbody>'+seq.map(([i,v])=>'<tr><td>'+cellLink(i)+'</td><td>'+esc(note(i))+'</td><td class="num">'+v+'</td></tr>').join('')+'</tbody></table></details>';
+ el('content').innerHTML=body;
+ function recalc(){const calc=u=>u.reduce((s,[i,v])=>s+values[i]*v,0);const part=blocks.reduce((s,[t,g])=>s+g*calc(terms[t][0]),0);if(calc(row)!==part+calc(residual))throw Error('sum mismatch');el('result').textContent='Total '+calc(row)+'   ·   Shared '+part+'   ·   Direct '+calc(residual)}
+ if(row.length){
+  const boxes=Array.from(document.querySelectorAll('input.x'));
+  for(const b of boxes)b.oninput=()=>{values[+b.dataset.source]=Math.max(-99,Math.min(99,Math.trunc(Number(b.value)||0)));if(b.value!==''&&Number(b.value)!==values[+b.dataset.source])b.value=String(values[+b.dataset.source]);recalc()};
+  function fill(v){boxes.forEach(b=>{values[+b.dataset.source]=v;b.value=v});recalc()}
+  el('one').onclick=()=>fill(1);el('zero').onclick=()=>fill(0);recalc()
+ }
+ document.querySelectorAll('#matches button').forEach(b=>b.classList.toggle('on',+b.dataset.cell===cell))
+}
+document.addEventListener('click',e=>{const target=e.target.closest('[data-cell]');if(target){show(+target.dataset.cell);el('neuron').focus({preventScroll:true});if(window.innerWidth<760||el('focus').getBoundingClientRect().top<0)el('focus').scrollIntoView()}
+ const a=e.target.closest('a.sym');if(a)el(a.getAttribute('href').slice(1)).open=true});
+el('map').onchange=()=>{const key=el('map').value;loadMap(key,key==='gap'||key==='worm'?'mixed':'selected',({fly:'4230749',worm:'AVAL',gap:'VA10',all:'4230749'})[key])};
+el('mode').onchange=()=>loadMap(tag,el('mode').value,d.ids[cell]);
+el('search').oninput=searchCells;el('search').onkeydown=e=>{if(e.key==='Enter'&&results.length)show(results[0])};el('filter').onchange=searchCells;
+loadMap('fly','selected','4230749');
+</script></body></html>
