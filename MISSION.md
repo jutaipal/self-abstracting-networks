@@ -63,3 +63,5 @@ Test whether an outer writer can learn translations between supplied description
 [Correspondence theory](benchmarks/urhasa/theory/README.md) extends the branch objective to retaining uniformly identified operations when some primitive translations remain ambiguous. Test correct coverage and wrong emissions independently of symbol recovery.
 
 [Finite discovery](benchmarks/urhasa/discovery/README.md) now reports correct coverage, abstention and table work under hidden correspondences. The next test is to preserve those exact decisions with fewer explicit maps.
+
+[Whole-connectome translation](benchmarks/connectome_mdl/README.md) on urHASA-connectome-mdl tests exact count recovery, executable costs and reversible graph prices. The next comparison is cross-receiver sharing beyond within-receiver grouping under matched rewiring and count controls.
