@@ -1,0 +1,15 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Uncertain passed
+NoisePlan passed
+Online passed
+'UrHASA.Uncertain.Online.anytime' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.Online.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.Online.single_budget' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.Online.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.Online.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.Online.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.Online.choose_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 7 public results
+4be05bd394c1ecd993e594b0d34cf02e678a343a47a295a4633245392d350dd1  Uncertain.lean
+cdfc6c4b89f46c9c7e0e13f5c2350e390ac9cefb86bd12bc0083e19c8e81eb16  NoisePlan.lean
+da8acbd7b26b03f1e84d565e235b2716131006731cb864595cd00a8ba4d3ad9c  Online.lean
