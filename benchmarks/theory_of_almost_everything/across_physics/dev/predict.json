@@ -1,0 +1,127 @@
+{
+  "critic_history": [
+    {
+      "critic_residual_r2": 0.0598,
+      "mean_regret": 0.10075,
+      "n_audited": 180,
+      "n_high_regret": 52,
+      "overlooked_source_rate": 0.2889,
+      "summary": "Audited 180 decisions: wasted_effort=0.0%, overlooked=28.9%, mean_regret=0.1008, critic_R2=0.060.",
+      "wasted_effort_rate": 0.0
+    },
+    {
+      "critic_residual_r2": 0.0765,
+      "mean_regret": 0.06616,
+      "n_audited": 180,
+      "n_high_regret": 41,
+      "overlooked_source_rate": 0.2278,
+      "summary": "Audited 180 decisions: wasted_effort=0.0%, overlooked=22.8%, mean_regret=0.0662, critic_R2=0.076.",
+      "wasted_effort_rate": 0.0
+    }
+  ],
+  "frozen": true,
+  "n_experiences": 180,
+  "n_human_hint_experiences": 0,
+  "rules": {
+    "formula": {
+      "action": "formula",
+      "intercept": 0.80715,
+      "n_samples": 180,
+      "struct_bits": 14.0,
+      "terms": [
+        {
+          "expr": "group_bias_ratio*remaining_budget_frac",
+          "indices": [
+            8,
+            11
+          ],
+          "weight": 2.34069
+        },
+        {
+          "expr": "cur_r2*unexplained_var",
+          "indices": [
+            0,
+            1
+          ],
+          "weight": -2.04266
+        },
+        {
+          "expr": "local_rbb_r2*suppression_gap",
+          "indices": [
+            2,
+            9
+          ],
+          "weight": -1.46723
+        }
+      ],
+      "train_r2": 0.4535
+    },
+    "graph": {
+      "action": "graph",
+      "intercept": -0.3523,
+      "n_samples": 180,
+      "struct_bits": 10.0,
+      "terms": [
+        {
+          "expr": "local_rbb_r2*remaining_budget_frac",
+          "indices": [
+            2,
+            11
+          ],
+          "weight": 5.40242
+        },
+        {
+          "expr": "local_rbb_r2*group_bias_ratio",
+          "indices": [
+            2,
+            8
+          ],
+          "weight": 1.3221
+        }
+      ],
+      "train_r2": 0.5184
+    },
+    "hybrid": {
+      "action": "hybrid",
+      "intercept": 0.05728,
+      "n_samples": 180,
+      "struct_bits": 14.0,
+      "terms": [
+        {
+          "expr": "cur_r2*remaining_budget_frac",
+          "indices": [
+            0,
+            11
+          ],
+          "weight": 2.15417
+        },
+        {
+          "expr": "cur_r2*group_bias_ratio",
+          "indices": [
+            0,
+            8
+          ],
+          "weight": 0.86095
+        },
+        {
+          "expr": "symmetry_violation*suppression_gap",
+          "indices": [
+            7,
+            9
+          ],
+          "weight": -2.71632
+        }
+      ],
+      "train_r2": 0.5194
+    },
+    "stop": {
+      "action": "stop",
+      "intercept": 0.0,
+      "n_samples": 0,
+      "struct_bits": 0.0,
+      "terms": [],
+      "train_r2": 0.0
+    }
+  },
+  "total_director_bits": 38.0
+}

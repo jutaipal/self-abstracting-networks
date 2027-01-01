@@ -1,0 +1,93 @@
+{
+  "critic_history": [
+    {
+      "critic_residual_r2": 0.0162,
+      "mean_regret": 0.00028,
+      "n_audited": 180,
+      "n_high_regret": 1,
+      "overlooked_source_rate": 0.0056,
+      "summary": "Audited 180 decisions: wasted_effort=0.0%, overlooked=0.6%, mean_regret=0.0003, critic_R2=0.016.",
+      "wasted_effort_rate": 0.0
+    },
+    {
+      "critic_residual_r2": 0.0162,
+      "mean_regret": 0.00028,
+      "n_audited": 180,
+      "n_high_regret": 1,
+      "overlooked_source_rate": 0.0056,
+      "summary": "Audited 180 decisions: wasted_effort=0.0%, overlooked=0.6%, mean_regret=0.0003, critic_R2=0.016.",
+      "wasted_effort_rate": 0.0
+    }
+  ],
+  "frozen": true,
+  "n_experiences": 180,
+  "n_human_hint_experiences": 0,
+  "rules": {
+    "formula": {
+      "action": "formula",
+      "intercept": 0.1402,
+      "n_samples": 180,
+      "struct_bits": 10.0,
+      "terms": [
+        {
+          "expr": "cur_r2*unexplained_var",
+          "indices": [
+            0,
+            1
+          ],
+          "weight": -0.42166
+        },
+        {
+          "expr": "cur_r2*group_bias_ratio",
+          "indices": [
+            0,
+            8
+          ],
+          "weight": -0.10339
+        }
+      ],
+      "train_r2": 0.2149
+    },
+    "graph": {
+      "action": "graph",
+      "intercept": 9e-05,
+      "n_samples": 180,
+      "struct_bits": 2.0,
+      "terms": [],
+      "train_r2": 0.0
+    },
+    "hybrid": {
+      "action": "hybrid",
+      "intercept": 0.01769,
+      "n_samples": 180,
+      "struct_bits": 8.5,
+      "terms": [
+        {
+          "expr": "group_bias_ratio",
+          "indices": [
+            8
+          ],
+          "weight": -0.03132
+        },
+        {
+          "expr": "local_rbb_r2*suppression_gap",
+          "indices": [
+            2,
+            9
+          ],
+          "weight": 0.1228
+        }
+      ],
+      "train_r2": 0.3673
+    },
+    "stop": {
+      "action": "stop",
+      "intercept": 0.0,
+      "n_samples": 0,
+      "struct_bits": 0.0,
+      "terms": [],
+      "train_r2": 0.0
+    }
+  },
+  "total_director_bits": 20.5
+}
