@@ -851,7 +851,8 @@ def render_score_to_wav(
       - `vocal_backend='vela_human'`: Astra's human-first cycle-packet Vela (`reversible_voice.human`, commit `9ffc540d`)
       - `vocal_backend='vela_urhasa'`: Astra's cycle-packet Vela + urHASA singer-specific residual vowel editor (`Martin`, `detail=0.8`, commit `144b905a`)
       - `vocal_backend='vela_expressive'`: Upgraded expressive Vela (urHASA Martin + coherent melodic contour with zero climax octave drops + diphthongs + natural vibrato/portamento/legato + subtle breath & onset articulation)
-      - `vocal_backend='sc_speech'`: Speech -> SC-Singing (Piper neural English words + Praat TD-PSOLA consonant-preserving ASA split + SC orthogonal melody/vibrato/sustain injection + F45 onset audit)"""
+      - `vocal_backend='sc_speech'`: Speech -> SC-Singing (word-level Piper + Praat TD-PSOLA + S2S Vector)
+      - `vocal_backend='sc_phrase'`: Whole-Phrase Natural SC-Singing (unbroken neural VITS length_scale phrases + smooth legato spline melody + organic micro-pitch life + VocalSet f2 vibrato + F45 audit)"""
     bs = score.beat_s
     total_s = score.total_s
     n_tot = int(round(total_s * SR))
@@ -859,6 +860,7 @@ def render_score_to_wav(
     hasa_engine = None
     vela_human = None
     sc_speech = None
+    sc_phrase_mode = False
     hasa_orth_vals: List[float] = []
     singer_name = "Formant Choir"
     if vocal_backend == "hasa":
@@ -879,10 +881,15 @@ def render_score_to_wav(
     elif vocal_backend == "vela_expressive":
         vela_human = VelaHumanSingerAdapter(editor="urhasa_expressive", bank="Martin", detail=0.8)
         singer_name = "Vela Expressive (urHASA Martin + Diphthongs, Legato, Vibrato & Contour)"
-    elif vocal_backend == "sc_speech":
+    elif vocal_backend in ("sc_speech", "sc_phrase"):
         from speech_to_singing_sc import SpeechToSingingSC
         sc_speech = SpeechToSingingSC()
-        singer_name = "Vela Speech-SC (Consonant-Preserving Speech -> Singing)"
+        sc_phrase_mode = (vocal_backend == "sc_phrase")
+        singer_name = (
+            "Vela Phrase-SC (Unbroken Whole-Phrase Natural Singing)"
+            if sc_phrase_mode
+            else "Vela Speech-SC (Consonant-Preserving Speech -> Singing)"
+        )
 
     buses = {k: StereoBus(n_tot) for k in ("harp", "bells", "organ", "strings", "pad", "cello", "vocal", "bass", "perc")}
 
@@ -962,15 +969,21 @@ def render_score_to_wav(
 
     if sc_speech is not None:
         v_evs = score.vocal_events()
-        word_groups = sc_speech.group_score_words(v_evs)
-        prev_br = True
-        for gi, grp in enumerate(word_groups):
-            next_s = (word_groups[gi + 1][0].start_beat * bs) if (gi + 1 < len(word_groups)) else None
-            vL, vR, t_w = sc_speech.synthesize_word_group(
-                grp, bs, next_start_s=next_s, phrase_start=prev_br, seed=seed + gi * 23,
-            )
-            buses["vocal"].add_stereo(vL, vR, t_w, gain=1.78)
-            prev_br = bool(grp[-1].breath_after)
+        if sc_phrase_mode:
+            phrases = sc_speech.group_score_phrases(v_evs)
+            for pi, phr in enumerate(phrases):
+                vL, vR, t_p = sc_speech.synthesize_phrase(phr, bs, seed=seed + pi * 31)
+                buses["vocal"].add_stereo(vL, vR, t_p, gain=1.75)
+        else:
+            word_groups = sc_speech.group_score_words(v_evs)
+            prev_br = True
+            for gi, grp in enumerate(word_groups):
+                next_s = (word_groups[gi + 1][0].start_beat * bs) if (gi + 1 < len(word_groups)) else None
+                vL, vR, t_w = sc_speech.synthesize_word_group(
+                    grp, bs, next_start_s=next_s, phrase_start=prev_br, seed=seed + gi * 23,
+                )
+                buses["vocal"].add_stereo(vL, vR, t_w, gain=1.78)
+                prev_br = bool(grp[-1].breath_after)
 
     for b_key, evs in pad_groups.items():
         t_s = float(b_key) * bs
@@ -1098,7 +1111,7 @@ def render_score_to_wav(
 def main() -> None:
     import argparse
     ap = argparse.ArgumentParser(description="Render The Golden Bargain (SymbolicScore -> MIDI + Singer Manifest + WAV)")
-    ap.add_argument("--vocal-backend", default="sc_speech", choices=["formant", "hasa", "vela", "vela_human", "vela_urhasa", "vela_expressive", "sc_speech"])
+    ap.add_argument("--vocal-backend", default="sc_phrase", choices=["formant", "hasa", "vela", "vela_human", "vela_urhasa", "vela_expressive", "sc_speech", "sc_phrase"])
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     res_dir = THIS_DIR / "results"
@@ -1106,7 +1119,8 @@ def main() -> None:
     mid_path = score.export_midi(res_dir / "the_golden_bargain.mid")
     manifest_path = score.export_singer_manifest(res_dir / "the_golden_bargain_singer_manifest.json")
     default_map = {
-        "sc_speech": "the_golden_bargain_sc_speech.wav",
+        "sc_phrase": "the_golden_bargain_natural_phrase.wav",
+        "sc_speech": "the_golden_bargain_s2s_vector.wav",
         "vela_expressive": "the_golden_bargain_vela_expressive.wav",
         "vela_urhasa": "the_golden_bargain_vela_urhasa.wav",
         "vela_human": "the_golden_bargain_vela_human.wav",

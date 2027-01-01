@@ -1879,7 +1879,8 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
             <option value="cello">Kael · Cello (Chamber)</option>
             <option value="guitar">Sable · Guitar</option>
           </select>
-          <select id="sc-singer" style="background:#0d0f0c;color:#38bdf8;border:1px solid #444a3e;border-radius:3px;padding:3px 5px;font-family:inherit;font-size:10px;" title="Choose Singer: Vela Speech-SC (whole words + crisp consonants via Speech->SC Singing), Vela Expressive (urHASA Martin+), Vela (urHASA Martin), Vela Human (cycle-packet), Vela (reversible onset), Echo (Original H-ASA v4), or Formant Choir">
+          <select id="sc-singer" style="background:#0d0f0c;color:#38bdf8;border:1px solid #444a3e;border-radius:3px;padding:3px 5px;font-family:inherit;font-size:10px;" title="Choose Singer: Vela Phrase-SC (unbroken natural phrases + neural length_scale), Vela Speech-SC (word-level S2S vector), Vela Expressive (urHASA Martin+), Vela (urHASA Martin), Vela Human (cycle-packet), Vela (reversible onset), Echo (Original H-ASA v4), or Formant Choir">
+            <option value="sc_phrase">Vela Phrase-SC (Natural)</option>
             <option value="sc_speech">Vela Speech-SC (Words)</option>
             <option value="vela_expressive">Vela Expressive (urHASA+)</option>
             <option value="vela_urhasa">Vela (urHASA Martin)</option>
@@ -3674,7 +3675,7 @@ def make_handler(engine: HypertoneStudioEngine, html_bytes: bytes):
                         safe_name += ".wav"
                     out_wav = Path(__file__).resolve().parent / "results" / safe_name
                     singer_mode = str(req.get("singer", "none")).strip().lower()
-                    if singer_mode in ("sc_speech", "vela_expressive", "vela_urhasa", "vela_human", "vela", "hasa", "formant"):
+                    if singer_mode in ("sc_phrase", "sc_speech", "vela_expressive", "vela_urhasa", "vela_human", "vela", "hasa", "formant"):
                         from render_the_golden_bargain import compose_the_golden_bargain_score, render_score_to_wav
                         score = compose_the_golden_bargain_score()
                         info = render_score_to_wav(score, out_wav, vocal_backend=singer_mode, seed=int(req.get("seed", 2027)))
