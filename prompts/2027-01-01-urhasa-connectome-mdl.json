@@ -1,0 +1,21 @@
+{
+  "date": "2027-01-01",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "branch": "urHASA-connectome-mdl",
+  "base": "a967c68cb57e6477624ccd043f3e7403d3379f17",
+  "research_commits": [
+    "d91c337ff12468ee02bfb9e3da3d9724ed710af3",
+    "4bc603a55b2e7bd6bdc23f1c824a1522e2e61386",
+    "c07a115bde678c3035e236d7ea1c63eeb29efc60",
+    "ddcaabe5d2053334ad058bf4ae2455897744e4d2",
+    "81b0266d4136c3866b640e879017a1050de8d23c",
+    "ed61dea9f35aa57acfd266828bce7b3f0eac3d4d",
+    "2a1e5203ab96adca69b32cbca9b39da3db6d8078",
+    "1f06acaaa184bf8f7dd4a9a1ac6f7e36f856a941"
+  ],
+  "prompts": [
+    "can you convert the worm and fly connectomes into a math + graph model using urH-ASA or H-ASA? for example, load the connectome and then use the MDL weight gradient to transfer it to the math side?",
+    "can you use the graph to math translator, in segments perhaps first, or do you think whole is feasible?"
+  ]
+}
