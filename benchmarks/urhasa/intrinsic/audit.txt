@@ -1,0 +1,17 @@
+0 0.95 {'missing': 6, 'loss': 2, 'pass': 0, 'base_pass': 0, 'large': 1123, 'base_large': 1071, 'tie': 1} graph vs math choices differ 0
+0 1.0 {'tie': 4, 'pass': 0, 'base_pass': 0, 'large': 8481, 'base_large': 8120, 'loss': 5} graph vs math choices differ 0
+0 1.05 {'tie': 4, 'pass': 0, 'base_pass': 0, 'large': 8481, 'base_large': 8120, 'loss': 5} graph vs math choices differ 0
+0 1.2 {'tie': 4, 'pass': 0, 'base_pass': 0, 'large': 8481, 'base_large': 8120, 'loss': 5} graph vs math choices differ 0
+native mean coverage 0.6993265681898514 mean NLL 5.264549082733618
+raw mean coverage 0.7386794818048055 mean NLL 5.728382956423402
+intrinsic mean coverage 0.7291451622941598 mean NLL 5.491704686113993
+median worker seconds 1.1888095890000017
+median worker seconds 0.6400457039999949
+168 0.95 {'missing': 3} graph vs math choices differ 0
+168 1.0 {'tie': 3, 'pass': 0, 'base_pass': 0, 'large': 3181, 'base_large': 3181} graph vs math choices differ 0
+168 1.05 {'tie': 3, 'pass': 0, 'base_pass': 0, 'large': 3181, 'base_large': 3181} graph vs math choices differ 0
+168 1.2 {'tie': 3, 'pass': 0, 'base_pass': 0, 'large': 3181, 'base_large': 3181} graph vs math choices differ 0
+portfolio completed 74
+raw completed 136
+CPU native {'loss': 5, 'pass': 0, 'base_pass': 0, 'large': 8844, 'base_large': 8126, 'tie': 1, 'win': 3}
+CPU paid {'loss': 5, 'pass': 0, 'base_pass': 0, 'large': 8441, 'base_large': 8126, 'tie': 3, 'win': 1}
