@@ -134,3 +134,18 @@
 - **Location:** `san/session/engine.py` (`_screen_active_compositions` denominator eligibility & floor)
 - **Observed Symptom:** On `chess_a_krk_depth` seed `137`, `pair_prod_0_1` happened to stay positive on the training White-King files `a..d`, so `compose_ratio_pos(neg_part_prod_5_1, pair_prod_0_1)` passed train/val screening (`ID RMSE = 1.3832`) and then hit a pole (`OOD RMSE = 175.26`) when unseen OOD White-King files crossed `0`.
 - **Root Cause & Fix:** Added `_is_safe_pos_denom` restricting `ratio_pos`/`inv_pos`/`inv_sum_sq` denominators to structurally non-negative or positive continuous features strictly bounded away from zero (`min > 0.1 * std`), with a pole-safe `0.5 * min_train` floor.
+
+---
+
+## `BUG-007-VIS` — Labelled noise can acquire a visionary component
+
+- **Date** 2027-01-01
+- **Branch and commit** `creativity-vector-null-audit` at `6cfe7c249491b14ca19016040ffae25b408623f9`, base `a40cd62683b5614875c12f55d5dce2ea0b33ed9d`
+- **Severity** Scientific interpretation. Affects use as a discovery criterion.
+- **Status** Reproduced. Implementation unchanged.
+- **Location** [creativity_vectors.py](san/visionary/creativity_vectors.py#L154-L176) and [residual selection](san/visionary/creativity_vectors.py#L204-L233)
+- **Minimal reproducer** Fit default ThreeCreativityVectors to a 220 by 40 standard normal draw from NumPy default_rng(0). Compare no labels with labels np.arange(220) % 5.
+- **Observed symptom and impact** Labelled inputs gave a positive visionary rank for 100 of 100 Gaussian seeds. Without labels the same inputs gave zero positives. Interpreting the partition as evidence of coherent residual structure can yield false discoveries.
+- **Root cause** Supplied labels bypass the global guard. The residual rule uses a relaxed eigenvalue threshold and a fallback even when no eigenvalue passes. The two mechanisms are separable in the [replay](benchmarks/creativity_vector_null/README.md).
+- **Temporary workaround** Treat this output as descriptive. Check the residual against a matched null before drawing a discovery conclusion.
+- **Required regression test** Check the labelled and unlabelled paths on noise, known centroid differences with independent noise, and true residual structure. Allow zero residual signal rank and measure false positives and power separately.
