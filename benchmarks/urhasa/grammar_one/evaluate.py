@@ -11,7 +11,7 @@ from fit import OUT,save
 from calibrate import digest,MODES
 from induce import events,token,context,score_tree
 from search import Catalogue,Response,choose
-from compare import paired,average
+from benchmarks.urhasa.compose_one.compare import paired,average
 
 
 def tup(x):

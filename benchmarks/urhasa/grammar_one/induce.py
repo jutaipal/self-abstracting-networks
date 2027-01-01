@@ -1,8 +1,6 @@
 """Fit from raw arrays. No generator, licensed productions or declared tree shapes."""
 from collections import Counter,defaultdict
 from itertools import combinations_with_replacement
-from pathlib import Path
-import sys
 import math
 
 import numpy as np
@@ -12,8 +10,7 @@ from san.hasa.urhasa.arithmetic import generators
 from san.hasa.urhasa.terms import evaluate
 
 # The previous adapter learns arithmetic from SC-selected source features.
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'compose_one'))
-from memory import discover,terms,NATIVE
+from benchmarks.urhasa.compose_one.memory import discover,terms,NATIVE
 
 BUDGET = 3
 

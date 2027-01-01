@@ -195,3 +195,17 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** Coefficient order and row-wise summation differed from grid order and grouped accumulation. The values straddled the ≥0.9 threshold.
 - **Temporary workaround** None. Retain the original threshold and reproduce its floating-point convention. This is a replay convention, not an exact mathematical comparison with 9/10.
 - **Required regression test** Replay both assignments from their archived input, then compare the full score vector on every replicate.
+
+## UR-GR-01 · Import order in the grammar test
+
+- **Date and branch** 2027-01-01, urHASA-training-loop from b9a07ec. Low severity, fixed.
+- **Location and reproducer** benchmarks/urhasa/grammar_one/induce.py lines 15–16 before repair. Run python -m unittest -v verify_grammar in that directory with the repository root on PYTHONPATH.
+- **Impact and cause** Prepending compose_one to sys.path made the earlier one.py shadow the local adapter. The test import failed. Loading the local module first temporarily avoided this. Source and comparison helpers now have explicit package names.
+- **Regression** Run verify_grammar with and without preloading one, compare all primary and follow-up results byte for byte.
+
+## UR-GR-02 · Rank of the optional dense control
+
+- **Date and branch** 2027-01-01, urHASA-training-loop from b9a07ec. Low severity, fixed.
+- **Location and reproducer** Optional follow-up draft, now grammar_one/context_control.py. In induce.fit_forms use the first 48 rows of np.indices((4,)*3).reshape(3,-1).T.
+- **Impact and cause** Rank 29 of 35 stopped only the optional control. Four values per variable cannot identify degree four. The original run excluded it. Reuse the full-rank replication design on the same bank without relaxing the rank check.
+- **Regression** Verify both ranks and integer predictions for all 36 and 900 cases and 16 held-out rows per function.

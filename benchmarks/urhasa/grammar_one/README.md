@@ -81,11 +81,16 @@ nohup python calibrate.py > calibration.log 2>&1
 nohup python evaluate.py > score.log 2>&1
 nohup python replicate.py > follow.log 2>&1
 nohup sha256sum -c results/PRIMARY_SHA256SUMS results/FOLLOW_SHA256SUMS > verify.log 2>&1
-nohup python -m unittest -v one verify_grammar > tests.log 2>&1
+nohup python -m unittest -v verify_grammar > tests.log 2>&1
+nohup python context_control.py > context.log 2>&1
 nohup python one.py 85106 0 1 -2 5 -6 --red > example.log 2>&1
 ```
 
-Seven local checks and 35 existing SAN tests passed. Load the local one module first as shown. Importing the earlier benchmark first can shadow it. An optional context-independent control using a denser set of tasks stopped at a rank check in an exploratory draft. Its first 48 design rows had rank 29 of 35. It is excluded from the reported results. Both main and replication fits passed the rank check. Neither numerical study requires that optional control.
+Seven local checks passed in each import order and 35 existing SAN tests passed. The repairs in [UR-GR-01 and UR-GR-02](../../../BUGS.md) preserve all 38 archived outputs byte for byte. The original PDF records the state before the repairs.
+
+### Dense context control after repair
+
+[Replay](context_control.py) on replication bank 85208 used its 64 original inputs. The first 48 rows have rank 35. The earlier four-level grid had rank 29. [All 36 one-call and all 900 one-or-two-call programs](results/context_control.json) were parsed with exact functional recovery. One call alone selected order zero and admitted no deeper program. With two calls the inferred order was two, even with the true trees supplied. It licensed only 5,184/25,920 possible three-call trees. All are forks. The depth cut in training made chains look forbidden. Encoding a truncated sample economically can give the wrong extrapolation even when every short program is observed.
 
 ## Future directions
 

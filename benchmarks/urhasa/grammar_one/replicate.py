@@ -6,7 +6,7 @@ import numpy as np
 import data
 from induce import infer, parse, source,score_tree
 from search import Catalogue,choose,Response
-from compare import average
+from benchmarks.urhasa.compose_one.compare import average
 from fit import OUT,save
 from evaluate import tup,report,edge_counts
 from san.hasa.red_plenty import ContinuousKantorovichMixResult
