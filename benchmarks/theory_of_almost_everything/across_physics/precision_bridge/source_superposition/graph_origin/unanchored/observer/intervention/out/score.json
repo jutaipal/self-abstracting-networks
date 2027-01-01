@@ -1,0 +1,78 @@
+{
+ "pulse": {
+  "designed": {
+   "n": 24,
+   "correct": 24,
+   "wrong": 0,
+   "ambiguous": 0,
+   "incompatible": 0,
+   "max_error": 2.609024107869118e-15
+  },
+  "random": {
+   "n": 24,
+   "correct": 4,
+   "wrong": 0,
+   "ambiguous": 20,
+   "incompatible": 0,
+   "max_error": 1.3322676295501878e-15
+  },
+  "one_pulse": {
+   "n": 24,
+   "correct": 8,
+   "wrong": 0,
+   "ambiguous": 16,
+   "incompatible": 0,
+   "max_error": 2.609024107869118e-15
+  },
+  "sham": {
+   "n": 24,
+   "correct": 0,
+   "wrong": 0,
+   "ambiguous": 24,
+   "incompatible": 0,
+   "max_error": 2.609024107869118e-15
+  }
+ },
+ "gas": {
+  "designed": {
+   "n": 2048,
+   "correct": 2048,
+   "wrong": 0,
+   "ambiguous": 0,
+   "incompatible": 0,
+   "max_error": 2.2870594307278225e-14
+  },
+  "axis": {
+   "n": 2048,
+   "correct": 0,
+   "wrong": 0,
+   "ambiguous": 2048,
+   "incompatible": 0,
+   "max_error": 0.0
+  },
+  "random": {
+   "n": 2048,
+   "correct": 830,
+   "wrong": 0,
+   "ambiguous": 1218,
+   "incompatible": 0,
+   "max_error": 7.66053886991358e-14
+  },
+  "continuous": {
+   "n": 2048,
+   "correct": 688,
+   "wrong": 14,
+   "ambiguous": 0,
+   "incompatible": 1346,
+   "max_error": 0.07153673404358285
+  },
+  "outside": {
+   "n": 256,
+   "correct": 0,
+   "wrong": 0,
+   "ambiguous": 0,
+   "incompatible": 256,
+   "max_error": 1.9984014443252818e-15
+  }
+ }
+}
