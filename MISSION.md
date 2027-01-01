@@ -59,3 +59,5 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 [Reversible neural compilation](benchmarks/neural_graph/README.md) tests bit-exact archives and executable nested signed sums on trained ReLU networks. The strongest tested execution plan uses equal prices. The benchmark distinguishes reusable arithmetic from compression due to weight distributions.
 
 [Float32 primitive discovery](benchmarks/float_primitives/README.md) extends the neural graph writer to approximate pair sharing. It separates a coefficient-error limit, held-out predictive checks, optional class deferral and actual runtime. The price-cycle comparison covers independently optimized interval proposals.
+
+[Persistent neural primitives](benchmarks/primitive_transfer/README.md) examines whether four cumulative rounds on float32 weights can carry operations and entire expressions between networks trained on disjoint examples. Distinguish gains from hierarchical coding from any advantage over shuffled donors and fixed geometric dictionaries.

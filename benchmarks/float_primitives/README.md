@@ -1,5 +1,7 @@
 # Sharing computations in ordinary float32 networks
 
+[Follow-up on persistent primitives](../primitive_transfer/README.md) carries earlier operations into four rounds and tests transfer to independently trained recipients.
+
 [Research brief](Float_primitives.pdf) · [Frozen protocol](PROTOCOL.md) · [Guard follow-up](GUARD.md) · [Graph compiler](../../san/hasa/float_primitives.py) · [Margin check](../../san/hasa/float_guard.py) · [Recorded results](results/)
 
 **Use a small error budget and verify the final classifier.** On eight trained digit classifiers, a 0.5% relative weight-error cap and a fixed 2× price on coefficients saved 19.1% of scalar multiplications. All 2,856 ordinary image–model decisions agreed with their sources. The same policy changed eight decisions on shifted images. Cycling gave no advantage over the fixed settings at this tolerance. For storage alone, half precision was substantially smaller. For speed, the original optimized dense kernels won.
