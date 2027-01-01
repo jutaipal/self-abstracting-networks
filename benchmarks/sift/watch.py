@@ -136,14 +136,19 @@ def main():
     p.add_argument('--offline',action='store_true')
     p.add_argument('--cache',type=Path)
     p.add_argument('--small',action='store_true')
-    p.add_argument('--cpu-only',action='store_true')
+    device=p.add_mutually_exclusive_group()
+    device.add_argument('--cpu-only',action='store_true')
+    device.add_argument('--gpu',action='store_true',help='Request paced CUDA evaluation, with CPU fallback')
     p.add_argument('--hours',type=float)
+    p.add_argument('--instruments',action='store_true',help='Prioritise physical traces and external benchmarks in a survey')
     p.add_argument('--survey',action='store_true',help='Process new source panels until the deadline')
     p.add_argument('--panels',type=int,default=0,help='Optional smaller survey run, 0 means no panel limit')
     p.add_argument('--per-arm',type=int,default=8)
     p.add_argument('--three-way',action='store_true')
     p.add_argument('--openai',action='store_true',help='Two optional post-freeze text requests, $1 local cap')
     a=p.parse_args()
+    if a.instruments:
+        a.survey=True
     if a.hours is None:
         a.hours=4 if a.survey else 8
     if not 0<a.hours<=24 or a.panels<0:
@@ -151,8 +156,6 @@ def main():
     if a.survey:
         a.three_way=True
     api_key=os.environ.pop('OPENAI_API_KEY','')
-    if a.openai and (not api_key or a.offline):
-        p.error('--openai needs a local key and cannot be combined with --offline')
     root=a.root.resolve()
     root.mkdir(exist_ok=True,mode=0o700,parents=True)
     with (root/'lock').open('a') as lock:
@@ -163,16 +166,16 @@ def main():
 def locked_run(a,root,api_key,p):
     code={f.name:sha(f.read_bytes()) for f in list(HERE.glob('*.py'))+[HERE/'sources.json']}
     if a.survey:
-        for name in ('M4.csv','NAB.txt'):
+        for name in ('M4.csv','NAB.txt','instruments.json'):
             code[name]=sha((HERE/name).read_bytes())
     if (root/'config.json').exists():
         cfg=load(root/'config.json')
+        if bool(cfg.get('instruments'))!=a.instruments:
+            raise ValueError('instrument mode differs from the saved run')
         if bool(cfg.get('survey'))!=a.survey:
             raise ValueError('survey mode differs from the saved run')
         if cfg['code']!=code:
             raise ValueError('changed code, start a new run')
-        if a.openai and cfg['offline']:
-            p.error('cannot enable the API on a saved offline run')
         if cfg['deadline']<time.time():
             cfg['deadline']=time.time()+3600*a.hours
     else:
@@ -181,10 +184,17 @@ def locked_run(a,root,api_key,p):
             raise ValueError('expected a finite positive time limit up to 24 hours')
         cfg=dict(three_way=a.three_way,offline=a.offline,cache=str(tmp),deadline=time.time()+3600*a.hours,
             extra=5,cores=layout(a.per_arm),code=code,
-            gpu=not a.cpu_only and shutil.which('nvidia-smi') is not None,
+            gpu=a.gpu or (not a.cpu_only and shutil.which('nvidia-smi') is not None),
             horizons=[1,6,12] if a.small else [1,2,3,4,5,6,8,10,12,16,20,24,32,40,48])
     if a.survey:
-        cfg.update(survey=True,panels=a.panels)
+        cfg.update(survey=True,panels=a.panels,instruments=a.instruments)
+    if a.openai and (not api_key.strip() or cfg['offline'] or a.offline):
+        why='offline' if cfg['offline'] or a.offline else 'missing API key'
+        save(root/'advice-status.json',dict(state='skipped',reason=why))
+        print('Skipping optional OpenAI review due to',why,'and continuing locally',flush=True)
+        a.openai=False
+    if cfg['gpu']:
+        print('CUDA requested for paced evaluation, CPU fallback enabled.',flush=True)
     save(root/'config.json',cfg)
     print('Data and exact residues',cfg['cache'],flush=True)
     if a.survey:

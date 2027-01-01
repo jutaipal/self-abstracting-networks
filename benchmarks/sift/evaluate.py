@@ -86,13 +86,14 @@ def randomization(rows,gpu=False,draws=8192):
     if gpu:
         try:
             import torch
-        except ImportError:
-            print('PyTorch absent. Using CPU for randomization.',flush=True)
-        else:
             if torch.cuda.is_available():
                 torch.cuda.set_per_process_memory_fraction(.20)
                 free,total=torch.cuda.mem_get_info()
                 use=free>max(2*1024**3,total//2)
+            if not use:
+                print('CUDA unavailable or insufficient free VRAM. Using CPU.',flush=True)
+        except (ImportError,OSError,RuntimeError,AttributeError,AssertionError) as exc:
+            print('CUDA initialisation failed. Using CPU.',type(exc).__name__,flush=True)
     for row in rows:
         s=np.array(row['block_sums'])
         if len(s)<8 or sum(s)<=0:
@@ -105,8 +106,12 @@ def randomization(rows,gpu=False,draws=8192):
             if use:
                 # Single, synchronous burst. Match every active interval with idle time.
                 t=time.monotonic()
-                val=(torch.as_tensor(signs,dtype=torch.float64,device='cuda')@
-                     torch.as_tensor(s,device='cuda')).cpu().numpy()
+                try:
+                    val=(torch.as_tensor(signs,dtype=torch.float64,device='cuda')@
+                         torch.as_tensor(s,device='cuda')).cpu().numpy()
+                except (RuntimeError,AssertionError,OSError) as exc:
+                    print('CUDA failed. Replaying all sign flips on CPU.',type(exc).__name__,flush=True)
+                    return randomization(rows,False,draws)
                 time.sleep(max(.005,time.monotonic()-t))
             else:
                 val=signs@s

@@ -20,7 +20,7 @@ MAX_COMBINED=768*M
 MAX_ARM=256*M
 
 
-def schedule(root,pool):
+def schedule(root,pool,streams=None):
     path=root/'queue.json'
     if path.exists():
         return load(path)
@@ -36,6 +36,9 @@ def schedule(root,pool):
         print('NOAA station inventory skipped',status,flush=True)
     save(root/'station_status.json',status)
     queue=order(extra)
+    if streams is not None:
+        from instruments import bundle
+        queue=bundle(queue,streams)
     out=io.StringIO()
     w=csv.writer(out)
     w.writerow(['order','id','domain','source','column_or_series','topic'])
@@ -73,6 +76,8 @@ def stage(pool,queue,cursor,seen,tmp,work):
             break
         item=queue[cursor]
         try:
+            if not isinstance(item.get('url'),str) or not item['url'].strip():
+                raise ValueError('missing source URL')
             d,r=pool.read(item)
             key=fingerprint(r)
             if key in seen:
@@ -132,7 +137,7 @@ def summary(work,tmp,ev,num,status):
                 raise ValueError('corrupt archived fit')
     report=load(work/'summary.json')
     board=load(work/'three_way.json')
-    r.update(pairs=len(expected),off=report['off_wins'],on=report['on_wins'],ties=report['ties'],
+    r.update(backend=scores['backend'],pairs=len(expected),off=report['off_wins'],on=report['on_wins'],ties=report['ties'],
              hints=report['with_hints'],screened=sum(t['screen'] for t in report['stats'].values()),
              review_errors=report['review_failures'],review_queries=report['review_queries'],
              red_vs_loop={a:board[a]['paired']['red_vs_loop'] for a in ('off','on')},
@@ -144,6 +149,7 @@ def totals(rows):
     completed=[r for r in rows if r['status']=='complete']
     s={k:sum(r[k] for r in completed) for k in ('pairs','off','on','ties','hints','screened',
                                                 'review_errors','review_queries')}
+    s['evaluation_backends']=dict(collections.Counter(r.get('backend','unknown') for r in completed))
     s['domains']=dict(collections.Counter(d['domain'] for r in completed for d in r['sources'].values()))
     s.update(completed=len(completed),sources=sum(s['domains'].values()),
              rejected=sum(len(r['rejections']) for r in rows),failed=sum(r['status']=='failed' for r in rows))
@@ -180,12 +186,17 @@ def finish(root,rows,queue,reason,partial):
         lines.append(f"* {loc['id']} at horizon {loc['h']} with EKI {loc['arm']}. "
             f"RMSE gain {x['gain_pct']}%, net {x['net_bits']} bits, "
             f"{'passed panel screen' if x['passed'] else 'diagnostic only'}. Literature {x['status']}.")
+    if (root/'instruments/result.json').exists():
+        from instruments import report_lines
+        lines+=report_lines(root)
     body=('\n'.join(lines)+'\n').encode()
     buf=io.BytesIO()
     with ZipFile(buf,'w',ZIP_DEFLATED) as z:
         z.writestr('REPORT.md',body)
         for name in ('summary.json','ranked.json','scores.json','queue.csv','station_status.json'):
             z.write(root/name,name)
+        for f in sorted((root/'instruments').glob('*.json')):
+            z.write(f,'instruments/'+f.name)
         for f in sorted((root/'panels').glob('*.json')):
             z.write(f,'panels/'+f.name)
     save(root/'review.zip',buf.getvalue())
@@ -224,7 +235,8 @@ def run(root,cfg,key):
     if not cache.is_dir() or cache.is_symlink() or cache.stat().st_uid!=os.getuid():
         raise ValueError('unsafe or absent scratch directory')
     deadline=cfg['deadline']
-    until=deadline-(85 if key else 10)
+    closing=deadline-(85 if key else 10)
+    until=closing-(min(46,max(0,closing-time.time())*.15) if cfg.get('instruments') else 0)
     stop=root/'STOP'
     pool=Pool(cache,cfg['offline'],stop,until)
     panels=root/'panels'
@@ -234,8 +246,13 @@ def run(root,cfg,key):
     cursor=rows[-1]['cursor'] if rows else 0
     def progress(state,**info):
         save(root/'status.json',dict(state=state,time=time.time(),cursor=cursor,panels=len(rows),**info))
+    streams=None
+    if cfg.get('instruments'):
+        from instruments import measure
+        progress('instrument scan')
+        streams=measure(root,pool)['stream_hashes']
     progress('catalogue')
-    queue=schedule(root,pool)
+    queue=schedule(root,pool,streams)
     print('Queue',len(queue),'entries',flush=True)
     reason='inventory exhausted'
     partial=None
@@ -322,6 +339,11 @@ def run(root,cfg,key):
                     time.sleep(min(1,max(0,wake-time.time())))
     if cfg['panels'] and len(rows)>=cfg['panels']:
         reason='panel limit'
+    if cfg.get('instruments'):
+        from instruments import external_m4
+        progress('external benchmarks')
+        pool.deadline=closing
+        external_m4(root,pool,rows)
     s,leads=finish(root,rows,queue,reason,partial)
     progress('sealed',summary=s)
     print('Survey',reason,s,flush=True)

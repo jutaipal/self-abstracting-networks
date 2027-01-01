@@ -268,7 +268,13 @@ class Pool:
 
     def read(self,spec):
         d=dict(spec)
-        if d['kind']=='m4':
+        if d['kind']=='native':
+            raw=(self.cache/(d['id']+'.native')).read_bytes()
+            if sha(raw)!=d['derived']:
+                raise ValueError('changed instrument channel')
+            d['raw_sha256']=sha((self.cache/d['source_file']).read_bytes())
+            values=load(self.cache/(d['id']+'.native'))
+        elif d['kind']=='m4':
             values=self.m4(d)
         else:
             station=d['kind']=='station'

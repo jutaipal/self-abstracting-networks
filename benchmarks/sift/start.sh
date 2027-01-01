@@ -19,10 +19,13 @@ credential=""
 if (( advisory )); then
   credential="${OPENAI_API_KEY:-}"
   if [[ -z "$credential" && -t 0 ]]; then
-    read -r -s -p "OpenAI API key (hidden, optional run only): " credential
+    read -r -s -t 30 -p "OpenAI API key (hidden, Enter or 30s skips): " credential || credential=""
     printf '\n'
   fi
-  [[ -n "$credential" ]] || { echo 'Set OPENAI_API_KEY locally or omit --openai.' >&2; exit 2; }
+  if [[ -z "$credential" ]]; then
+    echo 'No API key supplied. Continuing the local search without OpenAI.' >&2
+    advisory=0
+  fi
 fi
 unset OPENAI_API_KEY ANTHROPIC_API_KEY GOOGLE_API_KEY
 command -v taskset >/dev/null
