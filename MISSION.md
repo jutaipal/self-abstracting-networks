@@ -111,3 +111,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Check what the dynamics conserve · 1 January 2027
 
 [Additive observables](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/graph_origin/unanchored/observer/intervention/invariants/README.md) on `rsgl-replicated-graph-injection` recovered the same relative weights from linear and quadratic observables in eight synthetic mass systems. Require transfer to a held-out collision pair. The exact criterion failed with sensor noise. The normalizations disagreed for disconnected types. Preserve these limits before testing new instruments.
+
+## Test additive structure against mixed particle terms · 1 January 2027
+
+[Noisy urHASA search](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/graph_origin/unanchored/observer/intervention/invariants/noisy_mdl/README.md) on `rsgl-replicated-graph-injection` recovered additive momentum and energy and a forward collision program at 1% component noise in eight synthetic systems. The forward task needs geometric information. At 15% noise, energy failed the strict check across all eight systems. Vary the observation language and the price of requesting a direction next.

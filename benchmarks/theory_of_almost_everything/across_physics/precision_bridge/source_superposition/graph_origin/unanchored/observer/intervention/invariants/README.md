@@ -1,5 +1,7 @@
 # Which observables survive combining systems?
 
+**Follow-up** · [Can urHASA recover additivity and the forward rule under noise?](noisy_mdl/README.md)
+
 1 January 2027 · [Protocol](PROTOCOL.md) · [Data](out/train.tsv.gz) · [Frozen basis](out/basis.json.gz) · [Test scores](out/scores.tsv) · [Predictions](out/predictions.tsv.gz) · [Parent gas experiment](../README.md)
 
 **In eight exact simulations the same relative mass weights emerged independently from the linear and quadratic conserved quantities.** This is a test of the compositional idea with an explicit linear-algebra search. The generators encode classical mechanics. The search received no masses, conservation targets, force law or names for momentum and energy. It was given velocity coordinates, stable type tags, before/after pairings and the requirement that contributions from individual particles add. No urHASA or Semantic Composer call is needed for the calculation.
