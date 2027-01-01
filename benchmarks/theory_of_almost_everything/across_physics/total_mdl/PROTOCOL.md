@@ -1,0 +1,19 @@
+# Total length only · 1 January 2027
+
+Continue the [42-task archive](../expansion/README.md) and [finite limits](../../original_split/flat/README.md). Exploratory rereading of existing data. Earlier archive scores and datasets are known. Commit this comparison before scoring the new objective.
+
+## A measurable version of the question
+
+Use all 42 measurement tables, plus the 24 spectra and the gravitational observations as sensitivity subsets. Use the same discovery split scales (seed 90311), primary pointwise limit e = 0.10 times the task's discovery standard deviation, with e = 0.03 and 0.30. Charge an entire decodable description, with no charge depending on a maximum allowed size per system. Count distinct transmitted nonzero prediction programs. This operational count depends on the supplied interpreter and can be zero. A direct residual fallback is always available. It does not count as an inferred law.
+
+Rebuild and verify the original H-ASA director on the same ten development tasks. Have its coding head choose a search path for each task. Also open all paths to test dependence on routing. Include a separately reported external-knowledge comparison using a Rydberg term and orbital corrections, plus the cold white dwarf mass-radius and gravity relations. Charge fixed constants carried by these programs. The earlier full archive is a baseline in its own format. These are effective laws. An atom, a graph or an inferred program is not itself a fundamental axiom system.
+
+Use a catalogue of sparse formulas or graphs with shared structure and local coefficients. Prefix, index, coefficient precision, routing, scale and correction bytes all count. Try binary16 and binary32 fitted coefficients and check actual decoding. Re-evaluate the graph transform on each eligible residual stream. The earlier pursuit is a proposal algorithm. Check whether extending its length beyond 20 terms can help by using a payload lower bound instead of a fixed length stop. Search all subsets of emitted programs economically. Compare the global minimum with forced zero, one and two active programs and nearby counts. Repeat with a less compact term alphabet, with fixed precision and on a group-preserving sign control. Keep raw candidate costs, exact optima, selected programs, payloads and checks. Storage sees the target. The corresponding prediction experiment remains separate.
+
+## Continuous comparison across the interface
+
+Use the same five published laboratory summaries, one per study. Gravity and the quantum responses already enter the supplied predictions. Fit no calibration, one common response correction, two probe-family corrections, and arbitrary study partitions through five blocks. Use an exact Gaussian integral over continuous offsets, with a proper centred prior. Nominal standard deviation 0.01 in fractional response units, sensitivity from 0.0001 through 1. Noise multiplier 1 primarily, 0.5 and 2 as sensitivity. Charge partition choice across all 52 partitions. Compare to the prespecified neutron/clock split given for free as a favourable sensitivity. Separate the structural charge, parameter contribution and data fit. Give continuous density comparisons in bits relative to the fixed response using identical observations and reference measure. Check by sequential prediction and a calibrated null. Priors and independence are assumptions. The published errors differ from the archive tolerance. No result determines the MDL of a complete theory of quantum gravity.
+
+## Physical interpretation
+
+For a specified physical action count its structure and interfaces once and each independently measured constant once. Assess how a finite resolution or a continuous probabilistic precision changes its information cost. Identify what is and is not determined by the conventional list of particle and gravity parameters. Check whether an unchanged joint likelihood and prior can favour a particular number of printed systems.
