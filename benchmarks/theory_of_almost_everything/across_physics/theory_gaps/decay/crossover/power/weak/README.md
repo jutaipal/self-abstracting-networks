@@ -2,6 +2,8 @@
 
 1 January 2027 · [Plan](PLAN.md) · [Frozen benchmark and selector](https://github.com/jutaipal/self-abstracting-networks/commit/82356891a4b440322c8572c60694ac2bdeaa1cc0) · [Previous comparison](../refine/README.md) · [Prompt](https://github.com/jutaipal/self-abstracting-networks/blob/prompts/prompts/2027-01-01-weak-detector-effects.md)
 
+[Follow-up on serial and adaptive topological peelers, the 181 weak misses and independent repetitions](adaptive/README.md)
+
 **H-ASA recovered 779 of 960 weak effects and all 960 strong effects on new simulated outcomes.** There were no assignments in 1,344 fresh common-response controls. A check for serial dependence removed the previous FRME false alarm. None of the three measured radon crossings establishes where the temperature response originates.
 
 ## What changed
