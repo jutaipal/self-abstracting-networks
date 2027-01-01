@@ -1,0 +1,7 @@
+# Follow-up after the definition-price result
+
+2027-01-01. The primary experiment at 30899d92 found identical circuits for constant and oscillating definition prices. For fixed two-word definitions, changing that multiplier cannot change the ranking of available pairs. This is an exploratory follow-up on already seen models. Do not use held-out labels, prediction metrics or retraining for optimisation.
+
+Test the alternative partition of the signed-word code into references to graph inputs (price 1) and references to learned symbols (price r). Include all references in definitions. The exact change in weighted cost on replacing c joint occurrences of a pair of weights a,b is a+b+c(r-a-b). Reverse the operation on overpriced terminal definitions. Preserve disjoint supports, require at least two uses and restore each matrix exactly after each pass. Select by unweighted serialized bytes then additions per layer.
+
+Use the four frozen ternary networks and the permuted-label control. Allow 144 definitions per layer, opened in five equal stages rounded up. Compare five visits at r=1, r=0.5, r=1.5, a single excursion (1, 0.5, 1.5, 0.5, 1) and its reverse in price space (1, 1.5, 0.5, 1.5, 1). Report the raw cost of each trajectory and whether the best staged cycle beats both equal and the best fixed alternative. Do not attribute a gain from choosing among multiple plans to a single schedule. Check decoded weights, predictions and reproducibility. A common cap does not imply equal search time.
