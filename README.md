@@ -10,6 +10,8 @@ If successful, the program would improve predictive modelling, but also enable d
 
 **On this research branch** · [Run the reversible neural network example](benchmarks/weighted_translation/README.md#run-a-saved-network-in-a-few-seconds) · [Read the four-page research brief](benchmarks/weighted_translation/return_code/Translation_and_storage.pdf) · [Check the codebook comparison](benchmarks/weighted_translation/return_code/README.md). Changing graph and math MDL weights turns a float32 model into an executable sum graph and back. All tested decisions survived. Storing the graph alone took more space.
 
+**Across activation thresholds** · [See how a unit responds to two halves of a digit](benchmarks/nonlinear_transfer/Response_interactions.pdf) · [Replay the urH-ASA experiment and controls](benchmarks/nonlinear_transfer/README.md). Reusing a learned inversion helped a bounded search. The exact archive cost 1,771 bytes more than direct float32 coding. Matching the size of activity changes removed the large apparent asymmetry between positive and negative interactions.
+
 ## Objective
 
 Turn biology into a quantitative, predictive hard science by developing learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, avoid fitting sampling noise, and require fewer computations and examples. The main biological target is sequence-to-expression and tissue-specific gene regulation, but the question is general. We seek compact predictive representations containing general rules and statistically supported particulars.
