@@ -1,5 +1,7 @@
 # The Theory of Almost Everything
 
+[What the first binary distinction buys and what it costs](original_split/README.md) proves the exact error incurred by retaining a single label and compares one, two and three local rules on the same data. [Lean verification](original_split/verification.txt) · [Observational comparison](across_physics/expansion/README.md)
+
 **Start with the [27-task experiment across physics](across_physics/README.md)** and the [cross-domain report](across_physics/Across_Physics.pdf) for the expanded study, then the [spectroscopy report](The_Theory_of_Almost_Everything.pdf) for the finite minimum and impossibility results below.
 
 ## A finite version of the question
