@@ -134,3 +134,13 @@
 - **Location:** `san/session/engine.py` (`_screen_active_compositions` denominator eligibility & floor)
 - **Observed Symptom:** On `chess_a_krk_depth` seed `137`, `pair_prod_0_1` happened to stay positive on the training White-King files `a..d`, so `compose_ratio_pos(neg_part_prod_5_1, pair_prod_0_1)` passed train/val screening (`ID RMSE = 1.3832`) and then hit a pole (`OOD RMSE = 175.26`) when unseen OOD White-King files crossed `0`.
 - **Root Cause & Fix:** Added `_is_safe_pos_denom` restricting `ratio_pos`/`inv_pos`/`inv_sum_sq` denominators to structurally non-negative or positive continuous features strictly bounded away from zero (`min > 0.1 * std`), with a pole-safe `0.5 * min_train` floor.
+
+## F45-01 · Representation and readout blindness
+
+- **Date, branch, severity and status** 2027-01-01, unified-self-abstractor-api, high for task acceptance. Opt-in check implemented in d2153197. Historical evaluations retain their original scope.
+- **Location** san/advisers/reasoning_helper.py, audit_context, previous F45 rule near line 419.
+- **Minimal reproducer** Pass only vowel accuracy, or R² = 0.9 without rare or catastrophic error fields. A missing contrast formerly gave no diagnostic. Compare the same ordered pair to its swap under a sum.
+- **Observed symptom and impact** A decision insensitive to a whole class of changes could be mistaken for task success. Previously the numeric trigger required high R² and an already measured failure.
+- **Root cause** No independent evidence channel for task distinctions.
+- **Temporary workaround** Demand independent component scores and destructive controls. The new contrast audit and veto implement that requirement when enabled.
+- **Required regression test** tests/test_f45.py exercises the adviser without R², exact collisions, tolerance and rollback.

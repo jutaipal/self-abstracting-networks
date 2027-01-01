@@ -53,3 +53,5 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 ## Reversible abstraction with perceptual constraints
 
 The [voice replay](benchmarks/perceptual_voice/README.md) tests an opt-in H-ASA controller against previously recorded judgments. Retain exact rollback and stop when any required criterion fails or lacks evidence. The [urHASA companion](https://github.com/jutaipal/self-abstracting-networks/tree/urHASA/benchmarks/urhasa/voice) tests whether translated edits preserve their intended effects.
+
+[Task sensitivity at multiple scales](docs/F45_TASK_CHECKS.md) tests which distinctions survive a representation and its decision. A reversible archive alone cannot certify its live output.
