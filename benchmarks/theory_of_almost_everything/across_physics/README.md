@@ -1,5 +1,7 @@
 # The Theory of Almost Everything across physics
 
+**What fixes the two-mass prediction?** [Weak-field H-ASA study](precision_bridge/source_superposition/README.md) reports a failed absolute rubidium-phase check and derives a conditional four-fringe test with explicit counterexamples.
+
 **Can the separate rules predict a combined signal?** [Precision test](precision_bridge/README.md) checks a quantum clock in a prescribed metric alongside nine observational summaries. [Contradictory predictions](precision_bridge/CONFLICT.md) shows how a partial intervention separates two perfect endpoint fits.
 
 **How many bits could a unification save?** [Nested fields and the self](nested_fields/README.md) encodes the two actions and free inputs at published tolerances, proves the finite module-count criterion in Lean and tests a shared rule with personal memory against separate rules in two clinics.

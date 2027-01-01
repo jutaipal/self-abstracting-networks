@@ -1,5 +1,7 @@
 # Can two learned rules predict a quantum clock in gravity?
 
+[What changes when the source is in superposition?](source_superposition/README.md) The follow-up tests one-source phase transfer and a conditional two-mass prediction.
+
 1 January 2027 · [Plan](PLAN.md) · [All results](out) · [Contradictory predictions and a separating experiment](CONFLICT.md) · [Previous study](../expansion/README.md)
 
 **Yes, given the rule for composing them.** On three seeded tables H-ASA learned the separate two-level signal and static clock rate. Applying the signal to the elapsed proper time predicted 720 held-out combined signals with maximum error $9.44\times10^{-16}$. The direct H-ASA and SemanticComposer fits both missed. A subsequent small expression search also recovered the composition from joint examples. The experimental summaries admit both the exact and weak-field clock laws.

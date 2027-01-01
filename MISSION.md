@@ -91,3 +91,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Revising a search language · 1 January 2027
 
 [H-ASA revision and falsification](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/discovery/language/README.md) on `rsgl-replicated-graph-injection` learns a reusable gate production from separate calibration tasks. A fixed shallow language recovered the previous 20 errors at coarse precision but missed all nested mechanisms. Reuse matched full nested search with fewer candidate evaluations and created 18 demonstrable near-ties. Finer queries separated them. Keep falsification of an earlier explanation, unique recovery and predictive equivalence separate. Charge for higher precision and count independent seeds.
+
+## Single-source physics and joint predictions · 1 January 2027
+
+[Weak-field phase transfer and source superposition](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/README.md) on `rsgl-replicated-graph-injection` separates fitting a phase rule from justifying its action on two delocalized masses. Preserve the failed absolute atom-phase check. Conditional interference measurements constrain entanglement under a shared linear channel. Test the channel premise directly and compare matched geometries before assigning an interaction to gravity.
