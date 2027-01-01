@@ -1,0 +1,276 @@
+{
+  "e": 0.05,
+  "bytes": 4476,
+  "tasks": [
+    {
+      "name": "H",
+      "tolerance": 2255.316340191395,
+      "bytes": 46,
+      "max_error": 1988.156452354844,
+      "predict_route": "graph",
+      "validation_rms": 2513.025621903715,
+      "test_rms": 2065.843644317929,
+      "pass_both": false
+    },
+    {
+      "name": "Li",
+      "tolerance": 739.9501957819741,
+      "bytes": 64,
+      "max_error": 736.8821522334492,
+      "predict_route": "formula",
+      "validation_rms": 275.2782102555613,
+      "test_rms": 554.7950988801975,
+      "pass_both": true
+    },
+    {
+      "name": "Na",
+      "tolerance": 377.1901945220752,
+      "bytes": 87,
+      "max_error": 377.0805825320276,
+      "predict_route": "formula",
+      "validation_rms": 300.15310070414284,
+      "test_rms": 463.06110961439816,
+      "pass_both": false
+    },
+    {
+      "name": "K",
+      "tolerance": 429.5761371927374,
+      "bytes": 91,
+      "max_error": 426.4937390738487,
+      "predict_route": "graph",
+      "validation_rms": 5340.576601370174,
+      "test_rms": 3878.663290090189,
+      "pass_both": false
+    },
+    {
+      "name": "Be",
+      "tolerance": 1569.7639729174052,
+      "bytes": 94,
+      "max_error": 1452.1069727334543,
+      "predict_route": "formula",
+      "validation_rms": 1154.3975300105296,
+      "test_rms": 34698.77800691651,
+      "pass_both": false
+    },
+    {
+      "name": "Rb",
+      "tolerance": 442.9416566333241,
+      "bytes": 85,
+      "max_error": 441.57634799518746,
+      "predict_route": "formula",
+      "validation_rms": 3121.6510159030618,
+      "test_rms": 9213.329872985689,
+      "pass_both": false
+    },
+    {
+      "name": "Cs",
+      "tolerance": 435.59902765640237,
+      "bytes": 133,
+      "max_error": 434.6718082308662,
+      "predict_route": "graph",
+      "validation_rms": 928.8895624089027,
+      "test_rms": 826.6088910805328,
+      "pass_both": false
+    },
+    {
+      "name": "Mg",
+      "tolerance": 1344.6631981117246,
+      "bytes": 130,
+      "max_error": 1335.9140953886663,
+      "predict_route": "formula",
+      "validation_rms": 1836.4783737651178,
+      "test_rms": 12640.58297083274,
+      "pass_both": false
+    },
+    {
+      "name": "Ca",
+      "tolerance": 932.132639192501,
+      "bytes": 69,
+      "max_error": 930.1514588111713,
+      "predict_route": "formula",
+      "validation_rms": 25081.04755164821,
+      "test_rms": 30727.53382288083,
+      "pass_both": false
+    },
+    {
+      "name": "Sr",
+      "tolerance": 858.6525462731827,
+      "bytes": 107,
+      "max_error": 855.7571580719887,
+      "predict_route": "formula",
+      "validation_rms": 770.6498626675477,
+      "test_rms": 2255.0844225779697,
+      "pass_both": false
+    },
+    {
+      "name": "Ba",
+      "tolerance": 837.5688285144454,
+      "bytes": 99,
+      "max_error": 811.0790257637418,
+      "predict_route": "formula",
+      "validation_rms": 814.0877905635103,
+      "test_rms": 815.2361757978161,
+      "pass_both": true
+    },
+    {
+      "name": "Bennett5",
+      "tolerance": 0.027029460195105777,
+      "bytes": 32,
+      "max_error": 0.01175082341275413,
+      "predict_route": "formula",
+      "validation_rms": 0.017624997283665098,
+      "test_rms": 1.2159663042768274,
+      "pass_both": false
+    },
+    {
+      "name": "Chwirut1",
+      "tolerance": 1.1599161739242978,
+      "bytes": 134,
+      "max_error": 1.1576697329291292,
+      "predict_route": "formula",
+      "validation_rms": 19.217757708757603,
+      "test_rms": 8.2551535452087,
+      "pass_both": false
+    },
+    {
+      "name": "Nelson",
+      "tolerance": 0.22461783806519764,
+      "bytes": 106,
+      "max_error": 0.22317004832051168,
+      "predict_route": "formula",
+      "validation_rms": 2.3656141554910426,
+      "test_rms": 3.2811223934515428,
+      "pass_both": false
+    },
+    {
+      "name": "Misra1a",
+      "tolerance": 1.2805078521332856,
+      "bytes": 28,
+      "max_error": 1.2780521853848938,
+      "predict_route": "formula",
+      "validation_rms": 0.08976657406893854,
+      "test_rms": 0.06990845136524426,
+      "pass_both": true
+    },
+    {
+      "name": "Roszman1",
+      "tolerance": 0.004774193351090842,
+      "bytes": 39,
+      "max_error": 0.004712001345357875,
+      "predict_route": "hybrid",
+      "validation_rms": 0.016821983603841573,
+      "test_rms": 0.01739750612422208,
+      "pass_both": false
+    },
+    {
+      "name": "Thurber",
+      "tolerance": 28.880048696689023,
+      "bytes": 45,
+      "max_error": 28.32461718578216,
+      "predict_route": "formula",
+      "validation_rms": 21.028888975344167,
+      "test_rms": 29.80779713843909,
+      "pass_both": false
+    },
+    {
+      "name": "Hahn1",
+      "tolerance": 0.3002737748290852,
+      "bytes": 80,
+      "max_error": 0.2835400672263173,
+      "predict_route": "formula",
+      "validation_rms": 0.2041254229845482,
+      "test_rms": 0.3923059637653367,
+      "pass_both": false
+    },
+    {
+      "name": "Kirby2",
+      "tolerance": 1.4951045470292277,
+      "bytes": 38,
+      "max_error": 1.4542388217926026,
+      "predict_route": "formula",
+      "validation_rms": 1.3999404364755816,
+      "test_rms": 1.4400870736120308,
+      "pass_both": true
+    },
+    {
+      "name": "Eckerle4",
+      "tolerance": 0.005712829886049632,
+      "bytes": 47,
+      "max_error": 0.005534110575201617,
+      "predict_route": "formula",
+      "validation_rms": 0.07477429817996153,
+      "test_rms": 0.5193950348151839,
+      "pass_both": false
+    },
+    {
+      "name": "SPARC",
+      "tolerance": 4.145032150185105,
+      "bytes": 1055,
+      "max_error": 4.140137100292243,
+      "predict_route": "formula",
+      "validation_rms": 24.85620531990944,
+      "test_rms": 27.711528602524346,
+      "pass_both": false
+    },
+    {
+      "name": "Pantheon",
+      "tolerance": 0.14395491445388817,
+      "bytes": 428,
+      "max_error": 0.14393574440123302,
+      "predict_route": "formula",
+      "validation_rms": 0.1541052332881033,
+      "test_rms": 0.15823150750791642,
+      "pass_both": false
+    },
+    {
+      "name": "AME",
+      "tolerance": 27.33594166383316,
+      "bytes": 661,
+      "max_error": 27.324107050873863,
+      "predict_route": "formula",
+      "validation_rms": 146.0913708814427,
+      "test_rms": 308.4022207008345,
+      "pass_both": false
+    },
+    {
+      "name": "Planck",
+      "tolerance": 75.53882682663794,
+      "bytes": 66,
+      "max_error": 74.81362214494675,
+      "predict_route": "formula",
+      "validation_rms": 702.6518303493607,
+      "test_rms": 704.7358241356391,
+      "pass_both": false
+    },
+    {
+      "name": "CMS",
+      "tolerance": 0.08800863224724507,
+      "bytes": 327,
+      "max_error": 0.08774301562168851,
+      "predict_route": "formula",
+      "validation_rms": 0.39291524511178444,
+      "test_rms": 0.23379076605489613,
+      "pass_both": false
+    },
+    {
+      "name": "CO2",
+      "tolerance": 0.6581451958508218,
+      "bytes": 165,
+      "max_error": 0.654998445909257,
+      "predict_route": "formula",
+      "validation_rms": 17.035828314418126,
+      "test_rms": 81.82312104740328,
+      "pass_both": false
+    },
+    {
+      "name": "Sunspots",
+      "tolerance": 1.7515828818557422,
+      "bytes": 220,
+      "max_error": 1.7503719661226569,
+      "predict_route": "formula",
+      "validation_rms": 32.228896261733986,
+      "test_rms": 48.407211514580084,
+      "pass_both": false
+    }
+  ]
+}
