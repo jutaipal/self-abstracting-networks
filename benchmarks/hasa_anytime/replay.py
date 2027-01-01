@@ -113,7 +113,7 @@ def verdicts(seed):
     return out
 
 
-def decide(seed, case, n, candidates):
+def decide(seed, case, n, candidates, bounded=False):
     r = StableRelease("zero", target=TARGET, catastrophic=TAIL)
     paths = {a: [(0, "zero")] for a in ("tier0", "point", "stable")}
     reasons, groups = [], 0
@@ -123,7 +123,11 @@ def decide(seed, case, n, candidates):
             continue
         day, k = 1 + 2*i, ev.proposal_name
         paths["tier0"].append((day, k))
-        r.begin(ev, against=r.live)
+        # Reverse triangle inequality for absolute error on +/-1 features.
+        # Round outward for floating point subtraction.
+        bound = (sum(abs(a-b) for a, b in zip(COEFF[k], COEFF[r.live]))/2 + 1e-12
+                 if bounded else 1.)
+        r.begin(ev, against=r.live, paired_bound=bound)
         audit = data(seed, 20+i, n, case)
         groups += n
         new = losses(k, audit)
@@ -140,10 +144,10 @@ def decide(seed, case, n, candidates):
     return paths, reasons, groups
 
 
-def releasing(seed):
+def releasing(seed, bounded=False):
     candidates = verdicts(seed)
     for case, n in (("aligned", 256), ("shifted", 256), ("tiny", 8), ("permuted", 256)):
-        paths, reasons, groups = decide(seed, case, n, candidates)
+        paths, reasons, groups = decide(seed, case, n, candidates, bounded)
         # One common held-out panel per case. It is never sent back into decide().
         score = data(seed, 60, N_SCORE, case)
         for arm, path in paths.items():
