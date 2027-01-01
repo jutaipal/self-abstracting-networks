@@ -1,5 +1,7 @@
 # Can a translated edit keep its meaning?
 
+[Consonants and vowel transitions in sung exercises](syllables/README.md) compares supplied and inferred identities under the same H-ASA listening rule. The source is Milk by Xepheris, a different voice from Vela.
+
 [Learn vowel primitives and backtrack on the 21 rejected edits](recovery/README.md). This follow-up separates acoustic success from shuffled listening judgments.
 
 1 January 2027 · [Implementation](https://github.com/jutaipal/self-abstracting-networks/commit/9023b101652ddeadf5c16234c3ddcce32081ebc6) · [H-ASA rollback](https://github.com/jutaipal/self-abstracting-networks/tree/3a36c761beca285214a4284486af7b68a53b2d8e/benchmarks/perceptual_voice) · [Observations](effects.json) · [Decisions](results.json)

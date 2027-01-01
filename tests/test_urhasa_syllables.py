@@ -40,3 +40,40 @@ class SyllableTest(unittest.TestCase):
                 context(short,200,347,False)
         with self.assertRaises(ValueError):
             context(z,357,347,False)
+
+    def test_exact_residual_and_payload_binding(self):
+        from benchmarks.urhasa.voice.syllables.codec import pcm, ladder, decode, restore
+        noise = np.random.default_rng(81031).normal(0, .15, size=24037)
+        raw = pcm(noise)
+        packets = list(ladder(raw))
+        self.assertEqual([p.level for p in packets], ['64', '12', '2'])
+        size = []
+        for p in packets:
+            wave = decode(p.payload)
+            self.assertEqual(len(wave), len(raw))
+            self.assertNotEqual(wave, raw)
+            self.assertEqual(restore(p.payload, p.detail), raw)
+            size.append(len(p.payload))
+        self.assertGreater(size[0], size[1])
+        self.assertGreater(size[1], size[2])
+        with self.assertRaisesRegex(ValueError, 'packet mix-up'):
+            restore(packets[0].payload, packets[1].detail)
+
+    def test_complete_score_and_veto(self):
+        from benchmarks.urhasa.voice.syllables.decide import data, grade
+        q = ['k','m','sh','r','s','n','p']
+        self.assertFalse(grade('B ka ma sha ra su na po', q)['passed'])
+        self.assertFalse(grade('H ka ma sha ra ku ka ko', q)['passed'])
+        self.assertTrue(grade('H ka ma sha ra su ka ko', q)['passed'])
+        with self.assertRaises(ValueError):
+            grade('H ka ma sha ra su na', q)
+        result = data('decisions')
+        requests = data('more')
+        self.assertEqual(len(requests), 256)
+        for mode, score in result['paths'].items():
+            complete = sum((r[mode]['tokens'], r[mode]['context']) == (7, 6)
+                           for r in requests)
+            self.assertEqual(complete, score['exact'])
+        for case in result['decisions']:
+            passes = [x['level'] for x in case['trace'] if x['outcome']=='accepted']
+            self.assertEqual(case['selected'], passes[-1] if passes else 'full')

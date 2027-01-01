@@ -67,3 +67,5 @@ Test whether an outer writer can learn translations between supplied description
 [Measured interventions](benchmarks/urhasa/voice/README.md) test how much meaning survives a change of representation. Keep dictionary recovery separate from effects on held-out cases. A rejected composition must remain available for diagnosis.
 
 [Vela vowel recovery](benchmarks/urhasa/voice/recovery/README.md) derives an acoustic vocabulary from two measurements of each anonymous recording. Check recovery, reversibility and perceptual vetoes separately. The current trial leaves connected singing and independent listeners open.
+
+[Sung consonants and transitions](benchmarks/urhasa/voice/syllables/README.md) test inferred acoustic units against provided labels under the same H-ASA rollback. Keep whole-sequence statistics, crossing k-mers, label fidelity and listening separate. The next challenge is control over both consonants and vowels on an independently assessed changing pitch contour.
