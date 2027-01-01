@@ -1,0 +1,14 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+nohup lean -j1 -DwarningAsError=true TaskGraphPolarity.lean
+280bf749256daf928d0ff5e108d093fe74de7cae0c59832870aec92baad0c685  TaskGraphPolarity.lean
+'TaskGraphPolarity.polarity' does not depend on any axioms
+'TaskGraphPolarity.antitone' does not depend on any axioms
+'TaskGraphPolarity.extensive' does not depend on any axioms
+'TaskGraphPolarity.same_models' does not depend on any axioms
+'TaskGraphPolarity.stable' does not depend on any axioms
+'TaskGraphPolarity.countermodel' does not depend on any axioms
+'TaskGraphPolarity.empty_warning' does not depend on any axioms
+'TaskGraphPolarity.subsample' does not depend on any axioms
+'TaskGraphPolarity.every_name_needed' does not depend on any axioms
+'TaskGraphPolarity.cases_common' does not depend on any axioms
+Exit code 0
