@@ -22,7 +22,8 @@ class PolynomialGraphWorker:
 
     def __init__(self, shape, *, graph_weight=1.0, math_weight=1.0,
                  temperature=0.0, sample_seed=None, max_bits=None,
-                 language="learn", max_orders=24, search_splits=True):
+                 language="learn", max_orders=24, search_splits=True,
+                 definition_weight=1., max_definitions=2, beam_width=8):
         self.shape = tuple(_nat(k) for k in shape)
         if (not 1 <= len(self.shape) <= 16 or not all(1 <= k <= 32 for k in self.shape)
                 or prod(self.shape) > 4096):
@@ -31,6 +32,9 @@ class PolynomialGraphWorker:
                             temperature=temperature, sample_seed=sample_seed,
                             max_bits=max_bits, language=language,
                             max_orders=max_orders, search_splits=search_splits)
+        if language == "hierarchy" or (definition_weight, max_definitions, beam_width) != (1, 2, 8):
+            self.options.update(definition_weight=definition_weight,
+                                max_definitions=max_definitions, beam_width=beam_width)
         self.last_compilation = None
 
     def write_graph(self, X_train, y_train):

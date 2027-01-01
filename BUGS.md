@@ -147,3 +147,16 @@
 - **Root cause** Candidate collection required one distinct variable. Substitution checked only anonymous operator trees, which lose the distinction between two copies of x and two different variables.
 - **Temporary workaround** Use `language="core"` to disable definitions. Keep the exact decoded-program check enabled.
 - **Required regression test** `WeightedGraphTests.test_unary_must_not_match_distinct_ports` checks the failing input and all mined options for the smaller example. Every substitution now also checks the number of distinct ports.
+
+## PG-02 · Recompiling a lowered graph can oscillate
+
+- **Date** 2027-01-01
+- **Branch and commit** `math-graph-rank-splits`, reproduced from `5e007a1e`.
+- **Severity** High for description-length comparisons and hard budgets. No polynomial identity error detected.
+- **Location** `san/hasa/polynomial_library.py` in `_Builder.copy`, and the input route in `san/hasa/polynomial_graph.py`.
+- **Minimal reproducer** Compile `{(1,0):3,(1,1):15}` in `learn` or `core`. Feed each resulting graph to the compiler at unit prices with no other changes.
+- **Observed symptom and impact** 69, 65, 69, 65 bits. Some sparse graphs alternate between different instructions at equal bit counts. Charging a budget against this sequence depends on phase.
+- **Root cause** A new depth-first traversal visits the larger operand ID first. Commutative node inputs are subsequently sorted by ID. Repeating the traversal can reverse the order again. Operand widths depend on the emitting node index.
+- **Status** Reproduced. Pre-fix codewords archived in `benchmarks/polynomial_graph/hierarchy/legacy_before.json`.
+- **Temporary workaround** Keep one fixed catalogue during conversion.
+- **Required regression test** Recompile the decoded output at fixed and shifted prices. Check identical codewords as well as coefficients at each return to the same price.

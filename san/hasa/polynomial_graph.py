@@ -99,7 +99,10 @@ def decode_written(code, language):
         return decode_program(code)
     if language in ("core", "learn"):
         return decode_library(code)
-    raise ValueError("language must be native, core or learn")
+    if language == "hierarchy":
+        from .polynomial_hierarchy import decode_hierarchy
+        return decode_hierarchy(code)
+    raise ValueError("unknown polynomial language")
 
 
 _ZERO = ("const", Fraction(0))
@@ -230,7 +233,8 @@ def _norm(poly):
 def compile_polynomial(coefficients: Mapping | FiniteMathGraph, n_inputs=None, *,
                        tolerance=0, search_splits=True, max_orders=24,
                        graph_weight=1.0, math_weight=1.0, temperature=0.0,
-                       sample_seed=None, max_bits=None, language="native") -> Compilation:
+                       sample_seed=None, max_bits=None, language="native",
+                       definition_weight=1., max_definitions=2, beam_width=8) -> Compilation:
     """Compile exponent tuples -> rationals, or recompile a SAN operator DAG.
 
     Compare program bits. For nonzero tolerance, the guarantee is in exact
@@ -239,10 +243,14 @@ def compile_polynomial(coefficients: Mapping | FiniteMathGraph, n_inputs=None, *
     Weights price wiring and mathematical operators/literals during search.
     max_bits always constrains the actual program. Positive temperature gives
     a distribution on unique programs. A seed opts into sampling one of them.
+    The hierarchy language mines a fixed input DAG or the neutral native winner
+    from a polynomial. Reprice an existing catalogue with analyse_subgraphs.
     """
-    if language not in ("native", "core", "learn"):
-        raise ValueError("language must be native, core or learn")
-    for w in (graph_weight, math_weight, temperature):
+    if language not in ("native", "core", "learn", "hierarchy"):
+        raise ValueError("unknown polynomial language")
+    if language != "hierarchy" and (definition_weight, max_definitions, beam_width) != (1, 2, 8):
+        raise ValueError("definition options require language='hierarchy'")
+    for w in (graph_weight, math_weight, temperature, definition_weight):
         if isinstance(w, bool) or not isinstance(w, Real) or not isfinite(w) or w < 0:
             raise ValueError("weights and temperature must be finite and nonnegative")
     if graph_weight == math_weight == 0:
@@ -252,6 +260,46 @@ def compile_polynomial(coefficients: Mapping | FiniteMathGraph, n_inputs=None, *
     if max_bits is not None:
         max_bits = _nat(max_bits)
     source = coefficients if isinstance(coefficients, FiniteMathGraph) else None
+    if language == "hierarchy":
+        from .polynomial_hierarchy import analyse_subgraphs
+        if _exact(tolerance):
+            raise ValueError("hierarchical conversion requires exact arithmetic")
+        base = None
+        if source is None:
+            base = compile_polynomial(coefficients, n_inputs, search_splits=search_splits,
+                                      max_orders=max_orders)
+            source = base.graph
+        if n_inputs is not None and n_inputs != source.n_inputs:
+            raise ValueError("arity mismatch")
+        cat = analyse_subgraphs(source, max_definitions=max_definitions, beam_width=beam_width)
+        choices = {}
+        for f in cat.forms:
+            if max_bits is not None and f.bits > max_bits:
+                continue
+            score = f.price(graph_weight, math_weight, definition_weight)
+            if not isfinite(score):
+                raise ValueError("weighted cost overflow")
+            choices[f.code] = Candidate(f"depth_{f.depth}", f.bits, len(cat.source.nodes),
+                                        Fraction(0), graph_bits=f.graph_bits, math_bits=f.math_bits,
+                                        definition_bits=f.definition_bits, calls=f.calls, score=score)
+        if not choices:
+            raise ValueError("no generated program within the actual bit budget")
+        code = cat.select(graph_weight=graph_weight, math_weight=math_weight,
+                          definition_weight=definition_weight, max_bits=max_bits).code
+        code, probabilities = _sample(choices, code, temperature, sample_seed)
+        graph = decode_written(code, language)
+        if (graph.n_inputs, graph.nodes, graph.root_id) != (
+                cat.source.n_inputs, cat.source.nodes, cat.source.root_id):
+            raise ArithmeticError("hierarchical write changed the source graph")
+        graph.target_er = 0.
+        best, codes = {}, {}
+        for word, item in sorted(choices.items(), key=lambda kv: (kv[1].score, kv[1].bits)):
+            best.setdefault(item.method, item)
+            codes.setdefault(item.method, word)
+        return Compilation(graph, code, choices[code], best, codes, base.ranks if base else {},
+                           len(cat.forms)+(base.candidates if base else 0), language, probabilities,
+                           fsum(p*choices[c].graph_bits for c,p in probabilities.items()),
+                           fsum(p*choices[c].math_bits for c,p in probabilities.items()))
     if source is not None:
         if n_inputs is not None and n_inputs != source.n_inputs:
             raise ValueError("arity mismatch")
@@ -349,14 +397,7 @@ def compile_polynomial(coefficients: Mapping | FiniteMathGraph, n_inputs=None, *
     if not options:
         raise ValueError("no generated program within the actual bit budget")
     code = min(options, key=lambda c: cost(options[c]))
-    probabilities = {code: 1.0}
-    if temperature:
-        offset = options[code].score
-        mass = {c: 2.0**((offset-v.score)/temperature) for c, v in options.items()}
-        z = fsum(mass.values())
-        probabilities = {c: v/z for c, v in mass.items()}
-        if sample_seed is not None:
-            code = Random(_nat(sample_seed)).choices(list(mass), weights=list(mass.values()))[0]
+    code, probabilities = _sample(options, code, temperature, sample_seed)
     winner = options[code]
     graph = decode_written(code, language)
     actual = expand_polynomial(graph)
@@ -369,3 +410,14 @@ def compile_polynomial(coefficients: Mapping | FiniteMathGraph, n_inputs=None, *
                        language, probabilities,
                        fsum(p*options[c].graph_bits for c, p in probabilities.items()),
                        fsum(p*options[c].math_bits for c, p in probabilities.items()))
+
+
+def _sample(options, code, temperature, sample_seed):
+    if not temperature:
+        return code, {code: 1.0}
+    offset = options[code].score
+    mass = {c: 2.0**((offset-v.score)/temperature) for c, v in options.items()}
+    z = fsum(mass.values())
+    if sample_seed is not None:
+        code = Random(_nat(sample_seed)).choices(list(mass), weights=list(mass.values()))[0]
+    return code, {c: v/z for c, v in mass.items()}

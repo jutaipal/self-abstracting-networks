@@ -45,19 +45,26 @@ def _ratio(node):
     return Fraction(int(c.p), int(c.q))
 
 
-def program_parts(graph: FiniteMathGraph, *, allow_calls=False) -> tuple[str, int, int]:
+def program_parts(graph: FiniteMathGraph, *, allow_calls=False, call_arities=()) -> tuple[str, int, int]:
     """Return the actual code and its wiring and operator/literal bit counts."""
     if graph.kind != "operator_dag" or graph.smooth_residual_leaf is not None:
         raise ValueError("expected a polynomial operator DAG")
     d, n = _nat(graph.n_inputs), len(graph.nodes)
-    ops = _CALL_OPS if allow_calls else _OPS
+    ops = _CALL_OPS if allow_calls or call_arities else _OPS
     bits = [_gamma(d), _gamma(n)]
     math_bits = 3*n  # the opcode of each arithmetic or terminal node
     for i, node in enumerate(graph.nodes):
-        if (_nat(node.node_id) != i or node.op not in ops
-                or _ARITY.get(node.op, 1) != len(node.inputs)):
+        # In a multi-definition caller the call's index selects an earlier body.
+        # The original single-body codec has an implicit unary target.
+        target = ""
+        arity = _ARITY.get(node.op, 1)
+        if node.op == "call" and call_arities:
+            target = _fixed(node.var_idx, len(call_arities))
+            arity = call_arities[node.var_idx]
+        if (_nat(node.node_id) != i or node.op not in ops or arity != len(node.inputs)):
             raise ValueError("unsupported operator, arity or node numbering")
         bits.append(_fixed(ops.index(node.op), 8))
+        bits.append(target)
         bits.extend(_fixed(j, i) for j in node.inputs)
         if node.op == "var":
             bits.append(_fixed(node.var_idx, d))
@@ -86,11 +93,11 @@ def _graph(d, nodes, root, length):
     )
 
 
-def _read_program(bits: str, *, allow_calls=False):
+def _read_program(bits: str, *, allow_calls=False, call_arities=()):
     if not isinstance(bits, str) or set(bits) - {"0", "1"}:
         raise ValueError("expected a bit string")
     pos = 0
-    ops = _CALL_OPS if allow_calls else _OPS
+    ops = _CALL_OPS if allow_calls or call_arities else _OPS
 
     def read(k):
         nonlocal pos
@@ -119,8 +126,10 @@ def _read_program(bits: str, *, allow_calls=False):
     nodes = []
     for i in range(n):
         op = ops[index(len(ops))]
-        inputs = tuple(index(i) for _ in range(_ARITY.get(op, 1)))
-        var = index(d) if op == "var" else None
+        target = index(len(call_arities)) if op == "call" and call_arities else None
+        arity = call_arities[target] if target is not None else _ARITY.get(op, 1)
+        inputs = tuple(index(i) for _ in range(arity))
+        var = index(d) if op == "var" else target
         coeff = None
         if op in ("const", "scale"):
             negative, p, q = read(1), gamma() - 1, gamma()

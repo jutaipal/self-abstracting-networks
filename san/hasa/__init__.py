@@ -133,6 +133,7 @@ from .math_graph_projector import (
     stern_brocot_snap,
 )
 from .polynomial_graph import compile_polynomial, decode_written, interpolate_grid
+from .polynomial_hierarchy import analyse_subgraphs, decode_hierarchy, extract_subgraph
 from .polynomial_codec import expand_polynomial
 from .polynomial_worker import PolynomialGraphWorker
 from .mdl_node_codec import (
@@ -327,6 +328,9 @@ __all__ = [
     "UniversalMathGraphProjector",
     "PolynomialGraphWorker",
     "compile_polynomial",
+    "analyse_subgraphs",
+    "decode_hierarchy",
+    "extract_subgraph",
     "decode_written",
     "expand_polynomial",
     "interpolate_grid",
