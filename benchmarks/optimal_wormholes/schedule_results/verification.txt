@@ -1,0 +1,47 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Checking OptimalWormhole.lean
+Checking Synthesis.lean
+Checking Nested.lean
+Checking NestedDecoder.lean
+Checking NestedSearch.lean
+Checking NestedModel.lean
+Checking NestedOptimal.lean
+Checking NestedPayload.lean
+Checking NestedCounts.lean
+Checking StopBounds.lean
+Checking StopSearch.lean
+Checking StopProof.lean
+Checking SingleGame.lean
+Checking SingleFloor.lean
+Checking SingleBlock.lean
+Checking SingleController.lean
+Checking SingleRegret.lean
+Checking SingleGuarantee.lean
+Checking Checkpoint.lean
+Checking CheckpointCount.lean
+Checking CheckpointGame.lean
+Checking ScheduleLive.lean
+Checking ScheduleGrid.lean
+Schedule results audited 31 dependencies ['Classical.choice', 'Quot.sound', 'propext']
+All compiled runs identical
+Exhaustive integer schedules 65535 horizon and budget pairs 136
+examples 96 paired runs verified
+grid 5184 paired runs verified
+B 8 price 0/1 raw/previous/new/matched/atomic/bestcheck 105.0 105.0 105.0 105.0 105.0 105.0 bits match 1 {'neither': 162}
+B 40 price 0/1 raw/previous/new/matched/atomic/bestcheck 105.0 105.0 105.0 105.0 82.796 105.0 bits match 1 {'neither': 162}
+B 200 price 0/1 raw/previous/new/matched/atomic/bestcheck 105.0 66.198 66.198 66.198 65.951 66.198 bits match 115 {'neither': 162}
+B 2048 price 0/1 raw/previous/new/matched/atomic/bestcheck 105.0 64.988 64.988 64.988 64.988 64.988 bits match 162 {'neither': 162}
+B 8 price 1/16 raw/previous/new/matched/atomic/bestcheck 105.5 105.5 105.5 105.5 105.5 105.5 bits match 1 {'neither': 162}
+B 40 price 1/16 raw/previous/new/matched/atomic/bestcheck 105.5 106.5 106.5 106.5 83.974 105.5 bits match 1 {'still': 162}
+B 200 price 1/16 raw/previous/new/matched/atomic/bestcheck 105.5 76.709 77.828 77.827 72.052 77.745 bits match 115 {'neither': 153, 'new': 8, 'still': 1}
+B 2048 price 1/16 raw/previous/new/matched/atomic/bestcheck 105.5 79.798 79.03 80.299 72.052 74.5 bits match 53 {'neither': 143, 'new': 12, 'still': 7}
+B 8 price 1/2 raw/previous/new/matched/atomic/bestcheck 109.0 109.0 109.0 109.0 109.0 109.0 bits match 1 {'neither': 162}
+B 40 price 1/2 raw/previous/new/matched/atomic/bestcheck 109.0 116.966 116.966 116.966 92.216 109.0 bits match 1 {'still': 162}
+B 200 price 1/2 raw/previous/new/matched/atomic/bestcheck 109.0 98.698 111.12 109.843 89.213 97.929 bits match 1 {'neither': 59, 'new': 48, 'still': 55}
+B 2048 price 1/2 raw/previous/new/matched/atomic/bestcheck 109.0 98.698 111.12 109.843 89.213 97.929 bits match 1 {'neither': 59, 'new': 48, 'still': 55}
+B 8 price 4/1 raw/previous/new/matched/atomic/bestcheck 137.0 137.0 137.0 137.0 137.0 137.0 bits match 1 {'neither': 162}
+B 40 price 4/1 raw/previous/new/matched/atomic/bestcheck 137.0 137.0 178.556 178.556 137.0 137.0 bits match 1 {'new': 162}
+B 200 price 4/1 raw/previous/new/matched/atomic/bestcheck 137.0 137.0 178.556 178.556 137.0 137.0 bits match 1 {'new': 162}
+B 2048 price 4/1 raw/previous/new/matched/atomic/bestcheck 137.0 137.0 178.556 178.556 137.0 137.0 bits match 1 {'new': 162}
+Focus split by atomic literal optimum [(('neither', 0), 59), (('new', 0), 48), (('still', 0), 26), (('still', 1), 29)]
+Mean planner, planning work overall, delay and matched delay 13.914 70.802 9 25.623

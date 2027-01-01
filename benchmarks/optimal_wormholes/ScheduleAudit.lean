@@ -1,0 +1,33 @@
+import ScheduleLive
+
+#print axioms Wormhole.Nested.Checkpoint.upper
+#print axioms Wormhole.Nested.Checkpoint.attained
+#print axioms Wormhole.Nested.Checkpoint.triangle_step
+#print axioms Wormhole.Nested.Checkpoint.cap_step
+#print axioms Wormhole.Nested.Checkpoint.cap_zero
+#print axioms Wormhole.Nested.Checkpoint.cap_mono
+#print axioms Wormhole.Nested.Checkpoint.necessary
+#print axioms Wormhole.Nested.Checkpoint.packed
+#print axioms Wormhole.Nested.Checkpoint.located
+#print axioms Wormhole.Nested.Checkpoint.optimum
+#print axioms Wormhole.Nested.Checkpoint.cap_slots
+#print axioms Wormhole.Nested.Checkpoint.count_least
+#print axioms Wormhole.Nested.Checkpoint.chosen
+#print axioms Wormhole.Nested.Checkpoint.unfold_blocks
+#print axioms Wormhole.Nested.Checkpoint.shrink
+#print axioms Wormhole.Nested.Checkpoint.done
+#print axioms Wormhole.Nested.Checkpoint.extremes
+#print axioms Wormhole.Nested.Checkpoint.continuation
+#print axioms Wormhole.Nested.Checkpoint.ordered
+#print axioms Wormhole.Nested.Checkpoint.sum_prices
+#print axioms Wormhole.Nested.Checkpoint.threshold
+#print axioms Wormhole.Nested.Checkpoint.optimal_action
+#print axioms Wormhole.Nested.Checkpoint.plateau
+#print axioms Wormhole.Nested.Checkpoint.horizon_iff
+#print axioms Wormhole.Nested.Checkpoint.horizon_mono
+#print axioms Wormhole.Nested.Checkpoint.design
+#print axioms Wormhole.Nested.Checkpoint.live_ok
+#print axioms Wormhole.Nested.Checkpoint.charged
+#print axioms Wormhole.Nested.Checkpoint.deployment
+#print axioms Wormhole.Nested.Checkpoint.funded_plan
+#print axioms Wormhole.Nested.Checkpoint.safe
