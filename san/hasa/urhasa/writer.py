@@ -272,6 +272,12 @@ class UrHASA:
     forward: Writer
     backward: Writer
 
+    @staticmethod
+    def discover(left_rows, right_rows, **options):
+        """Infer a common language from two sets of (name, inputs, output) rows."""
+        from .discovery import CommonLanguage
+        return CommonLanguage.discover(left_rows, right_rows, **options)
+
     @classmethod
     def fit(cls, left, right, **limits):
         """Two independent searches. The same limits apply to each direction."""
