@@ -11,7 +11,10 @@
     "rotation": 270615,
     "visual_selection": 270616,
     "group_resampling": 270617,
-    "stress": 270619
+    "stress": 270619,
+    "sensory_shift": 270620,
+    "six_transfer": 270621,
+    "example_readout": 270622
   },
   "unresolved": [
     "native position scale unused",
@@ -22,7 +25,13 @@
     "independent",
     "visual",
     "motor",
-    "stress"
+    "stress",
+    "six",
+    "replay",
+    "branch",
+    "late",
+    "ambiguity",
+    "Flight-replay.pdf"
   ],
   "python": "3.12.16",
   "versions": {
@@ -33,11 +42,18 @@
     "reportlab": "4.4.10"
   },
   "sha256": {
+    "ambiguity.json": "59458c15c2208c9360c080c24a4e7cdf1d2965560195a850f05c2f864d9116b7",
+    "branch.json": "4267bf9f1521731581e8819673306646c683aa501cdc04eb27bd49a0b60bfc4a",
+    "branch_models.json.gz": "76bd066d34030b552be97245d8a36e131871f9b6d45547e95fffd3dea06e76cb",
+    "branch_part1.csv.gz": "7640948bee41393e2087f4588033882f47152cab24b33cd6c1406f7ca8187c35",
+    "branch_part2.csv.gz": "5db545ec4f22d4712ff678d32c610cb4d6aed8074280e5846df5309c02dd044e",
     "example_check.json": "a2c2169eb45a624746431a4015e403744d9f94f6234102f5c1d80ee6e177e6e1",
     "excluded.json": "807ed3a53745d4394bb0eb52e0503dfa828c6bdf0de467306da5b09705662366",
     "independent.csv.gz": "7cbb104f8eabfca5ff6fa8167f8074f97366685e1000c5d943b95f82b03f3153",
     "independent.json": "89fc4efc72a621649a4a975198783e2d567b97b147645c0631ad7dc1a19a2048",
     "joins.json": "6773a3a98961c7b956a807bf4e33c04aeefb2494a998b6629c016e591c6f2893",
+    "late.json": "1c1d1143991f57cd89d7a5be3b335931d2dafcb8c730b15beb7812d708917796",
+    "late_predictions.csv.gz": "dc794eafd29033c9192fd25c06a3ba70f1f61f6736c4b7ba2541645a82185db4",
     "loop_models.json.gz": "0f9917b29739f3d4513d6b05dcba307124e0b8ce46ef3a9f1bdceacb5acdd3f0",
     "loop_predictions.csv.gz": "77a0a51d9ef220e278c228d0f73995a09ac09925d04f2162b82a6a101aef2526",
     "loop_scores.json": "bf8d5886de6d2bf65c4eff88d1cd8d1f4f2444b06610d4b49e0c737f58d33060",
@@ -46,11 +62,27 @@
     "motor_models.json.gz": "3fea12870f701204406ee1891da97f6085dcfce467324f0d7e14d29008a74b55",
     "motor_predictions.csv.gz": "4e76d146ebbdbbc05164329317ba3c57aaa8b51bef7ab19ea05400413ddd51c3",
     "motor_scores.json": "28cd7f0dffe224934e6207603155cf944b0e7b706f26b25b02a8185fd1a0e84d",
+    "replay.json": "db0cc5917e60f9ccdefe023ba660acf60fec3fb261fc34950e1919331fbb1f7d",
+    "replay_models.json.gz": "c93260cecbbae024338b8abaa47537b9373a3c71443c67a80117dcb11da8505a",
+    "replay_predictions.csv.gz": "00cb10c1b42fe1ee853f03cdfc10aa7f9ec857cf84d93fb8f6a61f39bf34d84e",
+    "six.json": "a22062bd8749aa68dcec7aecde11b0be1bad5c0771a6e9a5f1faf3af38db9377",
+    "six_models.json.gz": "4a77693d6abbe6d05f3000e911da811899b5d8e3cec45cad89c8940c1d0a0392",
+    "six_predictions.csv.gz": "d433fba38be40445c680591696d743e374aece607bf2ccf217681de8f1628732",
     "stress.csv.gz": "976397713b716859b66c6fe7e7c259ef5c0f39e4c4806aa081dd77d63311a3a4",
     "stress.json": "93e0eca019b6b58e74c296479545f4f63b23794ba324166ad84660e5396ee365",
     "translation_checks.json": "a95cd0f3a872e312931b7dca1b20ddf9eab83d1af8d92ce633336288e24c2240",
     "visual_models.json.gz": "762e49ec03c5e6db2d07978081d9598fad79be170ad05eac1e6b53f852bd248a",
     "visual_predictions.csv.gz": "c53cd1d45305bc62b33aa7288e5a5f921fc6cd82a3c7f82b4808cb39c6d3ad2b",
     "visual_scores.json": "9fbc7a4a3a3f002f4ee1ae9992670666a2436ed5b803b01fc41c52340cc68064"
-  }
+  },
+  "dfs": {
+    "revision": "ea5ce88c2bdc3c38c726edc171b44fcc573ec8ba",
+    "archive_sha256": "9b1fc6a02cb919b2389ce9bb2e53634c89636ceb53fad98979d5c3f6f92b60a6"
+  },
+  "milestones": {
+    "repairs": "d4934265bbd22f7a1fdf24ecc120fccc20a5209b",
+    "fits": "1458ee07b345ced802146be2c0cc5c565cf425f7",
+    "disjoint_windows": "a2784764062d604951768b543fcfc6d8af398f33"
+  },
+  "brief_sha256": "66a108b4d7a059c35ec48f945a7459d71e468d9e8cc92d40d5b78a2251a0a926"
 }

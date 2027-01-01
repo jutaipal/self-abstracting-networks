@@ -1,5 +1,7 @@
 # Distributed flight feedback in Drosophila melanogaster
 
+[Independent replay and held-out six-axis forecasts](REPLAY.md) · [New three-page brief](Flight-replay.pdf)
+
 **1 January 2027 · SAN · urHASA-connectome-mdl · OpenAI Codex**
 [Three-page research brief](Flight-feedback.pdf) · [Independent test](results/independent.json) · [Cross-intervention test](results/loop_scores.json) · [Audit](audit.json)
 

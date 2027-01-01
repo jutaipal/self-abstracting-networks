@@ -77,3 +77,5 @@ Test whether an outer writer can learn translations between supplied description
 [Free-flight discovery](benchmarks/connectome_mdl/pathways/flight/discovery/README.md) on urHASA-connectome-mdl forecasts 135 measured manoeuvres from their first 20 ms. It fails the yaw and wiring-specificity tests. Matched sensory perturbations with wing, neural and pose recordings would probe whether the learned terms describe a controller or body dynamics.
 
 [Matched fly feedback](benchmarks/connectome_mdl/pathways/flight/discovery/matched/README.md) on urHASA-connectome-mdl models body and wing histories in the same D. melanogaster recordings. Transfer to 73 new pitch movies favours coupling. Independent sensory manipulation with simultaneous motor, wing and body recordings remains the key to distinguishing neural control from passive mechanics.
+
+[Independent visual replay](benchmarks/connectome_mdl/pathways/flight/discovery/matched/REPLAY.md) on urHASA-connectome-mdl isolates a modest visual contribution to attempted yaw. Six-coordinate transfer in a separate motor experiment fails for pitch and yaw. The same manoeuvre still needs sensory, motor, wing and pose measurements.
