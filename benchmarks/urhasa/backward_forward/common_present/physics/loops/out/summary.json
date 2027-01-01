@@ -1,0 +1,100 @@
+{
+  "alternative_forests": {
+    "min_median_max_mae_nm": [
+      0.0010004784149476688,
+      0.0013395167443920027,
+      0.0024383377410014295
+    ],
+    "selected": {
+      "-1.0": 100
+    }
+  },
+  "destroyed_assignments": {
+    "draws": 999,
+    "same_power": 81,
+    "seed": 20270102,
+    "test_as_good": 0,
+    "test_median_nm": 119.1404309190313,
+    "train_as_good": 0
+  },
+  "difference_direct_nm": 2.7284841053187847e-12,
+  "max_abs_nm": 0.0027678570555167425,
+  "median_relative_ppm": 1.4256399416545662,
+  "neutron_paths": {
+    "ramsey18": [
+      3
+    ],
+    "ramsey19_21a": null,
+    "ramsey19_21b": null,
+    "ramsey19_21c": null
+  },
+  "scores": {
+    "direct": {
+      "issued": 11,
+      "mae_nm": 0.0011999706681794205,
+      "median_error_nm": 0.0008395506655460849
+    },
+    "known_reciprocal": {
+      "issued": 11,
+      "mae_nm": 0.0011999706681794205,
+      "median_error_nm": 0.0008395506655460849
+    },
+    "median": {
+      "issued": 11,
+      "mae_nm": 55.225881818181804,
+      "median_error_nm": 65.12789999999995
+    },
+    "selected": {
+      "issued": 11,
+      "mae_nm": 0.0011999706683654536,
+      "median_error_nm": 0.0008395506652050244
+    },
+    "wavelength": {
+      "issued": 11,
+      "mae_nm": 7.6904339980453695,
+      "median_error_nm": 4.342844274408151
+    }
+  },
+  "test": {
+    "connected_components": 5,
+    "distinct_path_inputs": 20,
+    "distinct_roles": false,
+    "edges": 63,
+    "lengths": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "maximum_uses": 4,
+    "predictions": 11,
+    "vertices": 57
+  },
+  "train": {
+    "connected_components": 3,
+    "distinct_path_inputs": 11,
+    "distinct_roles": false,
+    "edges": 88,
+    "lengths": [
+      3,
+      5,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "maximum_uses": 7,
+    "predictions": 8,
+    "vertices": 83
+  },
+  "within_one_combined": 6
+}
