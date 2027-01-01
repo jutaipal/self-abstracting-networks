@@ -1,0 +1,18 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'Limits.robust_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limits.this_record' does not depend on any axioms
+'Limits.resolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limits.invisible_split' depends on axioms: [propext]
+'Recovery.subset_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.empty_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.redundancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.self_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.single_pos' does not depend on any axioms
+'Recovery.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.normalized_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.recover_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.no_retries' depends on axioms: [propext, Classical.choice, Quot.sound]
