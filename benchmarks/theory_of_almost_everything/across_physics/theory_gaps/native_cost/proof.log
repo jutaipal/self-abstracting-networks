@@ -1,0 +1,36 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'Attribution.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepBoth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.interaction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.constant_iff' does not depend on any axioms
+'Attribution.residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.hidden_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeCapacity.recover' depends on axioms: [propext, Quot.sound]
+'NativeCapacity.two_suffice' depends on axioms: [propext, Quot.sound]
+'NativeCapacity.universal_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeCapacity.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeCapacity.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeCapacity.same_with_wait' depends on axioms: [propext, Quot.sound]
+'NativeClock.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeClock.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeClock.clock_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeMinimum.check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeMinimum.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeMinimum.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeMDL.common_header' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeMDL.pay_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeMDL.subsidy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeMDL.translate' does not depend on any axioms
+'NativeMDL.robust_iff' depends on axioms: [propext, Quot.sound]
+'NativeMDL.portable' depends on axioms: [propext, Quot.sound]
+'NativeMDL.amortise' depends on axioms: [propext, Quot.sound]
+3.12.16 2.3.5
+{"profiles_verified": 968, "grid": {"1": {"correct": 72, "ambiguous": 252, "excluded": 0}, "2": {"correct": 276, "ambiguous": 48, "excluded": 0}, "3": {"correct": 324, "ambiguous": 0, "excluded": 0}, "4": {"correct": 324, "ambiguous": 0, "excluded": 0}}, "seed": 791671, "shuffle_seed": 791672, "correct": 360, "records": 360, "blocks": 120, "null_mean": 120.3893893893894, "null_max": 156, "p": 0.001, "padded_misclassified": 120, "padded_abstained": 120}
+{'reference': 'F', 'depths': {1: {'profiles': 7, 'certified': 0, 'margin': 0.0}, 2: {'profiles': 19, 'certified': 0, 'margin': 0.0}, 3: {'profiles': 37, 'certified': 0, 'margin': 0.0}, 4: {'profiles': 61, 'certified': 0, 'margin': 0.0}, 5: {'profiles': 91, 'certified': 0, 'margin': 0.0}, 6: {'profiles': 127, 'certified': 0, 'margin': 0.0}, 7: {'profiles': 169, 'certified': 0, 'margin': 0.0}, 8: {'profiles': 217, 'certified': 0, 'margin': 0.0}, 9: {'profiles': 271, 'certified': 2, 'margin': 6.0}}, 'min_size': 9, 'first': (1, 1, 1, 1, 1, 1, 3, 3, 3), 'second': (2, 2, 2, 2, 2, 2, 2, 2, 2), 'contrast_by_machine': {'F': 0, 'B': -6, 'FB': 6}, 'verified': 162}
+{'reference': 'B', 'depths': {1: {'profiles': 7, 'certified': 0, 'margin': 0.0}, 2: {'profiles': 19, 'certified': 0, 'margin': 0.0}, 3: {'profiles': 37, 'certified': 0, 'margin': 0.0}, 4: {'profiles': 61, 'certified': 0, 'margin': 0.0}, 5: {'profiles': 91, 'certified': 0, 'margin': 0.0}, 6: {'profiles': 127, 'certified': 0, 'margin': 0.0}, 7: {'profiles': 169, 'certified': 0, 'margin': 0.0}, 8: {'profiles': 217, 'certified': 0, 'margin': 0.0}, 9: {'profiles': 271, 'certified': 2, 'margin': 6.0}}, 'min_size': 9, 'first': (1, 1, 1, 3, 3, 3, 3, 3, 3), 'second': (2, 2, 2, 2, 2, 2, 2, 2, 2), 'contrast_by_machine': {'F': -6, 'B': 0, 'FB': 6}, 'verified': 162}
+{'reference': 'FB', 'depths': {1: {'profiles': 7, 'certified': 0, 'margin': 0.0}, 2: {'profiles': 19, 'certified': 0, 'margin': 0.0}, 3: {'profiles': 37, 'certified': 2, 'margin': 6.0}}, 'min_size': 3, 'first': (1, 1, 1), 'second': (3, 3, 3), 'contrast_by_machine': {'F': 6, 'B': -6, 'FB': 0}, 'verified': 162}
+Full deterministic replay matched.

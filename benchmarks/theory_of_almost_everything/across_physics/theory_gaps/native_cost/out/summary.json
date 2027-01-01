@@ -1,0 +1,35 @@
+{
+  "blocks": 120,
+  "correct": 360,
+  "grid": {
+    "1": {
+      "ambiguous": 252,
+      "correct": 72,
+      "excluded": 0
+    },
+    "2": {
+      "ambiguous": 48,
+      "correct": 276,
+      "excluded": 0
+    },
+    "3": {
+      "ambiguous": 0,
+      "correct": 324,
+      "excluded": 0
+    },
+    "4": {
+      "ambiguous": 0,
+      "correct": 324,
+      "excluded": 0
+    }
+  },
+  "null_max": 156,
+  "null_mean": 120.3893893893894,
+  "p": 0.001,
+  "padded_abstained": 120,
+  "padded_misclassified": 120,
+  "profiles_verified": 968,
+  "records": 360,
+  "seed": 791671,
+  "shuffle_seed": 791672
+}
