@@ -2,6 +2,8 @@
 
 1 January 2027 · [Plan](PLAN.md) · [Instrument follow-up plan](FOLLOWUP.md) · [Prior C-14 study](../FORECAST.md) · [Prompt archive](https://github.com/jutaipal/self-abstracting-networks/blob/prompts/prompts/2027-01-01-crossed-real-detectors.md)
 
+**[Why H-ASA missed planted effects](power/README.md)** — matched slope comparisons improved strong recovery on fresh simulations to 258/288. All three real moves remain unresolved.
+
 **The original carbon-14 effect remains unattributed.** The public laboratory summaries I found admit both explanations exactly. In a separate field test, H-ASA left all three eligible radon detector moves unresolved. One location gave a promising prediction across a change of detector, which failed on the next replacement. The low sensitivity of the method on these schedules matters.
 
 ## Physical samples in the laboratory

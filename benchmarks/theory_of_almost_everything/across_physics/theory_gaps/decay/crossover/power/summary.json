@@ -1,0 +1,681 @@
+{
+ "original": {
+  "gaussian_both_0.15": {
+   "old": {
+    "calls": {
+     "unresolved": 89,
+     "source": 3,
+     "detector": 3,
+     "both": 1
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0009011145915086005,
+    "harmed": 0,
+    "improved": 7
+   },
+   "new": {
+    "calls": {
+     "both": 43,
+     "unresolved": 9,
+     "detector": 41,
+     "source": 3
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.014810968529316718,
+    "harmed": 1,
+    "improved": 86
+   },
+   "bits_only": {
+    "calls": {
+     "both": 47,
+     "detector": 42,
+     "source": 3,
+     "unresolved": 4
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "both": 50,
+     "unresolved": 5,
+     "detector": 40,
+     "source": 1
+    },
+    "incorrect_inclusion": 0
+   },
+   "gained": 43,
+   "lost": 1,
+   "paired_two_sided": 5.115907697472721e-12
+  },
+  "gaussian_both_0.55": {
+   "old": {
+    "calls": {
+     "both": 13,
+     "detector": 47,
+     "source": 15,
+     "unresolved": 21
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.1446143444859109,
+    "harmed": 0,
+    "improved": 75
+   },
+   "new": {
+    "calls": {
+     "both": 83,
+     "detector": 13
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.20722135483910112,
+    "harmed": 0,
+    "improved": 96
+   },
+   "bits_only": {
+    "calls": {
+     "both": 96
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "both": 83,
+     "detector": 13
+    },
+    "incorrect_inclusion": 0
+   },
+   "gained": 70,
+   "lost": 0,
+   "paired_two_sided": 1.6940658945086007e-21
+  },
+  "gaussian_common_0.0": {
+   "old": {
+    "calls": {
+     "unresolved": 96
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0,
+    "harmed": 0,
+    "improved": 0
+   },
+   "new": {
+    "calls": {
+     "unresolved": 96
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0,
+    "harmed": 0,
+    "improved": 0
+   },
+   "bits_only": {
+    "calls": {
+     "unresolved": 96
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "unresolved": 96
+    },
+    "incorrect_inclusion": 0
+   }
+  },
+  "gaussian_detector_0.15": {
+   "old": {
+    "calls": {
+     "unresolved": 92,
+     "detector": 4
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.000680523112865637,
+    "harmed": 0,
+    "improved": 4
+   },
+   "new": {
+    "calls": {
+     "detector": 84,
+     "unresolved": 12
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.010888104859509187,
+    "harmed": 1,
+    "improved": 83
+   },
+   "bits_only": {
+    "calls": {
+     "detector": 89,
+     "unresolved": 7
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "detector": 90,
+     "unresolved": 6
+    },
+    "incorrect_inclusion": 0
+   },
+   "gained": 80,
+   "lost": 0,
+   "paired_two_sided": 1.6543612251060553e-24
+  },
+  "gaussian_detector_0.55": {
+   "old": {
+    "calls": {
+     "detector": 60,
+     "unresolved": 36
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.11084117863166255,
+    "harmed": 0,
+    "improved": 60
+   },
+   "new": {
+    "calls": {
+     "detector": 96
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.15530574092789778,
+    "harmed": 0,
+    "improved": 96
+   },
+   "bits_only": {
+    "calls": {
+     "detector": 96
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "detector": 96
+    },
+    "incorrect_inclusion": 0
+   },
+   "gained": 36,
+   "lost": 0,
+   "paired_two_sided": 2.9103830456733704e-11
+  },
+  "gaussian_source_0.15": {
+   "old": {
+    "calls": {
+     "unresolved": 92,
+     "source": 4
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0003847271067544539,
+    "harmed": 0,
+    "improved": 4
+   },
+   "new": {
+    "calls": {
+     "source": 46,
+     "unresolved": 50
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0034669200083270665,
+    "harmed": 0,
+    "improved": 46
+   },
+   "bits_only": {
+    "calls": {
+     "source": 50,
+     "unresolved": 46
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "source": 51,
+     "unresolved": 45
+    },
+    "incorrect_inclusion": 0
+   },
+   "gained": 43,
+   "lost": 1,
+   "paired_two_sided": 5.115907697472721e-12
+  },
+  "gaussian_source_0.55": {
+   "old": {
+    "calls": {
+     "source": 28,
+     "unresolved": 68
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.029447789474267627,
+    "harmed": 0,
+    "improved": 28
+   },
+   "new": {
+    "calls": {
+     "source": 83,
+     "unresolved": 13
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.07685254700997877,
+    "harmed": 0,
+    "improved": 83
+   },
+   "bits_only": {
+    "calls": {
+     "source": 96
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "source": 83,
+     "unresolved": 13
+    },
+    "incorrect_inclusion": 0
+   },
+   "gained": 55,
+   "lost": 0,
+   "paired_two_sided": 5.551115123125783e-17
+  }
+ },
+ "fresh": {
+  "gaussian_both_0.15": {
+   "old": {
+    "calls": {
+     "unresolved": 86,
+     "source": 6,
+     "detector": 4
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0008204498567163111,
+    "harmed": 1,
+    "improved": 9
+   },
+   "new": {
+    "calls": {
+     "both": 38,
+     "source": 4,
+     "detector": 38,
+     "unresolved": 16
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.01472292119916597,
+    "harmed": 0,
+    "improved": 80
+   },
+   "bits_only": {
+    "calls": {
+     "both": 43,
+     "source": 5,
+     "detector": 36,
+     "unresolved": 12
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "both": 49,
+     "detector": 39,
+     "unresolved": 8
+    },
+    "incorrect_inclusion": 0
+   },
+   "gained": 38,
+   "lost": 0,
+   "paired_two_sided": 7.275957614183426e-12
+  },
+  "gaussian_both_0.55": {
+   "old": {
+    "calls": {
+     "both": 16,
+     "unresolved": 21,
+     "source": 15,
+     "detector": 44
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.15558608609470054,
+    "harmed": 0,
+    "improved": 75
+   },
+   "new": {
+    "calls": {
+     "both": 81,
+     "detector": 15
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.20948171953784214,
+    "harmed": 0,
+    "improved": 96
+   },
+   "bits_only": {
+    "calls": {
+     "both": 96
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "both": 81,
+     "detector": 15
+    },
+    "incorrect_inclusion": 0
+   },
+   "gained": 65,
+   "lost": 0,
+   "paired_two_sided": 5.421010862427522e-20
+  },
+  "gaussian_common_0.0": {
+   "old": {
+    "calls": {
+     "unresolved": 96
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0,
+    "harmed": 0,
+    "improved": 0
+   },
+   "new": {
+    "calls": {
+     "unresolved": 96
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0,
+    "harmed": 0,
+    "improved": 0
+   },
+   "bits_only": {
+    "calls": {
+     "unresolved": 96
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "unresolved": 96
+    },
+    "incorrect_inclusion": 0
+   }
+  },
+  "gaussian_detector_0.15": {
+   "old": {
+    "calls": {
+     "unresolved": 92,
+     "detector": 4
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0004900714707181363,
+    "harmed": 0,
+    "improved": 4
+   },
+   "new": {
+    "calls": {
+     "detector": 76,
+     "unresolved": 20
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.011550518444686022,
+    "harmed": 0,
+    "improved": 76
+   },
+   "bits_only": {
+    "calls": {
+     "detector": 79,
+     "unresolved": 17
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "detector": 88,
+     "unresolved": 8
+    },
+    "incorrect_inclusion": 0
+   },
+   "gained": 72,
+   "lost": 0,
+   "paired_two_sided": 4.235164736271502e-22
+  },
+  "gaussian_detector_0.55": {
+   "old": {
+    "calls": {
+     "detector": 60,
+     "unresolved": 36
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.12045491987505674,
+    "harmed": 0,
+    "improved": 60
+   },
+   "new": {
+    "calls": {
+     "detector": 96
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.16001846104323325,
+    "harmed": 0,
+    "improved": 96
+   },
+   "bits_only": {
+    "calls": {
+     "detector": 96
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "detector": 96
+    },
+    "incorrect_inclusion": 0
+   },
+   "gained": 36,
+   "lost": 0,
+   "paired_two_sided": 2.9103830456733704e-11
+  },
+  "gaussian_source_0.15": {
+   "old": {
+    "calls": {
+     "unresolved": 90,
+     "source": 6
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.00032178278694203893,
+    "harmed": 0,
+    "improved": 6
+   },
+   "new": {
+    "calls": {
+     "source": 42,
+     "unresolved": 54
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0029410781088774715,
+    "harmed": 0,
+    "improved": 42
+   },
+   "bits_only": {
+    "calls": {
+     "source": 48,
+     "unresolved": 48
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "source": 49,
+     "unresolved": 47
+    },
+    "incorrect_inclusion": 0
+   },
+   "gained": 37,
+   "lost": 1,
+   "paired_two_sided": 2.837623469531536e-10
+  },
+  "gaussian_source_0.55": {
+   "old": {
+    "calls": {
+     "source": 31,
+     "unresolved": 65
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.032392880811548334,
+    "harmed": 0,
+    "improved": 31
+   },
+   "new": {
+    "calls": {
+     "source": 81,
+     "unresolved": 15
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.07485262967915811,
+    "harmed": 0,
+    "improved": 81
+   },
+   "bits_only": {
+    "calls": {
+     "source": 96
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "source": 81,
+     "unresolved": 15
+    },
+    "incorrect_inclusion": 0
+   },
+   "gained": 50,
+   "lost": 0,
+   "paired_two_sided": 1.7763568394002505e-15
+  }
+ },
+ "nulls": {
+  "ar85_common_0": {
+   "old": {
+    "calls": {
+     "unresolved": 192
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0,
+    "harmed": 0,
+    "improved": 0
+   },
+   "new": {
+    "calls": {
+     "unresolved": 192
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0,
+    "harmed": 0,
+    "improved": 0
+   },
+   "bits_only": {
+    "calls": {
+     "source": 3,
+     "unresolved": 188,
+     "detector": 1
+    },
+    "incorrect_inclusion": 4
+   },
+   "blocks_only": {
+    "calls": {
+     "unresolved": 192
+    },
+    "incorrect_inclusion": 0
+   }
+  },
+  "gaussian_common_0": {
+   "old": {
+    "calls": {
+     "unresolved": 192
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0,
+    "harmed": 0,
+    "improved": 0
+   },
+   "new": {
+    "calls": {
+     "unresolved": 192
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0,
+    "harmed": 0,
+    "improved": 0
+   },
+   "bits_only": {
+    "calls": {
+     "unresolved": 192
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "unresolved": 192
+    },
+    "incorrect_inclusion": 0
+   }
+  },
+  "rotated_common_0": {
+   "old": {
+    "calls": {
+     "unresolved": 192
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0,
+    "harmed": 0,
+    "improved": 0
+   },
+   "new": {
+    "calls": {
+     "unresolved": 192
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0,
+    "harmed": 0,
+    "improved": 0
+   },
+   "bits_only": {
+    "calls": {
+     "unresolved": 190,
+     "detector": 1,
+     "source": 1
+    },
+    "incorrect_inclusion": 2
+   },
+   "blocks_only": {
+    "calls": {
+     "unresolved": 192
+    },
+    "incorrect_inclusion": 0
+   }
+  },
+  "t3_common_0": {
+   "old": {
+    "calls": {
+     "unresolved": 192
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0,
+    "harmed": 0,
+    "improved": 0
+   },
+   "new": {
+    "calls": {
+     "unresolved": 192
+    },
+    "incorrect_inclusion": 0,
+    "mean_test_mse_gain": 0.0,
+    "harmed": 0,
+    "improved": 0
+   },
+   "bits_only": {
+    "calls": {
+     "unresolved": 192
+    },
+    "incorrect_inclusion": 0
+   },
+   "blocks_only": {
+    "calls": {
+     "unresolved": 191,
+     "detector": 1
+    },
+    "incorrect_inclusion": 1
+   }
+  }
+ }
+}

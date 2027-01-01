@@ -141,3 +141,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Real detector moves · 1 January 2027
 
 [Temperature transfer on rsgl-replicated-graph-injection](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/decay/crossover/README.md). The BYU laboratory wheels crossed specimens but the reported heating summaries admit either attribution. In IRON, H-ASA left all three eligible site–counter transfers unresolved. A site prediction succeeded on one of three further replacements. Real schedules gave limited sensitivity even to planted effects. Keep the C-14 question open until individual count logs span temperatures under crossed assignments.
+
+## Sparse crossover sensitivity · 1 January 2027
+
+[Conditional temperature contrasts](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/decay/crossover/power/README.md) on `rsgl-replicated-graph-injection`. The former sign veto often rejected a small correction to noisy measurements. An opt-in three-edge H-ASA rule increased exact recovery on fresh seeds from 107/288 to 258/288 strong and from 10/288 to 156/288 weak, with 0/864 fresh null selections by either method. Real radon attribution is still unresolved. Test a repeated fourth edge and separate calendar effects before physical interpretation.
