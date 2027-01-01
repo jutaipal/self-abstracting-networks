@@ -75,6 +75,20 @@ class TestGate(unittest.TestCase):
                 self.assertEqual(r["gain"]>0,r["kind"] not in ("null",0))
 
 
+class TestDayControls(unittest.TestCase):
+    def test_noise_is_centered_by_day(self):
+        from lab_sync import calendar,controls,correlation
+        t=np.arange(24*33)*3600
+        ids,groups=calendar(t)
+        seed=92600
+        z=np.random.default_rng(seed).normal(size=(2,len(ids),24))
+        x,y=z-z.mean(axis=-1,keepdims=True)
+        self.assertTrue(np.allclose(x.mean(axis=-1),0))
+        first=controls(t)[0]
+        self.assertEqual(first["null"],correlation(x,y,groups,seed+100))
+        self.assertEqual(first["positive"],correlation(x,y+.25*x,groups,seed+100))
+
+
 class TestAttribution(unittest.TestCase):
     def test_pairing_rank(self):
         i=np.arange(6)

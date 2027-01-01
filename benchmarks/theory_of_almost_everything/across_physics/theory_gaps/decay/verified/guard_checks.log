@@ -1,5 +1,6 @@
 test_pairing_rank (__main__.TestAttribution.test_pairing_rank) ... ok
 test_symmetry_and_zero_excitation (__main__.TestAttribution.test_symmetry_and_zero_excitation) ... ok
+test_noise_is_centered_by_day (__main__.TestDayControls.test_noise_is_centered_by_day) ... ok
 test_audited_once_and_no_double_counting (__main__.TestGate.test_audited_once_and_no_double_counting) ... ok
 test_no_escape_for_biased_or_shrunken_model (__main__.TestGate.test_no_escape_for_biased_or_shrunken_model) ... ok
 test_replay (__main__.TestGate.test_replay) ... ok
@@ -8,6 +9,6 @@ test_strict_policy_remains_available (__main__.TestGate.test_strict_policy_remai
 test_invalid_selected_and_unselected (__main__.TestReader.test_invalid_selected_and_unselected) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.459s
+Ran 9 tests in 0.186s
 
 OK

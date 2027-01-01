@@ -55,7 +55,9 @@ def controls(t):
     results=[]
     for seed in range(92600,92632):
         rng=np.random.default_rng(seed)
-        x,y=center(rng.normal(size=(2,len(idx),24)))
+        # Match the measured day-by-hour matrices. Split the two series
+        # before centering each complete day on its 24 hourly values.
+        x,y=(center(v) for v in rng.normal(size=(2,len(idx),24)))
         null=correlation(x,y,groups,seed+100)
         positive=correlation(x,y+.25*x,groups,seed+100)
         results.append(dict(seed=seed,null=null,positive=positive))
