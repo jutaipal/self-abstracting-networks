@@ -58,3 +58,28 @@ conditional performance when a rule exists and unconditional coverage.
 Compare direct reuse without prior mixing. Include a few-shot curve and
 distinguish selection from learning a new rule. No claims about large language
 models, biological transfer or universal one-shot learning.
+
+## Implementation lock
+
+Smoke seed 70001 used only to exercise train paths, excluded from scoring.
+Use 20 features, four 3-rail slots and 277 parameters. Each method receives
+the same chronological training data. Warm at 256 examples. Each round
+gets 1,024 proposal, 384 noise-estimation and 512 confirmation examples,
+all fresh, before 30 further full-batch AdamW updates. Two rounds,
+20 warm steps, or twice the steps for the longer comparator. Reuse
+a stored pair as an input for a possible three-way term. Hold a slot's
+route in an external training dictionary after acceptance. Weights can
+move freely unless testing the frozen-rail ablation. Proposal budgets
+are two replacements per round. The confirmation batch assesses the
+whole bundle once. Costs are heuristic, not a formal MDL code. The
+nonlinear model has enough capacity to encode the generator already.
+
+For residual-times-feature projections estimate covariance of the mean
+on the evidence split, including the original input directions as
+nuisance coordinates. Use the inverse of an 80% empirical, 20% isotropic
+mixture or 100% isotropic. Subtract the 95th percentile maximum from
+255 centred wild-sign draws. This is a support gate. It does not shrink
+network weights. The unfiltered arm bypasses that gate. Frozen weights,
+memory, times, training loss and projection gradients are recorded.
+No multi-replica training in this pilot. The uncertainty estimate measures
+variation over cases conditional on the current graph.
