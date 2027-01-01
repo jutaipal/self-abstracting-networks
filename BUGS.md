@@ -178,3 +178,29 @@
 - **Root cause** Bonferroni needs valid marginal tests. A rank transform followed by a Gaussian approximation does not supply exact discrete null tails. The Lean result `hierarchical_final_fwer_without_early_rejection` assumes `hcal`. The later audit doc acknowledges the small-sample limitation.
 - **Temporary workaround** Keep the Fisher score exploratory. Use a valid final test at the level of the independent unit. Under the stated conditional null, count ties as extreme and use the exact permutation tail of 1/10. The proposal can remain dormant.
 - **Required regression** Check the ten exchangeable placements symbolically. The confirmatory test must respect its size, including with ties. Use suitable grouped exchangeability or a justified alternative for linked samples. Spending across rounds requires valid tests after selection.
+
+## `BUG-FRAME-01` — Infeasible defaults can win the search
+
+- **Date** 2027-01-01
+- **Branch/commit** `unified-self-abstractor-api@ed531be5804e42afc1ebfa4b327aa79b75e81906`
+- **Severity** High
+- **Status** Open. Analytical execution trace only.
+- **Location** `san/hasa/frame_consolidator.py:301–359,371–382`
+- **Minimal reproducer** Give A a designated default requiring x=true for 9 bits and a rewrite requiring x=false for 1 bit. B requires x=true for 1 bit. All routes pass individually with zero error. Set total budget to 2 and leave the per-route limit open.
+- **Observed symptom and impact** The initialized one-frame solution costs 10. The feasible two-frame assignment costs 2, loses the frame-count comparison and is discarded. The report claims one frame and bills 10. Even with no designated defaults, a budget below the sum of cheapest costs can still yield a success status.
+- **Root cause** The incumbent is initialized before checking joint feasibility. The search also skips cheaper alternatives to an affordable one-frame default.
+- **Temporary workaround** Reject over-budget reports independently and search the alternatives without privileging a default.
+- **Required regression test** Require two frames costing 2 in this example, infeasibility at budget 1 and a cheapest feasible one-frame result when the default is needlessly expensive.
+
+## `BUG-FRAME-02` — Bounded search can report a spurious requirement for three frames
+
+- **Date** 2027-01-01
+- **Branch/commit** `unified-self-abstractor-api@ed531be5804e42afc1ebfa4b327aa79b75e81906`
+- **Severity** High for claims of necessity
+- **Status** Open. Analytical execution trace only.
+- **Location** `san/hasa/frame_consolidator.py:222–238,319–382`
+- **Minimal reproducer** Use ordered IDs A through G. A has *11 for 1 bit or *00 for 2 bits. B has 00* and C has 1*0, each for 1 bit. Each of D through G has two distinct routes imposing no bit constraints, costing 1 and 2 respectively. Stars are unconstrained. Use zero errors, all checked, unrestricted bit budgets, max_search_states=16.
+- **Observed symptom and impact** The first 16 leaves all use *11, which makes a triangle with B and C. The report says three frames required. A=*00 with frames 000 and 100 covers all mechanisms.
+- **Root cause** The search limit is silent. An odd cycle is local to a route choice. Even for fixed routes the greedy color count above two is an upper bound.
+- **Temporary workaround** Read the count as a feasible upper bound only after independent validation. Record a lower bound separately.
+- **Required regression test** The capped run must return unresolved or a verified cheaper witness. Complete search must find two, which are necessary because B and C clash. Also test relabeling and a graph on which greedy overcolors.
