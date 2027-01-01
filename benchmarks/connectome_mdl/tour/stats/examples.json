@@ -1,0 +1,476 @@
+{
+  "worm": {
+    "ADLR": {
+      "annotation": [
+        "S",
+        "R",
+        "CRS"
+      ],
+      "inputs": 2,
+      "contacts": 4,
+      "by_class": {
+        "I": 4
+      }
+    },
+    "ASHR": {
+      "annotation": [
+        "S",
+        "R",
+        "CRS"
+      ],
+      "inputs": 8,
+      "contacts": 13,
+      "by_class": {
+        "S": 7,
+        "I": 3,
+        "M": 3
+      }
+    },
+    "AVDL": {
+      "annotation": [
+        "I",
+        "L",
+        "CLI"
+      ],
+      "inputs": 27,
+      "contacts": 70,
+      "by_class": {
+        "I": 28,
+        "S": 40,
+        "M": 2
+      }
+    },
+    "AIAR": {
+      "annotation": [
+        "I",
+        "R",
+        "DRI"
+      ],
+      "inputs": 11,
+      "contacts": 66,
+      "by_class": {
+        "S": 53,
+        "I": 13
+      }
+    },
+    "AVAL": {
+      "annotation": [
+        "I",
+        "L",
+        "CLI"
+      ],
+      "inputs": 53,
+      "contacts": 237,
+      "by_class": {
+        "S": 75,
+        "I": 155,
+        "M": 7
+      }
+    },
+    "AVAR": {
+      "annotation": [
+        "I",
+        "R",
+        "CRI"
+      ],
+      "inputs": 49,
+      "contacts": 240,
+      "by_class": {
+        "S": 70,
+        "I": 162,
+        "M": 8
+      }
+    },
+    "VA10": {
+      "annotation": [
+        "M",
+        "U",
+        "GUM"
+      ],
+      "inputs": 3,
+      "contacts": 10,
+      "by_class": {
+        "I": 10
+      }
+    },
+    "AS04": {
+      "annotation": [
+        "M",
+        "U",
+        "GUM"
+      ],
+      "inputs": 7,
+      "contacts": 7,
+      "by_class": {
+        "I": 5,
+        "M": 2
+      }
+    },
+    "AS05": {
+      "annotation": [
+        "M",
+        "U",
+        "GUM"
+      ],
+      "inputs": 9,
+      "contacts": 11,
+      "by_class": {
+        "I": 8,
+        "M": 3
+      }
+    }
+  },
+  "gap": {
+    "VA10": {
+      "annotation": [
+        "M",
+        "U",
+        "GUM"
+      ],
+      "inputs": 2,
+      "contacts": 2,
+      "by_class": {
+        "I": 2
+      }
+    },
+    "VB07": {
+      "annotation": [
+        "M",
+        "U",
+        "GUM"
+      ],
+      "inputs": 3,
+      "contacts": 6,
+      "by_class": {
+        "I": 4,
+        "M": 2
+      }
+    },
+    "AVBL": {
+      "annotation": [
+        "I",
+        "L",
+        "CLI"
+      ],
+      "inputs": 24,
+      "contacts": 40,
+      "by_class": {
+        "M": 31,
+        "I": 8,
+        "S": 1
+      }
+    },
+    "AVBR": {
+      "annotation": [
+        "I",
+        "R",
+        "CRI"
+      ],
+      "inputs": 29,
+      "contacts": 45,
+      "by_class": {
+        "M": 36,
+        "I": 9
+      }
+    }
+  },
+  "fly": {
+    "3958234": {
+      "annotation": [
+        "sensory",
+        "R",
+        "olfactory"
+      ],
+      "inputs": 0,
+      "contacts": 0,
+      "by_class": {}
+    },
+    "4651929": {
+      "annotation": [
+        "PN",
+        "R",
+        "94a&94b PN; uPN; olfactory 2nd_order PN"
+      ],
+      "inputs": 15,
+      "contacts": 144,
+      "by_class": {
+        "LN": 52,
+        "sensory": 92
+      }
+    },
+    "29": {
+      "annotation": [
+        "KC",
+        "R",
+        "KC"
+      ],
+      "inputs": 13,
+      "contacts": 81,
+      "by_class": {
+        "LN": 9,
+        "PN": 71,
+        "unassigned": 1
+      }
+    },
+    "3814853": {
+      "annotation": [
+        "LHN",
+        "R",
+        "LHN-8"
+      ],
+      "inputs": 57,
+      "contacts": 197,
+      "by_class": {
+        "unassigned": 36,
+        "PN": 98,
+        "pre-DN-SEZ": 1,
+        "PN-somato": 1,
+        "LN": 25,
+        "DN-SEZ": 2,
+        "LHN": 31,
+        "MB-FBN": 1,
+        "MBIN": 1,
+        "CN": 1
+      }
+    },
+    "16181377": {
+      "annotation": [
+        "LHN",
+        "R",
+        "LHN-16; CN-52"
+      ],
+      "inputs": 65,
+      "contacts": 188,
+      "by_class": {
+        "PN": 83,
+        "MBON": 11,
+        "pre-DN-VNC": 3,
+        "LN": 49,
+        "LHN": 17,
+        "unassigned": 16,
+        "DN-SEZ": 1,
+        "pre-DN-SEZ": 3,
+        "MB-FBN": 3,
+        "PN-somato": 1,
+        "CN": 1
+      }
+    },
+    "7467027": {
+      "annotation": [
+        "pre-DN-VNC",
+        "R",
+        "no official annotation"
+      ],
+      "inputs": 85,
+      "contacts": 326,
+      "by_class": {
+        "PN": 40,
+        "pre-DN-VNC": 33,
+        "PN-somato": 51,
+        "unassigned": 114,
+        "LHN": 72,
+        "MB-FFN": 1,
+        "pre-DN-SEZ": 5,
+        "CN": 10
+      }
+    },
+    "6125806": {
+      "annotation": [
+        "DN-VNC",
+        "R",
+        "no official annotation"
+      ],
+      "inputs": 30,
+      "contacts": 96,
+      "by_class": {
+        "pre-DN-VNC": 55,
+        "PN-somato": 27,
+        "CN": 1,
+        "unassigned": 7,
+        "ascending": 3,
+        "pre-DN-SEZ": 1,
+        "PN": 1,
+        "LHN": 1
+      }
+    },
+    "16627838": {
+      "annotation": [
+        "KC",
+        "L",
+        "KC"
+      ],
+      "inputs": 2,
+      "contacts": 48,
+      "by_class": {
+        "PN": 46,
+        "LN": 2
+      }
+    },
+    "4230749": {
+      "annotation": [
+        "MBON",
+        "R",
+        "MBON-h1; MBON-h2"
+      ],
+      "inputs": 124,
+      "contacts": 470,
+      "by_class": {
+        "KC": 440,
+        "unassigned": 14,
+        "MBON": 6,
+        "MBIN": 5,
+        "LHN": 4,
+        "CN": 1
+      }
+    },
+    "7802210": {
+      "annotation": [
+        "MBON",
+        "L",
+        "MBON-i1"
+      ],
+      "inputs": 127,
+      "contacts": 655,
+      "by_class": {
+        "KC": 521,
+        "MB-FBN": 3,
+        "MBON": 19,
+        "unassigned": 3,
+        "MBIN": 107,
+        "pre-DN-VNC": 1,
+        "CN": 1
+      }
+    },
+    "4411542": {
+      "annotation": [
+        "CN",
+        "R",
+        "CN-22"
+      ],
+      "inputs": 46,
+      "contacts": 174,
+      "by_class": {
+        "KC": 2,
+        "MB-FBN": 35,
+        "CN": 16,
+        "pre-DN-SEZ": 9,
+        "unassigned": 8,
+        "PN": 9,
+        "LHN": 19,
+        "MBON": 58,
+        "MB-FFN": 17,
+        "PN-somato": 1
+      }
+    },
+    "16852421": {
+      "annotation": [
+        "pre-DN-VNC",
+        "R",
+        "no official annotation"
+      ],
+      "inputs": 36,
+      "contacts": 122,
+      "by_class": {
+        "unassigned": 20,
+        "MB-FBN": 4,
+        "pre-DN-SEZ": 3,
+        "PN-somato": 9,
+        "CN": 29,
+        "pre-DN-VNC": 43,
+        "DN-SEZ": 3,
+        "PN": 2,
+        "ascending": 8,
+        "MB-FFN": 1
+      }
+    },
+    "13727202": {
+      "annotation": [
+        "DN-VNC",
+        "R",
+        "no official annotation"
+      ],
+      "inputs": 64,
+      "contacts": 273,
+      "by_class": {
+        "PN-somato": 18,
+        "pre-DN-VNC": 117,
+        "CN": 13,
+        "MB-FBN": 106,
+        "MBIN": 1,
+        "DN-SEZ": 1,
+        "MB-FFN": 5,
+        "LN": 10,
+        "unassigned": 2
+      }
+    },
+    "13557064": {
+      "annotation": [
+        "DN-VNC",
+        "R",
+        "no official annotation"
+      ],
+      "inputs": 72,
+      "contacts": 329,
+      "by_class": {
+        "PN-somato": 13,
+        "DN-VNC": 14,
+        "DN-SEZ": 17,
+        "MB-FBN": 33,
+        "pre-DN-VNC": 210,
+        "CN": 40,
+        "MB-FFN": 2
+      }
+    },
+    "15897280": {
+      "annotation": [
+        "DN-VNC",
+        "L",
+        "no official annotation"
+      ],
+      "inputs": 43,
+      "contacts": 144,
+      "by_class": {
+        "pre-DN-VNC": 117,
+        "LHN": 7,
+        "CN": 2,
+        "PN-somato": 12,
+        "unassigned": 4,
+        "pre-DN-SEZ": 2
+      }
+    },
+    "2669844": {
+      "annotation": [
+        "DN-VNC",
+        "R",
+        "no official annotation"
+      ],
+      "inputs": 51,
+      "contacts": 146,
+      "by_class": {
+        "pre-DN-VNC": 107,
+        "LHN": 10,
+        "CN": 5,
+        "PN-somato": 13,
+        "unassigned": 5,
+        "pre-DN-SEZ": 6
+      }
+    }
+  },
+  "fraction": {
+    "actual": 0.23786942421831977,
+    "sender": {
+      "mean": 0.22263463202783276,
+      "min": 0.19945709423871646,
+      "max": 0.2533997764530551,
+      "ge": 7,
+      "replicates": 99
+    },
+    "receiver": {
+      "mean": 0.21425088448338817,
+      "min": 0.1904112701658714,
+      "max": 0.2423390265084157,
+      "ge": 3,
+      "replicates": 99
+    }
+  }
+}
