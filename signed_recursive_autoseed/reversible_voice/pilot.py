@@ -103,7 +103,9 @@ def fit_task(root,task,rows,out):
                     row[name+'_pair'] = str(label)
         summary['metrics'][name] = metrics
     # Controls are projected training means. No validation/test audio in the bank.
+    # The training archive excludes the held-out set. Refit directly from grids.
     np.savez_compressed(out/(task+'_train.npz'),x=x,dev=v,y=y[tr])
+    np.savez_compressed(out/(task+'_test.npz'),x=grid[te],y=y[te])
     return means(h,x,y[tr]),summary,grid[te],np.array(rows)[te]
 
 
