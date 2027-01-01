@@ -93,6 +93,19 @@ class Orientation(Generic[S]):
         return "reversed" if self.reversed.feasible else "neither"
 
 
+@dataclass(frozen=True)
+class TimeSeparation(Generic[S, Y]):
+    """Worst-case Hamming timing separation across distinct elapsed times."""
+    distance: int | None
+    pair: tuple[tuple[S, int], tuple[S, int]] | None
+    overlap_witness: tuple[Y, ...] | None
+
+    def tolerates(self, error: int) -> bool:
+        """True iff no trace fits two elapsed times under this substitution budget."""
+        _nat(error, "error")
+        return self.distance is None or self.distance > 2*error
+
+
 class BackwardForwardSolver(Generic[S, Y]):
     """Compile a known update into predecessor lists. Reuse them across queries.
 
@@ -136,6 +149,52 @@ class BackwardForwardSolver(Generic[S, Y]):
             return project(bp)
         return cls(programs, step, observe)
 
+    def _starts(self, starts):
+        allowed = self.states if starts is None else tuple(starts)
+        if (not allowed or len(set(allowed)) != len(allowed)
+                or any(s not in self._pred for s in allowed)):
+            raise ValueError("starts must be a nonempty subset without duplicates")
+        return allowed
+
+    def time_separation(self, width: int, *, max_elapsed: int,
+                        starts: Iterable[S] | None = None) -> TimeSeparation[S, Y]:
+        """Audit all pairs on small systems, for unit substitution loss only.
+
+        Quadratic in the number of candidates, linear in record width per pair.
+        A closest pair supplies a record compatible with both at ceil(distance/2).
+        If only one time is allowed, ambiguity of elapsed time is impossible.
+        """
+        if _nat(width, "width") == 0:
+            raise ValueError("width must be positive")
+        _nat(max_elapsed, "max_elapsed")
+        allowed = self._starts(starts)
+        if max_elapsed == 0:
+            return TimeSeparation(None, None, None)
+        best = TimeSeparation(None, None, None)
+        traces = []
+        for s in allowed:
+            x = s
+            values = []
+            for _ in range(width + max_elapsed):
+                values.append(self._observe(x))
+                x = self._next[x]
+            for t in range(max_elapsed + 1):
+                window = values[t:t+width]
+                for a, u, other in traces:
+                    if t == u:
+                        continue
+                    changes = [k for k in range(width) if other[k] != window[k]]
+                    d = len(changes)
+                    if best.distance is None or d < best.distance:
+                        witness = window.copy()
+                        for k in changes[:d//2]:
+                            witness[k] = other[k]
+                        best = TimeSeparation(d, ((a,u), (s,t)), tuple(witness))
+                        if d == 0:
+                            return best
+                traces.append((s,t,window))
+        return best
+
     def solve(self, observations: Iterable[Y], *, max_elapsed: int, starts: Iterable[S] | None = None,
               error: int = 0, loss: Callable[[Y, Y], int] = _different,
               seed_bits: Callable[[S], int] | None = None,
@@ -152,10 +211,7 @@ class BackwardForwardSolver(Generic[S, Y]):
             raise ValueError("an observed trace cannot be empty")
         _nat(error, "error")
         _nat(max_elapsed, "max_elapsed")
-        allowed = self.states if starts is None else tuple(starts)
-        if (not allowed or len(set(allowed)) != len(allowed)
-                or any(s not in self._pred for s in allowed)):
-            raise ValueError("starts must be a nonempty subset without duplicates")
+        allowed = self._starts(starts)
         scost = _lengths(allowed, seed_bits)
         times = range(max_elapsed + 1)
         tcost = _lengths(times, time_bits)

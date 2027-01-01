@@ -23,3 +23,8 @@
 'IntrinsicClock.order_iff' depends on axioms: [propext, Quot.sound]
 'IntrinsicClock.clock_reads_length' depends on axioms: [propext, Quot.sound]
 'IntrinsicClock.ticks_iff' depends on axioms: [propext, Quot.sound]
+'FiniteReplay.shifted_sensor' depends on axioms: [propext]
+'FiniteReplay.trace_length' does not depend on any axioms
+'FiniteReplay.ham_triangle' depends on axioms: [propext]
+'FiniteReplay.common_word' depends on axioms: [propext]
+'FiniteReplay.robust_time_iff' depends on axioms: [propext, Quot.sound]

@@ -309,6 +309,126 @@ theorem ticks_iff (b : Nat) (bounded : Bounded origins edges b) :
     exact reads _ y (next_layer origins edges n x y hx hy)
 
 end IntrinsicClock
+
+namespace FiniteReplay
+
+variable {S Y : Type}
+
+theorem shifted_sensor (f : S → S) (p : S → Y) (s : S) (t n : Nat) :
+    trace f (fun x => p (f x)) (run f s t) n =
+    trace f p (run f s (t+1)) n := by
+  have h : ∀ x, trace f (fun z => p (f z)) x n = trace f p (f x) n := by
+    induction n with
+    | zero => intro x; rfl
+    | succ n ih =>
+      intro x
+      exact congrArg (List.cons (p (f x))) (ih (f x))
+  rw [h, run_last]
+
+theorem trace_length (f : S → S) (p : S → Y) (s : S) (n : Nat) :
+    (trace f p s n).length = n := by
+  induction n generalizing s with
+  | zero => rfl
+  | succ n ih => exact congrArg Nat.succ (ih (f s))
+
+variable [DecidableEq Y]
+
+def diff (a b : Y) : Nat := if a = b then 0 else 1
+
+abbrev ham (a b : List Y) := residual diff a b
+
+theorem ham_triangle (a b c : List Y) (ab : a.length = b.length)
+    (ac : a.length = c.length) : ham a b ≤ ham c a + ham c b := by
+  induction a generalizing b c with
+  | nil => exact Nat.zero_le _
+  | cons u a ih =>
+    cases b with
+    | nil => cases ab
+    | cons v b =>
+      cases c with
+      | nil => cases ac
+      | cons w c =>
+        have step : diff u v ≤ diff w u + diff w v := by
+          by_cases h : w = u
+          · subst w; simp [diff]
+          · have one : diff u v ≤ 1 := by unfold diff; split <;> decide
+            rw [show diff w u = 1 from if_neg h]
+            exact Nat.le_trans one (Nat.le_add_right _ _)
+        simp only [ham, residual]
+        rw [Nat.add_add_add_comm]
+        exact Nat.add_le_add step (ih b c (Nat.succ.inj ab) (Nat.succ.inj ac))
+
+-- Construct a word in the intersection by allocating unequal positions to
+-- either side's budget. No metric-space midpoint hypothesis is needed.
+theorem common_word (a b : List Y) (ab : a.length = b.length) (e g : Nat)
+    (fit : ham a b ≤ e+g) :
+    ∃ c, c.length = a.length ∧ ham c a ≤ e ∧ ham c b ≤ g := by
+  induction a generalizing b e g with
+  | nil =>
+    cases b with
+    | nil => exact ⟨[],rfl,Nat.zero_le _,Nat.zero_le _⟩
+    | cons => cases ab
+  | cons u a ih =>
+    cases b with
+    | nil => cases ab
+    | cons v b =>
+      have len := Nat.succ.inj ab
+      by_cases same : u = v
+      · subst v
+        simp [ham, residual, diff] at fit
+        obtain ⟨c,hc,ha,hb⟩ := ih b len e g fit
+        exact ⟨u::c,congrArg Nat.succ hc,by simpa [ham,residual,diff] using ha,
+               by simpa [ham,residual,diff] using hb⟩
+      · have other : v ≠ u := fun h => same h.symm
+        simp only [ham, residual, diff, if_neg same, Nat.one_add] at fit
+        cases e with
+        | succ e =>
+          rw [Nat.succ_add] at fit
+          obtain ⟨c,hc,ha,hb⟩ := ih b len e g (Nat.le_of_succ_le_succ fit)
+          exact ⟨v::c,congrArg Nat.succ hc,by simpa [ham,residual,diff,other,Nat.one_add] using ha,
+                 by simpa [ham,residual,diff] using hb⟩
+        | zero =>
+          rw [Nat.zero_add] at fit
+          cases g with
+          | zero => cases fit
+          | succ g =>
+            obtain ⟨c,hc,ha,hb⟩ := ih b len 0 g (by rw [Nat.zero_add]; exact Nat.le_of_succ_le_succ fit)
+            exact ⟨u::c,congrArg Nat.succ hc,by simpa [ham,residual,diff] using ha,
+                   by simpa [ham,residual,diff,same,Nat.one_add] using hb⟩
+
+-- Identify elapsed time, not necessarily the seed. Equal-time pairs are exempt.
+theorem robust_time_iff (f : S → S) (p : S → Y)
+    (rows : List (History S)) (e n : Nat) :
+    (∀ ys : List Y, ys.length = n →
+       ∀ a b, a ∈ solve f p diff rows e ys → b ∈ solve f p diff rows e ys → a.2 = b.2) ↔
+    (∀ a ∈ rows, ∀ b ∈ rows, a.2 ≠ b.2 →
+       e+e < ham (trace f p (run f a.1 a.2) n) (trace f p (run f b.1 b.2) n)) := by
+  constructor
+  · intro identify a ha b hb apart
+    apply Nat.lt_of_not_le
+    intro close
+    obtain ⟨ys,len,u,v⟩ := common_word _ _ (by simp only [trace_length]) e e close
+    rw [trace_length] at len
+    apply apart
+    apply identify ys len
+    · apply (solve_iff ..).mpr
+      exact ⟨ha,by unfold replay; rw [len]; exact u⟩
+    · apply (solve_iff ..).mpr
+      exact ⟨hb,by unfold replay; rw [len]; exact v⟩
+  · intro sep ys len a b ha hb
+    obtain ⟨ia,u⟩ := (solve_iff ..).mp ha
+    obtain ⟨ib,v⟩ := (solve_iff ..).mp hb
+    unfold replay at u v
+    rw [len] at u v
+    by_cases h : a.2 = b.2
+    · exact h
+    · apply False.elim
+      apply Nat.not_le_of_lt (sep a ia b ib h)
+      exact Nat.le_trans (ham_triangle _ _ ys (by simp only [trace_length])
+        (by simp only [trace_length,len])) (Nat.add_le_add u v)
+
+end FiniteReplay
+
 #print axioms FiniteReplay.run_add
 #print axioms FiniteReplay.run_last
 #print axioms FiniteReplay.suffix_pruning
@@ -334,3 +454,8 @@ end IntrinsicClock
 #print axioms IntrinsicClock.order_iff
 #print axioms IntrinsicClock.clock_reads_length
 #print axioms IntrinsicClock.ticks_iff
+#print axioms FiniteReplay.shifted_sensor
+#print axioms FiniteReplay.trace_length
+#print axioms FiniteReplay.ham_triangle
+#print axioms FiniteReplay.common_word
+#print axioms FiniteReplay.robust_time_iff

@@ -97,6 +97,7 @@ def pilot():
     # Each independent seed defines a whole system. All phase queries on that
     # system are dependent. Permute the sensor once per system, not per query.
     rows = []
+    certificates = {}
     for seed in SEEDS:
         rng = Random(seed)
         states = list(range(N))
@@ -115,6 +116,14 @@ def pilot():
                 supplied = [0]*N
             obs = supplied.__getitem__
             solver = BackwardForwardSolver(range(N), f, obs)
+            if label == 'clean':
+                cert = solver.time_separation(LENGTH, max_elapsed=N-1, starts=states[:1])
+                bound = (cert.distance+1)//2
+                counter = solver.solve(cert.overlap_witness, starts=states[:1],
+                                       max_elapsed=N-1, error=bound)
+                assert set(cert.pair) <= {(h.start,h.elapsed) for h in counter.feasible}
+                certificates[seed] = dict(**asdict(cert), first_ambiguity=bound,
+                                           tolerates_one=cert.tolerates(1))
             for t in range(N):
                 y = [symbols[states[(t+i)%N]] for i in range(LENGTH)]
                 if label == 'blind':
@@ -150,20 +159,20 @@ def pilot():
             per_seed_identified=[sum(r['identified'] for r in group if r['seed']==s) for s in SEEDS],
             work_totals={k:sum(r[k] for r in group)
                          for k in ('observation_tests','predecessor_edges','replay_steps','replay_observations')})
-    return rows,summaries
+    return rows,summaries,certificates
 
 
 def main():
     dest = Path(sys.argv[1])
     dest.mkdir(parents=True,exist_ok=True)
     sc = composer()
-    rows,summary = pilot()
+    rows,summary,certificates = pilot()
     with (dest/'queries.tsv').open('w') as f:
         writer = csv.DictWriter(f,fieldnames=list(rows[0]),delimiter='\t',lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
     (dest/'programs.json').write_text(json.dumps(sc.pop('raw'),indent=2)+'\n')
-    result = dict(seeds=SEEDS,states=N,length=LENGTH,cycles=summary,
+    result = dict(seeds=SEEDS,certificates=certificates,states=N,length=LENGTH,cycles=summary,
                   graph_classes=graphs(),sc=sc,urhasa=signals())
     (dest/'results.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
     print('OK',len(rows),'cycle queries, both orders,',sum(result['graph_classes'].values()),

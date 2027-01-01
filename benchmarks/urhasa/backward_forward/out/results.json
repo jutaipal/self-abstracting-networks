@@ -1,4 +1,198 @@
 {
+  "certificates": {
+    "270101": {
+      "distance": 2,
+      "first_ambiguity": 1,
+      "overlap_witness": [
+        4,
+        1,
+        0,
+        3,
+        3,
+        0,
+        2
+      ],
+      "pair": [
+        [
+          13,
+          1
+        ],
+        [
+          13,
+          24
+        ]
+      ],
+      "tolerates_one": false
+    },
+    "270102": {
+      "distance": 3,
+      "first_ambiguity": 2,
+      "overlap_witness": [
+        1,
+        4,
+        0,
+        4,
+        0,
+        2,
+        4
+      ],
+      "pair": [
+        [
+          25,
+          10
+        ],
+        [
+          25,
+          17
+        ]
+      ],
+      "tolerates_one": true
+    },
+    "270103": {
+      "distance": 1,
+      "first_ambiguity": 1,
+      "overlap_witness": [
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        0
+      ],
+      "pair": [
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          17
+        ]
+      ],
+      "tolerates_one": false
+    },
+    "270104": {
+      "distance": 3,
+      "first_ambiguity": 2,
+      "overlap_witness": [
+        3,
+        0,
+        4,
+        4,
+        2,
+        4,
+        0
+      ],
+      "pair": [
+        [
+          15,
+          1
+        ],
+        [
+          15,
+          13
+        ]
+      ],
+      "tolerates_one": true
+    },
+    "270105": {
+      "distance": 3,
+      "first_ambiguity": 2,
+      "overlap_witness": [
+        1,
+        4,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "pair": [
+        [
+          20,
+          0
+        ],
+        [
+          20,
+          5
+        ]
+      ],
+      "tolerates_one": true
+    },
+    "270106": {
+      "distance": 3,
+      "first_ambiguity": 2,
+      "overlap_witness": [
+        3,
+        2,
+        1,
+        4,
+        0,
+        0,
+        2
+      ],
+      "pair": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "tolerates_one": true
+    },
+    "270107": {
+      "distance": 2,
+      "first_ambiguity": 1,
+      "overlap_witness": [
+        2,
+        3,
+        2,
+        3,
+        2,
+        2,
+        4
+      ],
+      "pair": [
+        [
+          9,
+          23
+        ],
+        [
+          9,
+          25
+        ]
+      ],
+      "tolerates_one": false
+    },
+    "270108": {
+      "distance": 2,
+      "first_ambiguity": 1,
+      "overlap_witness": [
+        4,
+        0,
+        3,
+        3,
+        4,
+        2,
+        4
+      ],
+      "pair": [
+        [
+          27,
+          1
+        ],
+        [
+          27,
+          18
+        ]
+      ],
+      "tolerates_one": false
+    }
+  },
   "cycles": {
     "blind": {
       "ambiguous": 248,

@@ -107,6 +107,23 @@ class ReplayTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.solve([], max_elapsed=1)
 
+    def test_robust_time_boundary(self):
+        # All observations at this width. Cross-check the universal criterion,
+        # not just pair distances and a few selected corruptions.
+        for z in it.product((0,1), repeat=4):
+            c = BackwardForwardSolver(range(4), lambda i: (i+1)%4, z.__getitem__)
+            for starts in ([0], [0, 2]):
+                d = c.time_separation(3, max_elapsed=3, starts=starts)
+                for error in range(3):
+                    def solve(ys):
+                        return c.solve(ys, max_elapsed=3, starts=starts, error=error)
+                    unique = all(len(solve(ys).times) <= 1 for ys in it.product(range(2), repeat=3))
+                    self.assertEqual(d.tolerates(error), unique)
+                    if not unique:
+                        possible = {(h.start,h.elapsed) for h in solve(d.overlap_witness).feasible}
+                        self.assertTrue(set(d.pair) <= possible)
+        self.assertTrue(c.time_separation(3, max_elapsed=0).tolerates(100))
+
     def test_clocks_exhaustive(self):
         # Independent path sets through depth |V|. A path of that length
         # in a finite graph repeats a vertex and witnesses a reachable cycle.
