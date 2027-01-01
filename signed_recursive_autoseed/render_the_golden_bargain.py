@@ -530,11 +530,25 @@ def _centroid_hz(L: np.ndarray, R: np.ndarray, t0: float, t1: float) -> float:
     return float(np.sum(freqs * mag) / (float(np.sum(mag)) + 1e-12))
 
 
-def render_score_to_wav(score: SymbolicScore, out_wav_path: str | Path, *, seed: int = 2027) -> Dict:
-    """Pure Presentation Renderer: synthesizes ANY `SymbolicScore` to 44.1 kHz stereo PCM."""
+def render_score_to_wav(
+    score: SymbolicScore,
+    out_wav_path: str | Path,
+    *,
+    vocal_backend: str = "formant",
+    seed: int = 2027,
+) -> Dict:
+    """Pure Presentation Renderer: synthesizes ANY `SymbolicScore` to 44.1 kHz stereo PCM.
+    Supports `vocal_backend='formant'` (wordless choir preview) OR `vocal_backend='hasa'`
+    (Autoseed Diphone Math Crystal + PyTorch Orthogonal Neural Residual Singer!)."""
     bs = score.beat_s
     total_s = score.total_s
     n_tot = int(round(total_s * SR))
+
+    hasa_engine = None
+    hasa_orth_vals: List[float] = []
+    if vocal_backend == "hasa":
+        from hasa_singer import HASASingingEngine
+        hasa_engine = HASASingingEngine(seed=seed)
 
     buses = {k: StereoBus(n_tot) for k in ("harp", "bells", "organ", "strings", "pad", "cello", "vocal", "bass", "perc")}
 
@@ -572,14 +586,23 @@ def render_score_to_wav(score: SymbolicScore, out_wav_path: str | Path, *, seed:
             buses["cello"].add_mono(sig, t_s, pan=ev.pan, gain=1.02)
         elif ev.track == "vocal":
             cw = float(ev.meta.get("choir_width", 0.55))
-            vL, vR = synth_vocal_formant_note(
-                ev.midi, d_s, vowel=ev.vowel, midi_bend_to=ev.bend_to,
-                vel=ev.velocity, vibrato_cents=ev.vibrato_cents, choir_width=cw, seed=seed + idx * 17,
-            )
+            if hasa_engine is not None:
+                vL, vR, hm = hasa_engine.synthesize_note(
+                    ev.midi, d_s, lyric=ev.lyric or "", vowel=ev.vowel,
+                    bend_to=ev.bend_to, vel=ev.velocity, vibrato_cents=ev.vibrato_cents,
+                    breath_after=ev.breath_after, choir_width=cw,
+                    residual_strength=1.0, seed=seed + idx * 17,
+                )
+                hasa_orth_vals.append(hm["orth_cosine"])
+            else:
+                vL, vR = synth_vocal_formant_note(
+                    ev.midi, d_s, vowel=ev.vowel, midi_bend_to=ev.bend_to,
+                    vel=ev.velocity, vibrato_cents=ev.vibrato_cents, choir_width=cw, seed=seed + idx * 17,
+                )
             if ev.darkness > 0.60:
-                vL = fft_filter(vL, lp_hz=1350.0, order=2)
-                vR = fft_filter(vR, lp_hz=1350.0, order=2)
-            buses["vocal"].add_stereo(vL, vR, t_s, gain=0.92)
+                vL = fft_filter(vL, lp_hz=1550.0, order=2)
+                vR = fft_filter(vR, lp_hz=1550.0, order=2)
+            buses["vocal"].add_stereo(vL, vR, t_s, gain=1.08 if hasa_engine is not None else 0.92)
         elif ev.track == "bass":
             sig = synth_sub_bass(ev.midi, d_s, vel=ev.velocity, warmth=0.22)
             buses["bass"].add_mono(sig, t_s, pan=0.0, gain=0.82)
@@ -675,7 +698,15 @@ def render_score_to_wav(score: SymbolicScore, out_wav_path: str | Path, *, seed:
         "crest_factor_db": round(pk_db - rms_all, 2),
         "clipping_samples": int(np.sum(np.abs(pcm_i16) >= 32766)),
         "tracks": score.tracks(),
+        "vocal_backend": vocal_backend,
         "vocal_note_count": len(score.vocal_events()),
+        "hasa_singer_audit": (
+            None if hasa_engine is None else {
+                "neural_residual_train": hasa_engine.train_stats,
+                "max_orth_cosine": round(max(hasa_orth_vals) if hasa_orth_vals else 0.0, 10),
+                "notes_rendered": len(hasa_orth_vals),
+            }
+        ),
         "consonance_audit": audit_score_consonance(score),
         "acts": act_stats,
         "seams": seams,
@@ -684,11 +715,18 @@ def render_score_to_wav(score: SymbolicScore, out_wav_path: str | Path, *, seed:
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser(description="Render The Golden Bargain (SymbolicScore -> MIDI + Singer Manifest + WAV)")
+    ap.add_argument("--vocal-backend", default="hasa", choices=["formant", "hasa"])
+    ap.add_argument("--out", default=None)
+    args = ap.parse_args()
     res_dir = THIS_DIR / "results"
     score = compose_the_golden_bargain_score()
     mid_path = score.export_midi(res_dir / "the_golden_bargain.mid")
     manifest_path = score.export_singer_manifest(res_dir / "the_golden_bargain_singer_manifest.json")
-    report = render_score_to_wav(score, res_dir / "the_golden_bargain_v2.wav")
+    default_wav = res_dir / ("the_golden_bargain_hasa_singer.wav" if args.vocal_backend == "hasa" else "the_golden_bargain_v2.wav")
+    out_wav = Path(args.out) if args.out else default_wav
+    report = render_score_to_wav(score, out_wav, vocal_backend=args.vocal_backend)
     report["midi_path"] = str(mid_path)
     report["singer_manifest_path"] = str(manifest_path)
     print(json.dumps(report, indent=2))
