@@ -1,0 +1,11 @@
+# Lossless transfer of connectome wiring
+
+2027-01-01 · urHASA-connectome-mdl · SAN writer base a967c68cb57e6477624ccd043f3e7403d3379f17
+
+Use the source archives pinned by the whole-network census at e95acd52cafa2cd903311bf0fd78f054eed6f703. Keep diagonals, all nodes and original order. Primary outcomes are complete worm chemical and larval fly axon-to-dendrite count matrices. Also examine worm gap contacts and fly all compartments. These are overlapping sensitivity checks. Treat matrices as directed operators with rows supplying inputs and columns receiving outputs. Check the symmetric case separately.
+
+Can graph-only input be transferred to reusable exact expressions by raising the relative price of graph bits? Can it save actual bits at equal prices? Require lossless decoded counts, including zeros and node identifiers, at every price. Claim neither physiological inference nor prediction of unseen synapses. No train or test labels participate in this representation experiment.
+
+Use urHASA to synthesize repeated two-port linear forms over formal generators with addition, up to five operations, and charge the writer. Search both orientations. Bind each form to pairs of neurons and sets of at least two partners with exact positive integer gains. Greedily pack disjoint supports by estimated break-even price and search prefixes. Include the empty packet. Price actual program, bindings, coefficients and residual. Hold IDs and framing fixed across the price sweep. Compare graph only in both orientations, an equal-sum-only ablation, and general-purpose lossless compression. Test rising and falling graph prices including 1, 2, 4 and return to 1. Record unweighted sizes even when graph bits have a premium.
+
+Primary statistic is graph-only bits saved at unit prices. Compare with a fixed-support within-sender count shuffle and a directed edge-swap reference preserving in/out degrees and outgoing count multisets. Refit the search for each null. Use at least 19 replicates per primary matrix and control if cheap, with seeds derived from 270101. Report inclusive plus-one tails, multiplicity across the four comparisons and their resolution. Audit at least one same-seed replay. These controls do not preserve spatial organisation or all node strengths. Measure submission size separately from claims about a fixed, shared decoder.
