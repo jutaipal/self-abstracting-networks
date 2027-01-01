@@ -1,0 +1,37 @@
+Isolated pair, exact finds out of 15 {'portfolio': 0, 'sieve': 2}
+daily ordered by gas, then seed
+full masks 63 63 63 63 63 63 63 63 63 vs portfolio 4/2/3 vs raw 4/2/3 vs full 0/9/0 both 6 recover 9 9 accepted 1 0 gross bits 11234.0 big 535 searched 72 medians 0.6892 186.2159 56.0967
+  optimum code 0/2/7 size 0/0/9 after vs raw 1/8/0
+min_count masks 0 0 0 0 4 0 0 0 8 vs portfolio 1/6/2 vs raw 1/7/1 vs full 3/3/3 both 9 recover 7 9 accepted 0 0 gross bits 10747.0 big 531 searched 576 medians 0.6892 187.2958 61.2561
+  optimum code 0/5/4 size 0/9/0 after vs raw 0/9/0
+oracle masks 1 1 1 10 34 33 48 40 0 vs portfolio 1/6/2 vs raw 2/6/1 vs full 4/2/3 both 6 recover 8 9 accepted 3 0 gross bits 10371.0 big 538 searched 576 medians 0.6892 187.2958 56.9615
+  optimum code 0/9/0 size 1/0/8 after vs raw 2/6/1
+  CPU median 0.9614 sum 9.0373
+portfolio masks 1 1 1 8 1 4 0 0 0 vs portfolio 0/9/0 vs raw 1/8/0 vs full 3/2/4 both 7 recover 7 9 accepted 1 0 gross bits 10570.0 big 536 searched 72 medians 0.6892 190.045 56.6805
+  optimum code 0/6/3 size 1/3/5 after vs raw 1/8/0
+  CPU median 0.1541 sum 1.5998
+portfolio_loaded masks 0 0 0 0 0 4 0 0 0 vs portfolio 0/9/0 vs raw 1/8/0 vs full 3/2/4 both 7 recover 7 9 accepted 1 0 gross bits 10570.0 big 536 searched 72 medians 0.6892 190.045 56.6805
+  optimum code 0/6/3 size 2/6/1 after vs raw 1/8/0
+raw masks 0 0 0 0 0 0 0 0 0 vs portfolio 0/8/1 vs raw 0/9/0 vs full 3/2/4 both 7 recover 7 9 accepted 0 0 gross bits 10594.0 big 539 searched 72 medians 0.6892 190.045 61.2561
+  optimum code 0/6/3 size 2/7/0 after vs raw 0/9/0
+sieve masks 3 3 5 0 59 0 0 0 0 vs portfolio 0/7/2 vs raw 0/8/1 vs full 3/2/4 both 7 recover 7 9 accepted 1 0 gross bits 10516.0 big 541 searched 72 medians 0.6892 190.045 61.2561
+  optimum code 0/7/2 size 1/4/4 after vs raw 0/8/1
+  CPU median 0.1843 sum 1.8274
+sieve_loaded masks 0 0 0 0 0 0 0 0 0 vs portfolio 0/8/1 vs raw 0/9/0 vs full 3/2/4 both 7 recover 7 9 accepted 0 0 gross bits 10594.0 big 539 searched 72 medians 0.6892 190.045 61.2561
+  optimum code 0/6/3 size 2/7/0 after vs raw 0/9/0
+small masks 0 0 0 0 4 0 0 0 2 vs portfolio 1/6/2 vs raw 1/7/1 vs full 3/3/3 both 9 recover 7 9 accepted 0 0 gross bits 10806.0 big 542 searched 72 medians 0.6892 190.045 61.2561
+  optimum code 0/5/4 size 0/9/0 after vs raw 0/9/0
+hourly ordered by gas, then seed
+full masks 63 63 63 63 63 63 63 63 63 vs portfolio 4/4/1 vs raw 3/0/6 vs full 0/9/0 both 9 recover 9 9 accepted 0 0 gross bits 203532.0 big 9429 searched 3168 medians 0.9205 241.4323 55.1405
+portfolio masks 16 63 1 63 63 63 1 1 32 vs portfolio 0/9/0 vs raw 1/0/8 vs full 1/4/4 both 5 recover 5 9 accepted 0 0 gross bits 200315.0 big 9568 searched 3168 medians 0.9205 253.5138 55.1405
+  CPU median 1.4416 sum 13.4915
+raw masks 0 0 0 0 0 0 0 0 0 vs portfolio 8/0/1 vs raw 0/9/0 vs full 6/0/3 both 0 recover 7 9 accepted 2 0 gross bits 194169.0 big 7056 searched 3168 medians 0.6282 244.6196 32.2502
+restart masks 0 0 0 0 0 0 0 0 0 vs portfolio 9/0/0 vs raw 3/2/4 vs full 6/0/3 both 2 recover 6 9 accepted 0 0 gross bits 189341.0 big 8123 searched 3168 medians 0.559 244.6196 49.347
+  CPU median 0.6452 sum 6.3384
+sieve masks 43 51 36 31 37 55 59 59 59 vs portfolio 2/6/1 vs raw 2/0/7 vs full 2/2/5 both 4 recover 4 9 accepted 0 0 gross bits 198455.0 big 9554 searched 3168 medians 0.5563 253.5138 55.1405
+  CPU median 2.5015 sum 24.6948
+small masks 43 51 38 37 37 55 5 13 5 vs portfolio 6/3/0 vs raw 6/0/3 vs full 3/6/0 both 9 recover 9 9 accepted 0 0 gross bits 197517.0 big 9031 searched 3168 medians 0.5563 241.4323 55.1405
+1.5s portfolio eligible fits 68 pairs 9 vs portfolio 0/9/0 accepted 0 max gross 1.9222214599999998
+1.5s sieve eligible fits 34 pairs 9 vs portfolio 2/6/1 accepted 0 max gross 2.0734588050000013
+1.5s small eligible fits 34 pairs 9 vs portfolio 6/2/1 accepted 0 max gross 2.0734588050000013
+1.5s restart eligible fits 72 pairs 9 vs portfolio 8/1/0 accepted 0 max gross 1.042838704999994
