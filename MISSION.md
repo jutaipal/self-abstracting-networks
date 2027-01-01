@@ -57,3 +57,5 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 ## urHASA branch objective
 
 Test whether an outer writer can learn translations between supplied descriptions, compress its own rules and reuse those abstractions under fixed search limits. Preserve the original rules, check every emitted result and record abstentions. Compare against native search with the same attempt allowance. The [compiler pilot](benchmarks/urhasa/README.md) measures coverage, size and work separately. Predictive transfer to the main scoreboard remains open.
+
+[Correspondence theory](benchmarks/urhasa/theory/README.md) extends the branch objective to retaining uniformly identified operations when some primitive translations remain ambiguous. Test correct coverage and wrong emissions independently of symbol recovery.

@@ -8,6 +8,8 @@ If successful, the program would improve predictive modelling, but also enable d
 
 ## urHASA research branch
 
+[Which operations can be translated before the correspondence is known?](benchmarks/urhasa/theory/README.md) The Lean 4 theory identifies the largest language supported by the evidence and gives an exact experiment cost under explicit symmetry assumptions. A half-turn can be identifiable while a single step remains ambiguous.
+
 [urHASA](benchmarks/urhasa/README.md) learns executable translations between two supplied languages. It compresses its own translation rules into reusable operations, then searches again with the revised vocabulary. The [outer loop](san/hasa/urhasa/writer.py) works independently of H-ASA's default orchestrator. The [graph adapter](san/hasa/urhasa/arithmetic.py) accepts the existing H-ASA polynomial writer's output and checks exact round trips.
 
 In a Boolean pilot, learned operations helped when expressions were capped at three operations. Native search covered more cases with a twelve-operation cap. See the [held-out results and failures](benchmarks/urhasa/README.md#what-transferred) and [reproduction commands](benchmarks/urhasa/README.md#reproduce-from-the-branch-root). The two descriptions must share an explicit interpretation. Some pairs admit only partial translation.

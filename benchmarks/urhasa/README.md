@@ -112,6 +112,8 @@ Python 3.12.16, NumPy 2.3.5, CPU. All three runs accept a separate output direct
 
 ## Open questions
 
+The [correspondence theory](theory/README.md) now resolves the noiseless bijective case with known operation tables, including the minimum cost of identifying a translator. The remaining questions concern unknown semantics, noisy observations and practical synthesis.
+
 * **Goal.** Learn correspondences for descriptions with different carriers, partial information or genuinely incompatible assumptions.
 * **Where this stops.** Carrier alignment or a common formal semantics is supplied. The writer only learns executable terms over operations in the supplied languages. Shared operations, signatures and deterministic equality are strong priors.
 * **Clues.** Two descriptions can agree on every provided observation while differing on an unseen input. Multiple compatible alignments can also fit all existing pairs. The current method cannot identify a unique bridge in those settings.
