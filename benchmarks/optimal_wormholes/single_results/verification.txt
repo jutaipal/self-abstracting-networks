@@ -1,0 +1,45 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Checking OptimalWormhole.lean
+Checking Synthesis.lean
+Checking Nested.lean
+Checking NestedDecoder.lean
+Checking NestedSearch.lean
+Checking NestedModel.lean
+Checking NestedOptimal.lean
+Checking NestedPayload.lean
+Checking NestedCounts.lean
+Checking StopBounds.lean
+Checking StopSearch.lean
+Checking StopProof.lean
+Checking SingleGame.lean
+Checking SingleFloor.lean
+Checking SingleBlock.lean
+Checking SingleController.lean
+Checking SingleRegret.lean
+Checking SingleGuarantee.lean
+Checking SingleGrid.lean
+Single-problem results audited 38 dependencies ['Classical.choice', 'Quot.sound', 'propext']
+All compiled runs identical
+Exhaustive adversaries 3168 games and 288288 return paths
+96 examples decisions checked
+5184 grid decisions checked
+B 8 price 0/1 literal/paid/full/oracle/no-scan/exhaustive 105.0 105.0 105.0 105.0 105.0 - scan W/T/L 0 162 0 bits match 1 mean work learning/all 0 4 {'budget': 162}
+B 40 price 0/1 literal/paid/full/oracle/no-scan/exhaustive 105.0 105.0 105.0 105.0 105.0 - scan W/T/L 0 162 0 bits match 1 mean work learning/all 6 20 {'reserve': 162}
+B 200 price 0/1 literal/paid/full/oracle/no-scan/exhaustive 105.0 66.198 66.198 66.198 66.198 - scan W/T/L 0 162 0 bits match 115 mean work learning/all 8.981 161.5 {'complete': 13, 'reserve': 149}
+Matched-cost blinded scan 64.988 changed decisions 0 worse than literal 0 achieved hindsight 162 mean bound 0.0 max regret 0.0
+B 2048 price 0/1 literal/paid/full/oracle/no-scan/exhaustive 105.0 64.988 64.988 64.988 64.988 64.988 scan W/T/L 0 162 0 bits match 162 mean work learning/all 10.543 535.407 {'complete': 162}
+B 8 price 1/16 literal/paid/full/oracle/no-scan/exhaustive 105.5 105.5 105.5 105.5 105.5 - scan W/T/L 0 162 0 bits match 1 mean work learning/all 0 4 {'budget': 162}
+B 40 price 1/16 literal/paid/full/oracle/no-scan/exhaustive 105.5 106.5 106.5 105.5 107.5 - scan W/T/L 162 0 0 bits match 1 mean work learning/all 6 20 {'reserve': 162}
+B 200 price 1/16 literal/paid/full/oracle/no-scan/exhaustive 105.5 76.709 76.709 73.627 76.397 - scan W/T/L 0 0 162 bits match 115 mean work learning/all 8.981 161.5 {'complete': 13, 'reserve': 149}
+Matched-cost blinded scan 81.981 changed decisions 30 worse than literal 7 achieved hindsight 2 mean bound 30.74 max regret 14.0625
+B 2048 price 1/16 literal/paid/full/oracle/no-scan/exhaustive 105.5 79.798 98.857 73.627 81.669 120.707 scan W/T/L 30 0 132 bits match 148 mean work learning/all 9.389 227.093 {'complete': 30, 'stop': 132}
+B 8 price 1/2 literal/paid/full/oracle/no-scan/exhaustive 109.0 109.0 109.0 109.0 109.0 - scan W/T/L 0 162 0 bits match 1 mean work learning/all 0 4 {'budget': 162}
+B 40 price 1/2 literal/paid/full/oracle/no-scan/exhaustive 109.0 116.966 117.0 109.0 125.0 - scan W/T/L 162 0 0 bits match 1 mean work learning/all 5.994 19.932 {'reserve': 161, 'stop': 1}
+B 200 price 1/2 literal/paid/full/oracle/no-scan/exhaustive 109.0 98.698 150.228 95.799 102.269 - scan W/T/L 65 0 97 bits match 1 mean work learning/all 6.975 41.284 {'stop': 162}
+Matched-cost blinded scan 104.769 changed decisions 65 worse than literal 55 achieved hindsight 105 mean bound 39.0 max regret 18.5
+B 2048 price 1/2 literal/paid/full/oracle/no-scan/exhaustive 109.0 98.698 330.0 95.799 102.269 510.741 scan W/T/L 65 0 97 bits match 1 mean work learning/all 6.975 41.284 {'stop': 162}
+B 8 price 4/1 literal/paid/full/oracle/no-scan/exhaustive 137.0 137.0 137.0 137.0 137.0 - scan W/T/L 0 162 0 bits match 1 mean work learning/all 0 4 {'budget': 162}
+B 40 price 4/1 literal/paid/full/oracle/no-scan/exhaustive 137.0 137.0 201.0 137.0 137.0 - scan W/T/L 0 162 0 bits match 1 mean work learning/all 0 4 {'gate': 162}
+B 200 price 4/1 literal/paid/full/oracle/no-scan/exhaustive 137.0 137.0 737.988 137.0 137.0 - scan W/T/L 0 162 0 bits match 1 mean work learning/all 0 4 {'gate': 162}
+Matched-cost blinded scan 137.0 changed decisions 0 worse than literal 0 achieved hindsight 162 mean bound 8.0 max regret 0.0
+B 2048 price 4/1 literal/paid/full/oracle/no-scan/exhaustive 137.0 137.0 1819.062 137.0 137.0 3629.531 scan W/T/L 0 162 0 bits match 1 mean work learning/all 0 4 {'gate': 162}
