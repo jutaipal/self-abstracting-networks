@@ -1,0 +1,1352 @@
+[
+  {
+    "group": "_-a-c3-5.wav",
+    "id": 0,
+    "old": {
+      "cents": -300.678759,
+      "labels": [
+        "e",
+        "e"
+      ],
+      "n": 53871,
+      "passed": true,
+      "sha": "144a99a56cb51e9508a23841920f43409ff6c580f697edc089cebc0037096770"
+    },
+    "original_sha": "5d06e2a98de55a9aff1e9d78b78867239b9ac65944436f286867d96a259398c3",
+    "source": "a",
+    "steps": -3,
+    "target": "e"
+  },
+  {
+    "group": "_-a-c3-5.wav",
+    "id": 1,
+    "old": {
+      "cents": -302.89135,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 53871,
+      "passed": true,
+      "sha": "c1b81e050327d94447ee6672c1d8e9e88e573b79be452af04b821d9f2361d8a5"
+    },
+    "original_sha": "5d06e2a98de55a9aff1e9d78b78867239b9ac65944436f286867d96a259398c3",
+    "source": "a",
+    "steps": -3,
+    "target": "i"
+  },
+  {
+    "group": "_-a-c3-5.wav",
+    "id": 2,
+    "old": {
+      "cents": -301.61264,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 53871,
+      "passed": false,
+      "sha": "90d159a0987ccb799ed4337bacf63904083a3c4e78fab752db8f470f348025c2"
+    },
+    "original_sha": "5d06e2a98de55a9aff1e9d78b78867239b9ac65944436f286867d96a259398c3",
+    "project24": {
+      "cents": -300.127708,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 53871,
+      "passed": true,
+      "sha": "83022565e8482d8e46f2eb7589a33f9e436b39df5e28a02e7d74a5a20111de99"
+    },
+    "project8": {
+      "cents": -301.315619,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 53871,
+      "passed": true,
+      "sha": "63545d7ece03d4c0a13f1f4c9c76b253c6f279328a013e2f38724b075d379535"
+    },
+    "rank_only": {
+      "cents": -300.657106,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 53871,
+      "passed": false,
+      "sha": "893b793fd7be17de5a38ab549ebe011fffcc12c96798bf177266a7074e3d1d19"
+    },
+    "source": "a",
+    "steps": -3,
+    "target": "o"
+  },
+  {
+    "group": "_-a-c3-5.wav",
+    "id": 3,
+    "old": {
+      "cents": -302.465327,
+      "labels": [
+        "u",
+        "u"
+      ],
+      "n": 53871,
+      "passed": true,
+      "sha": "80b17660316a81cc50f61c92abb6e14e6262d5d5fdd8fec194b61e2c131026ea"
+    },
+    "original_sha": "5d06e2a98de55a9aff1e9d78b78867239b9ac65944436f286867d96a259398c3",
+    "source": "a",
+    "steps": -3,
+    "target": "u"
+  },
+  {
+    "group": "_-a-c3-5.wav",
+    "id": 4,
+    "old": {
+      "cents": 397.887484,
+      "labels": [
+        "e",
+        "e"
+      ],
+      "n": 53871,
+      "passed": true,
+      "sha": "5396b121be0b02270d8cdb6b5bd2738a6c5eb39f869969fb3d51f10337060d26"
+    },
+    "original_sha": "5d06e2a98de55a9aff1e9d78b78867239b9ac65944436f286867d96a259398c3",
+    "source": "a",
+    "steps": 4,
+    "target": "e"
+  },
+  {
+    "group": "_-a-c3-5.wav",
+    "id": 5,
+    "old": {
+      "cents": 395.905313,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 53871,
+      "passed": true,
+      "sha": "8ea370bde39b7d5c2a059688f8fd0460219c48787baaf9bb647222154fbf57d5"
+    },
+    "original_sha": "5d06e2a98de55a9aff1e9d78b78867239b9ac65944436f286867d96a259398c3",
+    "source": "a",
+    "steps": 4,
+    "target": "i"
+  },
+  {
+    "group": "_-a-c3-5.wav",
+    "id": 6,
+    "old": {
+      "cents": 398.035229,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 53871,
+      "passed": false,
+      "sha": "5a8944c360b092554d50f08143c7b366a31460f5af083ae47481e30abfa7a104"
+    },
+    "original_sha": "5d06e2a98de55a9aff1e9d78b78867239b9ac65944436f286867d96a259398c3",
+    "project24": {
+      "cents": 397.065595,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 53871,
+      "passed": true,
+      "sha": "21e87831b92d487a4929027b1101e0f3e1b72dae8b06453baf8cab9ebcdd1d31"
+    },
+    "project8": {
+      "cents": 397.56894,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 53871,
+      "passed": true,
+      "sha": "728253388f0f9379fd9aa6c8c4c42065fd64de6c23f9f79690a0e89f7309c72a"
+    },
+    "rank_only": {
+      "cents": 397.224984,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 53871,
+      "passed": false,
+      "sha": "367d051b622c2b42546b8be3e6dd1f014467a0bd18369b83cc349881ad4650ec"
+    },
+    "source": "a",
+    "steps": 4,
+    "target": "o"
+  },
+  {
+    "group": "_-a-c3-5.wav",
+    "id": 7,
+    "old": {
+      "cents": 396.687913,
+      "labels": [
+        "u",
+        "u"
+      ],
+      "n": 53871,
+      "passed": true,
+      "sha": "b211adc653013b4ac6de00166b932441a1e9e5a3c57545e7a76c31d4fae8e689"
+    },
+    "original_sha": "5d06e2a98de55a9aff1e9d78b78867239b9ac65944436f286867d96a259398c3",
+    "source": "a",
+    "steps": 4,
+    "target": "u"
+  },
+  {
+    "group": "_-e-c3.wav",
+    "id": 8,
+    "old": {
+      "cents": -299.474013,
+      "labels": [
+        "a",
+        "e"
+      ],
+      "n": 51750,
+      "passed": false,
+      "sha": "c41be96e64564d694852356ad53d2506f4a6c253146ba7a752a90778bbd7621c"
+    },
+    "original_sha": "58e95e3972106973dcd3c16f84dd0c0348611521c0a978f8ed02c4e3899b0a6f",
+    "project24": {
+      "cents": -299.575244,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "56931a6652bd17adfc469e51bf4705333d075bc85f9a303641bc2bb2cb76e893"
+    },
+    "project8": {
+      "cents": -299.418836,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "e9b38bc2a7fbefe0def16faa73edc32f11d6315abeaa6856fe7ca23cc165069c"
+    },
+    "rank_only": {
+      "cents": -299.699981,
+      "labels": [
+        "a",
+        "e"
+      ],
+      "n": 51750,
+      "passed": false,
+      "sha": "c904037eed75a4ef19ae9967d00a358e4ca212554c1031752b20dfb7e1d2ebaa"
+    },
+    "source": "e",
+    "steps": -3,
+    "target": "a"
+  },
+  {
+    "group": "_-e-c3.wav",
+    "id": 9,
+    "old": {
+      "cents": -300.03434,
+      "labels": [
+        "u",
+        "i"
+      ],
+      "n": 51750,
+      "passed": false,
+      "sha": "ec3d56d0b795d2a88fdfb5c3694721d67152aaf684f5ba8b7541d02a7a115b50"
+    },
+    "original_sha": "58e95e3972106973dcd3c16f84dd0c0348611521c0a978f8ed02c4e3899b0a6f",
+    "project24": {
+      "cents": -299.773225,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "7d86955d0b8ebfb209d972ad1db67df6b4199f87e78f5be4780be4d22b9a4df9"
+    },
+    "project8": {
+      "cents": -299.839575,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "ff1b3a8bfcf6a832b6006ce4d879db336e0c40eb02a3537e5ccfca08d65594dd"
+    },
+    "rank_only": {
+      "cents": -300.092884,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "3db3bd32bcc0ebd4fd1ae9d15a264a722b3f53242d5e95f2cf5378ca37324fbc"
+    },
+    "source": "e",
+    "steps": -3,
+    "target": "i"
+  },
+  {
+    "group": "_-e-c3.wav",
+    "id": 10,
+    "old": {
+      "cents": -299.483985,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 51750,
+      "passed": false,
+      "sha": "eab26260b9ef6a917d143065c500d98d7e4ed8b3660cf5f020cf2fc1ecd5dfda"
+    },
+    "original_sha": "58e95e3972106973dcd3c16f84dd0c0348611521c0a978f8ed02c4e3899b0a6f",
+    "project24": {
+      "cents": -299.703249,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "5719d89e3502d4f0787633c641eaf2f0d7d54b77defd604679973a274eb98f39"
+    },
+    "project8": {
+      "cents": -299.431406,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "28ce984afce576fbe172c03fbfa7cff2794b16615a4193d79aaef117862032d8"
+    },
+    "rank_only": {
+      "cents": -299.722703,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 51750,
+      "passed": false,
+      "sha": "c5622cc93aaf85f5fa6a8a9ae0e6be73e825b12a1ce9c19242a6d193547f899d"
+    },
+    "source": "e",
+    "steps": -3,
+    "target": "o"
+  },
+  {
+    "group": "_-e-c3.wav",
+    "id": 11,
+    "old": {
+      "cents": -299.84366,
+      "labels": [
+        "u",
+        "u"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "0814d619e1b82b0126f4e21c8ff97f03ac491bed0a2c8460c16970619bc71d54"
+    },
+    "original_sha": "58e95e3972106973dcd3c16f84dd0c0348611521c0a978f8ed02c4e3899b0a6f",
+    "source": "e",
+    "steps": -3,
+    "target": "u"
+  },
+  {
+    "group": "_-e-c3.wav",
+    "id": 12,
+    "old": {
+      "cents": 400.446658,
+      "labels": [
+        "a",
+        "e"
+      ],
+      "n": 51750,
+      "passed": false,
+      "sha": "ae0a6a2d9c111a7a1e4bc4288f87d5dcfc0ce51c4a61a9b9f269247d512ca0be"
+    },
+    "original_sha": "58e95e3972106973dcd3c16f84dd0c0348611521c0a978f8ed02c4e3899b0a6f",
+    "project24": {
+      "cents": 400.12295,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "7a6dd53fd8edac8f74619924a27a6f985aba610efd5ffec94ee68c69148f0348"
+    },
+    "project8": {
+      "cents": 400.434469,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "06b890de1fe919edf6c7590095ae722daf974e44386b02af4b5ab959744cf31f"
+    },
+    "rank_only": {
+      "cents": 400.005123,
+      "labels": [
+        "a",
+        "e"
+      ],
+      "n": 51750,
+      "passed": false,
+      "sha": "be3e920977ec0fdfd1b722078fe7d147dd86af2437ba573d44c737e847cfbd12"
+    },
+    "source": "e",
+    "steps": 4,
+    "target": "a"
+  },
+  {
+    "group": "_-e-c3.wav",
+    "id": 13,
+    "old": {
+      "cents": 399.204117,
+      "labels": [
+        "u",
+        "i"
+      ],
+      "n": 51750,
+      "passed": false,
+      "sha": "9245b2f8576961fd13041009b35c529e2bf17834536c68a4afaf7c2335c668b1"
+    },
+    "original_sha": "58e95e3972106973dcd3c16f84dd0c0348611521c0a978f8ed02c4e3899b0a6f",
+    "project24": {
+      "cents": 399.614295,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "8e30b334511a2ec0b5f7a539cd88bc59e9861d7daabc4c729ea831bce2ddca70"
+    },
+    "project8": {
+      "cents": 399.427113,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "5c3ec7a9b73bbb9e6f303c46e0ec471bfda1a1fdc8a0bc610001a615678e4679"
+    },
+    "rank_only": {
+      "cents": 399.262255,
+      "labels": [
+        "u",
+        "i"
+      ],
+      "n": 51750,
+      "passed": false,
+      "sha": "bbcce468fa1e72678188845f0cfbac17f7bf03eb0fcbcf0ae8fced329c02004e"
+    },
+    "source": "e",
+    "steps": 4,
+    "target": "i"
+  },
+  {
+    "group": "_-e-c3.wav",
+    "id": 14,
+    "old": {
+      "cents": 399.815367,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 51750,
+      "passed": false,
+      "sha": "b850a1478414e471a99573ed13ee6798e4718f58b4c7e72bf53bca24e17fe895"
+    },
+    "original_sha": "58e95e3972106973dcd3c16f84dd0c0348611521c0a978f8ed02c4e3899b0a6f",
+    "project24": {
+      "cents": 399.80555,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "ea7c35dbf8e966f2755a55af3f1659a181a987de1f857cd3d19c8ad2e714d681"
+    },
+    "project8": {
+      "cents": 399.807287,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "e3d56b585a86e9397fcf4fe5649b4172774eaa790157a86917f1a2cc22636acc"
+    },
+    "rank_only": {
+      "cents": 399.750913,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 51750,
+      "passed": false,
+      "sha": "2437392b72da8d0e43183089e7a0f1f66a05eda9b32aa52241c29502aa4a0207"
+    },
+    "source": "e",
+    "steps": 4,
+    "target": "o"
+  },
+  {
+    "group": "_-e-c3.wav",
+    "id": 15,
+    "old": {
+      "cents": 399.484822,
+      "labels": [
+        "u",
+        "u"
+      ],
+      "n": 51750,
+      "passed": true,
+      "sha": "5f0edcab7c8003edfe8a1d6ef1d12b0e6a9babaa3309055de98997722d1a49eb"
+    },
+    "original_sha": "58e95e3972106973dcd3c16f84dd0c0348611521c0a978f8ed02c4e3899b0a6f",
+    "source": "e",
+    "steps": 4,
+    "target": "u"
+  },
+  {
+    "group": "_-i-c3.wav",
+    "id": 16,
+    "old": {
+      "cents": -295.435146,
+      "labels": [
+        "a",
+        "e"
+      ],
+      "n": 46914,
+      "passed": false,
+      "sha": "d337edf54709e096977657cbce3643e7ad7568dd7f476b8c927358c2da4d5851"
+    },
+    "original_sha": "77d26d65d104c4b9cd7ba322efc79116ec328ecded25154444a565004a17b523",
+    "project24": {
+      "cents": -297.895922,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 46914,
+      "passed": true,
+      "sha": "8348ff09afcbfa0c2ea5f67f649f510d93009eb848ecccc35d0109c75be540b0"
+    },
+    "project8": {
+      "cents": -295.726579,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 46914,
+      "passed": true,
+      "sha": "5268af264f1fbd2624c554b7f6d57c7c7f3abe6381c15cb33df17a3c4f68f431"
+    },
+    "rank_only": {
+      "cents": -298.223616,
+      "labels": [
+        "a",
+        "e"
+      ],
+      "n": 46914,
+      "passed": false,
+      "sha": "2736dbfe39d201a8a41a4d590c315569b5a3d7ec24dfd8d0fed741d06d85f0f7"
+    },
+    "source": "i",
+    "steps": -3,
+    "target": "a"
+  },
+  {
+    "group": "_-i-c3.wav",
+    "id": 17,
+    "old": {
+      "cents": -296.406562,
+      "labels": [
+        "e",
+        "e"
+      ],
+      "n": 46914,
+      "passed": true,
+      "sha": "1a7ce01cd78501535f0bd189c4c62f1dfaae031dbf3331a3d4751b55c8e00c9a"
+    },
+    "original_sha": "77d26d65d104c4b9cd7ba322efc79116ec328ecded25154444a565004a17b523",
+    "source": "i",
+    "steps": -3,
+    "target": "e"
+  },
+  {
+    "group": "_-i-c3.wav",
+    "id": 18,
+    "old": {
+      "cents": -295.105905,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 46914,
+      "passed": false,
+      "sha": "f812ffbdd651fb0ecea31a31108ab842f7ee4b515a88c15a6ed7452a96a7f444"
+    },
+    "original_sha": "77d26d65d104c4b9cd7ba322efc79116ec328ecded25154444a565004a17b523",
+    "project24": {
+      "cents": -296.572336,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 46914,
+      "passed": true,
+      "sha": "f89d1a4ba4ca7f59bf1deceb9327e542f757c3c846465939b0c58cc72abeabea"
+    },
+    "project8": {
+      "cents": -294.539802,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 46914,
+      "passed": true,
+      "sha": "0de813b6243917b7b1682e601b206550e56ca5305c3659b9e10091632a2e16ae"
+    },
+    "rank_only": {
+      "cents": -297.327042,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 46914,
+      "passed": false,
+      "sha": "748ba5729c068482eee38d1c1a1feb5856d4cf7b4daeb1b7c4e735df7bdaeaa4"
+    },
+    "source": "i",
+    "steps": -3,
+    "target": "o"
+  },
+  {
+    "group": "_-i-c3.wav",
+    "id": 19,
+    "old": {
+      "cents": -298.574865,
+      "labels": [
+        "u",
+        "u"
+      ],
+      "n": 46914,
+      "passed": true,
+      "sha": "08c976f84b447f893468f36ce46df445dba974f6e518b6b795eeae47f7c072f4"
+    },
+    "original_sha": "77d26d65d104c4b9cd7ba322efc79116ec328ecded25154444a565004a17b523",
+    "source": "i",
+    "steps": -3,
+    "target": "u"
+  },
+  {
+    "group": "_-i-c3.wav",
+    "id": 20,
+    "old": {
+      "cents": 404.161544,
+      "labels": [
+        "a",
+        "e"
+      ],
+      "n": 46914,
+      "passed": false,
+      "sha": "e98e9210d4962c67ab3ea7b50d22ff0459297ce3d7b44a1bad90bb9633d0c5fc"
+    },
+    "original_sha": "77d26d65d104c4b9cd7ba322efc79116ec328ecded25154444a565004a17b523",
+    "project24": {
+      "cents": 401.376287,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 46914,
+      "passed": true,
+      "sha": "42c48ae20b0d143c35721e6991b229c1a2c0719bc278a268e6f346fa7b7316c2"
+    },
+    "project8": {
+      "cents": 405.393087,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 46914,
+      "passed": true,
+      "sha": "3f0f074ca2597e0db771d904e522c43afdd629609cf0857e9ec7296ada0239fc"
+    },
+    "rank_only": {
+      "cents": 400.688503,
+      "labels": [
+        "a",
+        "o"
+      ],
+      "n": 46914,
+      "passed": false,
+      "sha": "71bfb00e41bc689f260d8d9111c21b3b71bcf805fd272beb2f82bf3756acfe4a"
+    },
+    "source": "i",
+    "steps": 4,
+    "target": "a"
+  },
+  {
+    "group": "_-i-c3.wav",
+    "id": 21,
+    "old": {
+      "cents": 401.007685,
+      "labels": [
+        "e",
+        "e"
+      ],
+      "n": 46914,
+      "passed": true,
+      "sha": "9aa5e07400c942f62fc5258dfa2f80220be59b33a4bbc2bb62514af6538c35c9"
+    },
+    "original_sha": "77d26d65d104c4b9cd7ba322efc79116ec328ecded25154444a565004a17b523",
+    "source": "i",
+    "steps": 4,
+    "target": "e"
+  },
+  {
+    "group": "_-i-c3.wav",
+    "id": 22,
+    "old": {
+      "cents": 402.141416,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 46914,
+      "passed": false,
+      "sha": "7c17deef2a1349d147f6d821b5f57f9a185d90144a53d409165344d97ec7d17e"
+    },
+    "original_sha": "77d26d65d104c4b9cd7ba322efc79116ec328ecded25154444a565004a17b523",
+    "project24": {
+      "cents": 398.995957,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 46914,
+      "passed": true,
+      "sha": "f4c9ee60b0ed8020137471aea27f6b0aedf43d6ee3ea79b89e949924edf91c99"
+    },
+    "project8": {
+      "cents": 402.251295,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 46914,
+      "passed": true,
+      "sha": "2adcb34dd77756e3ec91e4850b54e0a3493cf65a4e226d1e3f857ea183ed8566"
+    },
+    "rank_only": {
+      "cents": 398.822165,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 46914,
+      "passed": false,
+      "sha": "87865651c20ea9acf87598662542d156edb4055b9ad07b7a1412f95be6a7a08a"
+    },
+    "source": "i",
+    "steps": 4,
+    "target": "o"
+  },
+  {
+    "group": "_-i-c3.wav",
+    "id": 23,
+    "old": {
+      "cents": 398.96448,
+      "labels": [
+        "u",
+        "u"
+      ],
+      "n": 46914,
+      "passed": true,
+      "sha": "76c2d342ba343139007b43eca9b58523976ca2129344e24c4b398824d33f6697"
+    },
+    "original_sha": "77d26d65d104c4b9cd7ba322efc79116ec328ecded25154444a565004a17b523",
+    "source": "i",
+    "steps": 4,
+    "target": "u"
+  },
+  {
+    "group": "_-o-c3-5.wav",
+    "id": 24,
+    "old": {
+      "cents": -299.186679,
+      "labels": [
+        "a",
+        "o"
+      ],
+      "n": 61491,
+      "passed": false,
+      "sha": "7ee602eb6860782cc50483a5019917e8129a9d3736356113e7f2fbbb9048eebb"
+    },
+    "original_sha": "6818233e83578b8a8526c3d849a8bf7ce366c0c6463e830d167dde1d940c4551",
+    "project24": {
+      "cents": -299.286609,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 61491,
+      "passed": true,
+      "sha": "db014e06324b5ff865e65cce1dad432d4abf7b104b4a8b69d94b98a653da18d1"
+    },
+    "project8": {
+      "cents": -299.19494,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 61491,
+      "passed": true,
+      "sha": "caf3f2ecdd2acc1231e4304d13f659c2ec6a727eafad9bb9742ee59cd9120054"
+    },
+    "rank_only": {
+      "cents": -299.429314,
+      "labels": [
+        "a",
+        "o"
+      ],
+      "n": 61491,
+      "passed": false,
+      "sha": "ce05a6bf4792aa31ed68cebfc93f755df0c310c451874698171e8e1cc9fe45a7"
+    },
+    "source": "o",
+    "steps": -3,
+    "target": "a"
+  },
+  {
+    "group": "_-o-c3-5.wav",
+    "id": 25,
+    "old": {
+      "cents": -299.413818,
+      "labels": [
+        "e",
+        "e"
+      ],
+      "n": 61491,
+      "passed": true,
+      "sha": "3ea21e128b1c735ddcf1a32c13f879e8f4eec475be47ef4d645fbd8cf99a91f0"
+    },
+    "original_sha": "6818233e83578b8a8526c3d849a8bf7ce366c0c6463e830d167dde1d940c4551",
+    "source": "o",
+    "steps": -3,
+    "target": "e"
+  },
+  {
+    "group": "_-o-c3-5.wav",
+    "id": 26,
+    "old": {
+      "cents": -300.729807,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 61491,
+      "passed": true,
+      "sha": "64845fcc4cb57ec74865437afb99332573e4b486ab613defeb5635877d3b4fa5"
+    },
+    "original_sha": "6818233e83578b8a8526c3d849a8bf7ce366c0c6463e830d167dde1d940c4551",
+    "source": "o",
+    "steps": -3,
+    "target": "i"
+  },
+  {
+    "group": "_-o-c3-5.wav",
+    "id": 27,
+    "old": {
+      "cents": -300.219207,
+      "labels": [
+        "u",
+        "u"
+      ],
+      "n": 61491,
+      "passed": true,
+      "sha": "5f872fe7837fb806be15c2bf77b73e27f9ce907f8b5769213ce27c828568526b"
+    },
+    "original_sha": "6818233e83578b8a8526c3d849a8bf7ce366c0c6463e830d167dde1d940c4551",
+    "source": "o",
+    "steps": -3,
+    "target": "u"
+  },
+  {
+    "group": "_-o-c3-5.wav",
+    "id": 28,
+    "old": {
+      "cents": 400.329881,
+      "labels": [
+        "a",
+        "o"
+      ],
+      "n": 61491,
+      "passed": false,
+      "sha": "c18cc2b8d1c6af1eabf4b77c3c4f7cec11f4f4f00bce1e4fc8b809757937fbea"
+    },
+    "original_sha": "6818233e83578b8a8526c3d849a8bf7ce366c0c6463e830d167dde1d940c4551",
+    "project24": {
+      "cents": 400.514932,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 61491,
+      "passed": true,
+      "sha": "a02411f2b8737b59660a0a5ccf2c7dd47ba98ff324f79d79914ea74a881478d2"
+    },
+    "project8": {
+      "cents": 400.272936,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 61491,
+      "passed": true,
+      "sha": "22c9c48da015de7f4b1b48813ed65a963fb883dde09fdfbb166d376e98cfb1f4"
+    },
+    "rank_only": {
+      "cents": 400.281159,
+      "labels": [
+        "a",
+        "o"
+      ],
+      "n": 61491,
+      "passed": false,
+      "sha": "091b07f2ab4be737dd1937ffb3447747026cac51d7847e4790863daf0cf33d45"
+    },
+    "source": "o",
+    "steps": 4,
+    "target": "a"
+  },
+  {
+    "group": "_-o-c3-5.wav",
+    "id": 29,
+    "old": {
+      "cents": 399.54124,
+      "labels": [
+        "e",
+        "e"
+      ],
+      "n": 61491,
+      "passed": true,
+      "sha": "1d07d02b99ea65f0d8057926f1c4b93e2aabc288421929e44402cf177190ef43"
+    },
+    "original_sha": "6818233e83578b8a8526c3d849a8bf7ce366c0c6463e830d167dde1d940c4551",
+    "source": "o",
+    "steps": 4,
+    "target": "e"
+  },
+  {
+    "group": "_-o-c3-5.wav",
+    "id": 30,
+    "old": {
+      "cents": 398.585585,
+      "labels": [
+        "u",
+        "i"
+      ],
+      "n": 61491,
+      "passed": false,
+      "sha": "2bb563969f2ad2d50711cb6c8825183f72f37caae411ce01423015fa35275ad9"
+    },
+    "original_sha": "6818233e83578b8a8526c3d849a8bf7ce366c0c6463e830d167dde1d940c4551",
+    "project24": {
+      "cents": 399.203298,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 61491,
+      "passed": true,
+      "sha": "3a41539e909fa3d8404a12a6d59a1cc67cf4ba698d6a81d490e6677f08e1ead3"
+    },
+    "project8": {
+      "cents": 398.828598,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 61491,
+      "passed": true,
+      "sha": "62c913e45395a79754557adf3d358273d061b3c0ad3d46905f61b7ad86f67b4f"
+    },
+    "rank_only": {
+      "cents": 398.781414,
+      "labels": [
+        "u",
+        "i"
+      ],
+      "n": 61491,
+      "passed": false,
+      "sha": "72fa449d01baed3178ae9f5a6ef3aa779f786bdb024a255867321dc1d889ecc7"
+    },
+    "source": "o",
+    "steps": 4,
+    "target": "i"
+  },
+  {
+    "group": "_-o-c3-5.wav",
+    "id": 31,
+    "old": {
+      "cents": 399.110285,
+      "labels": [
+        "u",
+        "u"
+      ],
+      "n": 61491,
+      "passed": true,
+      "sha": "8c4826a995ae7b153ff27c95e7e98f86cf62969516e01ed8d2d3e9408148fbec"
+    },
+    "original_sha": "6818233e83578b8a8526c3d849a8bf7ce366c0c6463e830d167dde1d940c4551",
+    "source": "o",
+    "steps": 4,
+    "target": "u"
+  },
+  {
+    "group": "_-ou-c3.wav",
+    "id": 32,
+    "old": {
+      "cents": -301.66748,
+      "labels": [
+        "a",
+        "e"
+      ],
+      "n": 51949,
+      "passed": false,
+      "sha": "60b81c8671875e57ed8b4a63644c8fc6dd0c10a2d23ada84b9e3d032b2cc6d3b"
+    },
+    "original_sha": "cf585651706adf0dea826ae36f5340a82704015dd6a95c7c59170aa39d8b35c5",
+    "project24": {
+      "cents": -303.716922,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "c7fa56b573febf562b277bfcbc4da507a41ebb39e36ee29c459b23d4f533c704"
+    },
+    "project8": {
+      "cents": -302.139594,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "2010c72e7893366ee3b33a7f767e1cd71729ecac153f39fc829c8e612c2e0c09"
+    },
+    "rank_only": {
+      "cents": -303.229466,
+      "labels": [
+        "a",
+        "e"
+      ],
+      "n": 51949,
+      "passed": false,
+      "sha": "59314dc0973107f08c9bf828dea6ef30f995a134b00212b677229906f32d4334"
+    },
+    "source": "u",
+    "steps": -3,
+    "target": "a"
+  },
+  {
+    "group": "_-ou-c3.wav",
+    "id": 33,
+    "old": {
+      "cents": -298.382691,
+      "labels": [
+        "e",
+        "e"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "dba6ef57a00f319829630c78c3f43f8c6ff25b53ebcc9976374511fe846c3c2f"
+    },
+    "original_sha": "cf585651706adf0dea826ae36f5340a82704015dd6a95c7c59170aa39d8b35c5",
+    "source": "u",
+    "steps": -3,
+    "target": "e"
+  },
+  {
+    "group": "_-ou-c3.wav",
+    "id": 34,
+    "old": {
+      "cents": -299.615335,
+      "labels": [
+        "u",
+        "i"
+      ],
+      "n": 51949,
+      "passed": false,
+      "sha": "85c433880fd76d6f356f3b779695ef749232d41bf1ce9e37e5ed9226eb88dae9"
+    },
+    "original_sha": "cf585651706adf0dea826ae36f5340a82704015dd6a95c7c59170aa39d8b35c5",
+    "project24": {
+      "cents": -299.549954,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "5aa6596c0fd908c50f203e2b4ca040761b8c97b820a291499494dbbacf9a0754"
+    },
+    "project8": {
+      "cents": -299.45109,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "9434d058164f0d37a3b5c369ed3d5a99176f0cc6fcb29d4f606fe4953050f5b8"
+    },
+    "rank_only": {
+      "cents": -299.70215,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "35351582fbd22ab7043f705a182a76d8d6fa5a4138b230c5175d6697c6ea7b6b"
+    },
+    "source": "u",
+    "steps": -3,
+    "target": "i"
+  },
+  {
+    "group": "_-ou-c3.wav",
+    "id": 35,
+    "old": {
+      "cents": -299.428525,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 51949,
+      "passed": false,
+      "sha": "e885de6a149a5007f77dc1819721258a8f5c681459b9f1410d56cae5f7358eb5"
+    },
+    "original_sha": "cf585651706adf0dea826ae36f5340a82704015dd6a95c7c59170aa39d8b35c5",
+    "project24": {
+      "cents": -299.691968,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "ee774562706280bbed32e0d5ccdd85767294d40a518a55b84a3421311e9f9f7b"
+    },
+    "project8": {
+      "cents": -299.291752,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "d426c1e443a89d871e65cf7c9aff9a280b6893eed81c43cb922be7546a03b1aa"
+    },
+    "rank_only": {
+      "cents": -299.718936,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 51949,
+      "passed": false,
+      "sha": "20dc48985ac65ee18efca61aba7c4953da33f30e6dc7c1b59e8699564c1fed65"
+    },
+    "source": "u",
+    "steps": -3,
+    "target": "o"
+  },
+  {
+    "group": "_-ou-c3.wav",
+    "id": 36,
+    "old": {
+      "cents": 398.308108,
+      "labels": [
+        "a",
+        "o"
+      ],
+      "n": 51949,
+      "passed": false,
+      "sha": "ec719600a664319e3cabe1532f89838df025f48d75ccbcace853f8020012c716"
+    },
+    "original_sha": "cf585651706adf0dea826ae36f5340a82704015dd6a95c7c59170aa39d8b35c5",
+    "project24": {
+      "cents": 397.330688,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "8c0179534a3c0ed17860664a85560468adbcf6e36a8cc44a010428f9899f1e13"
+    },
+    "project8": {
+      "cents": 397.874778,
+      "labels": [
+        "a",
+        "a"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "3a173d45cd004bbc6d18ad7f072ae2b25a5aa588d40223fae5ee9a71f67dfa6e"
+    },
+    "rank_only": {
+      "cents": 397.657782,
+      "labels": [
+        "a",
+        "e"
+      ],
+      "n": 51949,
+      "passed": false,
+      "sha": "051dcb806b08c5df8564646f8f6474b5cd8f7250e577228390bc22a1e527097e"
+    },
+    "source": "u",
+    "steps": 4,
+    "target": "a"
+  },
+  {
+    "group": "_-ou-c3.wav",
+    "id": 37,
+    "old": {
+      "cents": 397.781396,
+      "labels": [
+        "e",
+        "e"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "5654c538ed68750913bab23b145d7f85a656f27e5107b818320db1684b1ab762"
+    },
+    "original_sha": "cf585651706adf0dea826ae36f5340a82704015dd6a95c7c59170aa39d8b35c5",
+    "source": "u",
+    "steps": 4,
+    "target": "e"
+  },
+  {
+    "group": "_-ou-c3.wav",
+    "id": 38,
+    "old": {
+      "cents": 397.729502,
+      "labels": [
+        "u",
+        "i"
+      ],
+      "n": 51949,
+      "passed": false,
+      "sha": "ee2317f1ffba0c196f903a6ece5bb06399c7a4935b55a29a0973fb3a35bf4e00"
+    },
+    "original_sha": "cf585651706adf0dea826ae36f5340a82704015dd6a95c7c59170aa39d8b35c5",
+    "project24": {
+      "cents": 397.829885,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "8db3f65cad666019a4cc854886f7c2759cb90d6aa8480bea367b620643643d09"
+    },
+    "project8": {
+      "cents": 397.533311,
+      "labels": [
+        "i",
+        "i"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "e289f4ea440a2e5223d4f7dc85a50d2e33bb5ae1ea107f6c10d4cce5ac910a80"
+    },
+    "rank_only": {
+      "cents": 397.77864,
+      "labels": [
+        "u",
+        "i"
+      ],
+      "n": 51949,
+      "passed": false,
+      "sha": "2d7144031b270c40d9d75e0224562e3497f6d03c318785e6f5164630839a999c"
+    },
+    "source": "u",
+    "steps": 4,
+    "target": "i"
+  },
+  {
+    "group": "_-ou-c3.wav",
+    "id": 39,
+    "old": {
+      "cents": 397.389386,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 51949,
+      "passed": false,
+      "sha": "21e66a538d76a7b086f351fa1795a9dde349b0913af675b93a6efd40bf234e4e"
+    },
+    "original_sha": "cf585651706adf0dea826ae36f5340a82704015dd6a95c7c59170aa39d8b35c5",
+    "project24": {
+      "cents": 397.356545,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "2fb8d929ae27dbff7f8d8cfeb0cb32c11f4935389f453435d1af9a2ad2c63868"
+    },
+    "project8": {
+      "cents": 397.44843,
+      "labels": [
+        "o",
+        "o"
+      ],
+      "n": 51949,
+      "passed": true,
+      "sha": "fd45a9646aa82f5dfc75170ca5a3eccbc808450a1049c7c744411f8b794f5053"
+    },
+    "rank_only": {
+      "cents": 397.300233,
+      "labels": [
+        "o",
+        "u"
+      ],
+      "n": 51949,
+      "passed": false,
+      "sha": "fae029f1240d93ebe341e63909b2231345513de8c742d57aa96d7bfce6b60139"
+    },
+    "source": "u",
+    "steps": 4,
+    "target": "o"
+  }
+]

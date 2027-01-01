@@ -273,6 +273,12 @@ class UrHASA:
     backward: Writer
 
     @staticmethod
+    def primitives(left, right, **options):
+        """Discover recurrent paired-view primitives without class labels."""
+        from .primitives import SharedPrimitives
+        return SharedPrimitives.fit(left, right, **options)
+
+    @staticmethod
     def interventions(left, right, **options):
         """Infer action correspondences from measured effects on paired cases."""
         from .interventions import InterventionMap
