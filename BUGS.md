@@ -134,3 +134,18 @@
 - **Location:** `san/session/engine.py` (`_screen_active_compositions` denominator eligibility & floor)
 - **Observed Symptom:** On `chess_a_krk_depth` seed `137`, `pair_prod_0_1` happened to stay positive on the training White-King files `a..d`, so `compose_ratio_pos(neg_part_prod_5_1, pair_prod_0_1)` passed train/val screening (`ID RMSE = 1.3832`) and then hit a pole (`OOD RMSE = 175.26`) when unseen OOD White-King files crossed `0`.
 - **Root Cause & Fix:** Added `_is_safe_pos_denom` restricting `ratio_pos`/`inv_pos`/`inv_sum_sq` denominators to structurally non-negative or positive continuous features strictly bounded away from zero (`min > 0.1 * std`), with a pole-safe `0.5 * min_train` floor.
+
+---
+
+## `BUG-007-SYM` — The finite witness describes a stronger conclusion than its formal statement
+
+- **Date** 2027-01-01
+- **Branch and commit** `subfield-symmetry-separation` from `cdaf5aa2`
+- **Severity** Research interpretation. No runtime impact.
+- **Status** Documented. The original source remains unchanged.
+- **Location** [KolmogorovSubfieldIncompressibilityTheory.lean, lines 222–225, 248–252 and 265–284](adversarial_self_abstractor/proofs/KolmogorovSubfieldIncompressibilityTheory.lean#L222-L284)
+- **Minimal reproducer** Inspect the types of `unification_iff_algorithmic_mutual_info_exceeds_bridge`, `approaching_max_compression_reveals_subfield_advantage` and `constructive_subfield_incompressibility_witness`. The last has no variable for an encoder and no claim about a minimum over encoders.
+- **Observed symptom and impact** The file checks. The accompanying interpretation can suggest that 45 bits are necessary when the proof verifies supplied numbers.
+- **Root cause** The chosen arithmetic inequalities and positive translation costs have no derivation from an encoder class. Logical consistency permits sector-dependent predicates.
+- **Temporary workaround** Cite those inequalities as conditional. Use the [separate symmetry theorem](adversarial_self_abstractor/proofs/SUBFIELD_SYMMETRY.md) for a gap derived from an explicit restriction.
+- **Required regression test** Exhibit an input before quantifying over competitors. Verify losslessness, existence of competitors, a derived lower bound and a one-law control with the restriction removed.

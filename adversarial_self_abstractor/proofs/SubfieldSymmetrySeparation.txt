@@ -1,0 +1,28 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'KolmogorovSubfieldIncompressibility.kolmogorov_counting_single_axiom_cannot_beat_bit_floor' depends on axioms: [propext]
+'KolmogorovSubfieldIncompressibility.consistent_single_axiom_incurs_subfield_translation_tax' does not depend on any axioms
+'KolmogorovSubfieldIncompressibility.unification_iff_algorithmic_mutual_info_exceeds_bridge' does not depend on any axioms
+'KolmogorovSubfieldIncompressibility.approaching_max_compression_reveals_subfield_advantage' does not depend on any axioms
+'KolmogorovSubfieldIncompressibility.constructive_subfield_incompressibility_witness' does not depend on any axioms
+'SubfieldSymmetry.family_floor' depends on axioms: [propext, Quot.sound]
+'SubfieldSymmetry.witness_orbit' depends on axioms: [propext, Quot.sound]
+'SubfieldSymmetry.symmetry_floor' depends on axioms: [propext, Quot.sound]
+'SubfieldSymmetry.symmetric_code_exists' depends on axioms: [propext, Quot.sound]
+'SubfieldSymmetry.no_uniform_joint_saving' depends on axioms: [propext, Quot.sound]
+'SubfieldSymmetry.joint_equals_separate' depends on axioms: [propext]
+'SubfieldSymmetry.same_codeword' depends on axioms: [propext, Quot.sound]
+'SubfieldSymmetry.separate_cost' depends on axioms: [propext, Quot.sound]
+'SubfieldSymmetry.global_swap' depends on axioms: [propext, Quot.sound]
+'SubfieldSymmetry.strict_separation' depends on axioms: [propext, Quot.sound]
+pairs records compact_modes distinct_swaps witness_bits
+1 4 4 2 3
+2 16 4 4 3
+3 64 4 8 3
+4 256 4 16 3
+5 1024 4 32 3
+6 4096 4 64 3
+7 16384 4 128 3
+8 65536 4 256 3
+6d56a3ec7c75d84fe43c0a45a551308a8aab65126eb0eb24c6047f94f6f1bd6b  KolmogorovSubfieldIncompressibilityTheory.lean
+4002caa214878970f8fe9a12bc9471bff68ade283a818ddac9e5a6b4f8cdedee  SubfieldSymmetrySeparation.lean
+e1ff85fe328e94c85a32f340df40c12708b12e2ead9ed8bfa591eff3ee504ed4  SubfieldSymmetrySeparationCheck.lean
