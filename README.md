@@ -14,6 +14,8 @@ If successful, the program would improve predictive modelling, but also enable d
 
 **Continuous interactions** · [See why the same seven can be read as a five](benchmarks/continuous_transfer/Cross_layer_interactions.pdf) · [Replay the deeper-network study](benchmarks/continuous_transfer/README.md). The retained rule reproduced all decisions across three spatial splits. A fixed response bias explained much of the apparent centre effect. Storing the rule with the eight new networks cost 1,932 bytes more than direct coding.
 
+**Predicting the whole from two responses** · [Illustrated brief](benchmarks/part_residuals/Predicting_the_whole.pdf) · [Methods, controls and replay](benchmarks/part_residuals/README.md). On 357 digits, urH-ASA explained 83.3% of the squared error remaining after bias correction. Predictions alone changed 125 of 2,856 decisions. Exact coding saved space when both part responses were available. Linear coding was smaller on this panel.
+
 ## Objective
 
 Turn biology into a quantitative, predictive hard science by developing learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, avoid fitting sampling noise, and require fewer computations and examples. The main biological target is sequence-to-expression and tissue-specific gene regulation, but the question is general. We seek compact predictive representations containing general rules and statistically supported particulars.
