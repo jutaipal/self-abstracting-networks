@@ -68,6 +68,18 @@ class WriterTests(unittest.TestCase):
         self.assertEqual(selected.transfer(NAND).write(("N", 1, 0)), ("N", 1, 0))
         self.assertTrue(w.program.definitions)
 
+    def test_native_reserve_never_loses_covered_rules(self):
+        w = self.bridge.forward
+        extra = truth_tables(3, range(256))
+        for reserve in (0, 50, 300):
+            guard = w.guarded_transfer(extra, max_ops=3, native_reserve=reserve, budget=300)
+            baseline = learn(extra, NAND, max_ops=3, rounds=0, budget=reserve)
+            self.assertTrue(set(guard.missing) <= set(baseline.missing))
+            self.assertLessEqual(guard.history[-1].attempts, 300)
+            self.assertEqual(Writer.decode(guard.encode(), extra, NAND).program, guard.program)
+        with self.assertRaises(ValueError):
+            w.guarded_transfer(extra, native_reserve=301, budget=300)
+
     def test_program_integrity(self):
         w = self.bridge.forward
         bits = w.encode()

@@ -22,6 +22,10 @@ def main():
     for cap in ("3", "12"):
         counts = [d["results"][cap]["counts"] for d in four]
         print("four inputs", cap, counts, "medians", list(map(median, zip(*counts))))
+    guarded = json.loads((RESULTS / "reserve.json").read_text())
+    for cap in (3, 12):
+        print("reserved", cap, [(d["floor"], d["unguarded"], len(d["ids"]))
+                               for d in guarded if d["cap"] == cap])
     graphs = json.loads((RESULTS / "graphs.json").read_text())
     print("graph bit medians", [median(x["passes"][0][i] for x in graphs["rows"]) for i in range(3)])
     print("graph identical codes", sum(p[3] for r in graphs["rows"] for p in r["passes"]))

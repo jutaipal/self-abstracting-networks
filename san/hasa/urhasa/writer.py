@@ -181,6 +181,40 @@ class Writer:
         return learn(new_source, self.target, symbols=self.symbols, rounds=0,
                      max_ops=max_ops, budget=budget, _seed=self.program.definitions)
 
+    def guarded_transfer(self, new_source, *, native_reserve, max_ops=4, budget=20000):
+        """Keep every rule reachable at a declared native search floor.
+
+        Try native terms first. Spend the remaining attempts on the frozen
+        learned basis. Keep the union, dropping the dictionary on a coverage
+        tie unless it saves bits. No guarantee against a full-budget native run.
+        """
+        if (type(native_reserve) is not int or type(budget) is not int
+                or not 0 <= native_reserve <= budget):
+            raise ValueError("native reserve must lie inside the total budget")
+        if not self.program.definitions:
+            return self.transfer(new_source, max_ops=max_ops, budget=budget)
+        native = learn(new_source, self.target, symbols=self.symbols, rounds=0,
+                       max_ops=max_ops, budget=native_reserve)
+        first = native.history[0]
+        if first.attempts == budget:
+            return native
+        extra = self.transfer(new_source, max_ops=max_ops, budget=budget-first.attempts)
+        second = extra.history[0]
+        code = Code(self.target)
+        rules = []
+        for op, a, b in zip(new_source.ops, first.program.rules, second.program.rules):
+            if b is not None and (a is None or
+                    len(code.term(b, op.arity)) < len(code.term(a, op.arity))):
+                a = b
+            rules.append(a)
+        merged = Program(second.program.definitions, tuple(rules))
+        bits = len(code.encode(merged, new_source))
+        if rules.count(None) == first.program.rules.count(None) and bits >= first.bits:
+            merged, bits = first.program, first.bits
+        _check(merged, new_source, self.target, _evidence(new_source, self.target, self.symbols))
+        final = Stage(merged, bits, bits, first.attempts + second.attempts, 0, second.exhausted)
+        return replace(native, history=(first, final))
+
 
 def learn(source: Language, target: Language, *, symbols=None, max_ops=4,
           budget=20000, rounds=4, _seed=()) -> Writer:
