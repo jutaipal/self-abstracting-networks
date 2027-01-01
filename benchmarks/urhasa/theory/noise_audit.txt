@@ -1,0 +1,26 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Uncertain.lean passed
+NoisePlan.lean passed
+'UrHASA.Uncertain.update_iff' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.replay_iff' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.honest_survives' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.covered_iff' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.true_bound' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.count_dominates' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.evidence_mono' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.approximate_nesting_fails' does not depend on any axioms
+'UrHASA.Uncertain.catalogue_iff' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.high_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.low_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.exists_outcome' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.guarantee_bound' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.optimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.achievable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.stopping_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.first_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.choose_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 20 public results
+4be05bd394c1ecd993e594b0d34cf02e678a343a47a295a4633245392d350dd1  Uncertain.lean
+cdfc6c4b89f46c9c7e0e13f5c2350e390ac9cefb86bd12bc0083e19c8e81eb16  NoisePlan.lean
