@@ -445,6 +445,10 @@ class UniversalMathGraphProjector:
         implicit_norm_offsets: Sequence[float] = (0.0, 1.0),
         implicit_n_iters: int = 8,
         enable_implicit_tier: bool = True,
+        enable_iterative_deepening: bool = True,
+        ids_max_depth: int = 3,
+        ids_beam_width: int = 10,
+        ids_max_evals: int = 320,
         enable_smooth_residual: bool = True,
         min_smooth_holdout_r2: float = 0.20,
         ood_shrink_rate: float = 1.5,
@@ -456,6 +460,10 @@ class UniversalMathGraphProjector:
         self.implicit_norm_offsets = tuple(float(c) for c in implicit_norm_offsets)
         self.implicit_n_iters = int(max(2, implicit_n_iters))
         self.enable_implicit_tier = bool(enable_implicit_tier)
+        self.enable_iterative_deepening = bool(enable_iterative_deepening)
+        self.ids_max_depth = int(max(1, min(4, ids_max_depth)))
+        self.ids_beam_width = int(max(2, ids_beam_width))
+        self.ids_max_evals = int(max(32, ids_max_evals))
         self.enable_smooth_residual = bool(enable_smooth_residual)
         self.min_smooth_holdout_r2 = float(min_smooth_holdout_r2)
         self.ood_shrink_rate = float(max(0.1, ood_shrink_rate))
@@ -605,6 +613,21 @@ class UniversalMathGraphProjector:
                     # Context-gated interaction `x_i * I(x_j >= 0)` (fan-in <= 2: `mul(var_i, step(var_j))`)
                     gate_id = _add_node("step", inputs=(_get_var(spec[2]),))
                     base_id = _add_node("mul", inputs=(_get_var(spec[1]), gate_id))
+                elif kind == "expr_ast":
+                    # Recursive fan-in <= 2 AST compilation for Iterative Deepening Search (`L1d`)
+                    def _compile_ast(ast_node: Tuple[Any, ...]) -> int:
+                        op_k = ast_node[0]
+                        if op_k == "var":
+                            return _get_var(int(ast_node[1]))
+                        if op_k in ("abs", "square", "sin", "cos"):
+                            return _add_node(op_k, inputs=(_compile_ast(ast_node[1]),))
+                        if op_k == "mm_sat":
+                            return _add_node("mm_sat", inputs=(_compile_ast(ast_node[1]),), param=float(ast_node[2]))
+                        if op_k in ("mul", "add"):
+                            return _add_node(op_k, inputs=(_compile_ast(ast_node[1]), _compile_ast(ast_node[2])))
+                        raise ValueError(f"Unknown expr_ast op {op_k!r}")
+
+                    base_id = _compile_ast(spec[1])
                 else:
                     raise ValueError(f"Unknown term spec {spec!r}")
                 if rat.p == 1 and rat.q == 1:
@@ -1102,6 +1125,202 @@ class UniversalMathGraphProjector:
         g.two_part_mdl_bits = round(g.two_part_mdl_bits + 2.0, 2)
         return g
 
+    def _fit_iterative_deepening_tier(
+        self,
+        X: np.ndarray,
+        y: np.ndarray,
+        target_er: float,
+        max_denom: int,
+        *,
+        require_holdout_confirm: bool = False,
+    ) -> Optional[FiniteMathGraph]:
+        """Bounded Beam Iterative Deepening Search (`L1d_iterative_deepening`) over Layer-1/2
+        compositions (`depth = 1, 2, ..., ids_max_depth`), with 4 hard anti-hang / anti-overfit guardrails:
+          1. Strict depth cap + hard `ids_max_evals` node expansion budget (guaranteed O(B) halt),
+          2. Finite-value overflow guard (`|v| < 1e5`) + algebraic cycle pruning (`abs(abs(.))`, `abs(square(.))`)
+             + semantic correlation deduplication (`|corr| > 0.9995`),
+          3. Nonlinear quantile-bin eta^2 beam scoring (preserves non-monotonic precursors like `x0*x1`
+             needed for `cos(x0*x1)` or `|sin(x0*x1)|`!),
+          4. Explicit depth-tree Kraft MDL penalty + optional holdout Bonferroni confirmation gate!
+        """
+        n, d = X.shape
+        if n < 16 or d < 1:
+            return None
+
+        if require_holdout_confirm and n >= 24:
+            rng = np.random.default_rng(5151 + n * 7 + d * 11)
+            perm = rng.permutation(n)
+            n_va = max(8, n // 4)
+            idx_va = perm[:n_va]
+            idx_tr = perm[n_va:]
+        else:
+            idx_tr = np.arange(n)
+            idx_va = np.arange(n)
+
+        y_tr = y[idx_tr]
+        y_tr_c = y_tr - float(np.mean(y_tr))
+        y_tr_norm = float(np.linalg.norm(y_tr_c))
+        if y_tr_norm < 1e-12:
+            return None
+
+        def _nonlin_score(v_tr: np.ndarray) -> float:
+            # Combines linear |corr| with 4-quantile binned variance ratio (eta^2) so
+            # non-monotonic precursors like `u = x0*x1` for `cos(u)` survive into depth 2!
+            vc = v_tr - float(np.mean(v_tr))
+            vn = float(np.linalg.norm(vc))
+            if vn < 1e-12:
+                return 0.0
+            lin_r = abs(float(np.dot(vc, y_tr_c))) / (vn * y_tr_norm)
+            qs = np.quantile(v_tr, [0.25, 0.5, 0.75])
+            bins = np.digitize(v_tr, qs)
+            ss_tot = float(np.sum(y_tr_c * y_tr_c)) + 1e-12
+            ss_bet = 0.0
+            for b in range(4):
+                mask = bins == b
+                cnt = int(np.sum(mask))
+                if cnt > 0:
+                    dm = float(np.mean(y_tr_c[mask]))
+                    ss_bet += cnt * dm * dm
+            eta = math.sqrt(max(0.0, min(1.0, ss_bet / ss_tot)))
+            return max(lin_r, 0.85 * eta)
+
+        var_pool = list(range(d)) if d <= 6 else list(np.argsort(-np.var(X, axis=0))[:6])
+        # Each item: (ast_tuple, depth, full_vec, unit_centered_vec, linear_r, score)
+        seen_unit: List[np.ndarray] = []
+        all_items: List[Tuple[Tuple[Any, ...], int, np.ndarray, float, float]] = []
+        frontier: List[Tuple[Tuple[Any, ...], int, np.ndarray, float, float]] = []
+        evals = 0
+
+        def _try_register(ast_node: Tuple[Any, ...], depth: int, val: np.ndarray) -> Optional[Tuple[Tuple[Any, ...], int, np.ndarray, float, float]]:
+            nonlocal evals
+            if evals >= self.ids_max_evals:
+                return None
+            evals += 1
+            if not np.all(np.isfinite(val)) or float(np.max(np.abs(val))) > 1e5:
+                return None
+            std_v = float(np.std(val))
+            if std_v < 1e-8:
+                return None
+            vc = val - float(np.mean(val))
+            vn = float(np.linalg.norm(vc))
+            if vn < 1e-12:
+                return None
+            u = vc / vn
+            # Semantic deduplication (blocks `||x|| == |x|` and algebraic duplicates!)
+            for prev_u in seen_unit:
+                if abs(float(np.dot(u, prev_u))) > 0.9995:
+                    return None
+            seen_unit.append(u)
+            v_tr = val[idx_tr]
+            vc_tr = v_tr - float(np.mean(v_tr))
+            vn_tr = float(np.linalg.norm(vc_tr))
+            lin_r = abs(float(np.dot(vc_tr, y_tr_c))) / (vn_tr * y_tr_norm) if vn_tr > 1e-12 else 0.0
+            sc = _nonlin_score(v_tr)
+            item = (ast_node, depth, val, lin_r, sc)
+            all_items.append(item)
+            return item
+
+        # Depth 0: input variables
+        d0_items: List[Tuple[Tuple[Any, ...], int, np.ndarray, float, float]] = []
+        for i in var_pool:
+            it = _try_register(("var", i), 0, X[:, i].copy())
+            if it is not None:
+                d0_items.append(it)
+        frontier = list(d0_items)
+
+        best_graph: Optional[FiniteMathGraph] = None
+        best_depth = 0
+        best_lin_r = -1.0
+        best_ast: Optional[Tuple[Any, ...]] = None
+
+        def _compile_single_ast(ast_node: Tuple[Any, ...], val: np.ndarray, depth: int) -> FiniteMathGraph:
+            A_tr = np.column_stack([np.ones(len(idx_tr), dtype=np.float64), val[idx_tr]])
+            w_tr, _, _, _ = np.linalg.lstsq(A_tr, y_tr, rcond=None)
+            terms: List[Tuple[Tuple[Any, ...], FiniteRational]] = [
+                (("const",), stern_brocot_snap(float(w_tr[0]), max_denom=max_denom)),
+                (("expr_ast", ast_node), stern_brocot_snap(float(w_tr[1]), max_denom=max_denom)),
+            ]
+            g = self._compile_sparse_terms_to_dag(terms, d, "L1d_iterative_deepening", target_er, X, y)
+            # Explicit depth-tree Kraft MDL penalty accounting for IDS branching factor
+            depth_pen = float(depth) * math.log2(max(float(evals), 2.0))
+            g.two_part_mdl_bits = round(g.two_part_mdl_bits + depth_pen, 2)
+            return g
+
+        # Iterative Deepening: depth = 1, 2, ..., ids_max_depth (shallowest exact match halts first!)
+        for depth in range(1, self.ids_max_depth + 1):
+            if evals >= self.ids_max_evals or not frontier:
+                break
+            next_layer: List[Tuple[Tuple[Any, ...], int, np.ndarray, float, float]] = []
+
+            # 1. Unary expansions of current frontier (skipping redundant algebraic cycles!)
+            for ast_c, _, val_c, _, _ in frontier:
+                if evals >= self.ids_max_evals:
+                    break
+                op_c = ast_c[0]
+                unary_specs: List[Tuple[Tuple[Any, ...], np.ndarray]] = [
+                    (("square", ast_c), val_c * val_c),
+                    (("sin", ast_c), np.sin(val_c)),
+                    (("cos", ast_c), np.cos(val_c)),
+                    (("mm_sat", ast_c, 1.0), val_c / (1.0 + np.abs(val_c))),
+                ]
+                if op_c not in ("abs", "square"):
+                    unary_specs.append((("abs", ast_c), np.abs(val_c)))
+                for u_ast, u_val in unary_specs:
+                    it = _try_register(u_ast, depth, u_val)
+                    if it is not None:
+                        next_layer.append(it)
+
+            # 2. Binary expansions (`mul`, `add`) on depth 1 pairs of variables (enables `sin(x0*x1)`, `(x0+x1)^2`, etc.)
+            if depth == 1:
+                for a_i in range(len(d0_items)):
+                    for b_i in range(a_i + 1, len(d0_items)):
+                        if evals >= self.ids_max_evals:
+                            break
+                        ast_a, _, val_a, _, _ = d0_items[a_i]
+                        ast_b, _, val_b, _, _ = d0_items[b_i]
+                        for b_ast, b_val in (
+                            (("mul", ast_a, ast_b), val_a * val_b),
+                            (("add", ast_a, ast_b), val_a + val_b),
+                        ):
+                            it = _try_register(b_ast, depth, b_val)
+                            if it is not None:
+                                next_layer.append(it)
+
+            # Evaluate best candidates at this depth and HALT IMMEDIATELY if target_er is met!
+            for ast_n, dp_n, val_n, lin_r, _ in next_layer:
+                if lin_r > best_lin_r + 1e-6:
+                    best_lin_r = lin_r
+                    best_ast = ast_n
+                    best_depth = dp_n
+                    cand_g = _compile_single_ast(ast_n, val_n, dp_n)
+                    if best_graph is None or cand_g.measured_rmse < best_graph.measured_rmse:
+                        best_graph = cand_g
+                    if not require_holdout_confirm and target_er > 0.0 and cand_g.measured_max_err <= target_er + 1e-12:
+                        return cand_g
+
+            # Prune frontier to bounded beam width (retaining top nonlinear + top linear precursors!)
+            if next_layer:
+                next_layer.sort(key=lambda t: (-t[4], -t[3]))
+                frontier = next_layer[: self.ids_beam_width]
+            else:
+                frontier = []
+
+        if best_graph is None or best_ast is None:
+            return None
+
+        # Strict Bonferroni holdout gate when running on noisy empirical data (zero Tier-4 noise leaks!)
+        if require_holdout_confirm and len(idx_va) >= 8:
+            pred_va = best_graph.eval_batch(X[idx_va])
+            y_va = y[idx_va]
+            var_va = float(np.mean((y_va - float(np.mean(y_va))) ** 2)) + 1e-12
+            mse_va = float(np.mean((y_va - pred_va) ** 2))
+            holdout_r2 = 1.0 - mse_va / var_va
+            bonf_floor = min(0.70, max(0.30, 2.0 * math.log(max(2.0 * float(evals), 2.0)) / float(len(idx_va))))
+            if holdout_r2 < bonf_floor:
+                return None
+
+        return best_graph
+
     def project_portfolio(
         self,
         math_fn: Callable[[np.ndarray], np.ndarray],
@@ -1365,6 +1584,12 @@ class UniversalMathGraphProjector:
         if g_cg is not None:
             candidates.append(g_cg)
 
+        # Bounded Beam Iterative Deepening Search (`L1d`) for composed depth-2/3 laws (e.g. Hill n=2, sin(x0*x1))
+        if self.enable_iterative_deepening:
+            g_ids = self._fit_iterative_deepening_tier(X_tr, y_tr, 0.0, max_denom, require_holdout_confirm=True)
+            if g_ids is not None:
+                candidates.append(g_ids)
+
         # Pole-2 Orthogonal Smooth Residual candidate on top of best crystal
         if self.enable_smooth_residual and best_crystal is not None:
             g_sm = self._fit_orthogonal_smooth_residual(best_crystal, X_tr, y_tr, 0.0)
@@ -1455,6 +1680,16 @@ class UniversalMathGraphProjector:
                 break
             if best_crystal is None or cand.measured_rmse < best_crystal.measured_rmse:
                 best_crystal = cand
+
+        if (
+            self.enable_iterative_deepening
+            and (best_crystal is None or best_crystal.measured_max_err > er_target + 1e-12)
+        ):
+            g_ids_sleep = self._fit_iterative_deepening_tier(Xa, ya, er_target, max_denom, require_holdout_confirm=False)
+            if g_ids_sleep is not None and (
+                best_crystal is None or g_ids_sleep.measured_rmse < best_crystal.measured_rmse
+            ):
+                best_crystal = g_ids_sleep
 
         if (
             best_crystal is not None
@@ -1594,6 +1829,14 @@ class UniversalMathGraphProjector:
                 if p_cands:
                     valid_compact.append(min(p_cands, key=lambda g: g.two_part_mdl_bits))
 
+            # Bounded Beam Iterative Deepening (`L1d`) for nested compositions (Hill n=2, sin(x0*x1), etc.)
+            if not valid_compact and self.enable_iterative_deepening:
+                g_ids = self._fit_iterative_deepening_tier(
+                    Xa, y_clean, er, max_denom, require_holdout_confirm=reject_tier4_noise
+                )
+                if g_ids is not None and g_ids.measured_max_err <= er + 1e-12:
+                    valid_compact.append(g_ids)
+
             # Tier 3b: Orthogonal Smooth Residual (only if Crystal & Parity tiers did NOT already satisfy `er`!)
             smooth_cand: Optional[FiniteMathGraph] = None
             if not valid_compact and self.enable_smooth_residual and best_crystal is not None:
@@ -1665,6 +1908,10 @@ class UniversalMathGraphProjector:
         if final_graph.stage_tier == "L2c_global_parity_switch":
             max_d_f = int(min(512, max(12, math.ceil(2.0 / math.sqrt(max(er_final, 1e-8))))))
             g_hop2 = self._fit_global_parity_switch_tier(Xa, y_hop1, er_final, max_d_f, crystal_backbone=None)
+            y_hop2 = g_hop2.eval_batch(Xa) if g_hop2 is not None else y_hop1.copy()
+        elif final_graph.stage_tier == "L1d_iterative_deepening":
+            max_d_f = int(min(512, max(12, math.ceil(2.0 / math.sqrt(max(er_final, 1e-8))))))
+            g_hop2 = self._fit_iterative_deepening_tier(Xa, y_hop1, er_final, max_d_f, require_holdout_confirm=False)
             y_hop2 = g_hop2.eval_batch(Xa) if g_hop2 is not None else y_hop1.copy()
         elif final_graph.kind == "operator_dag" and final_graph.stage_tier != "L4_tier4_noise_rejected":
             max_d_f = int(min(512, max(12, math.ceil(2.0 / math.sqrt(max(er_final, 1e-8))))))

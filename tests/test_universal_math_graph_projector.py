@@ -323,3 +323,52 @@ def test_context_gated_regulation_chromatin_switch():
     y_ood_true = 2.0 * X_ood[:, 0] * (X_ood[:, 1] >= 0.0).astype(np.float64)
     ood_r2 = 1.0 - float(np.mean((res.graph.eval_batch(X_ood) - y_ood_true) ** 2)) / float(np.var(y_ood_true))
     assert ood_r2 > 0.995
+
+
+def test_layer1_bounded_iterative_deepening_hill_n2_sin_product_sleep_and_noise():
+    """Tests bounded beam Iterative Deepening Search (`L1d_iterative_deepening`):
+      1. Cooperative Hill n=2 binding: `x0^2 / (1 + x0^2)` (depth-2 composition),
+      2. Coupled oscillation: `sin(x0 * x1)` (depth-2 non-monotonic precursor!),
+      3. Depth-3 nested composition: `|sin(x0 * x1)|`,
+      4. Sleep collapse: Wake Smooth Fluid holding hidden Hill n=2 collapses to pure IDS Crystal,
+      5. Anti-overfit / guaranteed termination: pure Gaussian noise STILL rejected cleanly!"""
+    rng = np.random.default_rng(2037)
+    X_tr = rng.uniform(-2.0, 2.0, size=(160, 3))
+    X_ood = rng.uniform(5.0, 12.0, size=(40, 3))
+    proj = UniversalMathGraphProjector(max_terms=5)
+
+    # 1. Cooperative Hill n=2: `3 * x0^2 / (1 + x0^2)`
+    hill_fn = lambda Z: 3.0 * (Z[:, 0] ** 2) / (1.0 + Z[:, 0] ** 2)
+    r_hill = proj.project_math_to_graph(hill_fn, X_tr, er_schedule=(0.30, 1e-3))
+    assert r_hill.graph.stage_tier == "L1d_iterative_deepening"
+    assert r_hill.graph.max_graph_degree_ok()
+    assert r_hill.hop1_max_err <= 1e-3
+    assert r_hill.hop2_idempotent_err <= 1e-6
+    assert float(np.max(np.abs(r_hill.math_fn(X_ood) - hill_fn(X_ood)))) <= 1e-3
+
+    # 2. Coupled oscillation: `2 * sin(x0 * x1)` (requires non-monotonic depth-1 precursor `x0*x1`!)
+    sin_prod_fn = lambda Z: 2.0 * np.sin(Z[:, 0] * Z[:, 1])
+    r_sp = proj.project_math_to_graph(sin_prod_fn, X_tr, er_schedule=(0.30, 1e-3))
+    assert r_sp.graph.stage_tier == "L1d_iterative_deepening"
+    assert r_sp.hop1_max_err <= 1e-3
+    assert float(np.max(np.abs(r_sp.math_fn(X_ood) - sin_prod_fn(X_ood)))) <= 1e-3
+
+    # 3. Depth-3 nested composition: `|sin(x0 * x1)|`
+    d3_fn = lambda Z: np.abs(np.sin(Z[:, 0] * Z[:, 1]))
+    r_d3 = proj.project_math_to_graph(d3_fn, X_tr, er_schedule=(0.30, 1e-3))
+    assert r_d3.graph.stage_tier == "L1d_iterative_deepening"
+    assert r_d3.hop1_max_err <= 1e-3
+
+    # 4. Sleep collapse: Wake Fluid (with IDS disabled) on `2*sin(x0*x1)` -> Sleep collapses to pure IDS Crystal!
+    proj_wake = UniversalMathGraphProjector(max_terms=4, enable_iterative_deepening=False, enable_smooth_residual=True)
+    w_res = proj_wake.project_math_to_graph(sin_prod_fn, X_tr, er_schedule=(0.30, 0.05), reject_tier4_noise=True)
+    assert w_res.graph.kind == "crystal_plus_smooth_residual"
+    s_res = proj.consolidate_sleep_graph(w_res.graph, X_tr, sin_prod_fn(X_tr), er_target=1e-2)
+    assert s_res.sleep_collapsed is True
+    assert s_res.graph.stage_tier == "L1d_iterative_deepening"
+    assert float(np.max(np.abs(s_res.graph.eval_batch(X_ood) - sin_prod_fn(X_ood)))) <= 1e-2
+
+    # 5. Pure noisy Tier-4 data: IDS MUST NOT overfit noise!
+    y_noise = rng.normal(0.0, 1.0, size=(160,))
+    e_noise = proj.fit_empirical(X_tr, y_noise)
+    assert e_noise.selected_tier == "L4_tier4_noise_rejected"
