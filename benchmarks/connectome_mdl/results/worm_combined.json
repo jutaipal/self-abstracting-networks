@@ -1,0 +1,62 @@
+{
+  "candidates": [
+    {
+      "source_price": 0.25,
+      "transpose": false,
+      "count": 0,
+      "graph_bits": 64066,
+      "math_bits": 15036,
+      "bits": 79102
+    },
+    {
+      "source_price": 1.25,
+      "transpose": true,
+      "count": 110,
+      "graph_bits": 64628,
+      "math_bits": 15255,
+      "bits": 79883
+    },
+    {
+      "source_price": 1.5,
+      "transpose": true,
+      "count": 185,
+      "graph_bits": 65212,
+      "math_bits": 15449,
+      "bits": 80661
+    },
+    {
+      "source_price": 2.0,
+      "transpose": true,
+      "count": 188,
+      "graph_bits": 65234,
+      "math_bits": 15459,
+      "bits": 80693
+    }
+  ],
+  "winner": {
+    "source_price": 0.25,
+    "transpose": false,
+    "count": 0,
+    "graph_bits": 64066,
+    "math_bits": 15036,
+    "bits": 79102
+  },
+  "audit": {
+    "nodes": 3524,
+    "operations": {
+      "var": 521,
+      "mul": 268,
+      "add": 2111,
+      "scale": 624
+    },
+    "graph_bits": 64066,
+    "math_bits": 15036,
+    "total_bits": 79102,
+    "code_sha256": "c7a410badd2b3643002689e470102e54196e9e33cb9bf496759b944158724d45",
+    "characters": 22194,
+    "expression_sha256": "ee91ea9185dadc8cf7759eb71c91d1bcbbfc44ece270ef6f48c453d12c5069ed",
+    "cells_checked": 77841,
+    "wrong_coefficients": 0,
+    "wrong_probes": 0
+  }
+}
