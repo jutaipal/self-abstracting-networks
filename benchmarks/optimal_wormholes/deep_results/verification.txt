@@ -1,0 +1,117 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Checking OptimalWormhole.lean
+Checking Synthesis.lean
+Checking Nested.lean
+Checking NestedDecoder.lean
+Checking NestedSearch.lean
+Checking NestedModel.lean
+Checking NestedOptimal.lean
+Checking NestedPayload.lean
+Checking NestedCounts.lean
+Checking StopBounds.lean
+Checking StopSearch.lean
+Checking StopProof.lean
+Checking SingleGame.lean
+Checking SingleFloor.lean
+Checking SingleBlock.lean
+Checking SingleController.lean
+Checking EntryFlat.lean
+Checking EntryCompile.lean
+Checking EntryBarrier.lean
+Checking EntryController.lean
+Checking EntryFocus.lean
+Checking EntryChoice.lean
+Checking EntryDecision.lean
+Checking DeepRoute.lean
+Checking DeepExact.lean
+Checking DeepPrice.lean
+Checking DeepGate.lean
+Checking DeepProof.lean
+Checking DeepGrid.lean
+Deeper search results audited 38 dependencies ['Classical.choice', 'Quot.sound', 'propext']
+All compiled runs identical
+examples 48 funded 44
+fresh 192 funded 192
+grid 2592 funded 2592
+challenge 1216 funded 1216
+original 162 prior / new vs literals 161/0/1 161/0/1 new vs prior 0/0/162
+tests 0 buys 0 mean prior / new 77.16667 77.66667 rejection overhead 81.0 net gains on buys 0
+profitable prefix 0 favourable fully charged first block 0 entered with nonidentical offsets 0 optimal deployed 21
+mean exhaustive 510.74074 new vs exhaustive 162/0/0
+mean always buy first block 82.66667 mean hindsight 77.16667
+Max gross gain / cost of two blocks 12.0 16.0
+Lost strict wins 0
+additional 192 prior / new vs literals 190/0/2 190/0/2 new vs prior 5/0/187
+tests 135 buys 5 mean prior / new 60.25 61.33854 rejection overhead 223.5 net gains on buys 14.5
+profitable prefix 5 favourable fully charged first block 5 entered with nonidentical offsets 0 optimal deployed 97
+mean exhaustive 86.63021 new vs exhaustive 192/0/0
+mean always buy first block 64.19271 mean hindsight 60.13542
+Max gross gain / cost of two blocks 12.5 13.0
+Lost strict wins 0
+f21 e 0 prior / hindsight / paid 63.0 57.0 58.5 deployed gap 0.0
+f42 e 0 prior / hindsight / paid 66.0 58.0 59.5 deployed gap 0.0
+f21 e 1 prior / hindsight / paid 57.0 55.0 56.5 deployed gap 0.0
+f42 e 1 prior / hindsight / paid 60.0 56.0 57.5 deployed gap 0.0
+f42 e 2 prior / hindsight / paid 57.0 55.0 56.5 deployed gap 0.0
+Fixed-block sensitivity. Extra decision units, strict wins, ties
+0 5 0
+1 5 0
+2 5 0
+3 5 0
+4 3 2
+5 3 0
+grid 8 0 / 1 prior 0/162/0 new 0/162/0 strict wins lost 0
+grid 8 1 / 16 prior 0/162/0 new 0/162/0 strict wins lost 0
+grid 8 1 / 2 prior 0/162/0 new 0/162/0 strict wins lost 0
+grid 8 4 / 1 prior 0/162/0 new 0/162/0 strict wins lost 0
+grid 40 0 / 1 prior 161/1/0 new 161/1/0 strict wins lost 0
+grid 40 1 / 16 prior 161/0/1 new 161/0/1 strict wins lost 0
+grid 40 1 / 2 prior 161/0/1 new 161/0/1 strict wins lost 0
+grid 40 4 / 1 prior 0/0/162 new 0/0/162 strict wins lost 0
+grid 200 0 / 1 prior 161/1/0 new 161/1/0 strict wins lost 0
+grid 200 1 / 16 prior 161/0/1 new 161/0/1 strict wins lost 0
+grid 200 1 / 2 prior 161/0/1 new 161/0/1 strict wins lost 0
+grid 200 4 / 1 prior 0/0/162 new 0/0/162 strict wins lost 0
+grid 2048 0 / 1 prior 161/1/0 new 161/1/0 strict wins lost 0
+grid 2048 1 / 16 prior 161/0/1 new 161/0/1 strict wins lost 0
+grid 2048 1 / 2 prior 161/0/1 new 161/0/1 strict wins lost 0
+grid 2048 4 / 1 prior 0/0/162 new 0/0/162 strict wins lost 0
+challenge (n, B, q, cap, nested) (3, 27, 2, 99, 1) 192 prior / new vs literals 184/6/2 184/0/8 new vs prior 0/0/192
+tests 63 buys 0 mean prior / new 70.0 70.82812 rejection overhead 159.0 net gains on buys 0
+profitable prefix 45 favourable fully charged first block 0 entered with nonidentical offsets 0 optimal deployed 50
+mean always buy first block 71.89583 mean hindsight 68.47396
+challenge (n, B, q, cap, nested) (3, 28, 2, 99, 1) 192 prior / new vs literals 184/6/2 184/0/8 new vs prior 45/0/147
+tests 181 buys 45 mean prior / new 70.0 69.91667 rejection overhead 209.5 net gains on buys 225.5
+profitable prefix 45 favourable fully charged first block 45 entered with nonidentical offsets 36 optimal deployed 95
+mean always buy first block 71.89583 mean hindsight 68.47396
+challenge (n, B, q, cap, nested) (3, 2048, 2, 0, 1) 192 prior / new vs literals 184/6/2 184/0/8 new vs prior 0/0/192
+tests 181 buys 0 mean prior / new 70.0 71.44271 rejection overhead 277.0 net gains on buys 0
+profitable prefix 0 favourable fully charged first block 0 entered with nonidentical offsets 0 optimal deployed 92
+mean exhaustive 97.21354 new vs exhaustive 192/0/0
+mean always buy first block 74.5 mean hindsight 70.0
+challenge (n, B, q, cap, nested) (3, 2048, 2, 12, 1) 192 prior / new vs literals 184/6/2 184/0/8 new vs prior 10/0/182
+tests 181 buys 10 mean prior / new 70.0 71.16667 rejection overhead 262.0 net gains on buys 38.0
+profitable prefix 10 favourable fully charged first block 10 entered with nonidentical offsets 6 optimal deployed 90
+mean exhaustive 96.14323 new vs exhaustive 192/0/0
+mean always buy first block 73.96615 mean hindsight 69.72396
+challenge (n, B, q, cap, nested) (3, 2048, 2, 99, 1) 192 prior / new vs literals 184/6/2 184/0/8 new vs prior 45/0/147
+tests 181 buys 45 mean prior / new 70.0 69.91667 rejection overhead 209.5 net gains on buys 225.5
+profitable prefix 45 favourable fully charged first block 45 entered with nonidentical offsets 36 optimal deployed 95
+mean exhaustive 92.9349 new vs exhaustive 192/0/0
+mean always buy first block 71.89583 mean hindsight 68.47396
+challenge (n, B, q, cap, nested) (3, 2048, 16, 99, 1) 192 prior / new vs literals 190/0/2 190/0/2 new vs prior 46/0/146
+tests 190 buys 46 mean prior / new 63.21875 61.04036 rejection overhead 27.125 net gains on buys 445.375
+profitable prefix 121 favourable fully charged first block 46 entered with nonidentical offsets 36 optimal deployed 96
+mean exhaustive 62.21647 new vs exhaustive 135/0/57
+mean always buy first block 61.2819 mean hindsight 59.75749
+challenge (n, B, q, cap, nested) (4, 2048, 2, 99, 0) 32 prior / new vs literals 32/0/0 32/0/0 new vs prior 18/0/14
+tests 32 buys 18 mean prior / new 93.5 85.78125 rejection overhead 28.0 net gains on buys 275.0
+profitable prefix 22 favourable fully charged first block 18 entered with nonidentical offsets 14 optimal deployed 18
+mean exhaustive 214.25 new vs exhaustive 32/0/0
+mean always buy first block 86.1875 mean hindsight 83.59375
+challenge (n, B, q, cap, nested) (4, 2048, 2, 99, 1) 32 prior / new vs literals 32/0/0 32/0/0 new vs prior 0/0/32
+tests 0 buys 0 mean prior / new 93.5 94.0 rejection overhead 16.0 net gains on buys 0
+profitable prefix 7 favourable fully charged first block 0 entered with nonidentical offsets 0 optimal deployed 0
+mean exhaustive 509.8125 new vs exhaustive 32/0/0
+mean always buy first block 99.0 mean hindsight 92.90625
+No invalid paid entries. All comparisons checked.
