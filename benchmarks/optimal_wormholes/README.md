@@ -4,6 +4,10 @@
 
 [Protocol](PROTOCOL.md) · [General paths](OptimalWormhole.lean) · [Synthesis](Synthesis.lean) · [Timing and deployment](Deployment.lean) · [Necessity](Counterfactual.lean) · [Examples](Examples.lean) · [Price limit](PriceLimit.lean) · [Verification](results/verification.txt)
 
+## [Joint removal versus multiple axiom sets](PAIRED.md)
+
+Eight fits per method. The reduced hourly programs ran with 15 of 29 optional family references. Refitting on those inputs alone recovered none of the nine original prediction vectors. No hourly upgrade passed the gate. Daily search matched the minimum feasible family count 9/9, usually with raw inputs alone. [Lean coverage criterion](ArchiveCover.lean) · [Decisions](paired_results/picks.tsv)
+
 ## [Wave 0 on a real instrument and a reversible primitive sieve](SIEVE.md)
 
 One site supplied 357 complete days. A six-fit SC search reproduced all nine initial exhaustive screening choices. Future performance depended strongly on calibration date. The full topology option earned 10 bits across 24 additional jobs before compute costs. Sharing the geometry mattered. [Lean price rule](PeelingPrice.lean) · [Pre-search value](SieveOption.lean) · [Real-instrument results](sieve_results/)
