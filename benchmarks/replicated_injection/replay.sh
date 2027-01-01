@@ -60,6 +60,8 @@ for item in pwm loop pool spectral; do run_logged bash "$here/prepare_$item.sh" 
 run_logged python -m unittest -v test_boundaries
 run_logged python "$here/spectral_trial.py"
 compare_run spectral
+run_logged python "$here/batch_ir_trial.py"
+compare_run batch_ir
 cp "$here/results/pwm.raw.tar.gz" results/
 run_logged python "$here/fallback.py"
 for stem in fallback fallback.summary fallback.control; do
