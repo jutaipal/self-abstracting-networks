@@ -38,12 +38,13 @@ def _normal_two_sided_p_approx(z_abs: float) -> float:
 
 
 def _sparse_activity_t_stat(col: np.ndarray, resid: np.ndarray, min_active: int = 3) -> Tuple[float, float]:
-    """Tie-safe sparse-feature association statistic (OLS slope t-stat with minimum-active guard)
-    designed specifically for rare zero-inflated PWMs (`1–3%` non-zero occupancy)."""
+    """Tie-safe association statistic (OLS slope t-stat with minimum-active guard)
+    handling BOTH ultra-sparse zero-inflated PWMs (`1–3%` occupancy) AND dense
+    signed continuous features (e.g., protein biophysical / ESM-2 scores)."""
     n = len(col)
-    active = col > 1e-8
+    active = np.abs(col) > 1e-8
     n_act = int(np.sum(active))
-    if n_act < min_active or n_act > n - min_active:
+    if n_act < min_active:
         return 0.0, 1.0
     xc = col - float(np.mean(col))
     ss_x = float(np.dot(xc, xc))
@@ -75,14 +76,16 @@ class LongTailPWMReport:
     prior_injection_alpha: float
     prior_orthogonality_dot: float
     confirm_rmse_crystal_only: float
+    confirm_rmse_after_gates: float
     confirm_rmse_after_dormant: float
     confirm_rmse_final: float
     confirm_r2_final: float
     n_total_active_features: int
-    # Strict SAHA MDL + Alpha-Spending Audit fields (`SAHAProcessMDLAuditTheory.lean`):
+    # Strict SAHA MDL + 4-Stage Alpha-Spending Audit fields (`SAHAProcessMDLAuditTheory.lean`):
     fwer_alpha_global: float = 0.05
-    alpha_budget_gates: float = 0.02
-    alpha_budget_dormant: float = 0.025
+    alpha_budget_crystal: float = 0.015
+    alpha_budget_gates: float = 0.0125
+    alpha_budget_dormant: float = 0.0175
     alpha_budget_prior: float = 0.005
     confirm_mdl_null_bits: float = 0.0
     confirm_mdl_crystal_bits: float = 0.0
@@ -109,11 +112,13 @@ class LongTailPWMReport:
             "prior_injection_alpha": round(self.prior_injection_alpha, 6),
             "prior_orthogonality_dot": round(self.prior_orthogonality_dot, 12),
             "confirm_rmse_crystal_only": round(self.confirm_rmse_crystal_only, 6),
+            "confirm_rmse_after_gates": round(self.confirm_rmse_after_gates, 6),
             "confirm_rmse_after_dormant": round(self.confirm_rmse_after_dormant, 6),
             "confirm_rmse_final": round(self.confirm_rmse_final, 6),
             "confirm_r2_final": round(self.confirm_r2_final, 6),
             "n_total_active_features": self.n_total_active_features,
             "fwer_alpha_global": self.fwer_alpha_global,
+            "alpha_budget_crystal": round(self.alpha_budget_crystal, 6),
             "alpha_budget_gates": round(self.alpha_budget_gates, 6),
             "alpha_budget_dormant": round(self.alpha_budget_dormant, 6),
             "alpha_budget_prior": round(self.alpha_budget_prior, 6),
@@ -150,26 +155,29 @@ class LongTailPWMStabilizer:
 
         # Fitted state
         self.intercept_: float = 0.0
-        self.term_specs_: List[Tuple[str, Tuple[int, ...]]] = []  # ("lin",(i,)) | ("hill2",(i,)) | ("gate",(i,j))
+        self.term_specs_: List[Tuple[str, Tuple[int, ...]]] = []  # ("lin",(i,)) | ("hill2",(i,)) | ("gate",(i,j)) | ("dormant",(i,))
+        self.gate_thresholds_: Dict[Tuple[int, int], float] = {}
         self.term_weights_: np.ndarray = np.zeros(0, dtype=np.float64)
         self.prior_weights_: Optional[np.ndarray] = None
         self.prior_alpha_: float = 0.0
         self.prior_proj_coef_: float = 0.0
+        self.prior_mu_p_: float = 0.0
+        self.prior_mu_c_: float = 0.0
         self.mu_X_: Optional[np.ndarray] = None
         self.inv_std_X_: Optional[np.ndarray] = None
         self.m2_id_scale_: float = 1.0
         self.report_: Optional[LongTailPWMReport] = None
 
-    @staticmethod
-    def _eval_term(X: np.ndarray, kind: str, idxs: Tuple[int, ...]) -> np.ndarray:
-        if kind == "lin":
+    def _eval_term(self, X: np.ndarray, kind: str, idxs: Tuple[int, ...]) -> np.ndarray:
+        if kind in ("lin", "dormant"):
             return X[:, idxs[0]]
         if kind == "hill2":
             v = X[:, idxs[0]]
             v2 = v * v
             return v2 / (1.0 + v2)
         if kind == "gate":
-            return X[:, idxs[0]] * (X[:, idxs[1]] > 1e-8).astype(np.float64)
+            thr = self.gate_thresholds_.get((idxs[0], idxs[1]), 1e-8)
+            return X[:, idxs[0]] * (X[:, idxs[1]] > thr).astype(np.float64)
         raise ValueError(f"Unknown term kind {kind!r}")
 
     def _design_matrix(self, X: np.ndarray, specs: Sequence[Tuple[str, Tuple[int, ...]]]) -> np.ndarray:
@@ -191,6 +199,7 @@ class LongTailPWMStabilizer:
         y: np.ndarray,
         *,
         prior_weights: Optional[np.ndarray] = None,
+        groups: Optional[np.ndarray] = None,
         seed: int = 2027,
     ) -> LongTailPWMReport:
         Xa = np.atleast_2d(np.asarray(X, dtype=np.float64))
@@ -200,19 +209,70 @@ class LongTailPWMStabilizer:
             raise ValueError("LongTailPWMStabilizer requires at least 40 samples")
 
         rng = np.random.default_rng(int(seed))
-        perm = rng.permutation(n)
-        n_va = max(16, int(round(n * self.confirm_frac)))
-        idx_va = perm[:n_va]
-        idx_tr = perm[n_va:]
+        if groups is not None:
+            g_arr = np.asarray(groups).ravel()
+            if len(g_arr) != n:
+                raise ValueError(f"groups length {len(g_arr)} != n_samples {n}")
+            uniq_g = np.unique(g_arr)
+            if len(uniq_g) >= 4:
+                g_perm = rng.permutation(uniq_g)
+                n_g_va = max(1, int(round(len(uniq_g) * self.confirm_frac)))
+                va_groups = set(g_perm[:n_g_va].tolist())
+                va_mask = np.array([g in va_groups for g in g_arr], dtype=bool)
+                idx_va = np.where(va_mask)[0]
+                idx_tr = np.where(~va_mask)[0]
+            else:
+                perm = rng.permutation(n)
+                n_va = max(16, int(round(n * self.confirm_frac)))
+                idx_va = perm[:n_va]
+                idx_tr = perm[n_va:]
+        else:
+            perm = rng.permutation(n)
+            n_va = max(16, int(round(n * self.confirm_frac)))
+            idx_va = perm[:n_va]
+            idx_tr = perm[n_va:]
         X_tr, y_tr = Xa[idx_tr], ya[idx_tr]
         X_va, y_va = Xa[idx_va], ya[idx_va]
         n_tr = len(X_tr)
+        n_va = len(X_va)
+
+        # Reset gate thresholds for this fit
+        self.gate_thresholds_ = {}
+
+        # ----------------------------------------------------------------------
+        # Full 4-Stage Alpha-Spending Partition (`SAHAProcessMDLAuditTheory.lean` Thm 1):
+        #   α_crystal + α_gates + α_dormant + α_prior = α_global
+        # ----------------------------------------------------------------------
+        alpha_crystal = 0.30 * self.fwer_alpha
+        alpha_gates = 0.25 * self.fwer_alpha
+        alpha_dormant = 0.35 * self.fwer_alpha
+        alpha_prior = 0.10 * self.fwer_alpha
+
+        const_bits = 0.5 * math.log2(2.0 * math.pi * math.e)
+        log2_d = math.log2(max(float(d), 2.0))
+        param_bits = 0.5 * math.log2(max(float(n_tr), 2.0))
+
+        def _stage_mdl_bits(mse_va: float, specs: Sequence[Tuple[str, Tuple[int, ...]]], has_prior: bool = False) -> float:
+            # Total dataset-scaled untouched confirm NLL + exact 4-stage Kraft prefix bits
+            # (`1b` Crystal, `2b` Prior/Fluid, `3b` Gate, `3b` Dormant: `1/2 + 1/4 + 1/8 + 1/8 = 1`)!
+            nll = float(n) * (const_bits + 0.5 * math.log2(max(mse_va, 1e-12)))
+            model_b = 1.0 + param_bits  # intercept + crystal stage tag
+            for kind, _ in specs:
+                if kind == "gate":
+                    model_b += 3.0 + 2.0 * log2_d + param_bits
+                elif kind == "dormant":
+                    model_b += 3.0 + log2_d + param_bits
+                else:
+                    model_b += 1.0 + log2_d + param_bits
+            if has_prior:
+                model_b += 2.0 + param_bits
+            return float(nll + model_b)
 
         # ----------------------------------------------------------------------
         # STAGE 1: Common Crystal Backbone (Linear + Cooperative Hill n=2)
+        # Candidate screen on train via BIC, then STRICT untouched-confirm Holm + MDL gate!
         # ----------------------------------------------------------------------
-        # Build common candidate pool: features active in >= 5% of train sequences
-        occ = np.mean(X_tr > 1e-8, axis=0)
+        occ = np.mean(np.abs(X_tr) > 1e-8, axis=0)
         common_idx = [int(i) for i in range(d) if occ[i] >= 0.05]
         if not common_idx:
             common_idx = list(range(min(d, 50)))
@@ -223,22 +283,24 @@ class LongTailPWMStabilizer:
             common_specs.append(("lin", (i,)))
             common_cols_tr.append(X_tr[:, i])
             v2 = X_tr[:, i] * X_tr[:, i]
-            common_specs.append(("hill2", (i,)))
-            common_cols_tr.append(v2 / (1.0 + v2))
+            h2 = v2 / (1.0 + v2)
+            # Only offer unscaled Hill n=2 when it is not numerically saturated (e.g. wcn >> 10)
+            if float(np.std(h2)) > 0.03:
+                common_specs.append(("hill2", (i,)))
+                common_cols_tr.append(h2)
 
         C_mat = np.column_stack(common_cols_tr) if common_cols_tr else np.zeros((n_tr, 0))
         M_common = C_mat.shape[1]
 
-        selected_specs: List[Tuple[str, Tuple[int, ...]]] = []
+        cand_stage1_specs: List[Tuple[str, Tuple[int, ...]]] = []
         used_common_pos: set[int] = set()
-        used_feature_idx: set[int] = set()
 
-        w_cur = np.array([float(np.mean(y_tr))], dtype=np.float64)
-        resid_tr = y_tr - w_cur[0]
-        best_bic = n_tr * math.log(max(float(np.mean(resid_tr ** 2)), 1e-12)) + math.log(n_tr)
+        w_tr_screen = np.array([float(np.mean(y_tr))], dtype=np.float64)
+        resid_screen = y_tr - w_tr_screen[0]
+        best_bic = n_tr * math.log(max(float(np.mean(resid_screen ** 2)), 1e-12)) + math.log(n_tr)
 
         for _ in range(min(self.max_common_terms, M_common)):
-            r_c = resid_tr - float(np.mean(resid_tr))
+            r_c = resid_screen - float(np.mean(resid_screen))
             r_norm = float(np.linalg.norm(r_c))
             if r_norm < 1e-10:
                 break
@@ -259,7 +321,7 @@ class LongTailPWMStabilizer:
             if best_j < 0 or best_sc < 0.05:
                 break
             cand_spec = common_specs[best_j]
-            trial_specs = selected_specs + [cand_spec]
+            trial_specs = cand_stage1_specs + [cand_spec]
             A_tr = self._design_matrix(X_tr, trial_specs)
             w_try = self._fit_ridge(A_tr, y_tr)
             res_try = y_tr - A_tr @ w_try
@@ -269,63 +331,120 @@ class LongTailPWMStabilizer:
             )
             if bic_try < best_bic - 1e-4:
                 best_bic = bic_try
-                selected_specs = trial_specs
+                cand_stage1_specs = trial_specs
                 used_common_pos.add(best_j)
-                used_feature_idx.add(cand_spec[1][0])
-                w_cur = w_try
-                resid_tr = res_try
+                w_tr_screen = w_try
+                resid_screen = res_try
             else:
                 break
 
-        # Evaluate Stage 1 Crystal backbone on untouched confirm vault + MDL tracker
-        # Partition global FWER budget across Stages 2, 3, 4 (`α_g + α_d + α_p = α_global`,
-        # `SAHAProcessMDLAuditTheory.lean`, Theorem 1)!
-        alpha_gates = 0.40 * self.fwer_alpha
-        alpha_dormant = 0.50 * self.fwer_alpha
-        alpha_prior = 0.10 * self.fwer_alpha
+        # Verify Stage 1 candidates sequentially on untouched confirm fold with
+        # Holm alpha_crystal AND strict Two-Part Holdout MDL drop!
+        selected_specs: List[Tuple[str, Tuple[int, ...]]] = []
+        used_feature_idx: set[int] = set()
+        w_cur = np.array([float(np.mean(y_tr))], dtype=np.float64)
+        resid_tr = y_tr - w_cur[0]
+        pred_va_cur = np.full(n_va, w_cur[0], dtype=np.float64)
+        resid_va = y_va - pred_va_cur
 
-        const_bits = 0.5 * math.log2(2.0 * math.pi * math.e)
-        log2_d = math.log2(max(float(d), 2.0))
-        param_bits = 0.5 * math.log2(max(float(n_tr), 2.0))
-
-        def _stage_mdl_bits(mse_va: float, specs: Sequence[Tuple[str, Tuple[int, ...]]], has_prior: bool = False) -> float:
-            # Total dataset-scaled untouched confirm NLL + exact Kraft stage bits (`1b` Crystal,
-            # `3b` Gate, `3b` Dormant, `2b` Prior: `1/2 + 1/8 + 1/8 + 1/4 = 1`) + feature index bits!
-            nll = float(n) * (const_bits + 0.5 * math.log2(max(mse_va, 1e-12)))
-            model_b = 1.0 + param_bits  # intercept + crystal stage tag
-            for kind, _ in specs:
-                if kind == "gate":
-                    model_b += 3.0 + 2.0 * log2_d + param_bits
-                else:
-                    model_b += 1.0 + log2_d + param_bits
-            if has_prior:
-                model_b += 2.0 + param_bits
-            return float(nll + model_b)
-
-        mse_va_null = float(np.mean((y_va - float(np.mean(y_tr))) ** 2))
+        mse_va_null = float(np.mean(resid_va ** 2))
         mdl_null_bits = _stage_mdl_bits(mse_va_null, [], has_prior=False)
 
-        A_va_1 = self._design_matrix(X_va, selected_specs)
-        pred_va_1 = A_va_1 @ w_cur
-        rmse_va_1 = float(np.sqrt(np.mean((y_va - pred_va_1) ** 2)))
+        if cand_stage1_specs:
+            m1 = len(cand_stage1_specs)
+            for rank1, cand_spec in enumerate(cand_stage1_specs):
+                col_tr = self._eval_term(X_tr, cand_spec[0], cand_spec[1])
+                col_va = self._eval_term(X_va, cand_spec[0], cand_spec[1])
+                s_tr = float(np.dot(col_tr - float(np.mean(col_tr)), resid_tr))
+                s_va = float(np.dot(col_va - float(np.mean(col_va)), resid_va))
+                if s_tr * s_va <= 0.0:
+                    continue
+                _, p_two = _sparse_activity_t_stat(col_va, resid_va, min_active=3)
+                # Confirm Holm threshold under `alpha_crystal`
+                if 0.5 * p_two <= alpha_crystal / float(max(m1 - rank1, 1)):
+                    trial_specs = selected_specs + [cand_spec]
+                    A_tr_t = self._design_matrix(X_tr, trial_specs)
+                    w_t = self._fit_ridge(A_tr_t, y_tr)
+                    A_va_t = self._design_matrix(X_va, trial_specs)
+                    pred_va_t = A_va_t @ w_t
+                    mse_cur = float(np.mean(resid_va ** 2))
+                    mse_t = float(np.mean((y_va - pred_va_t) ** 2))
+                    if _stage_mdl_bits(mse_t, trial_specs) < _stage_mdl_bits(mse_cur, selected_specs) - 1e-6:
+                        selected_specs = trial_specs
+                        used_feature_idx.add(cand_spec[1][0])
+                        w_cur = w_t
+                        resid_tr = y_tr - A_tr_t @ w_cur
+                        pred_va_cur = pred_va_t
+                        resid_va = y_va - pred_va_cur
+
+        pred_va_1 = pred_va_cur
+        rmse_va_1 = float(np.sqrt(np.mean(resid_va ** 2)))
         mdl_crystal_bits = _stage_mdl_bits(rmse_va_1 ** 2, selected_specs, has_prior=False)
         common_lin = sorted(s[1][0] for s in selected_specs if s[0] == "lin")
         common_hill = sorted(s[1][0] for s in selected_specs if s[0] == "hill2")
 
         # ----------------------------------------------------------------------
-        # STAGE 2: Context-Gated Epistasis (`x_i * I(x_j > 0)`) BEFORE Rare Peeling!
-        # Peeling strong nonlinear gated pairs FIRST lowers residual variance `s^2` by
-        # ~3–5x, unmasking weak rare 2% long-tail motifs sitting underneath!
+        # STAGE 2: Context-Gated Epistasis (`x_i * I(x_j > thr_j)`) BEFORE Rare Peeling!
+        # Supports BOTH sparse presence gates (`thr_j = 1e-8`) AND dense continuous
+        # physical regime switches (`thr_j = median(x_j_tr)` when `x_j` is dense),
+        # AND discovers PURE context openers (zero linear main effect!) via BOTH:
+        #   (a) variance modulation `corr(open_j, resid_tr^2)`, AND
+        #   (b) sign-flipped interaction modulation `max_i |corr(open_j, resid_tr * x_i)|`
+        #       for top active Stage-1 targets `i` (catches `x_i * I(burial > med)` even
+        #       after Stage 1 peels the average linear slope of `x_i`!).
         # ----------------------------------------------------------------------
-        resid_va = y_va - pred_va_1
-        openers = sorted(set(common_lin) | set(common_hill))[:15]
-        # Vectorized screen across ALL common targets (`occ >= 5%`) against active openers
+        opener_set: List[int] = sorted(set(common_lin) | set(common_hill))[:15]
+        if common_idx and self.max_context_gates > 0:
+            open_cols: List[np.ndarray] = []
+            open_j_ids: List[int] = []
+            for j in common_idx:
+                if j in opener_set:
+                    continue
+                frac_pos = float(np.mean(X_tr[:, j] > 1e-8))
+                thr_j = 1e-8 if (0.05 <= frac_pos <= 0.90) else float(np.median(X_tr[:, j]))
+                o_tr = (X_tr[:, j] > thr_j).astype(np.float64)
+                p_o = float(np.mean(o_tr))
+                if p_o < 0.03 or p_o > 0.97:
+                    continue
+                oc = o_tr - p_o
+                on = float(np.linalg.norm(oc))
+                if on > 1e-10:
+                    open_cols.append(oc / on)
+                    open_j_ids.append(j)
+            if open_cols:
+                O_unit = np.column_stack(open_cols)  # (n_tr, M_open)
+                # Probe matrix: [resid_tr^2, resid_tr * x_{i1}, ..., resid_tr * x_{ik}]
+                probes: List[np.ndarray] = [resid_tr * resid_tr]
+                top_lin_targets = list(dict.fromkeys(common_lin + common_hill))[:10]
+                for ti in top_lin_targets:
+                    probes.append(resid_tr * X_tr[:, ti])
+                P_mat = np.column_stack(probes)
+                P_c = P_mat - np.mean(P_mat, axis=0, keepdims=True)
+                P_n = np.linalg.norm(P_c, axis=0, keepdims=True) + 1e-12
+                P_unit = P_c / P_n
+                # Max absolute correlation across all probes in ONE vectorized matmul!
+                max_scores = np.max(np.abs(O_unit.T @ P_unit), axis=1)
+                top_het = np.argsort(-max_scores)[:10]
+                het_thr = min(0.08, 2.8 / math.sqrt(float(max(n_tr, 10))))
+                for pos in top_het:
+                    if float(max_scores[pos]) > het_thr:
+                        opener_set.append(open_j_ids[int(pos)])
+        openers = opener_set
+        # Vectorized screen across ALL common targets (`occ >= 5%`) against active + heteroskedastic openers
         gate_target_pool = sorted(set(common_idx) | used_feature_idx)
-        gate_cands: List[Tuple[float, int, int]] = []
+        gate_cands: List[Tuple[float, int, int, float]] = []
+        corr_floor = min(0.10, 3.0 / math.sqrt(float(max(n_tr, 10))))
         if openers and gate_target_pool and self.max_context_gates > 0:
             X_pool_tr = X_tr[:, gate_target_pool]
             for j in openers:
-                open_tr = (X_tr[:, j] > 1e-8).astype(np.float64)
+                frac_pos = float(np.mean(X_tr[:, j] > 1e-8))
+                if 0.05 <= frac_pos <= 0.90:
+                    thr_j = 1e-8
+                else:
+                    thr_j = float(np.median(X_tr[:, j]))
+                open_tr = (X_tr[:, j] > thr_j).astype(np.float64)
+                if float(np.mean(open_tr)) < 0.03 or float(np.mean(open_tr)) > 0.97:
+                    continue
                 G_mat = X_pool_tr * open_tr[:, None]
                 G_c = G_mat - np.mean(G_mat, axis=0, keepdims=True)
                 r_c = resid_tr - float(np.mean(resid_tr))
@@ -339,28 +458,29 @@ class LongTailPWMStabilizer:
                 top_local = np.argsort(-corrs)[:6]
                 for pos in top_local:
                     i = gate_target_pool[int(pos)]
-                    if i == j or corrs[pos] < 0.12:
+                    if i == j or corrs[pos] < corr_floor:
                         continue
                     t_g, _ = _sparse_activity_t_stat(G_mat[:, int(pos)], resid_tr, min_active=5)
                     if t_g > 3.2:
-                        gate_cands.append((t_g, i, j))
+                        gate_cands.append((t_g, i, j, thr_j))
         gate_cands.sort(key=lambda t: -t[0])
         gate_cands = gate_cands[: max(self.max_context_gates * 4, 24)]
 
         context_gates: List[Tuple[int, int]] = []
         if gate_cands:
             m_g = len(gate_cands)
-            for rank_g, (_, i, j) in enumerate(gate_cands):
+            for rank_g, (_, i, j, thr_j) in enumerate(gate_cands):
                 if len(context_gates) >= self.max_context_gates:
                     break
-                col_tr = X_tr[:, i] * (X_tr[:, j] > 1e-8).astype(np.float64)
-                col_va = X_va[:, i] * (X_va[:, j] > 1e-8).astype(np.float64)
+                col_tr = X_tr[:, i] * (X_tr[:, j] > thr_j).astype(np.float64)
+                col_va = X_va[:, i] * (X_va[:, j] > thr_j).astype(np.float64)
                 s_tr = float(np.dot(col_tr - float(np.mean(col_tr)), resid_tr))
                 s_va = float(np.dot(col_va - float(np.mean(col_va)), resid_va))
                 if s_tr * s_va <= 0.0:
                     continue
                 _, p_two = _sparse_activity_t_stat(col_va, resid_va, min_active=3)
                 if 0.5 * p_two <= alpha_gates / float(max(m_g - rank_g, 1)):
+                    self.gate_thresholds_[(i, j)] = thr_j
                     trial_specs = selected_specs + [("gate", (i, j))]
                     A_tr_t = self._design_matrix(X_tr, trial_specs)
                     w_t = self._fit_ridge(A_tr_t, y_tr)
@@ -375,6 +495,8 @@ class LongTailPWMStabilizer:
                         resid_tr = y_tr - A_tr_t @ w_cur
                         resid_va = y_va - pred_va_t
                         context_gates.append((i, j))
+                    else:
+                        self.gate_thresholds_.pop((i, j), None)
 
         rmse_after_gates = float(np.sqrt(np.mean(resid_va ** 2)))
         mdl_after_gates_bits = _stage_mdl_bits(rmse_after_gates ** 2, selected_specs, has_prior=False)
@@ -420,7 +542,7 @@ class LongTailPWMStabilizer:
                 if best_idx < 0 or best_p > holm_thr:
                     break
                 remaining.remove(best_idx)
-                trial_specs = selected_specs + [("lin", (best_idx,))]
+                trial_specs = selected_specs + [("dormant", (best_idx,))]
                 A_tr_t = self._design_matrix(X_tr, trial_specs)
                 w_t = self._fit_ridge(A_tr_t, y_tr)
                 A_va_t = self._design_matrix(X_va, trial_specs)
@@ -436,7 +558,7 @@ class LongTailPWMStabilizer:
                     dormant_recovered.append(best_idx)
                     used_feature_idx.add(best_idx)
 
-        rmse_va_2 = rmse_after_gates
+        rmse_va_2 = float(np.sqrt(np.mean(resid_va ** 2)))
 
         # Refit final Crystal weights on train (keeping untouched confirm strictly for Stage 4 & report!)
         self.term_specs_ = list(selected_specs)
@@ -445,10 +567,13 @@ class LongTailPWMStabilizer:
 
         # ----------------------------------------------------------------------
         # STAGE 4: Stabilized Orthogonal Prior Injection (`⟨f_C, f_prior^⊥⟩ = 0`)
+        # Enforces BOTH one-sided confirm `p_one <= alpha_prior` AND strict Two-Part MDL drop!
         # ----------------------------------------------------------------------
         self.prior_weights_ = None
         self.prior_alpha_ = 0.0
         self.prior_proj_coef_ = 0.0
+        self.prior_mu_p_ = 0.0
+        self.prior_mu_c_ = 0.0
         prior_orth_dot = 0.0
 
         # Store training Mahalanobis baseline for far-OOD shrinkage
@@ -465,35 +590,54 @@ class LongTailPWMStabilizer:
                 raise ValueError(f"prior_weights length {len(pw)} != feature dim {d}")
             f_c_tr = self.predict_crystal(X_tr)
             f_p_tr_raw = X_tr @ pw
-            fc_n2 = float(np.dot(f_c_tr, f_c_tr))
-            proj_c = float(np.dot(f_c_tr, f_p_tr_raw) / fc_n2) if fc_n2 > 1e-12 else 0.0
-            f_p_tr_orth = f_p_tr_raw - proj_c * f_c_tr
+            # Exact orthogonal projection against BOTH intercept `1` and `f_C`:
+            # guarantees `<1, f_p^perp> = 0` AND `<f_C, f_p^perp> = 0` simultaneously!
+            mu_c = float(np.mean(f_c_tr))
+            mu_p = float(np.mean(f_p_tr_raw))
+            fc_c = f_c_tr - mu_c
+            fp_c = f_p_tr_raw - mu_p
+            fc_n2 = float(np.dot(fc_c, fc_c))
+            proj_c = float(np.dot(fc_c, fp_c) / fc_n2) if fc_n2 > 1e-12 else 0.0
+            f_p_tr_orth = fp_c - proj_c * fc_c
             prior_orth_dot = abs(float(np.dot(f_c_tr, f_p_tr_orth)))
 
-            # Fit optimal non-negative mixing scale `alpha` on confirm residual (Kantorovich gate!)
+            # Estimate optimal alpha on train residual, verify strictly on untouched confirm!
             f_c_va = pred_va_final
-            f_p_va_orth = (X_va @ pw) - proj_c * f_c_va
+            f_p_va_orth = ((X_va @ pw) - mu_p) - proj_c * (f_c_va - mu_c)
             denom = float(np.dot(f_p_va_orth, f_p_va_orth))
             if denom > 1e-12:
-                # Estimate optimal alpha on train residual, verify strictly on untouched confirm!
                 alpha_tr = float(np.dot(f_p_tr_orth, y_tr - f_c_tr)) / max(float(np.dot(f_p_tr_orth, f_p_tr_orth)), 1e-12)
                 alpha_tr = float(np.clip(alpha_tr, 0.0, 1.0))
                 if alpha_tr > 1e-4:
+                    r_va_base = y_va - f_c_va
+                    s_va_p = float(np.dot(f_p_va_orth - float(np.mean(f_p_va_orth)), r_va_base))
+                    _, p_two_p = _sparse_activity_t_stat(f_p_va_orth, r_va_base, min_active=3)
                     cand_va = f_c_va + alpha_tr * f_p_va_orth
-                    mse_base = float(np.mean((y_va - f_c_va) ** 2))
+                    mse_base = float(np.mean(r_va_base ** 2))
                     mse_cand = float(np.mean((y_va - cand_va) ** 2))
-                    # Accept ONLY if it strictly lowers Two-Part Holdout MDL (zero-damage gate!)
-                    if _stage_mdl_bits(mse_cand, selected_specs, has_prior=True) < _stage_mdl_bits(mse_base, selected_specs, has_prior=False) - 1e-6:
+                    # Accept ONLY if sign agrees, `p_one <= alpha_prior`, AND strict MDL drop!
+                    if (
+                        s_va_p > 0.0
+                        and 0.5 * p_two_p <= alpha_prior
+                        and _stage_mdl_bits(mse_cand, selected_specs, has_prior=True)
+                        < _stage_mdl_bits(mse_base, selected_specs, has_prior=False) - 1e-6
+                    ):
                         self.prior_weights_ = pw.copy()
                         self.prior_alpha_ = alpha_tr
                         self.prior_proj_coef_ = proj_c
+                        self.prior_mu_p_ = mu_p
+                        self.prior_mu_c_ = mu_c
                         pred_va_final = cand_va
 
         rmse_final = float(np.sqrt(np.mean((y_va - pred_va_final) ** 2)))
         var_va = float(np.var(y_va)) + 1e-12
         r2_final = 1.0 - (rmse_final ** 2) / var_va
         mdl_final_bits = _stage_mdl_bits(rmse_final ** 2, selected_specs, has_prior=(self.prior_alpha_ > 0.0))
-        mdl_monotone_ok = (mdl_after_gates_bits <= mdl_crystal_bits + 1e-6) and (mdl_final_bits <= mdl_after_gates_bits + 1e-6)
+        mdl_monotone_ok = (
+            (mdl_crystal_bits <= mdl_null_bits + 1e-6)
+            and (mdl_after_gates_bits <= mdl_crystal_bits + 1e-6)
+            and (mdl_final_bits <= mdl_after_gates_bits + 1e-6)
+        )
 
         rep = LongTailPWMReport(
             n_features=d,
@@ -506,11 +650,13 @@ class LongTailPWMStabilizer:
             prior_injection_alpha=self.prior_alpha_,
             prior_orthogonality_dot=prior_orth_dot,
             confirm_rmse_crystal_only=rmse_va_1,
+            confirm_rmse_after_gates=rmse_after_gates,
             confirm_rmse_after_dormant=rmse_va_2,
             confirm_rmse_final=rmse_final,
             confirm_r2_final=r2_final,
             n_total_active_features=len(set(common_lin) | set(common_hill) | set(dormant_recovered) | {i for i, _ in context_gates}),
             fwer_alpha_global=self.fwer_alpha,
+            alpha_budget_crystal=alpha_crystal,
             alpha_budget_gates=alpha_gates,
             alpha_budget_dormant=alpha_dormant,
             alpha_budget_prior=alpha_prior,
@@ -542,7 +688,7 @@ class LongTailPWMStabilizer:
         Xa = np.atleast_2d(np.asarray(X, dtype=np.float64))
         f_c = self.predict_crystal(Xa)
         if self.prior_weights_ is not None and self.prior_alpha_ > 0.0:
-            f_p_orth = (Xa @ self.prior_weights_) - self.prior_proj_coef_ * f_c
+            f_p_orth = ((Xa @ self.prior_weights_) - self.prior_mu_p_) - self.prior_proj_coef_ * (f_c - self.prior_mu_c_)
             return f_c + self.prior_alpha_ * self.ood_gate(Xa) * f_p_orth
         return f_c
 

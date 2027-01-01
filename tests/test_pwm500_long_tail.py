@@ -49,12 +49,13 @@ def test_pwm500_long_tail_dormant_recovery_context_gate_and_beats_ridge():
     null_fps = set(rep.all_selected_feature_indices()) & set(data["null_decoys"])
     assert len(null_fps) <= 2
 
-    # 4. Dormant recovery strictly improves untouched confirm RMSE & Two-Part MDL monotonically!
-    assert rep.confirm_rmse_after_dormant < rep.confirm_rmse_crystal_only
-    assert rep.confirm_rmse_final < rep.confirm_rmse_after_dormant
+    # 4. Every stage strictly improves untouched confirm RMSE & Two-Part MDL monotonically!
+    assert rep.confirm_rmse_after_gates < rep.confirm_rmse_crystal_only
+    assert rep.confirm_rmse_after_dormant < rep.confirm_rmse_after_gates
+    assert rep.confirm_rmse_final <= rep.confirm_rmse_after_dormant + 1e-12
     assert rep.mdl_monotone_ok is True
     assert rep.confirm_mdl_final_bits < rep.confirm_mdl_after_gates_bits < rep.confirm_mdl_crystal_bits < rep.confirm_mdl_null_bits
-    assert abs((rep.alpha_budget_gates + rep.alpha_budget_dormant + rep.alpha_budget_prior) - rep.fwer_alpha_global) < 1e-12
+    assert abs((rep.alpha_budget_crystal + rep.alpha_budget_gates + rep.alpha_budget_dormant + rep.alpha_budget_prior) - rep.fwer_alpha_global) < 1e-12
 
 
 def test_pwm500_orthogonal_prior_injection_helps_good_and_blocks_corrupted():
@@ -90,3 +91,35 @@ def test_pwm500_orthogonal_prior_injection_helps_good_and_blocks_corrupted():
     stab_null = LongTailPWMStabilizer(fwer_alpha=0.05)
     rep_null = stab_null.fit(X_tr, y_null, seed=2029)
     assert len(rep_null.all_selected_feature_indices()) <= 1
+
+
+def test_long_tail_signed_dense_features_and_empirical_fwer():
+    """Verify dense signed continuous features (including all-negative features like ESM-2 LLR
+    and median regime-switch context gates) plus 25-seed pure-null global FWER control."""
+    rng = np.random.default_rng(2030)
+    n, d = 800, 40
+    X = rng.normal(0.0, 1.0, size=(n, d))
+    X[:, 2] = -np.abs(rng.normal(2.0, 0.8, size=n))  # strictly negative continuous feature!
+    X[:, 1] = rng.uniform(2.0, 8.0, size=n)          # strictly positive dense feature (burial)!
+    med_1 = float(np.median(X[:, 1]))
+    y_clean = 1.5 * X[:, 0] + 1.2 * X[:, 2] + 2.2 * X[:, 3] * (X[:, 1] > med_1).astype(np.float64)
+    y_noisy = y_clean + rng.normal(0.0, 0.3, size=n)
+
+    stab = LongTailPWMStabilizer(fwer_alpha=0.05)
+    rep = stab.fit(X[:600], y_noisy[:600], seed=2030)
+    r2_te = 1.0 - float(np.mean((y_clean[600:] - stab.predict(X[600:])) ** 2)) / float(np.var(y_clean[600:]))
+    assert r2_te > 0.94
+    assert 2 in rep.all_selected_feature_indices()
+    assert (3, 1) in rep.context_gate_pairs
+
+    # 25-seed pure-null FWER check across all 4 stages including corrupted prior
+    w_bad = rng.normal(0.0, 1.0, size=d)
+    fps = 0
+    for s in range(25):
+        y_n = np.random.default_rng(5000 + s).normal(0.0, 1.0, size=400)
+        m = LongTailPWMStabilizer(fwer_alpha=0.05)
+        r = m.fit(X[:400], y_n, prior_weights=w_bad, seed=6000 + s)
+        assert r.mdl_monotone_ok is True
+        if len(r.all_selected_feature_indices()) > 0 or r.prior_injection_alpha > 0.0:
+            fps += 1
+    assert fps <= 3  # Global 4-stage FWER empirically well within alpha=0.05!

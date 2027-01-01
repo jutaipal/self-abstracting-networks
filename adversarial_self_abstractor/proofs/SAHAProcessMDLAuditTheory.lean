@@ -35,18 +35,19 @@ namespace SAHAProcessMDLAudit
 -- THEOREM 1: MULTI-STAGE ALPHA-SPENDING GLOBAL FWER CONTROL
 -- ==============================================================================
 
-/-- **THEOREM 1 (Global FWER Bound Across Sequential SAHA Stages):**
-    When Stage 2 (Context-Gates), Stage 3 (Dormant Rare Peeling), and Stage 4
-    (Orthogonal Prior Gate) have individual error bounds `e2 ≤ α2`, `e3 ≤ α3`,
-    `e4 ≤ α4` under an alpha-spending budget `α2 + α3 + α4 ≤ α_global`, the
-    union-bound global FWER across the entire SAHA run satisfies:
-      `e2 + e3 + e4 ≤ α_global`! -/
+/-- **THEOREM 1 (Global FWER Bound Across ALL FOUR Sequential SAHA Stages):**
+    When Stage 1 (Common Crystal), Stage 2 (Context-Gates), Stage 3 (Dormant Rare
+    Peeling), and Stage 4 (Orthogonal Prior Gate) have individual error bounds
+    `e1 ≤ α1`, `e2 ≤ α2`, `e3 ≤ α3`, `e4 ≤ α4` under a full 4-stage alpha-spending
+    budget `α1 + α2 + α3 + α4 ≤ α_global`, the union-bound global FWER across the
+    entire SAHA run satisfies:
+      `e1 + e2 + e3 + e4 ≤ α_global`! -/
 theorem saha_stage_alpha_spending_controls_global_fwer
-    (e2 e3 e4 α2 α3 α4 α_global : Nat)
-    (h2 : e2 ≤ α2) (h3 : e3 ≤ α3) (h4 : e4 ≤ α4)
-    (hBudget : α2 + α3 + α4 ≤ α_global) :
-    e2 + e3 + e4 ≤ α_global := by
-  exact Nat.le_trans (Nat.add_le_add (Nat.add_le_add h2 h3) h4) hBudget
+    (e1 e2 e3 e4 α1 α2 α3 α4 α_global : Nat)
+    (h1 : e1 ≤ α1) (h2 : e2 ≤ α2) (h3 : e3 ≤ α3) (h4 : e4 ≤ α4)
+    (hBudget : α1 + α2 + α3 + α4 ≤ α_global) :
+    e1 + e2 + e3 + e4 ≤ α_global := by
+  exact Nat.le_trans (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add h1 h2) h3) h4) hBudget
 
 -- ==============================================================================
 -- THEOREM 2: EXACT 4-STAGE KRAFT PREFIX CODE (`1/2 + 1/8 + 1/8 + 1/4 = 1`)
