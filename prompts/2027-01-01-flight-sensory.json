@@ -1,0 +1,17 @@
+{
+  "date": "2027-01-01",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "base": "28ba49bb11baa78611d971c5a0c4c04cbca8d2d0",
+  "branch": "urHASA-connectome-mdl",
+  "research_commits": [
+    "d4934265bbd22f7a1fdf24ecc120fccc20a5209b",
+    "1458ee07b345ced802146be2c0cc5c565cf425f7",
+    "a2784764062d604951768b543fcfc6d8af398f33",
+    "72597af4a5796ad8c5984a2a1a30d613530b7ffb"
+  ],
+  "prompts": [
+    "OK, fix both and rerun. Can you find recordings where visual or haltere input is perturbed independently of body motion, and use urH-ASA to derive the distributed flight controller and test it on held-out manoeuvres in all 6 DOF?"
+  ],
+  "attachment": "Visual-pathways.pdf"
+}
