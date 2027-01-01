@@ -1,0 +1,240 @@
+{
+ "audit": {
+  "train": [
+   2008,
+   99,
+   99
+  ],
+  "valid": [
+   712,
+   45,
+   45
+  ],
+  "layout": [
+   1424,
+   45,
+   45
+  ],
+  "new20": [
+   384,
+   12,
+   3
+  ],
+  "new36": [
+   384,
+   12,
+   3
+  ],
+  "far36": [
+   3584,
+   112,
+   28
+  ]
+ },
+ "panels": {
+  "far36": {
+   "writer": {
+    "n": 168,
+    "hits": 168,
+    "joint": 1.0,
+    "accuracy": 1.0,
+    "coverage": 1.0,
+    "answered": 1.0,
+    "false_emissions": 0,
+    "base_numeric": 1.0,
+    "reverse_numeric": 1.0,
+    "reversed_both": 1.0,
+    "base_both": 1.0,
+    "double_numeric": 1.0,
+    "per_prompt": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "numeric_pair_given_base": 1.0,
+    "comparison": 1.0,
+    "comparison_coverage": 1.0,
+    "seen_comparison": 1.0,
+    "reverse_comparison": 1.0,
+    "reversed_joint": 1.0,
+    "double_comparison": 1.0,
+    "ties": 1.0,
+    "gap1": 1.0,
+    "seconds": 0.5927063249982893
+   },
+   "lookup": {
+    "n": 168,
+    "hits": 0,
+    "joint": 0.0,
+    "accuracy": 0.0,
+    "coverage": 0.0,
+    "answered": null,
+    "false_emissions": 0,
+    "base_numeric": 0.0,
+    "reverse_numeric": 0.0,
+    "reversed_both": 0.0,
+    "base_both": 0.0,
+    "double_numeric": 0.0,
+    "per_prompt": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "numeric_pair_given_base": null,
+    "comparison": 0.0,
+    "comparison_coverage": 0.0,
+    "seen_comparison": 0.0,
+    "reverse_comparison": 0.0,
+    "reversed_joint": 0.0,
+    "double_comparison": 0.0,
+    "ties": 0.0,
+    "gap1": 0.0,
+    "seconds": 0.11366098500002408
+   },
+   "direct": {
+    "n": 168,
+    "hits": 0,
+    "joint": 0.0,
+    "accuracy": 0.75,
+    "coverage": 0.75,
+    "answered": 1.0,
+    "false_emissions": 0,
+    "base_numeric": 1.0,
+    "reverse_numeric": 0.0,
+    "reversed_both": 0.0,
+    "base_both": 1.0,
+    "double_numeric": 0.0,
+    "per_prompt": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "numeric_pair_given_base": 0.0,
+    "comparison": 1.0,
+    "comparison_coverage": 1.0,
+    "seen_comparison": 1.0,
+    "reverse_comparison": 1.0,
+    "reversed_joint": 1.0,
+    "double_comparison": 1.0,
+    "ties": 0.75,
+    "gap1": 0.75,
+    "seconds": 0.3976429750000534
+   },
+   "oracle": {
+    "n": 168,
+    "hits": 168,
+    "joint": 1.0,
+    "accuracy": 1.0,
+    "coverage": 1.0,
+    "answered": 1.0,
+    "false_emissions": 0,
+    "base_numeric": 1.0,
+    "reverse_numeric": 1.0,
+    "reversed_both": 1.0,
+    "base_both": 1.0,
+    "double_numeric": 1.0,
+    "per_prompt": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "numeric_pair_given_base": 1.0,
+    "comparison": 1.0,
+    "comparison_coverage": 1.0,
+    "seen_comparison": 1.0,
+    "reverse_comparison": 1.0,
+    "reversed_joint": 1.0,
+    "double_comparison": 1.0,
+    "ties": 1.0,
+    "gap1": 1.0
+   },
+   "counter_joint": 0.0
+  }
+ },
+ "code": [
+  {
+   "X": 2,
+   "Y": 5,
+   "Z": 4,
+   "U": 0,
+   "V": 1,
+   "A": 10,
+   "B": 9,
+   "C": 7,
+   "D": 6,
+   "E": 3,
+   "F": 8
+  },
+  [
+   3,
+   5,
+   4
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  true
+ ],
+ "long_numeric": [
+  40,
+  40
+ ],
+ "long_all": [
+  60,
+  60
+ ]
+}
