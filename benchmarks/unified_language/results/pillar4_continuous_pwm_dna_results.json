@@ -1,0 +1,437 @@
+{
+  "part_a_locked_mpra": {
+    "FHS_DeNovo_Exact8mer_v1": {
+      "id_rmse_mean": 0.8457,
+      "ood_rmse_mean": 0.8897,
+      "rare_dimer_rmse_mean": 1.8597,
+      "ood_cat_pct_mean": 8.13,
+      "runs": [
+        {
+          "id_rmse": 0.5053,
+          "ood_rmse": 0.4457,
+          "rare_dimer_rmse": 0.5216,
+          "ood_cat_pct": 2.4,
+          "seed": 0,
+          "n_nodes": 13,
+          "n_motifs": 20
+        },
+        {
+          "id_rmse": 0.8311,
+          "ood_rmse": 1.0257,
+          "rare_dimer_rmse": 2.4797,
+          "ood_cat_pct": 9.0,
+          "seed": 1,
+          "n_nodes": 12,
+          "n_motifs": 19
+        },
+        {
+          "id_rmse": 1.2008,
+          "ood_rmse": 1.1978,
+          "rare_dimer_rmse": 2.5779,
+          "ood_cat_pct": 13.0,
+          "seed": 2,
+          "n_nodes": 6,
+          "n_motifs": 20
+        }
+      ]
+    },
+    "FHS_DeNovo_ContinuousPWM_v2": {
+      "id_rmse_mean": 1.0749,
+      "ood_rmse_mean": 1.2906,
+      "rare_dimer_rmse_mean": 3.2825,
+      "ood_cat_pct_mean": 15.67,
+      "runs": [
+        {
+          "id_rmse": 1.4048,
+          "ood_rmse": 1.5622,
+          "rare_dimer_rmse": 3.682,
+          "ood_cat_pct": 20.4,
+          "seed": 0,
+          "n_nodes": 6,
+          "n_pwms": 20
+        },
+        {
+          "id_rmse": 0.9365,
+          "ood_rmse": 1.1547,
+          "rare_dimer_rmse": 2.6828,
+          "ood_cat_pct": 15.8,
+          "seed": 1,
+          "n_nodes": 7,
+          "n_pwms": 20
+        },
+        {
+          "id_rmse": 0.8834,
+          "ood_rmse": 1.1549,
+          "rare_dimer_rmse": 3.4828,
+          "ood_cat_pct": 10.8,
+          "seed": 2,
+          "n_nodes": 10,
+          "n_pwms": 20
+        }
+      ]
+    }
+  },
+  "part_b_degenerate_varwidth": {
+    "DegenerateVarWidth_MPRA_Compound": {
+      "summary": {
+        "CNN_1D_Huber": {
+          "id_rmse_mean": 1.524,
+          "ood_rmse_mean": 1.7932,
+          "rare_dimer_rmse_mean": 4.1781,
+          "ood_cat_pct_mean": 36.93,
+          "n_nodes_mean": 0.0,
+          "n_pwms_mean": 0.0,
+          "true_pwm_recall_8_mean": 0.0
+        },
+        "FHS_DeNovo_Exact8mer_v1": {
+          "id_rmse_mean": 1.4887,
+          "ood_rmse_mean": 1.755,
+          "rare_dimer_rmse_mean": 3.7716,
+          "ood_cat_pct_mean": 38.07,
+          "n_nodes_mean": 6.33,
+          "n_pwms_mean": 10.33,
+          "true_pwm_recall_8_mean": 0.0
+        },
+        "FHS_DeNovo_ContinuousPWM_v2": {
+          "id_rmse_mean": 1.0305,
+          "ood_rmse_mean": 1.2872,
+          "rare_dimer_rmse_mean": 2.4498,
+          "ood_cat_pct_mean": 23.0,
+          "n_nodes_mean": 6.67,
+          "n_pwms_mean": 18.0,
+          "true_pwm_recall_8_mean": 8.0
+        }
+      },
+      "runs": {
+        "CNN_1D_Huber": [
+          {
+            "id_rmse": 1.6406,
+            "ood_rmse": 1.891,
+            "rare_dimer_rmse": 4.7263,
+            "ood_cat_pct": 38.6,
+            "seed": 0,
+            "n_nodes": 0
+          },
+          {
+            "id_rmse": 1.5383,
+            "ood_rmse": 1.7996,
+            "rare_dimer_rmse": 4.1523,
+            "ood_cat_pct": 36.8,
+            "seed": 1,
+            "n_nodes": 0
+          },
+          {
+            "id_rmse": 1.3931,
+            "ood_rmse": 1.689,
+            "rare_dimer_rmse": 3.6556,
+            "ood_cat_pct": 35.4,
+            "seed": 2,
+            "n_nodes": 0
+          }
+        ],
+        "FHS_DeNovo_Exact8mer_v1": [
+          {
+            "id_rmse": 1.5469,
+            "ood_rmse": 1.8283,
+            "rare_dimer_rmse": 4.7771,
+            "ood_cat_pct": 37.6,
+            "seed": 0,
+            "n_nodes": 5,
+            "n_motifs": 11
+          },
+          {
+            "id_rmse": 1.4888,
+            "ood_rmse": 1.7413,
+            "rare_dimer_rmse": 4.0824,
+            "ood_cat_pct": 35.0,
+            "seed": 1,
+            "n_nodes": 5,
+            "n_motifs": 10
+          },
+          {
+            "id_rmse": 1.4304,
+            "ood_rmse": 1.6954,
+            "rare_dimer_rmse": 2.4553,
+            "ood_cat_pct": 41.6,
+            "seed": 2,
+            "n_nodes": 9,
+            "n_motifs": 10
+          }
+        ],
+        "FHS_DeNovo_ContinuousPWM_v2": [
+          {
+            "id_rmse": 1.129,
+            "ood_rmse": 1.3778,
+            "rare_dimer_rmse": 3.0023,
+            "ood_cat_pct": 22.4,
+            "seed": 0,
+            "n_nodes": 6,
+            "n_pwms": 18,
+            "true_pwm_recall_8": 8
+          },
+          {
+            "id_rmse": 1.0646,
+            "ood_rmse": 1.2658,
+            "rare_dimer_rmse": 2.611,
+            "ood_cat_pct": 25.0,
+            "seed": 1,
+            "n_nodes": 6,
+            "n_pwms": 18,
+            "true_pwm_recall_8": 8
+          },
+          {
+            "id_rmse": 0.8979,
+            "ood_rmse": 1.218,
+            "rare_dimer_rmse": 1.7361,
+            "ood_cat_pct": 21.6,
+            "seed": 2,
+            "n_nodes": 8,
+            "n_pwms": 18,
+            "true_pwm_recall_8": 8
+          }
+        ]
+      }
+    },
+    "DegeneratePlanted_NULL": {
+      "summary": {
+        "CNN_1D_Huber": {
+          "id_rmse_mean": 0.0118,
+          "ood_rmse_mean": 0.0121,
+          "rare_dimer_rmse_mean": 0.011,
+          "ood_cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0,
+          "n_pwms_mean": 0.0,
+          "true_pwm_recall_8_mean": 0.0
+        },
+        "FHS_DeNovo_Exact8mer_v1": {
+          "id_rmse_mean": 0.0047,
+          "ood_rmse_mean": 0.0047,
+          "rare_dimer_rmse_mean": 0.0047,
+          "ood_cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0,
+          "n_pwms_mean": 10.0,
+          "true_pwm_recall_8_mean": 0.0
+        },
+        "FHS_DeNovo_ContinuousPWM_v2": {
+          "id_rmse_mean": 0.0047,
+          "ood_rmse_mean": 0.0047,
+          "rare_dimer_rmse_mean": 0.0047,
+          "ood_cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0,
+          "n_pwms_mean": 18.0,
+          "true_pwm_recall_8_mean": 0.0
+        }
+      },
+      "runs": {
+        "CNN_1D_Huber": [
+          {
+            "id_rmse": 0.01,
+            "ood_rmse": 0.011,
+            "rare_dimer_rmse": 0.0099,
+            "ood_cat_pct": 0.0,
+            "seed": 0,
+            "n_nodes": 0
+          },
+          {
+            "id_rmse": 0.0129,
+            "ood_rmse": 0.0132,
+            "rare_dimer_rmse": 0.0137,
+            "ood_cat_pct": 0.0,
+            "seed": 1,
+            "n_nodes": 0
+          },
+          {
+            "id_rmse": 0.0126,
+            "ood_rmse": 0.0121,
+            "rare_dimer_rmse": 0.0095,
+            "ood_cat_pct": 0.0,
+            "seed": 2,
+            "n_nodes": 0
+          }
+        ],
+        "FHS_DeNovo_Exact8mer_v1": [
+          {
+            "id_rmse": 0.0053,
+            "ood_rmse": 0.0053,
+            "rare_dimer_rmse": 0.0053,
+            "ood_cat_pct": 0.0,
+            "seed": 0,
+            "n_nodes": 0,
+            "n_motifs": 9
+          },
+          {
+            "id_rmse": 0.0023,
+            "ood_rmse": 0.0023,
+            "rare_dimer_rmse": 0.0023,
+            "ood_cat_pct": 0.0,
+            "seed": 1,
+            "n_nodes": 0,
+            "n_motifs": 10
+          },
+          {
+            "id_rmse": 0.0064,
+            "ood_rmse": 0.0064,
+            "rare_dimer_rmse": 0.0064,
+            "ood_cat_pct": 0.0,
+            "seed": 2,
+            "n_nodes": 0,
+            "n_motifs": 11
+          }
+        ],
+        "FHS_DeNovo_ContinuousPWM_v2": [
+          {
+            "id_rmse": 0.0053,
+            "ood_rmse": 0.0053,
+            "rare_dimer_rmse": 0.0053,
+            "ood_cat_pct": 0.0,
+            "seed": 0,
+            "n_nodes": 0,
+            "n_pwms": 18,
+            "true_pwm_recall_8": 0
+          },
+          {
+            "id_rmse": 0.0023,
+            "ood_rmse": 0.0023,
+            "rare_dimer_rmse": 0.0023,
+            "ood_cat_pct": 0.0,
+            "seed": 1,
+            "n_nodes": 0,
+            "n_pwms": 18,
+            "true_pwm_recall_8": 0
+          },
+          {
+            "id_rmse": 0.0064,
+            "ood_rmse": 0.0064,
+            "rare_dimer_rmse": 0.0064,
+            "ood_cat_pct": 0.0,
+            "seed": 2,
+            "n_nodes": 0,
+            "n_pwms": 18,
+            "true_pwm_recall_8": 0
+          }
+        ]
+      }
+    },
+    "DegenerateRandomACGT_NULL": {
+      "summary": {
+        "CNN_1D_Huber": {
+          "id_rmse_mean": 0.0152,
+          "ood_rmse_mean": 0.0156,
+          "rare_dimer_rmse_mean": 0.0,
+          "ood_cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0,
+          "n_pwms_mean": 0.0,
+          "true_pwm_recall_8_mean": 0.0
+        },
+        "FHS_DeNovo_Exact8mer_v1": {
+          "id_rmse_mean": 0.006,
+          "ood_rmse_mean": 0.006,
+          "rare_dimer_rmse_mean": 0.0,
+          "ood_cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0,
+          "n_pwms_mean": 0.0,
+          "true_pwm_recall_8_mean": 0.0
+        },
+        "FHS_DeNovo_ContinuousPWM_v2": {
+          "id_rmse_mean": 0.006,
+          "ood_rmse_mean": 0.006,
+          "rare_dimer_rmse_mean": 0.0,
+          "ood_cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0,
+          "n_pwms_mean": 0.0,
+          "true_pwm_recall_8_mean": 0.0
+        }
+      },
+      "runs": {
+        "CNN_1D_Huber": [
+          {
+            "id_rmse": 0.0276,
+            "ood_rmse": 0.0268,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "seed": 0,
+            "n_nodes": 0
+          },
+          {
+            "id_rmse": 0.0053,
+            "ood_rmse": 0.0066,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "seed": 1,
+            "n_nodes": 0
+          },
+          {
+            "id_rmse": 0.0128,
+            "ood_rmse": 0.0134,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "seed": 2,
+            "n_nodes": 0
+          }
+        ],
+        "FHS_DeNovo_Exact8mer_v1": [
+          {
+            "id_rmse": 0.0047,
+            "ood_rmse": 0.0047,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "seed": 0,
+            "n_nodes": 0,
+            "n_motifs": 0
+          },
+          {
+            "id_rmse": 0.0004,
+            "ood_rmse": 0.0004,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "seed": 1,
+            "n_nodes": 0,
+            "n_motifs": 0
+          },
+          {
+            "id_rmse": 0.0129,
+            "ood_rmse": 0.0129,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "seed": 2,
+            "n_nodes": 0,
+            "n_motifs": 0
+          }
+        ],
+        "FHS_DeNovo_ContinuousPWM_v2": [
+          {
+            "id_rmse": 0.0047,
+            "ood_rmse": 0.0047,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "seed": 0,
+            "n_nodes": 0,
+            "n_pwms": 0,
+            "true_pwm_recall_8": 0
+          },
+          {
+            "id_rmse": 0.0004,
+            "ood_rmse": 0.0004,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "seed": 1,
+            "n_nodes": 0,
+            "n_pwms": 0,
+            "true_pwm_recall_8": 0
+          },
+          {
+            "id_rmse": 0.0129,
+            "ood_rmse": 0.0129,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "seed": 2,
+            "n_nodes": 0,
+            "n_pwms": 0,
+            "true_pwm_recall_8": 0
+          }
+        ]
+      }
+    }
+  },
+  "wall_seconds": 377.6
+}

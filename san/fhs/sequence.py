@@ -609,29 +609,32 @@ def discover_denovo_pwms_fhs(
         if n_ha < 5 or n_hb < 5:
             return None
 
-        # Unbiased EM re-alignment (eliminates F05 seed-flank selection bias!):
+        # Unbiased EM re-alignment (eliminates F05 seed-flank selection bias without drowning rare motifs!):
         # Score ALL sequences with softened inner-core log-odds so true motif instances with
         # different flanking bases or wobble bases align cleanly, letting fake flanks decay to IC ~ 0!
         pfm_init = (cnt_A + cnt_B) / np.sum(cnt_A + cnt_B, axis=1, keepdims=True)
-        # Keep the 6 highest-IC contiguous columns with softened core (0.55/0.45) so 1-2 wobble
-        # variants (e.g. WGATAR, TGANTCA, MGGAWRT) co-align into one true degenerate PWM!
         ic_init = 2.0 + np.sum(pfm_init * np.log2(np.maximum(pfm_init, 1e-9)), axis=1)
-        core_w = min(6, W_ext)
+        # Preserve 7-bp core for sharp 8-mer seeds (especially 2% rare dimers!) and 6-bp core for 6-mer seeds
+        core_w = min(7 if ks >= 8 else 6, W_ext)
         best_c0 = int(np.argmax([float(np.sum(ic_init[c0 : c0 + core_w])) for c0 in range(W_ext - core_w + 1)]))
-        pfm_core = 0.55 * pfm_init[best_c0 : best_c0 + core_w] + 0.45 * 0.25
+        alpha_core = 0.68 if ks >= 8 else 0.55
+        pfm_core = alpha_core * pfm_init[best_c0 : best_c0 + core_w] + (1.0 - alpha_core) * 0.25
         lo_core = np.log2(pfm_core / 0.25)
         max_core = float(np.sum(np.max(lo_core, axis=1)))
-        # Score all N sequences with the unbiased 6-bp core
+        # Score all N sequences with the unbiased core
         n_w_c = L - core_w + 1
         sc_core = np.zeros((N, n_w_c), dtype=np.float64)
         for pl in range(core_w):
             sc_core += lo_core[pl][bases_all[:, pl : pl + n_w_c]]
         em_pos = np.argmax(sc_core, axis=1)
         em_max = sc_core[np.arange(N), em_pos]
-        # Align top concordant sites (above 62% of soft-core max and top 25% of sequences)
-        em_thr = max(0.62 * max_core, float(np.percentile(em_max, 76.0)))
+        # Adaptive prevalence-matched quantile: NEVER pull 24% of the corpus into a 2%-prevalence rare motif!
+        est_frac = float(len(hit_seq)) / float(N)
+        max_em_frac = min(0.24, max(1.65 * est_frac, 28.0 / float(N)))
+        q_pct = 100.0 * (1.0 - max_em_frac)
+        em_thr = max((0.72 if ks >= 8 else 0.62) * max_core, float(np.percentile(em_max, q_pct)))
         em_hits = np.flatnonzero(em_max >= em_thr)
-        if len(em_hits) >= 24:
+        if len(em_hits) >= 20:
             flank_em = 4
             W_em = core_w + 2 * flank_em
             cnt_A = np.full((W_em, 4), 0.15, dtype=np.float64)
@@ -694,7 +697,8 @@ def discover_denovo_pwms_fhs(
 
         cnt_tot = cnt_A[l0:l1] + cnt_B[l0:l1]
         pfm = cnt_tot / np.sum(cnt_tot, axis=1, keepdims=True)
-        pfm_s = (pfm + 0.03) / (1.0 + 0.12)
+        # Dirichlet smoothing (0.06) preserves crisp 1-mm binding affinity without -5.1 bit cliff
+        pfm_s = (pfm + 0.06) / (1.0 + 0.24)
         lo = np.log2(pfm_s / 0.25)
         ic_tot = float(np.sum(2.0 + np.sum(pfm * np.log2(np.maximum(pfm, 1e-9)), axis=1)))
         if ic_tot < 4.5:
@@ -704,9 +708,8 @@ def discover_denovo_pwms_fhs(
         if len(set(cons)) <= 1:
             return None
 
-        # Karlin-Altschul Bayes midpoint threshold between background q90 and consensus peak max_sc!
-        # Cleanly separates 1-mismatch random background (~0.02) from true binding sites (~0.98)
-        # across BOTH sharp 6-bp palindromes (CACGTG) and degenerate 7-10bp motifs!
+        # Karlin-Altschul Bayes threshold between background q90 and consensus peak max_sc:
+        # Separates background (~0.03) from exact (~0.99) AND 1-mismatch / wobble sites (~0.75-0.95)!
         rng_bg = np.random.default_rng(1337 + int(l1 - l0) * 17)
         lm_w = lo.shape[0]
         n_bg = 160
@@ -718,7 +721,7 @@ def discover_denovo_pwms_fhs(
         bg_max = np.max(bg_sc, axis=1)
         thr_bg = float(np.percentile(bg_max, 90.0))
         max_sc = float(np.sum(np.max(lo, axis=1)))
-        thr = 0.55 * thr_bg + 0.45 * max_sc
+        thr = 0.65 * thr_bg + 0.35 * max_sc
         return DeNovoPWM(
             consensus=cons,
             pfm=pfm,

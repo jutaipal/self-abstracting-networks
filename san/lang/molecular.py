@@ -58,6 +58,23 @@ class MolecularGraph:
     A: np.ndarray               # (V, V) binary covalent adjacency
     W: np.ndarray               # (V, V) bond order (1.0, 1.5, 2.0, 3.0)
     X_local: np.ndarray         # (6, V) 6 elementary local atom channels (same as LangV4!)
+    formal_charge: np.ndarray = None  # (V,) float64 parsed formal charge from SMILES brackets
+    X_rich: np.ndarray = None         # (16, V) elementary local atom channels (element, charge, hybrid, H, ring)
+
+
+def _parse_bracket_charge(rest: str) -> float:
+    """Parse SMILES bracket formal charge (e.g. '+', '-', '+2', '-2', '++', '--')."""
+    if "+" in rest:
+        idx = rest.find("+")
+        if idx + 1 < len(rest) and rest[idx + 1].isdigit():
+            return float(int(rest[idx + 1]))
+        return float(rest.count("+"))
+    if "-" in rest:
+        idx = rest.find("-")
+        if idx + 1 < len(rest) and rest[idx + 1].isdigit():
+            return -float(int(rest[idx + 1]))
+        return -float(rest.count("-"))
+    return 0.0
 
 
 def parse_smiles_to_graph(smiles: str, y: float = 0.0) -> Optional[MolecularGraph]:
@@ -69,6 +86,7 @@ def parse_smiles_to_graph(smiles: str, y: float = 0.0) -> Optional[MolecularGrap
     atoms: List[str] = []
     arom: List[bool] = []
     explicit_h: List[Optional[int]] = []
+    charges: List[float] = []
     edges: List[Tuple[int, int, float]] = []
 
     stack: List[int] = []
@@ -137,6 +155,7 @@ def parse_smiles_to_graph(smiles: str, y: float = 0.0) -> Optional[MolecularGrap
         # Parse atom (bracketed or organic subset)
         is_ar = False
         exp_h: Optional[int] = None
+        f_chg = 0.0
         if ch == "[":
             end = s.find("]", i + 1)
             if end < 0:
@@ -160,8 +179,9 @@ def parse_smiles_to_graph(smiles: str, y: float = 0.0) -> Optional[MolecularGrap
                 j += 1
             else:
                 return None
-            # Check explicit H count inside bracket (e.g., [nH], [CH2], [NH3+])
+            # Check explicit H count & formal charge inside bracket (e.g., [nH], [CH2], [NH3+], [O-])
             rest = tok[j:]
+            f_chg = _parse_bracket_charge(rest)
             h_idx = rest.find("H")
             if h_idx >= 0:
                 if h_idx + 1 < len(rest) and rest[h_idx + 1].isdigit():
@@ -190,6 +210,7 @@ def parse_smiles_to_graph(smiles: str, y: float = 0.0) -> Optional[MolecularGrap
         atoms.append(elem)
         arom.append(is_ar)
         explicit_h.append(exp_h)
+        charges.append(f_chg)
 
         if prev_atom is not None:
             bo = pending_bond
@@ -265,6 +286,14 @@ def parse_smiles_to_graph(smiles: str, y: float = 0.0) -> Optional[MolecularGrap
 
     # Build 6 elementary local atom channels (exact match to LangV4 Frontier 4!)
     X_loc = np.zeros((6, V), dtype=np.float64)
+    f_chg_arr = np.array(charges, dtype=np.float64)
+    # Build 16 elementary local atom channels (zero external descriptors: element, formal charge,
+    # pure valence hybridization sp/sp2/sp3, aromaticity, H count, ring membership, degree)
+    X_rich = np.zeros((16, V), dtype=np.float64)
+    max_bo = np.max(W, axis=1) if V > 0 else np.zeros(0)
+    n_dbl = np.sum(W >= 1.9, axis=1)
+    deg = np.sum(A, axis=1)
+
     for idx in range(V):
         el = atoms[idx]
         z = _ATOMIC_NUM.get(el, 6)
@@ -274,6 +303,27 @@ def parse_smiles_to_graph(smiles: str, y: float = 0.0) -> Optional[MolecularGrap
         X_loc[3, idx] = 1.0 if arom[idx] else 0.0
         X_loc[4, idx] = n_h[idx] / 3.0
         X_loc[5, idx] = in_ring[idx]
+
+        # Rich elementary channels (0..7 element groups, 8=charge, 9=arom, 10=H/3, 11=ring, 12=sp, 13=sp2, 14=sp3, 15=deg/4)
+        is_sp = (max_bo[idx] >= 2.8) or (n_dbl[idx] >= 2)
+        is_sp2 = (not is_sp) and (arom[idx] or max_bo[idx] >= 1.9)
+        is_sp3 = (not is_sp) and (not is_sp2)
+        X_rich[0, idx] = 1.0 if el == "C" else 0.0
+        X_rich[1, idx] = 1.0 if el == "N" else 0.0
+        X_rich[2, idx] = 1.0 if el == "O" else 0.0
+        X_rich[3, idx] = 1.0 if el == "F" else 0.0
+        X_rich[4, idx] = 1.0 if el in ("Cl", "Br", "I") else 0.0
+        X_rich[5, idx] = 1.0 if el == "S" else 0.0
+        X_rich[6, idx] = 1.0 if el == "P" else 0.0
+        X_rich[7, idx] = _ATOMIC_MASS.get(el, 12.011) / 12.0
+        X_rich[8, idx] = f_chg_arr[idx]
+        X_rich[9, idx] = 1.0 if arom[idx] else 0.0
+        X_rich[10, idx] = n_h[idx] / 3.0
+        X_rich[11, idx] = in_ring[idx]
+        X_rich[12, idx] = 1.0 if is_sp else 0.0
+        X_rich[13, idx] = 1.0 if is_sp2 else 0.0
+        X_rich[14, idx] = 1.0 if is_sp3 else 0.0
+        X_rich[15, idx] = deg[idx] / 4.0
 
     return MolecularGraph(
         smiles=s,
@@ -285,21 +335,38 @@ def parse_smiles_to_graph(smiles: str, y: float = 0.0) -> Optional[MolecularGrap
         A=A,
         W=W,
         X_local=X_loc,
+        formal_charge=f_chg_arr,
+        X_rich=X_rich,
     )
+
+
+def load_moleculenet_csv_pure_python(
+    csv_path: Path,
+    *,
+    smiles_col: str = "smiles",
+    target_col: str = "expt",
+) -> List[MolecularGraph]:
+    """Load any MoleculeNet CSV strictly from `(smiles_col, target_col)` with ZERO RDKit/precomputed descriptors."""
+    mols: List[MolecularGraph] = []
+    with open(csv_path, "r", newline="") as f:
+        for row in csv.DictReader(f):
+            raw_y = row.get(target_col, "").strip()
+            raw_s = row.get(smiles_col, "").strip()
+            if not raw_y or not raw_s:
+                continue
+            mg = parse_smiles_to_graph(raw_s, y=float(raw_y))
+            if mg is not None:
+                mols.append(mg)
+    return mols
 
 
 def load_esol_molecules_pure_python(csv_path: Path) -> List[MolecularGraph]:
     """Load all real ESOL molecules strictly from `(smiles, measured log solubility)` columns."""
-    mols: List[MolecularGraph] = []
-    with open(csv_path, "r", newline="") as f:
-        for row in csv.DictReader(f):
-            mg = parse_smiles_to_graph(
-                row["smiles"],
-                y=float(row["measured log solubility in mols per litre"]),
-            )
-            if mg is not None:
-                mols.append(mg)
-    return mols
+    return load_moleculenet_csv_pure_python(
+        csv_path,
+        smiles_col="smiles",
+        target_col="measured log solubility in mols per litre",
+    )
 
 
 def scaffold_disjoint_split(
@@ -583,3 +650,298 @@ def extract_molecular_graph_primitives(mols: Sequence[MolecularGraph]) -> Dict[s
         "y": np.array([m.y for m in mols], dtype=np.float64),
         "scaffolds": [m.scaffold_id for m in mols],
     }
+
+
+# ==============================================================================
+# 3. Ionization-State, Hybridization & Electronic-Subgraph Primitives (Cracks LangV5 Wall 1!)
+# ==============================================================================
+def extract_molecular_electronic_primitives(mols: Sequence[MolecularGraph]) -> Dict[str, Any]:
+    """Extend `extract_molecular_graph_primitives` with elementary 1-to-2-hop formal-charge,
+    valence hybridization (`sp/sp2/sp3`), pH-7.4 acid/base ionization-state graph predicates
+    (carboxylic acid, tetrazole, basic aliphatic amine, amidine/guanidine, amide, sulfonamide,
+    aniline, pyridine, phenol, alcohol, ether, nitro, nitrile, halogen types), and APSP
+    ionizable-to-hydrophobic spatial shielding (`FIXPOINT_MINPLUS`).
+
+    Strictly pure graph predicates from SMILES (ZERO RDKit, ZERO precomputed descriptors!).
+    """
+    base = extract_molecular_graph_primitives(mols)
+    N = len(mols)
+    elec_rows: List[np.ndarray] = []
+    elec_names: List[str] = []
+
+    for idx_m, m in enumerate(mols):
+        V = len(m.atoms)
+        A = m.A
+        W = m.W
+        deg = np.sum(A, axis=1)
+        max_bo = np.max(W, axis=1) if V > 0 else np.zeros(0)
+        n_dbl = np.sum(W >= 1.9, axis=1)
+        arom = m.is_aromatic
+        n_h = m.n_hydrogens
+        q = m.formal_charge if m.formal_charge is not None else np.zeros(V, dtype=np.float64)
+
+        is_c = np.array([1.0 if a == "C" else 0.0 for a in m.atoms], dtype=np.float64)
+        is_n = np.array([1.0 if a == "N" else 0.0 for a in m.atoms], dtype=np.float64)
+        is_o = np.array([1.0 if a == "O" else 0.0 for a in m.atoms], dtype=np.float64)
+        is_s = np.array([1.0 if a == "S" else 0.0 for a in m.atoms], dtype=np.float64)
+        is_p = np.array([1.0 if a == "P" else 0.0 for a in m.atoms], dtype=np.float64)
+        is_f = np.array([1.0 if a == "F" else 0.0 for a in m.atoms], dtype=np.float64)
+        is_cl = np.array([1.0 if a == "Cl" else 0.0 for a in m.atoms], dtype=np.float64)
+        is_br = np.array([1.0 if a == "Br" else 0.0 for a in m.atoms], dtype=np.float64)
+        is_i = np.array([1.0 if a == "I" else 0.0 for a in m.atoms], dtype=np.float64)
+        is_hal_heavy = is_cl + is_br + is_i
+        is_polar = is_n + is_o
+
+        # Pure valence hybridization
+        is_sp = ((max_bo >= 2.8) | (n_dbl >= 2)).astype(np.float64)
+        is_sp2 = ((is_sp < 0.5) & ((arom > 0.5) | (max_bo >= 1.9))).astype(np.float64)
+        is_sp3 = ((is_sp < 0.5) & (is_sp2 < 0.5)).astype(np.float64)
+
+        # Double-bond & single-bond adjacency matrices
+        W_dbl = (W >= 1.9).astype(np.float64)
+        W_trp = (W >= 2.8).astype(np.float64)
+        W_sng = ((W >= 0.9) & (W < 1.3)).astype(np.float64)
+
+        # 1-hop elementary functional-group graph predicates (ZERO external SMARTS library!)
+        is_carbonyl_c = is_c * ((W_dbl @ is_o) >= 0.5).astype(np.float64)
+        is_thiocarbonyl_c = is_c * ((W_dbl @ is_s) >= 0.5).astype(np.float64)
+        is_carbonyl_o = is_o * ((W_dbl @ is_c) >= 0.5).astype(np.float64)
+        is_sulfonyl_s = is_s * ((W_dbl @ is_o) >= 1.5).astype(np.float64)
+        is_sulfoxide_s = is_s * ((W_dbl @ is_o) >= 0.5).astype(np.float64) * (1.0 - is_sulfonyl_s)
+        is_nitro_n = is_n * (((A @ is_o) >= 1.5) & ((q > 0.5) | ((W_dbl @ is_o) >= 1.5))).astype(np.float64)
+
+        # Acidic groups (deprotonated at pH 7.4 -> massive negative logD shift!)
+        # Carboxylic acid O=C-OH or carboxylate O=C-O-, sulfonic acid S(=O)2-OH, phosphoric acid
+        adj_carbonyl_c = (A @ is_carbonyl_c) >= 0.5
+        adj_sulfonyl_s = (A @ is_sulfonyl_s) >= 0.5
+        adj_p_dbl_o = (A @ (is_p * ((W_dbl @ is_o) >= 0.5))) >= 0.5
+        is_carboxyl_oh = is_o * ((n_h >= 0.5) | (q < -0.5)).astype(np.float64) * adj_carbonyl_c.astype(np.float64)
+        is_sulfo_phospho_oh = is_o * ((n_h >= 0.5) | (q < -0.5)).astype(np.float64) * (adj_sulfonyl_s | adj_p_dbl_o).astype(np.float64)
+        # Ester / lactone O: single-bonded O (H==0) attached to carbonyl_C
+        is_ester_o = is_o * (n_h < 0.5).astype(np.float64) * (is_carbonyl_o < 0.5).astype(np.float64) * adj_carbonyl_c.astype(np.float64)
+        # Phenol vs aliphatic alcohol vs ether
+        is_phenol_oh = is_o * (n_h >= 0.5).astype(np.float64) * (1.0 - is_carboxyl_oh) * ((A @ (is_c * arom)) >= 0.5).astype(np.float64)
+        is_aliph_oh = is_o * (n_h >= 0.5).astype(np.float64) * (1.0 - is_carboxyl_oh) * (1.0 - is_phenol_oh) * (1.0 - is_sulfo_phospho_oh)
+        is_ether_o = is_o * (n_h < 0.5).astype(np.float64) * (arom < 0.5).astype(np.float64) * (max_bo < 1.5).astype(np.float64) * (1.0 - is_ester_o)
+        is_arom_o = is_o * arom
+
+        # Nitrogen electronic classes (distinguishes neutral amide/aniline/sulfonamide from BASIC pH-7.4 amines!)
+        adj_ewg_n = ((A @ is_carbonyl_c) >= 0.5) | ((A @ is_thiocarbonyl_c) >= 0.5) | ((A @ is_sulfonyl_s) >= 0.5)
+        is_amide_n = is_n * (arom < 0.5).astype(np.float64) * ((A @ is_carbonyl_c) >= 0.5).astype(np.float64)
+        is_sulfonamide_n = is_n * (arom < 0.5).astype(np.float64) * ((A @ is_sulfonyl_s) >= 0.5).astype(np.float64)
+        is_nitrile_n = is_n * ((W_trp @ is_c) >= 0.5).astype(np.float64)
+        # Amidine / guanidine: N attached to sp2 non-aromatic C with >= 2 N neighbors (super-basic, pKa 10-13!)
+        is_amidine_c = is_c * (arom < 0.5).astype(np.float64) * (is_sp2 > 0.5).astype(np.float64) * ((A @ is_n) >= 1.5).astype(np.float64) * (1.0 - is_carbonyl_c)
+        is_amidine_n = is_n * (arom < 0.5).astype(np.float64) * ((A @ is_amidine_c) >= 0.5).astype(np.float64)
+        # Aniline / conjugated aryl-N (lone pair delocalized into aromatic ring -> mostly neutral at pH 7.4)
+        is_aniline_n = (
+            is_n * (arom < 0.5).astype(np.float64) * (max_bo < 1.5).astype(np.float64)
+            * (1.0 - adj_ewg_n.astype(np.float64)) * (1.0 - is_nitro_n) * (1.0 - is_amidine_n)
+            * ((A @ arom) >= 0.5).astype(np.float64)
+        )
+        # Basic aliphatic amine (protonated +1 at pH 7.4 -> strong hydrophilic shift!)
+        is_basic_amine_n = (
+            is_n * (arom < 0.5).astype(np.float64) * (max_bo < 1.5).astype(np.float64)
+            * (1.0 - adj_ewg_n.astype(np.float64)) * (1.0 - is_nitro_n) * (1.0 - is_aniline_n)
+            * (1.0 - is_amidine_n) * ((A @ is_o) < 0.5).astype(np.float64)
+        )
+        is_basic_prim_sec_n = is_basic_amine_n * (n_h >= 0.5).astype(np.float64)
+        is_basic_tert_n = is_basic_amine_n * (n_h < 0.5).astype(np.float64)
+        is_arom_n_hba = is_n * arom * (n_h < 0.5).astype(np.float64)
+        is_arom_nh = is_n * arom * (n_h >= 0.5).astype(np.float64)
+        is_imine_n = is_n * (arom < 0.5).astype(np.float64) * ((W_dbl @ is_c) >= 0.5).astype(np.float64) * (1.0 - is_amidine_n)
+
+        # Tetrazole / acidic 5-ring (cycle with >= 4 N atoms)
+        G = nx.Graph()
+        G.add_nodes_from(range(V))
+        us, vs = np.nonzero(np.triu(A, k=1))
+        for u, v in zip(us, vs):
+            G.add_edge(int(u), int(v))
+        mcb = nx.minimum_cycle_basis(G)
+        n_tetrazole = 0.0
+        n_hetero_arom_rings = 0.0
+        n_carbocyclic_arom_rings = 0.0
+        n_hetero_aliph_rings = 0.0
+        for cyc in mcb:
+            c_idx = np.array(cyc, dtype=np.int64)
+            n_n_cyc = float(np.sum(is_n[c_idx]))
+            n_het_cyc = float(np.sum(is_n[c_idx] + is_o[c_idx] + is_s[c_idx]))
+            is_ar_cyc = float(np.mean(arom[c_idx])) > 0.6
+            if len(cyc) == 5 and n_n_cyc >= 4.0:
+                n_tetrazole += 1.0
+            if is_ar_cyc:
+                if n_het_cyc >= 1.0:
+                    n_hetero_arom_rings += 1.0
+                else:
+                    n_carbocyclic_arom_rings += 1.0
+            else:
+                if n_het_cyc >= 1.0:
+                    n_hetero_aliph_rings += 1.0
+
+        # Pure-graph carbon micro-environments (Crippen-like 1-hop electronic typing!)
+        nbr_polar = A @ is_polar
+        nbr2_polar = A @ nbr_polar
+        c_hp_pure = is_c * (nbr_polar < 0.5).astype(np.float64) * (nbr2_polar < 0.5).astype(np.float64)
+        c_hp_1hop = is_c * (nbr_polar < 0.5).astype(np.float64)
+        c_polar_adj = is_c * (nbr_polar >= 0.5).astype(np.float64)
+        c_sp3_hp = c_hp_1hop * is_sp3
+        c_arom_hp = c_hp_1hop * arom
+        c_cf3_like = is_c * ((A @ is_f) >= 2.5).astype(np.float64)  # CF3 / CF2 lipophilic fluorocarbon!
+        f_arom = is_f * ((A @ arom) >= 0.5).astype(np.float64)
+        cl_arom = is_cl * ((A @ arom) >= 0.5).astype(np.float64)
+        br_arom = is_br * ((A @ arom) >= 0.5).astype(np.float64)
+        s_arom = is_s * arom
+        s_thioether = is_s * (arom < 0.5).astype(np.float64) * (is_sulfonyl_s < 0.5).astype(np.float64) * (is_sulfoxide_s < 0.5).astype(np.float64)
+
+        # Pure-graph TPSA-like polar exposure & H-bond counts (strictly from local atom degree/H/bonds!)
+        # Each exposed polar atom contributes polarity scaled by its steric openness (3 - heavy_deg) and H count
+        polar_open_o = float(np.sum(is_o * (1.0 + 0.6 * n_h + 0.5 * np.maximum(2.0 - deg, 0.0))))
+        polar_open_n = float(np.sum(is_n * (1.0 + 0.6 * n_h + 0.4 * np.maximum(3.0 - deg, 0.0))))
+        n_acid = float(np.sum(is_carboxyl_oh) + np.sum(is_sulfo_phospho_oh) + n_tetrazole)
+        n_base = float(np.sum(is_basic_amine_n) + np.sum(is_amidine_n))
+        n_zwit = 1.0 if (n_acid >= 0.5 and n_base >= 0.5) else 0.0
+        n_formal_abs = float(np.sum(np.abs(q)))
+        n_ion_pH74 = n_acid + n_base + 0.5 * n_formal_abs
+        n_hbd = float(np.sum((is_o + is_n) * (n_h >= 0.5)))
+        n_hba = float(np.sum(is_o) + np.sum(is_arom_n_hba) + np.sum(is_basic_amine_n) + np.sum(is_aniline_n) + np.sum(is_imine_n) + np.sum(is_nitrile_n))
+
+        # Exact APSP distance from ionizable centers to hydrophobic carbons (`FIXPOINT_MINPLUS`!)
+        INF = 1e6
+        D = np.where(A > 0.5, 1.0, INF)
+        np.fill_diagonal(D, 0.0)
+        for k_v in range(V):
+            D = np.minimum(D, D[:, k_v : k_v + 1] + D[k_v : k_v + 1, :])
+        D_fin = np.where(D < (INF * 0.5), D, 0.0)
+
+        ion_mask = (is_carboxyl_oh + is_sulfo_phospho_oh + is_basic_amine_n + is_amidine_n + (np.abs(q) > 0.5)) > 0.5
+        ion_idx = np.flatnonzero(ion_mask)
+        hp_idx = np.flatnonzero(c_hp_1hop > 0.5)
+        if len(ion_idx) >= 1 and len(hp_idx) >= 1:
+            d_ih = D_fin[np.ix_(ion_idx, hp_idx)]
+            ion_hp_mean_d = float(np.mean(d_ih))
+            ion_hp_max_d = float(np.max(d_ih))
+        else:
+            ion_hp_mean_d = 0.0
+            ion_hp_max_d = 0.0
+
+        # Polar-polar mean inverse distance (intramolecular H-bond shielding reduces hydrophilicity!)
+        pol_idx = np.flatnonzero(is_polar > 0.5)
+        if len(pol_idx) >= 2:
+            D_pp = D_fin[np.ix_(pol_idx, pol_idx)]
+            tri = D_pp[np.triu_indices(len(pol_idx), k=1)]
+            polar_inv_d = float(np.sum(1.0 / np.maximum(tri, 1.0)))
+            polar_close_12 = float(np.sum(tri <= 2.5))  # 1-2 or 1-3 polar neighbors (shield each other!)
+        else:
+            polar_inv_d = 0.0
+            polar_close_12 = 0.0
+
+        n_c_tot = max(float(np.sum(is_c)), 1.0)
+        f_sp3_c = float(np.sum(is_c * is_sp3)) / n_c_tot
+        sum_c_hp = float(np.sum(c_hp_1hop))
+        sum_c_pure = float(np.sum(c_hp_pure))
+        sum_hal = float(np.sum(is_hal_heavy))
+        sum_f = float(np.sum(is_f))
+        sum_pol = float(np.sum(is_polar))
+        sum_amide = float(np.sum(is_amide_n))
+        sum_sulfon = float(np.sum(is_sulfonyl_s))
+
+        elec_feats = [
+            # Element counts & fractions
+            ("ELEC_N_C", float(np.sum(is_c))),
+            ("ELEC_N_N", float(np.sum(is_n))),
+            ("ELEC_N_O", float(np.sum(is_o))),
+            ("ELEC_N_S", float(np.sum(is_s))),
+            ("ELEC_N_F", sum_f),
+            ("ELEC_N_Cl", float(np.sum(is_cl))),
+            ("ELEC_N_Br", float(np.sum(is_br))),
+            ("ELEC_N_I", float(np.sum(is_i))),
+            ("ELEC_FORMAL_ABS", n_formal_abs),
+            # Hybridization
+            ("HYB_N_SP", float(np.sum(is_sp))),
+            ("HYB_N_SP2", float(np.sum(is_sp2))),
+            ("HYB_N_SP3", float(np.sum(is_sp3))),
+            ("HYB_FSP3_C", f_sp3_c),
+            # Ionization & Acid/Base pH-7.4 state
+            ("ION_CARBOXYL_OH", float(np.sum(is_carboxyl_oh))),
+            ("ION_SULFO_PHOSPHO_OH", float(np.sum(is_sulfo_phospho_oh))),
+            ("ION_TETRAZOLE", n_tetrazole),
+            ("ION_N_ACID", n_acid),
+            ("ION_BASIC_AMINE", float(np.sum(is_basic_amine_n))),
+            ("ION_BASIC_PRIM_SEC", float(np.sum(is_basic_prim_sec_n))),
+            ("ION_BASIC_TERT", float(np.sum(is_basic_tert_n))),
+            ("ION_AMIDINE_GUAN", float(np.sum(is_amidine_n))),
+            ("ION_N_BASE", n_base),
+            ("ION_TOTAL_PH74", n_ion_pH74),
+            ("ION_ZWITTERION", n_zwit),
+            ("ION_HAS_ACID", 1.0 if n_acid >= 0.5 else 0.0),
+            ("ION_HAS_BASE", 1.0 if n_base >= 0.5 else 0.0),
+            # Neutral polar / resonance-stabilized functional groups
+            ("FG_CARBONYL_O", float(np.sum(is_carbonyl_o))),
+            ("FG_AMIDE_N", sum_amide),
+            ("FG_AMIDE_NH", float(np.sum(is_amide_n * (n_h >= 0.5)))),
+            ("FG_SULFONYL_S", sum_sulfon),
+            ("FG_SULFOXIDE_S", float(np.sum(is_sulfoxide_s))),
+            ("FG_SULFONAMIDE_N", float(np.sum(is_sulfonamide_n))),
+            ("FG_NITRO_N", float(np.sum(is_nitro_n))),
+            ("FG_NITRILE_N", float(np.sum(is_nitrile_n))),
+            ("FG_ESTER_O", float(np.sum(is_ester_o))),
+            ("FG_PHENOL_OH", float(np.sum(is_phenol_oh))),
+            ("FG_ALIPH_OH", float(np.sum(is_aliph_oh))),
+            ("FG_ETHER_O", float(np.sum(is_ether_o))),
+            ("FG_AROM_O", float(np.sum(is_arom_o))),
+            ("FG_ANILINE_N", float(np.sum(is_aniline_n))),
+            ("FG_AROM_N_HBA", float(np.sum(is_arom_n_hba))),
+            ("FG_AROM_NH", float(np.sum(is_arom_nh))),
+            ("FG_IMINE_N", float(np.sum(is_imine_n))),
+            ("FG_S_AROM", float(np.sum(s_arom))),
+            ("FG_S_THIOETHER", float(np.sum(s_thioether))),
+            ("FG_CF3_LIKE", float(np.sum(c_cf3_like))),
+            ("FG_F_AROM", float(np.sum(f_arom))),
+            ("FG_Cl_AROM", float(np.sum(cl_arom))),
+            ("FG_Br_AROM", float(np.sum(br_arom))),
+            # Ring heteroatom separation
+            ("RING_CARB_AROM", n_carbocyclic_arom_rings),
+            ("RING_HET_AROM", n_hetero_arom_rings),
+            ("RING_HET_ALIPH", n_hetero_aliph_rings),
+            # Carbon micro-environments & polarity/shielding
+            ("C_HP_PURE_D2", sum_c_pure),
+            ("C_HP_1HOP", sum_c_hp),
+            ("C_POLAR_ADJ", float(np.sum(c_polar_adj))),
+            ("C_SP3_HP", float(np.sum(c_sp3_hp))),
+            ("C_AROM_HP", float(np.sum(c_arom_hp))),
+            ("POLAR_OPEN_O", polar_open_o),
+            ("POLAR_OPEN_N", polar_open_n),
+            ("POLAR_HBD_GRAPH", n_hbd),
+            ("POLAR_HBA_GRAPH", n_hba),
+            ("POLAR_INV_DIST", polar_inv_d),
+            ("POLAR_CLOSE_12", polar_close_12),
+            ("ION_HP_MEAN_DIST", ion_hp_mean_d),
+            ("ION_HP_MAX_DIST", ion_hp_max_d),
+            # Nonlinear outer ratio & interaction compositions (pure graph!)
+            ("DIV_SAFE(ion,V)", n_ion_pH74 / float(V)),
+            ("DIV_SAFE(hbd+hba,V)", (n_hbd + n_hba) / float(V)),
+            ("DIV_SAFE(hbd+hba,1+c_hp)", (n_hbd + n_hba) / (1.0 + sum_c_hp)),
+            ("DIV_SAFE(c_hp_pure,V)", sum_c_pure / float(V)),
+            ("DIV_SAFE(c_arom_hp,V)", float(np.sum(c_arom_hp)) / float(V)),
+            ("DIV_SAFE(hal_heavy,V)", sum_hal / float(V)),
+            ("DIV_SAFE(polar_close,1+polar)", polar_close_12 / (1.0 + sum_pol)),
+            ("DIV_SAFE(het_arom,1+arom_r)", n_hetero_arom_rings / (1.0 + n_hetero_arom_rings + n_carbocyclic_arom_rings)),
+            ("LOG1P(ion_ph74)", math.log1p(n_ion_pH74)),
+            ("LOG1P(polar_open)", math.log1p(polar_open_o + polar_open_n)),
+            ("LOG1P(c_hp_pure)", math.log1p(sum_c_pure)),
+            ("MUL(ion,LOG1P_c_hp)", n_ion_pH74 * math.log1p(sum_c_hp)),
+            ("MUL(has_acid,c_hp)", (1.0 if n_acid >= 0.5 else 0.0) * math.log1p(sum_c_hp)),
+            ("MUL(has_base,c_hp)", (1.0 if n_base >= 0.5 else 0.0) * math.log1p(sum_c_hp)),
+            ("MUL(hbd,LOG1P_V)", n_hbd * math.log1p(float(V))),
+            ("MUL(amide,sulfon)", sum_amide * sum_sulfon),
+            ("NET_LIPO_PROXY", (sum_c_hp + 1.2 * sum_hal + 0.3 * sum_f) - (1.8 * n_hbd + 0.9 * n_hba + 2.5 * n_ion_pH74)),
+        ]
+        elec_rows.append(np.array([v for _, v in elec_feats], dtype=np.float64))
+        if idx_m == 0:
+            elec_names = [nm for nm, _ in elec_feats]
+
+    X_elec = np.vstack(elec_rows)
+    base["unified_electronic_topocycle"] = np.hstack([base["unified_topocycle"], X_elec])
+    base["unified_electronic_topocycle_names"] = list(base["unified_topocycle_names"]) + elec_names
+    return base
+

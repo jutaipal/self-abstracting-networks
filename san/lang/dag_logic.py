@@ -50,6 +50,14 @@ class LogicCircuitDAG:
         return len(self.nodes)
 
     @property
+    def has_cycle(self) -> bool:
+        return len(self.topo_order) < len(self.nodes)
+
+    @property
+    def is_dag(self) -> bool:
+        return not self.has_cycle
+
+    @property
     def max_depth(self) -> int:
         d, _ = dag_topo_depth(self)
         return int(np.max(d)) if len(d) else 0
@@ -60,8 +68,15 @@ def build_circuit_dag(
     inputs: Sequence[str],
     gates: Dict[str, Tuple[str, List[str]]],
     outputs: Optional[Sequence[str]] = None,
+    *,
+    strict_dag: bool = False,
 ) -> LogicCircuitDAG:
-    """Construct a `LogicCircuitDAG` with Kahn topological sort in O(V + E)."""
+    """Construct a `LogicCircuitDAG` with Kahn topological sort in O(V + E).
+
+    If `strict_dag=True` and a directed combinational cycle exists, raises `ValueError`
+    listing the cycle-trapped gate count. Otherwise returns a `LogicCircuitDAG` with
+    `has_cycle == True` so callers/directors can reject or route cyclic graphs cleanly.
+    """
     inp_list = list(inputs)
     inp_set = set(inp_list)
     nodes = inp_list + [g for g in gates.keys() if g not in inp_set]
@@ -97,6 +112,12 @@ def build_circuit_dag(
             in_deg[v] -= 1
             if in_deg[v] == 0:
                 queue.append(v)
+
+    if strict_dag and len(topo) < V:
+        raise ValueError(
+            f"Combinational cycle detected in circuit '{name}': "
+            f"{V - len(topo)} of {V} nodes trapped in directed cycle(s)."
+        )
 
     if outputs is None:
         out_list = [nodes[i] for i in range(V) if len(fanouts[i]) == 0 and gtypes[i] != "INPUT"]

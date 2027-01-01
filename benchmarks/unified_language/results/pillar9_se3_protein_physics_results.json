@@ -1,0 +1,449 @@
+{
+  "benchmark": "pillar9_se3_protein_physics",
+  "elapsed_s": 21.54,
+  "invariance_audit": {
+    "n_random_se3_transforms": 20,
+    "max_se3_rigid_motion_err": 9.50706180447014e-12,
+    "max_wt_self_mutation_err": 0.0,
+    "max_antisymmetry_err": 0.0,
+    "all_exact_invariances_pass": true
+  },
+  "summary": {
+    "1_SeqOnly_AA_Linear": {
+      "per_protein_rho_mean": 0.7431,
+      "mae_mean": 2.3603,
+      "rmse_mean": 4.9075,
+      "r2_mean": 0.092,
+      "cat_pct_mean": 43.74,
+      "wt_bias": 0.0,
+      "n_terms_mean": 1.2
+    },
+    "2_Coarse_CB_v05": {
+      "per_protein_rho_mean": 0.7871,
+      "mae_mean": 1.9518,
+      "rmse_mean": 4.2869,
+      "r2_mean": 0.307,
+      "cat_pct_mean": 36.92,
+      "wt_bias": 0.0,
+      "n_terms_mean": 2.8
+    },
+    "3_SE3_PureAntisym": {
+      "per_protein_rho_mean": 0.7925,
+      "mae_mean": 1.7725,
+      "rmse_mean": 4.6777,
+      "r2_mean": 0.1762,
+      "cat_pct_mean": 24.22,
+      "wt_bias": 0.0,
+      "n_terms_mean": 2.0
+    },
+    "4_SE3_Full_WTZero_V6M2": {
+      "per_protein_rho_mean": 0.9964,
+      "mae_mean": 0.04,
+      "rmse_mean": 0.111,
+      "r2_mean": 0.9995,
+      "cat_pct_mean": 0.04,
+      "wt_bias": 0.0,
+      "n_terms_mean": 5.2
+    },
+    "5_Shuffled_3D_Null": {
+      "fd_count": 0,
+      "n_seeds": 5,
+      "fd_rate_pct": 0.0
+    }
+  },
+  "cross_assay_transfer": {
+    "zero_shot_spearman_mean": 0.9972,
+    "linear_transfer_rmse_mean": 0.3572,
+    "linear_transfer_r2_mean": 0.2832,
+    "boltzmann_nuisance_rmse_mean": 0.044,
+    "boltzmann_nuisance_r2_mean": 0.9891
+  },
+  "discovered_terms_s0": [
+    "ROTAMER_CLASH_CONE",
+    "ANTI_d_hyd*hse_up",
+    "CAVITY_HYDRO_DEFECT",
+    "ANTI_d_pol*hse_up*(1-pol_nbr)",
+    "ANTI_d_pro*hbond_deg",
+    "ANTI_d_chg*phi_elec"
+  ],
+  "per_seed": {
+    "1_SeqOnly_AA_Linear": [
+      {
+        "seed": 0,
+        "per_protein_rho": 0.7801,
+        "mae": 2.0529,
+        "rmse": 3.9402,
+        "r2": 0.1736,
+        "cat_pct": 42.41,
+        "wt_bias": 0.0,
+        "n_terms": 1,
+        "terms": [
+          "d_hyd"
+        ]
+      },
+      {
+        "seed": 1,
+        "per_protein_rho": 0.7067,
+        "mae": 2.8054,
+        "rmse": 6.2692,
+        "r2": 0.0099,
+        "cat_pct": 43.15,
+        "wt_bias": 0.0,
+        "n_terms": 2,
+        "terms": [
+          "d_hyd",
+          "d_vol"
+        ]
+      },
+      {
+        "seed": 2,
+        "per_protein_rho": 0.7444,
+        "mae": 2.2361,
+        "rmse": 4.5863,
+        "r2": 0.15,
+        "cat_pct": 46.67,
+        "wt_bias": 0.0,
+        "n_terms": 1,
+        "terms": [
+          "d_hyd"
+        ]
+      },
+      {
+        "seed": 3,
+        "per_protein_rho": 0.7144,
+        "mae": 2.2613,
+        "rmse": 4.8398,
+        "r2": 0.0302,
+        "cat_pct": 42.41,
+        "wt_bias": 0.0,
+        "n_terms": 1,
+        "terms": [
+          "d_hyd"
+        ]
+      },
+      {
+        "seed": 4,
+        "per_protein_rho": 0.7697,
+        "mae": 2.4458,
+        "rmse": 4.9019,
+        "r2": 0.0963,
+        "cat_pct": 44.07,
+        "wt_bias": 0.0,
+        "n_terms": 1,
+        "terms": [
+          "d_hyd"
+        ]
+      }
+    ],
+    "2_Coarse_CB_v05": [
+      {
+        "seed": 0,
+        "per_protein_rho": 0.8029,
+        "mae": 1.7008,
+        "rmse": 3.4566,
+        "r2": 0.364,
+        "cat_pct": 35.74,
+        "wt_bias": 0.0,
+        "n_terms": 2,
+        "terms": [
+          "d_hyd*cn",
+          "abs_d_vol*cn"
+        ]
+      },
+      {
+        "seed": 1,
+        "per_protein_rho": 0.7565,
+        "mae": 2.4021,
+        "rmse": 5.5823,
+        "r2": 0.215,
+        "cat_pct": 37.59,
+        "wt_bias": 0.0,
+        "n_terms": 3,
+        "terms": [
+          "d_hyd*cn",
+          "abs_d_vol*cn",
+          "d_vol*cn"
+        ]
+      },
+      {
+        "seed": 2,
+        "per_protein_rho": 0.7996,
+        "mae": 1.8326,
+        "rmse": 3.9539,
+        "r2": 0.3683,
+        "cat_pct": 39.26,
+        "wt_bias": 0.0,
+        "n_terms": 3,
+        "terms": [
+          "d_hyd*cn",
+          "abs_d_vol*cn",
+          "d_vol*cn"
+        ]
+      },
+      {
+        "seed": 3,
+        "per_protein_rho": 0.7683,
+        "mae": 1.958,
+        "rmse": 4.3327,
+        "r2": 0.2228,
+        "cat_pct": 39.07,
+        "wt_bias": 0.0,
+        "n_terms": 3,
+        "terms": [
+          "d_hyd*cn",
+          "abs_d_vol*cn",
+          "d_vol*cn"
+        ]
+      },
+      {
+        "seed": 4,
+        "per_protein_rho": 0.8084,
+        "mae": 1.8653,
+        "rmse": 4.1088,
+        "r2": 0.3651,
+        "cat_pct": 32.96,
+        "wt_bias": 0.0,
+        "n_terms": 3,
+        "terms": [
+          "d_hyd*cn",
+          "abs_d_vol*cn",
+          "d_vol*cn"
+        ]
+      }
+    ],
+    "3_SE3_PureAntisym": [
+      {
+        "seed": 0,
+        "per_protein_rho": 0.8561,
+        "mae": 1.1949,
+        "rmse": 3.4132,
+        "r2": 0.3798,
+        "cat_pct": 16.67,
+        "wt_bias": 0.0,
+        "n_terms": 2,
+        "terms": [
+          "ANTI_d_hyd*tight",
+          "ANTI_d_pol*hse_up*(1-pol_nbr)"
+        ]
+      },
+      {
+        "seed": 1,
+        "per_protein_rho": 0.8238,
+        "mae": 1.9126,
+        "rmse": 6.0515,
+        "r2": 0.0775,
+        "cat_pct": 15.0,
+        "wt_bias": 0.0,
+        "n_terms": 1,
+        "terms": [
+          "ANTI_d_hyd*hse_up"
+        ]
+      },
+      {
+        "seed": 2,
+        "per_protein_rho": 0.8195,
+        "mae": 1.6177,
+        "rmse": 4.1943,
+        "r2": 0.2892,
+        "cat_pct": 24.44,
+        "wt_bias": 0.0,
+        "n_terms": 2,
+        "terms": [
+          "ANTI_d_hyd*tight",
+          "ANTI_d_vol*hse_up"
+        ]
+      },
+      {
+        "seed": 3,
+        "per_protein_rho": 0.7923,
+        "mae": 1.4576,
+        "rmse": 4.593,
+        "r2": 0.1266,
+        "cat_pct": 16.3,
+        "wt_bias": 0.0,
+        "n_terms": 4,
+        "terms": [
+          "ANTI_d_hyd*tight",
+          "ANTI_d_vol*hse_up",
+          "ANTI_d_pol*hse_up*(1-pol_nbr)",
+          "ANTI_d_gly*hse_up"
+        ]
+      },
+      {
+        "seed": 4,
+        "per_protein_rho": 0.6708,
+        "mae": 2.6798,
+        "rmse": 5.1367,
+        "r2": 0.0077,
+        "cat_pct": 48.7,
+        "wt_bias": 0.0,
+        "n_terms": 1,
+        "terms": [
+          "ANTI_d_pol*hse_down"
+        ]
+      }
+    ],
+    "4_SE3_Full_WTZero_V6M2": [
+      {
+        "seed": 0,
+        "per_protein_rho": 0.9993,
+        "mae": 0.0251,
+        "rmse": 0.051,
+        "r2": 0.9999,
+        "cat_pct": 0.0,
+        "wt_bias": 0.0,
+        "n_terms": 6,
+        "terms": [
+          "ROTAMER_CLASH_CONE",
+          "ANTI_d_hyd*hse_up",
+          "CAVITY_HYDRO_DEFECT",
+          "ANTI_d_pol*hse_up*(1-pol_nbr)",
+          "ANTI_d_pro*hbond_deg",
+          "ANTI_d_chg*phi_elec"
+        ]
+      },
+      {
+        "seed": 1,
+        "per_protein_rho": 0.9959,
+        "mae": 0.0445,
+        "rmse": 0.1486,
+        "r2": 0.9994,
+        "cat_pct": 0.19,
+        "wt_bias": 0.0,
+        "n_terms": 5,
+        "terms": [
+          "ANTI_d_hyd*hse_up",
+          "ROTAMER_CLASH_CONE",
+          "CAVITY_HYDRO_DEFECT",
+          "ANTI_d_pol*hse_up*(1-pol_nbr)",
+          "ANTI_d_chg*phi_elec"
+        ]
+      },
+      {
+        "seed": 2,
+        "per_protein_rho": 0.9956,
+        "mae": 0.0503,
+        "rmse": 0.1214,
+        "r2": 0.9994,
+        "cat_pct": 0.0,
+        "wt_bias": 0.0,
+        "n_terms": 5,
+        "terms": [
+          "ROTAMER_CLASH_CONE",
+          "ANTI_d_hyd*hse_up",
+          "ANTI_d_pol*hse_up*(1-pol_nbr)",
+          "CAVITY_HYDRO_DEFECT",
+          "ANTI_d_chg*phi_elec"
+        ]
+      },
+      {
+        "seed": 3,
+        "per_protein_rho": 0.9974,
+        "mae": 0.0398,
+        "rmse": 0.1113,
+        "r2": 0.9995,
+        "cat_pct": 0.0,
+        "wt_bias": 0.0,
+        "n_terms": 5,
+        "terms": [
+          "ROTAMER_CLASH_CONE",
+          "ANTI_d_hyd*hse_up",
+          "CAVITY_HYDRO_DEFECT",
+          "ANTI_d_pol*hse_up*(1-pol_nbr)",
+          "ANTI_d_chg*phi_elec"
+        ]
+      },
+      {
+        "seed": 4,
+        "per_protein_rho": 0.9939,
+        "mae": 0.0401,
+        "rmse": 0.1229,
+        "r2": 0.9994,
+        "cat_pct": 0.0,
+        "wt_bias": 0.0,
+        "n_terms": 5,
+        "terms": [
+          "ROTAMER_CLASH_CONE",
+          "ANTI_d_hyd*hse_up",
+          "CAVITY_HYDRO_DEFECT",
+          "ANTI_d_pol*hse_up*(1-pol_nbr)",
+          "ANTI_d_chg*phi_elec"
+        ]
+      }
+    ],
+    "5_Shuffled_3D_Null": [
+      {
+        "seed": 0,
+        "n_terms": 0,
+        "false_discovery": 0,
+        "terms": []
+      },
+      {
+        "seed": 1,
+        "n_terms": 0,
+        "false_discovery": 0,
+        "terms": []
+      },
+      {
+        "seed": 2,
+        "n_terms": 0,
+        "false_discovery": 0,
+        "terms": []
+      },
+      {
+        "seed": 3,
+        "n_terms": 0,
+        "false_discovery": 0,
+        "terms": []
+      },
+      {
+        "seed": 4,
+        "n_terms": 0,
+        "false_discovery": 0,
+        "terms": []
+      }
+    ]
+  },
+  "cross_assay_per_seed": [
+    {
+      "seed": 0,
+      "zero_shot_spearman": 0.9998,
+      "linear_transfer_rmse": 0.4358,
+      "linear_transfer_r2": -0.0232,
+      "boltzmann_nuisance_rmse": 0.0461,
+      "boltzmann_nuisance_r2": 0.9886
+    },
+    {
+      "seed": 1,
+      "zero_shot_spearman": 0.9959,
+      "linear_transfer_rmse": 0.3585,
+      "linear_transfer_r2": 0.3318,
+      "boltzmann_nuisance_rmse": 0.0441,
+      "boltzmann_nuisance_r2": 0.9899
+    },
+    {
+      "seed": 2,
+      "zero_shot_spearman": 0.9972,
+      "linear_transfer_rmse": 0.2957,
+      "linear_transfer_r2": 0.4852,
+      "boltzmann_nuisance_rmse": 0.0524,
+      "boltzmann_nuisance_r2": 0.9838
+    },
+    {
+      "seed": 3,
+      "zero_shot_spearman": 0.9981,
+      "linear_transfer_rmse": 0.3948,
+      "linear_transfer_r2": 0.1236,
+      "boltzmann_nuisance_rmse": 0.0435,
+      "boltzmann_nuisance_r2": 0.9893
+    },
+    {
+      "seed": 4,
+      "zero_shot_spearman": 0.9948,
+      "linear_transfer_rmse": 0.3012,
+      "linear_transfer_r2": 0.4988,
+      "boltzmann_nuisance_rmse": 0.0338,
+      "boltzmann_nuisance_r2": 0.9937
+    }
+  ]
+}

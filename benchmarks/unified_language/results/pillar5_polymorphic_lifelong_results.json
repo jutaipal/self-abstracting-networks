@@ -1,0 +1,253 @@
+{
+  "n_streams": 3,
+  "tasks_per_stream": 60,
+  "total_tasks_evaluated": 180,
+  "wall_seconds": 307.33,
+  "summary": {
+    "1_NoTransfer_NoGuard": {
+      "solve_rate_mean": 85.42,
+      "mean_r2_signal": 0.9154,
+      "mean_cat_signal": 5.63,
+      "null_fd_total": "0/36",
+      "null_fd_pct": 0.0,
+      "fast_reuse_pct": 0.0,
+      "late_speedup_mean": 1.0,
+      "final_promoted_macros_mean": 25.7,
+      "modality_r2_mean": {
+        "graph_node": 0.9411,
+        "graph_pde": 0.991,
+        "dag_logic": 0.9566,
+        "molecule_graph": 0.7426
+      }
+    },
+    "2_EB_Reuse_NoAnytimeGuard": {
+      "solve_rate_mean": 86.11,
+      "mean_r2_signal": 0.9183,
+      "mean_cat_signal": 5.36,
+      "null_fd_total": "0/36",
+      "null_fd_pct": 0.0,
+      "fast_reuse_pct": 33.3,
+      "late_speedup_mean": 0.97,
+      "final_promoted_macros_mean": 25.3,
+      "modality_r2_mean": {
+        "graph_node": 0.9411,
+        "graph_pde": 0.991,
+        "dag_logic": 0.9566,
+        "molecule_graph": 0.7567
+      }
+    },
+    "3_PolymorphicLifelong_Full": {
+      "solve_rate_mean": 86.11,
+      "mean_r2_signal": 0.9194,
+      "mean_cat_signal": 5.32,
+      "null_fd_total": "0/36",
+      "null_fd_pct": 0.0,
+      "fast_reuse_pct": 34.3,
+      "late_speedup_mean": 0.95,
+      "final_promoted_macros_mean": 25.0,
+      "modality_r2_mean": {
+        "graph_node": 0.9411,
+        "graph_pde": 0.991,
+        "dag_logic": 0.9566,
+        "molecule_graph": 0.7615
+      }
+    }
+  },
+  "runs": {
+    "1_NoTransfer_NoGuard": [
+      {
+        "seed": 0,
+        "n_tasks": 60,
+        "solve_rate_r2_075": 85.42,
+        "mean_r2_signal": 0.9094,
+        "mean_cat_signal": 7.22,
+        "null_fd_count": 0,
+        "null_total": 12,
+        "null_fd_pct": 0.0,
+        "fast_reuse_pct": 0.0,
+        "fallback_pct": 0.0,
+        "late_ms": 129.08,
+        "late_speedup": 1.0,
+        "final_promoted_macros": 25,
+        "modality_r2": {
+          "graph_node": 0.9325,
+          "graph_pde": 0.9747,
+          "dag_logic": 0.9571,
+          "molecule_graph": 0.7464
+        }
+      },
+      {
+        "seed": 1,
+        "n_tasks": 60,
+        "solve_rate_r2_075": 85.42,
+        "mean_r2_signal": 0.9175,
+        "mean_cat_signal": 5.04,
+        "null_fd_count": 0,
+        "null_total": 12,
+        "null_fd_pct": 0.0,
+        "fast_reuse_pct": 0.0,
+        "fallback_pct": 0.0,
+        "late_ms": 267.19,
+        "late_speedup": 1.0,
+        "final_promoted_macros": 26,
+        "modality_r2": {
+          "graph_node": 0.9525,
+          "graph_pde": 0.9991,
+          "dag_logic": 0.9568,
+          "molecule_graph": 0.7244
+        }
+      },
+      {
+        "seed": 2,
+        "n_tasks": 60,
+        "solve_rate_r2_075": 85.42,
+        "mean_r2_signal": 0.9194,
+        "mean_cat_signal": 4.64,
+        "null_fd_count": 0,
+        "null_total": 12,
+        "null_fd_pct": 0.0,
+        "fast_reuse_pct": 0.0,
+        "fallback_pct": 0.0,
+        "late_ms": 137.74,
+        "late_speedup": 1.0,
+        "final_promoted_macros": 26,
+        "modality_r2": {
+          "graph_node": 0.9382,
+          "graph_pde": 0.9993,
+          "dag_logic": 0.9558,
+          "molecule_graph": 0.7571
+        }
+      }
+    ],
+    "2_EB_Reuse_NoAnytimeGuard": [
+      {
+        "seed": 0,
+        "n_tasks": 60,
+        "solve_rate_r2_075": 87.5,
+        "mean_r2_signal": 0.9128,
+        "mean_cat_signal": 6.76,
+        "null_fd_count": 0,
+        "null_total": 12,
+        "null_fd_pct": 0.0,
+        "fast_reuse_pct": 36.1,
+        "fallback_pct": 25.0,
+        "late_ms": 127.66,
+        "late_speedup": 1.01,
+        "final_promoted_macros": 25,
+        "modality_r2": {
+          "graph_node": 0.9325,
+          "graph_pde": 0.9747,
+          "dag_logic": 0.9571,
+          "molecule_graph": 0.763
+        }
+      },
+      {
+        "seed": 1,
+        "n_tasks": 60,
+        "solve_rate_r2_075": 85.42,
+        "mean_r2_signal": 0.9222,
+        "mean_cat_signal": 4.64,
+        "null_fd_count": 0,
+        "null_total": 12,
+        "null_fd_pct": 0.0,
+        "fast_reuse_pct": 30.6,
+        "fallback_pct": 36.1,
+        "late_ms": 286.72,
+        "late_speedup": 0.93,
+        "final_promoted_macros": 26,
+        "modality_r2": {
+          "graph_node": 0.9525,
+          "graph_pde": 0.9991,
+          "dag_logic": 0.9568,
+          "molecule_graph": 0.7469
+        }
+      },
+      {
+        "seed": 2,
+        "n_tasks": 60,
+        "solve_rate_r2_075": 85.42,
+        "mean_r2_signal": 0.92,
+        "mean_cat_signal": 4.68,
+        "null_fd_count": 0,
+        "null_total": 12,
+        "null_fd_pct": 0.0,
+        "fast_reuse_pct": 33.3,
+        "fallback_pct": 25.0,
+        "late_ms": 140.12,
+        "late_speedup": 0.98,
+        "final_promoted_macros": 25,
+        "modality_r2": {
+          "graph_node": 0.9382,
+          "graph_pde": 0.9993,
+          "dag_logic": 0.9558,
+          "molecule_graph": 0.7603
+        }
+      }
+    ],
+    "3_PolymorphicLifelong_Full": [
+      {
+        "seed": 0,
+        "n_tasks": 60,
+        "solve_rate_r2_075": 87.5,
+        "mean_r2_signal": 0.9141,
+        "mean_cat_signal": 6.72,
+        "null_fd_count": 0,
+        "null_total": 12,
+        "null_fd_pct": 0.0,
+        "fast_reuse_pct": 36.1,
+        "fallback_pct": 25.0,
+        "late_ms": 130.19,
+        "late_speedup": 0.99,
+        "final_promoted_macros": 25,
+        "modality_r2": {
+          "graph_node": 0.9325,
+          "graph_pde": 0.9747,
+          "dag_logic": 0.9571,
+          "molecule_graph": 0.7689
+        }
+      },
+      {
+        "seed": 1,
+        "n_tasks": 60,
+        "solve_rate_r2_075": 85.42,
+        "mean_r2_signal": 0.922,
+        "mean_cat_signal": 4.68,
+        "null_fd_count": 0,
+        "null_total": 12,
+        "null_fd_pct": 0.0,
+        "fast_reuse_pct": 36.1,
+        "fallback_pct": 30.6,
+        "late_ms": 270.46,
+        "late_speedup": 0.99,
+        "final_promoted_macros": 24,
+        "modality_r2": {
+          "graph_node": 0.9525,
+          "graph_pde": 0.9991,
+          "dag_logic": 0.9568,
+          "molecule_graph": 0.7457
+        }
+      },
+      {
+        "seed": 2,
+        "n_tasks": 60,
+        "solve_rate_r2_075": 85.42,
+        "mean_r2_signal": 0.922,
+        "mean_cat_signal": 4.56,
+        "null_fd_count": 0,
+        "null_total": 12,
+        "null_fd_pct": 0.0,
+        "fast_reuse_pct": 30.6,
+        "fallback_pct": 27.8,
+        "late_ms": 159.74,
+        "late_speedup": 0.86,
+        "final_promoted_macros": 26,
+        "modality_r2": {
+          "graph_node": 0.9382,
+          "graph_pde": 0.9993,
+          "dag_logic": 0.9558,
+          "molecule_graph": 0.7699
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "benchmark": "pillar8_spectral_and_adversarial",
+  "elapsed_s": 21.26,
+  "part_a_matrix_free_spectral": {
+    "exactness_V120": {
+      "V": 120,
+      "cheb_exact_heat3_max_err": 2.7755575615628914e-16,
+      "cheb_exact_greens_max_err": 7.234690624358109e-11,
+      "lanczos_lambda2_abs_err": 1.3877787807814457e-17,
+      "lanczos_fiedler_max_err": 2.7172535332908865e-09,
+      "lanczos_residual": 1.5707816671583756e-10,
+      "hutch_heat3_pearson_r": 0.7976752750798962,
+      "hutch_greens_pearson_r": 0.6749001337297981,
+      "cg_solve_max_err": 1.125909754318144e-08,
+      "heat3_analytical_bound": 0.0,
+      "greens_analytical_bound": 6.20881716410319e-10
+    },
+    "scaling": [
+      {
+        "V": 100,
+        "E": 285,
+        "matrix_free_ms": 10.4,
+        "dense_eigh_ms": 1.6,
+        "speedup": 0.16,
+        "lambda2": 0.13354,
+        "fiedler_residual": 1e-08
+      },
+      {
+        "V": 500,
+        "E": 1482,
+        "matrix_free_ms": 29.0,
+        "dense_eigh_ms": 53.3,
+        "speedup": 1.84,
+        "lambda2": 0.12232,
+        "fiedler_residual": 1e-08
+      },
+      {
+        "V": 2000,
+        "E": 5984,
+        "matrix_free_ms": 97.9,
+        "dense_eigh_ms": 2660.3,
+        "speedup": 27.17,
+        "lambda2": 0.1209,
+        "fiedler_residual": 1e-08
+      },
+      {
+        "V": 10000,
+        "E": 29984,
+        "matrix_free_ms": 577.4,
+        "dense_eigh_ms": "OOM/Infeasible(>800MB)",
+        "speedup": ">100x",
+        "lambda2": 0.12046,
+        "fiedler_residual": 3e-08
+      }
+    ],
+    "shifted_discovery_V220_to_V800": {
+      "T1_HeatKernel_t3": {
+        "walk4_poly_r2": 0.3365,
+        "matrix_free_spec_r2": 0.9896,
+        "exact_recovery_pct": 100.0,
+        "null_fp_pct": 0.0
+      },
+      "T2_GreensResolvent": {
+        "walk4_poly_r2": 0.3096,
+        "matrix_free_spec_r2": 0.9983,
+        "exact_recovery_pct": 100.0,
+        "null_fp_pct": 0.0
+      },
+      "T3_FiedlerEnergy": {
+        "walk4_poly_r2": 0.0571,
+        "matrix_free_spec_r2": 1.0,
+        "exact_recovery_pct": 100.0,
+        "null_fp_pct": 0.0
+      },
+      "T4_HeatPlusFiedler": {
+        "walk4_poly_r2": 0.0557,
+        "matrix_free_spec_r2": 1.0,
+        "exact_recovery_pct": 100.0,
+        "null_fp_pct": 0.0
+      },
+      "T5_PureNoiseNull": {
+        "walk4_poly_r2": 0.0,
+        "matrix_free_spec_r2": 0.0,
+        "exact_recovery_pct": 100.0,
+        "null_fp_pct": 0.0
+      }
+    }
+  },
+  "part_b_adversarial_falsification": {
+    "A1_SameEnv_vs_CrossEnv_Confounder": {
+      "verdict": "HONEST_INFORMATION_WALL_AND_CROSS_ENV_UNLOCK",
+      "same_env_causal_vs_spurious_r": [
+        0.989,
+        0.986
+      ],
+      "cross_env_fhs_causal_prod": 1174.0,
+      "cross_env_fhs_spurious_prod": -1165.9,
+      "spurious_rejected_cross_env": true
+    },
+    "A2_Supercritical_NonContractive_PDE": {
+      "verdict": "PASS",
+      "contractive": false,
+      "jacobian_norm": 1.3001,
+      "finite_output": true
+    },
+    "A3_Cyclic_Trap_Logic_Graph": {
+      "verdict": "PASS",
+      "has_cycle": true,
+      "strict_dag_raised_value_error": true,
+      "trapped_nodes": 3
+    },
+    "A4_Homopolymer_Hetero_DNA_Trap": {
+      "verdict": "PASS",
+      "pwms_proposed": 6,
+      "active_mean_nodes": 0
+    },
+    "A5_HighDim_AR1_Correlated_Outlier_Null": {
+      "verdict": "PASS",
+      "d": 200,
+      "ar1_rho": 0.85,
+      "fd_count": 0,
+      "n_seeds": 5
+    },
+    "A6_Exact_Permutation_Invariance": {
+      "verdict": "FAIL",
+      "spectral_perm_max_err": 7.998229412109481e-09,
+      "smiles_atom_order_max_err": 1.7763568394002505e-15,
+      "scaffold_hash_identical": true
+    },
+    "A7_Extreme_Size_OOD_ESOL": {
+      "verdict": "PASS_OR_HONEST_OOD_BOUNDARY",
+      "size_cutoff_V": 22,
+      "n_large_ood_molecules": 141,
+      "bag_of_atoms_large_ood_rmse": 1.5384,
+      "electronic_crystal_large_ood_rmse": 1.3928,
+      "crystal_terms": 6,
+      "crystal_wins_size_extrapolation": true
+    },
+    "A8_Correlated_MultiTask_Null_Trap": {
+      "verdict": "HONEST_BOUNDARY_AUDIT",
+      "indep_tasks_outlier_fwer_pct": 0.0,
+      "shared_shock_gauss_vc_fwer_pct": 0.0,
+      "shared_shock_robust_fhs_fwer_pct": 0.0,
+      "note": "Independent tasks maintain 0% FWER under spikes; identical shared-X + shared-shock across M tasks violates independent-task assumption (F35!), documenting exact domain boundary of cross-task EB pooling."
+    }
+  }
+}

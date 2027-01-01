@@ -265,3 +265,136 @@ def test_pillar7_robust_fhs_vc_eb_beats_gaussian_under_outliers_and_null():
     res_null = run_multitask_eb_pool(tasks_null, method="robust_fhs_vc_eb")
     assert len(res_null.selected_features) == 0, res_null.selected_features
 
+
+def test_pillar3b_electronic_ionization_and_smiles_permutation_invariance():
+    """Verify formal charge parsing, acid/base pH-7.4 ionization detection, and exact SMILES atom-order invariance."""
+    from san.lang import extract_molecular_electronic_primitives, parse_smiles_to_graph
+
+    # Ibuprofen (carboxylic acid) in two different SMILES atom orderings + piperazine (basic amine) + zwitterion (glycine)
+    m_ibu_a = parse_smiles_to_graph("CC(C)Cc1ccc(cc1)C(C)C(=O)O")
+    m_ibu_b = parse_smiles_to_graph("OC(=O)C(C)c1ccc(CC(C)C)cc1")
+    m_pip = parse_smiles_to_graph("C1CNCCN1")
+    m_gly = parse_smiles_to_graph("NCC(=O)O")
+    m_nitro = parse_smiles_to_graph("c1ccc(cc1)[N+](=O)[O-]")
+    assert all(m is not None for m in (m_ibu_a, m_ibu_b, m_pip, m_gly, m_nitro))
+    assert m_ibu_a.scaffold_id == m_ibu_b.scaffold_id
+    assert float(np.sum(np.abs(m_nitro.formal_charge))) == 2.0
+
+    pr = extract_molecular_electronic_primitives([m_ibu_a, m_ibu_b, m_pip, m_gly, m_nitro])
+    X = pr["unified_electronic_topocycle"]
+    names = pr["unified_electronic_topocycle_names"]
+    # Exact SMILES atom-order invariance (< 1e-12)
+    assert float(np.max(np.abs(X[0] - X[1]))) < 1e-12
+    assert X[0, names.index("ION_CARBOXYL_OH")] == 1.0
+    assert X[2, names.index("ION_BASIC_AMINE")] == 2.0
+    assert X[3, names.index("ION_ZWITTERION")] == 1.0
+    assert X[4, names.index("FG_NITRO_N")] == 1.0
+
+
+def test_pillar8_matrix_free_spectral_exactness_and_cycle_guard():
+    """Verify matrix-free Chebyshev heat/Green's & deflated Lanczos Fiedler match dense eigh,
+    and verify `dag_logic.build_circuit_dag` catches directed combinational cycles."""
+    import pytest
+    from scipy import sparse
+    from san.lang import (
+        build_circuit_dag,
+        build_normalized_laplacian_sparse,
+        cg_greens_resolvent_apply,
+        extract_matrix_free_spectral_features,
+    )
+
+    # 1. Cycle detection guard
+    cyc_gates = {"g1": ("NAND", ["x", "g2"]), "g2": ("NAND", ["x", "g1"])}
+    d_cyc = build_circuit_dag("cyc", ["x"], cyc_gates, strict_dag=False)
+    assert d_cyc.has_cycle and not d_cyc.is_dag
+    with pytest.raises(ValueError):
+        build_circuit_dag("cyc", ["x"], cyc_gates, strict_dag=True)
+
+    # 2. Matrix-free spectral exactness vs dense eigh on a 2-community graph (V = 60)
+    rng = np.random.default_rng(812)
+    V = 60
+    A = np.zeros((V, V), dtype=np.float64)
+    for i in range(V):
+        A[i, (i + 1) % V] = A[(i + 1) % V, i] = 1.0
+    for _ in range(90):
+        u, v = int(rng.integers(0, V // 2)), int(rng.integers(0, V // 2))
+        if u != v:
+            A[u, v] = A[v, u] = 1.0
+        u2, v2 = int(rng.integers(V // 2, V)), int(rng.integers(V // 2, V))
+        if u2 != v2:
+            A[u2, v2] = A[v2, u2] = 1.0
+    L_sym, _, _ = build_normalized_laplacian_sparse(sparse.csr_matrix(A))
+    evals, evecs = np.linalg.eigh(L_sym.toarray())
+    exact_h3 = np.sum((evecs ** 2) * np.exp(-3.0 * evals)[None, :], axis=1)
+    exact_gr = np.sum((evecs ** 2) * (1.0 / (evals + 0.25))[None, :], axis=1)
+    exact_fe = float(V) * (evecs[:, 1] ** 2)
+
+    cert = extract_matrix_free_spectral_features(sparse.csr_matrix(A), exact_if_small_v=120)
+    assert float(np.max(np.abs(cert.heat_diag_t3 - exact_h3))) < 1e-12
+    assert float(np.max(np.abs(cert.greens_diag - exact_gr))) < 1e-9
+    assert float(np.max(np.abs(cert.fiedler_energy - exact_fe))) < 1e-6
+    assert cert.heat_t3_err_bound < 1e-12 and cert.fiedler_residual < 1e-6
+
+    b = rng.normal(size=V)
+    x_cg, _ = cg_greens_resolvent_apply(L_sym, b, alpha=0.25)
+    x_ex = np.linalg.solve(L_sym.toarray() + 0.25 * np.eye(V), b)
+    assert float(np.max(np.abs(x_cg - x_ex))) < 1e-6
+
+
+def test_pillar9_se3_exact_invariance_wtzero_and_antisymmetry():
+    """Verify exact SO(3) x R^3 rigid-motion invariance (<1e-11), WT->WT == 0, and f(A->B)+f(B->A)==0."""
+    from san.lang import (
+        ProteinStructure3D,
+        extract_mutation_se3_features,
+        extract_se3_residue_environment,
+        fit_boltzmann_assay_nuisance_link,
+        predict_boltzmann_assay_link,
+    )
+
+    rng = np.random.default_rng(919)
+    L = 24
+    # Build a helical 3D protein with authentic non-collinear backbone
+    N_p, CA, C_p, O_p, CB = [np.zeros((L, 3)) for _ in range(5)]
+    heav = []
+    for i in range(L):
+        th = i * (2.0 * np.pi / 3.6)
+        CA[i] = [2.3 * np.cos(th), 2.3 * np.sin(th), 1.5 * i]
+        rad = np.array([np.cos(th), np.sin(th), 0.1])
+        rad /= np.linalg.norm(rad)
+        tang = np.array([-np.sin(th), np.cos(th), 0.65])
+        tang /= np.linalg.norm(tang)
+        CB[i] = CA[i] + 1.53 * rad
+        N_p[i] = CA[i] - 0.95 * tang + 0.4 * np.cross(rad, tang) - 0.3 * rad
+        C_p[i] = CA[i] + 0.95 * tang - 0.4 * np.cross(rad, tang) - 0.3 * rad
+        O_p[i] = C_p[i] + np.array([0.0, 0.0, 1.23])
+        heav.append(np.vstack([N_p[i], CA[i], C_p[i], O_p[i], CB[i], CB[i] + 1.5 * rad]))
+    prot = ProteinStructure3D("test_helix", "ALIVFMWDEKRQNSHTGPYCALIV", N_p, CA, C_p, O_p, CB, heav)
+    env0 = extract_se3_residue_environment(prot)
+
+    # Random SO(3) rotation (det = +1) + translation
+    M = rng.normal(size=(3, 3))
+    Q, R = np.linalg.qr(M)
+    Q = Q * np.sign(np.diag(R))[None, :]
+    if np.linalg.det(Q) < 0:
+        Q[:, 0] = -Q[:, 0]
+    env1 = extract_se3_residue_environment(prot.apply_rigid_se3(Q, np.array([42.0, -17.5, 99.1])))
+    for k in env0:
+        assert float(np.max(np.abs(env0[k] - env1[k]))) < 1e-11, f"SE(3) drift in {k}"
+
+    # Exact WT->WT == 0 and antisymmetry f(A->B) + f(B->A) == 0
+    v_wt, _ = extract_mutation_se3_features(env0, 8, prot.seq[8], prot.seq[8], mode="se3_full_wtzero")
+    assert float(np.max(np.abs(v_wt))) == 0.0
+    v_ab, _ = extract_mutation_se3_features(env0, 8, "L", "D", mode="se3_antisym")
+    v_ba, _ = extract_mutation_se3_features(env0, 8, "D", "L", mode="se3_antisym")
+    assert float(np.max(np.abs(v_ab + v_ba))) < 1e-12
+
+    # Boltzmann nuisance calibration recovers nonlinear sigmoid under spikes
+    ddg = np.linspace(-4.0, 2.0, 80)
+    y_ab = 0.2 + 1.0 / (1.0 + np.exp((1.0 + ddg) / 0.7))
+    y_noisy = y_ab.copy()
+    y_noisy[[5, 25, 60]] += 2.5
+    pars = fit_boltzmann_assay_nuisance_link(ddg, y_noisy)
+    pred = predict_boltzmann_assay_link(ddg, pars)
+    assert float(np.sqrt(np.mean((pred - y_ab) ** 2))) < 0.03
+
+
