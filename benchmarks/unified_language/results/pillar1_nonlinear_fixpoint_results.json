@@ -1,0 +1,1744 @@
+{
+  "certificate_audit": {
+    "ift_max_abs_error": 8.11870570771589e-11,
+    "good_certified_contractive": true,
+    "good_jnorm": 0.6631,
+    "good_newton_iters": 5.0,
+    "unstable_rejected_contractive": true,
+    "unstable_jnorm": 3.2875
+  },
+  "regimes": {
+    "P1_Nonlinear_FisherKPP": {
+      "summary": {
+        "Base_Local_Linear": {
+          "rmse_mean": 0.3226,
+          "r2_mean": 0.9616,
+          "cat_pct_mean": 13.28,
+          "n_terms_mean": 2.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 100.0
+        },
+        "Fixed_LinearPDE_v4": {
+          "rmse_mean": 0.5597,
+          "r2_mean": 0.8848,
+          "cat_pct_mean": 42.22,
+          "n_terms_mean": 4.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 100.0
+        },
+        "UnifiedLang_Full": {
+          "rmse_mean": 0.0108,
+          "r2_mean": 1.0,
+          "cat_pct_mean": 0.0,
+          "n_terms_mean": 1.0,
+          "n_leashed_mean": 3.0,
+          "fd_rate_pct": 100.0
+        }
+      },
+      "runs": {
+        "Base_Local_Linear": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.3648,
+            "r2_clean": 0.9531,
+            "cat_pct": 18.61,
+            "n_terms": 2,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)",
+              "NBR_SUM(x0)"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.3079,
+            "r2_clean": 0.9625,
+            "cat_pct": 10.83,
+            "n_terms": 2,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)",
+              "NBR_MEAN(x0)"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.3142,
+            "r2_clean": 0.9622,
+            "cat_pct": 12.22,
+            "n_terms": 2,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)",
+              "NBR_MEAN(x0)"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.298,
+            "r2_clean": 0.9694,
+            "cat_pct": 9.17,
+            "n_terms": 2,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)",
+              "NBR_MEAN(x0)"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.3283,
+            "r2_clean": 0.9606,
+            "cat_pct": 15.56,
+            "n_terms": 2,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)",
+              "NBR_MEAN(x0)"
+            ]
+          }
+        ],
+        "Fixed_LinearPDE_v4": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.5608,
+            "r2_clean": 0.8891,
+            "cat_pct": 41.39,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.5226,
+            "r2_clean": 0.8919,
+            "cat_pct": 44.44,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.5233,
+            "r2_clean": 0.8951,
+            "cat_pct": 44.72,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.6162,
+            "r2_clean": 0.8689,
+            "cat_pct": 35.28,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.5754,
+            "r2_clean": 0.879,
+            "cat_pct": 45.28,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          }
+        ],
+        "UnifiedLang_Full": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.0059,
+            "r2_clean": 1.0,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 3,
+            "noise_prim": "correlated_field",
+            "certified_contractive": true,
+            "jnorm": 0.797,
+            "terms": [
+              "FIXPOINT_1REG[fisher_kpp](a=0.627, b=0.298, g=0.859)"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.0172,
+            "r2_clean": 0.9999,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 3,
+            "noise_prim": "correlated_field",
+            "certified_contractive": true,
+            "jnorm": 0.781,
+            "terms": [
+              "FIXPOINT_1REG[fisher_kpp](a=0.590, b=0.333, g=0.796)"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.0074,
+            "r2_clean": 1.0,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 3,
+            "noise_prim": "correlated_field",
+            "certified_contractive": true,
+            "jnorm": 0.794,
+            "terms": [
+              "FIXPOINT_1REG[fisher_kpp](a=0.616, b=0.304, g=0.833)"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.015,
+            "r2_clean": 0.9999,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 3,
+            "noise_prim": "correlated_field",
+            "certified_contractive": true,
+            "jnorm": 0.784,
+            "terms": [
+              "FIXPOINT_1REG[fisher_kpp](a=0.583, b=0.333, g=0.780)"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.0084,
+            "r2_clean": 1.0,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 3,
+            "noise_prim": "correlated_field",
+            "certified_contractive": true,
+            "jnorm": 0.822,
+            "terms": [
+              "FIXPOINT_1REG[fisher_kpp](a=0.613, b=0.310, g=0.833)"
+            ]
+          }
+        ]
+      }
+    },
+    "P2_Coupled_GrayScott_2Reg": {
+      "summary": {
+        "Base_Local_Linear": {
+          "rmse_mean": 0.16,
+          "r2_mean": 0.979,
+          "cat_pct_mean": 0.78,
+          "n_terms_mean": 4.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 100.0
+        },
+        "Fixed_LinearPDE_v4": {
+          "rmse_mean": 0.5742,
+          "r2_mean": 0.7316,
+          "cat_pct_mean": 41.05,
+          "n_terms_mean": 4.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 100.0
+        },
+        "UnifiedLang_Full": {
+          "rmse_mean": 0.0107,
+          "r2_mean": 0.9999,
+          "cat_pct_mean": 0.0,
+          "n_terms_mean": 2.0,
+          "n_leashed_mean": 4.0,
+          "fd_rate_pct": 100.0
+        }
+      },
+      "runs": {
+        "Base_Local_Linear": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.1886,
+            "r2_clean": 0.9718,
+            "cat_pct": 1.39,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)",
+              "x1",
+              "NBR_SUM(x0)",
+              "NBR_MEAN(x1)"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.1389,
+            "r2_clean": 0.9835,
+            "cat_pct": 0.0,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)",
+              "x1",
+              "NBR_MEAN(x0)",
+              "NBR_MEAN(x1)"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.1389,
+            "r2_clean": 0.9844,
+            "cat_pct": 0.28,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)",
+              "x1",
+              "NBR_MEAN(x0)",
+              "NBR_MEAN(x1)"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.1656,
+            "r2_clean": 0.9793,
+            "cat_pct": 0.83,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)",
+              "x1",
+              "NBR_MEAN(x0)",
+              "NBR_MEAN(x1)"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.1678,
+            "r2_clean": 0.9758,
+            "cat_pct": 1.39,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)",
+              "x1",
+              "NBR_MEAN(x0)",
+              "NBR_SUM(x1)"
+            ]
+          }
+        ],
+        "Fixed_LinearPDE_v4": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.5687,
+            "r2_clean": 0.7437,
+            "cat_pct": 39.44,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.5611,
+            "r2_clean": 0.7317,
+            "cat_pct": 41.94,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.5537,
+            "r2_clean": 0.7515,
+            "cat_pct": 41.39,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.5944,
+            "r2_clean": 0.7334,
+            "cat_pct": 39.17,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.5933,
+            "r2_clean": 0.6978,
+            "cat_pct": 43.33,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          }
+        ],
+        "UnifiedLang_Full": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.009,
+            "r2_clean": 0.9999,
+            "cat_pct": 0.0,
+            "n_terms": 2,
+            "n_leashed": 4,
+            "noise_prim": "correlated_field",
+            "certified_contractive": true,
+            "jnorm": 0.613,
+            "terms": [
+              "FIXPOINT_2REG[gray_scott](au=0.52, av=0.39, buv=0.28, bvu=0.38).u",
+              "FIXPOINT_2REG[gray_scott](au=0.52, av=0.39, buv=0.28, bvu=0.38).v"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.0088,
+            "r2_clean": 0.9999,
+            "cat_pct": 0.0,
+            "n_terms": 2,
+            "n_leashed": 4,
+            "noise_prim": "correlated_field",
+            "certified_contractive": true,
+            "jnorm": 0.576,
+            "terms": [
+              "FIXPOINT_2REG[gray_scott](au=0.52, av=0.39, buv=0.29, bvu=0.38).u",
+              "FIXPOINT_2REG[gray_scott](au=0.52, av=0.39, buv=0.29, bvu=0.38).v"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.0123,
+            "r2_clean": 0.9999,
+            "cat_pct": 0.0,
+            "n_terms": 2,
+            "n_leashed": 4,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.564,
+            "terms": [
+              "FIXPOINT_2REG[gray_scott](au=0.54, av=0.36, buv=0.31, bvu=0.40).u",
+              "FIXPOINT_2REG[gray_scott](au=0.54, av=0.36, buv=0.31, bvu=0.40).v"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.0116,
+            "r2_clean": 0.9999,
+            "cat_pct": 0.0,
+            "n_terms": 2,
+            "n_leashed": 4,
+            "noise_prim": "correlated_field",
+            "certified_contractive": true,
+            "jnorm": 0.562,
+            "terms": [
+              "FIXPOINT_2REG[gray_scott](au=0.52, av=0.41, buv=0.28, bvu=0.41).u",
+              "FIXPOINT_2REG[gray_scott](au=0.52, av=0.41, buv=0.28, bvu=0.41).v"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.0116,
+            "r2_clean": 0.9999,
+            "cat_pct": 0.0,
+            "n_terms": 2,
+            "n_leashed": 4,
+            "noise_prim": "correlated_field",
+            "certified_contractive": true,
+            "jnorm": 0.573,
+            "terms": [
+              "FIXPOINT_2REG[gray_scott](au=0.53, av=0.39, buv=0.29, bvu=0.40).u",
+              "FIXPOINT_2REG[gray_scott](au=0.53, av=0.39, buv=0.29, bvu=0.40).v"
+            ]
+          }
+        ]
+      }
+    },
+    "P3_VectorLeash_Percolation": {
+      "summary": {
+        "Base_Local_Linear": {
+          "rmse_mean": 0.8465,
+          "r2_mean": 0.6081,
+          "cat_pct_mean": 65.5,
+          "n_terms_mean": 3.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 100.0
+        },
+        "Fixed_LinearPDE_v4": {
+          "rmse_mean": 0.8923,
+          "r2_mean": 0.5631,
+          "cat_pct_mean": 67.44,
+          "n_terms_mean": 4.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 100.0
+        },
+        "UnifiedLang_Full": {
+          "rmse_mean": 0.0076,
+          "r2_mean": 1.0,
+          "cat_pct_mean": 0.0,
+          "n_terms_mean": 2.0,
+          "n_leashed_mean": 3.0,
+          "fd_rate_pct": 100.0
+        }
+      },
+      "runs": {
+        "Base_Local_Linear": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.8563,
+            "r2_clean": 0.6132,
+            "cat_pct": 61.39,
+            "n_terms": 3,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "L_NORM(x0)",
+              "STEP05(NBR_SUM(x0))*x2",
+              "NBR_SUM(x2)"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.8583,
+            "r2_clean": 0.6073,
+            "cat_pct": 65.0,
+            "n_terms": 3,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)",
+              "x2",
+              "NBR_SUM(x2)"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.8237,
+            "r2_clean": 0.6173,
+            "cat_pct": 63.06,
+            "n_terms": 3,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "L_NORM(x0)",
+              "STEP05(NBR_SUM(x0))*x2",
+              "NBR_SUM(x2)"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.8383,
+            "r2_clean": 0.6126,
+            "cat_pct": 65.83,
+            "n_terms": 3,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "x0",
+              "TANH(x2)",
+              "NBR_SUM(x2)"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.8557,
+            "r2_clean": 0.5902,
+            "cat_pct": 72.22,
+            "n_terms": 3,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "L_NORM(x0)",
+              "NBR_SUM(x2)",
+              "x2"
+            ]
+          }
+        ],
+        "Fixed_LinearPDE_v4": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.8568,
+            "r2_clean": 0.6128,
+            "cat_pct": 67.5,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.9299,
+            "r2_clean": 0.539,
+            "cat_pct": 68.06,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.8113,
+            "r2_clean": 0.6287,
+            "cat_pct": 63.33,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.9668,
+            "r2_clean": 0.4847,
+            "cat_pct": 71.11,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.8965,
+            "r2_clean": 0.5503,
+            "cat_pct": 67.22,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          }
+        ],
+        "UnifiedLang_Full": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.0049,
+            "r2_clean": 1.0,
+            "cat_pct": 0.0,
+            "n_terms": 2,
+            "n_leashed": 3,
+            "noise_prim": "compound_hetero_t",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "L_NORM(x0)",
+              "PERC_2HOP[th1=1.44, th2=2.33](x0, x2)"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.0161,
+            "r2_clean": 0.9999,
+            "cat_pct": 0.0,
+            "n_terms": 2,
+            "n_leashed": 3,
+            "noise_prim": "heteroscedastic_precision",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "L_NORM(x0)",
+              "PERC_2HOP[th1=1.83, th2=2.22](x0, x2)"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.0037,
+            "r2_clean": 1.0,
+            "cat_pct": 0.0,
+            "n_terms": 2,
+            "n_leashed": 3,
+            "noise_prim": "heteroscedastic_precision",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "L_NORM(x0)",
+              "PERC_2HOP[th1=1.77, th2=2.34](x0, x2)"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.0064,
+            "r2_clean": 1.0,
+            "cat_pct": 0.0,
+            "n_terms": 2,
+            "n_leashed": 3,
+            "noise_prim": "heteroscedastic_precision",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "L_NORM(x0)",
+              "PERC_2HOP[th1=1.86, th2=2.22](x0, x2)"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.0071,
+            "r2_clean": 1.0,
+            "cat_pct": 0.0,
+            "n_terms": 2,
+            "n_leashed": 3,
+            "noise_prim": "heteroscedastic_precision",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "L_NORM(x0)",
+              "PERC_2HOP[th1=1.71, th2=2.71](x0, x2)"
+            ]
+          }
+        ]
+      }
+    },
+    "P4_Dirichlet_Harmonic": {
+      "summary": {
+        "Base_Local_Linear": {
+          "rmse_mean": 0.5228,
+          "r2_mean": 0.8221,
+          "cat_pct_mean": 25.28,
+          "n_terms_mean": 2.8,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 100.0
+        },
+        "Fixed_LinearPDE_v4": {
+          "rmse_mean": 0.4381,
+          "r2_mean": 0.876,
+          "cat_pct_mean": 19.33,
+          "n_terms_mean": 4.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 100.0
+        },
+        "UnifiedLang_Full": {
+          "rmse_mean": 0.0082,
+          "r2_mean": 0.9999,
+          "cat_pct_mean": 0.0,
+          "n_terms_mean": 1.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 100.0
+        }
+      },
+      "runs": {
+        "Base_Local_Linear": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.6454,
+            "r2_clean": 0.7486,
+            "cat_pct": 27.78,
+            "n_terms": 2,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "NBR_MEAN2(x0)",
+              "NBR_MEAN(x0)"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.4879,
+            "r2_clean": 0.8399,
+            "cat_pct": 20.83,
+            "n_terms": 3,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "NBR_MEAN2(x0)",
+              "NBR_MEAN(x0)",
+              "x0"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.5019,
+            "r2_clean": 0.8138,
+            "cat_pct": 23.06,
+            "n_terms": 3,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "NBR_MEAN2(x0)",
+              "NBR_MEAN(x0)",
+              "x0"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.4539,
+            "r2_clean": 0.8616,
+            "cat_pct": 23.33,
+            "n_terms": 3,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "NBR_MEAN2(x0)",
+              "NBR_SUM(x0)",
+              "x0"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.5247,
+            "r2_clean": 0.8464,
+            "cat_pct": 31.39,
+            "n_terms": 3,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "NBR_MEAN2(x0)",
+              "x0",
+              "NBR_MEAN(x0)"
+            ]
+          }
+        ],
+        "Fixed_LinearPDE_v4": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.4636,
+            "r2_clean": 0.8703,
+            "cat_pct": 23.89,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.4302,
+            "r2_clean": 0.8755,
+            "cat_pct": 17.78,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.4333,
+            "r2_clean": 0.8612,
+            "cat_pct": 15.83,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.3887,
+            "r2_clean": 0.8985,
+            "cat_pct": 13.33,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.4747,
+            "r2_clean": 0.8743,
+            "cat_pct": 25.83,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          }
+        ],
+        "UnifiedLang_Full": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.0081,
+            "r2_clean": 1.0,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 0,
+            "noise_prim": "heteroscedastic_precision",
+            "certified_contractive": true,
+            "jnorm": 0.981,
+            "terms": [
+              "FIXPOINT_DIRICHLET(mask=x1, val=x0)"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.0026,
+            "r2_clean": 1.0,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 0,
+            "noise_prim": "heteroscedastic_precision",
+            "certified_contractive": true,
+            "jnorm": 0.981,
+            "terms": [
+              "FIXPOINT_DIRICHLET(mask=x1, val=x0)"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.009,
+            "r2_clean": 0.9999,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 0,
+            "noise_prim": "heteroscedastic_precision",
+            "certified_contractive": true,
+            "jnorm": 0.981,
+            "terms": [
+              "FIXPOINT_DIRICHLET(mask=x1, val=x0)"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.0047,
+            "r2_clean": 1.0,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 0,
+            "noise_prim": "heteroscedastic_precision",
+            "certified_contractive": true,
+            "jnorm": 0.975,
+            "terms": [
+              "FIXPOINT_DIRICHLET(mask=x1, val=x0)"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.0168,
+            "r2_clean": 0.9998,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 0,
+            "noise_prim": "heteroscedastic_precision",
+            "certified_contractive": true,
+            "jnorm": 0.977,
+            "terms": [
+              "FIXPOINT_DIRICHLET(mask=x1, val=x0)"
+            ]
+          }
+        ]
+      }
+    },
+    "P5_FisherKPP_CompoundNoise": {
+      "summary": {
+        "Base_Local_Linear": {
+          "rmse_mean": 0.4495,
+          "r2_mean": 0.9205,
+          "cat_pct_mean": 24.28,
+          "n_terms_mean": 1.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 100.0
+        },
+        "Fixed_LinearPDE_v4": {
+          "rmse_mean": 0.5721,
+          "r2_mean": 0.8718,
+          "cat_pct_mean": 36.5,
+          "n_terms_mean": 4.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 100.0
+        },
+        "UnifiedLang_Full": {
+          "rmse_mean": 0.0591,
+          "r2_mean": 0.9982,
+          "cat_pct_mean": 0.0,
+          "n_terms_mean": 1.0,
+          "n_leashed_mean": 2.4,
+          "fd_rate_pct": 100.0
+        }
+      },
+      "runs": {
+        "Base_Local_Linear": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.4751,
+            "r2_clean": 0.9155,
+            "cat_pct": 25.0,
+            "n_terms": 1,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.4491,
+            "r2_clean": 0.9147,
+            "cat_pct": 22.5,
+            "n_terms": 1,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.4233,
+            "r2_clean": 0.9264,
+            "cat_pct": 24.44,
+            "n_terms": 1,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.4164,
+            "r2_clean": 0.9366,
+            "cat_pct": 22.5,
+            "n_terms": 1,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.4836,
+            "r2_clean": 0.9092,
+            "cat_pct": 26.94,
+            "n_terms": 1,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "TANH(x0)"
+            ]
+          }
+        ],
+        "Fixed_LinearPDE_v4": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.621,
+            "r2_clean": 0.8556,
+            "cat_pct": 41.67,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.5057,
+            "r2_clean": 0.8918,
+            "cat_pct": 35.83,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.525,
+            "r2_clean": 0.8868,
+            "cat_pct": 42.78,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.6231,
+            "r2_clean": 0.8581,
+            "cat_pct": 31.39,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.5859,
+            "r2_clean": 0.8668,
+            "cat_pct": 30.83,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          }
+        ],
+        "UnifiedLang_Full": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.0127,
+            "r2_clean": 0.9999,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 3,
+            "noise_prim": "compound_hetero_t",
+            "certified_contractive": true,
+            "jnorm": 0.84,
+            "terms": [
+              "FIXPOINT_1REG[fisher_kpp](a=0.607, b=0.279, g=0.814)"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.078,
+            "r2_clean": 0.9974,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 2,
+            "noise_prim": "compound_hetero_t",
+            "certified_contractive": true,
+            "jnorm": 0.887,
+            "terms": [
+              "FIXPOINT_1REG[tanh_diff](a=0.880, b=0.000, g=1.231)"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.0854,
+            "r2_clean": 0.997,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 2,
+            "noise_prim": "compound_hetero_t",
+            "certified_contractive": true,
+            "jnorm": 0.737,
+            "terms": [
+              "FIXPOINT_1REG[tanh_diff](a=0.866, b=0.000, g=1.207)"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.0341,
+            "r2_clean": 0.9996,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 3,
+            "noise_prim": "compound_hetero_t",
+            "certified_contractive": true,
+            "jnorm": 0.784,
+            "terms": [
+              "FIXPOINT_1REG[fisher_kpp](a=0.508, b=0.363, g=0.630)"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.0855,
+            "r2_clean": 0.9972,
+            "cat_pct": 0.0,
+            "n_terms": 1,
+            "n_leashed": 2,
+            "noise_prim": "compound_hetero_t",
+            "certified_contractive": true,
+            "jnorm": 0.764,
+            "terms": [
+              "FIXPOINT_1REG[tanh_diff](a=0.854, b=0.000, g=1.136)"
+            ]
+          }
+        ]
+      }
+    },
+    "P6_PureNoise_Null": {
+      "summary": {
+        "Base_Local_Linear": {
+          "rmse_mean": 0.0423,
+          "r2_mean": 0.0,
+          "cat_pct_mean": 0.0,
+          "n_terms_mean": 0.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 0.0
+        },
+        "Fixed_LinearPDE_v4": {
+          "rmse_mean": 0.1037,
+          "r2_mean": 0.0,
+          "cat_pct_mean": 0.0,
+          "n_terms_mean": 4.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 100.0
+        },
+        "UnifiedLang_Full": {
+          "rmse_mean": 0.0423,
+          "r2_mean": 0.0,
+          "cat_pct_mean": 0.0,
+          "n_terms_mean": 0.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 0.0
+        }
+      },
+      "runs": {
+        "Base_Local_Linear": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.044,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.0874,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.0242,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.0048,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.0511,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          }
+        ],
+        "Fixed_LinearPDE_v4": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.1244,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.1115,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.0818,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.1101,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.0909,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          }
+        ],
+        "UnifiedLang_Full": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.044,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.0874,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.0242,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.0048,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.0511,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          }
+        ]
+      }
+    },
+    "P7_Outlier_Null": {
+      "summary": {
+        "Base_Local_Linear": {
+          "rmse_mean": 0.0865,
+          "r2_mean": 0.0,
+          "cat_pct_mean": 0.0,
+          "n_terms_mean": 0.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 0.0
+        },
+        "Fixed_LinearPDE_v4": {
+          "rmse_mean": 0.2335,
+          "r2_mean": 0.0,
+          "cat_pct_mean": 6.28,
+          "n_terms_mean": 4.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 100.0
+        },
+        "UnifiedLang_Full": {
+          "rmse_mean": 0.0292,
+          "r2_mean": 0.0,
+          "cat_pct_mean": 0.0,
+          "n_terms_mean": 0.0,
+          "n_leashed_mean": 0.0,
+          "fd_rate_pct": 0.0
+        }
+      },
+      "runs": {
+        "Base_Local_Linear": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.119,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.0864,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.0086,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.026,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.1927,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          }
+        ],
+        "Fixed_LinearPDE_v4": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.3917,
+            "r2_clean": 0.0,
+            "cat_pct": 18.61,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.1424,
+            "r2_clean": 0.0,
+            "cat_pct": 0.56,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.2327,
+            "r2_clean": 0.0,
+            "cat_pct": 5.83,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.1261,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.2748,
+            "r2_clean": 0.0,
+            "cat_pct": 6.39,
+            "n_terms": 4,
+            "n_leashed": 0,
+            "noise_prim": "gaussian_l2",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": [
+              "fixed_v4"
+            ]
+          }
+        ],
+        "UnifiedLang_Full": [
+          {
+            "seed": 0,
+            "rmse_clean": 0.0413,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "student_t_robust",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 1,
+            "rmse_clean": 0.0054,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "student_t_robust",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 2,
+            "rmse_clean": 0.0412,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "student_t_robust",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 3,
+            "rmse_clean": 0.015,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "student_t_robust",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          },
+          {
+            "seed": 4,
+            "rmse_clean": 0.0431,
+            "r2_clean": 0.0,
+            "cat_pct": 0.0,
+            "n_terms": 0,
+            "n_leashed": 0,
+            "noise_prim": "student_t_robust",
+            "certified_contractive": true,
+            "jnorm": 0.0,
+            "terms": []
+          }
+        ]
+      }
+    }
+  },
+  "wall_seconds": 59.34
+}
