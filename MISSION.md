@@ -119,3 +119,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Which hidden distinctions are necessary? · 1 January 2027
 
 [Observer limits](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/README.md) on `rsgl-replicated-graph-injection` proves a lower bound of 2^n deterministic possibilities for full n-step binary ambiguity and an upper bound of b mistakes for weighted majority with an exact candidate of weight fraction at least 2^(−b). The same allowed action tree can have different decompositions. An independent intervention must ground a physical attribution. Nine measured frequencies pass a label-only consistency check at error multiplier 19/37. See the [separate numerical controls](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/Numerics.md).
+
+## When can an internal observer locate fresh variation? · 1 January 2027
+
+[Replay and attribution](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/attribution/README.md) on `rsgl-replicated-graph-injection` gives an exact condition on visible records and shows why hidden variation can move across an unobserved boundary. The four-setting design passed 576 simulated trials under the stated controls and failed on half when replay broke. Ground the actual copy points independently before assigning a physical cause.
