@@ -73,6 +73,8 @@ def _apply_base_op_batched(
     inputs: Sequence[torch.Tensor],
     A: torch.Tensor,       # (N_g, V, V)
     A_norm: torch.Tensor,  # (N_g, V, V)
+    *,
+    param: Optional[float] = None,
 ) -> torch.Tensor:
     """Execute a Level-0 op over a batch of `B` candidate fields simultaneously.
     Each input tensor has shape `(B, N_g, V)` -> output `(B, N_g, V)`."""
@@ -105,7 +107,8 @@ def _apply_base_op_batched(
     if op == "RELU":
         return torch.relu(inputs[0])
     if op == "STEP":
-        return (inputs[0] > 0.5).to(inputs[0].dtype)
+        th = 0.5 if param is None else float(param)
+        return (inputs[0] > th).to(inputs[0].dtype)
     if op == "TANH":
         return torch.tanh(inputs[0])
     if op == "ADD":
@@ -140,7 +143,7 @@ def eval_single_program(
             vals.append(split.X[:, c, :].unsqueeze(0))  # (1, N_g, V)
         else:
             ins = [vals[j] for j in nd.inputs]
-            out = _apply_base_op_batched(nd.op, ins, split.A, split.A_norm)
+            out = _apply_base_op_batched(nd.op, ins, split.A, split.A_norm, param=nd.param)
             out = torch.nan_to_num(out, nan=0.0, posinf=0.0, neginf=0.0)
             vals.append(out)
     res = vals[expanded.output_idx].squeeze(0)  # (N_g, V)
@@ -162,8 +165,8 @@ def eval_programs_batched_gpu(
       1. Expands all `B` programs to canonical Level-0 DAGs.
       2. Deduplicates shared subexpressions across ALL `B` candidates globally (common-subexpression
          elimination across the entire parallel search batch!).
-      3. Groups all nodes at the same topological depth & identical op into a SINGLE batched CUDA
-         kernel call `(B_op, N_g, V)`!
+      3. Groups all nodes at the same topological depth & identical `(op, param)` into a SINGLE
+         batched CUDA kernel call `(B_op, N_g, V)`!
 
     Returns `(B, N_g, V)` tensor on `split.device`.
     """
@@ -180,7 +183,7 @@ def eval_programs_batched_gpu(
             expr_tensor[k_arg] = split.X[:, c, :]  # (N_g, V)
 
     # Collect unique subexpression AST nodes across all B programs sorted by depth
-    pending_by_depth: Dict[int, Dict[str, Tuple[str, Tuple[str, ...]]]] = {}
+    pending_by_depth: Dict[int, Dict[str, Tuple[str, Tuple[str, ...], Optional[float]]]] = {}
     prog_out_keys: List[str] = []
 
     for exp in expanded_list:
@@ -193,32 +196,33 @@ def eval_programs_batched_gpu(
                 d = 0
             else:
                 in_ks = [local_keys[j] for j in nd.inputs]
+                ptag = f"[{nd.param:.3f}]" if nd.param is not None else ""
                 if nd.op in ("ADD", "MUL") and len(in_ks) == 2:
                     in_ks_sorted = sorted(in_ks)
-                    k = f"{nd.op}({in_ks_sorted[0]},{in_ks_sorted[1]})"
+                    k = f"{nd.op}{ptag}({in_ks_sorted[0]},{in_ks_sorted[1]})"
                     in_tup = tuple(in_ks_sorted)
                 else:
-                    k = f"{nd.op}({','.join(in_ks)})"
+                    k = f"{nd.op}{ptag}({','.join(in_ks)})"
                     in_tup = tuple(in_ks)
                 d = 1 + max((local_depths[j] for j in nd.inputs), default=0)
                 if k not in expr_tensor:
-                    pending_by_depth.setdefault(d, {})[k] = (nd.op, in_tup)
+                    pending_by_depth.setdefault(d, {})[k] = (nd.op, in_tup, nd.param)
             local_keys.append(k)
             local_depths.append(d)
         prog_out_keys.append(local_keys[exp.output_idx])
 
-    # Execute wave-by-wave on GPU, batching ALL identical ops at depth `d` into one CUDA kernel!
+    # Execute wave-by-wave on GPU, batching ALL identical `(op, param)` at depth `d` into one CUDA kernel!
     for depth in sorted(pending_by_depth.keys()):
-        by_op: Dict[str, List[Tuple[str, Tuple[str, ...]]]] = {}
-        for k, (op_name, in_tup) in pending_by_depth[depth].items():
+        by_op: Dict[Tuple[str, Optional[float]], List[Tuple[str, Tuple[str, ...]]]] = {}
+        for k, (op_name, in_tup, p_val) in pending_by_depth[depth].items():
             if k not in expr_tensor:
-                by_op.setdefault(op_name, []).append((k, in_tup))
-        for op_name, items in by_op.items():
+                by_op.setdefault((op_name, p_val), []).append((k, in_tup))
+        for (op_name, p_val), items in by_op.items():
             arity = int(BASE_OPS[op_name]["arity"])
             batched_ins = []
             for a_i in range(arity):
                 batched_ins.append(torch.stack([expr_tensor[it[1][a_i]] for it in items], dim=0))  # (B_op, N_g, V)
-            out_b = _apply_base_op_batched(op_name, batched_ins, split.A, split.A_norm)
+            out_b = _apply_base_op_batched(op_name, batched_ins, split.A, split.A_norm, param=p_val)
             out_b = torch.nan_to_num(out_b, nan=0.0, posinf=0.0, neginf=0.0)
             for idx_item, (k, _) in enumerate(items):
                 expr_tensor[k] = out_b[idx_item]
@@ -315,3 +319,117 @@ def benchmark_gpu_vs_cpu_throughput(
     if "cuda_seconds" in out and "cpu_seconds" in out:
         out["gpu_speedup"] = round(out["cpu_seconds"] / max(out["cuda_seconds"], 1e-6), 2)
     return out
+
+
+def fit_leashed_step_programs_gpu(
+    programs: Sequence[GraphProgram],
+    sp_tr: GraphDatasetSplit,
+    resid_tr: torch.Tensor,
+    active_Q_tr: Optional[torch.Tensor],
+    lib: LanguageLibrary,
+    *,
+    sqrt_w_t: Optional[torch.Tensor] = None,
+    op_cache: Optional[Dict[str, torch.Tensor]] = None,
+    enable_hypersphere: bool = True,
+    sphere_gamma: float = 1.6,
+    delta_fwer: float = 0.05,
+    base_trials: int = 256,
+    coarse_grid: Sequence[float] = (0.5, 1.0, 1.5, 2.0, 2.5, 3.0),
+    max_return: int = 8,
+) -> List[GraphProgram]:
+    """GPU-parallel inner-leash continuous threshold optimization for `STEP`-containing primitives (Wall 3).
+
+    For every candidate program `p` whose Level-0 expansion contains a `STEP` gate (including
+    recursively promoted macros like `P1_MASKED_PROP` and `P2_REACH2`!):
+      1. Evaluates all `len(programs) * len(coarse_grid)` leashed threshold copies in ONE batched
+         GPU call `eval_programs_batched_gpu` (reusing shared pre-STEP subexpressions!).
+      2. Scores all copies with FWER-adjusted `hypersphere_score_batch_gpu` paying the full grid
+         multiplicity (`n_total_trials = (base_trials + n_grid_evals) * 2`).
+      3. For any program whose non-default threshold `th* != 0.5` clears the hypersphere and beats
+         `th = 0.5` by at least +10% clean energy gain, performs a batched local refinement pass
+         `th* + {-0.25, -0.10, 0.0, +0.10, +0.25}` on GPU and returns the winning leashed
+         `GraphProgram` (which subsequently pays explicit continuous-parameter MDL bits on `val_confirm`).
+    """
+    from graph_lang import with_leashed_param
+
+    step_progs = [p for p in programs if lib.program_has_step(p)][:64]
+    if not step_progs:
+        return []
+
+    grid_list = [float(t) for t in coarse_grid]
+    G = len(grid_list)
+    leashed_batch: List[GraphProgram] = []
+    for p in step_progs:
+        for th in grid_list:
+            leashed_batch.append(with_leashed_param(p, th))
+
+    cand_mat = eval_programs_batched_gpu(leashed_batch, sp_tr, lib, op_cache=op_cache).reshape(len(leashed_batch), -1)
+    if sqrt_w_t is not None:
+        cand_mat = cand_mat * sqrt_w_t[None, :]
+
+    # Strict FWER adjustment for continuous threshold grid multiplicity (protects U5 null!)
+    n_trials_eff = max(base_trials, 1) + len(leashed_batch) * 2
+    clean_gain, _, _ = hypersphere_score_batch_gpu(
+        cand_mat,
+        resid_tr,
+        active_Q_tr,
+        enable_hypersphere=enable_hypersphere,
+        sphere_gamma=sphere_gamma,
+        delta_fwer=delta_fwer,
+        n_total_trials=n_trials_eff,
+    )
+    gains_np = clean_gain.detach().cpu().numpy().reshape(len(step_progs), G)
+
+    # Identify index of default 0.5 threshold in coarse_grid
+    idx_def = min(range(G), key=lambda i: abs(grid_list[i] - 0.5))
+    promising: List[Tuple[float, GraphProgram, float]] = []
+    for i_p, p in enumerate(step_progs):
+        g_row = gains_np[i_p]
+        best_g_idx = int(np.argmax(g_row))
+        best_g = float(g_row[best_g_idx])
+        def_g = float(g_row[idx_def])
+        best_th = grid_list[best_g_idx]
+        if best_g > 1e-8 and abs(best_th - 0.5) >= 0.25 and best_g > 1.10 * max(def_g, 0.0):
+            promising.append((best_g, p, best_th))
+
+    if not promising:
+        return []
+
+    promising.sort(key=lambda t: t[0], reverse=True)
+    promising = promising[:max_return]
+
+    # Batched local refinement pass around each promising coarse optimum
+    fine_offsets = (-0.25, -0.10, 0.0, 0.10, 0.25)
+    fine_batch: List[GraphProgram] = []
+    fine_meta: List[Tuple[int, float]] = []
+    for idx_pr, (_, p, th0) in enumerate(promising):
+        for off in fine_offsets:
+            th_f = round(th0 + off, 3)
+            fine_batch.append(with_leashed_param(p, th_f))
+            fine_meta.append((idx_pr, th_f))
+
+    fine_mat = eval_programs_batched_gpu(fine_batch, sp_tr, lib, op_cache=op_cache).reshape(len(fine_batch), -1)
+    if sqrt_w_t is not None:
+        fine_mat = fine_mat * sqrt_w_t[None, :]
+    fine_gain, _, _ = hypersphere_score_batch_gpu(
+        fine_mat,
+        resid_tr,
+        active_Q_tr,
+        enable_hypersphere=enable_hypersphere,
+        sphere_gamma=sphere_gamma,
+        delta_fwer=delta_fwer,
+        n_total_trials=n_trials_eff + len(fine_batch) * 2,
+    )
+    fg_np = fine_gain.detach().cpu().numpy()
+
+    best_per_prog: Dict[int, Tuple[float, GraphProgram]] = {}
+    for idx_f, (idx_pr, _) in enumerate(fine_meta):
+        g_val = float(fg_np[idx_f])
+        if g_val > 1e-8:
+            prev = best_per_prog.get(idx_pr)
+            if prev is None or g_val > prev[0]:
+                best_per_prog[idx_pr] = (g_val, fine_batch[idx_f])
+
+    ranked = sorted(best_per_prog.values(), key=lambda t: t[0], reverse=True)
+    return [p for _, p in ranked[:max_return]]
+

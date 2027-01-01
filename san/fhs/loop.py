@@ -473,7 +473,13 @@ class IterativeFHSLoop:
             grads_pr = compute_replica_gradients(reps, X_pr, fd_eps=2e-3)
             grad_op = fhs_gradient_cross_covariance(grads_pr, probe_weights=pw_pr, alpha=self.alpha, max_rank=6)
 
-            if not res_active and grad_op.reproducible_dim == 0 and not burst_cands:
+            has_stein_loop = False
+            if not res_active and grad_op.reproducible_dim == 0 and not burst_cands and d >= 3:
+                from san.fhs.operators import fhs_stein_data_subspaces
+                st_l = fhs_stein_data_subspaces(X_tr, r_tr, alpha=self.alpha, seed=self.seed + 19 * outer_t)
+                has_stein_loop = bool(st_l.radial_bases or st_l.triple_bases)
+
+            if not res_active and grad_op.reproducible_dim == 0 and not burst_cands and not has_stein_loop:
                 telemetry.append(LoopRoundTelemetry(
                     round_idx=outer_t,
                     residual_signal_sq=round(res_fhs.signal_sq, 5),
@@ -491,7 +497,7 @@ class IterativeFHSLoop:
 
             # 4. Run FHSDirector on the fresh peeled-residual replicas with matched noise_diag
             delta_nodes_clean: List[FHSNode] = []
-            if res_active or grad_op.reproducible_dim > 0:
+            if res_active or grad_op.reproducible_dim > 0 or has_stein_loop:
                 director = FHSDirector(
                     max_rounds=self.inner_max_rounds,
                     alpha=self.alpha,

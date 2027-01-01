@@ -60,6 +60,7 @@ from graph_lang import (
 from gpu_executor import (
     GraphDatasetSplit,
     eval_programs_batched_gpu,
+    fit_leashed_step_programs_gpu,
     hypersphere_score_batch_gpu,
 )
 from tasks import GraphTaskBundle
@@ -288,6 +289,7 @@ class HASAGraphProgramSolver:
         enable_reversible_fallback: bool = False,
         enable_fhs_hessian_pioneer: bool = False,
         enable_adaptive_noise: bool = False,
+        enable_leashed_params: bool = False,
         seed: int = 42,
     ) -> None:
         self.device = device
@@ -302,6 +304,7 @@ class HASAGraphProgramSolver:
         self.enable_reversible_fallback = bool(enable_reversible_fallback)
         self.enable_fhs_hessian_pioneer = bool(enable_fhs_hessian_pioneer)
         self.enable_adaptive_noise = bool(enable_adaptive_noise)
+        self.enable_leashed_params = bool(enable_leashed_params)
         self.seed = int(seed)
         self.last_solve_meta: Dict[str, Any] = {}
 
@@ -870,6 +873,7 @@ class HASAGraphProgramSolver:
         fallback_triggered = False
         hessian_pairs_proposed = 0
         hessian_ran = False
+        leashed_params_proposed = 0
 
         def _make_model(terms_list: List[GraphProgram]) -> SolvedGraphModel:
             mu, sd, w, bias, _ = self._fit_readout(terms_list, sp_tr, lib, cache_tr, noise_diag=noise_diag)
@@ -879,7 +883,10 @@ class HASAGraphProgramSolver:
             else:
                 pred_cf = np.full(n_cf, bias, dtype=np.float64)
             nll_cf = _nll_bits(y_cf_np, pred_cf, X_cf_node)
-            cbits = sum(lib.program_code_bits(p) + 0.5 * math.log2(max(n_cf, 2)) for p in terms_list)
+            cbits = sum(
+                lib.program_code_bits(p) + 0.5 * (1 + p.n_leashed_params()) * math.log2(max(n_cf, 2))
+                for p in terms_list
+            )
             rmse_cf = math.sqrt(max(float(np.mean((y_cf_np - pred_cf) ** 2)), 1e-12))
             r2_cf = float(1.0 - float(np.mean((y_cf_np - pred_cf) ** 2)) / y_cf_var)
             return SolvedGraphModel(
@@ -970,6 +977,32 @@ class HASAGraphProgramSolver:
             )
             if not cands:
                 break
+
+            # Optional GPU-Leashed Continuous Threshold Optimization inside STEP / promoted macros (SGL Wall 3)
+            if self.enable_leashed_params:
+                leashed_cands = fit_leashed_step_programs_gpu(
+                    cands,
+                    sp_tr,
+                    resid_tr_t,
+                    Q_tr,
+                    lib,
+                    sqrt_w_t=sqrt_w_t,
+                    op_cache=cache_tr,
+                    enable_hypersphere=self.enable_hypersphere,
+                    sphere_gamma=self.sphere_gamma,
+                    delta_fwer=self.kraft_alpha,
+                    base_trials=max(total_evals + len(cands), 256),
+                    max_return=8,
+                )
+                if leashed_cands:
+                    existing_keys = {lib.canonical_level0_key(p) for p in cands} | set(seen_l0)
+                    for lp in leashed_cands:
+                        kl = lib.canonical_level0_key(lp)
+                        if kl not in existing_keys:
+                            cands.append(lp)
+                            existing_keys.add(kl)
+                            leashed_params_proposed += 1
+
             total_evals += len(cands)
 
             cand_tr_mat = eval_programs_batched_gpu(cands, sp_tr, lib, op_cache=cache_tr).reshape(len(cands), -1)
@@ -1093,6 +1126,7 @@ class HASAGraphProgramSolver:
             "diagnosed_noise_primitive": noise_diag.chosen_primitive if noise_diag is not None else "gaussian_l2",
             "fallback_triggered": fallback_triggered,
             "hessian_pairs_proposed": hessian_pairs_proposed,
+            "leashed_params_proposed": leashed_params_proposed,
         }
 
         return TaskSolveResult(

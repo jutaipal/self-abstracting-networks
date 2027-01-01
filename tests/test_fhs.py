@@ -606,4 +606,58 @@ def test_cross_split_consistent_burst_gate_separates_rare_switch_from_spikes():
     assert np.array_equal(res_sig.protected_mask, true_rare)
 
 
+def test_fhs_tensor3_and_stein_subspaces_recover_rotated_triple_and_reject_null():
+    """Verify Wall 4 cross-replica 3rd-order tensor FHS + Stiefel CP alignment and data-level
+    Stein FHS recover rotated 3D triple products & 2D radial shells while yielding 0 FP on noise."""
+    from san.fhs import fhs_stein_data_subspaces, fhs_tensor3_cp_subspace
+
+    rng = np.random.default_rng(2030)
+    d = 12
+    Q, _ = np.linalg.qr(rng.normal(size=(d, 5)))
+    Q_rad = Q[:, :2]
+    Q_tri = Q[:, 2:5]
+
+    X_pr = rng.normal(size=(600, d))
+    Z_tri = X_pr @ Q_tri
+    y_tri = 1.5 * Z_tri[:, 0] * Z_tri[:, 1] * Z_tri[:, 2]
+
+    # 1. Exact O(3) rotation recovery via fhs_tensor3_cp_subspace inside an arbitrarily rotated basis!
+    R_rot, _ = np.linalg.qr(rng.normal(size=(3, 3)))
+    U_rot = Q_tri @ R_rot
+    R_vals_sig = y_tri[None, :] + rng.normal(scale=0.15, size=(4, len(X_pr)))
+    t3_sig = fhs_tensor3_cp_subspace(R_vals_sig, X_pr, U_rot, seed=7)
+    assert t3_sig.above_shell is True
+    assert t3_sig.aligned_basis is not None
+    Z_rec = X_pr @ t3_sig.aligned_basis
+    corr_rec = abs(float(np.corrcoef(Z_rec[:, 0] * Z_rec[:, 1] * Z_rec[:, 2], y_tri)[0, 1]))
+    assert corr_rec > 0.98, f"Expected near-exact O(3) recovery, got corr={corr_rec}"
+
+    # Pure noise replicas -> rejected inside tensor3 FHS noise shell!
+    R_vals_null = rng.normal(scale=1.0, size=(4, len(X_pr)))
+    t3_null = fhs_tensor3_cp_subspace(R_vals_null, X_pr, U_rot, seed=7)
+    assert t3_null.above_shell is False
+    assert t3_null.aligned_basis is None
+
+    # 2. Data-level split-half Stein M2 + S2 + T3 recovery on rotated 2D radial + 3D triple!
+    X_d = rng.normal(size=(1600, d))
+    Zd_rad = X_d @ Q_rad
+    Zd_tri = X_d @ Q_tri
+    y_d = 2.4 * np.exp(-0.5 * np.sum(Zd_rad ** 2, axis=1)) + 1.4 * Zd_tri[:, 0] * Zd_tri[:, 1] * Zd_tri[:, 2] + rng.normal(scale=0.3, size=len(X_d))
+    st_sig = fhs_stein_data_subspaces(X_d, y_d, seed=7)
+    assert len(st_sig.radial_bases) >= 1
+    assert len(st_sig.triple_bases) >= 1
+    best_c = max(
+        abs(float(np.corrcoef((X_pr @ B)[:, 0] * (X_pr @ B)[:, 1] * (X_pr @ B)[:, 2], y_tri)[0, 1]))
+        for B in st_sig.triple_bases
+    )
+    assert best_c > 0.85, f"Expected strong rotated triple recovery, got {best_c}"
+
+    # Pure noise null -> 0 radial bases, 0 triple bases!
+    y_null = rng.normal(scale=1.0, size=len(X_d))
+    st_null = fhs_stein_data_subspaces(X_d, y_null, seed=7)
+    assert len(st_null.radial_bases) == 0
+    assert len(st_null.triple_bases) == 0
+
+
+
 

@@ -1,0 +1,1026 @@
+{
+  "wall_seconds": 35.0,
+  "summary": {
+    "U7_unseen_bootstrap_percolation": {
+      "SGL_FixedThreshold": {
+        "test_rmse_mean": 0.783,
+        "test_r2_mean": 0.503,
+        "test_cat_pct_mean": 26.11,
+        "n_terms_mean": 3.33,
+        "leashed_proposed_mean": 0.0
+      },
+      "SGL_LeashedParams": {
+        "test_rmse_mean": 0.1977,
+        "test_r2_mean": 0.9683,
+        "test_cat_pct_mean": 0.0,
+        "n_terms_mean": 1.0,
+        "leashed_proposed_mean": 8.0
+      }
+    },
+    "U1_unseen_4hop_go_reach": {
+      "SGL_FixedThreshold": {
+        "test_rmse_mean": 0.1986,
+        "test_r2_mean": 0.9666,
+        "test_cat_pct_mean": 0.0,
+        "n_terms_mean": 1.0,
+        "leashed_proposed_mean": 0.0
+      },
+      "SGL_LeashedParams": {
+        "test_rmse_mean": 0.1986,
+        "test_r2_mean": 0.9666,
+        "test_cat_pct_mean": 0.0,
+        "n_terms_mean": 1.0,
+        "leashed_proposed_mean": 0.33
+      }
+    },
+    "U3_unseen_masked_wave_cross": {
+      "SGL_FixedThreshold": {
+        "test_rmse_mean": 0.1973,
+        "test_r2_mean": 0.9678,
+        "test_cat_pct_mean": 0.0,
+        "n_terms_mean": 2.0,
+        "leashed_proposed_mean": 0.0
+      },
+      "SGL_LeashedParams": {
+        "test_rmse_mean": 0.1973,
+        "test_r2_mean": 0.9678,
+        "test_cat_pct_mean": 0.0,
+        "n_terms_mean": 2.0,
+        "leashed_proposed_mean": 1.67
+      }
+    },
+    "U6_unseen_alien_max_spread": {
+      "SGL_FixedThreshold": {
+        "test_rmse_mean": 0.2097,
+        "test_r2_mean": 0.9838,
+        "test_cat_pct_mean": 0.0,
+        "n_terms_mean": 2.0,
+        "leashed_proposed_mean": 0.0
+      },
+      "SGL_LeashedParams": {
+        "test_rmse_mean": 0.2097,
+        "test_r2_mean": 0.9838,
+        "test_cat_pct_mean": 0.0,
+        "n_terms_mean": 2.0,
+        "leashed_proposed_mean": 2.67
+      }
+    },
+    "U5_pure_noise_null": {
+      "SGL_FixedThreshold": {
+        "test_rmse_mean": 0.9819,
+        "test_r2_mean": -0.0017,
+        "test_cat_pct_mean": 4.21,
+        "n_terms_mean": 0.0,
+        "leashed_proposed_mean": 0.0
+      },
+      "SGL_LeashedParams": {
+        "test_rmse_mean": 0.9819,
+        "test_r2_mean": -0.0017,
+        "test_cat_pct_mean": 4.21,
+        "n_terms_mean": 0.0,
+        "leashed_proposed_mean": 0.0
+      }
+    },
+    "U5_Outlier_Null": {
+      "SGL_FixedThreshold": {
+        "test_rmse_mean": 0.9825,
+        "test_r2_mean": -0.0029,
+        "test_cat_pct_mean": 4.21,
+        "n_terms_mean": 0.0,
+        "leashed_proposed_mean": 0.0
+      },
+      "SGL_LeashedParams": {
+        "test_rmse_mean": 0.9825,
+        "test_r2_mean": -0.0029,
+        "test_cat_pct_mean": 4.21,
+        "n_terms_mean": 0.0,
+        "leashed_proposed_mean": 0.0
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "tasks": {
+        "U7_unseen_bootstrap_percolation": {
+          "SGL_FixedThreshold": {
+            "task": "U7_unseen_bootstrap_percolation",
+            "test_rmse": 0.7864,
+            "test_r2": 0.4941,
+            "test_cat_pct": 33.04,
+            "confirm_rmse": 0.8005,
+            "confirm_mdl_bits": 740.31,
+            "program_code_bits": 45.27,
+            "n_terms": 3,
+            "terms_expr": [
+              "ADD(x0, x2)",
+              "NBR_MAX(x0)",
+              "STEP(ADD(x2, NBR_SUM(x0)))"
+            ],
+            "n_alternatives": 2,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 0.7881,
+            "wall_seconds": 3.0696,
+            "diagnosed_noise_primitive": "heteroscedastic_precision",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 6,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U7_unseen_bootstrap_percolation",
+            "test_rmse": 0.1948,
+            "test_r2": 0.969,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.1963,
+            "confirm_mdl_bits": -115.11,
+            "program_code_bits": 32.93,
+            "n_terms": 1,
+            "terms_expr": [
+              "P1_1[1.00](P1_1[1.00](x0, x2), x2)"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 1,
+            "used_promoted_primitives": [
+              "P1_1"
+            ],
+            "n_gpu_candidates_evaluated": 264,
+            "hypersphere_zeroed_frac": 0.3826,
+            "wall_seconds": 0.5742,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 8
+          }
+        },
+        "U1_unseen_4hop_go_reach": {
+          "SGL_FixedThreshold": {
+            "task": "U1_unseen_4hop_go_reach",
+            "test_rmse": 0.1995,
+            "test_r2": 0.9674,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2079,
+            "confirm_mdl_bits": -88.57,
+            "program_code_bits": 18.72,
+            "n_terms": 1,
+            "terms_expr": [
+              "P2_6(P2_6(x0, x2), x2)"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 2,
+            "used_promoted_primitives": [
+              "P2_6"
+            ],
+            "n_gpu_candidates_evaluated": 256,
+            "hypersphere_zeroed_frac": 0.332,
+            "wall_seconds": 0.3586,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U1_unseen_4hop_go_reach",
+            "test_rmse": 0.1995,
+            "test_r2": 0.9674,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2079,
+            "confirm_mdl_bits": -88.57,
+            "program_code_bits": 18.72,
+            "n_terms": 1,
+            "terms_expr": [
+              "P2_6(P2_6(x0, x2), x2)"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 2,
+            "used_promoted_primitives": [
+              "P2_6"
+            ],
+            "n_gpu_candidates_evaluated": 257,
+            "hypersphere_zeroed_frac": 0.3307,
+            "wall_seconds": 0.5345,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 1
+          }
+        },
+        "U3_unseen_masked_wave_cross": {
+          "SGL_FixedThreshold": {
+            "task": "U3_unseen_masked_wave_cross",
+            "test_rmse": 0.2002,
+            "test_r2": 0.964,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.1968,
+            "confirm_mdl_bits": -95.33,
+            "program_code_bits": 50.81,
+            "n_terms": 2,
+            "terms_expr": [
+              "MUL(P1_1(x0, x2), P1_2(x1, x1))",
+              "MUL(P1_2(x1, x1), P2_6(x0, x2))"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 2,
+            "used_promoted_primitives": [
+              "P1_1",
+              "P1_2",
+              "P2_6"
+            ],
+            "n_gpu_candidates_evaluated": 512,
+            "hypersphere_zeroed_frac": 0.7891,
+            "wall_seconds": 0.5264,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 6,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U3_unseen_masked_wave_cross",
+            "test_rmse": 0.2002,
+            "test_r2": 0.964,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.1968,
+            "confirm_mdl_bits": -95.33,
+            "program_code_bits": 50.81,
+            "n_terms": 2,
+            "terms_expr": [
+              "MUL(P1_1(x0, x2), P1_2(x1, x1))",
+              "MUL(P1_2(x1, x1), P2_6(x0, x2))"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 2,
+            "used_promoted_primitives": [
+              "P1_1",
+              "P1_2",
+              "P2_6"
+            ],
+            "n_gpu_candidates_evaluated": 513,
+            "hypersphere_zeroed_frac": 0.7875,
+            "wall_seconds": 0.9252,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 6,
+            "leashed_params_proposed": 1
+          }
+        },
+        "U6_unseen_alien_max_spread": {
+          "SGL_FixedThreshold": {
+            "task": "U6_unseen_alien_max_spread",
+            "test_rmse": 0.2035,
+            "test_r2": 0.9794,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2129,
+            "confirm_mdl_bits": -55.54,
+            "program_code_bits": 33.15,
+            "n_terms": 2,
+            "terms_expr": [
+              "NBR_MAX(NBR_MAX(MUL(x0, x1)))",
+              "NBR_MEAN(x0)"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 0.873,
+            "wall_seconds": 0.6437,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 3,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U6_unseen_alien_max_spread",
+            "test_rmse": 0.2035,
+            "test_r2": 0.9794,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2129,
+            "confirm_mdl_bits": -55.54,
+            "program_code_bits": 33.15,
+            "n_terms": 2,
+            "terms_expr": [
+              "NBR_MAX(NBR_MAX(MUL(x0, x1)))",
+              "NBR_MEAN(x0)"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1032,
+            "hypersphere_zeroed_frac": 0.8663,
+            "wall_seconds": 1.0033,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 3,
+            "leashed_params_proposed": 8
+          }
+        },
+        "U5_pure_noise_null": {
+          "SGL_FixedThreshold": {
+            "task": "U5_pure_noise_null",
+            "test_rmse": 0.9537,
+            "test_r2": -0.0003,
+            "test_cat_pct": 3.32,
+            "confirm_rmse": 1.0367,
+            "confirm_mdl_bits": 1028.55,
+            "program_code_bits": 0.0,
+            "n_terms": 0,
+            "terms_expr": [],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 1.0,
+            "wall_seconds": 0.5862,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U5_pure_noise_null",
+            "test_rmse": 0.9537,
+            "test_r2": -0.0003,
+            "test_cat_pct": 3.32,
+            "confirm_rmse": 1.0367,
+            "confirm_mdl_bits": 1028.55,
+            "program_code_bits": 0.0,
+            "n_terms": 0,
+            "terms_expr": [],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 1.0,
+            "wall_seconds": 0.7853,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          }
+        },
+        "U5_Outlier_Null": {
+          "SGL_FixedThreshold": {
+            "task": "U5_Outlier_Null",
+            "test_rmse": 0.954,
+            "test_r2": -0.001,
+            "test_cat_pct": 3.44,
+            "confirm_rmse": 2.7952,
+            "confirm_mdl_bits": 1298.86,
+            "program_code_bits": 0.0,
+            "n_terms": 0,
+            "terms_expr": [],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 1.0,
+            "wall_seconds": 0.5377,
+            "diagnosed_noise_primitive": "student_t_robust",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U5_Outlier_Null",
+            "test_rmse": 0.954,
+            "test_r2": -0.001,
+            "test_cat_pct": 3.44,
+            "confirm_rmse": 2.7952,
+            "confirm_mdl_bits": 1298.86,
+            "program_code_bits": 0.0,
+            "n_terms": 0,
+            "terms_expr": [],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 1.0,
+            "wall_seconds": 0.9539,
+            "diagnosed_noise_primitive": "student_t_robust",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "tasks": {
+        "U7_unseen_bootstrap_percolation": {
+          "SGL_FixedThreshold": {
+            "task": "U7_unseen_bootstrap_percolation",
+            "test_rmse": 0.7752,
+            "test_r2": 0.5186,
+            "test_cat_pct": 23.34,
+            "confirm_rmse": 0.7467,
+            "confirm_mdl_bits": 724.88,
+            "program_code_bits": 48.4,
+            "n_terms": 3,
+            "terms_expr": [
+              "ADD(x0, x2)",
+              "MUL(P3_4(x0, x0), P2_3(x0, x0))",
+              "P2_3(x0, x2)"
+            ],
+            "n_alternatives": 4,
+            "max_primitive_level_used": 3,
+            "used_promoted_primitives": [
+              "P2_3",
+              "P3_4"
+            ],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 0.7373,
+            "wall_seconds": 0.9086,
+            "diagnosed_noise_primitive": "heteroscedastic_precision",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 6,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U7_unseen_bootstrap_percolation",
+            "test_rmse": 0.1995,
+            "test_r2": 0.9681,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2059,
+            "confirm_mdl_bits": -81.3,
+            "program_code_bits": 32.93,
+            "n_terms": 1,
+            "terms_expr": [
+              "P1_1[1.00](P1_1[1.00](x0, x2), x2)"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 1,
+            "used_promoted_primitives": [
+              "P1_1"
+            ],
+            "n_gpu_candidates_evaluated": 264,
+            "hypersphere_zeroed_frac": 0.3674,
+            "wall_seconds": 0.5558,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 8
+          }
+        },
+        "U1_unseen_4hop_go_reach": {
+          "SGL_FixedThreshold": {
+            "task": "U1_unseen_4hop_go_reach",
+            "test_rmse": 0.1939,
+            "test_r2": 0.9693,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.1936,
+            "confirm_mdl_bits": -138.79,
+            "program_code_bits": 18.72,
+            "n_terms": 1,
+            "terms_expr": [
+              "P2_6(P2_6(x0, x2), x2)"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 2,
+            "used_promoted_primitives": [
+              "P2_6"
+            ],
+            "n_gpu_candidates_evaluated": 256,
+            "hypersphere_zeroed_frac": 0.3594,
+            "wall_seconds": 0.3697,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U1_unseen_4hop_go_reach",
+            "test_rmse": 0.1939,
+            "test_r2": 0.9693,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.1936,
+            "confirm_mdl_bits": -138.79,
+            "program_code_bits": 18.72,
+            "n_terms": 1,
+            "terms_expr": [
+              "P2_6(P2_6(x0, x2), x2)"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 2,
+            "used_promoted_primitives": [
+              "P2_6"
+            ],
+            "n_gpu_candidates_evaluated": 256,
+            "hypersphere_zeroed_frac": 0.3594,
+            "wall_seconds": 0.5125,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          }
+        },
+        "U3_unseen_masked_wave_cross": {
+          "SGL_FixedThreshold": {
+            "task": "U3_unseen_masked_wave_cross",
+            "test_rmse": 0.2002,
+            "test_r2": 0.9685,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2075,
+            "confirm_mdl_bits": -57.69,
+            "program_code_bits": 50.81,
+            "n_terms": 2,
+            "terms_expr": [
+              "MUL(P1_2(x0, x1), P1_1(x0, x2))",
+              "MUL(P1_2(x1, x1), P2_6(x0, x2))"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 2,
+            "used_promoted_primitives": [
+              "P1_1",
+              "P1_2",
+              "P2_6"
+            ],
+            "n_gpu_candidates_evaluated": 512,
+            "hypersphere_zeroed_frac": 0.7441,
+            "wall_seconds": 0.562,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 6,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U3_unseen_masked_wave_cross",
+            "test_rmse": 0.2002,
+            "test_r2": 0.9685,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2075,
+            "confirm_mdl_bits": -57.69,
+            "program_code_bits": 50.81,
+            "n_terms": 2,
+            "terms_expr": [
+              "MUL(P1_2(x0, x1), P1_1(x0, x2))",
+              "MUL(P1_2(x1, x1), P2_6(x0, x2))"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 2,
+            "used_promoted_primitives": [
+              "P1_1",
+              "P1_2",
+              "P2_6"
+            ],
+            "n_gpu_candidates_evaluated": 514,
+            "hypersphere_zeroed_frac": 0.7412,
+            "wall_seconds": 0.9573,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 6,
+            "leashed_params_proposed": 2
+          }
+        },
+        "U6_unseen_alien_max_spread": {
+          "SGL_FixedThreshold": {
+            "task": "U6_unseen_alien_max_spread",
+            "test_rmse": 0.2085,
+            "test_r2": 0.9887,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.1996,
+            "confirm_mdl_bits": -100.22,
+            "program_code_bits": 33.15,
+            "n_terms": 2,
+            "terms_expr": [
+              "NBR_MEAN(x0)",
+              "NBR_MAX(NBR_MAX(MUL(x0, x1)))"
+            ],
+            "n_alternatives": 4,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 768,
+            "hypersphere_zeroed_frac": 0.9779,
+            "wall_seconds": 0.5693,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 5,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U6_unseen_alien_max_spread",
+            "test_rmse": 0.2085,
+            "test_r2": 0.9887,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.1996,
+            "confirm_mdl_bits": -100.22,
+            "program_code_bits": 33.15,
+            "n_terms": 2,
+            "terms_expr": [
+              "NBR_MEAN(x0)",
+              "NBR_MAX(NBR_MAX(MUL(x0, x1)))"
+            ],
+            "n_alternatives": 4,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 768,
+            "hypersphere_zeroed_frac": 0.9779,
+            "wall_seconds": 0.9034,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 5,
+            "leashed_params_proposed": 0
+          }
+        },
+        "U5_pure_noise_null": {
+          "SGL_FixedThreshold": {
+            "task": "U5_pure_noise_null",
+            "test_rmse": 1.0166,
+            "test_r2": -0.0041,
+            "test_cat_pct": 5.1,
+            "confirm_rmse": 0.9915,
+            "confirm_mdl_bits": 997.03,
+            "program_code_bits": 0.0,
+            "n_terms": 0,
+            "terms_expr": [],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 1.0,
+            "wall_seconds": 0.8314,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U5_pure_noise_null",
+            "test_rmse": 1.0166,
+            "test_r2": -0.0041,
+            "test_cat_pct": 5.1,
+            "confirm_rmse": 0.9915,
+            "confirm_mdl_bits": 997.03,
+            "program_code_bits": 0.0,
+            "n_terms": 0,
+            "terms_expr": [],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 1.0,
+            "wall_seconds": 1.4756,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          }
+        },
+        "U5_Outlier_Null": {
+          "SGL_FixedThreshold": {
+            "task": "U5_Outlier_Null",
+            "test_rmse": 1.0176,
+            "test_r2": -0.006,
+            "test_cat_pct": 5.1,
+            "confirm_rmse": 2.9096,
+            "confirm_mdl_bits": 1298.39,
+            "program_code_bits": 0.0,
+            "n_terms": 0,
+            "terms_expr": [],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 1.0,
+            "wall_seconds": 0.9785,
+            "diagnosed_noise_primitive": "student_t_robust",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U5_Outlier_Null",
+            "test_rmse": 1.0176,
+            "test_r2": -0.006,
+            "test_cat_pct": 5.1,
+            "confirm_rmse": 2.9096,
+            "confirm_mdl_bits": 1298.39,
+            "program_code_bits": 0.0,
+            "n_terms": 0,
+            "terms_expr": [],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 1.0,
+            "wall_seconds": 1.3711,
+            "diagnosed_noise_primitive": "student_t_robust",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "tasks": {
+        "U7_unseen_bootstrap_percolation": {
+          "SGL_FixedThreshold": {
+            "task": "U7_unseen_bootstrap_percolation",
+            "test_rmse": 0.7873,
+            "test_r2": 0.4963,
+            "test_cat_pct": 21.94,
+            "confirm_rmse": 0.7751,
+            "confirm_mdl_bits": 757.45,
+            "program_code_bits": 69.11,
+            "n_terms": 4,
+            "terms_expr": [
+              "ADD(x0, x2)",
+              "MUL(P3_4(x0, x0), P2_3(x0, x0))",
+              "ABS(x2)",
+              "MUL(P3_4(x0, x0), P2_5(x2))"
+            ],
+            "n_alternatives": 4,
+            "max_primitive_level_used": 3,
+            "used_promoted_primitives": [
+              "P2_3",
+              "P2_5",
+              "P3_4"
+            ],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 0.7461,
+            "wall_seconds": 0.9194,
+            "diagnosed_noise_primitive": "heteroscedastic_precision",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 6,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U7_unseen_bootstrap_percolation",
+            "test_rmse": 0.1987,
+            "test_r2": 0.9679,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2002,
+            "confirm_mdl_bits": -100.97,
+            "program_code_bits": 32.93,
+            "n_terms": 1,
+            "terms_expr": [
+              "P1_1[1.00](P1_1[1.00](x0, x2), x2)"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 1,
+            "used_promoted_primitives": [
+              "P1_1"
+            ],
+            "n_gpu_candidates_evaluated": 264,
+            "hypersphere_zeroed_frac": 0.4432,
+            "wall_seconds": 0.5258,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 8
+          }
+        },
+        "U1_unseen_4hop_go_reach": {
+          "SGL_FixedThreshold": {
+            "task": "U1_unseen_4hop_go_reach",
+            "test_rmse": 0.2024,
+            "test_r2": 0.9632,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2035,
+            "confirm_mdl_bits": -103.56,
+            "program_code_bits": 18.72,
+            "n_terms": 1,
+            "terms_expr": [
+              "P2_6(P2_6(x0, x2), x2)"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 2,
+            "used_promoted_primitives": [
+              "P2_6"
+            ],
+            "n_gpu_candidates_evaluated": 256,
+            "hypersphere_zeroed_frac": 0.332,
+            "wall_seconds": 0.385,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U1_unseen_4hop_go_reach",
+            "test_rmse": 0.2024,
+            "test_r2": 0.9632,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2035,
+            "confirm_mdl_bits": -103.56,
+            "program_code_bits": 18.72,
+            "n_terms": 1,
+            "terms_expr": [
+              "P2_6(P2_6(x0, x2), x2)"
+            ],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 2,
+            "used_promoted_primitives": [
+              "P2_6"
+            ],
+            "n_gpu_candidates_evaluated": 256,
+            "hypersphere_zeroed_frac": 0.332,
+            "wall_seconds": 0.5078,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          }
+        },
+        "U3_unseen_masked_wave_cross": {
+          "SGL_FixedThreshold": {
+            "task": "U3_unseen_masked_wave_cross",
+            "test_rmse": 0.1916,
+            "test_r2": 0.9709,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2152,
+            "confirm_mdl_bits": -33.35,
+            "program_code_bits": 49.43,
+            "n_terms": 2,
+            "terms_expr": [
+              "MUL(P2_3(x0, x0), P1_2(x1, x1))",
+              "MUL(P1_2(x1, x1), P2_6(x0, x2))"
+            ],
+            "n_alternatives": 2,
+            "max_primitive_level_used": 2,
+            "used_promoted_primitives": [
+              "P1_2",
+              "P2_3",
+              "P2_6"
+            ],
+            "n_gpu_candidates_evaluated": 512,
+            "hypersphere_zeroed_frac": 0.7734,
+            "wall_seconds": 0.5644,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 6,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U3_unseen_masked_wave_cross",
+            "test_rmse": 0.1916,
+            "test_r2": 0.9709,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2152,
+            "confirm_mdl_bits": -33.35,
+            "program_code_bits": 49.43,
+            "n_terms": 2,
+            "terms_expr": [
+              "MUL(P2_3(x0, x0), P1_2(x1, x1))",
+              "MUL(P1_2(x1, x1), P2_6(x0, x2))"
+            ],
+            "n_alternatives": 2,
+            "max_primitive_level_used": 2,
+            "used_promoted_primitives": [
+              "P1_2",
+              "P2_3",
+              "P2_6"
+            ],
+            "n_gpu_candidates_evaluated": 514,
+            "hypersphere_zeroed_frac": 0.7704,
+            "wall_seconds": 0.7961,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": false,
+            "hessian_pairs_proposed": 6,
+            "leashed_params_proposed": 2
+          }
+        },
+        "U6_unseen_alien_max_spread": {
+          "SGL_FixedThreshold": {
+            "task": "U6_unseen_alien_max_spread",
+            "test_rmse": 0.2171,
+            "test_r2": 0.9833,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2387,
+            "confirm_mdl_bits": 23.63,
+            "program_code_bits": 33.15,
+            "n_terms": 2,
+            "terms_expr": [
+              "NBR_SUM(x0)",
+              "NBR_MAX(NBR_MAX(MUL(x0, x1)))"
+            ],
+            "n_alternatives": 3,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 512,
+            "hypersphere_zeroed_frac": 0.916,
+            "wall_seconds": 0.4822,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U6_unseen_alien_max_spread",
+            "test_rmse": 0.2171,
+            "test_r2": 0.9833,
+            "test_cat_pct": 0.0,
+            "confirm_rmse": 0.2387,
+            "confirm_mdl_bits": 23.63,
+            "program_code_bits": 33.15,
+            "n_terms": 2,
+            "terms_expr": [
+              "NBR_SUM(x0)",
+              "NBR_MAX(NBR_MAX(MUL(x0, x1)))"
+            ],
+            "n_alternatives": 3,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 512,
+            "hypersphere_zeroed_frac": 0.916,
+            "wall_seconds": 0.8263,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          }
+        },
+        "U5_pure_noise_null": {
+          "SGL_FixedThreshold": {
+            "task": "U5_pure_noise_null",
+            "test_rmse": 0.9753,
+            "test_r2": -0.0007,
+            "test_cat_pct": 4.21,
+            "confirm_rmse": 0.9913,
+            "confirm_mdl_bits": 996.88,
+            "program_code_bits": 0.0,
+            "n_terms": 0,
+            "terms_expr": [],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 1.0,
+            "wall_seconds": 0.5575,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U5_pure_noise_null",
+            "test_rmse": 0.9753,
+            "test_r2": -0.0007,
+            "test_cat_pct": 4.21,
+            "confirm_rmse": 0.9913,
+            "confirm_mdl_bits": 996.88,
+            "program_code_bits": 0.0,
+            "n_terms": 0,
+            "terms_expr": [],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 1.0,
+            "wall_seconds": 0.835,
+            "diagnosed_noise_primitive": "gaussian_l2",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          }
+        },
+        "U5_Outlier_Null": {
+          "SGL_FixedThreshold": {
+            "task": "U5_Outlier_Null",
+            "test_rmse": 0.9758,
+            "test_r2": -0.0017,
+            "test_cat_pct": 4.08,
+            "confirm_rmse": 2.8075,
+            "confirm_mdl_bits": 1287.35,
+            "program_code_bits": 0.0,
+            "n_terms": 0,
+            "terms_expr": [],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 1.0,
+            "wall_seconds": 0.599,
+            "diagnosed_noise_primitive": "student_t_robust",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          },
+          "SGL_LeashedParams": {
+            "task": "U5_Outlier_Null",
+            "test_rmse": 0.9758,
+            "test_r2": -0.0017,
+            "test_cat_pct": 4.08,
+            "confirm_rmse": 2.8075,
+            "confirm_mdl_bits": 1287.35,
+            "program_code_bits": 0.0,
+            "n_terms": 0,
+            "terms_expr": [],
+            "n_alternatives": 1,
+            "max_primitive_level_used": 0,
+            "used_promoted_primitives": [],
+            "n_gpu_candidates_evaluated": 1024,
+            "hypersphere_zeroed_frac": 1.0,
+            "wall_seconds": 0.8093,
+            "diagnosed_noise_primitive": "student_t_robust",
+            "fallback_triggered": true,
+            "hessian_pairs_proposed": 0,
+            "leashed_params_proposed": 0
+          }
+        }
+      }
+    }
+  ]
+}

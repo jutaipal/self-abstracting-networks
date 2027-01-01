@@ -40,34 +40,57 @@ Results stored in [`../functional_hypersphere/results/wall6_dna_mpra_results.jso
 | **`DNA_MPRA_Compound_NULL`** — `FHS_Marginal_Compound` | `0.0103` | `0.0103` | `0.0103` | `0.00%` | `0.00` | `0.00` | Null control |
 | **`DNA_MPRA_Compound_NULL`** — **`FHS_CrossSplitGate_Crystal`** | **`0.0099`** | **`0.0099`** | **`0.0099`** | **`0.00%`** | **`0.00`** | **`0.00`** | **0% FD, 0 decoys** across 3/3 null seeds |
 
+### Stage 5 (FHS Wall 4, Hard): Rotated 3D+ Degenerate Subspaces (`run_wall4_tensor3_test.py`, 3 seeds)
+
+Results stored in [`../functional_hypersphere/results/wall4_tensor3_results.json`](../functional_hypersphere/results/wall4_tensor3_results.json):
+
+| Regime / Arm | ID RMSE | OOD RMSE | OOD Cat% | Nodes | FLOPs | Notes |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`S6_NestedIntrinsicDim`** — `Ensemble_Disjoint` | `1.8860` | `3.5655` | `43.72%` | `0.00` | `44,032` | Small-$N$ MLPs blind to 2D radial & 3D triple (`reproducible_dim = 1`) |
+| **`S6_NestedIntrinsicDim`** — `FHS_Crystal_NoTensor3` (prior) | `1.5652` | `3.1069` | `30.72%` | `2.00` | `41` | 1D oblique mode only |
+| **`S6_NestedIntrinsicDim`** — **`FHS_Crystal_Tensor3CP`** (new) | **`0.9752`** | **`1.6909`** | `21.39%` | **`3.00`** | **`115`** (383× less) | Recovers all 3 nested objects (`tanh`, `xor3(U_3^T x)`, `exp(-γ‖U_2^T x‖²)`) on **3/3 seeds**! |
+| **`S6_NestedIntrinsicDim`** — **`IterativeFHSLoop_Tensor3CP`** | **`0.8049`** | **`1.4796`** | `16.17%` | `5.33` | `129` | Adds `sin` refinement over `tanh` |
+| **`S6_NestedIntrinsicDim`** — **`FHS_BiDir_Tensor3CP`** (new) | **`0.6979`** | **`1.3112`** | **`12.94%`** | `3.00` | `3,987` | **2.7× OOD win & 3.4× Cat drop** vs Ensemble |
+| **`S1_PureNoise`** — All 4 FHS Arms (`Tensor3CP`) | **`0.0225`** | **`0.0225`** | **`0.00%`** | **`0.00`** | **`0`** | **0% FD** across 3/3 null seeds |
+
+### Stage 6 (SGL Wall 3, Hard): GPU-Leashed Continuous Parameters Inside Promoted Macros (`run_wall3_leashed_params_test.py`, 3 seeds)
+
+Results stored in [`results/wall3_leashed_params_results.json`](results/wall3_leashed_params_results.json):
+
+| Task | Fixed-Threshold RMSE (`θ=0.5`) | GPU-Leashed RMSE (`enable_leashed_params=True`) | Leashed $R^2$ | Cat% (F → L) | Terms (`L`) | Notes |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`U7_unseen_bootstrap_percolation`** (`θ*=1.5`) | `0.7830` | **`0.1977`** (3.96× win) | **`0.968`** | **`26.1% → 0.0%`** | **`1.00`** | Exact noise floor on **3/3 seeds** (`P1_1[1.00](P1_1[1.00](x0, x2), x2)`) |
+| `U1` / `U3` / `U6` (prior unseen tasks) | `0.199` / `0.197` / `0.210` | `0.199` / `0.197` / `0.210` | `0.967–0.984` | `0.0%` | `1 / 2 / 2` | Zero regression |
+| `U5_pure_noise_null` & `U5_Outlier_Null` | `0.982` / `0.983` | `0.982` / `0.983` | `-0.002` | `4.2% → 4.2%` | **`0.00`** | **0% FD, `0` leashed proposals** across all 6 null runs |
+
 ---
 
-## 3. Hardest Walls Intentionally Left for Stronger Future Models (F43 Capability-Horizon Triage)
+## 3. Hardest Remaining Frontier Walls Left for Stronger Future Models (F43 Capability-Horizon Triage)
 
-Following `AGENTS.md`, we explicitly stop short of hacking brittle crutches onto genuine capability/search walls and hand off the four hardest unsolved problems with all five mandatory fields:
+With **SGL Walls 1, 2, 3** and **FHS Walls 4 & 6** resolved (all verified multi-seed with 0% null FD), the genuinely hardest open walls handed off to stronger future models are:
 
-### Future Wall A — Rotated 3D+ Degenerate Subspaces (`FHS Wall 4`, `S6_NestedIntrinsicDim`)
-- **Goal:** Recover exact rotated compositional primitives (e.g., $(q_3^\top x)(q_4^\top x)(q_5^\top x)$) inside a degenerate $k \ge 3$-dimensional active subspace isolated by `M_grad` without knowing the orthonormal rotation $Q \in O(d)$.
-- **Where I stopped:** `M_grad` reliably identifies the 6D subspace (`F1 ~ 0.90+`), and Layer Cake recovers 1D periodic and 2D radial terms, but $O(3)$ rotational non-identifiability inside the 3D eigenspace leaves the rotated triple product unaligned.
-- **Clues toward a solution:** Inside the isolated 3D subspace $U_3$, the cross-replica 3rd-order derivative/cumulant tensor $T_{ijk} = \mathbb{E}[\partial^3 g / \partial z_i \partial z_j \partial z_k]$ has a unique symmetric CP decomposition identifying $(q_3, q_4, q_5)$ up to permutation and sign.
-- **Likely unlock:** Cross-replica 3rd-order tensor FHS (`fhs_tensor3_cp`) with permutation-invariant null shell calibration.
-- **Smallest discriminating experiment:** On the 3D residual subspace of `S6_NestedIntrinsicDim`, run cross-replica 3rd-order tensor CP-ICA and verify whether `FHS_Graph_Crystal` drops ID RMSE from ~1.5 to `< 0.25` while retaining 0 FP on `S1_PureNoise`.
+### Remaining Wall A — Finite-$N$ Nonlinear Riemannian Basis Refinement (Residual of FHS Wall 4)
+- **Goal:** Push `FHS_Crystal_Tensor3CP` on `S6_NestedIntrinsicDim` from `0.985` ID RMSE all the way to `< 0.25` without a neural residual.
+- **Where I stopped:** Closed-form Stein + Stiefel CP (`fhs_stein_data_subspaces`) recovers all 3 rotated subspaces on 3/3 seeds (`1.564 → 0.985` ID, `3.104 → 1.711` OOD, `3.00` nodes), but finite-$N$ ($N=1600, d=20$) Stein estimates have ~0.15 rad angular error and Round 1 picks `tanh` instead of `sin`.
+- **Clues toward a solution:** Initialize $(u_0, U_2, B_3)$ from `fhs_stein_data_subspaces` and run 20 steps of joint Riemannian/Stiefel Gauss–Newton refinement directly on `X_disc` (with MDL quantization penalty $\frac{p}{2}\log_2 N_{\text{cf}}$ gated on `X_cf`).
+- **Likely unlock:** End-to-end differentiable Stiefel fine-tuning of discovered symbolic graphs (`FHSGraph.refine_subspaces_riemannian`).
+- **Smallest discriminating experiment:** On `S6_NestedIntrinsicDim` (3 seeds), initialize `sin(w u_0^T x) + exp(-γ‖U_2^T x‖²) + xor3(B_3^T x)` from Stein FHS and run Stiefel refinement on `X_disc`, verifying ID RMSE drops `< 0.35` with `0` FP on `S1_PureNoise`.
 
-### Future Wall B — GPU-Leashed Continuous Parameters Inside Promoted Graph Primitives (`SGL Wall 3`)
-- **Goal:** Allow promoted `GraphPrimitive`s to carry internal continuous trainable parameters on a leash (e.g., diffusion rate $\alpha$ or percolation threshold $\theta$ in `STEP(u - \theta)`), fitted in parallel on GPU across all $B$ candidates with an MDL quantization tax $\frac{p}{2}\log_2 N$.
-- **Where I stopped:** Promoted primitives currently freeze internal thresholds (`STEP` at `0.5`) and only fit continuous weights at the readout layer.
-- **Clues toward a solution:** `gpu_executor.py` already runs wave-batched `(B, N_g, V)` PyTorch tensors; replacing hard `STEP` with a straight-through steep sigmoid $\sigma(\beta(u-\theta))$ allows 10–15 batched Gauss–Newton/Adam steps across $\theta \in \mathbb{R}^{B \times p}$ before Graph Hypersphere Subtraction.
-- **Likely unlock:** Differentiable batched GPU inner-leash fitting coupled with cross-replica FHS noise-shell calibration over the $p$ continuous degrees of freedom.
-- **Smallest discriminating experiment:** Add a bootstrap-percolation task (`STEP(u - 1.5)`, requiring $\ge 2$ active neighbors) to `tasks.py` and compare fixed `0.5` vs. GPU-leashed $\theta$ on RMSE and `U5` null FD.
+### Remaining Wall B — Multi-Parameter Vector Leashes Inside Promoted Primitives (Extension of SGL Wall 3)
+- **Goal:** Extend 1D shared scalar threshold leashes (`STEP[θ]`) to multi-parameter continuous vectors $(\alpha, \theta, \gamma)$ inside arbitrary promoted macros (e.g., learned diffusion damping + percolation threshold jointly).
+- **Where I stopped:** `fit_leashed_step_programs_gpu` solves 1D shared thresholds cleanly (`U7` `0.783 → 0.198`), but coarse-to-fine 1D grids do not scale to $p \ge 3$ continuous parameters per macro.
+- **Clues toward a solution:** Replace 1D grid search with batched GPU straight-through Adam / Gauss–Newton over $\theta \in \mathbb{R}^{B \times p}$ using steep sigmoid $\sigma(\beta(u-\theta))$ and exact $\frac{p}{2}\log_2 N_{\text{cf}}$ MDL tax.
+- **Likely unlock:** Differentiable batched GPU inner-loop optimizer inside `gpu_executor.py`.
+- **Smallest discriminating experiment:** Joint damped diffusion + thresholded reaction task (`α * L(x0) + STEP(u - θ)`) comparing 1D threshold leash vs. 2D joint $(\alpha, \theta)$ GPU-Adam leash.
 
-### Future Wall C — Recursive Memory vs. Active Querying vs. Search Controller (`sgl-recursion-cost-pilot`)
+### Remaining Wall C — Recursive Memory vs. Active Querying vs. Search Controller (`sgl-recursion-cost-pilot`)
 - **Goal:** Unify the sibling branch `sgl-recursion-cost-pilot` (`e27a8c9`, two-register explicit-memory graph recursion) with `fhs-sgl-synthesis` via a single value-of-information controller deciding whether to (a) reuse/promote a macro, (b) expand two-register explicit memory for deep parity/recursion, (c) trigger Reversible Language Fallback, or (d) issue an active distinguishing query (F47).
-- **Where I stopped:** `fhs-sgl-synthesis` solves offline single-pass/multi-round search with fixed heuristic fallback triggers (`r_idx in (2,3)`), and `sgl-recursion-cost-pilot` solved bounded depth-8 parity via two-register memory but left the active distinguishing-query vs. compute allocation controller open.
+- **Where I stopped:** `fhs-sgl-synthesis` uses fixed round triggers for fallback/pioneer/leash, and `sgl-recursion-cost-pilot` solved bounded depth-8 parity via two-register memory but left the active distinguishing-query vs. compute allocation controller open.
 - **Clues toward a solution:** Treat each choice (macro expansion, memory register increment, fallback, active probe) as an explicit bits-per-FLOP / information-per-query decision calibrated by FHS noise-shell uncertainty (`noise_sq / signal_sq` and remaining unexplained `confirm_r2`).
 - **Likely unlock:** A unified Meta-FHS resource-allocation policy trained across disjoint task curricula (`T1..T6`, parity recursion, alien domains, and noisy regimes) where only cross-subset-reproducible control rules survive.
-- **Smallest discriminating experiment:** Benchmark a unified controller on `{U1..U6, depth-8 parity, U2_Hetero}` at fixed total wall-clock and query budgets against each specialist solver.
+- **Smallest discriminating experiment:** Benchmark a unified controller on `{U1..U7, depth-8 parity, U2_Hetero}` at fixed total wall-clock and query budgets against each specialist solver.
 
-### Future Wall D — Unified Multi-Modality IR (Tabular + Graph + Sequence + Spatial/Control Flow) & Nonlinear Macro Meta-FHS
+### Remaining Wall D — Unified Multi-Modality IR (Tabular + Graph + Raw Sequence) & Nonlinear Macro Meta-FHS
 - **Goal:** Replace the two separate prototype IRs (`san.fhs.graph.FHSGraph` for tabular/continuous expressions and `graph_lang.GraphProgram` for message-passing DAGs) with one typed IR supporting continuous ops, graph message-passing, 1D sequence convolutions/spacing gates (raw 120-bp DNA without supplied motif tables), bounded control flow, and composable random-noise primitives — plus cross-subset Macro-Library Meta-FHS (`FHS Wall 5b`).
 - **Where I stopped:** Both IRs share `san.fhs.noise_primitives` and the exact cross-replica FHS mathematical engine, but remain distinct AST classes; DNA experiments (`Track 2A`) still consume motif-occupancy features rather than discovering PWMs de novo from raw ACGT sequences.
 - **Clues toward a solution:** Keep `san/fhs/theory.py` and `san/fhs/noise_primitives.py` as the model-invariant terrain, and build a thin typed tensor-DAG IR where `GraphProgram` and `FHSNode` are dialects compiling to batched PyTorch/Triton kernels.

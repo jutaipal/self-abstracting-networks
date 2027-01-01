@@ -1,0 +1,435 @@
+{
+  "wall_seconds": 84.5,
+  "S6_NestedIntrinsicDim": {
+    "summary": {
+      "Ensemble_Disjoint": {
+        "id_rmse_mean": 1.886,
+        "ood_rmse_mean": 3.5655,
+        "id_cat_pct_mean": 23.39,
+        "ood_cat_pct_mean": 43.72,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 44032.0
+      },
+      "FHS_Crystal_NoTensor3": {
+        "id_rmse_mean": 1.5652,
+        "ood_rmse_mean": 3.1069,
+        "id_cat_pct_mean": 12.89,
+        "ood_cat_pct_mean": 30.72,
+        "n_nodes_mean": 2.0,
+        "flops_mean": 41.0
+      },
+      "FHS_Crystal_Tensor3CP": {
+        "id_rmse_mean": 0.9752,
+        "ood_rmse_mean": 1.6909,
+        "id_cat_pct_mean": 6.89,
+        "ood_cat_pct_mean": 21.39,
+        "n_nodes_mean": 3.0,
+        "flops_mean": 115.0
+      },
+      "FHS_BiDir_Tensor3CP": {
+        "id_rmse_mean": 0.6979,
+        "ood_rmse_mean": 1.3112,
+        "id_cat_pct_mean": 2.33,
+        "ood_cat_pct_mean": 12.94,
+        "n_nodes_mean": 3.0,
+        "flops_mean": 3987.0
+      },
+      "IterativeFHSLoop_Tensor3CP": {
+        "id_rmse_mean": 0.8049,
+        "ood_rmse_mean": 1.4796,
+        "id_cat_pct_mean": 4.0,
+        "ood_cat_pct_mean": 16.17,
+        "n_nodes_mean": 5.33,
+        "flops_mean": 129.0
+      }
+    },
+    "runs": [
+      {
+        "seed": 0,
+        "Ensemble_Disjoint": {
+          "id_rmse": 1.8399,
+          "ood_rmse": 3.2628,
+          "id_cat_pct": 23.67,
+          "ood_cat_pct": 44.0,
+          "n_nodes": 0,
+          "flops": 44032,
+          "nodes": []
+        },
+        "FHS_Crystal_NoTensor3": {
+          "id_rmse": 1.4691,
+          "ood_rmse": 2.8189,
+          "id_cat_pct": 12.17,
+          "ood_cat_pct": 30.33,
+          "n_nodes": 2,
+          "flops": 45,
+          "nodes": [
+            "tanh(u^T x)",
+            "sin(1.76*u^T x-0.13)"
+          ]
+        },
+        "FHS_Crystal_Tensor3CP": {
+          "id_rmse": 1.012,
+          "ood_rmse": 1.6754,
+          "id_cat_pct": 7.17,
+          "ood_cat_pct": 21.67,
+          "n_nodes": 3,
+          "flops": 119,
+          "nodes": [
+            "tanh(u^T x)",
+            "xor3(U_3^T x)",
+            "exp(-0.50*||U_2^T x||^2)"
+          ]
+        },
+        "FHS_BiDir_Tensor3CP": {
+          "id_rmse": 0.7393,
+          "ood_rmse": 1.3336,
+          "id_cat_pct": 2.33,
+          "ood_cat_pct": 14.0,
+          "n_nodes": 3,
+          "flops": 3991,
+          "nodes": [
+            "tanh(u^T x)",
+            "xor3(U_3^T x)",
+            "exp(-0.50*||U_2^T x||^2)"
+          ]
+        },
+        "IterativeFHSLoop_Tensor3CP": {
+          "id_rmse": 0.708,
+          "ood_rmse": 1.2602,
+          "id_cat_pct": 3.0,
+          "ood_cat_pct": 12.67,
+          "n_nodes": 7,
+          "flops": 143,
+          "nodes": [
+            "tanh(u^T x)",
+            "xor3(U_3^T x)",
+            "exp(-0.45*||U_2^T x||^2)",
+            "x_6",
+            "sin(1.94*u^T x-3.08)",
+            "x_0",
+            "x_4"
+          ]
+        }
+      },
+      {
+        "seed": 1,
+        "Ensemble_Disjoint": {
+          "id_rmse": 1.9302,
+          "ood_rmse": 3.7634,
+          "id_cat_pct": 20.83,
+          "ood_cat_pct": 41.83,
+          "n_nodes": 0,
+          "flops": 44032,
+          "nodes": []
+        },
+        "FHS_Crystal_NoTensor3": {
+          "id_rmse": 1.6818,
+          "ood_rmse": 3.3415,
+          "id_cat_pct": 13.33,
+          "ood_cat_pct": 31.0,
+          "n_nodes": 2,
+          "flops": 35,
+          "nodes": [
+            "tanh(u^T x)",
+            "(+0.62*x_2-0.44*x_7-0.38*x_5+0.32*x_1)"
+          ]
+        },
+        "FHS_Crystal_Tensor3CP": {
+          "id_rmse": 0.9041,
+          "ood_rmse": 1.5032,
+          "id_cat_pct": 5.67,
+          "ood_cat_pct": 19.83,
+          "n_nodes": 3,
+          "flops": 113,
+          "nodes": [
+            "tanh(u^T x)",
+            "xor3(U_3^T x)",
+            "exp(-0.44*||U_2^T x||^2)"
+          ]
+        },
+        "FHS_BiDir_Tensor3CP": {
+          "id_rmse": 0.6187,
+          "ood_rmse": 1.1398,
+          "id_cat_pct": 1.33,
+          "ood_cat_pct": 10.83,
+          "n_nodes": 3,
+          "flops": 3985,
+          "nodes": [
+            "tanh(u^T x)",
+            "xor3(U_3^T x)",
+            "exp(-0.44*||U_2^T x||^2)"
+          ]
+        },
+        "IterativeFHSLoop_Tensor3CP": {
+          "id_rmse": 0.7821,
+          "ood_rmse": 1.3252,
+          "id_cat_pct": 3.83,
+          "ood_cat_pct": 15.67,
+          "n_nodes": 4,
+          "flops": 121,
+          "nodes": [
+            "tanh(u^T x)",
+            "xor3(U_3^T x)",
+            "exp(-0.45*||U_2^T x||^2)",
+            "sin(n4)"
+          ]
+        }
+      },
+      {
+        "seed": 2,
+        "Ensemble_Disjoint": {
+          "id_rmse": 1.8878,
+          "ood_rmse": 3.6704,
+          "id_cat_pct": 25.67,
+          "ood_cat_pct": 45.33,
+          "n_nodes": 0,
+          "flops": 44032,
+          "nodes": []
+        },
+        "FHS_Crystal_NoTensor3": {
+          "id_rmse": 1.5447,
+          "ood_rmse": 3.1603,
+          "id_cat_pct": 13.17,
+          "ood_cat_pct": 30.83,
+          "n_nodes": 2,
+          "flops": 43,
+          "nodes": [
+            "tanh(u^T x)",
+            "(+0.65*x_1+0.41*x_6-0.34*x_3-0.27*x_5)"
+          ]
+        },
+        "FHS_Crystal_Tensor3CP": {
+          "id_rmse": 1.0094,
+          "ood_rmse": 1.8941,
+          "id_cat_pct": 7.83,
+          "ood_cat_pct": 22.67,
+          "n_nodes": 3,
+          "flops": 113,
+          "nodes": [
+            "tanh(u^T x)",
+            "xor3(U_3^T x)",
+            "exp(-0.40*||U_2^T x||^2)"
+          ]
+        },
+        "FHS_BiDir_Tensor3CP": {
+          "id_rmse": 0.7358,
+          "ood_rmse": 1.4602,
+          "id_cat_pct": 3.33,
+          "ood_cat_pct": 14.0,
+          "n_nodes": 3,
+          "flops": 3985,
+          "nodes": [
+            "tanh(u^T x)",
+            "xor3(U_3^T x)",
+            "exp(-0.40*||U_2^T x||^2)"
+          ]
+        },
+        "IterativeFHSLoop_Tensor3CP": {
+          "id_rmse": 0.9246,
+          "ood_rmse": 1.8533,
+          "id_cat_pct": 5.17,
+          "ood_cat_pct": 20.17,
+          "n_nodes": 5,
+          "flops": 123,
+          "nodes": [
+            "tanh(u^T x)",
+            "xor3(U_3^T x)",
+            "exp(-0.39*||U_2^T x||^2)",
+            "x_6",
+            "sin(n4)"
+          ]
+        }
+      }
+    ]
+  },
+  "S1_PureNoise": {
+    "summary": {
+      "Ensemble_Disjoint": {
+        "id_rmse_mean": 0.1643,
+        "ood_rmse_mean": 0.2521,
+        "id_cat_pct_mean": 0.0,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 44032.0
+      },
+      "FHS_Crystal_NoTensor3": {
+        "id_rmse_mean": 0.0225,
+        "ood_rmse_mean": 0.0225,
+        "id_cat_pct_mean": 0.0,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0
+      },
+      "FHS_Crystal_Tensor3CP": {
+        "id_rmse_mean": 0.0225,
+        "ood_rmse_mean": 0.0225,
+        "id_cat_pct_mean": 0.0,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0
+      },
+      "FHS_BiDir_Tensor3CP": {
+        "id_rmse_mean": 0.0225,
+        "ood_rmse_mean": 0.0225,
+        "id_cat_pct_mean": 0.0,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0
+      },
+      "IterativeFHSLoop_Tensor3CP": {
+        "id_rmse_mean": 0.0225,
+        "ood_rmse_mean": 0.0225,
+        "id_cat_pct_mean": 0.0,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0
+      }
+    },
+    "runs": [
+      {
+        "seed": 0,
+        "Ensemble_Disjoint": {
+          "id_rmse": 0.1395,
+          "ood_rmse": 0.2113,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 44032,
+          "nodes": []
+        },
+        "FHS_Crystal_NoTensor3": {
+          "id_rmse": 0.0273,
+          "ood_rmse": 0.0273,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Crystal_Tensor3CP": {
+          "id_rmse": 0.0273,
+          "ood_rmse": 0.0273,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_BiDir_Tensor3CP": {
+          "id_rmse": 0.0273,
+          "ood_rmse": 0.0273,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "IterativeFHSLoop_Tensor3CP": {
+          "id_rmse": 0.0273,
+          "ood_rmse": 0.0273,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 0,
+          "nodes": []
+        }
+      },
+      {
+        "seed": 1,
+        "Ensemble_Disjoint": {
+          "id_rmse": 0.1666,
+          "ood_rmse": 0.2514,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 44032,
+          "nodes": []
+        },
+        "FHS_Crystal_NoTensor3": {
+          "id_rmse": 0.0274,
+          "ood_rmse": 0.0274,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Crystal_Tensor3CP": {
+          "id_rmse": 0.0274,
+          "ood_rmse": 0.0274,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_BiDir_Tensor3CP": {
+          "id_rmse": 0.0274,
+          "ood_rmse": 0.0274,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "IterativeFHSLoop_Tensor3CP": {
+          "id_rmse": 0.0274,
+          "ood_rmse": 0.0274,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 0,
+          "nodes": []
+        }
+      },
+      {
+        "seed": 2,
+        "Ensemble_Disjoint": {
+          "id_rmse": 0.1867,
+          "ood_rmse": 0.2936,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 44032,
+          "nodes": []
+        },
+        "FHS_Crystal_NoTensor3": {
+          "id_rmse": 0.0128,
+          "ood_rmse": 0.0128,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_Crystal_Tensor3CP": {
+          "id_rmse": 0.0128,
+          "ood_rmse": 0.0128,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "FHS_BiDir_Tensor3CP": {
+          "id_rmse": 0.0128,
+          "ood_rmse": 0.0128,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 0,
+          "nodes": []
+        },
+        "IterativeFHSLoop_Tensor3CP": {
+          "id_rmse": 0.0128,
+          "ood_rmse": 0.0128,
+          "id_cat_pct": 0.0,
+          "ood_cat_pct": 0.0,
+          "n_nodes": 0,
+          "flops": 0,
+          "nodes": []
+        }
+      }
+    ]
+  }
+}

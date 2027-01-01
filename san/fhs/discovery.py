@@ -44,6 +44,8 @@ from san.fhs.operators import (
     compute_replica_gradients,
     fhs_gradient_cross_covariance,
     fhs_hessian_cross_covariance,
+    fhs_stein_data_subspaces,
+    fhs_tensor3_cp_subspace,
 )
 from san.fhs.graph import BidirectionalFHSResidual, DormantRecord, FHSGraph, FHSNode
 from san.fhs.noise_primitives import (
@@ -338,6 +340,7 @@ class FHSDirector:
         neural_epochs: int = 120,
         min_kraft_margin_bits: float = 1.0,
         max_confirm_candidates: int = 6,
+        enable_tensor3_cp: bool = True,
         meta_scorer: Optional[Callable[[Dict[str, float]], float]] = None,
         seed: int = 0,
     ):
@@ -348,6 +351,7 @@ class FHSDirector:
         self.neural_epochs = int(neural_epochs)
         self.min_kraft_margin_bits = float(min_kraft_margin_bits)
         self.max_confirm_candidates = int(max_confirm_candidates)
+        self.enable_tensor3_cp = bool(enable_tensor3_cp)
         self.meta_scorer = meta_scorer  # Optional learned meta-policy from Recursive Meta-FHS!
         self.seed = int(seed)
 
@@ -504,8 +508,18 @@ class FHSDirector:
                 res_active = bool(
                     correlated_field_fhs_gate(R_res, noise_diag.spatial_autocorr, replica_weights=w, alpha=self.alpha)["signal_above_shell"]
                 )
-            # Stop when BOTH scalar reproducible energy AND positive M_grad subspace drop inside noise shell
-            if not res_active and grad_op.reproducible_dim == 0 and r_step > 1:
+            # Optional Data-Level Split-Half Stein 2nd & 3rd-Order FHS Subspace Check (Wall 4):
+            # catches rotated 2D radial & 3D triple interactions even when small-N parent MLPs are blind!
+            r_disc_pre = (y_fit - graph.predict_crystal(X_tr)) if target_mode == "data" else None
+            stein_res = (
+                fhs_stein_data_subspaces(X_tr, r_disc_pre, alpha=self.alpha, seed=self.seed + 17 * r_step)
+                if (self.enable_tensor3_cp and r_disc_pre is not None and d >= 3)
+                else None
+            )
+            has_stein = bool(stein_res is not None and (stein_res.radial_bases or stein_res.triple_bases))
+
+            # Stop when scalar reproducible energy, M_grad subspace, AND Stein higher-order subspaces are inside noise shell
+            if not res_active and grad_op.reproducible_dim == 0 and not has_stein and r_step > 1:
                 round_history.append({
                     "round": r_step,
                     "event": "noise_floor_reached",
@@ -640,6 +654,82 @@ class FHSDirector:
                                         )
                                     )
 
+                # (C2) Cross-Replica 3rd-Order Tensor FHS + Stiefel CP Alignment (Wall 4):
+                # Breaks O(3)+ rotational non-identifiability inside degenerate M_grad eigenspaces!
+                if self.enable_tensor3_cp and grad_op.reproducible_dim >= 3:
+                    k_t3_list = [min(grad_op.reproducible_dim, 6)]
+                    if grad_op.reproducible_dim > 3:
+                        k_t3_list.append(3)
+                    for k_t3 in k_t3_list:
+                        U_k = grad_op.eigenvectors[:, :k_t3]
+                        t3_res = fhs_tensor3_cp_subspace(
+                            R_res, X_pr, U_k,
+                            probe_weights=pw, alpha=self.alpha, seed=self.seed + 13 * r_step + k_t3,
+                        )
+                        if t3_res.above_shell and t3_res.aligned_basis is not None:
+                            B_full = t3_res.aligned_basis
+                            r_norms = np.linalg.norm(B_full, axis=1)
+                            keep_r = np.where(r_norms >= 0.12)[0]
+                            if len(keep_r) >= 3:
+                                B_sp, _ = np.linalg.qr(B_full[keep_r])
+                                candidates.append(
+                                    FHSNode(
+                                        graph.next_node_id(),
+                                        "xor3",
+                                        dims=tuple(int(i) for i in keep_r),
+                                        params={"basis": B_sp},
+                                        source="fhs_tensor3_cp",
+                                    )
+                                )
+                            candidates.append(
+                                FHSNode(
+                                    graph.next_node_id(),
+                                    "xor3",
+                                    dims=tuple(range(d)),
+                                    params={"basis": B_full},
+                                    source="fhs_tensor3_cp_full",
+                                )
+                            )
+
+            # (C3) Data-Level Split-Half Stein 2nd-Order (2D radial) & 3rd-Order Tensor CP (3D triple)
+            # Runs even when small-N neural replicas are blind (reproducible_dim <= 1)!
+            if stein_res is not None and r_disc_pre is not None:
+                for B_rad in stein_res.radial_bases:
+                    rn = np.linalg.norm(B_rad, axis=1)
+                    thr_r = max(0.22, 0.35 * float(np.max(rn)))
+                    kr = np.where(rn >= thr_r)[0]
+                    if len(kr) < B_rad.shape[1]:
+                        kr = np.argsort(rn)[::-1][: min(max(B_rad.shape[1], 4), d)]
+                    B_sp, _ = np.linalg.qr(B_rad[kr])
+                    r2_tr = np.sum((X_tr[:, kr] @ B_sp) ** 2, axis=1)
+                    g_opt, r2_rad = _fit_radial_gamma(r2_tr, r_disc_pre)
+                    if r2_rad > 0.02:
+                        candidates.append(
+                            FHSNode(
+                                graph.next_node_id(),
+                                "radial_exp",
+                                dims=tuple(int(i) for i in kr),
+                                params={"basis": B_sp, "gamma": g_opt},
+                                source="fhs_stein_m2",
+                            )
+                        )
+                for B_tri in stein_res.triple_bases:
+                    rn = np.linalg.norm(B_tri, axis=1)
+                    thr_t = max(0.22, 0.35 * float(np.max(rn)))
+                    kr = np.where(rn >= thr_t)[0]
+                    if len(kr) < 3:
+                        kr = np.argsort(rn)[::-1][: min(6, d)]
+                    B_sp, _ = np.linalg.qr(B_tri[kr])
+                    candidates.append(
+                        FHSNode(
+                            graph.next_node_id(),
+                            "xor3",
+                            dims=tuple(int(i) for i in kr),
+                            params={"basis": B_sp},
+                            source="fhs_stein_tensor3_cp",
+                        )
+                    )
+
             # (D) Pairwise interactions from FHS Hessian Cross-Covariance (XOR, products!)
             pair_pool = [(i, j) for i, j, _ in hess_op.active_pairs[:6]]
             if not pair_pool and len(cand_vars) >= 2:
@@ -727,7 +817,7 @@ class FHSDirector:
                 s2, n2, snr = _score_candidate_fhs(phi_c, R_res, existing_phi_pr, replica_weights=w, probe_weights=pw)
                 # For split-half rare conjunction proposals (when small-N replicas saw too few rare hits),
                 # evaluate split-half FHS cross-projection <phi, r_half1> * <phi, r_half2> on discovery data!
-                if cand.source == "autoseed_rare_splithalf" and r_disc_now is not None:
+                if cand.source in ("autoseed_rare_splithalf", "fhs_stein_m2", "fhs_stein_tensor3_cp") and r_disc_now is not None:
                     phi_d = cand.eval_node(X_tr, {})
                     mid = len(X_tr) // 2
                     p1 = phi_d[:mid] - float(np.mean(phi_d[:mid]))

@@ -244,17 +244,37 @@ def build_graph_task(name: str, seed: int = 42) -> GraphTaskBundle:
             return 1.4 * m2 - 0.8 * _nbr_mean(A, X[:, 0, :])
         spec = ("unseen_transfer", "Honest boundary: alien 2-hop NBR_MAX spread (unseen op family)", 48, 48, "ws_unseen", "caveman_unseen", False, 0.20, 1.2, True, _fn)
 
+    elif name == "U7_unseen_bootstrap_percolation":
+        # SGL Wall 3 test: 2-hop reinforced bootstrap percolation with shifted STEP threshold theta*=1.5
+        # (node activates iff x + NBR_SUM(x) > 1.5, masked by x2 — requires >=2 active support units,
+        # i.e. P2_REACH2[1.50](x0, x2), impossible with fixed STEP threshold 0.5!)
+        def _boot_step(A, u, m, thr=1.5):
+            return ((u + _nbr_sum(A, u)) > thr).astype(np.float32) * (m > 0.5).astype(np.float32)
+
+        def _fn(A, X):
+            h1 = _boot_step(A, X[:, 0, :], X[:, 2, :], thr=1.5)
+            h2 = _boot_step(A, h1, X[:, 2, :], thr=1.5)
+            return 2.2 * h2
+        spec = ("unseen_transfer", "SGL Wall 3: 2-hop bootstrap percolation (shifted threshold theta*=1.5)", 49, 49, "grid", "grid", True, 0.20, 1.0, True, _fn)
+
     else:
         raise ValueError(f"Unknown graph task={name!r}")
 
     role, desc, v_tr, v_te, topo_tr, topo_te, bin0, n_sd, cat_t, req_g, fn = spec
     n_tr, n_sc, n_cf, n_te = 24, 10, 10, 16
-    mask_p = 0.65 if ("4hop" in name or "2hop" in name or "wave" in name) else 0.55
+    mask_p = 0.72 if "bootstrap" in name else (0.65 if ("4hop" in name or "2hop" in name or "wave" in name) else 0.55)
 
     A_tr, X_tr = _gen_graphs_and_channels(n_tr, v_tr, topo_tr, rng, binary_seed_ch0=bin0, mask_prob=mask_p)
     A_sc, X_sc = _gen_graphs_and_channels(n_sc, v_tr, topo_tr, rng, binary_seed_ch0=bin0, mask_prob=mask_p)
     A_cf, X_cf = _gen_graphs_and_channels(n_cf, v_tr, topo_tr, rng, binary_seed_ch0=bin0, mask_prob=mask_p)
     A_te, X_te = _gen_graphs_and_channels(n_te, v_te, topo_te, rng, binary_seed_ch0=bin0, mask_prob=mask_p)
+    if "bootstrap" in name:
+        # Denser initial binary seeds (~32%) so 2-neighbor percolation activates ~25-45% of nodes
+        # while standard theta=0.5 reachability floods ~80% (clean separation!)
+        for X_sp in (X_tr, X_sc, X_cf, X_te):
+            seeds_b = (rng.random((X_sp.shape[0], X_sp.shape[2])) < 0.32).astype(np.float32)
+            X_sp[:, 0, :] = seeds_b
+            X_sp[:, 2, :] = np.maximum(X_sp[:, 2, :], seeds_b)
 
     y_tr = fn(A_tr, X_tr) + rng.normal(0.0, n_sd, size=(n_tr, v_tr)).astype(np.float32)
     y_sc = fn(A_sc, X_sc) + rng.normal(0.0, n_sd, size=(n_sc, v_tr)).astype(np.float32)

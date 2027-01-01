@@ -197,3 +197,40 @@ def test_sgl_adaptive_noise_handles_heteroscedastic_and_outlier_null():
     assert len(r_null.best_model.terms) == 0
     assert s_adapt.last_solve_meta["diagnosed_noise_primitive"] == "student_t_robust"
 
+
+def test_sgl_gpu_leashed_params_solve_bootstrap_percolation_and_reject_null():
+    """Verify SGL Wall 3 GPU-leashed continuous parameters inside promoted macros solve
+    U7_unseen_bootstrap_percolation (theta*=1.5) to ~0.20 noise floor with 0 FP on U5 null."""
+    from graph_lang import with_leashed_param
+
+    dev = resolve_device(prefer_cuda=True)
+    lib = LanguageLibrary()
+    x0 = make_arg_program(0, arity=2)
+    x1 = make_arg_program(1, arity=2)
+    mp1 = build_apply_op("MASK", [build_apply_op("STEP", [build_apply_op("ADD", [x0, build_apply_op("NBR_SUM", [x0], 2)], 2)], 2), x1], 2)
+    lib.promote(mp1, name="P1_MP")
+    r2 = build_apply_op("P1_MP", [build_apply_op("P1_MP", [x0, x1], 2), x1], 2)
+    lib.promote(r2, name="P2_R2")
+
+    # Verify recursive inline_expand propagation of leashed threshold param
+    x0_3, x2_3 = make_arg_program(0, arity=3), make_arg_program(2, arity=3)
+    p2_leashed = with_leashed_param(build_apply_op("P2_R2", [x0_3, x2_3], 3), 1.5)
+    assert "STEP[1.50]" in lib.inline_expand(p2_leashed).to_expr()
+    assert p2_leashed.n_leashed_params() == 1
+
+    pol = SearchPolicyLearner(enabled=True)
+    tb_u7 = build_graph_task("U7_unseen_bootstrap_percolation", seed=70)
+    s_fixed = HASAGraphProgramSolver(device=dev, candidates_per_round=256, max_rounds=4, enable_hypersphere=True, enable_leashed_params=False, seed=0)
+    s_leash = HASAGraphProgramSolver(device=dev, candidates_per_round=256, max_rounds=4, enable_hypersphere=True, enable_leashed_params=True, seed=0)
+    r_fixed = s_fixed.solve(tb_u7, lib, pol)
+    r_leash = s_leash.solve(tb_u7, lib, pol)
+    assert r_fixed.test_rmse > 0.60
+    assert r_leash.test_rmse < 0.25, f"Expected ~0.20 noise floor on U7, got {r_leash.test_rmse}"
+    assert r_leash.test_cat_rate == 0.0
+
+    # Pure noise null -> 0 terms and 0 leashed proposals!
+    r_null = s_leash.solve(build_graph_task("U5_pure_noise_null", seed=70), lib, pol)
+    assert len(r_null.best_model.terms) == 0
+    assert s_leash.last_solve_meta["leashed_params_proposed"] == 0
+
+

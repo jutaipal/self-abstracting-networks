@@ -378,3 +378,389 @@ def fhs_functional_anova_main(
         n2_total[j] = float(np.sum((D - d_bar[None, :]) ** 2)) / float((R - 1) * half)
 
     return {"total_signal_sq": s2_total, "total_noise_sq": n2_total}
+
+
+@dataclass
+class FHSTensor3Result:
+    """Noise-subtracted cross-replica 3rd-order tensor FHS & Stiefel CP alignment (Wall 4)."""
+
+    signal_sq: float
+    noise_sq: float
+    tau_tensor3: float
+    above_shell: bool
+    aligned_basis: Optional[np.ndarray]  # (d, 3) orthonormal rotated triple axes in ambient space
+    triple_coeff: float                  # |T_bar(w1, w2, w3)|
+    explained_tensor_frac: float         # 6 * T_bar(w1, w2, w3)^2 / ||T_bar||_F^2
+
+
+def fhs_tensor3_cp_subspace(
+    R_vals: np.ndarray,
+    X_probe: np.ndarray,
+    basis: np.ndarray,
+    *,
+    probe_weights: Optional[np.ndarray] = None,
+    alpha: float = 0.05,
+    n_restarts: int = 24,
+    n_iters: int = 35,
+    seed: int = 0,
+) -> FHSTensor3Result:
+    """Cross-Replica 3rd-Order Tensor FHS & Orthogonal Stiefel Alignment (breaks FHS Wall 4).
+
+    Inside an active k-dimensional subspace `U = basis` (3 <= k <= 6) isolated by `M_grad`,
+    a rotated triple product `c * (w1^T z)(w2^T z)(w3^T z)` has isotropic gradient covariance
+    (unidentifiable up to O(3) from `M_grad` alone!), yet has a UNIQUE symmetric 3rd-order
+    derivative tensor:
+        T_{abc} = c * sum_{pi in S_3} w_{pi(1), a} w_{pi(2), b} w_{pi(3), c}.
+
+    1. Fits exact degree-<=3 polynomial coefficients on `Z = X_probe @ U` for each independent
+       replica `r = 1..R` (distribution-free; separates linear/quadratic/even terms from degree-3!).
+    2. Applies exact FHS cross-replica polarization across the R replica 3-tensors `{T^(r)}` to
+       subtract sampling noise and gate with a calibrated noise shell (`0%` FD on pure noise!).
+    3. On the consensus tensor `T_bar`, solves the exact Frobenius-optimal orthogonal alignment
+       `argmax_{W in V_3(R^k)} |T_bar(w1, w2, w3)|` via Stiefel alternating power iteration and
+       maps back to ambient coordinates `B = U @ W` (shape `(d, 3)`).
+    """
+    Rv = np.asarray(R_vals, dtype=np.float64)
+    X = np.asarray(X_probe, dtype=np.float64)
+    U = np.asarray(basis, dtype=np.float64)
+    R, M = Rv.shape
+    d, k = U.shape
+    if R < 2 or k < 3 or k > 6 or M < 40:
+        return FHSTensor3Result(0.0, 0.0, 0.0, False, None, 0.0, 0.0)
+
+    Z = X @ U  # (M, k)
+    # Build complete degree <= 3 monomial design matrix (separates deg 0, 1, 2 from deg 3 cleanly!)
+    cols: List[np.ndarray] = [np.ones(M, dtype=np.float64)]
+    for a in range(k):
+        cols.append(Z[:, a])
+    for a in range(k):
+        for b in range(a, k):
+            cols.append(Z[:, a] * Z[:, b])
+    deg3_start = len(cols)
+    deg3_triples: List[Tuple[int, int, int, float]] = []  # (a, b, c, deriv_mult)
+    for a in range(k):
+        for b in range(a, k):
+            for c in range(b, k):
+                cols.append(Z[:, a] * Z[:, b] * Z[:, c])
+                if a == b == c:
+                    mult = 6.0
+                elif a == b or b == c:
+                    mult = 2.0
+                else:
+                    mult = 1.0
+                deg3_triples.append((a, b, c, mult))
+
+    Phi = np.column_stack(cols)  # (M, P)
+    P = Phi.shape[1]
+    if M <= P + 5:
+        return FHSTensor3Result(0.0, 0.0, 0.0, False, None, 0.0, 0.0)
+
+    if probe_weights is not None:
+        pw = np.asarray(probe_weights, dtype=np.float64).ravel()
+        pw = np.maximum(pw, 1e-8)
+        pw = pw / max(float(np.mean(pw)), 1e-12)
+        Phi_w = Phi * pw[:, None]
+        G_mat = (Phi_w.T @ Phi) / float(M) + 1e-3 * np.eye(P, dtype=np.float64)
+        RHS = (Phi_w.T @ Rv.T) / float(M)
+    else:
+        G_mat = (Phi.T @ Phi) / float(M) + 1e-3 * np.eye(P, dtype=np.float64)
+        RHS = (Phi.T @ Rv.T) / float(M)
+
+    try:
+        Theta = np.linalg.solve(G_mat, RHS)  # (P, R)
+    except np.linalg.LinAlgError:
+        return FHSTensor3Result(0.0, 0.0, 0.0, False, None, 0.0, 0.0)
+
+    # Assemble exact symmetric 3rd-order tensors T_all: shape (R, k, k, k)
+    T_all = np.zeros((R, k, k, k), dtype=np.float64)
+    for idx_t, (a, b, c, mult) in enumerate(deg3_triples):
+        vals_r = mult * Theta[deg3_start + idx_t, :]  # (R,)
+        for pa, pb, pc in {
+            (a, b, c), (a, c, b), (b, a, c), (b, c, a), (c, a, b), (c, b, a)
+        }:
+            T_all[:, pa, pb, pc] = vals_r
+
+    # Exact cross-replica FHS polarization on {T^(1), ..., T^(R)}
+    T_bar = np.mean(T_all, axis=0)
+    bar_norm2 = float(np.sum(T_bar ** 2))
+    mean_norm2 = float(np.mean(np.sum(T_all ** 2, axis=(1, 2, 3))))
+    signal_sq = (bar_norm2 - mean_norm2 / float(R)) * (float(R) / float(R - 1))
+    noise_sq = float(np.sum((T_all - T_bar[None, ...]) ** 2)) / float(R - 1)
+
+    # Calibrated FHS noise shell for symmetric 3-tensor cross-replica inner product
+    d_sym = max(len(deg3_triples), 1)
+    z_a = math.sqrt(2.0 * math.log(max(2.0 / max(alpha, 1e-9), 2.0)))
+    pair_fac = math.sqrt(2.0 / max(float(R * (R - 1)), 1.0))
+    tau_t3 = max(2.2 * noise_sq / float(R), z_a * pair_fac * noise_sq / math.sqrt(float(d_sym)), 1e-6)
+    above = bool(signal_sq > tau_t3 and bar_norm2 > 1e-8)
+
+    if not above:
+        return FHSTensor3Result(
+            signal_sq=float(signal_sq),
+            noise_sq=float(noise_sq),
+            tau_tensor3=float(tau_t3),
+            above_shell=False,
+            aligned_basis=None,
+            triple_coeff=0.0,
+            explained_tensor_frac=0.0,
+        )
+
+    # Exact Stiefel + closed-form SO(3) Givens alignment: argmax_{W in V_3(R^k)} |T_bar(w1, w2, w3)|
+    W_clean, best_val = _stiefel_align_tensor3(T_bar, n_restarts=n_restarts, n_iters=n_iters, seed=seed)
+    if W_clean is None or best_val < 1e-6:
+        return FHSTensor3Result(
+            signal_sq=float(signal_sq),
+            noise_sq=float(noise_sq),
+            tau_tensor3=float(tau_t3),
+            above_shell=False,
+            aligned_basis=None,
+            triple_coeff=0.0,
+            explained_tensor_frac=0.0,
+        )
+
+    B_ambient = U @ W_clean
+    # Exact fraction of ||T_bar||_F^2 explained by the 6-permutation symmetric triple tensor
+    expl_frac = float(min(1.0, (6.0 * (best_val ** 2)) / max(bar_norm2, 1e-12)))
+
+    return FHSTensor3Result(
+        signal_sq=float(signal_sq),
+        noise_sq=float(noise_sq),
+        tau_tensor3=float(tau_t3),
+        above_shell=True,
+        aligned_basis=B_ambient,
+        triple_coeff=float(best_val),
+        explained_tensor_frac=expl_frac,
+    )
+
+
+@dataclass
+class FHSSteinSubspaceResult:
+    """Data-level split-half Stein 2nd-order & 3rd-order tensor FHS recovery (Wall 4)."""
+
+    radial_bases: List[np.ndarray]        # List of (d, k) orthonormal bases (k=2,3) from signed Stein M2
+    triple_bases: List[np.ndarray]        # List of (d, 3) Stiefel-aligned bases from squared-residual S2 + T3
+    m2_signal_sq: float
+    s2_signal_sq: float
+    t3_signal_sq: float
+
+
+def _stiefel_align_tensor3(
+    T_bar: np.ndarray,
+    n_restarts: int = 16,
+    n_iters: int = 25,
+    seed: int = 0,
+) -> Tuple[Optional[np.ndarray], float]:
+    """Solve argmax_{W in V_3(R^k)} |T_bar(w1, w2, w3)| to machine precision!
+
+    Combines:
+      1. Exact closed-form 2D Givens rotations inside span(w1, w2, w3):
+         rotating pair (u, v) by theta gives T(u(th), v(th), w) = A cos(2 th) + B sin(2 th)
+         with A = T(u, v, w), B = 0.5 * (T(v, v, w) - T(u, u, w)), maximized at
+         theta* = 0.5 * atan2(B, A)! (Solves O(3) exactly in ~5 sweeps!)
+      2. For k > 3, Stiefel complement updates updating each w_i into span(w_j, w_l)^perp.
+    """
+    k = T_bar.shape[0]
+    rng = np.random.default_rng(seed + 713)
+    best_val = -1.0
+    best_W: Optional[np.ndarray] = None
+
+    def _givens_pair(u: np.ndarray, v: np.ndarray, w: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        # Contract symmetric 3-tensor T_bar along fixed third axis w -> symmetric matrix M = T_bar(., ., w)
+        M = np.einsum("abc,c->ab", T_bar, w)
+        A = float(u @ M @ v)
+        B = 0.5 * (float(v @ M @ v) - float(u @ M @ u))
+        if A * A + B * B < 1e-24:
+            return u, v
+        # Choose sign of (A, B) to maximize |A cos(2th) + B sin(2th)|
+        th = 0.5 * math.atan2(B, A)
+        c, s = math.cos(th), math.sin(th)
+        return c * u + s * v, -s * u + c * v
+
+    for _ in range(int(n_restarts)):
+        Q0, _ = np.linalg.qr(rng.normal(size=(k, 3)))
+        w1, w2, w3 = Q0[:, 0].copy(), Q0[:, 1].copy(), Q0[:, 2].copy()
+        for _it in range(int(n_iters)):
+            # 1. If k > 3, pull each axis into the optimal 3D subspace orthogonal to the other two
+            if k > 3:
+                v1 = np.einsum("abc,b,c->a", T_bar, w2, w3)
+                v1 = v1 - float(v1 @ w2) * w2 - float(v1 @ w3) * w3
+                n1 = float(np.linalg.norm(v1))
+                if n1 > 1e-12:
+                    w1 = v1 / n1
+                v2 = np.einsum("abc,a,c->b", T_bar, w1, w3)
+                v2 = v2 - float(v2 @ w1) * w1 - float(v2 @ w3) * w3
+                n2 = float(np.linalg.norm(v2))
+                if n2 > 1e-12:
+                    w2 = v2 / n2
+                v3 = np.einsum("abc,a,b->c", T_bar, w1, w2)
+                v3 = v3 - float(v3 @ w1) * w1 - float(v3 @ w2) * w2
+                n3 = float(np.linalg.norm(v3))
+                if n3 > 1e-12:
+                    w3 = v3 / n3
+            # 2. Exact closed-form SO(3) Givens rotations on all 3 planes inside span(w1, w2, w3)!
+            w1, w2 = _givens_pair(w1, w2, w3)
+            w1, w3 = _givens_pair(w1, w3, w2)
+            w2, w3 = _givens_pair(w2, w3, w1)
+
+        val = abs(float(np.einsum("abc,a,b,c->", T_bar, w1, w2, w3)))
+        if val > best_val:
+            best_val = val
+            best_W = np.column_stack([w1, w2, w3])
+    if best_W is None or best_val < 1e-6:
+        return None, 0.0
+    W_clean, _ = np.linalg.qr(best_W)
+    return W_clean, float(best_val)
+
+
+def fhs_stein_data_subspaces(
+    X_disc: np.ndarray,
+    r_disc: np.ndarray,
+    *,
+    alpha: float = 0.05,
+    seed: int = 0,
+) -> FHSSteinSubspaceResult:
+    """Data-level Split-Half Stein 2nd-Order & 3rd-Order Tensor FHS (breaks Wall 4!).
+
+    Recovers rotated 2D radial subspaces (`m2d = exp(-gamma ||Z||^2)`) and rotated 3D+
+    degenerate triple products (`m3d = c * Z_a Z_b Z_c`) directly from split halves `(D_A, D_B)`
+    of the peeled discovery residual `(X_disc, r_disc)` — even when small-N neural replicas are
+    blind to higher-order rotated modes!
+
+    1. Signed Stein Matrix `M2 = E[r * (x x^T - I)]` on disjoint halves A, B:
+       cross-half polarization `<M2_A, M2_B>_F` isolates rotated even/radial subspaces with 0% FD.
+    2. Squared-Residual Stein Matrix `S2 = E[(min(r^2, q98) - mu) * (x x^T - I)]` on halves A, B:
+       for a rotated triple `Z_3 Z_4 Z_5`, `E[(Z_3 Z_4 Z_5)^2 (Z_a^2 - 1)] = +2` ONLY inside
+       `span(q_3, q_4, q_5)` and 0 outside!
+    3. Inside the surviving `k in {3, 4}` subspace `U_k`, fits exact degree-3 tensors `T_A, T_B`
+       on disjoint halves A and B, gates with cross-half FHS `<T_A, T_B>_F > 2.2 * ||T_A - T_B||^2 / 2`,
+       and runs Stiefel CP alignment `_stiefel_align_tensor3` to recover exact canonical axes!
+    """
+    X = np.asarray(X_disc, dtype=np.float64)
+    r = np.asarray(r_disc, dtype=np.float64).ravel()
+    N, d = X.shape
+    if N < 120 or d < 3:
+        return FHSSteinSubspaceResult([], [], 0.0, 0.0, 0.0)
+
+    # Standardize X strictly on D_disc (so Stein expectation E[x x^T] = I holds cleanly)
+    x_mu = np.mean(X, axis=0)
+    x_sd = np.maximum(np.std(X, axis=0), 1e-6)
+    Xs = (X - x_mu[None, :]) / x_sd[None, :]
+
+    half = N // 2
+    Xa, Xb = Xs[:half], Xs[half:]
+    ra, rb = r[:half] - float(np.mean(r[:half])), r[half:] - float(np.mean(r[half:]))
+
+    radial_bases: List[np.ndarray] = []
+    triple_bases: List[np.ndarray] = []
+
+    # 1. Signed 2nd-order Stein FHS Matrix M2 = E[r * (x x^T - I)] -> rotated 2D/3D radial shells!
+    M2a = (Xa.T @ (Xa * ra[:, None])) / float(len(Xa))
+    M2b = (Xb.T @ (Xb * rb[:, None])) / float(len(Xb))
+    s2_m2 = float(np.sum(M2a * M2b))
+    n2_m2 = 0.5 * float(np.sum((M2a - M2b) ** 2))
+    # Calibrated FHS noise shell for d x d symmetric matrix inner product
+    m2_thr = max(1.6 * n2_m2 / max(math.sqrt(float(d)), 2.0), 1e-5)
+    if s2_m2 > m2_thr:
+        _, V2 = np.linalg.eigh(0.5 * (M2a + M2b))
+        eig_prods = []
+        for k in range(d):
+            vk = V2[:, k]
+            ea = float(vk @ M2a @ vk)
+            eb = float(vk @ M2b @ vk)
+            n_k = 0.5 * ((ea - eb) ** 2)
+            eig_prods.append((ea * eb, n_k, k))
+        eig_prods.sort(key=lambda t: t[0], reverse=True)
+        # Keep eigenvectors whose cross-half agreement clears 2.2x median directional noise
+        med_nk = max(float(np.median([t[1] for t in eig_prods])), 1e-6)
+        surv_2 = [t[2] for t in eig_prods if t[0] > max(2.2 * med_nk, 0.08 * eig_prods[0][0])]
+        for sub_k in (2, 3):
+            if len(surv_2) >= sub_k:
+                U_sub = V2[:, surv_2[:sub_k]]
+                # Undo feature standardization scaling into ambient coordinates & orthonormalize
+                U_amb, _ = np.linalg.qr(U_sub / x_sd[:, None])
+                radial_bases.append(U_amb)
+
+    # 2. Squared-Residual Stein FHS Matrix S2 = E[(min(r^2, q98) - mu) * (x x^T - I)]
+    #    Isolates rotated odd/3-way subspaces (e.g. Z3*Z4*Z5) even when E[r * x x^T] = 0!
+    r2a = np.minimum(ra ** 2, float(np.quantile(ra ** 2, 0.98)))
+    r2b = np.minimum(rb ** 2, float(np.quantile(rb ** 2, 0.98)))
+    r2a = r2a - float(np.mean(r2a))
+    r2b = r2b - float(np.mean(r2b))
+    S2a = (Xa.T @ (Xa * r2a[:, None])) / float(len(Xa))
+    S2b = (Xb.T @ (Xb * r2b[:, None])) / float(len(Xb))
+    s2_s2 = float(np.sum(S2a * S2b))
+    n2_s2 = 0.5 * float(np.sum((S2a - S2b) ** 2))
+    s2_thr = max(1.8 * n2_s2 / max(math.sqrt(float(d)), 2.0), 1e-5)
+
+    best_t3_s2 = 0.0
+    if s2_s2 > s2_thr:
+        _, Vs = np.linalg.eigh(0.5 * (S2a + S2b))
+        s_prods = []
+        for k in range(d):
+            vk = Vs[:, k]
+            ea = float(vk @ S2a @ vk)
+            eb = float(vk @ S2b @ vk)
+            # Only positive variance-amplifying directions (ea > 0, eb > 0) for triple products!
+            s_prods.append((ea * eb if (ea > 0.0 and eb > 0.0) else -abs(ea * eb), k))
+        s_prods.sort(key=lambda t: t[0], reverse=True)
+
+        def _fit_half_t3(Xh: np.ndarray, rh: np.ndarray, U: np.ndarray) -> Optional[np.ndarray]:
+            Z = Xh @ U
+            k_sub = U.shape[1]
+            cols = [np.ones(len(Xh), dtype=np.float64)]
+            for a in range(k_sub):
+                cols.append(Z[:, a])
+            for a in range(k_sub):
+                for b in range(a, k_sub):
+                    cols.append(Z[:, a] * Z[:, b])
+            d3s = len(cols)
+            tri = []
+            for a in range(k_sub):
+                for b in range(a, k_sub):
+                    for c in range(b, k_sub):
+                        cols.append(Z[:, a] * Z[:, b] * Z[:, c])
+                        mult = 6.0 if (a == b == c) else (2.0 if (a == b or b == c) else 1.0)
+                        tri.append((a, b, c, mult))
+            Phi = np.column_stack(cols)
+            P = Phi.shape[1]
+            if len(Xh) <= P + 10:
+                return None
+            try:
+                th = np.linalg.solve((Phi.T @ Phi) / float(len(Xh)) + 1e-3 * np.eye(P), (Phi.T @ rh) / float(len(Xh)))
+            except np.linalg.LinAlgError:
+                return None
+            T = np.zeros((k_sub, k_sub, k_sub), dtype=np.float64)
+            for idx_t, (a, b, c, mult) in enumerate(tri):
+                val = mult * float(th[d3s + idx_t])
+                for pa, pb, pc in {(a, b, c), (a, c, b), (b, a, c), (b, c, a), (c, a, b), (c, b, a)}:
+                    T[pa, pb, pc] = val
+            return T
+
+        for k_try in (3, 4):
+            if d < k_try or s_prods[k_try - 1][0] <= 0.0:
+                continue
+            U_k = np.column_stack([Vs[:, s_prods[i][1]] for i in range(k_try)])
+            Ta = _fit_half_t3(Xa, ra, U_k)
+            Tb = _fit_half_t3(Xb, rb, U_k)
+            if Ta is None or Tb is None:
+                continue
+            t3_s2 = float(np.sum(Ta * Tb))
+            t3_n2 = 0.5 * float(np.sum((Ta - Tb) ** 2))
+            if t3_s2 > best_t3_s2:
+                best_t3_s2 = t3_s2
+            # Strict FHS noise shell on split-half 3-tensor: kills S1_PureNoise with 0% FD!
+            if t3_s2 > max(2.2 * t3_n2, 0.25):
+                W_al, _ = _stiefel_align_tensor3(0.5 * (Ta + Tb), n_restarts=24, n_iters=35, seed=seed + k_try)
+                if W_al is not None:
+                    B_amb, _ = np.linalg.qr((U_k @ W_al) / x_sd[:, None])
+                    triple_bases.append(B_amb)
+
+    return FHSSteinSubspaceResult(
+        radial_bases=radial_bases,
+        triple_bases=triple_bases,
+        m2_signal_sq=float(s2_m2),
+        s2_signal_sq=float(s2_s2),
+        t3_signal_sq=float(best_t3_s2),
+    )
+
+

@@ -53,18 +53,30 @@ class GraphNode:
       (Level >= 1) in a `LanguageLibrary`!
     - `inputs`: tuple of earlier node indices in the same `GraphProgram`.
     - `arg_idx`: channel/port index when `op == "ARG"`.
+    - `param`: optional GPU-leashed continuous scalar parameter (e.g., threshold `theta`
+      for `STEP` or for a promoted `STEP`-containing primitive; Wall 3!).
     """
 
     op: str
     inputs: Tuple[int, ...] = ()
     arg_idx: int = 0
+    param: Optional[float] = None
 
     def to_dict(self) -> Dict[str, Any]:
-        return {"op": self.op, "inputs": list(self.inputs), "arg_idx": int(self.arg_idx)}
+        d: Dict[str, Any] = {"op": self.op, "inputs": list(self.inputs), "arg_idx": int(self.arg_idx)}
+        if self.param is not None:
+            d["param"] = round(float(self.param), 4)
+        return d
 
     @classmethod
     def from_dict(cls, d: Dict[str, Any]) -> "GraphNode":
-        return cls(op=str(d["op"]), inputs=tuple(int(i) for i in d.get("inputs", ())), arg_idx=int(d.get("arg_idx", 0)))
+        pv = d.get("param", None)
+        return cls(
+            op=str(d["op"]),
+            inputs=tuple(int(i) for i in d.get("inputs", ())),
+            arg_idx=int(d.get("arg_idx", 0)),
+            param=None if pv is None else float(pv),
+        )
 
 
 @dataclass(frozen=True)
@@ -90,7 +102,8 @@ class GraphProgram:
                 cache[i] = f"x{nd.arg_idx}"
             else:
                 args = ", ".join(cache[j] for j in nd.inputs)
-                cache[i] = f"{nd.op}({args})"
+                ptag = f"[{nd.param:.2f}]" if nd.param is not None else ""
+                cache[i] = f"{nd.op}{ptag}({args})"
         return cache[self.output_idx] if self.nodes else "0"
 
     def canonical_key(self) -> str:
@@ -103,7 +116,8 @@ class GraphProgram:
                 a_strs = [cache[j] for j in nd.inputs]
                 if nd.op in COMMUTATIVE_OPS and len(a_strs) == 2:
                     a_strs.sort()
-                cache[i] = f"{nd.op}({','.join(a_strs)})"
+                ptag = f"[{nd.param:.3f}]" if nd.param is not None else ""
+                cache[i] = f"{nd.op}{ptag}({','.join(a_strs)})"
         return cache[self.output_idx] if self.nodes else "EMPTY"
 
     def structural_hash(self) -> str:
@@ -112,6 +126,10 @@ class GraphProgram:
     def op_count(self) -> int:
         """Number of non-ARG computational nodes."""
         return sum(1 for nd in self.nodes if nd.op != "ARG")
+
+    def n_leashed_params(self) -> int:
+        """Count distinct shared continuous leashed parameters attached to this program."""
+        return len({round(float(nd.param), 4) for nd in self.nodes if nd.param is not None})
 
     def used_ops(self) -> List[str]:
         return [nd.op for nd in self.nodes if nd.op != "ARG"]
@@ -145,7 +163,25 @@ def prune_dead_nodes(prog: GraphProgram) -> GraphProgram:
     new_nodes: List[GraphNode] = []
     for old in ordered:
         nd = prog.nodes[old]
-        new_nodes.append(GraphNode(op=nd.op, inputs=tuple(remap[v] for v in nd.inputs), arg_idx=nd.arg_idx))
+        new_nodes.append(
+            GraphNode(op=nd.op, inputs=tuple(remap[v] for v in nd.inputs), arg_idx=nd.arg_idx, param=nd.param)
+        )
+    return GraphProgram(nodes=tuple(new_nodes), arity=prog.arity)
+
+
+def with_leashed_param(prog: GraphProgram, theta: float) -> GraphProgram:
+    """Return a copy of `prog` binding one shared continuous scalar parameter `theta` onto
+    every `STEP` or promoted-primitive call node inside `prog` (so recursive compositions
+    like `P1_1(P1_1(x0, x2), x2)` and `P2_6(x0, x2)` share one unified threshold leash!)."""
+    if not prog.nodes:
+        return prog
+    t_val = round(float(theta), 3)
+    new_nodes: List[GraphNode] = []
+    for nd in prog.nodes:
+        if nd.op == "STEP" or nd.op not in BASE_OPS:
+            new_nodes.append(GraphNode(op=nd.op, inputs=nd.inputs, arg_idx=nd.arg_idx, param=t_val))
+        else:
+            new_nodes.append(nd)
     return GraphProgram(nodes=tuple(new_nodes), arity=prog.arity)
 
 
@@ -250,7 +286,14 @@ class LanguageLibrary:
             else:
                 # Invoking a promoted primitive costs only 1 op-index + arg wiring (far shorter than inlining!)
                 total += 0.5 * self.op_call_bits(nd.op) + 0.5 * op_index_bits + 0.75 * len(nd.inputs)
+                if nd.param is not None:
+                    # Explicit continuous-parameter quantization tax (Wall 3 MDL discipline)
+                    total += 5.0
         return float(total)
+
+    def program_has_step(self, prog: GraphProgram) -> bool:
+        """Return True iff the Level-0 expansion of `prog` contains at least one `STEP` gate."""
+        return any(nd.op == "STEP" for nd in self.inline_expand(prog).nodes)
 
     def library_definition_bits(self) -> float:
         return float(sum(p.definition_bits for p in self.primitives.values()))
@@ -262,6 +305,8 @@ class LanguageLibrary:
         """Recursively expand ALL promoted `GraphPrimitive` calls down to pure Level-0 `BASE_OPS`.
 
         Guarantees exact semantic equivalence (bit-for-bit identical evaluation) and strict reversibility!
+        If a promoted primitive call node carries a leashed continuous parameter `nd.param`,
+        it propagates into every `STEP` (and nested promoted macro!) inside `prim.body`.
         """
         cur = prune_dead_nodes(prog)
         for _ in range(max_depth):
@@ -274,7 +319,7 @@ class LanguageLibrary:
                 if nd.op not in self.primitives:
                     mapped_in = tuple(node_map[j] for j in nd.inputs)
                     node_map[idx] = len(new_nodes)
-                    new_nodes.append(GraphNode(op=nd.op, inputs=mapped_in, arg_idx=nd.arg_idx))
+                    new_nodes.append(GraphNode(op=nd.op, inputs=mapped_in, arg_idx=nd.arg_idx, param=nd.param))
                 else:
                     prim = self.primitives[nd.op]
                     caller_args = [node_map[j] for j in nd.inputs]
@@ -285,7 +330,10 @@ class LanguageLibrary:
                         else:
                             b_in = tuple(body_map[j] for j in b_nd.inputs)
                             body_map[b_idx] = len(new_nodes)
-                            new_nodes.append(GraphNode(op=b_nd.op, inputs=b_in, arg_idx=b_nd.arg_idx))
+                            eff_param = b_nd.param
+                            if nd.param is not None and (b_nd.op == "STEP" or b_nd.op in self.primitives):
+                                eff_param = nd.param
+                            new_nodes.append(GraphNode(op=b_nd.op, inputs=b_in, arg_idx=b_nd.arg_idx, param=eff_param))
                     node_map[idx] = body_map[prim.body.output_idx]
             cur = prune_dead_nodes(GraphProgram(nodes=tuple(new_nodes), arity=prog.arity))
         return cur

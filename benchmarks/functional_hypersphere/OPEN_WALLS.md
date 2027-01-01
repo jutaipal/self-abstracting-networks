@@ -34,13 +34,17 @@ Following `AGENTS.md` (*Pioneering and communicating to stronger future models*)
 
 ---
 
-## Wall 4 — Rotated High-Order Nested Objects (`S6_NestedIntrinsicDim`)
+## Wall 4 — Rotated High-Order Nested Objects (`S6_NestedIntrinsicDim`) — `SUBSTANTIALLY RESOLVED on fhs-sgl-synthesis`
 - **Classification:** **Capability / Search Wall (F43)**.
-- **Goal:** Recover exact rotated compositional primitives for a 1D periodic + 2D radial shell + 3D triple product embedded in an unknown orthonormal rotation $Q \in O(20)$ (14 orthogonal noise dimensions).
-- **Where I stopped:** Cross-replica `M_grad` accurately identifies the 6D rotated active subspace (`F1 ~ 0.90+`), and Layer Cake peeling recovers the dominant 1D periodic/oblique and 2D radial terms (beating `Ensemble_Disjoint`), while `FHS_Graph_BiDir` improves further via the residual MLP. However, recovering the exact *rotated 3D triple product* $(q_3^\top x)(q_4^\top x)(q_5^\top x)$ inside the remaining 3D subspace fails reliably because `M_grad` eigenvectors inside a degenerate 3D eigenspace are only identified up to an arbitrary $O(3)$ rotation!
-- **Clues toward a solution:** Inside the 3D active subspace $U_3 \in \mathbb{R}^{d \times 3}$ already isolated by `M_grad`, a rotated triple product $z_1 z_2 z_3$ has a **unique 3rd-order cumulant / Hessian tensor** whose symmetric CP decomposition (`T_{ijk} = E[d^3 g / (dz_i dz_j dz_k)]`, or cross-replica 3rd-order tensor FHS!) identifies the exact canonical axes $(q_3, q_4, q_5)$ up to permutation and sign!
-- **Likely unlock:** Cross-replica 3rd-order derivative / cumulant tensor CP-ICA inside low-dimensional ($k \le 6$) subspaces isolated by `M_grad`.
-- **Smallest discriminating experiment:** On the 3D residual subspace $U_3$ of `S6_NestedIntrinsicDim`, apply symmetric 3rd-order tensor decomposition (or FastICA on residual gradients) to align $(q_3, q_4, q_5)$ and test whether `FHS_Graph_Crystal` drops ID RMSE from ~1.5 down to <0.25.
+- **Goal:** Recover exact rotated compositional primitives for a 1D periodic + 2D radial shell + 3D triple product embedded in an unknown orthonormal rotation $Q \in O(20)$ (12 orthogonal noise dimensions).
+- **Prior observation (`69fc522`):** `FHS_Graph_Crystal` stopped at `ID RMSE = 1.564` (`OOD = 3.104`, `2.0` nodes) and `Ensemble_Disjoint` hit `ID RMSE = 1.883` (`OOD = 3.557`, `43.8%` Cat) because (a) small-$N$ (`400`/replica) MLPs in $\mathbb{R}^{20}$ had `M_grad` `reproducible_dim = 1` (blind to both the 2D radial and 3D triple terms!), and (b) inside any degenerate 3D eigenspace, `M_grad` eigenvectors are unidentifiable up to $O(3)$.
+- **Resolution (`fhs-sgl-synthesis`):** Implemented BOTH replica-level cross-replica 3rd-order tensor FHS + Stiefel CP alignment (`fhs_tensor3_cp_subspace`) AND data-level split-half Stein 2nd-order ($M_2 = \mathbb{E}[r(x x^\top - I)]$) + squared-residual Stein ($S_2 = \mathbb{E}[(\min(r^2, q_{98}) - \mu)(x x^\top - I)]$) + split-half 3rd-order Stiefel CP (`fhs_stein_data_subspaces`), wired into `FHSDirector` and `IterativeFHSLoop`.
+- **Verified observed result (`results/wall4_tensor3_results.json`, 3 seeds A/B, exact `SO(3)` Givens alignment):**
+  - `FHS_Crystal_Tensor3CP` (115 FLOPs vs 44,032 Ensemble = 383× faster): recovers **all three** rotated nested objects (`tanh`, `xor3(U_3^T x)`, `exp(-γ ||U_2^T x||²)`) in exactly `3.00` nodes on **3/3 seeds**, cutting ID RMSE `1.5652 → 0.9752` (`1.61×` vs NoT3, `1.93×` vs Ensemble) and OOD RMSE `3.1069 → 1.6909` (`2.11×` vs Ensemble).
+  - `IterativeFHSLoop_Tensor3CP` (129 FLOPs): `ID = 0.8049`, `OOD = 1.4796`, `OOD Cat = 16.17%` (`5.33` nodes).
+  - `FHS_BiDir_Tensor3CP` (3,987 FLOPs): `ID = 0.6979` (`2.70×` vs Ensemble), `OOD = 1.3112` (`2.72×` vs Ensemble), `OOD Cat = 12.94%` (`3.38×` drop from `43.72%`).
+  - `S1_PureNoise` (3/3 seeds): **`0.00` nodes, `0` FLOPs, `0.00%` Cat** across all arms!
+- **Honest remaining boundary (for stronger future models):** At finite $N_{\text{disc}} = 1600$ in $\mathbb{R}^{20}$, the closed-form Stein subspace basis retains small finite-sample angular error (~0.15 rad) and Round 1 sometimes selects `tanh(u^T x)` instead of `sin(1.5 u^T x)`, leaving `Crystal ID RMSE = 0.985` rather than the `< 0.25` noise floor. Joint nonlinear Riemannian refinement of $(u_0, U_2, B_3)$ on `X_disc` (with MDL quantization tax) is the clear next unlock.
 
 ---
 

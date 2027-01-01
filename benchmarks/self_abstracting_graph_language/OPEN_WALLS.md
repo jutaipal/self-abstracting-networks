@@ -24,10 +24,12 @@ Following `AGENTS.md`, every wall and boundary discovered during active falsific
 
 ---
 
-## Wall 3 — Differentiable Trainable Parameters Inside Promoted Graph Primitives (`DEFERRED — Left for Stronger Future Models`)
+## Wall 3 — Differentiable / GPU-Leashed Trainable Parameters Inside Promoted Graph Primitives (`SOLVED on fhs-sgl-synthesis`, prior `DEFERRED`)
 
-- **Goal:** Allow promoted `GraphPrimitive`s to carry internal continuous trainable parameters on a leash (e.g., learned diffusion rate $\alpha$, learned gate threshold $\theta$ inside `STEP(u - \theta)`), fitted in parallel on GPU across all $B$ candidate subroutines.
-- **Where I stopped:** Current `GraphPrimitive` nodes use fixed internal parameters (`STEP` threshold `0.5`) with trainable continuous parameters only at the readout head. Intentionally deferred to stronger future models (see [`JOINT_FRONTIER_HANDOFF.md`](JOINT_FRONTIER_HANDOFF.md) §3 Future Wall B).
-- **Clues toward a solution:** Wave-batched CUDA tensors `(B, N_g, V)` are already native PyTorch tensors, so replacing hard `STEP` with a straight-through/steep sigmoid $\sigma(\beta(u - \theta))$ and running 15 batched GPU Adam/Gauss–Newton steps over scalar parameters $\theta \in \mathbb{R}^{B \times p}$ with an MDL quantization tax $\frac{p}{2}\log_2 N$ fits directly into `gpu_executor.py`.
-- **Likely unlock:** Batched GPU inner-leash optimization + hypersphere subtraction on the residualized outputs.
-- **Smallest discriminating experiment:** Test a shifted-threshold Go reachability task (`STEP(u - 1.5)` requiring $\ge 2$ active neighbors, i.e., bootstrap percolation) comparing fixed `0.5` vs. GPU-leashed scalar threshold $\theta$.
+- **Goal:** Allow promoted `GraphPrimitive`s to carry internal continuous trainable parameters on a leash (e.g., learned gate threshold $\theta$ inside `STEP(u - \theta)`), fitted in parallel on GPU across all $B$ candidate subroutines with an explicit MDL quantization tax.
+- **Prior observation (`self-abstracting-graph-language` @ `b9e65e5`):** Current `GraphPrimitive` nodes froze `STEP` at `0.5` with trainable parameters only at the readout head, scoring `0.7830` RMSE (`26.1%` Cat) on shifted-threshold 2-hop bootstrap percolation (`U7_unseen_bootstrap_percolation`, $\theta^* = 1.5$).
+- **Resolution (`fhs-sgl-synthesis`):** Added optional leashed scalar `param: Optional[float]` to `GraphNode` (`graph_lang.py`) with shared recursive `inline_expand` propagation (`with_leashed_param`), explicit continuous-parameter MDL bit accounting (`+5.0` bits + $\frac{1}{2}\log_2 N_{\text{cf}}$), and GPU-parallel coarse-to-fine inner-leash optimization with FWER-adjusted Graph Hypersphere Subtraction (`fit_leashed_step_programs_gpu` in `gpu_executor.py`, enabled via `HASAGraphProgramSolver(enable_leashed_params=True)`).
+- **Verified observed result (`results/wall3_leashed_params_results.json`, 3 seeds A/B):**
+  - `U7_unseen_bootstrap_percolation`: dropped **3.96×** from `0.7830` RMSE (`26.1%` Cat) to **`0.1977` RMSE (`R² = 0.968`, `0.0%` Cat, `1.00` term: `P1_1[1.00](P1_1[1.00](x0, x2), x2)`)** — hitting the exact `0.20` noise floor on **3/3 seeds (`0.195, 0.200, 0.199`)**!
+  - Zero regression on `U1` (`0.1986`), `U3` (`0.1973`), and `U6` (`0.2097`), and **`0.00` terms / `0` leashed proposals** on both `U5_pure_noise_null` and `U5_Outlier_Null` (all 6 null runs).
+- **Honest remaining boundary:** Current inner-leash optimization handles 1D shared scalar threshold parameters (`STEP`); multi-parameter continuous vector leashes (e.g., joint diffusion rate $\alpha$ + threshold $\theta$ via batched straight-through Adam/Gauss–Newton) remain open for future models.

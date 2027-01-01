@@ -22,11 +22,15 @@ from san.fhs.theory import (
 from san.fhs.operators import (
     FHSGradientOperatorResult,
     FHSHessianOperatorResult,
+    FHSSteinSubspaceResult,
+    FHSTensor3Result,
     compute_model_gradients,
     compute_replica_gradients,
     fhs_functional_anova_main,
     fhs_gradient_cross_covariance,
     fhs_hessian_cross_covariance,
+    fhs_stein_data_subspaces,
+    fhs_tensor3_cp_subspace,
 )
 from san.fhs.graph import (
     BidirectionalFHSResidual,
@@ -78,6 +82,8 @@ __all__ = [
     "FHSNode",
     "FHSPairEstimate",
     "FHSSpectralShrinkage",
+    "FHSSteinSubspaceResult",
+    "FHSTensor3Result",
     "HeteroscedasticVarianceModel",
     "MacroDefinition",
     "NoiseCharacterDiagnosis",
@@ -96,6 +102,8 @@ __all__ = [
     "fhs_hessian_cross_covariance",
     "fhs_multi_replica",
     "fhs_pair_identity",
+    "fhs_stein_data_subspaces",
+    "fhs_tensor3_cp_subspace",
     "fit_crystal_readout_with_primitive",
     "fit_recursive_meta_fhs",
     "gaussian_nll_bits",
