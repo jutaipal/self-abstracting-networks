@@ -173,3 +173,14 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** Language.evaluate expects individual indices. The simultaneous evaluator supplied a tuple of indices, one per completion. The new code now calls terms.evaluate with the simultaneous environment.
 - **Temporary workaround** None needed.
 - **Required regression test** The missing-constant test checks a projection before any observations and a closed term after learning both constants and a pairing.
+
+## UR-ONE-01 · Composition benchmark adapter
+
+- **ID** UR-ONE-01, **date** 2027-01-01, **branch/base** urHASA-training-loop at 86c66f6.
+- **Severity** Blocks standalone rerun. **Status** Fixed after approval in the benchmark only.
+- **Location** benchmarks/urhasa/compose_one/compare.py:20 and the original research drafts now in memory.py:14 and infer.py:126.
+- **Minimal reproducer** Run numeric.py, run.py calibrate and run.py score in sequence. The source compiler and the matrix mixer are covered by test_evidence.py.
+- **Observed symptom and impact** The standalone scoring path could not load the saved numerical fits. A separate prototype stopped on unary negation of a formal polynomial and returned a vector instead of task-by-rule probabilities. The prior numerical results used the independent audit entry point.
+- **Root cause** The source producer and consumer used different keys. The local adapter assumed a unary special method on formal polynomials and expected the SAN mixer to preserve array shape.
+- **Temporary workaround** The independent audit regenerated evidence and used one-dimensional probability vectors. It remains an optional cross-check.
+- **Required regression test** Check the two record schemas and conflicting inputs, negation on scalars, arrays and generators, shape and value preservation, then verify all manifests using the standalone command.

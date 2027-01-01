@@ -15,7 +15,15 @@ def direct(memory,points):
                 total = total+k*v
         return total
 
-    ops = [r for r in memory['evidence'] if r['accepted']]
+    # Stored numerical records use 'learned'. The symbolic adapter and
+    # independent source replay provide the same features under 'evidence'.
+    records = memory['learned'] if 'learned' in memory else memory['evidence']
+    if 'learned' in memory and 'evidence' in memory:
+        def features(rows):
+            return [(r['sc_specs'],r['accepted']) for r in rows]
+        if features(records) != features(memory['evidence']):
+            raise ValueError('conflicting source records')
+    ops = [r for r in records if r['accepted']]
     out = list(points.T)
     for f in ops:
         for x,y in permutations(points.T,2):
