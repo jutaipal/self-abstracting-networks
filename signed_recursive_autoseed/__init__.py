@@ -9,11 +9,14 @@ from .engine import (
     AdversarialResidualProposer,
     bh_fdr,
 )
-from .deeplift_residual_proposer import (
-    ResidualCritiqueConv1D,
-    ProposedSymbolicFeature,
-    DeepLIFTProposalReport,
-    DeepLIFTResidualProposer,
-    fit_self_abstractor_with_optional_deeplift,
-    predict_self_abstractor,
-)
+try:
+    from .deeplift_residual_proposer import (
+        ResidualCritiqueConv1D,
+        ProposedSymbolicFeature,
+        DeepLIFTProposalReport,
+        DeepLIFTResidualProposer,
+        fit_self_abstractor_with_optional_deeplift,
+        predict_self_abstractor,
+    )
+except ImportError:
+    pass

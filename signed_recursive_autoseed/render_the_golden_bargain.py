@@ -541,17 +541,26 @@ def render_score_to_wav(
     seed: int = 2027,
 ) -> Dict:
     """Pure Presentation Renderer: synthesizes ANY `SymbolicScore` to 44.1 kHz stereo PCM.
-    Supports `vocal_backend='formant'` (wordless choir preview) OR `vocal_backend='hasa'`
-    (Autoseed Diphone Math Crystal + PyTorch Orthogonal Neural Residual Singer!)."""
+    Supports:
+      - `vocal_backend='formant'`: wordless cathedral choir preview
+      - `vocal_backend='hasa'`: original self-extracted H-ASA v4 singer (preserved identically!)
+      - `vocal_backend='vela'`: Astra's reversible-primitive singer `HASASingingEngine(learned_voice=Vela.for_singing())`"""
     bs = score.beat_s
     total_s = score.total_s
     n_tot = int(round(total_s * SR))
 
     hasa_engine = None
     hasa_orth_vals: List[float] = []
+    singer_name = "Formant Choir"
     if vocal_backend == "hasa":
         from hasa_singer import HASASingingEngine
         hasa_engine = HASASingingEngine(seed=seed)
+        singer_name = "Echo (Original H-ASA v4)"
+    elif vocal_backend == "vela":
+        from hasa_singer import HASASingingEngine
+        from reversible_voice.vela import Vela
+        hasa_engine = HASASingingEngine(learned_voice=Vela.for_singing(), seed=seed)
+        singer_name = "Vela (Reversible Primitives)"
 
     buses = {k: StereoBus(n_tot) for k in ("harp", "bells", "organ", "strings", "pad", "cello", "vocal", "bass", "perc")}
 
@@ -716,6 +725,15 @@ def render_score_to_wav(
         "clipping_samples": int(np.sum(np.abs(pcm_i16) >= 32766)),
         "tracks": score.tracks(),
         "vocal_backend": vocal_backend,
+        "singer": singer_name,
+        "ensemble": {
+            "vocals": singer_name,
+            "cello": "Kael",
+            "guitar": "Sable",
+            "harp_and_organ": "Lyra",
+            "bass": "Orlov",
+            "drums": "Drummer #7 (status: currently alive)",
+        },
         "vocal_note_count": len(score.vocal_events()),
         "hasa_singer_audit": (
             None if hasa_engine is None else {
@@ -734,15 +752,19 @@ def render_score_to_wav(
 def main() -> None:
     import argparse
     ap = argparse.ArgumentParser(description="Render The Golden Bargain (SymbolicScore -> MIDI + Singer Manifest + WAV)")
-    ap.add_argument("--vocal-backend", default="hasa", choices=["formant", "hasa"])
+    ap.add_argument("--vocal-backend", default="vela", choices=["formant", "hasa", "vela"])
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     res_dir = THIS_DIR / "results"
     score = compose_the_golden_bargain_score()
     mid_path = score.export_midi(res_dir / "the_golden_bargain.mid")
     manifest_path = score.export_singer_manifest(res_dir / "the_golden_bargain_singer_manifest.json")
-    default_wav = res_dir / ("the_golden_bargain_hasa_singer.wav" if args.vocal_backend == "hasa" else "the_golden_bargain_v2.wav")
-    out_wav = Path(args.out) if args.out else default_wav
+    default_map = {
+        "vela": "the_golden_bargain_vela.wav",
+        "hasa": "the_golden_bargain_hasa_v4.wav",
+        "formant": "the_golden_bargain_v2.wav",
+    }
+    out_wav = Path(args.out) if args.out else (res_dir / default_map[args.vocal_backend])
     report = render_score_to_wav(score, out_wav, vocal_backend=args.vocal_backend)
     report["midi_path"] = str(mid_path)
     report["singer_manifest_path"] = str(manifest_path)

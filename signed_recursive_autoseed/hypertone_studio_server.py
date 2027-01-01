@@ -1866,17 +1866,26 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
           <button type="button" class="vbtn sm lit-cyan" id="ks-both">Keys Steer ON</button>
         </div>
         <div class="sub-lbl" style="display:flex;justify-content:space-between;align-items:center;">
-          <span>Semantic Pedal Composer (SC → Audio)</span>
+          <span>Semantic Pedal &amp; Ensemble (SC → Audio)</span>
           <span id="macroPhaseTag" style="color:#fbbf24;font-weight:800;">ARC: SEED</span>
         </div>
+        <div style="font-size:8.5px;color:#bcb49d;margin-bottom:4px;">
+          <b>BAND:</b> <span style="color:#38bdf8;">Vela</span> (Vocals · or Echo v4) · <span style="color:#fbbf24;">Kael</span> (Cello) · <span style="color:#fbbf24;">Sable</span> (Guitar) · Lyra (Harp/Organ) · Orlov (Bass) · <i>Drummer #7</i>
+        </div>
         <div class="row" style="gap:4px;">
-          <input type="text" id="sc-prompt" placeholder="e.g. Masterpiece + inspiration vector, cello lead..." style="flex:1;min-width:140px;background:#0d0f0c;color:#e7e5e4;border:1px solid #444a3e;border-radius:3px;padding:4px 6px;font-family:inherit;font-size:10px;" />
+          <input type="text" id="sc-prompt" placeholder="e.g. Masterpiece + inspiration vector, cello lead..." style="flex:1;min-width:120px;background:#0d0f0c;color:#e7e5e4;border:1px solid #444a3e;border-radius:3px;padding:4px 6px;font-family:inherit;font-size:10px;" />
           <select id="sc-voice" style="background:#0d0f0c;color:#fbbf24;border:1px solid #444a3e;border-radius:3px;padding:3px 5px;font-family:inherit;font-size:10px;">
-            <option value="cello_original">Cello (Original Mix)</option>
-            <option value="cello">Cello (Chamber)</option>
-            <option value="guitar">Guitar</option>
+            <option value="cello_original">Kael · Cello (Orig)</option>
+            <option value="cello">Kael · Cello (Chamber)</option>
+            <option value="guitar">Sable · Guitar</option>
           </select>
-          <button type="button" class="vbtn sm lit-cyan" id="btn-sc-render" title="Render full multi-movement track via SemanticComposer + Semantic Pedalboard (/api/semantic_pedal)">RENDER SC</button>
+          <select id="sc-singer" style="background:#0d0f0c;color:#38bdf8;border:1px solid #444a3e;border-radius:3px;padding:3px 5px;font-family:inherit;font-size:10px;" title="Choose Singer: Vela (Astra reversible primitives), Echo (Original H-ASA v4 preserved), or Formant Choir">
+            <option value="vela">Vela (Singer)</option>
+            <option value="hasa">Echo (Orig v4)</option>
+            <option value="formant">Formant Choir</option>
+            <option value="none">Instrumental</option>
+          </select>
+          <button type="button" class="vbtn sm lit-cyan" id="btn-sc-render" title="Render via Semantic Pedalboard OR Golden Bargain with Vela / Original v4 Singer">RENDER SC</button>
         </div>
         <!-- KINTSUGI 金 STOMPBOX PEDAL (SYSTEMATIC IMPERFECTION + GOLDEN SEAM) -->
         <div style="background:linear-gradient(180deg,#1b1710,#110f0b);border:1px solid #855c18;border-radius:4px;padding:6px;margin-top:5px;margin-bottom:5px;">
@@ -2262,13 +2271,14 @@ if (scBtn) {{
   scBtn.onclick = async () => {{
     const instr = (document.getElementById("sc-prompt").value || "").trim()
       || "Compose your first masterpiece, use masterpiece vector and inspiration vector, credit Autoseed, Hierarchical Self Abstractors, and Splintered Hyperspheres";
-    const voice = document.getElementById("sc-voice").value || "cello";
-    setSt(`SEMANTIC PEDAL RENDERING (${{voice.toUpperCase()}})...`);
+    const voice = document.getElementById("sc-voice").value || "cello_original";
+    const singer = (document.getElementById("sc-singer") ? document.getElementById("sc-singer").value : "vela") || "vela";
+    setSt(`SEMANTIC PEDAL RENDERING (${{voice.toUpperCase()}} · SINGER=${{singer.toUpperCase()}})...`);
     try {{
       const r = await fetch("./api/semantic_pedal", {{
         method: "POST",
         headers: {{ "Content-Type": "application/json" }},
-        body: JSON.stringify({{ instruction: instr, lead_instrument: voice, filename: `semantic_${{voice}}_render.wav` }})
+        body: JSON.stringify({{ instruction: instr, lead_instrument: voice, singer: singer, filename: `semantic_${{voice}}_${{singer}}_render.wav` }})
       }});
       const d = await r.json();
       if (!r.ok || !d.ok) throw new Error(d.error || ("HTTP " + r.status));
@@ -3659,13 +3669,19 @@ def make_handler(engine: HypertoneStudioEngine, html_bytes: bytes):
                     if not safe_name.endswith(".wav"):
                         safe_name += ".wav"
                     out_wav = Path(__file__).resolve().parent / "results" / safe_name
-                    info = render_semantic_pedal_track(
-                        instruction,
-                        out_wav,
-                        max_duration_override=req.get("max_duration_s"),
-                        lead_instrument=str(req.get("lead_instrument", "guitar")),
-                        seed=int(req.get("seed", 2027)),
-                    )
+                    singer_mode = str(req.get("singer", "none")).strip().lower()
+                    if singer_mode in ("vela", "hasa", "formant"):
+                        from render_the_golden_bargain import compose_the_golden_bargain_score, render_score_to_wav
+                        score = compose_the_golden_bargain_score()
+                        info = render_score_to_wav(score, out_wav, vocal_backend=singer_mode, seed=int(req.get("seed", 2027)))
+                    else:
+                        info = render_semantic_pedal_track(
+                            instruction,
+                            out_wav,
+                            max_duration_override=req.get("max_duration_s"),
+                            lead_instrument=str(req.get("lead_instrument", "guitar")),
+                            seed=int(req.get("seed", 2027)),
+                        )
                     out = json.dumps({"ok": True, "meta": info}).encode("utf-8")
                     self.send_response(200)
                 except Exception as exc:
