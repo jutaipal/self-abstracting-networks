@@ -65,3 +65,5 @@ Test whether an outer writer can learn translations between supplied description
 [Finite discovery](benchmarks/urhasa/discovery/README.md) now reports correct coverage, abstention and table work under hidden correspondences. The next test is to preserve those exact decisions with fewer explicit maps.
 
 [Measured interventions](benchmarks/urhasa/voice/README.md) test how much meaning survives a change of representation. Keep dictionary recovery separate from effects on held-out cases. A rejected composition must remain available for diagnosis.
+
+[Vela vowel recovery](benchmarks/urhasa/voice/recovery/README.md) derives an acoustic vocabulary from two measurements of each anonymous recording. Check recovery, reversibility and perceptual vetoes separately. The current trial leaves connected singing and independent listeners open.

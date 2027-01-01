@@ -1,5 +1,7 @@
 # Can a translated edit keep its meaning?
 
+[Learn vowel primitives and backtrack on the 21 rejected edits](recovery/README.md). This follow-up separates acoustic success from shuffled listening judgments.
+
 1 January 2027 · [Implementation](https://github.com/jutaipal/self-abstracting-networks/commit/9023b101652ddeadf5c16234c3ddcce32081ebc6) · [H-ASA rollback](https://github.com/jutaipal/self-abstracting-networks/tree/3a36c761beca285214a4284486af7b68a53b2d8e/benchmarks/perceptual_voice) · [Observations](effects.json) · [Decisions](results.json)
 
 **The dictionary was recovered. The rendered vowels remain unreliable.** The unique best assignment recovered all seven hidden controls. On 40 previously unseen combinations of pitch and vowel change, all pitches stayed within five cents of the target and duration was exact. Only 19 passed both spectral vowel checks. This is a one-singer engineering test. It provides no new listener judgments.

@@ -1,5 +1,7 @@
 # urHASA learns a translator and revises its own vocabulary
 
+[Learn vowel primitives and backtrack on the 21 rejected edits](voice/recovery/README.md). This follow-up separates acoustic success from shuffled listening judgments.
+
 [Implementation](../../san/hasa/urhasa) · [Tests](../../tests/test_urhasa.py) · [Pilot protocol](PROTOCOL.md) · [Raw outputs](results)
 
 A writer has one executable target expression per source operation. urHASA learns these expressions in both directions, looks for repeated structure **inside its own rules**, and pays to turn useful structure into new operations. The next search can call those operations. An earlier writer remains available even if a later vocabulary transfers poorly.
