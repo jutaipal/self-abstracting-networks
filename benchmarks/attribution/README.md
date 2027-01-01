@@ -4,6 +4,8 @@
 
 The preamble sets out the problem and leaves many decisions open. Jussi Taipale's early prompts already ask for internal rewiring, competition between alternative circuits, description length and memory. Later prompts introduce the adversarial comparison, the external hierarchy and translation between languages. The agents supplied concrete algorithms, proofs, controls and sometimes evidence against the motivating conjecture.
 
+[Did the reasoning helper help?](INFLUENCES.md) · [Weighted references and intellectual origins](REFERENCE_MAP.md) · [Three-page brief](SAN_influences.pdf)
+
 [Minimum idea basis and MDL estimates](IDEA_BASIS.md) · [Contributor map](IDEA_MAP.md) · [Three-page brief](SAN_idea_basis.pdf)
 
 [How much follows from the preamble?](PREAMBLE.md) · [Three-page research brief](SAN_preamble.pdf) · [Dated comparisons and controls](preamble_results.json)
