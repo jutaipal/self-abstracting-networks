@@ -1,0 +1,19 @@
+{
+  "date": "2027-01-01",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "branch": "sift-science-loop",
+  "base": "9593ba0074ad57d1214d77cbeb5f9d5e9b2b6c48",
+  "research_commits": [
+    "5be9de878ce33eaec7ae92c664a6fd53917a2ef6",
+    "e4f1ca07ea4ec8a5eeaedcf52498fa380d0ee5b4",
+    "f242c6ba6e6ea45d0c52bc8b110d7aa904552e03"
+  ],
+  "previous_prompt_commit": "50871dd07930632db65ca7eb27894fb62ae16b92",
+  "prompts": [
+    "OK, and try to direct the search to cases where there is a lot of data that is left on the cutting room floor, examples include NMR, mass spectrometry, particle physics, astronomy, etc. but include some clearly benchmarked datasets also",
+    "give me the code with GPU on, and a new link to the key. also check that the code does not stop running if the link is missing"
+  ],
+  "report": "benchmarks/sift/instrument_pilot/README.md",
+  "packet_sha256": "0d76a358960c904db49c594a1269851e49eebb88701e7e2c2a44e1f15f4ba610"
+}
