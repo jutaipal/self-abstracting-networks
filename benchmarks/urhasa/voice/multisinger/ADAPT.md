@@ -1,0 +1,7 @@
+# Follow-up on trained voices
+
+The locked whole-bank test in a00d117e improved spectral shape but often left the vowel closer to the input. Test whether voice-specific detail recovers target identity on known banks. This follow-up uses the same corpus, after those results were seen.
+
+Leave a complete onset series out of both CV banks together, or one five-file repetition group from Martin. Predict all 20 vowel changes in the held row. Keep the leading 14% of the supplied attack intact. Compare three fixed profiles under a common two-step filter. First use only the shared change plus the singer's baseline spectrum. Second retain 80% of each singer's estimated deviation from common changes. Third keep 100% as the local-only baseline. The profile is fit from the remaining recordings. Limit total spectral gain to 24 dB, preserve one quarter of the input's deviations and re-measure once. Score by the same held recording spectra, with no held targets used to set gains. Each result is a proxy with a shared front end. Even a perfect score would not demonstrate human naturalness.
+
+Save a model with the pooled offsets and all three sets of residuals. Compare separately with the earlier whole-bank experiment. For audition take all targets other than A from one A per voice, using m for the CV banks and row zero for Martin. Shuffle edited outputs without their labels. No listener decisions enter training.
