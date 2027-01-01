@@ -1,0 +1,5 @@
+'Wormhole.Layer1.common_gain' depends on axioms: [propext, Quot.sound]
+'Wormhole.Layer1.sufficient_for_offset' depends on axioms: [propext, Quot.sound]
+'Wormhole.Layer1.maximum_can_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Layer1.radial_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Layer1.order_blind' does not depend on any axioms

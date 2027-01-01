@@ -78,6 +78,8 @@ A [post hoc control](wave_alignment.py) instead rotates entire 256-value channel
 
 ### Error at the reference
 
+[The completed decoding check](LAYER1.md#ground-truth-after-deployment) found 19 of 55,296 values outside one unit of ground truth on seven blocks. Lossless coding of the calibrated view kept all 55,296 within the unit on this panel.
+
 The discrete error guarantee applies to the rounded calibrated observations. If calibration and rounding are independently bounded by $c$ in reference units and the codec by $e$, the end-to-end bound is $c+e$. [Transfer and tightness](ReuseDeploy.lean) prove this for integer coordinates, including an example attaining the sum. Here the largest measured calibration error before rounding was 0.63035. Against integer truth, 33 of 72 blocks have at least one one-unit discrepancy after rounding. The checked codec tolerance of one therefore gives a bound of two against reference on this sample. To guarantee one given an independent calibration bound of one, reserve the entire allowance for calibration and use lossless encoding of the calibrated input. Measured calibration error on finite test data cannot certify the bound on future instruments.
 
 ## Time and scope

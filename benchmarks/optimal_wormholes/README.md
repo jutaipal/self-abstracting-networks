@@ -4,6 +4,10 @@
 
 [Protocol](PROTOCOL.md) · [General paths](OptimalWormhole.lean) · [Synthesis](Synthesis.lean) · [Timing and deployment](Deployment.lean) · [Necessity](Counterfactual.lean) · [Examples](Examples.lean) · [Price limit](PriceLimit.lean) · [Verification](results/verification.txt)
 
+## [Which Layer 1 features belong in Wave 0?](LAYER1.md)
+
+Keep the original evidence and offer inexpensive group radii, local peaks and Fourier features to SC. On fresh synthetic sources, block RMSE fell from 0.740 to 0.518 with separate confirmation against the incumbent. Removing all dormant coordinates lost independent signals. On the earlier pilot, all 72 rounded blocks stayed identical. The decoded ground-truth check found 19 errors above one when calibration and compression each consumed an error allowance.
+
 ## [Can the first pass pay for the decision?](REUSE.md)
 
 Keeping aligned residual intervals recovers the five missed cases and retains 161 strict wins at unchanged or lower mean cost under the original tariff. The streamlined direct baseline remains cheaper on the two small sets. On whole synthetic Wave 0 blocks, fitting Semantic Composer after anchor calibration exposes 36 shared representations. Re-pairing intact channels erases every gain with the marginal data fixed.
