@@ -9,11 +9,16 @@ DEFAULT_PATH = HERE/'vela_results'/'vela.json'
 OLD = HERE/'results'/'bank.json'
 VOWELS = tuple(LEXICON)
 CONSONANTS = ('l','r','m','w')
+ORIGINAL = (1.,1.,28)
 
 
 class Vela:
     """The correction layers can be peeled back independently, without refitting."""
-    def __init__(self, rounds=(), motion=(), base=None):
+    def __init__(self, rounds=(), motion=(), base=None, source=ORIGINAL):
+        self.source = tuple(source)
+        air,tilt,n = self.source
+        if not (0<=air<=2 and 0<=tilt<=2 and isinstance(n,int) and 1<=n<=64):
+            raise ValueError('invalid source')
         self.base = Controls.load(OLD) if base is None else base
         self.rounds, self.motion = tuple(rounds), tuple(motion)
         for edits,shape in [(self.rounds,(5,48)),(self.motion,(4,12,48))]:
@@ -23,10 +28,16 @@ class Vela:
         self.v = dict(zip(LEXICON.values(),np.sum(self.rounds,axis=0))) if self.rounds else {}
         self.delta = dict(zip(CONSONANTS,np.sum(self.motion,axis=0))) if self.motion else {}
 
-    def rollback(self, vowels=0, onsets=0):
+    def source_settings(self,onsets,nucleus):
+        if nucleus not in LEXICON.values() or len(onsets)>1 or (onsets and onsets[0] not in CONSONANTS):
+            return ORIGINAL
+        return self.source
+
+    def rollback(self, vowels=0, onsets=0, keep_source=False):
         if not 0<=vowels<=len(self.rounds) or not 0<=onsets<=len(self.motion):
             raise ValueError('layer outside saved history')
-        return Vela(self.rounds[:vowels],self.motion[:onsets],self.base)
+        return Vela(self.rounds[:vowels],self.motion[:onsets],self.base,
+                    self.source if keep_source else ORIGINAL)
 
     def apply(self,grid,t,onsets,nucleus,nuc_end,reference):
         out = self.base.apply(grid,t,onsets,nucleus,nuc_end,reference)
@@ -42,7 +53,7 @@ class Vela:
         return out
 
     def save(self,path):
-        d = dict(schema=1, vowels=[a.tolist() for a in self.rounds],
+        d = dict(schema=1, source=self.source, vowels=[a.tolist() for a in self.rounds],
                  motion=[a.tolist() for a in self.motion])
         Path(path).write_text(json.dumps(d,separators=(',',':'),allow_nan=False)+'\n')
 
@@ -51,4 +62,5 @@ class Vela:
         d = json.loads(Path(path).read_text())
         if d['schema']!=1:
             raise ValueError('unknown Vela bank')
-        return cls([np.asarray(a) for a in d['vowels']],[np.asarray(a) for a in d['motion']])
+        return cls([np.asarray(a) for a in d['vowels']],[np.asarray(a) for a in d['motion']],
+                   source=d.get('source',ORIGINAL))

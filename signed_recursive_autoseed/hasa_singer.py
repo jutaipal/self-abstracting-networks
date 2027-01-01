@@ -547,7 +547,12 @@ class HASASingingEngine:
         log_f_min, log_f_max = float(LOG_SPEC_FREQS[0]), float(LOG_SPEC_FREQS[-1])
         inv_df = (N_SPEC_BINS - 1) / (log_f_max - log_f_min)
 
-        for k in range(1, 29):
+        # Controllers without source calibration retain the original v4 source.
+        source = getattr(self.learned_voice, "source_settings", None)
+        air_scale, tilt_scale, max_harmonic = (
+            source(onsets, nuc) if source is not None else (1.0, 1.0, 28)
+        )
+        for k in range(1, max_harmonic + 1):
             fk_max = k * max_f
             if fk_max > 7400.0:
                 break
@@ -566,7 +571,7 @@ class HASASingingEngine:
             s_val = (1.0 - tf_frac) * ((1.0 - ff_frac) * s00 + ff_frac * s10) + tf_frac * ((1.0 - ff_frac) * s01 + ff_frac * s11)
 
             # Natural warm glottal spectral tilt + dynamic messa-di-voce brilliance
-            g_tilt = 1.0 / (k ** (0.95 + 0.16 * reg))
+            g_tilt = 1.0 / (k ** ((0.95 + 0.16 * reg) * tilt_scale))
             bright_mod = 1.0 + 0.25 * vel * min(k / 8.0, 1.0) * (dyn_swell - 0.72)
             # Gentle physiological phase dispersion across harmonics
             ph_k = -0.18 * (k - 1)
@@ -583,7 +588,7 @@ class HASASingingEngine:
         ba, aa = _causal_bp_ba(2400.0, 1600.0)
         air_bp = lfilter(ba, aa, raw_air)
         air_bp /= max(float(np.std(air_bp)), 1e-6)
-        y_air = 0.018 * (0.55 + 0.45 * np.sin(phase)) * air_bp * dyn_swell
+        y_air = (0.018 * air_scale) * (0.55 + 0.45 * np.sin(phase)) * air_bp * dyn_swell
 
         y_cons = np.zeros(n, dtype=np.float64)
 

@@ -6,7 +6,7 @@ import hashlib
 import numpy as np
 from scipy.signal import resample_poly, correlate, find_peaks
 from scipy.ndimage import gaussian_filter1d
-from .vela import Vela, VOWELS, CONSONANTS, LEXICON, HERE
+from .vela import Vela, VOWELS, CONSONANTS, LEXICON, HERE, ORIGINAL
 from .data import read
 from .model import frames, basis, BANDS
 from ..hasa_singer import HASASingingEngine
@@ -120,8 +120,26 @@ def approximation(gap,rank):
     return (mean+(u-mean)@vt.T@vt).reshape(gap.shape)
 
 
-def fit_vowel(ref,shared=False):
-    bank,log = Vela(),[]
+def fit_source(ref):
+    # Follow-up after the development residual showed a persistent 2–3 kHz excess.
+    # One coordinate at a time, default retained unless dev improves by 0.1 dB.
+    source = ORIGINAL
+    trace = []
+    for j,values in enumerate(((1.,.5,.25,.125,.0625), (1.,.75,.5,.25), (28,64))):
+        errors = []
+        for value in values:
+            trial = source[:j]+(value,)+source[j+1:]
+            gap = vowel_gap(Vela(source=trial),ref,[3])
+            errors.append(loss(gap))
+        i = int(np.argmin(errors))
+        if errors[i]<errors[0]-.1:
+            source = source[:j]+(values[i],)+source[j+1:]
+        trace.append(dict(values=values,errors=errors,selected=source[j]))
+    return source,trace
+
+
+def fit_vowel(ref,shared=False,source=ORIGINAL):
+    bank,log = Vela(source=source),[]
     valid = loss(vowel_gap(bank,ref,[3]))
     for iteration in range(3):
         start = valid
@@ -130,7 +148,7 @@ def fit_vowel(ref,shared=False):
         for rank in ([0] if shared else range(5)):
             d = gaussian_filter1d(approximation(tr,rank),.75,axis=-1)
             d = np.clip(.70*d,-1.2,1.2)
-            updated = Vela(bank.rounds+(d,),base=bank.base)
+            updated = Vela(bank.rounds+(d,),base=bank.base,source=bank.source)
             raw = loss(vowel_gap(updated,ref,[3]))
             candidates.append((raw+.12*rank,rank,raw,updated))
         penalized,r,raw,win = min(candidates,key=lambda t:t[:2])
@@ -153,7 +171,7 @@ def fit_motion(bank):
         for rank in (1,2,3):
             d = gaussian_filter1d(approximation(gap,rank),.75,axis=-1)
             d = np.clip(.65*d,-.85,.85)
-            updated = Vela(bank.rounds,bank.motion+(d,),bank.base)
+            updated = Vela(bank.rounds,bank.motion+(d,),bank.base,bank.source)
             raw = loss(dev-motion_synth(updated,186.0))
             candidates.append((raw+.04*rank,rank,raw,updated))
         penalized,r,raw,win = min(candidates,key=lambda t:t[:2])
@@ -169,9 +187,12 @@ def fit_motion(bank):
 def fit(ref,out):
     out.mkdir(exist_ok=True,parents=True)
     write(out/'targets.json',ref)
-    shared,first = fit_vowel(ref,True)
+    source,trace = fit_source(ref)
+    write(out/'source.json',trace)
+    print('Source settings',source,flush=True)
+    shared,first = fit_vowel(ref,True,source)
     shared.save(out/'shared.json')
-    bank,second = fit_vowel(ref)
+    bank,second = fit_vowel(ref,source=source)
     bank,third = fit_motion(bank)
     bank.save(out/'vela.json')
     result = dict(seed=SEED,shared=first,vowels=second,onsets=third,
