@@ -1,0 +1,121 @@
+{
+ "invariance_and_replay": {
+  "FRME": {
+   "observed": "unresolved",
+   "common_0.0": "unresolved",
+   "source_0.55": "source",
+   "source_0.15": "unresolved",
+   "detector_0.55": "detector",
+   "detector_0.15": "unresolved",
+   "both_0.55": "both",
+   "both_0.15": "unresolved"
+  },
+  "GALL2": {
+   "observed": "unresolved",
+   "common_0.0": "unresolved",
+   "source_0.55": "unresolved",
+   "source_0.15": "unresolved",
+   "detector_0.55": "unresolved",
+   "detector_0.15": "unresolved",
+   "both_0.55": "unresolved",
+   "both_0.15": "unresolved"
+  },
+  "ISCA": {
+   "observed": "unresolved",
+   "common_0.0": "unresolved",
+   "source_0.55": "unresolved",
+   "source_0.15": "unresolved",
+   "detector_0.55": "detector",
+   "detector_0.15": "unresolved",
+   "both_0.55": "detector",
+   "both_0.15": "unresolved"
+  }
+ },
+ "calls": {
+  "FRME_common_0.0": {
+   "unresolved": 32
+  },
+  "FRME_source_0.55": {
+   "source": 16,
+   "unresolved": 16
+  },
+  "FRME_source_0.15": {
+   "unresolved": 29,
+   "source": 3
+  },
+  "FRME_detector_0.55": {
+   "detector": 15,
+   "unresolved": 17
+  },
+  "FRME_detector_0.15": {
+   "unresolved": 31,
+   "detector": 1
+  },
+  "FRME_both_0.55": {
+   "both": 7,
+   "detector": 8,
+   "source": 9,
+   "unresolved": 8
+  },
+  "FRME_both_0.15": {
+   "unresolved": 28,
+   "source": 3,
+   "detector": 1
+  },
+  "GALL2_common_0.0": {
+   "unresolved": 32
+  },
+  "GALL2_source_0.55": {
+   "unresolved": 20,
+   "source": 12
+  },
+  "GALL2_source_0.15": {
+   "unresolved": 31,
+   "source": 1
+  },
+  "GALL2_detector_0.55": {
+   "unresolved": 14,
+   "detector": 18
+  },
+  "GALL2_detector_0.15": {
+   "unresolved": 31,
+   "detector": 1
+  },
+  "GALL2_both_0.55": {
+   "unresolved": 8,
+   "detector": 12,
+   "both": 6,
+   "source": 6
+  },
+  "GALL2_both_0.15": {
+   "unresolved": 31,
+   "both": 1
+  },
+  "ISCA_common_0.0": {
+   "unresolved": 32
+  },
+  "ISCA_source_0.55": {
+   "unresolved": 32
+  },
+  "ISCA_source_0.15": {
+   "unresolved": 32
+  },
+  "ISCA_detector_0.55": {
+   "detector": 27,
+   "unresolved": 5
+  },
+  "ISCA_detector_0.15": {
+   "unresolved": 30,
+   "detector": 2
+  },
+  "ISCA_both_0.55": {
+   "detector": 27,
+   "unresolved": 5
+  },
+  "ISCA_both_0.15": {
+   "unresolved": 30,
+   "detector": 2
+  }
+ },
+ "trials": 672
+}

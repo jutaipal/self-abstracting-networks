@@ -65,13 +65,15 @@ def panels(edges,mode):
     return parts
 
 
-def evaluate(parts):
+def evaluate(parts, pair_order=EDGES):
     call,details,coeff=decide(*parts[:3],2)
     assert call!="unidentified"
     s,d,x,y=parts[-1]
     preds={k:mat@coeff[k] for k,mat in designs(parts[-1],2).items()}
     selected=call if call in preds else "common"
-    masks=[(s==i)&(d==j) for i,j in EDGES]
+    masks=[(s==i)&(d==j) for i,j in pair_order]
+    if not all(m.any() for m in masks) or not np.all(np.sum(masks,axis=0)==1):
+        raise ValueError('Test rows must match the supplied assignment labels')
     return dict(call=call,detail=details,rows=[len(p[0]) for p in parts],
         coeff={k:v.tolist() for k,v in coeff.items()},
         rmse={k:mse(y,v)**.5 for k,v in preds.items()},
