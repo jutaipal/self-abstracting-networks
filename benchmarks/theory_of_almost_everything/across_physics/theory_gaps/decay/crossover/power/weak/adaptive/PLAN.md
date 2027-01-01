@@ -1,0 +1,18 @@
+# Serial and adaptive reversible peelers
+
+1 January 2027. The original peeler and H-ASA selectors keep their defaults and APIs. Add two opt-in variants, fixed AR(1) and training-only BIC choice among AR orders 0, 1, 2, 4. Apply the same filter to the response and each generated feature after forming interactions. Reset at every series and split. Check serial dependence remaining after filtering. Reuse the existing reversible geometry. Generic screening and independent confirmation stay separate. Test discovery on simulated hidden interactions, nulls and serial errors.
+
+## Assignment experiment
+
+The [earlier comparison](../README.md) is development evidence. We know the 181 misses, the approximate power and earlier null minima. There were 176 misses at ISCA. Its site comparison has only 78, 23 and 22 observations in one deployment. With independent unit noise, its standardized weak shift is 2.82. The earlier nominal threshold is 4.325. Gaussian null and alternative distributions overlap. No rule on these data can guarantee both perfect sensitivity and zero false alarms.
+
+Test the prespecified assignment × temperature product. Compare slopes on the two deployments sharing a counter or station. Fit the noise law from training only after regressing on temperature in each history. Use the whole development sample for the specified contrast with separate offsets and variances. Require matching signs between training and the pooled later periods and a summed residual portmanteau check at nominal 0.001. This is a prespecified pooled test, distinct from generic discovery. No searched alternative can enter as if prespecified.
+
+Keep 2⁻¹⁶ for each comparison. For an opt-in sensitivity arm spend up to 2⁻¹² on the lower-information contrast if its centered design information is below one quarter of the other's. This reallocation increases its nominal budget. There is no guarantee of unchanged error. Compare fixed, adaptive and strict versions, and the union of the earlier H-ASA calls with adaptive calls as primary. The union can add but cannot erase a term. Count every added wrong component, including under single-effect truth. Keep the old selection, predictions, splits and training coefficients. No outcome labels or fourth split enter analysis.
+
+## Data
+
+- Recreate all 3,264 cases from the last new-seed panel, including 181 misses. Replay the FRME alarm separately. Report any lost weak or strong case as well as new false calls. Use archived previous decisions on this panel.
+- Freeze code before fresh outcomes. Repeat exactly the earlier allocation of 64 draws per schedule and noise type with seeds increased by 200,000. Compute old H-ASA from scratch. Compare unchanged raw peeler, fixed AR and adaptive calls. Rerun all three measured transfers in all three modes. 
+- In a separate simulated experiment only, add 15 independent measurements on the same temperature histories to each original and fresh scenario, including controls. Use the mean of 16. Sixteen is the next power of two above (9/2.82)². This assumes stable response and independent replicate noise. Keep the original final tail out of selection. Report separately how many of the 181 are recovered with extra information. The original overlaid measurement counts once. Pair seeds within conditions as before. No pooling different interventions or estimating common slopes using controls from another trial.
+- Check relabeling, exact baseline replay, serial boundaries, lag choice, reconstruction, held-tail perturbation and deterministic repetition. Report nominal and observed error separately. Do not optimize against the fresh outcomes.
