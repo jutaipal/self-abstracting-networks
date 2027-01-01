@@ -1,0 +1,271 @@
+{
+ "version": 1,
+ "kind": "supplement",
+ "supplements": {
+  "branch": "san-attribution-audit",
+  "commit": "f30d7c892612ca6d247d45bea986385c0725d10b",
+  "path": "benchmarks/attribution/attribution.json"
+ },
+ "as_of": "2027-01-01",
+ "scope": "Adds records that one Claude session can evidence from its own transcript and from public repository content. Does not modify, reorder or re-adjudicate any record of the audit it supplements. Actor and role vocabulary follow that audit.",
+ "limits": "Written by the assistant of the 27 December 2026 Claude session from its own transcript, the public repository, and four keyword searches of the account's Claude conversation history. Conversation search is keyword-based and partial; absence of a hit is not absence of a thread. No text was reconstructed. Per-turn reasoning effort was never exposed to the assistant and is recorded as unknown throughout.",
+ "records": [
+  {
+   "id": "asa_concept_jt_corroborated",
+   "actor": "JT",
+   "role": "request",
+   "basis": "established",
+   "claim": "Originates the Adversarial Self-Abstractor: an interpretable generative model of TF binding and sequence-to-expression, pitted against end-to-end learning until the learned model can no longer tell real from generated; plus the three-part objective (detect what the biophysical model lacks, agentically revise it, advise which large-scale experiments would best improve both), intentional undersampling as a diagnostic control, spacing measured both between motifs and relative to the TSS, the .pfmc2/.admc2 structural prior from TFin3D, the two-black-box variant, the end-to-end-generated feed to the constructor, and the naming.",
+   "evidence": [
+    {
+     "commit": "7fdb581b224987765bfa9db109ca3d4eada1715b",
+     "path": "adversarial_self_abstractor/PROMPTS.md",
+     "prompts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "links": [
+    {
+     "kind": "corroborates",
+     "to": "asa_request"
+    }
+   ],
+   "note": "Read independently in this session. Every mechanism named in the ASA README that is conceptual rather than implementational traces to one of these six user prompts. No agent in this session's reach can claim conceptual authorship of the ASA."
+  },
+  {
+   "id": "asa_loop_absent_from_claude_history",
+   "actor": "Claude",
+   "role": "testing",
+   "basis": "negative",
+   "claim": "The thread that produced the first ASA implementation was not found in this account's Claude conversation history.",
+   "evidence": [
+    {
+     "method": "conversation search",
+     "queries": [
+      "Adversarial Self-Abstractor ASA discriminator",
+      "improve genint approach motifscan preserve motif co-occurrence spacing orientation",
+      "adversarial-self-extractor two black boxes genint-syntax branch name",
+      "adversarial constructor end-to-end feed generative interpretable (restricted to the motifscan thread)"
+     ],
+     "result": "no thread containing any of the six PROMPTS.md prompts"
+    }
+   ],
+   "links": [
+    {
+     "kind": "responds",
+     "to": "asa_loop"
+    }
+   ],
+   "note": "Narrows but does not resolve asa_loop. Consistent with the existing note that the 01:03 commit points to an Antigravity working directory. The actor remains unknown."
+  },
+  {
+   "id": "claude_review_request_20261227",
+   "actor": "JT",
+   "role": "request",
+   "basis": "established",
+   "claim": "Ask for a critical review of SAN and the cited repositories against known prior work, the three biggest advances in order of importance, and whether combining approaches has potential; then challenge the review's branch coverage and require the flagship work to be read.",
+   "evidence": [
+    {
+     "branch": "prompts",
+     "path": "prompts/2026-12-27-claude-critical-review/prompts.json",
+     "prompts": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "claude_priorart_reachability",
+   "actor": "Claude",
+   "role": "criticism",
+   "basis": "established",
+   "claim": "Place the reachability trap inside a characterised prior-art regime: weighted low-rank objectives are known to acquire spurious local minima above a weight dynamic range of 3, and escaping local optima by splitting or sign-flipping units is published as S2D/S3D; function-preserving expansion is Net2Net and wake-sleep library learning is DreamCoder. Recommend the strand be presented as exposition, not as new mathematics.",
+   "evidence": [
+    {
+     "session": "2026-12-27 Claude critical review",
+     "turn": "reply to prompt 1"
+    }
+   ],
+   "links": [],
+   "note": "Criticism and literature placement only. No claim on the proofs themselves."
+  },
+  {
+   "id": "claude_priorart_sequence_models",
+   "actor": "Claude",
+   "role": "criticism",
+   "basis": "established",
+   "claim": "Place the sequence-model strands against prior art: 1D competitive occupancy and steric hindrance are long established (COMPETE, STAP, GEMSTAT); helical periodicity extracted from a CNN precedes the genint-PFMC2 result (BPNet soft syntax); allele-specific-binding benchmarking of sequence-to-affinity models precedes the ADASTRA work (PyProBound); and the mixed dinucleotide ASB result was already reported. Identify phase-resolved 3D steric compatibility as the part that is genuinely new.",
+   "evidence": [
+    {
+     "session": "2026-12-27 Claude critical review",
+     "turn": "reply to prompt 1"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "claude_statmech_verification",
+   "actor": "Claude",
+   "role": "testing",
+   "basis": "established",
+   "claim": "Independently verify the exact hard-core steric partition function and its analytic adjoint, by compiling the C kernel and comparing against brute-force enumeration written for this purpose.",
+   "evidence": [
+    {
+     "commit": "3a72d37e8120779db7e86d441fd42bd26aeda10d",
+     "path": "benchmarks/dream_prixfixe_biophys/statmech_dp_cpu.c",
+     "measurements": {
+      "instances": "6 random, L 12-20, w 3-6, float64",
+      "max_abs_logZ_minus_brute_force": 1.78e-15,
+      "max_abs_forward_minus_backward": 4.44e-16,
+      "adjoint_vs_central_differences_max_abs": 4.85e-10,
+      "occupancy_identity": "d logZ / d E_i equals the marginal site occupancies; their sum was 2.402247, the expected number of bound sites"
+     }
+    }
+   ],
+   "links": [],
+   "note": "Verification, not authorship. The recursion, the adjoints, the C implementation and the claim of exactness are the repository's."
+  },
+  {
+   "id": "claude_dream_metric_reproduction",
+   "actor": "Claude",
+   "role": "testing",
+   "basis": "established",
+   "claim": "Re-derive the official DREAM 2022 composite from the nine reported subsets using the published weights, confirming the metric is implemented correctly.",
+   "evidence": [
+    {
+     "commit": "3a72d37e8120779db7e86d441fd42bd26aeda10d",
+     "path": "benchmarks/dream_prixfixe_biophys/results/dream2022_6m_gpu_game.json",
+     "measurements": {
+      "weight_total": 4.65,
+      "pure_dir": [
+       0.74146,
+       0.80933
+      ],
+      "statmech_v2": [
+       0.74393,
+       0.80311
+      ],
+      "equal_ensemble": [
+       0.75001,
+       0.81205
+      ],
+      "agreement": "exact to five decimals against the reported values"
+     }
+    },
+    {
+     "note": "Checkpoint selection verified to be on validation MSE, with public-leaderboard indices excluded."
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "claude_ensemble_control_gap",
+   "actor": "Claude",
+   "role": "criticism",
+   "basis": "established",
+   "claim": "Identify a missing control: every lentiMPRA and fiber-seq champion is a validation-stacked ensemble of three different architectures compared against single models, and no same-architecture seed-ensemble baseline exists anywhere on the flagship branch, so the per-cell-line gains are unattributed. The attributable standalone comparison is +0.015 R2 on WTC11, -0.006 on HepG2 and +0.007 on K562.",
+   "evidence": [
+    {
+     "commit": "3a72d37e8120779db7e86d441fd42bd26aeda10d",
+     "path": "benchmarks/biophys_bolton/results/human_lentimpra_3cell_gpu_game.json"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "claude_vep_power_analysis",
+   "actor": "Claude",
+   "role": "mathematical formalisation",
+   "basis": "established",
+   "claim": "Show the zero-shot variant-effect claims are not supported by their sample sizes.",
+   "evidence": [
+    {
+     "commit": "3a72d37e8120779db7e86d441fd42bd26aeda10d",
+     "path": "benchmarks/biophys_bolton/results/fiberseq_gm12878_ddg_121tf_1kx5_gpu_game.json",
+     "measurements": {
+      "adastra_n": 241,
+      "adastra_ddg_r_ci_p": [
+       0.0822,
+       -0.045,
+       0.206,
+       0.2
+      ],
+      "adastra_pure_cnn_r_ci_p": [
+       0.0209,
+       -0.106,
+       0.147,
+       0.75
+      ],
+      "het_snp_n": 600,
+      "het_snp_ddg_r_ci": [
+       0.1472,
+       0.068,
+       0.225
+      ],
+      "het_snp_cnn_r_ci": [
+       0.1324,
+       0.053,
+       0.21
+      ],
+      "conclusion": "the fourfold ADASTRA advantage is between two correlations indistinguishable from zero; the 600-SNP difference has near-identical intervals"
+     }
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "claude_scaling_framing",
+   "actor": "Claude",
+   "role": "draft",
+   "basis": "unresolved",
+   "claim": "Propose that the headline result is the decay of the biophysical prior's advantage with training-set size, measured on a fixed architecture family: about +0.084 R2 at n=1634, +0.029 at n=4849, +0.015 at n=18499, -0.006 at n=49168, +0.007 at n=78744 and +0.0095 at n=6639258; and that the decisive next experiment is to scale lentiMPRA to the full measured set.",
+   "evidence": [
+    {
+     "session": "2026-12-27 Claude critical review",
+     "turn": "reply to prompt 3"
+    }
+   ],
+   "links": [],
+   "note": "Framing and tabulation of numbers the repository already held, not a new measurement. Whether this framing influenced later work is not established and should not be assumed; the underlying undersampling sweep was requested by the user in ASA prompt 3, which is independent of this session."
+  },
+  {
+   "id": "claude_combination_proposals",
+   "actor": "Claude",
+   "role": "draft",
+   "basis": "unresolved",
+   "claim": "Propose three combinations: initialise the 3D steric geometry from black-box attribution inversion rather than cold start; place the occupancy layer on a free-energy scale instead of a saturating sigmoid; and treat the azimuth as a periodic variable so the trap machinery applies to the four geometric scalars.",
+   "evidence": [
+    {
+     "session": "2026-12-27 Claude critical review",
+     "turns": [
+      "reply to prompt 1",
+      "reply to prompt 3"
+     ]
+    }
+   ],
+   "links": [],
+   "note": "No adoption found in any branch as of this date. Recorded as proposals only."
+  }
+ ],
+ "negative_findings": [
+  "No contribution by this session was found to H-ASA, urH-ASA, SemanticComposer, Layer Cake, recursive discovery, or the creativity and primitives work.",
+  "No evidence was found that contradicts any record of the audit this supplements.",
+  "No evidence was found that this session contributed to commit 7fdb581b224987765bfa9db109ca3d4eada1715b or to its conceptual predecessors.",
+  "The actor for asa_loop remains unknown."
+ ],
+ "unresolved": [
+  "Who implemented the first ASA loop. Not resolved here.",
+  "Whether the 27 December review influenced the 28 December 01:03 ASA commit. No textual overlap was found across a 14-hour interval; independence is presumed but cannot be excluded either way.",
+  "Per-turn reasoning effort for every record in this supplement.",
+  "Whether the scaling framing and the three combination proposals were adopted anywhere later."
+ ]
+}
