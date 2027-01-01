@@ -1,0 +1,8 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+nohup lean -j1 -DwarningAsError=true CompatibleViews.lean
+0dcada140c9087f218ff28fed05567468550c00e9ca2a0cf1b24b49580ec0205  CompatibleViews.lean
+'CompatibleViews.shared_iff' does not depend on any axioms
+'CompatibleViews.unrestricted' does not depend on any axioms
+'CompatibleViews.same_observable' depends on axioms: [propext]
+'CompatibleViews.overlap_matters' depends on axioms: [propext]
+Exit code 0
