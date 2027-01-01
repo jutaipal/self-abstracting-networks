@@ -127,13 +127,15 @@ can read the entire finite syntax tree of its input. It can use any internal
 representation, training, proof search, revision, etc. A signal means a
 certificate has been issued at this stage. No monotonicity is needed.
 
-The wrappers below are ordinary finite programs. `join` runs two probes on
+The wrappers below are ordinary finite programs. `only p` recognizes the
+finite code p by equality. `join` runs two probes on
 the same input, `pin` fixes the input, and `race a b` tests a on its input
 and b on b. We explicitly implement the wrappers to avoid assuming the
 existence of a compiler or a fixed point. A stage need not cost one CPU step.
 -/
 inductive Code where
   | native (id : Nat)
+  | only (p : Code)
   | join (a b : Code)
   | pin (a x : Code)
   | race (a b : Code)
@@ -145,6 +147,7 @@ variable (E : Engine)
 
 def run : Code → Code → Nat → Bool
   | .native i, x, t => E i x t
+  | .only p, x, _ => decide (x = p)
   | .join a b, x, t => run a x t || run b x t
   | .pin a y, _, t => run a y t
   | .race a b, x, t => run a x t || run b b t
@@ -211,6 +214,7 @@ theorem reduction_injective (s p q : Code) :
 /-- The residue contains distinct finite programs of arbitrarily high depth. -/
 def depth : Code → Nat
   | .native _ => 0
+  | .only p => depth p + 1
   | .join a b | .pin a b | .race a b => max (depth a) (depth b) + 1
 
 theorem unbounded_residue (s : Code) (hs : Sound E s) (n : Nat) :
@@ -220,6 +224,35 @@ theorem unbounded_residue (s : Code) (hs : Sound E s) (n : Nat) :
   | succ n ih =>
     obtain ⟨p, big, gap⟩ := ih
     exact ⟨.race s p, by simp only [depth]; omega, (safe_to_missed E s hs p).1 gap.1⟩
+
+/-- The quantifier order matters. Every fixed sound method has gaps, yet
+each individually justified truth can be included by a finite equality test.
+Constructing the test does not justify its answer. -/
+theorem no_absolute_gap (p : Code) (hp : Safe E p) :
+    ∃ s, Sound E s ∧ Signals E s p := by
+  refine ⟨.only p, ?_, ⟨0, by simp [run]⟩⟩
+  rintro q ⟨t, h⟩
+  simp [run] at h
+  rw [h]
+  exact hp
+
+/-- Given an external soundness justification for s, one can keep all its
+successes and add its diagonal case. The new solver still has its own gap. -/
+theorem strict_extension (s : Code) (hs : Sound E s) :
+    ∃ u, Sound E u ∧ (∀ p, Signals E s p → Signals E u p) ∧
+      Missed E s s ∧ Signals E u s ∧ Missed E u u := by
+  let u := Code.join s (.only s)
+  have gap := diagonal E s hs
+  have hu : Sound E u := by
+    rintro p ⟨t, hit⟩
+    simp [u, run] at hit
+    rcases hit with fired | eq
+    · exact hs p ⟨t, fired⟩
+    · rw [eq]
+      exact gap.1
+  refine ⟨u, hu, ?_, gap, ⟨0, by simp [u, run]⟩, diagonal E u hu⟩
+  rintro p ⟨t, hit⟩
+  exact ⟨t, by simp [u, run, hit]⟩
 
 /-- Even a second search need only cover the first one's gaps. Allow
 overlap. Their union still misses a common true statement. -/
