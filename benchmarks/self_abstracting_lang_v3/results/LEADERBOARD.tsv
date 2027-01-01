@@ -1,0 +1,5 @@
+exp	arm	F_setup	solve_rate	null_fd	mean_nrmse	mean_online_work
+Exp1_10Tasks_Solvable9	Flat_Level0_Greedy	-	0.1556	0.2	0.6885	19431.1
+Exp1_10Tasks_Solvable9	LangV2_Baseline	-	0.6	0.0	0.3625	22132.7
+Exp1_10Tasks_Solvable9	LangV3_Full	-	0.9333	0.0	0.093	21739.8
+Exp2_Lifelong_M1M8	Lifelong_Online_LangV3_Bandit	0.0	0.8333	0.1333	-	19425.3
