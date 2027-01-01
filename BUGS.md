@@ -134,3 +134,16 @@
 - **Location:** `san/session/engine.py` (`_screen_active_compositions` denominator eligibility & floor)
 - **Observed Symptom:** On `chess_a_krk_depth` seed `137`, `pair_prod_0_1` happened to stay positive on the training White-King files `a..d`, so `compose_ratio_pos(neg_part_prod_5_1, pair_prod_0_1)` passed train/val screening (`ID RMSE = 1.3832`) and then hit a pole (`OOD RMSE = 175.26`) when unseen OOD White-King files crossed `0`.
 - **Root Cause & Fix:** Added `_is_safe_pos_denom` restricting `ratio_pos`/`inv_pos`/`inv_sum_sq` denominators to structurally non-negative or positive continuous features strictly bounded away from zero (`min > 0.1 * std`), with a pole-safe `0.5 * min_train` floor.
+
+---
+
+## `BUG-FRAME-001` — An infeasible default defeated a feasible covering assignment
+
+- **Date and branch** — 2027-01-01, `hasa-axiom-induction-audit`, source `65ebd3ce548a2f71b6820e1cf6ae8c5597413342`.
+- **Severity and status** — High for finite-budget claims. Patched on this research branch only.
+- **Location** — `san/hasa/frame_consolidator.py`, original lines 308–358, in `SelfAbstractingFrameConsolidator.consolidate`.
+- **Minimal reproducer** — Fix A to `x=True` for 2 bits. B can use `x=False` for 1 bit or its declared default `x=True` for 7 bits. Set the total budget to 3.
+- **Symptom and impact** — The result used 9 bits and reported one frame. The affordable choice uses 3 bits and requires two. With a 2-bit cap there is no feasible assignment. A caller-supplied one-frame default could also bypass the secondary cost objective.
+- **Root cause** — The incumbent was populated with defaults before testing the total cost. A feasible two-frame alternative could never outrank the infeasible one-frame incumbent. The one-frame early exit ignored cheaper choices.
+- **Temporary workaround for older branches** — Check the sum of the per-mechanism minimum admissible costs, use cheapest defaults and independently verify the chosen total.
+- **Fix and regression coverage** — Seed the search with an affordable assignment. If the additive lower bound already exceeds the budget, return `infeasible_total_budget` with no routes. Check prices even for one-frame defaults. See [the regression suite](tests/test_frame_budget.py) with an independent small exhaustive oracle. The existing state cap and greedy coloring for non-bipartite graphs remain in effect.

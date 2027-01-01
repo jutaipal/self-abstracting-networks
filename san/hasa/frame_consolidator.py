@@ -67,7 +67,7 @@ class FrameConsolidationReport:
     """Result of Self-Abstracting Frame Conflict Consolidation."""
 
     n_frames_required: int
-    status: str  # "one_frame" | "two_frames_bipartite" | "two_frames_after_rewrite" | "three_plus_frames_odd_cycle" | "infeasible_empty_route"
+    status: str  # one_frame | two_frames_bipartite | two_frames_after_rewrite | three_plus_frames_odd_cycle | infeasible_empty_route | infeasible_total_budget
     chosen_routes: Dict[str, ProofRoute]
     rewritten_mechanisms: List[str]
     frames: List[Dict[str, bool]]
@@ -308,13 +308,28 @@ class SelfAbstractingFrameConsolidator:
         base_k, base_frames, base_assign, base_edges, base_cycle = analyze_fixed_routes(defaults)
         base_mdl = sum(r.mdl_bits for r in defaults.values())
 
-        best_k = base_k
-        best_mdl = base_mdl
-        best_chosen = dict(defaults)
-        best_frames = base_frames
-        best_assign = base_assign
-        best_edges = base_edges
-        best_cycle = base_cycle
+        # The total price is additive and every route combination can be colored.
+        # The independent minima thus certify feasibility, even with a DFS cap.
+        cheapest = {mid: routes[0] for mid, routes in admissible.items()}
+        min_mdl = sum(r.mdl_bits for r in cheapest.values())
+        if min_mdl > total_budget_bits + 1e-12:
+            return FrameConsolidationReport(
+                n_frames_required=0,
+                status="infeasible_total_budget",
+                chosen_routes={}, rewritten_mechanisms=[], frames=[],
+                frame_assignment={}, conflict_edges=[], odd_cycle_certificate=None,
+                total_mdl_bits=0.0, baseline_n_frames=base_k,
+            )
+
+        if base_mdl > total_budget_bits + 1e-12:
+            best_chosen = cheapest
+            best_mdl = min_mdl
+            best_k, best_frames, best_assign, best_edges, best_cycle = analyze_fixed_routes(cheapest)
+        else:
+            best_chosen = dict(defaults)
+            best_mdl = base_mdl
+            best_k, best_frames, best_assign = base_k, base_frames, base_assign
+            best_edges, best_cycle = base_edges, base_cycle
 
         # 3. Proof-rewriting search (`alternatives_iff`): try alternative checked routes
         #    to eliminate conflicts (`3+ → 2 → 1` frames) within `total_budget_bits`!
@@ -355,7 +370,8 @@ class SelfAbstractingFrameConsolidator:
                 _dfs(idx + 1, next_mdl)
             current.pop(m, None)
 
-        if base_k > 1 or base_mdl > total_budget_bits:
+        # A caller's one-frame default can still lose on the secondary objective.
+        if best_k > 1 or best_mdl > min_mdl + 1e-9:
             _dfs(0, 0.0)
 
         rewritten = sorted(
