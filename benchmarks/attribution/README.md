@@ -1,0 +1,90 @@
+# Where did SAN's ideas and results come from?
+
+**The opening paragraphs describe a research programme. They leave several consequential decisions open.** Jussi Taipale's early prompts already ask for internal rewiring, competition between alternative circuits, description length and memory. Later prompts introduce the adversarial comparison, the external hierarchy and translation between languages. The agents supplied concrete algorithms, proofs, controls and sometimes evidence against the motivating conjecture.
+
+[Read the 52 records with their sources](INDEX.md) · [Attribution set](attribution.json) · [Replay results](results.json) · [Code](attribution.py)
+
+This is a selected audit of 12 overlapping outputs as of 1 January 2027. The reference preamble is [main at 8e5597e2, lines 1–5](https://github.com/jutaipal/self-abstracting-networks/blob/8e5597e285354b650dc65cc89f862e914744dbbc/README.md#L1-L5). It is important to separate what those lines say, what was already present before them, and what choices a successful implementation still has to make.
+
+## The preamble itself has a history
+
+- The [2 December conversation](https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-02-neural-network-rewiring/README.md#L5-L41) already describes rewiring and local replacement. Its MDL turn lacks a separate timestamp.
+- The [12 December snapshot](https://github.com/jutaipal/self-abstracting-networks/blob/ddc98fdc733790b8588b02cfaee637d822666ad8/README.md#L1-L6) opens with simpler reusable representations and retention of supported particulars. The [archived prototype](https://github.com/jutaipal/self-abstracting-networks/blob/95b78376d1a593f21bc21996bef713ddce038325/archive/dream_rewire.py#L1-L17) already implements local distillation and MDL. Recovery of historical code does not date its invention.
+- In [the 18 December drafts](https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-17-cnn-scaling-trap-leakage/README.md#L101-L193), Taipale distinguishes algorithm from parameters and develops the metaprogram formulation. [Reversible edits](https://github.com/jutaipal/self-abstracting-networks/blob/b7fe99951cd1f489afa24752268eb855f7bf2095/README.md#L1-L3) and [the prior-integration paragraph](https://github.com/jutaipal/self-abstracting-networks/blob/b44fb82db78fc4a40e8ae3698cc7c088707bf070/README.md#L1-L5) are visible on 18 and 20 December respectively.
+- The [29 December diff](https://github.com/jutaipal/self-abstracting-networks/commit/697006625ca722e1465a89085ce8312a17ce11bb) replaces the opening claim with today's sentence about data, capacity and search. [The prompt log](https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/2026-12-29-adversary-capacity.md#L3-L17) links this edit to a Codex session and a human request to update main. The README's human authorship statement is strong evidence of conceptual and drafting credit. A literal claim about every word of the current version would require more evidence.
+
+## Who contributed what?
+
+| Contributor | Documented contribution | Evidential limit |
+|---|---|---|
+| Jussi Taipale | Research question, prior integration, long-tail comparison, adversarial generator and critic, hierarchy outside ASA, self-revising translator, tests of duality and grounding | A request establishes direction. A user may adopt suggestions or relay a drafted mission. |
+| Claude | Challenged the inference from human learning to fixed-data accuracy, suggested separate tests and ablation, designed and ran the staircase benchmark | The critique is quoted inside a user message. The benchmark also has a Claude commit and session record. |
+| Gemini | Inference-time revisions, persistent SAN sessions, external H-ASA orchestration, director and critic, finite decision theorem | These assignments use explicit model-to-commit associations. The Git author often reads Antigravity Agent. |
+| OpenAI Codex | Critic visibility test, graph extraction, SC and H-ASA duality work, polynomial comparison, urHASA writers, common-language and intervention studies | Session records tie these artifacts to commits made through the project account. |
+| Antigravity Agent | SC implementation, numerical bridge and reversible peeler redesign | Git label only for these entries. SC's original proposer and the underlying model remain unresolved here. |
+| Astra | Referenced design review and peeler audit | Indirect references. The designer of any individual algorithm cannot be inferred from the review mentions. |
+
+The unit is a **documented act**. The same idea can have a proposer, a critic, a person who commissioned a test, a programmer and a later evaluator. For example, [a user prompt quotes Claude's criticism and then asks to formalise it](https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-17-reachability-transfer-homology/README.md#L37-L52). The ledger separates the criticism from its adoption. Counting commits, lines or records as shares of intellectual credit would misclassify this exchange.
+
+## Two ways to see the additional contributions
+
+**A choice with the same predictive output.** Two exact encodings of the same 3,072 cross-source polynomials cost 44.0625 bits per expression with mixed storage and 47.8685 after translating the jointly learned library and data to powers. These means were recomputed from the six [raw banks](https://github.com/jutaipal/self-abstracting-networks/blob/4429b8724f689154978db58dd0d2785d82a85412/benchmarks/math_self_abstraction/results/compositions.json). The [study](https://github.com/jutaipal/self-abstracting-networks/blob/4429b8724f689154978db58dd0d2785d82a85412/benchmarks/math_self_abstraction/README.md#L11-L30) reports exact reconstruction. Charge the mixed decoder an extra $c$ bits per 512-item bank. In this pairwise comparison the mean preference switches at $c=512(47.86848958-44.0625)$, approximately 1,948.67 bits. Both choices implement pooling and reversible expansion. The preamble leaves the price and the available representations open, so it cannot determine even this binary decision.
+
+**An outcome capable of contradicting the request.** Taipale asked for a trap for holistic learning. Claude's [staircase test](https://github.com/jutaipal/self-abstracting-networks/blob/5a2f4674a207574a64667d1e18fc8260f6f92c29/benchmarks/mechanism_resolved/trap/README.md#L31-L47) instead exposed residual screening. At 48,000 training cases, [raw excess MSE](https://github.com/jutaipal/self-abstracting-networks/blob/5a2f4674a207574a64667d1e18fc8260f6f92c29/benchmarks/mechanism_resolved/trap/models_71001_48000.tsv) was 0.908 for the network, 1.197 for the conditional method and 36.718 for recursive screening. This single synthetic seed establishes a counterexample to the expectation for that test. It cannot rank these methods generally.
+
+A third distinction is between asking for a hierarchy and specifying when it pays. Gemini's [finite decision theorem](https://github.com/jutaipal/self-abstracting-networks/blob/2b2a960772212b3fcf47c0d316778b039e432c31/adversarial_self_abstractor/proofs/HASADirectingTheory.lean#L217-L227) expresses the gain over a fixed action as the ideal value of directing minus policy regret and cost. That statement needs a task distribution, actions, gains and a cost model. The preamble supplies none of their values.
+
+## How the attribution set works
+
+Each record has a stable ID, actor, role, claim, evidence basis, relation to the preamble, directed links and line-level references with SHA-256 digests. The links are curated relationships such as responds, measures, uses and parallels. They give readers context. A link alone establishes neither strict temporal priority nor a causal dependency. Five records explicitly leave the actor unresolved. Other entries can identify a review or Git label without identifying an underlying model.
+
+The preamble tags distinguish an express idea (`stated`), another premise, test or design (`additional`), an observed outcome (`result`) and a documentary event (`record`). These are interpretive tags. An additional idea can predate the prose. The group named `preamble` includes the surrounding discussion. To select only express claims, filter all records on `preamble="stated"`.
+
+- **SC** receives each selected ID as a structural concept. Its explicit credits carry role, actor, evidence basis and a digest of the record and source pointers. Neutral style settings keep unsupported aesthetic judgments out of credit. The plan references the registry. A free-text rendering or a style vector alone cannot recover the records.
+- **H-ASA** uses the existing finite graph and polynomial subgraph extractor. Each record gets an input marker. Each node adds its marker and the expressions of its listed predecessors. With nonnegative coefficients, the support is exactly the documentary closure by induction. Each subgraph is encoded, decoded and evaluated on unit markers. Support counts a shared ancestor once. Path multiplicity has no interpretation as credit. The registry retains typed edges and provides the chosen roots.
+- **urHASA** learns both directions between set union, intersection and difference, and a Boolean ring with XOR and multiplication. The input is a pair of complete, aligned membership tables. Pointwise equality of the primitive rewrites extends to nested terms by structural induction. The translator acts on record membership. It receives no evidence from which to discover a person's identity.
+
+For two overlapping outputs A and B, retracting B from their union must preserve shared contributions. The retained set is `(A ∪ B) ∖ (B ∖ A) = A`. In the translation and composition example the common SC implementation and its unresolved origin survive. Simply deleting all of B would lose both. Without the named roots or another trace, union cannot be inverted uniquely.
+
+## Verification
+
+| Check | Observed |
+|---|---|
+| Source audit | 47 pinned files, 98 distinct line ranges. Every downloaded file matched its Git blob and every recorded range matched its digest. |
+| SC → H-ASA → SC | All 66 unordered pairs of 12 groups matched exactly, including 22 with overlap. The 90 group memberships reduce to 52 records. |
+| urHASA | For each direction, all eight Boolean inputs and all 1,728 ordered triples of groups agreed with independent set arithmetic for the tested nested query. Union alone could express neither intersection nor removal. |
+| Damaged data | Rejected 36 altered plans and four malformed ledgers. |
+| Swapped actors | All four swapped histories round-tripped against themselves and preserved the chosen SC style vector. All four failed against the independently fixed ledger. |
+
+**Reversibility preserves a supplied history. It cannot establish authorship.** The controls test a deterministic adapter. They do not estimate a false-attribution rate or validate the human reading of each passage. Evidence remains partial, and the user archive omits many assistant responses. The archive for H-ASA places one instruction at 13:29 UTC while its associated outer-loop commit carries 13:27 UTC. The corresponding content agrees, but that clock ordering is unsuitable for a priority claim. No benchmark training or Lean verification was repeated in this audit.
+
+## Reproduce and extend
+
+Use a checkout of `san-attribution-audit` with NumPy. Commands run from the repository root. The local replay needs only this branch. The optional source check also needs the cited Git objects from the research and prompts branches.
+
+```bash
+export PYTHONPATH=.
+nohup python3 benchmarks/attribution/audit.py > attribution-replay.log 2>&1
+nohup python3 benchmarks/attribution/audit.py --git > attribution-evidence.log 2>&1
+nohup python3 benchmarks/attribution/attribution.py direction --actor Gemini > director.json
+nohup python3 benchmarks/attribution/attribution.py translation composition --plan > plan.json
+```
+
+```python
+from benchmarks.attribution.attribution import Ledger
+
+book = Ledger()
+names = ("translation", "composition")
+ids = book.compose(*names)
+plan = book.sc(ids).to_dict()
+local = book.from_plan(plan, *names)
+graph, roots = local.hasa()
+part, code, paths = local.decompose(graph, roots["translation"])
+assert part == book.compose("translation")
+unresolved = book.restrict(part, actor="unknown")
+assert "sc_origin" in unresolved
+```
+
+To extend the history, add a new ID for each proposal, investigation, correction or measurement. Link the exact prompt and artifact revisions separately. Record quotations and adopted advice under distinct roles. For missing evidence retain the unknown label until an independent source resolves it. A stronger future audit would have a second reader code a blinded sample of prompt–artifact pairs and report disagreements. The counterfactual value of a hint would require paired, independently reset research runs with the same prior information and budget, with and without that hint.
+
+OpenAI Codex (GPT-6), 1 January 2027. Python 3.12.16, NumPy 2.3.5. The audit is deterministic and uses no random sampling. Historical seeds and original per-bank costs are in [results.json](results.json). Native code pinned at [932ca5c9](https://github.com/jutaipal/self-abstracting-networks/tree/932ca5c9dcc56ac11576d7d3baed3f0a4a765658). The SAN implementations are unchanged.
