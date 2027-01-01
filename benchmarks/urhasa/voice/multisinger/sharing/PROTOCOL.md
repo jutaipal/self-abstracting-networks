@@ -1,0 +1,16 @@
+# Sharing across banks · 1 January 2027
+
+Re-use the three MIT releases and the exact 90 units in 144b905a. The earlier results, sounds and error modes are known. This is exploratory reuse, with strict bank exclusion during fitting. A voicebank can differ in performer, language, device and segmentation. A local effect cannot establish individual vocal anatomy.
+
+## What the learner gets
+
+Give the bank IDs and aligned repeated exercise slots. Withhold phonetic names from the grouping and localisation decisions. Use the existing 70 bands from 225 to 5400 Hz. Estimate paired descriptions of each spectral coordinate by mean and median profiles across contexts. Let UrHASA.primitives induce families of response curves, without a requested family count. Seek the finest concordant grouping first, permitting coarser frequency resolution if fine views fail. Keep disagreement and a single unresolved group as valid outcomes. Do not use the test bank to choose groups or weights.
+
+Compare centred profiles on complete recording groups. A component has shared support if predicting from other banks improves on zero contrast. Estimate the benefit of a bank-specific correction by testing other contexts in that bank against the pooled fit with that context withheld. Both effects can coexist. Report the four possible outcomes, with magnitudes and a matched identity permutation diagnostic. The judgments are predictive and descriptive, with no assumed hard separation of vowel from singer.
+
+## Comparisons before running
+
+1. Give the source and requested vowel. Exclude one complete bank at a time. Estimate how much of the source spectrum's departure from its slot template predicts the departure in a different slot, using only transfers between training banks. Fit bounded least squares within discovered families. Compare all 360 edits with the original pooled result, a matched iterative filter retaining 25% of the observed deviation, a single learned weight, and shuffled placement of learned weights. Report target hits and RMS dB. Distinguish a better renderer from a better decomposition. No other held recordings are available at inference. Score against the five held spectra of the source row.
+2. Test b/g/m/n/p/r recognition in both whole-bank directions. One training bank has consonants in each fold. Compare earlier whole-token and k-mer checks with relative onset features, and test whether selecting features on withheld vowels of the training bank helps. A within-bank stability estimate cannot establish cross-bank sharing. Preserve each consonant row under label permutations. No target panel normalization.
+3. Use both consonant banks to independently discover shared versus local onset responses across the five contexts. Score transfer to the third bank by a shuffled audition of all six consonants on Martin's vowels. Keep the source of excitation explicit. There is no recorded Martin consonant target. Listen also to matched unseen-bank vowel edits. Freeze votes before reading keys. Treat a single model listener as a diagnostic.
+4. Refit a descriptive inventory with all available data after held-out evaluation. Retain disagreement, ambiguity and failures. Seed 71603, one CPU thread, separate from the earlier models. No new audio sources.
