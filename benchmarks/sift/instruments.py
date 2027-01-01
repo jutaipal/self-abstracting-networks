@@ -138,8 +138,8 @@ def external_m4(root,pool,panels):
     from learn import series,predict
     dest=root/'instruments'
     path=dest/'m4.json'
-    if path.exists():
-        return load(path)
+    # STOP can seal a partial report. Rebuild from the current frozen panels
+    # at each close, reusing only the verified source tables in Pool.
     records=[]
     missing={}
     tables={}

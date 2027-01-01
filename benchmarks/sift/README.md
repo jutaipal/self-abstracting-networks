@@ -18,6 +18,8 @@ The hidden prompt accepts a locally created [OpenAI API key](https://platform.op
 
 `--gpu` explicitly requests paced CUDA sign-flip evaluation through PyTorch. The instrumental transforms and training use CPUs. If CUDA is missing, busy or fails during evaluation, the CPU handles sign flips and the log records the fallback. Check `evaluation_backends` in `progress.json` or `summary.json`. The optional adviser is billed separately and uses the shared rolling limit described below. The original packet is always `review.zip`. An attempted adviser stage can additionally produce `morning.zip`. Check `advice-status.json` and the two stage statuses before relying on it.
 
+**Restart validation (BUG-SIFT-20270101-03).** A stop can end benchmark scoring before the first eligible forecast. Earlier code reused that partial summary on restart. The scorer now checks the archives again and rebuilds the report from all completed panels at close. On the saved instrument pilot, stopping and resuming restored all 12 forecasts across H1 and W1 and reproduced the original M4 report byte for byte. The synthetic test also appends a new panel and rejects an altered ZIP.
+
 ## Four-hour cross-domain run
 
 For an existing `sift-science-loop` checkout, run the following on Linux. For a fresh checkout, see the setup below and replace its last command with this launcher.

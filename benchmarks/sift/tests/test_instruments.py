@@ -53,6 +53,40 @@ class InstrumentTests(unittest.TestCase):
         self.assertEqual(result['checks'],{})
         self.assertGreater(len(instruments.bundle(order(),result['stream_hashes'])),5000)
 
+    def test_m4_restart_scores_current_archives(self):
+        from inputs import dump,sha
+        from zipfile import ZipFile
+        pool=Pool(self.root,True,self.root/'STOP',time.time()+30)
+        def panel(number,sid):
+            series='m4_'+sid
+            full=dict(values=list(range(1,49)),missing=[],scale=1)
+            save(pool.cache/number/(series+'.full'),full)
+            path=self.root/'panels'/(number+'.zip')
+            path.parent.mkdir(exist_ok=True)
+            rows=[dict(id=series,arm=a,h=1,model={'lags':[]}) for a in ('off','on')]
+            with ZipFile(path,'w') as z:
+                z.writestr('scores.json',dump(dict(rows=rows)))
+            return dict(panel=number,status='complete',archive=sha(path.read_bytes()),
+                        sources={series:dict(series_sha256=sha(dump(full)))})
+        panels=[panel('00001','H1')]
+        def check():
+            return instruments.external_m4(self.root,pool,panels)
+        with patch.object(instruments,'read',return_value=b'id,V1\nH1,50\nH2,52\n'):
+            pool.stop.touch()
+            self.assertIn('cutoff',check()['summary']['errors'])
+            pool.stop.unlink()
+            self.assertEqual(check()['summary']['forecasts'],2)
+            panels.append(panel('00002','H2'))
+            both=check()
+            self.assertEqual(both['summary']['forecasts'],4)
+            self.assertEqual(both['summary']['series'],2)
+            self.assertEqual(both,check())
+            self.assertEqual(both,load(self.root/'instruments'/'m4.json'))
+            # A previous result must not bypass the input integrity checks.
+            (self.root/'panels'/'00001.zip').write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError,'panel changed'):
+                check()
+
     def test_gpu_failure_is_paired(self):
         def rows():
             return [dict(block_sums=[6,3,-2,1,4,0,1,-1],seed=4301)]

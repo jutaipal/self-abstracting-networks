@@ -205,3 +205,20 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Required regression test** Crossing the deadline should stop the group once, report time limit, retain checkpoints, leave the failure counter unchanged and never relaunch.
 
 **Resolution for BUG-SIFT-20270101-02, 2027-01-01.** Fixed after approval on `sift-science-loop`. The monitored worker is cleared immediately after a planned group stop. Deadline expiry returns the time-limit state immediately without consuming a failure slot. `benchmarks/sift/tests/test_deadline.py` crossed 14,400 simulated seconds, observed one launch and one stop, zero failures, a retained checkpoint and no relaunch. The six existing field tests passed.
+
+---
+
+## BUG-SIFT-20270101-03 — Stopped surveys could retain a stale external benchmark
+
+- **Date** 2027-01-01
+- **Branch / base commit** `sift-science-loop`, `f242c6ba6e6ea45d0c52bc8b110d7aa904552e03`
+- **Severity** P1, incomplete benchmark coverage after resumption
+- **Status** Reproduced using two synthetic M4 series and no external traffic.
+- **Location** `benchmarks/sift/instruments.py:141–142,151–153,201–202` and `benchmarks/sift/survey.py:344–348` at the base commit.
+- **Minimal reproducer** Stop before external M4 scoring with one complete panel, remove STOP and score the same panel again. Append a second complete M4 panel and repeat.
+- **Observed symptom and impact** The first resumed panel yielded zero forecasts where two were expected. The cached report could also omit later panels or bypass archive verification. The paired fitted models remain intact.
+- **Root cause** Closing the survey on STOP still writes a summary with a cutoff. The next call treated any existing summary as final for the entire run.
+- **Temporary workaround** After the supervisor releases its lock, preserve the old `instruments/m4.json` outside the active report and allow the scorer to regenerate it.
+- **Required regression test** Score a stopped run, resume, extend the set of completed panels and repeat. Check both arms, identical repeat output and rejection of a changed archive.
+
+**Resolution for BUG-SIFT-20270101-03, 2027-01-01.** Approved fix on `sift-science-loop`. Rebuild the derived score report at every survey close from the current verified panel archives. The offline regression test recovered 2 then 4 forecasts and rejected a replaced archive. On the archived instrument pilot, closing with STOP produced 0 forecasts and resuming produced 12, byte-identical to the uninterrupted M4 file (SHA-256 `a1038a70fe5625cb95629408c48ad1accc891922353e024dca6ecd20843c0e5e`). Both arms scored 3.784027982062317% mean sMAPE on these two series.
