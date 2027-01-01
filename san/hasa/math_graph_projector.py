@@ -276,6 +276,9 @@ class FiniteMathGraph:
             elif nd.op == "step":
                 # Context-gate Heaviside primitive (`1` for `x >= 0`, `0` for `x < 0` — e.g. open chromatin gate)
                 vals[nd.node_id] = np.where(vals[nd.inputs[0]] >= 0.0, 1.0, 0.0)
+            elif nd.op == "log1p_abs":
+                # Singularity-free thermodynamic/octave log primitive: `log(1 + |x|)` (finite everywhere on R!)
+                vals[nd.node_id] = np.log1p(np.abs(vals[nd.inputs[0]]))
             else:
                 raise ValueError(f"Unknown GraphOpNode op: {nd.op!r}")
         return vals[self.root_id]
@@ -346,6 +349,8 @@ class FiniteMathGraph:
                 exprs[nd.node_id] = f"sgn({exprs[nd.inputs[0]]})"
             elif nd.op == "step":
                 exprs[nd.node_id] = f"I({exprs[nd.inputs[0]]}>=0)"
+            elif nd.op == "log1p_abs":
+                exprs[nd.node_id] = f"log(1+|{exprs[nd.inputs[0]]}|)"
         base_expr = exprs.get(self.root_id, "0")
         if self.kind == "crystal_plus_smooth_residual" and self.smooth_residual_leaf is not None:
             r2h = self.smooth_residual_leaf.holdout_resid_r2
@@ -493,6 +498,7 @@ class UniversalMathGraphProjector:
                 basis.append((f"x{i}^2", xi * xi, ("square", i)))
                 basis.append((f"sin(x{i})", np.sin(xi), ("sin", i)))
                 basis.append((f"cos(x{i})", np.cos(xi), ("cos", i)))
+                basis.append((f"log(1+|x{i}|)", np.log1p(np.abs(xi)), ("log1p_abs", i)))
                 for B in self.clamp_grid:
                     basis.append((f"clamp(x{i},{B:g})", np.clip(xi, -B, B), ("clamp", i, B)))
 
@@ -573,7 +579,7 @@ class UniversalMathGraphProjector:
             else:
                 if kind == "var":
                     base_id = _get_var(spec[1])
-                elif kind in ("abs", "square", "sin", "cos"):
+                elif kind in ("abs", "square", "sin", "cos", "log1p_abs"):
                     base_id = _add_node(kind, inputs=(_get_var(spec[1]),))
                 elif kind == "clamp":
                     base_id = _add_node("clamp", inputs=(_get_var(spec[1]),), param=spec[2])
@@ -619,7 +625,7 @@ class UniversalMathGraphProjector:
                         op_k = ast_node[0]
                         if op_k == "var":
                             return _get_var(int(ast_node[1]))
-                        if op_k in ("abs", "square", "sin", "cos"):
+                        if op_k in ("abs", "square", "sin", "cos", "log1p_abs"):
                             return _add_node(op_k, inputs=(_compile_ast(ast_node[1]),))
                         if op_k == "mm_sat":
                             return _add_node("mm_sat", inputs=(_compile_ast(ast_node[1]),), param=float(ast_node[2]))
@@ -1262,8 +1268,9 @@ class UniversalMathGraphProjector:
                     (("sin", ast_c), np.sin(val_c)),
                     (("cos", ast_c), np.cos(val_c)),
                     (("mm_sat", ast_c, 1.0), val_c / (1.0 + np.abs(val_c))),
+                    (("log1p_abs", ast_c), np.log1p(np.abs(val_c))),
                 ]
-                if op_c not in ("abs", "square"):
+                if op_c not in ("abs", "square", "log1p_abs"):
                     unary_specs.append((("abs", ast_c), np.abs(val_c)))
                 for u_ast, u_val in unary_specs:
                     it = _try_register(u_ast, depth, u_val)

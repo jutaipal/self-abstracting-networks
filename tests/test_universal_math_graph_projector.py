@@ -372,3 +372,32 @@ def test_layer1_bounded_iterative_deepening_hill_n2_sin_product_sleep_and_noise(
     y_noise = rng.normal(0.0, 1.0, size=(160,))
     e_noise = proj.fit_empirical(X_tr, y_noise)
     assert e_noise.selected_tier == "L4_tier4_noise_rejected"
+
+
+def test_singularity_free_log1p_abs_primitive_flat_and_composed_ids():
+    """Tests singularity-free `log(1 + |x|)` primitive (`log1p_abs`):
+      1. Flat L1 thermodynamic/octave law: `-2 * log(1 + |x0|) + 0.5 * x1`,
+      2. Composed depth-2 Lorentzian / Student-t energy law via IDS: `3 * log(1 + x0^2)`,
+      3. Zero NaN/Inf at `x = 0` and exact `10x` far-OOD extrapolation!"""
+    rng = np.random.default_rng(2038)
+    X_tr = rng.uniform(-2.0, 2.0, size=(120, 3))
+    X_tr[0] = 0.0  # Explicitly include exact zero to verify zero log(0) singularity!
+    X_ood = rng.uniform(8.0, 20.0, size=(32, 3))
+    proj = UniversalMathGraphProjector(max_terms=5)
+
+    # 1. Flat L1_unary log law
+    f_log = lambda Z: -2.0 * np.log1p(np.abs(Z[:, 0])) + 0.5 * Z[:, 1]
+    r_l1 = proj.project_math_to_graph(f_log, X_tr, er_schedule=(0.30, 1e-4))
+    assert r_l1.graph.stage_tier == "L1_unary"
+    assert r_l1.hop1_max_err <= 1e-4
+    assert r_l1.hop2_idempotent_err <= 1e-9
+    assert "log(1+|x0|)" in r_l1.math_expression
+    assert float(np.max(np.abs(r_l1.math_fn(X_ood) - f_log(X_ood)))) <= 1e-4
+
+    # 2. Composed depth-2 Lorentzian / Student-t log-energy via IDS: `3 * log(1 + x0^2)`
+    f_lor = lambda Z: 3.0 * np.log1p(Z[:, 0] ** 2)
+    r_lor = proj.project_math_to_graph(f_lor, X_tr, er_schedule=(0.30, 1e-3))
+    assert r_lor.graph.stage_tier == "L1d_iterative_deepening"
+    assert r_lor.hop1_max_err <= 1e-3
+    assert "log(1+|(x0)^2|)" in r_lor.math_expression
+    assert float(np.max(np.abs(r_lor.math_fn(X_ood) - f_lor(X_ood)))) <= 1e-3
