@@ -330,6 +330,93 @@ theorem invariant_veto_gate_widens_safe_corridor
     exact Nat.not_lt_of_ge h_acc h_lt
 
 -- ============================================================================
+-- THEOREM 6: TYPED VS. BLIND DEAD WEIGHT & THE TRI-AXIOM GOLDEN BARGAIN THEOREM
+-- ============================================================================
+
+/-- Blind dead-weight tax `Δ_dead` added indiscriminately to the Math baseline
+    (giving EVERY candidate residual — genuine OR spurious — a `Δ_dead`-bit
+    discount): accepts `(ΔL, ΔR)` iff `w_num * (ΔL - Δ_dead) ≤ w_den * ΔR`. -/
+def blindDeadWeightAccepts (w_num w_den Δ_dead ΔL ΔR : Nat) : Prop :=
+  w_num * (ΔL - Δ_dead) ≤ w_den * ΔR
+
+/-- **Theorem 6a (Blind Dead-Weight Overfitting Trap):**
+    If you add untyped dead weight `Δ_dead` to the Math baseline that is large
+    enough to zero out a cheap spurious noise feature (`L_noise ≤ Δ_dead`),
+    then blind dead weight AUTOMATICALLY accepts the spurious noise feature for
+    EVERY positive weight `(w_num, w_den)` — even when `ΔR_noise = 0`! -/
+theorem blind_dead_weight_opens_overfit_trap
+    (w_num w_den Δ_dead L_noise ΔR_noise : Nat)
+    (h_drown : L_noise ≤ Δ_dead) :
+    blindDeadWeightAccepts w_num w_den Δ_dead L_noise ΔR_noise := by
+  unfold blindDeadWeightAccepts
+  have h_zero : L_noise - Δ_dead = 0 := Nat.sub_eq_zero_of_le h_drown
+  rw [h_zero, Nat.mul_zero]
+  exact Nat.zero_le _
+
+/-- Typed prior-amortized dead-weight rule: ONLY candidates drawn from the
+    shared amortized neural manifold (`isSharedPrior = true`) receive the
+    prior-amortization credit `Δ_prior`; per-instance ad-hoc features
+    (`isSharedPrior = false`) pay full Kraft bit cost `ΔL`. -/
+def typedDeadWeightAccepts (w_num w_den Δ_prior : Nat) (isSharedPrior : Bool) (ΔL ΔR : Nat) : Prop :=
+  if isSharedPrior then
+    w_num * (ΔL - Δ_prior) ≤ w_den * ΔR
+  else
+    w_num * ΔL ≤ w_den * ΔR
+
+/-- **Theorem 6b (Typed Dead-Weight Balance Is Simultaneously Safe):**
+    When a shared neural prior costs `L_neural_unamort` bits unamortized and
+    typed amortization credits `Δ_prior` bits (leaving conditional per-instance
+    cost `L_cond = L_neural_unamort - Δ_prior > 0`), then whenever
+    `ΔR_noise * L_cond < ΔR_bio * L_noise`, there constructively exists a
+    balance weight `(w_num, w_den)` under `typedDeadWeightAccepts` that
+    simultaneously accepts the neural biological residual AND rejects the
+    spurious noise feature (immune to the blind dead-weight trap!). -/
+theorem typed_dead_weight_is_simultaneously_safe
+    (L_neural_unamort Δ_prior ΔR_bio L_noise ΔR_noise : Nat)
+    (h_cond_pos : 0 < L_neural_unamort - Δ_prior)
+    (h_sep : ΔR_noise * (L_neural_unamort - Δ_prior) < ΔR_bio * L_noise) :
+    ∃ (w_num w_den : Nat),
+      0 < w_den ∧
+      typedDeadWeightAccepts w_num w_den Δ_prior true L_neural_unamort ΔR_bio ∧
+      ¬ typedDeadWeightAccepts w_num w_den Δ_prior false L_noise ΔR_noise := by
+  let L_cond := L_neural_unamort - Δ_prior
+  refine ⟨ΔR_bio, L_cond, h_cond_pos, ?_, ?_⟩
+  · simp only [typedDeadWeightAccepts, ↓reduceIte]
+    exact Nat.le_of_eq (Nat.mul_comm ΔR_bio L_cond)
+  · simp only [typedDeadWeightAccepts, Bool.false_eq_true, ↓reduceIte]
+    intro h_acc
+    rw [Nat.mul_comm L_cond ΔR_noise] at h_acc
+    exact Nat.not_lt_of_ge h_acc h_sep
+
+/-- **Theorem 6c ("The Golden Bargain" — Tri-Axiom MDL Dominance Theorem):**
+    Consider a real-world system (e.g., sung music, protein physics) governed by
+    three complementary axiom families on a common bit scale:
+      1. Symbolic Math `A_M` (global equations/melody): bit cost `L_M`, gain `G_M`
+      2. Discrete Graph / Wolfram Rewriting `A_W` (shared DAG motifs/grammar): bit cost `L_W`, gain `G_W`
+      3. Amortized Neural Residual `A_N` (continuous biological manifold): amortized cost `L_N`, gain `G_N`
+    If each family strictly pays for its own typed description length
+    (`L_M < G_M`, `L_W < G_W`, `L_N < G_N`) on its native orthogonal subspace
+    (`G_M + G_W + G_N ≤ R_total`), then the **Tri-Axiom Golden Bargain**
+    (`A_M ⊕ A_W ⊕ A_N`) achieves STRICTLY LOWER total MDL than EVERY 1-axiom
+    AND EVERY 2-axiom subset! -/
+theorem the_golden_bargain_tri_axiom_dominance
+    (R_total L_M G_M L_W G_W L_N G_N : Nat)
+    (h_budget : G_M + G_W + G_N ≤ R_total)
+    (h_M : L_M < G_M)
+    (h_W : L_W < G_W)
+    (h_N : L_N < G_N) :
+    let mdl_tri := (L_M + L_W + L_N) + (R_total - (G_M + G_W + G_N))
+    let mdl_MW  := (L_M + L_W)       + (R_total - (G_M + G_W))
+    let mdl_MN  := (L_M + L_N)       + (R_total - (G_M + G_N))
+    let mdl_WN  := (L_W + L_N)       + (R_total - (G_W + G_N))
+    let mdl_M   := L_M               + (R_total - G_M)
+    let mdl_W   := L_W               + (R_total - G_W)
+    let mdl_N   := L_N               + (R_total - G_N)
+    mdl_tri < mdl_MW ∧ mdl_tri < mdl_MN ∧ mdl_tri < mdl_WN ∧
+    mdl_tri < mdl_M  ∧ mdl_tri < mdl_W  ∧ mdl_tri < mdl_N := by
+  omega
+
+-- ============================================================================
 -- CONSTRUCTIVE AXIOM AUDIT (confirming ZERO sorry, ZERO Classical.choice)
 -- ============================================================================
 #print axioms symbolic_mdl_overabstracts_biological_residual
@@ -338,5 +425,8 @@ theorem invariant_veto_gate_widens_safe_corridor
 #print axioms single_axiom_safe_corridor_empty
 #print axioms neural_residual_amortization_reopens_safe_corridor
 #print axioms invariant_veto_gate_widens_safe_corridor
+#print axioms blind_dead_weight_opens_overfit_trap
+#print axioms typed_dead_weight_is_simultaneously_safe
+#print axioms the_golden_bargain_tri_axiom_dominance
 
 end TwoAxiomMDLFragilityTheory
