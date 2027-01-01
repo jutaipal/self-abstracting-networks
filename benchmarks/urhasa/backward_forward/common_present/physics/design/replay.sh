@@ -24,6 +24,7 @@ for pass in 1 2; do
     python reveal.py ../data data "$work/out"
     python propose.py "$work/blind" "$work/out"
     python historical.py ../data "$work/out"
+    python stress.py "$work/out"
     python certificate.py "$work/out" > "$work/Panel.lean"
     diff -u Panel.lean "$work/Panel.lean"
     diff -rq out "$work/out"
