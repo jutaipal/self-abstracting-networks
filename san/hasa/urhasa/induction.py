@@ -48,11 +48,12 @@ class Rewrite:
 
 
 @lru_cache(maxsize=512)
-def rewrites(pairs,max_states=3):
+def rewrites(pairs,max_states=3,probe=False):
     """Exhaust all complete synchronous transducers through the first viable size.
 
     Read a glyph, emit a glyph, and emit an arbitrary suffix at the end.
     Only retain machines for which every cell and final string is observed.
+    Probe mode permits one unobserved cell for selecting the next experiment.
     State numbers are canonical in order of first visit. Orientation is latent.
     """
     alphabet = sorted({t for x,y in pairs for t in x+y})
@@ -85,6 +86,10 @@ def rewrites(pairs,max_states=3):
                 else:
                     if len(steps)==len(cells) and len(end)==n:
                         found.append(Rewrite(rev,steps,end))
+                    elif probe and len(end)==n and len(steps)==len(cells)-1:
+                        gap, = set(cells)-set(steps)
+                        for c in alphabet:
+                            found.append(Rewrite(rev,{**steps,gap:(trans[gap],c)},end))
         if found:
             return tuple(found)
     return ()
@@ -338,3 +343,33 @@ def induce(pairs):
         return model,'ok'
     except (Unsupported,Inconsistent) as exc:
         return None,str(exc)
+
+
+def suggest(pairs,limit=16):
+    """Minimax within a finite family of repeated-token queries for each unresolved chart."""
+    roles,cells = rectangle(sorted(pairs))
+    proposals = []
+    for q,d in cells.items():
+        if len(q)!=1 or len({len(y) for y in d.values()})==1:
+            continue
+        for t in sorted({u for x in d for u in x}):
+            f = functional((v,d[x+(t,)]) for x,v in d.items() if x+(t,) in d)
+            table = tuple(sorted(f.items()))
+            if rewrites(table):
+                continue
+            machines = rewrites(table,probe=True)
+            if not machines:
+                continue
+            predictions = [d[()]]*len(machines)
+            catalog = []
+            for n in range(1,limit+1):
+                predictions = [m(s) for m,s in zip(machines,predictions)]
+                if (t,)*n not in d:
+                    groups = sorted([predictions.count(v) for v in set(predictions)],reverse=True)
+                    catalog.append((groups[0],n,groups))
+            if catalog:
+                worst,n,groups = min(catalog)
+                if worst<len(machines):
+                    proposals.append(dict(query=q,token=t,n=n,candidates=len(machines),
+                                          worst=worst,partitions=catalog))
+    return proposals

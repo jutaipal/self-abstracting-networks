@@ -119,3 +119,14 @@ def audit(seed,radix):
         assert all(all(u.isdisjoint(v) for u,v in zip(sets,t)) for t in used)
         used.append(sets)
     return {p:list(map(len,t)) for p,t in zip(('train','valid',*PANELS),used)}
+
+
+def answer_extra(seed,r,words):
+    tok,digits,labels,backward = code(seed,r)
+    rows = []
+    for w in sorted(set(words)):
+        for q in SEEN:
+            x = tuple(tok[t] for t in q)+w
+            y = target(q,w.count(tok['X']),w.count(tok['Y']),digits,labels,backward)
+            rows.append((x,y))
+    return rows
