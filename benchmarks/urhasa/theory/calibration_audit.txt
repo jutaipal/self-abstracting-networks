@@ -1,0 +1,20 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Uncertain passed
+NoisePlan passed
+Calibration passed
+RepeatChoice passed
+'UrHASA.Uncertain.Calibration.sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.Calibration.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.Calibration.modal_agreement' depends on axioms: [propext]
+'UrHASA.Uncertain.Calibration.below_mono' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.Calibration.rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.Calibration.miss_implies_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.Calibration.rank_count' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.Calibration.prefix_survives' depends on axioms: [propext, Quot.sound]
+'UrHASA.Uncertain.Choice.best_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UrHASA.Uncertain.Choice.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 10 public results
+4be05bd394c1ecd993e594b0d34cf02e678a343a47a295a4633245392d350dd1  Uncertain.lean
+cdfc6c4b89f46c9c7e0e13f5c2350e390ac9cefb86bd12bc0083e19c8e81eb16  NoisePlan.lean
+b4a95144c2a5c2181e032f17df641df4651c169f15a6e7e4868e86b483cbb934  Calibration.lean
+9c7da39741df187d0ac6c059b4101c3bfa5bff41e2feb89364983c91404ff64c  RepeatChoice.lean
