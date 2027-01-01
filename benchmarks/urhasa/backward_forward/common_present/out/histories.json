@@ -473,6 +473,59 @@
     ],
     "shared": 9
   },
+  "second_detector": {
+    "both": {
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "shared": [
+        9
+      ],
+      "size": 1920
+    },
+    "both_count_shifted": {
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "shared": [
+        8
+      ],
+      "size": 1920
+    },
+    "both_graph": {
+      "positions": [
+        1,
+        3
+      ],
+      "shared": [
+        9
+      ],
+      "size": 8
+    },
+    "count_only": {
+      "positions": [],
+      "shared": [],
+      "size": 12000
+    },
+    "sensor_graph": {
+      "positions": [],
+      "shared": [],
+      "size": 10
+    },
+    "sensor_only": {
+      "positions": [],
+      "shared": [],
+      "size": 3840
+    }
+  },
   "undirected": {
     "counts": {
       "always_middle": 0,

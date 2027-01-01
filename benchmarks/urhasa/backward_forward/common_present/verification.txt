@@ -29,6 +29,12 @@
 'Example.reversed' depends on axioms: [propext, Quot.sound]
 'Example.no_preferred_side' depends on axioms: [propext, Quot.sound]
 'Example.lost' depends on axioms: [propext, Quot.sound]
+'Composition.preserves_reversal' depends on axioms: [propext]
+'Composition.redundant' depends on axioms: [propext]
+'Composition.unsigned' depends on axioms: [propext]
+'Composition.count_alone' depends on axioms: [propext, Quot.sound]
+'Composition.recover' does not depend on any axioms
+'Composition.anchor_without_arrow' depends on axioms: [propext, Quot.sound]
 'Scales.required' does not depend on any axioms
 'Scales.exact_iff' does not depend on any axioms
 'Scales.unique_rule' does not depend on any axioms

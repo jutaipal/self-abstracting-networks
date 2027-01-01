@@ -322,6 +322,69 @@ theorem lost : ¬∃ x, Shared.Common (routes ++ extra) x := by
 #eval Shared.candidates (routes ++ extra)
 end Example
 
+namespace Composition
+variable {S Y : Type}
+
+-- A second measurement filters histories. The same measurement convention
+-- is used for both orientations.
+def restrictBy (H : List (List S)) (readout : List S → Bool) :=
+  H.filter readout
+
+theorem preserves_reversal (H : List (List S)) (readout : List S → Bool)
+    (closed : Arrow.Closed H) (even : ∀ h, readout h.reverse = readout h) :
+    Arrow.Closed (restrictBy H readout) := by
+  intro h hit
+  obtain ⟨mem,ok⟩ := List.mem_filter.mp hit
+  exact List.mem_filter.mpr ⟨closed h mem, by rw [even]; exact ok⟩
+
+-- If all measurement inputs look the same up to permutation, an unordered
+-- test of those inputs can only keep everything or reject everything.
+theorem redundant (H : List (List S)) (p : S → Y) (bag : List Y)
+    (same : ∀ h ∈ H, (h.map p).Perm bag)
+    (test : List Y → Bool) (blind : ∀ a b, a.Perm b → test a = test b) :
+    restrictBy H (fun h => test (h.map p)) = if test bag then H else [] := by
+  unfold restrictBy
+  induction H with
+  | nil => simp
+  | cons h hs ih =>
+    have e := blind _ _ (same h (List.mem_cons_self ..))
+    have tail := ih (fun g m => same g (List.mem_cons_of_mem _ m))
+    cases z : test bag <;> simp [List.filter_cons,e,tail,z]
+
+def oddCount (h : List Nat) := (h.filter (fun x => x % 2 == 1)).length
+def three (h : List Nat) := oddCount h == 3
+
+theorem unsigned (h : List Nat) : three h.reverse = three h := by
+  simp [three,oddCount,List.filter_reverse]
+
+-- The count alone cannot identify a state. These three possible histories
+-- suffice to defeat every candidate, even if more are added.
+def witnesses : List (List Nat) :=
+  [[0,1,2,3,5],[4,5,6,7,9],[0,1,2,7,9]]
+
+theorem count_alone (H : List (List Nat)) (incl : ∀ h ∈ witnesses, h ∈ H) :
+    ¬ ∃ x, Shared.Common (restrictBy H three) x := by
+  rintro ⟨x,hx⟩
+  have pass : ∀ h ∈ witnesses, three h = true := by simp [witnesses]; decide
+  have mem : ∀ h ∈ witnesses, h ∈ restrictBy H three :=
+    fun h m => List.mem_filter.mpr ⟨incl h m,pass h m⟩
+  have w := Shared.more_histories witnesses _ (by decide) mem x hx
+  have none : Shared.candidates witnesses = [] := by decide
+  rw [← Shared.candidates_iff,none] at w
+  cases w
+
+theorem recover :
+    restrictBy (Example.routes ++ Example.extra) three = Example.routes := by decide
+
+theorem anchor_without_arrow (score : List Nat → Nat) :
+    let H := restrictBy (Example.routes ++ Example.extra) three
+    Shared.Unique H 9 ∧ ¬ Arrow.oriented H 9 score := by
+  dsimp only
+  rw [recover]
+  exact ⟨Example.singleton,Example.no_preferred_side score⟩
+
+end Composition
+
 #print axioms Shared.candidates_iff
 #print axioms Shared.permutations_share_everything
 #print axioms Shared.bypass_iff
@@ -347,3 +410,9 @@ end Example
 #print axioms Example.reversed
 #print axioms Example.no_preferred_side
 #print axioms Example.lost
+#print axioms Composition.preserves_reversal
+#print axioms Composition.redundant
+#print axioms Composition.unsigned
+#print axioms Composition.count_alone
+#print axioms Composition.recover
+#print axioms Composition.anchor_without_arrow

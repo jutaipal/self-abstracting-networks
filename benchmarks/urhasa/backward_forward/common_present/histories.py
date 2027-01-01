@@ -140,6 +140,29 @@ def main(out):
                      full_to_observed=list(map(sensor,range(10))),
                      shared_after_extra=sorted(compulsory(all_routes)))
     report['unordered']=main_case
+    # Joint sensing. The second detector counts states in a fixed class
+    # {1,3,5,7,9}. The class travels with the labels under a relabelling.
+    universe=list(permutations(range(10),5))
+    def count(h):
+        return sum(x%2 for x in h)
+    def panel(H):
+        shared=compulsory(H)
+        lookup=set(H)
+        assert all(h[::-1] in lookup for h in H)
+        return dict(size=len(H),shared=sorted(shared),
+                    positions=sorted({h.index(x) for h in H for x in shared}))
+    first=[h for h in universe if sorted(map(sensor,h))==readings]
+    second=[h for h in universe if count(h)==3]
+    joint=[h for h in first if count(h)==3]
+    wrong=[h for h in first if count(h)==2]
+    combined=[h for h in all_routes if count(h)==3]
+    assert not compulsory(first) and not compulsory(second)
+    assert compulsory(joint)=={9} and compulsory(wrong)=={8}
+    assert combined==core_routes
+    report['second_detector']={k:panel(hs) for k,hs in (
+        ('sensor_only',first),('count_only',second),('both',joint),
+        ('both_count_shifted',wrong),('sensor_graph',all_routes),('both_graph',combined))}
+    print('second detector', report['second_detector'])
     # Explicit conditional prefix code. This is a cost sensitivity experiment.
     # All paths within the base graph cost four. Paths requiring an added
     # edge cost five. We also check a code without the surcharge.
