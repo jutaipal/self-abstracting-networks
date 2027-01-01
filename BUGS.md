@@ -350,3 +350,17 @@
     - `phys_b_gravity` OOD: `+0.975` $\to$ **`+0.987`**; `climate_noaa_keeling_co2` OOD: `+0.971` $\to$ **`+0.978`**; `traffic_uci_bike_hourly` OOD: `+0.625` $\to$ **`+0.632`**.
   - **Regression Test:** `tests/test_paired_neural_residue_gpu_ladder.py::test_bug020_calibrated_fluid_saturates_extreme_ood_x_spikes`.
 - **Location:** `san/hasa/bidirectional_residual.py` (`_build_fluid_mlp`)
+
+---
+
+## `BUG-021` — `HASAOrchestrator` default `neural_residue_mode="auto"` silently launches Crystal+Fluid on `asa_worker=None` no-ASA ablation arms whenever GPU is idle
+
+- **Date:** 2027-01-01
+- **Branch / Base Commit:** `fix/hasa-desktop-security-packaging` (`50206ee4`)
+- **Severity:** `P1-NonDeterministic-Ablation-Contamination`
+- **Status:** `FIXED` (verified `181/181` pytest green on idle RTX 3060 GPU!)
+- **Symptom & Root Cause:** When the local RTX 3060 GPU was busy (`>85%` util), `assess_gpu_headroom()` disabled `neural_residue_mode="auto"` and masked the defect; as soon as the GPU became idle, `tests/test_hasa_v040_abstraction_fixes.py::test_hasa_warm_crystal_beats_parallel_eki_only_no_asa` failed (`MAE 0.2000` vs `0.2222 - 0.05`) because `HASAOrchestrator._run_paired_neural_residue()` (`san/hasa/orchestrator.py:1471`) omitted `self.asa_worker is None` from its `eff_mode == "auto"` skip guard, causing the explicit `ParallelEKI_Only_NoASA` control arm (`asa_worker=None`) to run `BidirectionalResidualAbstractor` (Crystal + GPU Fluid MLP) anyway.
+- **Fix Summary & Post-Fix Impact:** Added `self.asa_worker is None` to the `eff_mode == "auto"` skip guard in `HASAOrchestrator._run_paired_neural_residue()` (while leaving explicit `neural_residue_mode="always"` unaffected).
+  - **`test_hasa_warm_crystal_beats_parallel_eki_only_no_asa` (idle RTX 3060):** `FAILED (MAE 0.2222 contaminated)` $\to$ **`PASSED`** (`181/181` full pytest green!).
+  - **Regression Test:** `tests/test_paired_neural_residue_gpu_ladder.py::test_bug021_auto_neural_residue_skips_when_asa_worker_is_none` (zero-torch deterministic mock-idle-GPU check).
+- **Location:** `san/hasa/orchestrator.py` (`HASAOrchestrator._run_paired_neural_residue`)

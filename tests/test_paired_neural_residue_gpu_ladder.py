@@ -321,3 +321,38 @@ def test_adaptive_crystal_ridge_preserves_high_snr_physics_and_damps_noisy_shift
     specs = [make_feature_spec("linear", [0]), make_feature_spec("linear", [1])]
     br_lo._fit_crystal_weights(specs)
     assert getattr(br_lo, "_selected_crystal_ridge", 1e-2) > 1e-2
+
+
+def test_bug021_auto_neural_residue_skips_when_asa_worker_is_none():
+    """BUG-021: In default `neural_residue_mode='auto'`, `HASAOrchestrator(..., asa_worker=None)`
+    (e.g. explicit `ParallelEKI_Only_NoASA` ablation arms) must NOT silently launch Crystal+Fluid
+    neural residue when the local GPU is idle (zero-torch deterministic check via probe override)."""
+    from san.hasa import ExternalEKIPillar, ParallelEKIScoutWorker
+
+    rng = np.random.default_rng(21)
+    X = rng.normal(0.0, 1.0, (450, 6))
+    y = 1.5 * X[:, 0] + 1.2 * (X[:, 1] * X[:, 2]) + 0.15 * rng.normal(size=450)
+    pillars = [ExternalEKIPillar("LinearEKI", lambda Z: 1.5 * Z[:, 0], struct_bits=4.0)]
+
+    orch = HASAOrchestrator(
+        MissionSpec(mission_name="eki_only_no_asa", objective="no-asa guard", max_cycles=2, max_overfit_flags=None),
+        X_train=X[:250], y_train=y[:250],
+        X_screen=X[250:350], y_screen=y[250:350],
+        X_confirm=X[350:], y_confirm=y[350:],
+        asa_worker=None,
+        parallel_eki_worker=ParallelEKIScoutWorker(pillars),
+        delivery_mode="both",
+        neural_residue_mode="auto",
+        _gpu_probe_override={
+            "torch_available": True,
+            "cuda_available": True,
+            "device_name": "MockIdleGPU",
+            "total_vram_mb": 12288.0,
+            "free_vram_mb": 11500.0,
+            "gpu_util_pct": 0.0,
+        },
+    )
+    rep = orch.run()
+    assert rep.neural_residue_report is None
+    assert orch.gpu_status is not None
+    assert orch.gpu_status.should_enable_neural_residue is False

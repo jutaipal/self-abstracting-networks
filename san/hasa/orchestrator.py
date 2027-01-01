@@ -1465,10 +1465,17 @@ class HASAOrchestrator:
             )
             return
 
-        # Auto-guard: skip unstructured Gaussian neural residual on binary targets or strict antisymmetry missions
+        # Auto-guard: skip unstructured Gaussian neural residual when no ASA/Crystal worker is
+        # configured (e.g. explicit `ParallelEKI_Only_NoASA` ablation arms, BUG-021), on binary
+        # targets, or on strict antisymmetry / zero-self-bias protein state-potential missions.
         uniq_y = np.unique(self.y_train[np.isfinite(self.y_train)])
         is_binary = len(uniq_y) <= 2 and all(abs(u) <= 1e-12 or abs(u - 1.0) <= 1e-12 for u in uniq_y)
-        if eff_mode == "auto" and (is_binary or self.mission.require_antisymmetry or self.mission.require_zero_self_bias):
+        if eff_mode == "auto" and (
+            self.asa_worker is None
+            or is_binary
+            or self.mission.require_antisymmetry
+            or self.mission.require_zero_self_bias
+        ):
             self.gpu_status = assess_gpu_headroom(
                 min_free_vram_mb=self.gpu_min_free_vram_mb,
                 max_vram_used_frac=self.gpu_max_vram_used_frac,
