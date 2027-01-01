@@ -1,6 +1,6 @@
 # Can a vowel score notice a missing consonant?
 
-1 January 2027 · [F45 principles and proofs](https://github.com/jutaipal/reasoning_helper/tree/ace3d40be9ff358c473d6fb1d9c1eb1ce773cb7d) · [H-ASA interface](../../../../../docs/F45_TASK_CHECKS.md) · [Plan before execution](https://github.com/jutaipal/self-abstracting-networks/commit/8015f3bff621aa2a1b8bfca6afef44cd173f6c4e) · [Locked predictions](https://github.com/jutaipal/self-abstracting-networks/commit/81838441afd67e444c9aecd86d12cc8b1def4a89) · [Prior failure UR-S02, F45-01 and F45-02](../../../../../BUGS.md)
+1 January 2027 · [F45_voice.pdf](F45_voice.pdf) · [Brief source](brief.py) · [F45 principles and proofs](https://github.com/jutaipal/reasoning_helper/tree/ace3d40be9ff358c473d6fb1d9c1eb1ce773cb7d) · [H-ASA interface](../../../../../docs/F45_TASK_CHECKS.md) · [Plan before execution](https://github.com/jutaipal/self-abstracting-networks/commit/8015f3bff621aa2a1b8bfca6afef44cd173f6c4e) · [Locked predictions](https://github.com/jutaipal/self-abstracting-networks/commit/81838441afd67e444c9aecd86d12cc8b1def4a89) · [Prior failure UR-S02, F45-01 and F45-02](../../../../../BUGS.md)
 
 **The new detector discovered the first eighth of the recording without being given a location or phonetic labels. It flags a loss of local spectral movement. A low score can also occur on genuine syllables.** The test is retrospective. The experimenter already knew the failure and the 70 archived model judgments. No new listening or synthesis quality claim.
 
