@@ -1,0 +1,5 @@
+# Follow-up after the first score
+
+The unrestricted interval decoder made no finite-sample call with the effect floor removed. Check a different assumption. Under a strict laminar family of nonempty footprints, every pair is disjoint or nested. Exactly one of shared, left-only and right-only is absent. Two verified positive regions suffice. This removes the numerical mass floor at the price of ruling out arbitrary crossings. It supplies no component count, membership or actuator reliability.
+
+Use fresh independent seeds 46001–46008, 96 positive worlds, the same four negative shapes per seed and the same five sample sizes. Change the positive weights to continuous uniform draws between 0.05 and 3 before normalization. Do not enforce a minimum separation of 1/16. Compare the new rule to the original with no mass floor. Check the rule against an adversarial crossing with a single very small extra effect and report every failure. The original test remains separate. No changes to the fitted rules or thresholds after opening these scores.

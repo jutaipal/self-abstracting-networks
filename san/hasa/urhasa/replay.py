@@ -225,3 +225,50 @@ def predict_triples(fit):
         gain += q[i]*q[j]*q[k]*shared((i,j,k))
         predictions[i,j,k] = max(0.,min(.5,(1-gain)/2))
     return predictions
+
+
+def nested(size, counts, n, *, width=None):
+    """Alternative without a mass floor. Assume nonempty, distinct capture
+    sets are nested or disjoint. Use only strictly positive region witnesses.
+    A proposed boundary is conditional on this assumption, not a test of it.
+    """
+    if not isinstance(n,int) or n<=0:
+        raise ValueError("invalid sample count")
+    if width is None:
+        width = isqrt(8*n-1)+1
+    if not isinstance(width,int) or width<0:
+        raise ValueError("bad count radius")
+    if any(not isinstance(v,int) or not 0<=v<=n for v in counts.values()):
+        raise ValueError("invalid counts")
+    if any(w not in counts for w in probes(size)):
+        return {"status":"missing measurements"}
+    # Common positive scale factors cancel in the product comparisons.
+    nodes = range(size)
+    c = counts
+    g = [c[()]-c[i,] for i in nodes]
+    h = [c[()]-2*c[i,]+c[i,i] for i in nodes]
+    if min(g)<=2*width or min(h)<=4*width:
+        return {"status":"insufficient gain"}
+    if any(h[i]-4*width>g[i]+2*width for i in nodes):
+        return {"status":"inconsistent rate"}
+    le = [[i==j for j in nodes] for i in nodes]
+    separate = [[False]*size for _ in nodes]
+    for i,j in combinations(nodes,2):
+        shared = c[()]-c[i,]-c[j,]+c[i,j]
+        if shared + 4*width < 0:
+            return {"status":"negative overlap"}
+        def unique(a,b):
+            return ((g[a]-2*width)*(h[b]-4*width) >
+                    (g[b]+2*width)*(shared+4*width))
+        seen = [shared>4*width,unique(i,j),unique(j,i)]
+        if all(seen):
+            return {"status":"crossing footprints"}
+        if sum(seen)<2:
+            return {"status":"unresolved contrast"}
+        separate[i][j] = separate[j][i] = not seen[0]
+        le[i][j],le[j][i] = not seen[1],not seen[2]
+    try:
+        parent,root,arms = graph(le,separate)
+    except _Undecided as reason:
+        return {"status":str(reason)}
+    return dict(status="ok",parent=parent,root=root,arms=arms)
