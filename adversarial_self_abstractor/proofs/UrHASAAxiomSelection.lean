@@ -293,4 +293,139 @@ theorem bit_price_threshold (b : Budget) (r : Bill) (h : r.checked = true) :
       b.common + r.work + b.perBit * (r.language + r.axioms + r.auxiliary) ≤ b.limit := by
   simp [fits, h, charge, Bill.bits]
 
+
+/-! ## Part IV. A four-predicate finite model
+
+An axiom is here a directed implication between two predicates on a
+four-row domain. Compute every admissible proper implication from the
+tables. The environment fixes the decoder and truth of the questions.
+The selected language uses a literal list or an explicitly specified
+transposition. A transposition is allowed only when it preserves the
+whole implication table. All expanded axioms are independently checked.
+-/
+
+namespace Tables
+abbrev Edge := Nat × Nat
+abbrev Language := Option Edge
+abbrev Model := Language × List Edge
+abbrev Data := List Nat
+
+def ids := List.range 4
+def pairs : List Edge := ids.flatMap (fun i => ids.map (fun j => (i,j)))
+def row (data : Data) (i r : Nat) := (data.getD i 0).testBit r
+
+def holds (data : Data) (e : Edge) :=
+  ids.all (fun r => !(row data e.1 r) || row data e.2 r)
+
+theorem holds_spec (data : Data) (i j : Nat) :
+    holds data (i,j) = true ↔ ∀ r ∈ ids, row data i r = true → row data j r = true := by
+  rw [holds, List.all_eq_true]
+  constructor
+  · intro h r hr hit
+    have ok := h r hr
+    simpa [hit] using ok
+  · intro h r hr
+    cases hit : row data i r with
+    | false => simp [hit]
+    | true => simp [h r hr hit]
+
+theorem transitive {data : Data} {i j k : Nat}
+    (a : holds data (i,j) = true) (b : holds data (j,k) = true) :
+    holds data (i,k) = true :=
+  (holds_spec _ _ _).2 (fun r hr hi =>
+    (holds_spec _ _ _).1 b r hr ((holds_spec _ _ _).1 a r hr hi))
+
+def pool (data : Data) : List Edge :=
+  pairs.filter (fun e => e.1 != e.2 && holds data e)
+
+def languages : List Language :=
+  none :: (pairs.filter (fun e => e.1 < e.2)).map some
+
+def swap (t : Edge) (i : Nat) :=
+  if i = t.1 then t.2 else if i = t.2 then t.1 else i
+
+def mirror (t e : Edge) : Edge := (swap t e.1, swap t e.2)
+
+def preserves (data : Data) : Language → Bool
+  | none => true
+  | some t => pairs.all (fun e => holds data (mirror t e) == holds data e)
+
+def expand (u : Model) : List Edge :=
+  match u.1 with
+  | none => u.2
+  | some t => (u.2 ++ u.2.map (mirror t)).eraseDups
+
+def step (es : List Edge) : List Edge :=
+  pairs.filter fun e => es.contains e ||
+    ids.any (fun j => es.contains (e.1,j) && es.contains (j,e.2))
+
+def derived (u : Model) := step (step (expand u))
+def solved (data : Data) (u : Model) :=
+  (pool data).filter (fun e => (derived u).contains e)
+
+def ValidEdges (data : Data) (es : List Edge) := ∀ e ∈ es, holds data e = true
+
+theorem step_sound (data : Data) (es : List Edge) (h : ValidEdges data es) :
+    ValidEdges data (step es) := by
+  intro e he
+  have proof := (List.mem_filter.mp he).2
+  simp only [Bool.or_eq_true, List.contains_iff_mem, List.any_eq_true, Bool.and_eq_true] at proof
+  rcases proof with hit | ⟨j, _, a, b⟩
+  · exact h e hit
+  · exact transitive (h (e.1,j) a) (h (j,e.2) b)
+
+/-- Relative to the shared decoder, 0 means literal, 1 followed by two
+two-bit predicate addresses specifies the transposition. A unary count
+and four bits per edge then specify all seed axioms. No transmitted proof
+hints are needed because the receiver reconstructs both rounds. -/
+def price (data : Data) (u : Model) : Bill :=
+  { language := if u.1.isSome then 5 else 1
+    axioms := 1 + 5 * u.2.length
+    auxiliary := 0
+    work := 4 * (expand u).length
+    covered := (solved data u).length
+    checked := preserves data u.1 && (expand u).all (holds data) }
+
+theorem derived_sound (data : Data) (u : Model) (h : (price data u).checked = true) :
+    ValidEdges data (derived u) := by
+  have ok : (expand u).all (holds data) = true := (Bool.and_eq_true_iff.mp h).2
+  exact step_sound _ _ (step_sound _ _ (List.all_eq_true.mp ok))
+
+/-- A simple abstract tariff. Reserve 64 table-cell checks to extract the
+pool, one finite proposal audit per language and subset, and 128 join
+slots to reconstruct the two closure passes. Replay the expanded edges
+on four rows and charge one additional unit per bit read. -/
+def fixedWork (data : Data) := 64 + (proposals languages (pool data)).length + 128
+
+def budget (data : Data) (limit : Nat) : Budget := ⟨limit, fixedWork data, 1⟩
+def learn (data : Data) (limit : Nat) :=
+  choose languages (pool data) (price data) (budget data limit)
+
+/-- The actual data-driven output is semantically sound, feasible, and
+optimal against every language and every subset of the observed pool. -/
+theorem learn_spec (data : Data) (limit : Nat) (u : Model) (got : learn data limit = some u) :
+    ValidEdges data (derived u) ∧ charge (budget data limit) (price data u) ≤ limit ∧
+    ∀ v : Model, v.1 ∈ languages → v.2.Sublist (pool data) →
+      fits (budget data limit) (price data v) = true →
+        Prefer (price data u) (price data v) := by
+  have h := choose_spec languages (pool data) (price data) (budget data limit)
+  unfold learn at got
+  dsimp only at h
+  rw [got] at h
+  have ok := h.1.2.2
+  rw [fits, Bool.and_eq_true, decide_eq_true_eq] at ok
+  exact ⟨derived_sound data u ok.1, ok.2, fun v hl ha hv => h.2 v ⟨hl, ha, hv⟩⟩
+
+/-- urHASA f8, f12, f10, f14 in the repository's bit order. -/
+def diamond : Data := [8,12,10,14]
+def chain : Data := [8,12,14,15]
+example : pool diamond = [(0,1),(0,2),(0,3),(1,3),(2,3)] := by decide
+example : pool chain = [(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)] := by decide
+example : preserves diamond (some (1,2)) = true := by decide
+example : preserves chain (some (1,2)) = false := by decide
+example : (price diamond (none, [(1,2)])).checked = false := by decide
+example : (price diamond (some (1,2), [(0,1),(1,3)])).bits = 16 := by decide
+
+end Tables
+
 end UrHASAAxiomSelection
