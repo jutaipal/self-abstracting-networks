@@ -63,3 +63,5 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 [Persistent neural primitives](benchmarks/primitive_transfer/README.md) examines whether four cumulative rounds on float32 weights can carry operations and entire expressions between networks trained on disjoint examples. Distinguish gains from hierarchical coding from any advantage over shuffled donors and fixed geometric dictionaries.
 
 [Functional neuron alignment](benchmarks/aligned_transfer/README.md) tests whether matching unlabelled activation traces allows donor programs to transfer between independent fits. Match correlations reached 0.51. After paying for recoverable order, the four-round writer tied most shuffled controls. The next discriminating test is a paid block reference with a coded residual.
+
+[Approximate transfer and hierarchical residuals](benchmarks/residual_transfer/README.md) separates conditional prediction of another network's weights from total deployment cost. Real templates beat matched shuffles. Local residual coding produced the identical model for fewer bytes. The output layer has the strongest saving per coefficient.
