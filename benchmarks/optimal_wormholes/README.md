@@ -4,6 +4,10 @@
 
 [Protocol](PROTOCOL.md) · [General paths](OptimalWormhole.lean) · [Synthesis](Synthesis.lean) · [Timing and deployment](Deployment.lean) · [Necessity](Counterfactual.lean) · [Examples](Examples.lean) · [Price limit](PriceLimit.lean) · [Verification](results/verification.txt)
 
+## [Can the first pass pay for the decision?](REUSE.md)
+
+Keeping aligned residual intervals recovers the five missed cases and retains 161 strict wins at unchanged or lower mean cost under the original tariff. The streamlined direct baseline remains cheaper on the two small sets. On whole synthetic Wave 0 blocks, fitting Semantic Composer after anchor calibration exposes 36 shared representations. Re-pairing intact channels erases every gain with the marginal data fixed.
+
 ## [When does deeper search pay?](DEEP.md)
 
 The [paid controller](DeepGate.lean) recovered all five missed continuations and retained all 161 strict wins against literals. The [cost of deciding](DeepEconomics.lean) exceeded the potential savings on the original three-row set. A separate set with more shared structure saved 16 bits across 192 jobs after charging all refusals. [Results by input](deep_results/paired.tsv)
