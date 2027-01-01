@@ -60,3 +60,9 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 on `math-graph-neural-pilot` links the polynomial writer to `connectome-extension`.
 It separates an identifiable ANN input-output function from a local factorisation
 of anatomical counts. Functional evidence for the latter is still missing.
+
+[Whole-connectome extension](benchmarks/neural_forms/whole/README.md)
+runs on all worm and larval fly neurons with the SAN writer. The same
+benchmark was prepared for the sibling autoseed_graph repository. The
+key distinction is between exact structure, approximate proportionality
+and functional equivalence under intervention.

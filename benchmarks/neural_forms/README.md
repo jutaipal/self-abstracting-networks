@@ -1,5 +1,7 @@
 # Can a pair of neurons share a calculation?
 
+[Whole worm and larval fly follow-up](whole/README.md) covers the complete networks and a check for differences in node strength.
+
 The SAN writer recovered **|x₀ + x₁|** from 96 queries to a two-ReLU network.
 In six trained RNNs, **414 of 771** small blocks could be approximated
 by a shared weighted sum within 10% relative matrix error. The worm
