@@ -1,0 +1,308 @@
+"""Costed, reversible polynomial compilation for san.hasa.math_graph_projector.
+
+All search decisions use rational coefficients. See benchmarks/polynomial_graph
+for the split theorem, code specification and limits of interpolation.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from fractions import Fraction
+from functools import reduce
+from itertools import islice, permutations, product
+from math import gcd, lcm
+from numbers import Rational
+from typing import Mapping
+
+from .math_graph_projector import FiniteMathGraph, FiniteRational, GraphOpNode
+from .polynomial_codec import (
+    _graph, _nat, decode_program, encode_program, expand_polynomial,
+)
+
+Polynomial = dict[tuple[int, ...], Fraction]
+
+
+def _exact(x):
+    if not isinstance(x, Rational) or isinstance(x, bool):
+        raise TypeError("use integers or Fractions, not floating point observations")
+    return Fraction(int(x.numerator), int(x.denominator))
+
+
+def interpolate_grid(shape, values) -> Polynomial:
+    """Unique polynomial with deg_i < shape[i] on a complete integer grid.
+
+    Supply exact values in itertools.product(*(range(s) for s in shape)) order.
+    The degree envelope is an assumption for extrapolation.
+    """
+    shape = tuple(_nat(s) for s in shape)
+    if not shape or len(shape) > 16 or min(shape) < 1 or max(shape) > 32:
+        raise ValueError("expected 1..16 dimensions of length 1..32")
+    size = reduce(lambda a, b: a*b, shape)
+    if size > 4096:
+        raise ValueError("grid too large")
+    vals = [_exact(x) for x in islice(values, size + 1)]
+    if len(vals) != size:
+        raise ValueError("need exactly one value at each grid point")
+    table = dict(zip(product(*map(range, shape)), vals))
+    # Apply the inverse of each univariate evaluation map, one axis at a time.
+    for axis, width in enumerate(shape):
+        for key in [k for k in table if k[axis] == 0]:
+            keys = [key[:axis]+(i,)+key[axis+1:] for i in range(width)]
+            row = [table[k] for k in keys]
+            coeff = [Fraction(0)] * width
+            basis = [Fraction(1)]  # binomial(x, j) in ascending powers
+            for j in range(width):
+                for k, v in enumerate(basis):
+                    coeff[k] += row[0] * v
+                row = [b-a for a, b in zip(row, row[1:])]
+                basis = [(a-j*b)/(j+1) for a, b in zip([0]+basis, basis+[0])]
+            table.update(zip(keys, coeff))
+    return {k: v for k, v in table.items() if v}
+
+
+@dataclass(frozen=True)
+class Candidate:
+    method: str
+    bits: int
+    nodes: int
+    bound: Fraction
+    cut: tuple[int, ...] = ()
+    products: int = 0
+    residual_terms: int = 0
+    order: tuple[int, ...] = ()
+    normalize: bool = False
+
+
+@dataclass
+class Compilation:
+    graph: FiniteMathGraph
+    code: str
+    chosen: Candidate
+    best_by_method: dict[str, Candidate]
+    codes_by_method: dict[str, str]
+    ranks: dict[tuple[int, ...], int]
+    candidates: int
+
+
+_ZERO = ("const", Fraction(0))
+_ONE = ("const", Fraction(1))
+
+
+def _add(x, y):
+    return y if x == _ZERO else x if y == _ZERO else ("add", x, y)
+
+
+def _scale(c, x):
+    if not c:
+        return _ZERO
+    if c == 1:
+        return x
+    if x[0] == "const":
+        return ("const", c*x[1])
+    if x[0] == "scale":
+        return _scale(c*x[1], x[2])
+    return ("scale", c, x)
+
+
+def _mul(x, y):
+    if x[0] == "const":
+        return _scale(x[1], y)
+    if y[0] == "const":
+        return _scale(y[1], x)
+    return ("square", x) if x == y else ("mul", x, y)
+
+
+def _power(i, k):
+    if k == 1:
+        return ("var", i)
+    half = _power(i, k//2)
+    even = ("square", half)
+    return _mul(even, ("var", i)) if k % 2 else even
+
+
+def _direct(poly):
+    out = _ZERO
+    for exps, c in sorted(poly.items()):
+        term = _ONE
+        for i, k in enumerate(exps):
+            if k:
+                term = _mul(term, _power(i, k))
+        out = _add(out, _scale(c, term))
+    return out
+
+
+def _content(poly):
+    num = gcd(*(c.numerator for c in poly.values()))
+    den = lcm(*(c.denominator for c in poly.values()))
+    return Fraction(num if poly[min(poly)] > 0 else -num, den)
+
+
+def _horner(poly, order, normalize):
+    if not poly:
+        return _ZERO
+    if not order or len(poly) == 1:
+        return _direct(poly)
+    i, tail = order[0], order[1:]
+    c = _content(poly) if normalize else Fraction(1)
+    groups = {}
+    for m, a in poly.items():
+        base = m[:i]+(0,)+m[i+1:]
+        groups.setdefault(m[i], {})[base] = a/c if c != 1 else a
+    out, prev = _ZERO, None
+    for k in sorted(groups, reverse=True):
+        if prev is not None:
+            out = _mul(out, _power(i, prev-k))
+        out = _add(out, _horner(groups[k], tail, normalize))
+        prev = k
+    if prev:
+        out = _mul(out, _power(i, prev))
+    return _scale(c, out)
+
+
+def _emit(expr, d):
+    nodes, seen = [], {}
+
+    def visit(term):
+        op = term[0]
+        var = term[1] if op == "var" else None
+        q = term[1] if op in ("const", "scale") else None
+        args = () if op in ("var", "const") else tuple(visit(t) for t in term[2 if op == "scale" else 1:])
+        if op in ("add", "mul"):
+            args = tuple(sorted(args))
+        key = (op, args, var, q)
+        if key not in seen:
+            j = len(nodes)
+            coeff = FiniteRational(q.numerator, q.denominator) if q is not None else None
+            nodes.append(GraphOpNode(j, op, args, coeff=coeff, var_idx=var))
+            seen[key] = j
+        return seen[key]
+
+    root = visit(expr)
+    return _graph(d, nodes, root, 0)
+
+
+def _eliminate(poly, cut):
+    """Yield a rank-one term and the exact residual after each rational pivot."""
+    matrix = {}
+    for m, c in poly.items():
+        a = tuple(k if i in cut else 0 for i, k in enumerate(m))
+        b = tuple(x-y for x, y in zip(m, a))
+        matrix[a, b] = c
+    while matrix:
+        i, j = min(matrix)
+        pivot = matrix[i, j]
+        left = {a: v for (a, b), v in matrix.items() if b == j}
+        right = {b: v/pivot for (a, b), v in matrix.items() if a == i}
+        for a, u in left.items():
+            for b, v in right.items():
+                value = matrix.get((a, b), 0) - u*v
+                if value:
+                    matrix[a, b] = value
+                else:
+                    matrix.pop((a, b), None)
+        residual = {tuple(x+y for x, y in zip(a, b)): v
+                    for (a, b), v in matrix.items()}
+        yield left, right, residual
+
+
+def _norm(poly):
+    return sum(map(abs, poly.values()), Fraction(0))
+
+
+def compile_polynomial(coefficients: Mapping | FiniteMathGraph, n_inputs=None, *,
+                       tolerance=0, search_splits=True, max_orders=24) -> Compilation:
+    """Compile exponent tuples -> rationals, or recompile a SAN operator DAG.
+
+    Compare program bits. For nonzero tolerance, the guarantee is in exact
+    arithmetic on [-1,1]^d only. The zero polynomial needs an explicit arity
+    if the coefficient mapping is empty. Exhaustive cuts, bounded Horner orders.
+    """
+    source = coefficients if isinstance(coefficients, FiniteMathGraph) else None
+    if source is not None:
+        if n_inputs is not None and n_inputs != source.n_inputs:
+            raise ValueError("arity mismatch")
+        n_inputs = source.n_inputs
+        coefficients = expand_polynomial(source)
+    if n_inputs is None:
+        n_inputs = len(next(iter(coefficients), ()))
+    d, eps, limit = _nat(n_inputs), _exact(tolerance), _nat(max_orders)
+    if not 1 <= d <= 16 or eps < 0 or not 1 <= limit <= 720:
+        raise ValueError("require 1..16 inputs, nonnegative tolerance and 1..720 orders")
+    poly = {}
+    for key, value in coefficients.items():
+        key, c = tuple(map(_nat, key)), _exact(value)
+        if len(key) != d or sum(key) > 64:
+            raise ValueError("arity mismatch or degree above 64")
+        if c:
+            poly[key] = c
+    active = tuple(i for i in range(d) if any(k[i] for k in poly))
+    if len(poly) > 256 or len(active) > 6:
+        raise ValueError("small compiler supports <=256 terms and <=6 active variables")
+
+    best, codes = {}, {}
+    ranks = {}
+    winner = code = None
+    count = 0
+
+    def cost(x):
+        return (x.bits, x.bound, x.nodes)
+
+    def consider(method, graph, bound=Fraction(0), **metadata):
+        nonlocal winner, code, count
+        bits = encode_program(graph)
+        item = Candidate(method, len(bits), len(graph.nodes), bound, **metadata)
+        count += 1
+        if method not in best or cost(item) < cost(best[method]):
+            best[method] = item
+            codes[method] = bits
+        if winner is None or cost(item) < cost(winner):
+            winner, code = item, bits
+
+    if source is not None:
+        consider("input", source)
+    consider("direct", _emit(_direct(poly), d))
+    # Try most frequent variable first. Exhaust all orders through d=4 by default.
+    order = tuple(sorted(active, key=lambda i: (-sum(k[i] > 0 for k in poly), i)))
+    for perm in islice(permutations(order), limit):
+        for norm in (False, True):
+            expr = _horner(poly, perm, norm)
+            consider("horner_content" if norm else "horner", _emit(expr, d),
+                     order=perm, normalize=norm)
+    if eps and _norm(poly) <= eps:
+        consider("zero", _emit(_ZERO, d), _norm(poly))
+
+    if search_splits and len(active) > 1:
+        # Include the first active variable on the left to quotient A|B vs B|A.
+        for mask in range(2**(len(active)-1)-1):
+            cut = (active[0],) + tuple(i for j, i in enumerate(active[1:]) if mask >> j & 1)
+            left_order = tuple(i for i in order if i in cut)
+            right_order = tuple(i for i in order if i not in cut)
+            rows = {tuple(k[i] for i in left_order) for k in poly}
+            cols = {tuple(k[i] for i in right_order) for k in poly}
+            if len(rows)*len(cols) > 256:
+                raise ValueError("split exceeds 256 cells, use search_splits=False")
+            partial = {False: _ZERO, True: _ZERO}
+            for r, (left, right, residual) in enumerate(_eliminate(poly, cut), 1):
+                ranks[cut] = r
+                bound = _norm(residual) if eps else None
+                for norm in (False, True):
+                    a = _horner(left, left_order, norm)
+                    b = _horner(right, right_order, norm)
+                    partial[norm] = _add(partial[norm], _mul(a, b))
+                    tail = _horner(residual, order, norm)
+                    meta = dict(cut=cut, products=r, residual_terms=len(residual),
+                                order=order, normalize=norm)
+                    consider("residual" if residual else "full",
+                             _emit(_add(partial[norm], tail), d), **meta)
+                    if residual and eps and bound <= eps:
+                        consider("truncate", _emit(partial[norm], d), bound, **meta)
+
+    # Certify the program the receiver actually reconstructs, independently
+    # of the generator's expression, estimated costs or rank.
+    graph = decode_program(code)
+    actual = expand_polynomial(graph)
+    error = sum((abs(poly.get(m, 0) - actual.get(m, 0))
+                 for m in set(poly) | set(actual)), Fraction(0))
+    if error != winner.bound or error > eps:
+        raise ArithmeticError("decoded program failed the coefficient certificate")
+    graph.target_er = float(eps)
+    return Compilation(graph, code, winner, best, codes, ranks, count)
