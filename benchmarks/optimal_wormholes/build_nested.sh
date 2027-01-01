@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+: "${1:?supply an empty build directory}"
+mkdir -p "$1"
+build=$(cd "$1" && pwd)
+export LEAN_PATH="$build"
+modules=(OptimalWormhole Synthesis Nested NestedDecoder NestedSearch NestedModel NestedOptimal NestedPayload NestedGrid)
+for mod in "${modules[@]}"; do
+  echo "Checking $mod.lean"
+  nohup lean -DwarningAsError=true -o "$build/$mod.olean" -c "$build/$mod.c" "$mod.lean"
+  nohup leanc -O2 -c "$build/$mod.c" -o "$build/$mod.o"
+done
+nohup leanc -o "$build/nested" "$build"/*.o
