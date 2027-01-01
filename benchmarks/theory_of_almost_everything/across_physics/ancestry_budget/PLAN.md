@@ -1,0 +1,10 @@
+# Ancestry first, then H-ASA
+
+1 January 2027. Exploratory design recorded before fitting. Base revision cc148b2539ad1c5746c09eb698e09c51cb29af15. The exact request is archived on the prompts branch.
+
+Estimate the storage of one haploid sequence per species by testing on available public animal, plant and fungal panels. This is a convenience sample across taxa and levels of divergence. No inference of planetary confidence limits from it.
+
+1. Freeze the [input hashes](sources.tsv). Take 64 spaced blocks of 64 adjacent tips on the insect tree, one record per coarse label in the plant marker tree, the eight yeast gene concatenations and two ENCODE regions from ten mammals. Sensitivity checks use one insect per genus, closely related mammals and a separate within-species yeast assembly pair. No pooling of the latter into interspecies projections.
+2. Store only uppercase ACGT letters in agreed panel order, removing gaps, noncanonical bases, masking case, headers and contig boundaries. Exact recovery at zero error for this target. No alignment or tree is available free at decode. Pay for roots, lengths, record mode, earlier reference index and residuals. Compare packing, standalone adaptive coding, simple phylogenetic prediction, a frozen H-ASA director that can propose one extra residual model, fixed proposals and the exhaustive minimum within the same menu. Validate byte streams by decoding. Record which models lost.
+3. Use other groups only to fit the director, holding both mammal loci together. Exclude sensitivity panels from training. Reject an expensive recommendation on actual encoded length. Compare against disrupted reference relationships and shuffled bases. Check reproducibility with a fixed seed. No claim of predictive or functional reconstruction.
+4. Transfer observed rates to the three previous eukaryotic length budgets under explicit scenarios. Separate conditional bounds from sensitivity calculations. Count the initial state, time, observation procedure and any branch information for deterministic replay. Test the special case of an invertible update with an incomplete observation.
