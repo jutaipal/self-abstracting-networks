@@ -157,6 +157,8 @@
 - **Minimal reproducer** Compile `{(1,0):3,(1,1):15}` in `learn` or `core`. Feed each resulting graph to the compiler at unit prices with no other changes.
 - **Observed symptom and impact** 69, 65, 69, 65 bits. Some sparse graphs alternate between different instructions at equal bit counts. Charging a budget against this sequence depends on phase.
 - **Root cause** A new depth-first traversal visits the larger operand ID first. Commutative node inputs are subsequently sorted by ID. Repeating the traversal can reverse the order again. Operand widths depend on the emitting node index.
-- **Status** Reproduced. Pre-fix codewords archived in `benchmarks/polynomial_graph/hierarchy/legacy_before.json`.
+- **Status** Fixed on the research branch after user approval. Pre-fix codewords archived in `benchmarks/polynomial_graph/hierarchy/legacy_before.json`.
 - **Temporary workaround** Keep one fixed catalogue during conversion.
 - **Required regression test** Recompile the decoded output at fixed and shifted prices. Check identical codewords as well as coefficients at each return to the same price.
+
+The patch preserves input order when a DAG is already lowered and favours regenerated routes on ties. A further witness at seed 73559 went from 175 to 171 bits once after decoding a paid body, then stabilised. The deterministic learned-body writer now tries up to four strict improvements before returning. Tests cover both cases. The observed same-price codeword discrepancies fell from 11/40 to 0/40 sequences. All 60 follow-up expressions were stable across five passes. This is a bounded check, not a proof for every graph.

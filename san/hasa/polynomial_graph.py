@@ -329,12 +329,15 @@ def compile_polynomial(coefficients: Mapping | FiniteMathGraph, n_inputs=None, *
     def cost(x):
         return (x.score, x.bits, x.bound, x.nodes)
 
-    def consider(method, graph, bound=Fraction(0), **metadata):
+    def consider(method, graph, bound=Fraction(0), *, lowered=False, **metadata):
         nonlocal count
         if language == "native":
             programs = [(*program_parts(graph), 0, 0)]
         else:
-            graph = lower(graph)
+            # A decoded core DAG already has an instruction order. Re-traversing
+            # it in reverse operand order can oscillate at fixed prices (PG-02).
+            if not lowered:
+                graph = lower(graph)
             programs = library_options(graph)
             if language == "core":
                 programs = islice(programs, 1)
@@ -353,7 +356,7 @@ def compile_polynomial(coefficients: Mapping | FiniteMathGraph, n_inputs=None, *
                 codes[method] = bits
             options.setdefault(bits, item)
 
-    if source is not None:
+    if source is not None and language == "native":
         consider("input", source)
     consider("direct", _emit(_direct(poly), d))
     # Try most frequent variable first. Exhaust all orders through d=4 by default.
@@ -392,11 +395,31 @@ def compile_polynomial(coefficients: Mapping | FiniteMathGraph, n_inputs=None, *
                     if residual and eps and bound <= eps:
                         consider("truncate", _emit(partial[norm], d), bound, **meta)
 
+    # Prefer a regenerated route on exact ties, even when given a previous answer.
+    if source is not None and language in ("core", "learn"):
+        consider("input", source, lowered=all(n.op in ("var", "const", "add", "mul")
+                                              for n in source.nodes))
+
     # Certify the program the receiver actually reconstructs, independently
     # of the generator's expression, estimated costs or rank.
     if not options:
         raise ValueError("no generated program within the actual bit budget")
     code = min(options, key=lambda c: cost(options[c]))
+    # Inlining can expose a cheaper operand order for the same unary body
+    # (PG-02, seed 73559). Take strict improvements before returning a winner.
+    # Retain the incumbent throughout, so a change of order cannot oscillate.
+    if language == "learn" and not temperature:
+        for _ in range(4):
+            item = options[code]
+            if not item.calls:
+                break
+            consider(item.method, decode_library(code), item.bound, lowered=True, cut=item.cut,
+                     products=item.products, residual_terms=item.residual_terms,
+                     order=item.order, normalize=item.normalize)
+            better = min(options, key=lambda c: cost(options[c]))
+            if better == code:
+                break
+            code = better
     code, probabilities = _sample(options, code, temperature, sample_seed)
     winner = options[code]
     graph = decode_written(code, language)
