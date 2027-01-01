@@ -2,6 +2,8 @@
 
 1 January 2027 · [Frozen plan](PLAN.md) · [Frozen selector and benchmark](https://github.com/jutaipal/self-abstracting-networks/commit/07de1724e7fb8c1d57be386891fbaaed979a7a21) · [Original field study](../README.md) · [Prompt archive](https://github.com/jutaipal/self-abstracting-networks/blob/prompts/prompts/2027-01-01-crossing-sensitivity.md)
 
+**[ISCA follow-up](refine/README.md)** recovered the 30 strong misses below and retained accepted chronological calls. The final ISCA challenge reached 366/384. All real moves remained unresolved.
+
 **Exact recovery on fresh simulated outcomes rose from 107 to 258 of 288 strong cases and from 10 to 156 of 288 weak cases. Neither rule assigned an origin in 864 fresh common-response controls. All three real moves remain unresolved.**
 
 ## What failed

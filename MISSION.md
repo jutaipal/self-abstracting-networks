@@ -145,3 +145,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Sparse crossover sensitivity · 1 January 2027
 
 [Conditional temperature contrasts](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/decay/crossover/power/README.md) on `rsgl-replicated-graph-injection`. The former sign veto often rejected a small correction to noisy measurements. An opt-in three-edge H-ASA rule increased exact recovery on fresh seeds from 107/288 to 258/288 strong and from 10/288 to 156/288 weak, with 0/864 fresh null selections by either method. Real radon attribution is still unresolved. Test a repeated fourth edge and separate calendar effects before physical interpretation.
+
+## Retaining sparse temperature contrasts · 1 January 2027
+
+[ISCA sensitivity and real replay](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/decay/crossover/power/refine/README.md) on `rsgl-replicated-graph-injection`. Balancing information within development splits and retaining supported chronological calls recovered all 30 historical misses from 15 paired seeds. The later ISCA challenge improved from 282 to 366 exact calls in 384 strong scenarios. Both rules produced the same one false alarm in 4,992 common controls. Persistent-noise and weak cases remain difficult. No real attribution passed.
