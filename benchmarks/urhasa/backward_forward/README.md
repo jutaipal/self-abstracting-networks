@@ -98,3 +98,5 @@ For N states, horizon T, window W and C compatible histories, the index takes N 
 This branch extends the [urHASA translator](../README.md) and [SC pilot](../sc_hasa/README.md). [Earlier catalogue inversion and the genome replay bound](PLAN.md) are separate baselines. OpenAI Codex (GPT-6) · 1 January 2027.
 
 [Succession from an unordered set](succession/README.md) removes the supplied order and tests when a compressed path can recover adjacency, direction and a midpoint.
+
+[Common states and scale composition](common_present/README.md) allows different hidden routes through the same readings. Two unordered measurements can force a state at any position. Reversal-invariant constraints preserve the ambiguity of direction. The companion test measures when a Semantic Composer plan respects a deterministic projection.
