@@ -1,0 +1,44 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+Universes.lean
+'Universes.replay' does not depend on any axioms
+'Universes.canonical_encodes' does not depend on any axioms
+'Universes.exact' does not depend on any axioms
+'Universes.necessary_iff' depends on axioms: [Quot.sound]
+'Universes.adaptive' depends on axioms: [Quot.sound]
+'Universes.merge_exact' depends on axioms: [Quot.sound]
+'Universes.arbitrary_split' depends on axioms: [Quot.sound]
+Observer.lean
+'Observer.recoverable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.separated' depends on axioms: [propext, Quot.sound]
+'Observer.inverse_step' depends on axioms: [propext]
+'Observer.closed_projection' does not depend on any axioms
+'Observer.present_ambiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.one_lag_suffices' does not depend on any axioms
+'Observer.finite_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.persistent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.shift' does not depend on any axioms
+'Observer.either_origin' depends on axioms: [propext, Quot.sound]
+'Observer.origin_unidentifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.intervention_recovers' depends on axioms: [Quot.sound]
+'Observer.prefix_twins' depends on axioms: [propext, Quot.sound]
+'Observer.known_rule' does not depend on any axioms
+'Observer.no_universal_predictor' depends on axioms: [propext, Quot.sound]
+'Observer.group_mem' depends on axioms: [propext, Quot.sound]
+'Observer.group_size' depends on axioms: [propext, Quot.sound]
+'Observer.group_branches' depends on axioms: [propext, Quot.sound]
+'Observer.branching_cost' depends on axioms: [propext, Quot.sound]
+Prediction.lean
+'Prediction.partition' depends on axioms: [propext, Quot.sound]
+'Prediction.halve' depends on axioms: [propext, Quot.sound]
+'Prediction.ledger' depends on axioms: [propext, Quot.sound]
+'Prediction.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.mistake_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.exclude_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+TestsOfExplanation.lean
+'TheoryGap.gap_threshold' depends on axioms: [propext, Quot.sound]
+'TheoryGap.stable_winner' depends on axioms: [propext, Quot.sound]
+'TheoryGap.arbitrary_spacing' depends on axioms: [propext]
+'Bell.vertex' does not depend on any axioms
+'Bell.chsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bell.uniform_marginals' does not depend on any axioms
+'Bell.exceeds_local' does not depend on any axioms
