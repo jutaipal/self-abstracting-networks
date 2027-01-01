@@ -55,11 +55,11 @@ def state_hash(state):
     return h.hexdigest()
 
 
-def fit(seed,kind,cache):
+def fit(seed,kind,cache,training=None):
     start = time.perf_counter()
     torch.manual_seed(seed)
     world = 'null' if kind=='standard_null' else 'true'
-    x,y,g = rows(seed,'train',world)
+    x,y,g = rows(seed,'train',world) if training is None else training
     v,w,d = rows(seed,'valid',world)
     hashes = [digest(x,y),digest(v,w)]
     x,y,v,w = encode(x),torch.tensor(y),encode(v),torch.tensor(w)
