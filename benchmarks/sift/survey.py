@@ -206,6 +206,19 @@ def scout(remaining):
     return chosen
 
 
+def interval(rows,space,used,remaining,count):
+    """Distribute source processing over the available window and measured free quota."""
+    if not rows or remaining<=0 or not count:
+        return 0.
+    n=len(rows)
+    avg=max(1,sum(r.get('stored_bytes',0) for r in rows)/n)
+    slots=min(math.ceil(count/WIDTH),max(1,(MAX_COMBINED-36*M-space)/(1.2*avg)))
+    for arm in used:
+        cost=max(1,used[arm]/n)
+        slots=min(slots,max(1,(MAX_ARM-14*M-used[arm])/(1.2*cost)))
+    return min(180.,remaining/(slots+1))
+
+
 def run(root,cfg,key):
     cache=Path(cfg['cache'])
     if not cache.is_dir() or cache.is_symlink() or cache.stat().st_uid!=os.getuid():
@@ -243,6 +256,7 @@ def run(root,cfg,key):
             progress('waiting for resources',resources=info)
             time.sleep(min(5,max(0,until-time.time())))
             continue
+        started=time.time()
         num=f'{len(rows)+1:05}'
         work=root/'inflight'/num
         tmp=cache/num
@@ -274,7 +288,13 @@ def run(root,cfg,key):
             state='complete' if rc==0 else 'failed'
         row=summary(work,tmp,ev,num,state)
         row['arm_bytes']={a:size(tmp/a)+size(work/a) for a in ('off','on')}
+        row['stored_bytes']=size(tmp)+size(work)
         if state=='complete':
+            # Charge the compressed archive members retained for each lane.
+            with ZipFile(work/'review.zip') as z:
+                row['arm_bytes']={a:size(tmp/a)+sum(f.compress_size for f in z.infolist()
+                                  if f.filename.startswith(a+'/')) for a in ('off','on')}
+            row['stored_bytes']=size(tmp)+(work/'review.zip').stat().st_size
             # Persist all models, seeds and costs in the verified archive before
             # removing these run-owned duplicate working copies.
             save(panels/(num+'.zip'),(work/'review.zip').read_bytes())
@@ -292,6 +312,14 @@ def run(root,cfg,key):
         if len(rows)>=2 and all(r['status']=='failed' for r in rows[-2:]):
             reason='repeated panel failures'
             break
+        if not cfg['panels'] and not cfg['offline'] and state=='complete':
+            # The first pass measures throughput. Slow machines keep working immediately.
+            span=interval(rows,size(root)+size(cache),used,until-started,len(queue)-cursor)
+            wake=min(started+span,until-1)
+            if wake>time.time():
+                progress('pacing for storage and remaining sources',next_panel_at=wake)
+                while not stop.exists() and time.time()<wake:
+                    time.sleep(min(1,max(0,wake-time.time())))
     if cfg['panels'] and len(rows)>=cfg['panels']:
         reason='panel limit'
     s,leads=finish(root,rows,queue,reason,partial)

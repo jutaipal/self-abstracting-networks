@@ -13,7 +13,7 @@ BASE=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(BASE),str(BASE.parents[1])]
 from inputs import load,save
 import papers
-from survey import fingerprint,stage
+from survey import fingerprint,stage,interval
 from survey_data import Pool,order,station_values,stations
 from transport import isolated,fetch,allowed
 
@@ -123,6 +123,15 @@ class Survey(unittest.TestCase):
         vals=station_values(row.encode(),site)
         self.assertEqual(vals[:4],['120','NA','NA','11'])
         self.assertEqual(len(vals),5479)
+
+    def test_time_and_storage_pacing(self):
+        rows=[{'stored_bytes':4000000}]
+        used={'off':1000000,'on':1000000}
+        regular=interval(rows,10000000,used,14400,5000)
+        tight=interval(rows,480000000,used,14400,5000)
+        self.assertTrue(0<regular<tight<=180)
+        self.assertEqual(interval(rows,1000000,used,14000,0),0)
+        self.assertEqual(interval(rows,1000000,used,0,400),0)
 
     def test_catalogue(self):
         seq=order()
