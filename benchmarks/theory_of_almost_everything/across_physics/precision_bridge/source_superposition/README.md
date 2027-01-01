@@ -1,5 +1,7 @@
 # What changes when the gravitational source can be in superposition?
 
+[Reverse search from the graph](graph_origin/README.md) derives the phase invariant from local actions and measures how much compression is shared across tasks.
+
 1 January 2027 · [Protocol](PROTOCOL.md) · [Phase search](out/law.json) · [Laboratory checks](out/observations.tsv) · [Conditional channel proof](CHANNEL.md) · [Experiment](out/experiment.tsv) · [Replay](#replay)
 
 **A weak-field action transferred across simulations, but the single-source data leave a choice about how it acts on two quantum systems.** H-ASA recovered the known leading matter-wave phase within the supplied search space. The simplified apparatus model failed on two published atom measurements. An explicit family agrees on every ideal single-source control while giving different answers when both masses are delocalized. Requiring one fixed linear path-preserving quantum channel changes the inference. The [four-fringe calculation](CHANNEL.md) shows exactly how to test that assumption in this model.

@@ -95,3 +95,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Single-source physics and joint predictions · 1 January 2027
 
 [Weak-field phase transfer and source superposition](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/README.md) on `rsgl-replicated-graph-injection` separates fitting a phase rule from justifying its action on two delocalized masses. Preserve the failed absolute atom-phase check. Conditional interference measurements constrain entanglement under a shared linear channel. Test the channel premise directly and compare matched geometries before assigning an interaction to gravity.
+
+## Derive graph invariants before interpreting them · 1 January 2027
+
+[Graph-first urHASA study](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/graph_origin/README.md) on `rsgl-replicated-graph-injection` recovers the space of reference-independent contrasts from graph actions. A transverse geometry exposes a linear term invisible on a line. Scalar readouts still leave scale ambiguous. With the main code, sharing the path formula alone ties the shortest full program. Require any cross-domain gain to beat this baseline after pricing the language and the calibrations.

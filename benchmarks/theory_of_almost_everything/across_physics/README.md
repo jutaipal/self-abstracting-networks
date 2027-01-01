@@ -1,5 +1,7 @@
 # The Theory of Almost Everything across physics
 
+**Does the graph supply a shorter joint theory?** [urHASA reverse search](precision_bridge/source_superposition/graph_origin/README.md) tests unseen cycles, a phase calibration ablation and decodable math, graph and mixed programs.
+
 **What fixes the two-mass prediction?** [Weak-field H-ASA study](precision_bridge/source_superposition/README.md) reports a failed absolute rubidium-phase check and derives a conditional four-fringe test with explicit counterexamples.
 
 **Can the separate rules predict a combined signal?** [Precision test](precision_bridge/README.md) checks a quantum clock in a prescribed metric alongside nine observational summaries. [Contradictory predictions](precision_bridge/CONFLICT.md) shows how a partial intervention separates two perfect endpoint fits.
