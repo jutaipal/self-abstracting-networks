@@ -28,6 +28,13 @@ Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
 'NativeMDL.robust_iff' depends on axioms: [propext, Quot.sound]
 'NativeMDL.portable' depends on axioms: [propext, Quot.sound]
 'NativeMDL.amortise' depends on axioms: [propext, Quot.sound]
+'NativeCost.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeCost.one_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeCost.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeCost.alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeCost.padding' depends on axioms: [propext, Quot.sound]
+'NativeCost.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NativeCost.mimic_exact' depends on axioms: [propext, Quot.sound]
 3.12.16 2.3.5
 {"profiles_verified": 968, "grid": {"1": {"correct": 72, "ambiguous": 252, "excluded": 0}, "2": {"correct": 276, "ambiguous": 48, "excluded": 0}, "3": {"correct": 324, "ambiguous": 0, "excluded": 0}, "4": {"correct": 324, "ambiguous": 0, "excluded": 0}}, "seed": 791671, "shuffle_seed": 791672, "correct": 360, "records": 360, "blocks": 120, "null_mean": 120.3893893893894, "null_max": 156, "p": 0.001, "padded_misclassified": 120, "padded_abstained": 120}
 {'reference': 'F', 'depths': {1: {'profiles': 7, 'certified': 0, 'margin': 0.0}, 2: {'profiles': 19, 'certified': 0, 'margin': 0.0}, 3: {'profiles': 37, 'certified': 0, 'margin': 0.0}, 4: {'profiles': 61, 'certified': 0, 'margin': 0.0}, 5: {'profiles': 91, 'certified': 0, 'margin': 0.0}, 6: {'profiles': 127, 'certified': 0, 'margin': 0.0}, 7: {'profiles': 169, 'certified': 0, 'margin': 0.0}, 8: {'profiles': 217, 'certified': 0, 'margin': 0.0}, 9: {'profiles': 271, 'certified': 2, 'margin': 6.0}}, 'min_size': 9, 'first': (1, 1, 1, 1, 1, 1, 3, 3, 3), 'second': (2, 2, 2, 2, 2, 2, 2, 2, 2), 'contrast_by_machine': {'F': 0, 'B': -6, 'FB': 6}, 'verified': 162}

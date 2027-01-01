@@ -9,7 +9,7 @@ export LEAN_PATH="$tmp"
 LEAN=${LEAN:-lean}
 "$LEAN" --version
 "$LEAN" -DwarningAsError=true --root=../attribution -o "$tmp/Attribution.olean" ../attribution/Attribution.lean
-for name in Capacity Clock Minimum Occam
+for name in Capacity Clock Minimum Occam Native
 do
     "$LEAN" -DwarningAsError=true -o "$tmp/$name.olean" "$name.lean"
 done
