@@ -1,0 +1,7 @@
+# Follow-up after seeing the held-block errors
+
+The whole-time two-coordinate kernel is exactly dose-only multiplied by exp(-1/2), because all training observations have the same time and all targets share the other time. Give both dose and the unit exposure clock this same shrinkage. For the held-dose and joint tasks also check the same attenuation and preserve unadjusted results. Vary the dose bandwidth (0.5 and 1.5) and diagonal regularisation (0.05 and 1 instead of 0.25), one at a time. These are diagnostics after the primary run.
+
+Generate 100 independent synthetic panels under each known shift b=0,1 (39 compounds, 32 genes, same 8 conditions). Use the model covariance plus independent Gaussian noise of variance 0.25. Run the same whole-dose inner shift comparison and count the best b, before SC or gate. This checks recovery under matching assumptions, not the power in this screen.
+
+Check for reproducible time changes beyond additive time and dose in the observed data. Take within-dose changes over time, then subtract their mean across doses to remove vehicle and any constant time offset. Measure the cross-product between independent replicate labels with a common source panel. Bootstrap compounds. Permute dose correspondence in one replicate with times paired. This descriptive check uses all conditions. No fitting or retuning. Also tabulate leave-one-compound sensitivity and an unregularised adjacent-dose direction check using independent replicates.
