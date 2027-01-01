@@ -61,9 +61,15 @@ The original primary contrast was +4.93 percentage points in eight of eight bank
 * Entire task trajectories were permuted within bank. Under equal weighting the shuffled random mixed recovery was 0.21%. A spurious singleton was common with this corrupted mapping. Under a genuine function outside the grammar, adding one to every output, the strict method falsely reported a unique match in 5.8% of random cases and 5.0% of chosen cases. No program in the class has a nonzero intercept. This is a direct counterexample to unrestricted discovery.
 * [Five Lean statements](OneObservation.lean) establish the collision obstruction, sufficiency within a class, loss under quantisation, the two-output ceiling and open-world ambiguity. A decoder with fixed memory cannot distinguish functions producing the same answer at its chosen input. Lean verifies these generic statements only.
 * Split tests check exact target identity up to sign across banks, blind input choice, no within-bank input-pool duplicates, nesting outside the support range, independent SC re-fit, and invariance to operation order. Source and query domains differ in arity. Calibration and test share a grammar by design. Prior weights, search and source data are additional resources. Eight banks per study are the units for inference.
-* Two early prototype paths are excluded as recorded in [the audit plan](NUMERICAL.md). The standalone historical scoring CLI also lacks the second numerical input field required by the direct control. Run **audit.py** for historical scoring. It supplies separately regenerated evidence and checks equality before invoking the frozen functions. The first failed CLI call wrote no test results. No edits were made to shared SAN code. The strict experiment runs independently with **strict.py**.
+* [UR-ONE-01 and UR-ONE-02](../../../BUGS.md) are resolved in this benchmark. The two initial draft failures and the standalone command failure are recorded in the [audit plan](NUMERICAL.md) and bug log. Both standalone scoring and independent source replay now reproduce the archived scores. No edits were made to shared SAN code.
 * A one-thread historical audit including source replay and calibration took 12.48 s and 58,788 KiB peak RSS in this environment. No comparative speed claim. The [raw historical](results/SHA256SUMS) and [strict](results/STRICT_SHA256SUMS) manifests span 37 outputs, replayed byte for byte. Per-bank JSON holds every condition and replicate, term codes and aggregate measurements. NPZ contains input pools, chosen indices, target coefficients, answer arrays, candidate coefficients and probability masses. See [generator](terrain.py), [scoring](run.py) and [frozen strict data](results/strict_frozen.json). The calibration file also stores the numerical baseline metrics for auditing. The isolated entry point discards these and receives only source terms.
-* Four new tests and 35 existing urH-ASA, SC and Red Plenty tests passed. No PWM500, LLM or connectome claim. No experimental evidence here for beyond-grammar inference or for learning a new combining operator ex nihilo.
+* Twelve benchmark tests and 35 existing urH-ASA, SC and Red Plenty tests passed. No PWM500, LLM or connectome claim. No experimental evidence here for beyond-grammar inference or for learning a new combining operator ex nihilo.
+
+## Adapter replay after the numerical study
+
+The [symbolic replay](symbolic.py) uses the same banks, input pools, questions and label budgets. It refits SC, translates the selected terms **before composition** and evaluates exact polynomial signatures. The [source adapter](memory.py) implements negation through subtraction on scalars, arrays and formal generators. The historical source compiler uses four operations per term. The wider coefficient range in the no-history experiment allows five for terms such as −10x. The cap of two calls to the resulting learned operations is unchanged. The [inference adapter](infer.py) preserves task and hypothesis axes around the vector mixer. Its summation order matches the numerical reference for the ≥0.9 diagnostic. The reference's finite-precision boundary is preserved.
+
+[Results](results/adapter/summary.json) include the original frozen mixer and a second fit to one-hot class labels on the calibration banks. The frozen arm is the direct reproduction. All 5,757 distinct target operations passed nested execution. Across 16 evaluation banks the largest absolute score discrepancy over five conditions and eight trials was 4.09 × 10⁻¹⁴. The second fit adds the conditional variance back to each bank's loss. This can change which bank has the worst loss. Only the historical clipped condition changed its prior weight, from 0.100 to 0.125. The ranking was unchanged. Every no-history prior weight remained zero. Each compressed per-bank JSON contains all five observation conditions, replicate scores, assignment indices and callable codes. The adapter codes expand SC terms to native arithmetic and therefore have a different length from the original codes over stored operations. Existing raw results and the brief are unchanged.
 
 ## Reproduction
 
@@ -77,10 +83,13 @@ cd benchmarks/urhasa/compose_one
 nohup lean OneObservation.lean > lean.log 2>&1
 nohup python numeric.py > direct.log 2>&1
 nohup python run.py calibrate > calibration.log 2>&1
-nohup python audit.py > historical.log 2>&1
+nohup python run.py score > historical.log 2>&1
+nohup python audit.py > source-replay.log 2>&1
 nohup python strict.py > strict.log 2>&1
 nohup sha256sum -c results/SHA256SUMS results/STRICT_SHA256SUMS > integrity.log 2>&1
-nohup python -m unittest -v test_one > tests.log 2>&1
+nohup python symbolic.py > adapter.log 2>&1
+nohup sha256sum -c results/adapter/SHA256SUMS > adapter-integrity.log 2>&1
+nohup python -m unittest -v test_one test_evidence test_adapter_replay > tests.log 2>&1
 nohup python one.py 84405 0 -16 16 -2432 --red > one.log 2>&1
 nohup python brief.py > brief.log 2>&1
 ```
