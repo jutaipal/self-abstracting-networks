@@ -1,0 +1,18 @@
+Section	Arm	Metric1	Metric2	NullFD	Notes
+Wall1_MolNetV6_Lipophilicity	Pure_MPNN_GNN_12ch_Matched	RMSE=0.7480	R2=0.6342	0.0000	Rho=0.7805;Cat=0.1107;Modes={'Crystal_Only': 0, 'Crystal_Plus_ResFluid': 4, 'Joint_Injected_Fluid': 1}
+Wall1_MolNetV6_Lipophilicity	LangV5_Crystal_6ch_Only	RMSE=1.1190	R2=0.1824	0.0000	Rho=0.4204;Cat=0.2850;Modes={'Crystal_Only': 0, 'Crystal_Plus_ResFluid': 4, 'Joint_Injected_Fluid': 1}
+Wall1_MolNetV6_Lipophilicity	LangV6_Crystal_12ch_Only	RMSE=0.9072	R2=0.4595	0.0000	Rho=0.6560;Cat=0.1797;Modes={'Crystal_Only': 0, 'Crystal_Plus_ResFluid': 4, 'Joint_Injected_Fluid': 1}
+Wall1_MolNetV6_Lipophilicity	LangV6_3Way_MDL_Hybrid	RMSE=0.7439	R2=0.6374	0.0000	Rho=0.7856;Cat=0.0985;Modes={'Crystal_Only': 0, 'Crystal_Plus_ResFluid': 4, 'Joint_Injected_Fluid': 1}
+Wall1_MolNetV6_ESOL	Pure_MPNN_GNN_12ch_Matched	RMSE=0.9263	R2=0.7872	0.0000	Rho=0.8681;Cat=0.0992;Modes={'Crystal_Only': 1, 'Crystal_Plus_ResFluid': 2, 'Joint_Injected_Fluid': 2}
+Wall1_MolNetV6_ESOL	LangV5_Crystal_6ch_Only	RMSE=0.9172	R2=0.7941	0.0000	Rho=0.8799;Cat=0.0902;Modes={'Crystal_Only': 1, 'Crystal_Plus_ResFluid': 2, 'Joint_Injected_Fluid': 2}
+Wall1_MolNetV6_ESOL	LangV6_Crystal_12ch_Only	RMSE=0.9287	R2=0.7836	0.0000	Rho=0.8694;Cat=0.0969;Modes={'Crystal_Only': 1, 'Crystal_Plus_ResFluid': 2, 'Joint_Injected_Fluid': 2}
+Wall1_MolNetV6_ESOL	LangV6_3Way_MDL_Hybrid	RMSE=0.8331	R2=0.8256	0.0000	Rho=0.9034;Cat=0.0721;Modes={'Crystal_Only': 1, 'Crystal_Plus_ResFluid': 2, 'Joint_Injected_Fluid': 2}
+Wall1_MolNetV6_FreeSolv	Pure_MPNN_GNN_12ch_Matched	RMSE=2.5716	R2=0.1797	0.0000	Rho=0.7079;Cat=0.4209;Modes={'Crystal_Only': 4, 'Crystal_Plus_ResFluid': 1, 'Joint_Injected_Fluid': 0}
+Wall1_MolNetV6_FreeSolv	LangV5_Crystal_6ch_Only	RMSE=1.4806	R2=0.7421	0.0000	Rho=0.8280;Cat=0.1269;Modes={'Crystal_Only': 4, 'Crystal_Plus_ResFluid': 1, 'Joint_Injected_Fluid': 0}
+Wall1_MolNetV6_FreeSolv	LangV6_Crystal_12ch_Only	RMSE=1.4505	R2=0.7525	0.0000	Rho=0.8499;Cat=0.1194;Modes={'Crystal_Only': 4, 'Crystal_Plus_ResFluid': 1, 'Joint_Injected_Fluid': 0}
+Wall1_MolNetV6_FreeSolv	LangV6_3Way_MDL_Hybrid	RMSE=1.4330	R2=0.7583	0.0000	Rho=0.8508;Cat=0.1134;Modes={'Crystal_Only': 4, 'Crystal_Plus_ResFluid': 1, 'Joint_Injected_Fluid': 0}
+Wall2_2RegASTFixpoint	LangV5_1Reg_CertifiedAST	Solve=0.5000	NRMSE=0.6181	0.0000	PruneUnst=0.00
+Wall2_2RegASTFixpoint	LangV6_2Reg_SynthesizedAST	Solve=1.0000	NRMSE=0.0583	0.0000	PruneUnst=1.00
+Wall3_PolymorphicV6	Static_Uniform_Router	Solve=0.7833	WPDE=0.4000	0.0000	R5=0.7778;Esc=0.00
+Wall3_PolymorphicV6	PolymorphicOnlineLangV5	Solve=0.8111	WPDE=0.5111	0.0000	R5=0.8333;Esc=0.00
+Wall3_PolymorphicV6	PolymorphicOnlineLangV6	Solve=0.8667	WPDE=0.7333	0.0000	R5=0.8889;Esc=0.42
