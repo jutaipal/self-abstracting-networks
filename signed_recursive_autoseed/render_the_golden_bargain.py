@@ -124,15 +124,18 @@ def compose_the_golden_bargain_score() -> SymbolicScore:
     ]:
         score.add(NoteEvent("cello", sb, db, mn, velocity=vel, bend_to=bto, vibrato_cents=14.0, darkness=0.10))
 
-    # Act I Early Singer / Ethereal Soprano Vocalise ("Light in o-pen air...")
+    # Act I Early Singer (natural crisp cadence ~0.6–1.1s per word: "Light in o-pen air")
     for sb, db, mn, bto, vel, lyr, vow, br in [
-        (8.0,  3.2, 74, None, 0.52, "Light",  "ah", False),  # D5 over Gmaj9
-        (12.0, 3.4, 73, 74,   0.50, "in",     "oo", True),   # C#5 -> D5 over A
-        (16.0, 2.0, 78, None, 0.54, "o-",     "oh", False),  # F#5 over Dmaj9
-        (18.0, 2.0, 76, None, 0.50, "pen",    "eh", False),  # E5
-        (20.0, 3.8, 74, None, 0.52, "air",    "ah", True),   # D5 over Gmaj7
+        (8.0,  1.4, 74, None, 0.72, "Light",  "ay", False),
+        (9.5,  0.8, 73, None, 0.66, "in",     "ih", False),
+        (10.5, 1.0, 74, None, 0.70, "o-",     "ow", False),
+        (11.5, 1.0, 76, None, 0.68, "pen",    "eh", False),
+        (12.75, 1.8, 74, None, 0.72, "air",   "eh", True),
+        (18.0, 1.4, 78, None, 0.72, "Light",  "ay", False),
+        (19.5, 0.8, 76, None, 0.66, "in",     "ih", False),
+        (20.5, 1.8, 74, None, 0.70, "air",    "eh", True),
     ]:
-        score.add(NoteEvent("vocal", sb, db, mn, velocity=vel, bend_to=bto, lyric=lyr, vowel=vow, breath_after=br, vibrato_cents=14.0, meta={"choir_width": 0.65}))
+        score.add(NoteEvent("vocal", sb, db, mn, velocity=vel, bend_to=bto, lyric=lyr, vowel=vow, breath_after=br, vibrato_cents=14.0, meta={"choir_width": 0.35}))
 
     # ------------------------------------------------------------------
     # ACT II (Bars 7–14, beats 28–60): COPYRIGHT ENTERS (NOBLE MINOR SHADOW!)
@@ -195,13 +198,14 @@ def compose_the_golden_bargain_score() -> SymbolicScore:
     ]:
         score.add(NoteEvent("cello", sb, db, mn, velocity=vel, bend_to=bto, vibrato_cents=12.0, darkness=0.72))
 
-    # Act II Hushed Dark Alto Vocalise ("Sha-dow falls...")
+    # Act II Dark Alto Lyric Phrase ("Sha-dow falls...")
     for sb, db, mn, vel, lyr, vow, br in [
-        (32.0, 3.6, 62, 0.42, "Sha-",  "ah", False),  # D4 over Bb (warm major 3rd!)
-        (36.0, 3.6, 62, 0.40, "dow",   "oh", False),  # D4 over Gm (5th!)
-        (40.0, 3.6, 61, 0.42, "falls", "oo", True),   # C#4 over A7 (leading tone!)
+        (32.5, 1.2, 62, 0.68, "Sha-",  "ah", False),
+        (33.8, 1.2, 62, 0.66, "dow",   "ow", False),
+        (36.0, 2.0, 62, 0.70, "falls", "ao", True),
+        (40.5, 1.6, 61, 0.66, "dark",  "ah", True),
     ]:
-        score.add(NoteEvent("vocal", sb, db, mn, velocity=vel, lyric=lyr, vowel=vow, breath_after=br, vibrato_cents=11.0, darkness=0.70, meta={"choir_width": 0.80}))
+        score.add(NoteEvent("vocal", sb, db, mn, velocity=vel, lyric=lyr, vowel=vow, breath_after=br, vibrato_cents=11.0, darkness=0.65, meta={"choir_width": 0.35}))
 
     # ------------------------------------------------------------------
     # ACT III (Bars 15–23, beats 60–96): PATENT ECHOES (DEEPEST DARKNESS!)
@@ -271,14 +275,14 @@ def compose_the_golden_bargain_score() -> SymbolicScore:
     ]:
         score.add(NoteEvent("cello", sb, db, mn, velocity=vel, bend_to=bto, vibrato_cents=11.0, darkness=0.82))
 
-    # Act III Dark Cathedral Choral Sigh ("Locked in stone...")
+    # Act III Dark Lyric Phrase ("Locked in stone...")
     for sb, db, mn, vel, lyr, vow, br in [
-        (64.0, 3.8, 58, 0.44, "Locked", "oo", False),  # Bb3 over Eb (pure 5th!)
-        (68.0, 3.8, 60, 0.44, "in",     "oo", False),  # C4 over Cm (root!)
-        (72.0, 3.8, 57, 0.44, "stone",  "mm", True),   # A3 over A7 (root!)
-        (80.0, 3.8, 63, 0.48, "dark",   "oh", True),   # Eb4 over Eb (pure root!)
+        (64.5, 1.3, 58, 0.70, "Locked", "ao", False),
+        (66.0, 0.8, 58, 0.66, "in",     "ih", False),
+        (68.0, 2.0, 60, 0.72, "stone",  "ow", True),
+        (80.5, 1.8, 63, 0.74, "dark",   "ah", True),
     ]:
-        score.add(NoteEvent("vocal", sb, db, mn, velocity=vel, lyric=lyr, vowel=vow, breath_after=br, vibrato_cents=10.0, darkness=0.85, meta={"choir_width": 0.90}))
+        score.add(NoteEvent("vocal", sb, db, mn, velocity=vel, lyric=lyr, vowel=vow, breath_after=br, vibrato_cents=11.0, darkness=0.70, meta={"choir_width": 0.35}))
 
     # ------------------------------------------------------------------
     # ACT IV (Bars 24–32, beats 96–132): LIGHT FROM THE TRADEOFF (Lydian Sunrise!)
@@ -339,19 +343,19 @@ def compose_the_golden_bargain_score() -> SymbolicScore:
     ]:
         score.add(NoteEvent("cello", sb, db, mn, velocity=vel, bend_to=bto, vibrato_cents=16.0, darkness=0.10))
 
-    # Act IV Rising Solo Vocalise ("Through the bar-gain, light re-turns...")
+    # Act IV Rising Solo Vocal ("Through the bar-gain, light re-turns, bright now")
     for sb, db, mn, bto, vel, lyr, vow, br in [
-        (96.0,  3.2, 71, None, 0.56, "Through", "oo", False),  # B4 over Gmaj7
-        (100.0, 1.8, 73, None, 0.58, "the",     "eh", False),  # C#5 over A6/9
-        (102.0, 2.0, 74, None, 0.62, "bar-",    "ah", False),  # D5
-        (104.0, 3.4, 74, None, 0.60, "gain,",   "eh", True),   # D5 over Bm9
-        (108.0, 3.6, 78, None, 0.66, "light",   "ah", False),  # F#5 over Dmaj9!
-        (112.0, 2.0, 79, None, 0.68, "re-",     "eh", False),  # G5 over Gmaj7
-        (114.0, 2.0, 81, None, 0.72, "turns",   "ah", True),   # A5!
-        (124.0, 3.8, 79, 81,   0.74, "bright",  "ah", False),  # G5 -> A5 over Gmaj9
-        (128.0, 3.8, 81, None, 0.76, "now",     "oh", True),   # A5 over A13sus4 -> lifts into Reconciliation!
+        (96.5,  1.2, 71, None, 0.76, "Through", "oo", False),
+        (97.8,  0.7, 71, None, 0.70, "the",     "eh", False),
+        (100.0, 1.1, 73, None, 0.78, "bar-",    "ah", False),
+        (101.2, 1.5, 74, None, 0.80, "gain,",   "eh", True),
+        (108.0, 1.4, 78, None, 0.84, "light",   "ay", False),
+        (109.6, 0.8, 76, None, 0.78, "re-",     "iy", False),
+        (110.5, 1.8, 78, None, 0.86, "turns,",  "er", True),
+        (124.5, 1.5, 79, 81,   0.86, "bright",  "ay", False),
+        (126.2, 1.8, 81, None, 0.88, "now",     "aw", True),
     ]:
-        score.add(NoteEvent("vocal", sb, db, mn, velocity=vel, bend_to=bto, lyric=lyr, vowel=vow, breath_after=br, vibrato_cents=16.0, meta={"choir_width": 0.55}))
+        score.add(NoteEvent("vocal", sb, db, mn, velocity=vel, bend_to=bto, lyric=lyr, vowel=vow, breath_after=br, vibrato_cents=15.0, meta={"choir_width": 0.35}))
 
     # ------------------------------------------------------------------
     # ACT V (Bars 33–44, beats 132–180): KINTSUGI RECONCILIATION & BEAUTIFUL ENDING!
@@ -428,23 +432,22 @@ def compose_the_golden_bargain_score() -> SymbolicScore:
     ]:
         score.add(NoteEvent("cello", sb, db, mn, velocity=vel, bend_to=bto, vibrato_cents=18.0 if sb < 156 else 14.0, darkness=0.05))
 
-    # Act V Soaring Vocalise + Cello Duet ("Bound in gold, shared once more, home in light...")
+    # Act V Soaring Vocal + Cello Duet (crisp natural phrasing: "Bound in gold, shared once more, all free, home in light")
     for sb, db, mn, bto, vel, lyr, vow, br in [
-        (132.0, 3.6, 78, None, 0.76, "Bound",  "ah", False),  # F#5 over Dmaj9 (3rd above cello D5!)
-        (136.0, 1.8, 74, None, 0.72, "in",     "eh", False),  # D5 over Bm9
-        (138.0, 2.0, 78, None, 0.78, "gold,",  "oh", True),   # F#5
-        (140.0, 3.6, 79, 81,   0.82, "shared", "ah", False),  # G5 -> A5 over Gmaj7#11!
-        (144.0, 1.8, 76, None, 0.74, "once",   "oh", False),  # E5 over A6/9
-        (146.0, 2.0, 78, None, 0.78, "more,",  "oh", True),   # F#5
-        (148.0, 3.6, 81, None, 0.80, "all",    "ah", False),  # A5 radiant zenith over Dmaj9!
-        (152.0, 3.8, 78, 76,   0.72, "free",   "eh", True),   # F#5 -> E5 gentle release into coda
-        # Tender final coda whisper
-        (160.0, 3.6, 74, None, 0.54, "home",   "oh", False),  # D5 over Dmaj9
-        (164.0, 3.6, 71, None, 0.50, "in",     "oo", False),  # B4 over Bm9
-        (172.0, 3.6, 73, 74,   0.48, "light",  "ah", True),   # C#5 -> D5 luminous resolution!
-        (176.0, 6.0, 74, None, 0.42, "ah",     "oo", True),   # D5 fading peacefully into silence
+        (132.5, 1.3, 78, None, 0.90, "Bound",  "aw", False),
+        (133.9, 0.7, 74, None, 0.84, "in",     "ih", False),
+        (134.8, 1.6, 78, None, 0.92, "gold,",  "ow", True),
+        (140.5, 1.3, 79, 81,   0.94, "shared", "eh", False),
+        (142.0, 0.8, 76, None, 0.86, "once",   "ah", False),
+        (143.0, 1.6, 78, None, 0.92, "more,",  "oh", True),
+        (148.5, 1.2, 81, None, 0.94, "all",    "ao", False),
+        (150.0, 2.0, 78, 76,   0.88, "free",   "iy", True),
+        # Tender final coda ("home in light")
+        (160.5, 1.4, 74, None, 0.76, "home",   "ow", False),
+        (162.1, 0.8, 71, None, 0.70, "in",     "ih", False),
+        (163.2, 2.0, 74, None, 0.78, "light",  "ay", True),
     ]:
-        score.add(NoteEvent("vocal", sb, db, mn, velocity=vel, bend_to=bto, lyric=lyr, vowel=vow, breath_after=br, vibrato_cents=16.0, meta={"choir_width": 0.65}))
+        score.add(NoteEvent("vocal", sb, db, mn, velocity=vel, bend_to=bto, lyric=lyr, vowel=vow, breath_after=br, vibrato_cents=15.0, meta={"choir_width": 0.35}))
 
     # Final Dmaj9 arpeggio chord (Bar 44)
     for idx, mn in enumerate([50, 57, 62, 66, 73, 76, 81, 86]):
