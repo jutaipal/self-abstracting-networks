@@ -1,0 +1,4 @@
+'Detector.archive_exact' depends on axioms: [propext]
+'Detector.second_exact' depends on axioms: [propext]
+'Detector.challenge_exact' depends on axioms: [propext]
+'Detector.upper_bound' depends on axioms: [propext, Quot.sound]
