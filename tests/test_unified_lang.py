@@ -126,3 +126,142 @@ def test_pillar2_reconvergent_nand_xor_and_deep_multiplier():
     obs_m = dag_topo_backward_observability(mult16, p_m)
     assert np.all((p_m >= 0.0) & (p_m <= 1.0))
     assert np.all((obs_m >= 0.0) & (obs_m <= 1.0))
+
+
+def test_pillar3_smiles_parser_scaffolds_and_topocycle():
+    """Verify pure-Python SMILES parser (zero RDKit), Bemis-Murcko scaffold separation,
+    and FIXPOINT_MINPLUS + CYCLE_BASIS fused-ring detection."""
+    from san.lang import extract_molecular_graph_primitives, parse_smiles_to_graph
+
+    # Benzene, Naphthalene (2 fused rings -> 2 junction atoms!), Ethanol (acyclic), Indole ([nH])
+    m_benz = parse_smiles_to_graph("c1ccccc1", y=-2.0)
+    m_naph = parse_smiles_to_graph("c1ccc2ccccc2c1", y=-3.6)
+    m_eth = parse_smiles_to_graph("CCO", y=1.1)
+    m_ind = parse_smiles_to_graph("c1ccc2[nH]ccc2c1", y=-1.5)
+    assert all(m is not None for m in (m_benz, m_naph, m_eth, m_ind))
+    assert m_benz.scaffold_id != m_naph.scaffold_id
+    assert m_eth.scaffold_id.startswith("ACYCLIC_")
+    # Indole [nH] must have exactly 1 explicit H on N!
+    n_idx = m_ind.atoms.index("N")
+    assert m_ind.n_hydrogens[n_idx] == 1.0
+
+    pr = extract_molecular_graph_primitives([m_benz, m_naph, m_eth, m_ind])
+    names = pr["unified_topocycle_names"]
+    X = pr["unified_topocycle"]
+    fused_col = names.index("CYCLE_FUSED_ATOMS")
+    diam_col = names.index("MINPLUS_DIAM")
+    assert X[0, fused_col] == 0.0  # Benzene: 1 ring, 0 fused atoms
+    assert X[1, fused_col] == 2.0  # Naphthalene: 2 fused junction atoms!
+    assert X[2, fused_col] == 0.0  # Ethanol: acyclic
+    assert X[1, diam_col] == 5.0   # Naphthalene topological diameter == 5
+
+
+def test_pillar4_continuous_degenerate_pwm_and_random_null():
+    """Verify discover_denovo_pwms_fhs recovers degenerate variable-width motifs (e.g. TGANTCA)
+    under 5% ±9.0 spikes while returning 0 PWMs on pure random ACGT null."""
+    from san.fhs import discover_denovo_pwms_fhs, extract_denovo_pwm_features
+
+    rng = np.random.default_rng(3042)
+    N, L = 1000, 120
+    bases = np.array(list("ACGT"))
+    seqs = []
+    occ = np.zeros((N, 2), dtype=np.float64)
+    for i in range(N):
+        arr = rng.choice(bases, size=L)
+        if rng.random() < 0.28:
+            # Degenerate 7-bp AP-1: TGA[ACGT]TCA
+            mid = str(rng.choice(bases))
+            pos = int(rng.integers(5, 50))
+            arr[pos : pos + 7] = list(f"TGA{mid}TCA")
+            occ[i, 0] = 1.0
+        if rng.random() < 0.28:
+            # Exact 6-bp E-box: CACGTG
+            pos = int(rng.integers(60, 105))
+            arr[pos : pos + 6] = list("CACGTG")
+            occ[i, 1] = 1.0
+        seqs.append("".join(arr))
+    y = 2.4 * occ[:, 0] - 2.0 * occ[:, 1] + rng.normal(scale=0.4, size=N)
+    sp = rng.choice(N, size=50, replace=False)
+    y[sp] += rng.choice((-1.0, 1.0), size=50) * 9.0
+    splits = [arr for arr in np.array_split(np.arange(N), 4)]
+
+    res = discover_denovo_pwms_fhs(seqs, y, splits, max_pwms=10)
+    assert len(res.pwms) >= 2
+    X_f, names = extract_denovo_pwm_features(seqs[:40], res.pwms, n_prox_top=2)
+    assert X_f.shape[0] == 40 and X_f.shape[1] == len(names)
+
+    # Pure random ACGT null with identical 5% ±9.0 spikes -> 0 PWMs!
+    seqs_n = ["".join(rng.choice(bases, size=L)) for _ in range(N)]
+    y_n = rng.normal(scale=0.5, size=N)
+    y_n[sp] += rng.choice((-1.0, 1.0), size=50) * 9.0
+    res_n = discover_denovo_pwms_fhs(seqs_n, y_n, splits, max_pwms=10)
+    assert len(res_n.pwms) == 0, [p.consensus for p in res_n.pwms]
+
+
+def test_pillar5_anytime_kraft_ville_and_eb_registry():
+    """Verify monotonic anytime Kraft-Ville penalty and sign-invariant EB macro promotion."""
+    from san.lang import MacroRegistryEntry, anytime_kraft_ville_penalty_bits
+
+    b1 = anytime_kraft_ville_penalty_bits(1, alpha=0.05)
+    b10 = anytime_kraft_ville_penalty_bits(10, alpha=0.05)
+    b100 = anytime_kraft_ville_penalty_bits(100, alpha=0.05)
+    assert 4.0 < b1 < b10 < b100
+    # Sign-invariant Variance-Component EB promotes opposite-sign (+1.2, -1.2) reuse!
+    ent = MacroRegistryEntry(name="DAG_BP_SW", modality="dag_logic")
+    ent.update_eb(+1.2, 0.05)
+    assert not ent.promoted
+    ent.update_eb(-1.2, 0.05)
+    assert ent.promoted and ent.tau2_eb > 1.4
+
+
+def test_pillar6_egraph_confluence_and_semantic_4nand_xor():
+    """Verify E-Graph algebraic saturation, 100% permutation confluence, and FHS semantic collapse."""
+    from san.lang import Const, EGraph, Op, Var, compile_and_compress_expr, eval_expr_numpy
+
+    rng = np.random.default_rng(77)
+    a, b, x = Var("a"), Var("b"), Var("x")
+    n1 = Op("NAND", a, b)
+    nand_xor = Op("NAND", Op("NAND", a, n1), Op("NAND", b, n1))
+    env = {"a": rng.integers(0, 2, size=64).astype(float), "b": rng.integers(0, 2, size=64).astype(float)}
+    opt, st = compile_and_compress_expr(nand_xor, env_probe=env, library_hints=[Op("XOR", a, b)])
+    assert opt.describe() == "XOR(a, b)"
+    assert st["bits_saved"] > 20.0
+
+    # Spectral cancellation: ADD(SUB(x, NBR_MEAN(x)), NBR_MEAN(x)) ==> x
+    expr_spec = Op("ADD", Op("SUB", x, Op("NBR_MEAN", x)), Op("NBR_MEAN", x))
+    opt2, _ = compile_and_compress_expr(expr_spec)
+    assert opt2.describe() == "x"
+
+
+def test_pillar7_robust_fhs_vc_eb_beats_gaussian_under_outliers_and_null():
+    """Verify Robust_FHS_VC_EB recovers weak random-sign signals under 10x hetero + 5% spikes
+    while keeping 0% FWER on a matched outlier pure-noise null."""
+    from san.lang import run_multitask_eb_pool
+
+    rng = np.random.default_rng(505)
+    M, n_tr, n_va, n_te, d = 8, 500, 250, 400, 8
+    tasks_sig, tasks_null = [], []
+    for m in range(M):
+        n_tot = n_tr + n_va + n_te
+        X = rng.normal(size=(n_tot, d))
+        Phi = np.column_stack([X, X[:, 1] * X[:, 2], rng.normal(size=(n_tot, 80))])
+        s1 = 1.0 if (m % 2 == 0) else -1.0
+        s2 = 1.0 if ((m // 2) % 2 == 0) else -1.0
+        yc = s1 * 0.22 * X[:, 0] + s2 * 0.22 * (X[:, 1] * X[:, 2])
+        sig = 0.20 + 0.90 * (X[:, 3] ** 2)
+        eps = rng.normal(size=n_tot) * sig
+        sp = rng.choice(n_tot, size=int(0.05 * n_tot), replace=False)
+        eps[sp] += rng.choice((-1.0, 1.0), size=len(sp)) * 10.0
+        ys = yc + eps
+        i1, i2 = n_tr, n_tr + n_va
+        tasks_sig.append((Phi[:i1], Phi[i1:i2], Phi[i2:], ys[:i1], ys[i1:i2], yc[i2:]))
+        tasks_null.append((Phi[:i1], Phi[i1:i2], Phi[i2:], eps[:i1], eps[i1:i2], np.zeros(n_te)))
+
+    res_g = run_multitask_eb_pool(tasks_sig, method="gaussian_vc_eb")
+    res_r = run_multitask_eb_pool(tasks_sig, method="robust_fhs_vc_eb")
+    assert {0, d}.issubset(set(res_r.selected_features)), res_r.selected_features
+    assert res_r.mean_test_r2 > res_g.mean_test_r2 + 0.5
+
+    res_null = run_multitask_eb_pool(tasks_null, method="robust_fhs_vc_eb")
+    assert len(res_null.selected_features) == 0, res_null.selected_features
+

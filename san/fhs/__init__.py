@@ -67,7 +67,11 @@ from san.fhs.noise_primitives import (
 )
 from san.fhs.sequence import (
     DeNovoMotifDiscoveryResult,
+    DeNovoPWM,
+    DeNovoPWMDiscoveryResult,
     discover_denovo_motifs_fhs,
+    discover_denovo_pwms_fhs,
+    extract_denovo_pwm_features,
     extract_denovo_sequence_features,
 )
 
@@ -76,6 +80,8 @@ __all__ = [
     "CrossSplitBurstGateResult",
     "DESCRIPTOR_KEYS",
     "DeNovoMotifDiscoveryResult",
+    "DeNovoPWM",
+    "DeNovoPWMDiscoveryResult",
     "DormantRecord",
     "FHSAnisotropicResult",
     "FHSDirector",
@@ -102,6 +108,8 @@ __all__ = [
     "cross_split_consistent_burst_gate",
     "diagnose_noise_character",
     "discover_denovo_motifs_fhs",
+    "discover_denovo_pwms_fhs",
+    "extract_denovo_pwm_features",
     "extract_denovo_sequence_features",
     "fhs_anisotropic_operator",
     "fhs_factorial_decomposition",
