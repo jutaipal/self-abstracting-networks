@@ -34,17 +34,19 @@ Following `AGENTS.md` (*Pioneering and communicating to stronger future models*)
 
 ---
 
-## Wall 4 — Rotated High-Order Nested Objects (`S6_NestedIntrinsicDim`) — `SUBSTANTIALLY RESOLVED on fhs-sgl-synthesis`
+## Wall 4 — Rotated High-Order Nested Objects (`S6_NestedIntrinsicDim`) — `SOLVED on fhs-sgl-synthesis`
 - **Classification:** **Capability / Search Wall (F43)**.
 - **Goal:** Recover exact rotated compositional primitives for a 1D periodic + 2D radial shell + 3D triple product embedded in an unknown orthonormal rotation $Q \in O(20)$ (12 orthogonal noise dimensions).
 - **Prior observation (`69fc522`):** `FHS_Graph_Crystal` stopped at `ID RMSE = 1.564` (`OOD = 3.104`, `2.0` nodes) and `Ensemble_Disjoint` hit `ID RMSE = 1.883` (`OOD = 3.557`, `43.8%` Cat) because (a) small-$N$ (`400`/replica) MLPs in $\mathbb{R}^{20}$ had `M_grad` `reproducible_dim = 1` (blind to both the 2D radial and 3D triple terms!), and (b) inside any degenerate 3D eigenspace, `M_grad` eigenvectors are unidentifiable up to $O(3)$.
-- **Resolution (`fhs-sgl-synthesis`):** Implemented BOTH replica-level cross-replica 3rd-order tensor FHS + Stiefel CP alignment (`fhs_tensor3_cp_subspace`) AND data-level split-half Stein 2nd-order ($M_2 = \mathbb{E}[r(x x^\top - I)]$) + squared-residual Stein ($S_2 = \mathbb{E}[(\min(r^2, q_{98}) - \mu)(x x^\top - I)]$) + split-half 3rd-order Stiefel CP (`fhs_stein_data_subspaces`), wired into `FHSDirector` and `IterativeFHSLoop`.
-- **Verified observed result (`results/wall4_tensor3_results.json`, 3 seeds A/B, exact `SO(3)` Givens alignment):**
-  - `FHS_Crystal_Tensor3CP` (115 FLOPs vs 44,032 Ensemble = 383× faster): recovers **all three** rotated nested objects (`tanh`, `xor3(U_3^T x)`, `exp(-γ ||U_2^T x||²)`) in exactly `3.00` nodes on **3/3 seeds**, cutting ID RMSE `1.5652 → 0.9752` (`1.61×` vs NoT3, `1.93×` vs Ensemble) and OOD RMSE `3.1069 → 1.6909` (`2.11×` vs Ensemble).
-  - `IterativeFHSLoop_Tensor3CP` (129 FLOPs): `ID = 0.8049`, `OOD = 1.4796`, `OOD Cat = 16.17%` (`5.33` nodes).
-  - `FHS_BiDir_Tensor3CP` (3,987 FLOPs): `ID = 0.6979` (`2.70×` vs Ensemble), `OOD = 1.3112` (`2.72×` vs Ensemble), `OOD Cat = 12.94%` (`3.38×` drop from `43.72%`).
-  - `S1_PureNoise` (3/3 seeds): **`0.00` nodes, `0` FLOPs, `0.00%` Cat** across all arms!
-- **Honest remaining boundary (for stronger future models):** At finite $N_{\text{disc}} = 1600$ in $\mathbb{R}^{20}$, the closed-form Stein subspace basis retains small finite-sample angular error (~0.15 rad) and Round 1 sometimes selects `tanh(u^T x)` instead of `sin(1.5 u^T x)`, leaving `Crystal ID RMSE = 0.985` rather than the `< 0.25` noise floor. Joint nonlinear Riemannian refinement of $(u_0, U_2, B_3)$ on `X_disc` (with MDL quantization tax) is the clear next unlock.
+- **Stage 5 intermediate result (`c3bfbe3`, closed-form Stein + Stiefel CP without VarPro):** Implementing replica-level `fhs_tensor3_cp_subspace` (exact `SO(3)` Givens alignment) + data-level split-half Stein `fhs_stein_data_subspaces` recovered all 3 nested objects on 3/3 seeds (`ID = 0.9752`, `OOD = 1.6909`, `3.00` nodes at `115` FLOPs; `FHS_BiDir` `ID = 0.6979`, `OOD = 1.3112`), leaving a ~0.15 rad finite-$N$ angular gap and a `tanh` vs `sin` 1D approximation gap (target set: `< 0.25` ID RMSE without any neural residual).
+- **Stage 7 full resolution (`fhs-sgl-synthesis`, VarPro Riemannian/Stiefel Refinement):** Added `FHSGraph.refine_continuous_subspaces(...)` in `san/fhs/graph.py` (pure NumPy/SciPy Golub–Pereyra Variable Projection with QR Stiefel retraction + reversible `tanh -> sin` periodic upgrade, fit strictly on `(X_disc, y_disc)` and committed ONLY if untouched `(X_cf, y_cf)` NLL improves by `> 6.0` bits, otherwise rolled back identically).
+- **Verified observed result (`results/wall4_tensor3_results.json`, 3 seeds A/B, 97.0s):**
+  - **`FHS_Crystal_Tensor3CP` (115 FLOPs vs 44,032 Ensemble = 383× faster, ZERO neural residual!):** recovers exact `sin(1.50*u^T x)`, `exp(-0.50*||U_2^T x||^2)`, and `xor3(U_3^T x)` in `3.00` nodes on **3/3 seeds**, dropping **ID RMSE `1.5488 → 0.2476`** (**7.59× win** over `Ensemble_Disjoint = 1.8799`, beating the `< 0.25` target!), **OOD RMSE `3.1026 → 0.3517`** (**10.16× win** over Ensemble `3.5732`), and **OOD Cat% `44.33% → 0.28%`** (**158× reduction**)! Per-seed ID RMSE: `0.1113, 0.4151, 0.2165`.
+  - `FHS_BiDir_Tensor3CP` (1,406 FLOPs — neural residual only gates on 1/3 seeds!): `ID = 0.2428`, `OOD = 0.3522`, `OOD Cat = 0.39%`.
+  - `IterativeFHSLoop_Tensor3CP` (118 FLOPs): `ID = 0.2775`, `OOD = 0.3979`, `OOD Cat = 0.39%`.
+  - `S1_PureNoise` (3/3 seeds): **`0.00` nodes, `0` FLOPs, `0.00%` Cat, `ID/OOD = 0.0225`** across ALL arms!
+- **Honest remaining boundary:** On 1 of 3 seeds (`seed=1`, `ID = 0.4151`), L-BFGS-B stops in a slightly suboptimal local basin of `xor3` orientation compared to `seed=0` (`0.1113`), showing that multi-start or analytic Riemannian gradients (instead of finite-difference L-BFGS-B) could tighten worst-seed variance further.
+
 
 ---
 

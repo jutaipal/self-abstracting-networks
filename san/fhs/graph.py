@@ -765,3 +765,205 @@ class FHSGraph:
         if self.neural_residual is not None and self.neural_residual.alpha > 1e-4:
             eq += f" + {self.neural_residual.alpha:.2f}*NeuralRes(h={self.neural_residual.hidden_dim})"
         return eq
+
+    def refine_continuous_subspaces(
+        self,
+        X_disc: np.ndarray,
+        y_disc: np.ndarray,
+        X_cf: np.ndarray,
+        y_cf: np.ndarray,
+        *,
+        nll_fn: Optional[Callable[[np.ndarray, np.ndarray, np.ndarray], float]] = None,
+        fit_readout_fn: Optional[Callable[["FHSGraph", np.ndarray, np.ndarray], None]] = None,
+        min_gain_bits: float = 6.0,
+        maxiter: int = 60,
+    ) -> float:
+        """Reversible Variable-Projection (VarPro) Riemannian/Stiefel subspace refinement (Remaining Wall A).
+
+        Pure NumPy/SciPy (zero torch!). Jointly refines continuous oblique vectors `vec`,
+        QR-retracted orthonormal subspace bases `basis` (`radial_exp`, `xor3`), and scalar
+        parameters (`freq`, `phase`, `gamma`, `scale`) strictly on `(X_disc, y_disc)` while
+        solving the linear readout analytically at every step (Golub-Pereyra VarPro).
+        Also tests upgrading oblique `tanh(u^T x)` nodes to `sin(freq * u^T x + phase)` when
+        a periodic mode is present.
+
+        Commits the refined parameters ONLY IF untouched confirmation NLL on `(X_cf, y_cf)`
+        improves by strictly more than `min_gain_bits`; otherwise rolls back identically!
+        Returns realized confirmation NLL gain in bits (`0.0` if rolled back or no tunable nodes).
+        """
+        import copy
+        from scipy.optimize import minimize
+
+        if not self.nodes:
+            return 0.0
+
+        X_tr = np.asarray(X_disc, dtype=np.float64)
+        y_tr = np.asarray(y_disc, dtype=np.float64).ravel()
+        X_va = np.asarray(X_cf, dtype=np.float64)
+        y_va = np.asarray(y_cf, dtype=np.float64).ravel()
+        n_tr = len(y_tr)
+        if n_tr < 40:
+            return 0.0
+
+        def _default_nll(yt: np.ndarray, yp: np.ndarray, _x: np.ndarray) -> float:
+            mse = max(float(np.mean((yt - yp) ** 2)), 1e-12)
+            return 0.5 * float(len(yt)) * math.log2(2.0 * math.pi * math.e * mse)
+
+        eval_nll = _default_nll if nll_fn is None else nll_fn
+        do_fit = (lambda g, x, y: g.fit_readout(x, y)) if fit_readout_fn is None else fit_readout_fn
+
+        # Identify nodes with continuous subspace parameters
+        def _tunable_indices(nodes_list: List[FHSNode]) -> List[int]:
+            idxs: List[int] = []
+            for idx_n, nd in enumerate(nodes_list):
+                if nd.children:
+                    continue
+                if "basis" in nd.params and nd.op in ("radial_exp", "radial_norm", "xor3"):
+                    idxs.append(idx_n)
+                elif "vec" in nd.params and nd.op in ("sin", "cos", "tanh", "exp_neg_sq", "oblique", "square"):
+                    idxs.append(idx_n)
+            return idxs
+
+        if not _tunable_indices(self.nodes):
+            return 0.0
+
+        base_nll = eval_nll(y_va, self.predict_crystal(X_va), X_va)
+
+        def _run_varpro_on_copy(g_cand: "FHSGraph") -> Tuple["FHSGraph", float]:
+            t_idxs = _tunable_indices(g_cand.nodes)
+            if not t_idxs:
+                return g_cand, base_nll
+
+            # Pack tunable parameters into a flat vector theta0
+            specs: List[Tuple[int, str, Tuple[int, ...], int, int]] = []
+            chunks: List[np.ndarray] = []
+            pos = 0
+            for idx_n in t_idxs:
+                nd = g_cand.nodes[idx_n]
+                if "basis" in nd.params:
+                    B0 = np.asarray(nd.params["basis"], dtype=np.float64)
+                    sz = int(B0.size)
+                    specs.append((idx_n, "basis", B0.shape, pos, pos + sz))
+                    chunks.append(B0.ravel())
+                    pos += sz
+                    if nd.op == "radial_exp":
+                        g0 = max(float(nd.params.get("gamma", 0.5)), 1e-3)
+                        specs.append((idx_n, "log_gamma", (1,), pos, pos + 1))
+                        chunks.append(np.array([math.log(g0)], dtype=np.float64))
+                        pos += 1
+                elif "vec" in nd.params:
+                    v0 = np.asarray(nd.params["vec"], dtype=np.float64)
+                    sz = int(v0.size)
+                    specs.append((idx_n, "vec", v0.shape, pos, pos + sz))
+                    chunks.append(v0.ravel())
+                    pos += sz
+                    if nd.op in ("sin", "cos"):
+                        specs.append((idx_n, "freq", (1,), pos, pos + 1))
+                        chunks.append(np.array([float(nd.params.get("freq", 1.5))], dtype=np.float64))
+                        pos += 1
+                        specs.append((idx_n, "phase", (1,), pos, pos + 1))
+                        chunks.append(np.array([float(nd.params.get("phase", 0.0))], dtype=np.float64))
+                        pos += 1
+                    elif nd.op == "tanh":
+                        specs.append((idx_n, "scale", (1,), pos, pos + 1))
+                        chunks.append(np.array([float(nd.params.get("scale", 1.0))], dtype=np.float64))
+                        pos += 1
+                    elif nd.op == "exp_neg_sq":
+                        g0 = max(float(nd.params.get("gamma", 0.5)), 1e-3)
+                        specs.append((idx_n, "log_gamma", (1,), pos, pos + 1))
+                        chunks.append(np.array([math.log(g0)], dtype=np.float64))
+                        pos += 1
+
+            theta0 = np.concatenate(chunks)
+            if len(theta0) == 0 or len(theta0) > 120:
+                return g_cand, base_nll
+
+            # Pre-evaluate non-tunable nodes once (fixed columns during VarPro!)
+            t_set = set(t_idxs)
+            K = len(g_cand.nodes)
+            fixed_cols: Dict[int, np.ndarray] = {}
+            cache_fixed: Dict[int, np.ndarray] = {}
+            for idx_n, nd in enumerate(g_cand.nodes):
+                if idx_n not in t_set:
+                    fixed_cols[idx_n] = nd.eval_node(X_tr, cache_fixed)
+
+            def _apply_theta(g_obj: "FHSGraph", th: np.ndarray) -> None:
+                for idx_n, kind, shp, s0, s1 in specs:
+                    nd = g_obj.nodes[idx_n]
+                    sl = th[s0:s1]
+                    if kind == "basis":
+                        B_raw = sl.reshape(shp)
+                        Q_b, _ = np.linalg.qr(B_raw)
+                        nd.params["basis"] = Q_b
+                    elif kind == "vec":
+                        v_raw = sl.reshape(shp)
+                        vn = float(np.linalg.norm(v_raw))
+                        nd.params["vec"] = v_raw / max(vn, 1e-8)
+                    elif kind == "log_gamma":
+                        nd.params["gamma"] = float(np.exp(np.clip(sl[0], -4.0, 2.5)))
+                    elif kind == "freq":
+                        nd.params["freq"] = float(np.clip(sl[0], 0.25, 5.0))
+                    elif kind == "phase":
+                        nd.params["phase"] = float(sl[0])
+                    elif kind == "scale":
+                        nd.params["scale"] = float(np.clip(sl[0], 0.15, 6.0))
+
+            y_mean = float(np.mean(y_tr))
+            yc = y_tr - y_mean
+            reg_k = 1e-4 * np.eye(K, dtype=np.float64)
+
+            def _varpro_loss(th: np.ndarray) -> float:
+                _apply_theta(g_cand, th)
+                Phi = np.empty((n_tr, K), dtype=np.float64)
+                c_loc: Dict[int, np.ndarray] = {}
+                for idx_n, nd in enumerate(g_cand.nodes):
+                    if idx_n in fixed_cols:
+                        Phi[:, idx_n] = fixed_cols[idx_n]
+                    else:
+                        Phi[:, idx_n] = nd.eval_node(X_tr, c_loc)
+                mu = np.mean(Phi, axis=0)
+                sd = np.maximum(np.std(Phi, axis=0), 1e-8)
+                Phi_n = (Phi - mu[None, :]) / sd[None, :]
+                try:
+                    w = np.linalg.solve((Phi_n.T @ Phi_n) / float(n_tr) + reg_k, (Phi_n.T @ yc) / float(n_tr))
+                except np.linalg.LinAlgError:
+                    return 1e9
+                res = yc - Phi_n @ w
+                mse = float(np.mean(res * res))
+                pen = 1e-4 * float(np.sum((th - theta0) ** 2))
+                return mse + pen
+
+            res_opt = minimize(_varpro_loss, theta0, method="L-BFGS-B", options={"maxiter": int(maxiter), "ftol": 1e-6})
+            _apply_theta(g_cand, res_opt.x)
+            do_fit(g_cand, X_tr, y_tr)
+            cf_nll = eval_nll(y_va, g_cand.predict_crystal(X_va), X_va)
+            return g_cand, cf_nll
+
+        # Candidate 1: direct Riemannian/Stiefel VarPro refinement of current graph
+        best_g, best_nll = _run_varpro_on_copy(copy.deepcopy(self))
+
+        # Candidate 2: if any oblique tanh node exists, also test reversible tanh -> sin periodic upgrade!
+        tanh_idxs = [i for i, nd in enumerate(self.nodes) if (not nd.children and nd.op == "tanh" and "vec" in nd.params)]
+        if tanh_idxs:
+            g_sin = copy.deepcopy(self)
+            for idx_t in tanh_idxs:
+                nd_t = g_sin.nodes[idx_t]
+                nd_t.op = "sin"
+                nd_t.params.pop("scale", None)
+                nd_t.params["freq"] = 1.5
+                nd_t.params["phase"] = 0.0
+            g_sin_ref, nll_sin = _run_varpro_on_copy(g_sin)
+            if nll_sin + 4.0 < best_nll:
+                best_g, best_nll = g_sin_ref, nll_sin
+
+        gain_bits = base_nll - best_nll
+        if gain_bits > float(min_gain_bits):
+            self.nodes = best_g.nodes
+            self.weights = best_g.weights
+            self.intercept = best_g.intercept
+            self.col_means = best_g.col_means
+            self.col_stds = best_g.col_stds
+            self.edit_log.append({"move": "REFINE_SUBSPACES_VARPRO", "gain_bits": round(float(gain_bits), 2)})
+            return float(gain_bits)
+        return 0.0
+

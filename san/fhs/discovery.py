@@ -341,6 +341,7 @@ class FHSDirector:
         min_kraft_margin_bits: float = 1.0,
         max_confirm_candidates: int = 6,
         enable_tensor3_cp: bool = True,
+        enable_subspace_refinement: bool = True,
         meta_scorer: Optional[Callable[[Dict[str, float]], float]] = None,
         seed: int = 0,
     ):
@@ -352,6 +353,7 @@ class FHSDirector:
         self.min_kraft_margin_bits = float(min_kraft_margin_bits)
         self.max_confirm_candidates = int(max_confirm_candidates)
         self.enable_tensor3_cp = bool(enable_tensor3_cp)
+        self.enable_subspace_refinement = bool(enable_subspace_refinement)
         self.meta_scorer = meta_scorer  # Optional learned meta-policy from Recursive Meta-FHS!
         self.seed = int(seed)
 
@@ -927,7 +929,22 @@ class FHSDirector:
                 })
                 break
 
-        # ---- POST-PEELING GRAPH SIMPLIFICATION & MACRO INVENTION ----
+        # ---- POST-PEELING RIEMANNIAN/VARPRO CONTINUOUS SUBSPACE REFINEMENT & SIMPLIFICATION ----
+        if self.enable_subspace_refinement and target_mode == "data" and graph.nodes and prim == "gaussian_l2":
+            ref_gain = graph.refine_continuous_subspaces(
+                X_tr, y_fit, X_va, y_va,
+                nll_fn=_eval_nll,
+                fit_readout_fn=_fit_readout,
+                min_gain_bits=6.0,
+                maxiter=60,
+            )
+            if ref_gain > 0.0:
+                round_history.append({
+                    "round": self.max_rounds + 1,
+                    "event": "refined_subspaces_varpro",
+                    "gain_bits": round(ref_gain, 2),
+                })
+
         self._simplify_and_prune(graph, X_tr, y_fit, X_va, y_va, noise_diag=noise_diag)
         graph.invent_macros(min_uses=2)
 

@@ -659,5 +659,113 @@ def test_fhs_tensor3_and_stein_subspaces_recover_rotated_triple_and_reject_null(
     assert len(st_null.triple_bases) == 0
 
 
+def test_fhs_graph_refine_continuous_subspaces_varpro_and_rollback():
+    """Verify Remaining Wall A VarPro Riemannian refinement snaps perturbed rotated subspaces
+    + upgrades tanh -> sin on periodic signals while rolling back cleanly on pure noise."""
+    from san.fhs import FHSGraph, FHSNode
+
+    rng = np.random.default_rng(2031)
+    d = 10
+    Q, _ = np.linalg.qr(rng.normal(size=(d, 6)))
+    u1 = Q[:, 0]
+    U2 = Q[:, 1:3]
+    U3 = Q[:, 3:6]
+
+    X_disc = rng.normal(size=(900, d))
+    X_cf = rng.normal(size=(400, d))
+    X_te = rng.normal(size=(400, d))
+
+    def _f_true(X: np.ndarray) -> np.ndarray:
+        z1 = X @ u1
+        z2 = X @ U2
+        z3 = X @ U3
+        return (
+            2.2 * np.sin(1.5 * z1)
+            + 2.4 * np.exp(-0.5 * np.sum(z2 ** 2, axis=1))
+            + 1.3 * z3[:, 0] * z3[:, 1] * z3[:, 2]
+        )
+
+    y_disc = _f_true(X_disc) + rng.normal(scale=0.15, size=len(X_disc))
+    y_cf = _f_true(X_cf) + rng.normal(scale=0.15, size=len(X_cf))
+
+    # Perturb initial bases (~0.20 rad noise) AND start node 1 with tanh instead of sin
+    u1_init = u1 + rng.normal(scale=0.18, size=d)
+    u1_init /= np.linalg.norm(u1_init)
+    U2_init, _ = np.linalg.qr(U2 + rng.normal(scale=0.18, size=(d, 2)))
+    U3_init, _ = np.linalg.qr(U3 + rng.normal(scale=0.15, size=(d, 3)))
+
+    g = FHSGraph(d_in=d)
+    g.add_node(FHSNode(g.next_node_id(), "tanh", params={"vec": u1_init, "scale": 1.0}))
+    g.add_node(FHSNode(g.next_node_id(), "radial_exp", params={"basis": U2_init, "gamma": 0.4}))
+    g.add_node(FHSNode(g.next_node_id(), "xor3", params={"basis": U3_init}))
+    g.fit_readout(X_disc, y_disc)
+    rmse_before = float(np.sqrt(np.mean((g.predict_crystal(X_te) - _f_true(X_te)) ** 2)))
+
+    gain = g.refine_continuous_subspaces(X_disc, y_disc, X_cf, y_cf, maxiter=50)
+    rmse_after = float(np.sqrt(np.mean((g.predict_crystal(X_te) - _f_true(X_te)) ** 2)))
+    assert gain > 50.0, f"Expected large VarPro gain, got {gain}"
+    assert g.nodes[0].op == "sin", f"Expected reversible tanh -> sin upgrade, got {g.nodes[0].op}"
+    assert rmse_after < 0.25 * rmse_before and rmse_after < 0.20, (rmse_before, rmse_after)
+
+    # Pure noise control -> MUST roll back identically (gain == 0.0)!
+    y_null_disc = rng.normal(scale=1.0, size=len(X_disc))
+    y_null_cf = rng.normal(scale=1.0, size=len(X_cf))
+    g_null = FHSGraph(d_in=d)
+    g_null.add_node(FHSNode(g_null.next_node_id(), "tanh", params={"vec": u1_init.copy(), "scale": 1.0}))
+    g_null.fit_readout(X_disc, y_null_disc)
+    vec_before = g_null.nodes[0].params["vec"].copy()
+    gain_null = g_null.refine_continuous_subspaces(X_disc, y_null_disc, X_cf, y_null_cf, maxiter=30)
+    assert gain_null == 0.0
+    assert g_null.nodes[0].op == "tanh"
+    assert np.allclose(g_null.nodes[0].params["vec"], vec_before)
+
+
+def test_denovo_raw_dna_motif_discovery_and_random_null():
+    """Verify san.fhs.sequence recovers planted functional & rare-dimer 8-bp motifs from raw
+    120-bp ACGT DNA strings under 5% ±9.0 PCR spikes, while yielding 0 motifs on random ACGT null."""
+    from san.fhs import discover_denovo_motifs_fhs, extract_denovo_sequence_features
+
+    rng = np.random.default_rng(2032)
+    N, L = 1200, 120
+    bases_arr = np.array(list("ACGT"))
+    planted = ["CACGTGAC", "TGACTCAT", "GCGCATAA", "ATTAAGCG"]
+
+    # Build raw 120-bp sequences with planted motifs + 2% rare dimer (planted[2] & planted[3])
+    seqs = []
+    occ_true = np.zeros((N, len(planted)), dtype=np.float64)
+    for i in range(N):
+        arr = rng.choice(bases_arr, size=L)
+        for m_idx, mot in enumerate(planted):
+            p_ins = 0.25 if m_idx < 2 else 0.16
+            if rng.random() < p_ins:
+                pos = int(rng.integers(2 + m_idx * 25, 16 + m_idx * 25))
+                arr[pos : pos + len(mot)] = list(mot)
+                occ_true[i, m_idx] = 1.0
+        seqs.append("".join(arr))
+
+    # Ground truth: additive activators + 2.5%-frequency rare dimer + 5% ±9.0 PCR spikes!
+    y = 2.2 * occ_true[:, 0] - 1.8 * occ_true[:, 1] + 4.0 * (occ_true[:, 2] * occ_true[:, 3])
+    y += rng.normal(scale=0.45, size=N)
+    sp = rng.choice(N, size=int(0.05 * N), replace=False)
+    y[sp] += rng.choice((-1.0, 1.0), size=len(sp)) * 9.0
+    splits = [arr for arr in np.array_split(np.arange(N), 4)]
+
+    res = discover_denovo_motifs_fhs(seqs, y, splits, k=8, max_motifs=16)
+    for mot in planted:
+        assert mot in res.motifs, f"Missed planted motif {mot}; discovered={res.motifs}"
+
+    X_feat, feat_names = extract_denovo_sequence_features(seqs[:50], res.motifs, max_mm=1, n_prox_top=4)
+    assert X_feat.shape[0] == 50
+    assert X_feat.shape[1] == len(feat_names) == len(res.motifs) + 6
+
+    # Pure random ACGT null with identical 5% ±9.0 spikes -> MUST discover 0 motifs!
+    seqs_null = ["".join(rng.choice(bases_arr, size=L)) for _ in range(N)]
+    y_null = rng.normal(scale=0.5, size=N)
+    y_null[sp] += rng.choice((-1.0, 1.0), size=len(sp)) * 9.0
+    res_null = discover_denovo_motifs_fhs(seqs_null, y_null, splits, k=8, max_motifs=16)
+    assert len(res_null.motifs) == 0, f"Expected 0 motifs on random ACGT null, got {res_null.motifs}"
+
+
+
 
 

@@ -1,0 +1,513 @@
+{
+  "wall_seconds": 544.46,
+  "RawDNA_MPRA_Compound_Noise": {
+    "summary": {
+      "CNN_1D_L2": {
+        "id_rmse_mean": 1.6894,
+        "ood_rmse_mean": 1.8384,
+        "rare_dimer_rmse_mean": 3.6822,
+        "ood_cat_pct_mean": 34.87,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 5570816.0
+      },
+      "CNN_1D_Huber": {
+        "id_rmse_mean": 1.63,
+        "ood_rmse_mean": 1.8078,
+        "rare_dimer_rmse_mean": 3.7341,
+        "ood_cat_pct_mean": 34.6,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 5570816.0
+      },
+      "FHS_DeNovo_RawDNA": {
+        "id_rmse_mean": 0.7238,
+        "ood_rmse_mean": 0.7434,
+        "rare_dimer_rmse_mean": 0.9457,
+        "ood_cat_pct_mean": 5.47,
+        "n_nodes_mean": 8.67,
+        "flops_mean": 17815.7,
+        "n_denovo_motifs_mean": 19.67,
+        "true_motif_recall_15_mean": 14.0,
+        "decoy_hits_mean": 0.0
+      },
+      "FHS_SuppliedDict_Ref": {
+        "id_rmse_mean": 0.5238,
+        "ood_rmse_mean": 0.5103,
+        "rare_dimer_rmse_mean": 0.6071,
+        "ood_cat_pct_mean": 1.4,
+        "n_nodes_mean": 10.0,
+        "flops_mean": 30.0
+      }
+    },
+    "runs": [
+      {
+        "seed": 0,
+        "wall_s": 82.49,
+        "arms": {
+          "CNN_1D_L2": {
+            "id_rmse": 1.7796,
+            "ood_rmse": 1.6887,
+            "rare_dimer_rmse": 3.4871,
+            "ood_cat_pct": 31.8,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "CNN_1D_Huber": {
+            "id_rmse": 1.6941,
+            "ood_rmse": 1.6436,
+            "rare_dimer_rmse": 3.3998,
+            "ood_cat_pct": 32.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "FHS_DeNovo_RawDNA": {
+            "id_rmse": 0.6118,
+            "ood_rmse": 0.5442,
+            "rare_dimer_rmse": 0.5902,
+            "ood_cat_pct": 2.4,
+            "n_nodes": 11,
+            "flops": 18123,
+            "n_denovo_motifs": 20,
+            "true_motif_recall_15": 15,
+            "decoy_hits": 0,
+            "diag": "compound_hetero_t"
+          },
+          "FHS_SuppliedDict_Ref": {
+            "id_rmse": 0.6303,
+            "ood_rmse": 0.5561,
+            "rare_dimer_rmse": 0.5597,
+            "ood_cat_pct": 1.6,
+            "n_nodes": 9,
+            "flops": 37,
+            "decoy_hits": 0
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "wall_s": 75.24,
+        "arms": {
+          "CNN_1D_L2": {
+            "id_rmse": 1.5516,
+            "ood_rmse": 1.8852,
+            "rare_dimer_rmse": 3.6574,
+            "ood_cat_pct": 35.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "CNN_1D_Huber": {
+            "id_rmse": 1.5459,
+            "ood_rmse": 1.8576,
+            "rare_dimer_rmse": 3.6753,
+            "ood_cat_pct": 32.6,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "FHS_DeNovo_RawDNA": {
+            "id_rmse": 0.7692,
+            "ood_rmse": 0.7025,
+            "rare_dimer_rmse": 0.5353,
+            "ood_cat_pct": 5.2,
+            "n_nodes": 9,
+            "flops": 18117,
+            "n_denovo_motifs": 20,
+            "true_motif_recall_15": 14,
+            "decoy_hits": 0,
+            "diag": "compound_hetero_t"
+          },
+          "FHS_SuppliedDict_Ref": {
+            "id_rmse": 0.562,
+            "ood_rmse": 0.4532,
+            "rare_dimer_rmse": 0.4169,
+            "ood_cat_pct": 0.6,
+            "n_nodes": 8,
+            "flops": 20,
+            "decoy_hits": 0
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "wall_s": 78.13,
+        "arms": {
+          "CNN_1D_L2": {
+            "id_rmse": 1.7371,
+            "ood_rmse": 1.9413,
+            "rare_dimer_rmse": 3.902,
+            "ood_cat_pct": 37.8,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "CNN_1D_Huber": {
+            "id_rmse": 1.6499,
+            "ood_rmse": 1.9223,
+            "rare_dimer_rmse": 4.1272,
+            "ood_cat_pct": 39.2,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "FHS_DeNovo_RawDNA": {
+            "id_rmse": 0.7904,
+            "ood_rmse": 0.9835,
+            "rare_dimer_rmse": 1.7116,
+            "ood_cat_pct": 8.8,
+            "n_nodes": 6,
+            "flops": 17207,
+            "n_denovo_motifs": 19,
+            "true_motif_recall_15": 13,
+            "decoy_hits": 0,
+            "diag": "compound_hetero_t"
+          },
+          "FHS_SuppliedDict_Ref": {
+            "id_rmse": 0.3791,
+            "ood_rmse": 0.5216,
+            "rare_dimer_rmse": 0.8446,
+            "ood_cat_pct": 2.0,
+            "n_nodes": 13,
+            "flops": 33,
+            "decoy_hits": 0
+          }
+        }
+      }
+    ]
+  },
+  "RawDNA_PlantedMotifs_NULL": {
+    "summary": {
+      "CNN_1D_L2": {
+        "id_rmse_mean": 0.0718,
+        "ood_rmse_mean": 0.0716,
+        "rare_dimer_rmse_mean": 0.0711,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 5570816.0
+      },
+      "CNN_1D_Huber": {
+        "id_rmse_mean": 0.0816,
+        "ood_rmse_mean": 0.079,
+        "rare_dimer_rmse_mean": 0.0802,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 5570816.0
+      },
+      "FHS_DeNovo_RawDNA": {
+        "id_rmse_mean": 0.0085,
+        "ood_rmse_mean": 0.0085,
+        "rare_dimer_rmse_mean": 0.0085,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 17778.7,
+        "n_denovo_motifs_mean": 19.67,
+        "true_motif_recall_15_mean": 14.33,
+        "decoy_hits_mean": 0.0
+      },
+      "FHS_SuppliedDict_Ref": {
+        "id_rmse_mean": 0.0056,
+        "ood_rmse_mean": 0.0056,
+        "rare_dimer_rmse_mean": 0.0056,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0
+      }
+    },
+    "runs": [
+      {
+        "seed": 0,
+        "wall_s": 57.67,
+        "arms": {
+          "CNN_1D_L2": {
+            "id_rmse": 0.0632,
+            "ood_rmse": 0.0629,
+            "rare_dimer_rmse": 0.0641,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "CNN_1D_Huber": {
+            "id_rmse": 0.123,
+            "ood_rmse": 0.1155,
+            "rare_dimer_rmse": 0.1296,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "FHS_DeNovo_RawDNA": {
+            "id_rmse": 0.0148,
+            "ood_rmse": 0.0148,
+            "rare_dimer_rmse": 0.0148,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 18080,
+            "n_denovo_motifs": 20,
+            "true_motif_recall_15": 15,
+            "decoy_hits": 0,
+            "diag": "compound_hetero_t"
+          },
+          "FHS_SuppliedDict_Ref": {
+            "id_rmse": 0.0126,
+            "ood_rmse": 0.0126,
+            "rare_dimer_rmse": 0.0126,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 0,
+            "decoy_hits": 0
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "wall_s": 59.67,
+        "arms": {
+          "CNN_1D_L2": {
+            "id_rmse": 0.1345,
+            "ood_rmse": 0.1341,
+            "rare_dimer_rmse": 0.1323,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "CNN_1D_Huber": {
+            "id_rmse": 0.0597,
+            "ood_rmse": 0.0587,
+            "rare_dimer_rmse": 0.0553,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "FHS_DeNovo_RawDNA": {
+            "id_rmse": 0.0067,
+            "ood_rmse": 0.0067,
+            "rare_dimer_rmse": 0.0067,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 17176,
+            "n_denovo_motifs": 19,
+            "true_motif_recall_15": 14,
+            "decoy_hits": 0,
+            "diag": "compound_hetero_t"
+          },
+          "FHS_SuppliedDict_Ref": {
+            "id_rmse": 0.0025,
+            "ood_rmse": 0.0025,
+            "rare_dimer_rmse": 0.0025,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 0,
+            "decoy_hits": 0
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "wall_s": 56.99,
+        "arms": {
+          "CNN_1D_L2": {
+            "id_rmse": 0.0176,
+            "ood_rmse": 0.0178,
+            "rare_dimer_rmse": 0.0169,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "CNN_1D_Huber": {
+            "id_rmse": 0.0621,
+            "ood_rmse": 0.0629,
+            "rare_dimer_rmse": 0.0558,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "FHS_DeNovo_RawDNA": {
+            "id_rmse": 0.004,
+            "ood_rmse": 0.004,
+            "rare_dimer_rmse": 0.004,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 18080,
+            "n_denovo_motifs": 20,
+            "true_motif_recall_15": 14,
+            "decoy_hits": 0,
+            "diag": "compound_hetero_t"
+          },
+          "FHS_SuppliedDict_Ref": {
+            "id_rmse": 0.0016,
+            "ood_rmse": 0.0016,
+            "rare_dimer_rmse": 0.0016,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 0,
+            "decoy_hits": 0
+          }
+        }
+      }
+    ]
+  },
+  "RawDNA_RandomACGT_NULL": {
+    "summary": {
+      "CNN_1D_L2": {
+        "id_rmse_mean": 0.1665,
+        "ood_rmse_mean": 0.1669,
+        "rare_dimer_rmse_mean": 0.0,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 5570816.0
+      },
+      "CNN_1D_Huber": {
+        "id_rmse_mean": 0.0384,
+        "ood_rmse_mean": 0.0379,
+        "rare_dimer_rmse_mean": 0.0,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 5570816.0
+      },
+      "FHS_DeNovo_RawDNA": {
+        "id_rmse_mean": 0.008,
+        "ood_rmse_mean": 0.008,
+        "rare_dimer_rmse_mean": 0.0,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0,
+        "n_denovo_motifs_mean": 0.0,
+        "true_motif_recall_15_mean": 0.0,
+        "decoy_hits_mean": 0.0
+      },
+      "FHS_SuppliedDict_Ref": {
+        "id_rmse_mean": 0.008,
+        "ood_rmse_mean": 0.008,
+        "rare_dimer_rmse_mean": 0.0,
+        "ood_cat_pct_mean": 0.0,
+        "n_nodes_mean": 0.0,
+        "flops_mean": 0.0
+      }
+    },
+    "runs": [
+      {
+        "seed": 0,
+        "wall_s": 45.35,
+        "arms": {
+          "CNN_1D_L2": {
+            "id_rmse": 0.0623,
+            "ood_rmse": 0.0624,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "CNN_1D_Huber": {
+            "id_rmse": 0.0349,
+            "ood_rmse": 0.0339,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "FHS_DeNovo_RawDNA": {
+            "id_rmse": 0.0186,
+            "ood_rmse": 0.0186,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 0,
+            "n_denovo_motifs": 0,
+            "true_motif_recall_15": 0,
+            "decoy_hits": 0,
+            "diag": "none_0motifs"
+          },
+          "FHS_SuppliedDict_Ref": {
+            "id_rmse": 0.0186,
+            "ood_rmse": 0.0186,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 0,
+            "decoy_hits": 0
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "wall_s": 45.16,
+        "arms": {
+          "CNN_1D_L2": {
+            "id_rmse": 0.3153,
+            "ood_rmse": 0.3154,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "CNN_1D_Huber": {
+            "id_rmse": 0.0124,
+            "ood_rmse": 0.0126,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "FHS_DeNovo_RawDNA": {
+            "id_rmse": 0.0025,
+            "ood_rmse": 0.0025,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 0,
+            "n_denovo_motifs": 0,
+            "true_motif_recall_15": 0,
+            "decoy_hits": 0,
+            "diag": "none_0motifs"
+          },
+          "FHS_SuppliedDict_Ref": {
+            "id_rmse": 0.0025,
+            "ood_rmse": 0.0025,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 0,
+            "decoy_hits": 0
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "wall_s": 43.75,
+        "arms": {
+          "CNN_1D_L2": {
+            "id_rmse": 0.1219,
+            "ood_rmse": 0.1228,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "CNN_1D_Huber": {
+            "id_rmse": 0.068,
+            "ood_rmse": 0.0672,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 5570816
+          },
+          "FHS_DeNovo_RawDNA": {
+            "id_rmse": 0.003,
+            "ood_rmse": 0.003,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 0,
+            "n_denovo_motifs": 0,
+            "true_motif_recall_15": 0,
+            "decoy_hits": 0,
+            "diag": "none_0motifs"
+          },
+          "FHS_SuppliedDict_Ref": {
+            "id_rmse": 0.003,
+            "ood_rmse": 0.003,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0,
+            "flops": 0,
+            "decoy_hits": 0
+          }
+        }
+      }
+    ]
+  }
+}

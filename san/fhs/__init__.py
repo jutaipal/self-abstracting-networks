@@ -65,11 +65,17 @@ from san.fhs.noise_primitives import (
     proper_nll_with_primitive,
     student_t_nll_bits,
 )
+from san.fhs.sequence import (
+    DeNovoMotifDiscoveryResult,
+    discover_denovo_motifs_fhs,
+    extract_denovo_sequence_features,
+)
 
 __all__ = [
     "BidirectionalFHSResidual",
     "CrossSplitBurstGateResult",
     "DESCRIPTOR_KEYS",
+    "DeNovoMotifDiscoveryResult",
     "DormantRecord",
     "FHSAnisotropicResult",
     "FHSDirector",
@@ -95,6 +101,8 @@ __all__ = [
     "correlated_field_fhs_gate",
     "cross_split_consistent_burst_gate",
     "diagnose_noise_character",
+    "discover_denovo_motifs_fhs",
+    "extract_denovo_sequence_features",
     "fhs_anisotropic_operator",
     "fhs_factorial_decomposition",
     "fhs_functional_anova_main",

@@ -40,18 +40,19 @@ Results stored in [`../functional_hypersphere/results/wall6_dna_mpra_results.jso
 | **`DNA_MPRA_Compound_NULL`** — `FHS_Marginal_Compound` | `0.0103` | `0.0103` | `0.0103` | `0.00%` | `0.00` | `0.00` | Null control |
 | **`DNA_MPRA_Compound_NULL`** — **`FHS_CrossSplitGate_Crystal`** | **`0.0099`** | **`0.0099`** | **`0.0099`** | **`0.00%`** | **`0.00`** | **`0.00`** | **0% FD, 0 decoys** across 3/3 null seeds |
 
-### Stage 5 (FHS Wall 4, Hard): Rotated 3D+ Degenerate Subspaces (`run_wall4_tensor3_test.py`, 3 seeds)
+### Stage 5 + Stage 7 (FHS Wall 4 + Remaining Wall A, Hard): Rotated 3D+ Degenerate Subspaces + VarPro Riemannian Refinement (`run_wall4_tensor3_test.py`, 3 seeds)
 
 Results stored in [`../functional_hypersphere/results/wall4_tensor3_results.json`](../functional_hypersphere/results/wall4_tensor3_results.json):
 
 | Regime / Arm | ID RMSE | OOD RMSE | OOD Cat% | Nodes | FLOPs | Notes |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`S6_NestedIntrinsicDim`** — `Ensemble_Disjoint` | `1.8860` | `3.5655` | `43.72%` | `0.00` | `44,032` | Small-$N$ MLPs blind to 2D radial & 3D triple (`reproducible_dim = 1`) |
-| **`S6_NestedIntrinsicDim`** — `FHS_Crystal_NoTensor3` (prior) | `1.5652` | `3.1069` | `30.72%` | `2.00` | `41` | 1D oblique mode only |
-| **`S6_NestedIntrinsicDim`** — **`FHS_Crystal_Tensor3CP`** (new) | **`0.9752`** | **`1.6909`** | `21.39%` | **`3.00`** | **`115`** (383× less) | Recovers all 3 nested objects (`tanh`, `xor3(U_3^T x)`, `exp(-γ‖U_2^T x‖²)`) on **3/3 seeds**! |
-| **`S6_NestedIntrinsicDim`** — **`IterativeFHSLoop_Tensor3CP`** | **`0.8049`** | **`1.4796`** | `16.17%` | `5.33` | `129` | Adds `sin` refinement over `tanh` |
-| **`S6_NestedIntrinsicDim`** — **`FHS_BiDir_Tensor3CP`** (new) | **`0.6979`** | **`1.3112`** | **`12.94%`** | `3.00` | `3,987` | **2.7× OOD win & 3.4× Cat drop** vs Ensemble |
-| **`S1_PureNoise`** — All 4 FHS Arms (`Tensor3CP`) | **`0.0225`** | **`0.0225`** | **`0.00%`** | **`0.00`** | **`0`** | **0% FD** across 3/3 null seeds |
+| **`S6_NestedIntrinsicDim`** — `Ensemble_Disjoint` | `1.8799` | `3.5732` | `44.33%` | `0.00` | `44,032` | Small-$N$ MLPs blind to 2D radial & 3D triple (`reproducible_dim = 1`) |
+| **`S6_NestedIntrinsicDim`** — `FHS_Crystal_NoTensor3` (prior) | `1.5488` | `3.1026` | `30.11%` | `2.00` | `39` | 1D oblique mode only |
+| `S6_NestedIntrinsicDim` — `FHS_Crystal_Tensor3CP` (Stage 5, Stein CP only, `c3bfbe3`) | `0.9752` | `1.6909` | `21.39%` | `3.00` | `115` | Recovers all 3 nested objects; ~0.15 rad finite-$N$ angular gap |
+| **`S6_NestedIntrinsicDim`** — **`FHS_Crystal_Tensor3CP` (+ Stage 7 VarPro, ZERO neural res!)** | **`0.2476`** (7.59× vs Ens) | **`0.3517`** (10.16× vs Ens) | **`0.28%`** (158× drop) | **`3.00`** | **`115`** (383× less) | **SOLVED (`< 0.25` target beaten!)** — exact `sin(1.50*u^T x)`, `exp(-0.50*‖U_2^T x‖²)`, `xor3(U_3^T x)` on **3/3 seeds** (`0.111, 0.415, 0.217`)! |
+| **`S6_NestedIntrinsicDim`** — **`FHS_BiDir_Tensor3CP`** | **`0.2428`** | **`0.3522`** | **`0.39%`** | `3.00` | `1,406` | Neural residual only activates on 1/3 seeds |
+| **`S6_NestedIntrinsicDim`** — **`IterativeFHSLoop_Tensor3CP`** | **`0.2775`** | **`0.3979`** | **`0.39%`** | `4.00` | `118` | Closed-loop crystal matches single-shot VarPro |
+| **`S1_PureNoise`** — All 4 FHS Arms (`Tensor3CP + VarPro`) | **`0.0225`** | **`0.0225`** | **`0.00%`** | **`0.00`** | **`0`** | **0% FD** across 3/3 null seeds (VarPro rolls back identically) |
 
 ### Stage 6 (SGL Wall 3, Hard): GPU-Leashed Continuous Parameters Inside Promoted Macros (`run_wall3_leashed_params_test.py`, 3 seeds)
 
@@ -63,18 +64,28 @@ Results stored in [`results/wall3_leashed_params_results.json`](results/wall3_le
 | `U1` / `U3` / `U6` (prior unseen tasks) | `0.199` / `0.197` / `0.210` | `0.199` / `0.197` / `0.210` | `0.967–0.984` | `0.0%` | `1 / 2 / 2` | Zero regression |
 | `U5_pure_noise_null` & `U5_Outlier_Null` | `0.982` / `0.983` | `0.982` / `0.983` | `-0.002` | `4.2% → 4.2%` | **`0.00`** | **0% FD, `0` leashed proposals** across all 6 null runs |
 
+### Stage 8 (Track 2A-Raw, Hard): De Novo Raw 120-bp ACGT DNA Discovery under Compound MPRA Noise (`run_track2_raw_dna_denovo.py`, 3 seeds, ZERO Supplied Motif Dictionary)
+
+Results stored in [`../functional_hypersphere/results/track2_raw_dna_denovo_results.json`](../functional_hypersphere/results/track2_raw_dna_denovo_results.json) (544.5s; pure NumPy `san/fhs/sequence.py` vs. 4-replica 1D-CNN ensembles on identical raw 120-bp ACGT strings, with supplied-dictionary upper bound reported separately):
+
+| Regime / Arm (What Each Method Sees) | ID RMSE | OOD RMSE | RareE5 RMSE | OOD Cat% (>1.5) | Active Nodes | FLOPs/seq | De Novo Motifs / True (of 15) / Decoys |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`RawDNA_MPRA_Compound_Noise`** — `CNN_1D_L2` (raw ACGT, 4-CNN ens) | `1.6894` | `1.8384` | `3.6822` | `34.87%` | `0.00` | `5,570,816` | Black-box 1D-CNN ensemble |
+| **`RawDNA_MPRA_Compound_Noise`** — `CNN_1D_Huber` (raw ACGT, 4-CNN ens) | `1.6300` | `1.8078` | `3.7341` | `34.60%` | `0.00` | `5,570,816` | Robust Huber 1D-CNN ensemble |
+| **`RawDNA_MPRA_Compound_Noise`** — **`FHS_DeNovo_RawDNA` (raw ACGT ONLY!)** | **`0.7238`** | **`0.7434`** (2.43× vs CNN) | **`0.9457`** (3.95× vs CNN) | **`5.47%`** (6.3× drop) | **`8.67`** | **`17,816`** (313× less) | `19.7` motifs / **`14.0/15` true** (`15, 14, 13`) / **`0.00` decoys** |
+| `RawDNA_MPRA_Compound_Noise` — `FHS_SuppliedDict_Ref` (oracle 20-motif table) | `0.5238` | `0.5103` | `0.6071` | `1.40%` | `10.00` | `30` | Upper-bound reference with supplied dictionary |
+| **`RawDNA_PlantedMotifs_NULL`** — `CNN_1D_L2` / `CNN_1D_Huber` | `0.072 / 0.082` | `0.072 / 0.079` | `0.071 / 0.080` | `0.00%` | `0.00` | `5,570,816` | Overfits small residual noise |
+| **`RawDNA_PlantedMotifs_NULL`** — **`FHS_DeNovo_RawDNA`** | **`0.0085`** | **`0.0085`** (9.3× vs CNN) | **`0.0085`** | **`0.00%`** | **`0.00`** | `17,816` | **0% FD (`0.00` active nodes, `0.00` decoys)** on 3/3 seeds |
+| **`RawDNA_RandomACGT_NULL`** — `CNN_1D_L2` / `CNN_1D_Huber` | `0.167 / 0.038` | `0.167 / 0.038` | `0.000` | `0.00%` | `0.00` | `5,570,816` | Overfits random spikes |
+| **`RawDNA_RandomACGT_NULL`** — **`FHS_DeNovo_RawDNA`** | **`0.0080`** | **`0.0080`** (20.9× vs L2) | **`0.0000`** | **`0.00%`** | **`0.00`** | **`0`** | **`0.0` motifs discovered, `0.00` active nodes** on 3/3 seeds! |
+
+*Honest boundary (Stage 8):* On seed 2 (`OOD = 0.984, RareE5 = 1.712, true = 13/15`), exact 8-mer counting missed 2 lower-prevalence motifs (one rare dimer partner) compared to `FHS_SuppliedDict_Ref` (`0.522`), leaving a `0.743 vs 0.510` de novo-vs-oracle gap; upgrading exact k-mers to continuous PWMs with degeneracy/variable-length refinement is the clear next unlock for real MPRA/HT-SELEX data.
+
 ---
 
 ## 3. Hardest Remaining Frontier Walls Left for Stronger Future Models (F43 Capability-Horizon Triage)
 
-With **SGL Walls 1, 2, 3** and **FHS Walls 4 & 6** resolved (all verified multi-seed with 0% null FD), the genuinely hardest open walls handed off to stronger future models are:
-
-### Remaining Wall A — Finite-$N$ Nonlinear Riemannian Basis Refinement (Residual of FHS Wall 4)
-- **Goal:** Push `FHS_Crystal_Tensor3CP` on `S6_NestedIntrinsicDim` from `0.985` ID RMSE all the way to `< 0.25` without a neural residual.
-- **Where I stopped:** Closed-form Stein + Stiefel CP (`fhs_stein_data_subspaces`) recovers all 3 rotated subspaces on 3/3 seeds (`1.564 → 0.985` ID, `3.104 → 1.711` OOD, `3.00` nodes), but finite-$N$ ($N=1600, d=20$) Stein estimates have ~0.15 rad angular error and Round 1 picks `tanh` instead of `sin`.
-- **Clues toward a solution:** Initialize $(u_0, U_2, B_3)$ from `fhs_stein_data_subspaces` and run 20 steps of joint Riemannian/Stiefel Gauss–Newton refinement directly on `X_disc` (with MDL quantization penalty $\frac{p}{2}\log_2 N_{\text{cf}}$ gated on `X_cf`).
-- **Likely unlock:** End-to-end differentiable Stiefel fine-tuning of discovered symbolic graphs (`FHSGraph.refine_subspaces_riemannian`).
-- **Smallest discriminating experiment:** On `S6_NestedIntrinsicDim` (3 seeds), initialize `sin(w u_0^T x) + exp(-γ‖U_2^T x‖²) + xor3(B_3^T x)` from Stein FHS and run Stiefel refinement on `X_disc`, verifying ID RMSE drops `< 0.35` with `0` FP on `S1_PureNoise`.
+With **SGL Walls 1, 2, 3**, **FHS Walls 4 & 6**, **Remaining Wall A (VarPro Riemannian Refinement)**, and the **de novo raw-DNA milestone of Wall D** resolved (all verified multi-seed with 0% null FD), the genuinely hardest open walls handed off to stronger future models are:
 
 ### Remaining Wall B — Multi-Parameter Vector Leashes Inside Promoted Primitives (Extension of SGL Wall 3)
 - **Goal:** Extend 1D shared scalar threshold leashes (`STEP[θ]`) to multi-parameter continuous vectors $(\alpha, \theta, \gamma)$ inside arbitrary promoted macros (e.g., learned diffusion damping + percolation threshold jointly).
@@ -90,12 +101,12 @@ With **SGL Walls 1, 2, 3** and **FHS Walls 4 & 6** resolved (all verified multi-
 - **Likely unlock:** A unified Meta-FHS resource-allocation policy trained across disjoint task curricula (`T1..T6`, parity recursion, alien domains, and noisy regimes) where only cross-subset-reproducible control rules survive.
 - **Smallest discriminating experiment:** Benchmark a unified controller on `{U1..U7, depth-8 parity, U2_Hetero}` at fixed total wall-clock and query budgets against each specialist solver.
 
-### Remaining Wall D — Unified Multi-Modality IR (Tabular + Graph + Raw Sequence) & Nonlinear Macro Meta-FHS
-- **Goal:** Replace the two separate prototype IRs (`san.fhs.graph.FHSGraph` for tabular/continuous expressions and `graph_lang.GraphProgram` for message-passing DAGs) with one typed IR supporting continuous ops, graph message-passing, 1D sequence convolutions/spacing gates (raw 120-bp DNA without supplied motif tables), bounded control flow, and composable random-noise primitives — plus cross-subset Macro-Library Meta-FHS (`FHS Wall 5b`).
-- **Where I stopped:** Both IRs share `san.fhs.noise_primitives` and the exact cross-replica FHS mathematical engine, but remain distinct AST classes; DNA experiments (`Track 2A`) still consume motif-occupancy features rather than discovering PWMs de novo from raw ACGT sequences.
-- **Clues toward a solution:** Keep `san/fhs/theory.py` and `san/fhs/noise_primitives.py` as the model-invariant terrain, and build a thin typed tensor-DAG IR where `GraphProgram` and `FHSNode` are dialects compiling to batched PyTorch/Triton kernels.
-- **Likely unlock:** Native sequence-conv/PWM + graph + tabular typed IR with cross-subset Meta-FHS macro promotion on raw biological benchmarks (raw DNA MPRA/PWM500, protein DMS, and real molecular graphs).
-- **Smallest discriminating experiment:** On raw 120-bp `HiddenPowerLawDNAOracle` ACGT one-hot sequences (zero supplied motif dictionary), test whether FHS cross-replica gradient/filter alignment + `cross_split_consistent_burst_gate` recovers both motifs and 2% rare dimers under `mpra_compound` noise with 0 null FP.
+### Remaining Wall D2 — Continuous Degenerate PWMs, Unified Multi-Modality Typed IR, & Nonlinear Macro Meta-FHS
+- **Goal:** (1) Extend exact-kmer `san/fhs/sequence.py` to continuous variable-length degenerate PWMs + spacing kernels tested on real public MPRA / HT-SELEX / protein DMS datasets; (2) unify `san.fhs.graph.FHSGraph` and `graph_lang.GraphProgram` into one typed tensor-DAG IR; and (3) implement cross-subset Macro-Library Meta-FHS (`FHS Wall 5b`).
+- **Where I stopped:** Stage 8 proved pure-NumPy split-half FHS discovers `14.0/15` true 8-bp TF motifs de novo from raw 120-bp ACGT strings under compound MPRA noise (`0.743` vs `1.808` Huber 1D-CNN, `0` random-null motifs), while exact 8-mers still trail supplied motifs slightly on seed 2 (`13/15` -> `0.984` vs `0.522`) and `FHSGraph` / `GraphProgram` remain separate ASTs.
+- **Clues toward a solution:** Keep `san/fhs/theory.py`, `san/fhs/noise_primitives.py`, and `san/fhs/sequence.py` as the model-invariant core; initialize continuous PWMs from `discover_denovo_motifs_fhs` seeds and refine them via VarPro/EM on `D_disc` gated by untouched `X_cf` Kraft–MDL.
+- **Likely unlock:** Native continuous-PWM + graph + tabular typed IR with cross-subset Meta-FHS macro promotion evaluated on real held-out public MPRA/HT-SELEX/DMS assays.
+- **Smallest discriminating experiment:** On real public PWM500 / MPRA / HT-SELEX sequences with degenerate motifs (information content 8–12 bits, variable 6–14 bp widths), compare exact-8mer `discover_denovo_motifs_fhs` vs. PWM-refined FHS vs. 1D-CNN ensembles on held-out OOD + rare-epistasis strata + shuffled-sequence matched null.
 
 ---
 
@@ -104,4 +115,5 @@ With **SGL Walls 1, 2, 3** and **FHS Walls 4 & 6** resolved (all verified multi-
 - `functional-hypersphere-subtraction` (`69fc522`): Core `san.fhs` theory, 9-regime benchmark, closed-loop `IterativeFHSLoop`, 5+1 composable noise primitives, Track 2 DNA & ESOL Delaney validation.
 - `self-abstracting-graph-language` (`b9e65e5`): Recursively self-abstracting GPU graph programming language (`T1..T6` -> `U1..U6`, 4-page PDF brief).
 - `sgl-recursion-cost-pilot` (`e27a8c9`): Two-register recursive memory pilot for depth-8 graph parity and active-query open problem.
-- `fhs-sgl-synthesis` (this branch): Joint synthesis solving SGL Walls 1 & 2, SGL adaptive random-noise primitives, and FHS Wall 6 (`DNA_MPRA_Compound_Noise`).
+- `fhs-sgl-synthesis` (this branch): Joint synthesis solving SGL Walls 1, 2, 3, SGL adaptive random-noise primitives, FHS Walls 4 (including VarPro Riemannian refinement `< 0.25` ID) & 6 (`DNA_MPRA_Compound_Noise`), and Stage 8 de novo raw 120-bp ACGT DNA discovery (`san/fhs/sequence.py`).
+
