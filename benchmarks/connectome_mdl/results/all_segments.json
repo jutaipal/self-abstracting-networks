@@ -1,0 +1,52 @@
+{
+  "segments": 38632,
+  "distinct": 1011,
+  "edges": 110677,
+  "wrong_coefficients": 0,
+  "prices": {
+    "0.25": {
+      "local_g": 1311143,
+      "local_m": 1071910,
+      "expected_local_g": 1471816.6183729628,
+      "changed_from_neutral": 311
+    },
+    "1.0": {
+      "local_g": 1308914,
+      "local_m": 1073409,
+      "expected_local_g": 1379313.4682834486,
+      "changed_from_neutral": 0
+    },
+    "2.0": {
+      "local_g": 1308292,
+      "local_m": 1074327,
+      "expected_local_g": 1336867.5225669164,
+      "changed_from_neutral": 114
+    },
+    "4.0": {
+      "local_g": 1299500,
+      "local_m": 1100131,
+      "expected_local_g": 1311724.1889437898,
+      "changed_from_neutral": 3112
+    }
+  },
+  "slope_at_one": -68713.56399255096,
+  "finite_difference": -68713.56399366561,
+  "grouped_whole": {
+    "nodes": 127284,
+    "operations": {
+      "var": 5803,
+      "add": 100982,
+      "scale": 17605,
+      "mul": 2894
+    },
+    "graph_bits": 3690088,
+    "math_bits": 520715,
+    "total_bits": 4210803,
+    "code_sha256": "5e2e16e6bde1596a6c042436e1b70c47021bcc40b57a996c22533a3c8b12e43d",
+    "characters": 1130344,
+    "expression_sha256": "af6a64293a0601bbf571da2b88fd45ee5b1c129e7fa543715b6e1dee75c9d7a2",
+    "cells_checked": 8714304,
+    "wrong_coefficients": 0,
+    "wrong_probes": 0
+  }
+}

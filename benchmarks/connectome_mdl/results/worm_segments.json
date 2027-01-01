@@ -1,0 +1,52 @@
+{
+  "segments": 963,
+  "distinct": 155,
+  "edges": 2194,
+  "wrong_coefficients": 0,
+  "prices": {
+    "0.25": {
+      "local_g": 28272,
+      "local_m": 23624,
+      "expected_local_g": 31485.00503505827,
+      "changed_from_neutral": 0
+    },
+    "1.0": {
+      "local_g": 28272,
+      "local_m": 23624,
+      "expected_local_g": 29892.72077407496,
+      "changed_from_neutral": 0
+    },
+    "2.0": {
+      "local_g": 28268,
+      "local_m": 23631,
+      "expected_local_g": 28945.970508651855,
+      "changed_from_neutral": 1
+    },
+    "4.0": {
+      "local_g": 28185,
+      "local_m": 23828,
+      "expected_local_g": 28387.127657382578,
+      "changed_from_neutral": 37
+    }
+  },
+  "slope_at_one": -1415.5711388553755,
+  "finite_difference": -1415.5711388806224,
+  "grouped_whole": {
+    "nodes": 3524,
+    "operations": {
+      "var": 521,
+      "mul": 268,
+      "add": 2111,
+      "scale": 624
+    },
+    "graph_bits": 64066,
+    "math_bits": 15036,
+    "total_bits": 79102,
+    "code_sha256": "c7a410badd2b3643002689e470102e54196e9e33cb9bf496759b944158724d45",
+    "characters": 22194,
+    "expression_sha256": "ee91ea9185dadc8cf7759eb71c91d1bcbbfc44ece270ef6f48c453d12c5069ed",
+    "cells_checked": 77841,
+    "wrong_coefficients": 0,
+    "wrong_probes": 0
+  }
+}
