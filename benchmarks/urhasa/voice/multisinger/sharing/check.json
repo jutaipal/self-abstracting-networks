@@ -1,0 +1,110 @@
+{
+  "blocks": [
+    {
+      "bank": "Matteo",
+      "mode": "prior_cv",
+      "start": 0.0,
+      "intended": [
+        "bi",
+        "go",
+        "mi",
+        "no",
+        "pi",
+        "ro"
+      ],
+      "heard": [
+        "bi",
+        "ge",
+        "mi",
+        "no",
+        "pi",
+        "ro"
+      ]
+    },
+    {
+      "bank": "Matteo",
+      "mode": "mute",
+      "start": 4.1164,
+      "intended": [
+        "bi",
+        "go",
+        "mi",
+        "no",
+        "pi",
+        "ro"
+      ],
+      "heard": [
+        "-i",
+        "-o",
+        "-i",
+        "-o",
+        "-i",
+        "-o"
+      ]
+    },
+    {
+      "bank": "Yin",
+      "mode": "prior_cv",
+      "start": 7.4847,
+      "intended": [
+        "bi",
+        "go",
+        "mi",
+        "no",
+        "pi",
+        "ro"
+      ],
+      "heard": [
+        "be",
+        "no",
+        "me",
+        "mo",
+        "pi",
+        "bo"
+      ]
+    },
+    {
+      "bank": "Yin",
+      "mode": "mute",
+      "start": 11.344,
+      "intended": [
+        "bi",
+        "go",
+        "mi",
+        "no",
+        "pi",
+        "ro"
+      ],
+      "heard": [
+        "?e",
+        "-o",
+        "?e",
+        "-o",
+        "-o",
+        "-o"
+      ]
+    },
+    {
+      "bank": "Martin",
+      "mode": "synth",
+      "start": 14.5837,
+      "intended": [
+        "bo",
+        "go",
+        "mo",
+        "no",
+        "po",
+        "ro"
+      ],
+      "heard": [
+        "-o",
+        "wo",
+        "wo",
+        "-o",
+        "fo",
+        "-o"
+      ]
+    }
+  ],
+  "sha256": "42c87d46e71d53a292140ae83af50363a987dd5b4c4d679fca960015dadac3d5"
+}

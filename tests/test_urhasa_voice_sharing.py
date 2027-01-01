@@ -88,3 +88,28 @@ class VoiceSharingTest(unittest.TestCase):
                 for entry in pair:
                     self.assertEqual(np.mean(entry['transfer'])>0,entry['kind'] in ('mixed','shared'))
                     self.assertEqual(np.mean(entry['local'])>0,entry['kind'] in ('mixed','specific'))
+
+    def test_missing_onset_cannot_pass_joint_grade(self):
+        from benchmarks.urhasa.voice.multisinger.sharing.joint import grade
+        for response in ('-i','?i','mi','bo'):
+            self.assertFalse(grade('b','i',response)['both'])
+        self.assertTrue(grade('b','i','bi')['both'])
+        self.assertTrue(grade('-','i','-i')['both'])
+        self.assertFalse(grade('-','i','?i')['both'])
+        with self.assertRaises(ValueError):
+            grade('b','i','i')
+
+    def test_falsification_controls(self):
+        checks = read('audit')
+        trials = [v for a in checks.values() for v in a['trials']]
+        self.assertEqual(len(trials),240)
+        for case in ['intact','muted30','muted50','bare','wrong']:
+            hits = sum(r[2]==r[3][case][0] for r in trials)
+            self.assertEqual(hits,sum(d['vowel_hits'][case] for d in checks.values()))
+        key = read('audit-key')
+        grades = read('joint')
+        self.assertEqual(len(key),70)
+        self.assertEqual(len(grades['cases']),70)
+        for (group,b,c,v,*_),entry in zip(key,grades['cases'],strict=True):
+            self.assertEqual(entry['intended'],c+v)
+            self.assertEqual(entry['both'],entry['heard']==entry['intended'])

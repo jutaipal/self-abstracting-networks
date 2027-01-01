@@ -1,5 +1,7 @@
 # What transfers across three MIT voicebanks?
 
+[Audit of missing consonants and shared primitives](sharing/README.md) shows how 214/240 vowel successes survive removal of the first half. The table below measures spectral vowel identity only. See the separate joint listening test for whether the consonants were audible.
+
 1 January 2027 · [Admission and study plan](PLAN.md) · [Original holdouts](validation.json) · [Follow-up](ADAPT.md) · [Known voices](conditioned.json) · [Trained editor](voices.json)
 
 **Keep a profile for each singer.** With all recordings of a voice excluded, the pooled edit moved the spectrum toward the desired vowel in 304 of 360 trials. Only 40 ended closest to that vowel. When training could use other recordings of the same voice, the follow-up editor reached 320/360. In the matched follow-up, a separate model for each singer reached 319/360. These data give little evidence that pooling improves on competent single-voice training.

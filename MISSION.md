@@ -73,3 +73,5 @@ Test whether an outer writer can learn translations between supplied description
 [Sung consonants and transitions](benchmarks/urhasa/voice/syllables/README.md) test inferred acoustic units against provided labels under the same H-ASA rollback. Keep whole-sequence statistics, crossing k-mers, label fidelity and listening separate. The next challenge is control over both consonants and vowels on an independently assessed changing pitch contour.
 
 [MIT voicebank transfer](benchmarks/urhasa/voice/multisinger/README.md) separates a new voice from a new recording by a known voice. Retain local profiles until a pooled model beats them on both error and identity, including consonants.
+
+[Audible voice transfer](benchmarks/urhasa/voice/multisinger/sharing/README.md) checks for absent attacks explicitly. A vowel can score perfectly after the consonant has vanished. Require joint transcriptions with negative and positive controls before reporting syllable success.

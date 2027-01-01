@@ -229,3 +229,14 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** The draft passed only the horizon, number of blocks and rank to the four-argument function.
 - **Temporary workaround** Leave this comparator unreported. The primary rank calculation and shared-bias controls run separately.
 - **Required regression test** Verify all 90 rows, including empty archives and nonzero flip rates, against a direct check of the minimum order statistic.
+
+## UR-S02 · Vowel metric cannot validate an intact sung syllable
+
+- **ID** UR-S02, **date** 2027-01-01, **branch/base** urHASA, 144b905a and c9c09618.
+- **Severity** Evaluation scope gap. **Status** Reproduced. Added a separate joint listening check with explicit missing and uncertain attacks. Historical vowel and forced-choice scores retained under their original definitions.
+- **Location** benchmarks/urhasa/voice/multisinger/model.py, spectrum and adapt.py, audit. Also sharing/attacks.py, grade.
+- **Minimal reproducer** Run sharing/audit.sh after the documented replays. Mute half of each of 240 CV edits or replace the input with its bare-vowel edit before measuring the vowel. Submit isolated vowels to the six-way onset classifier.
+- **Observed symptom and impact** All 240 nearest-vowel labels survive half-muting. Bare substitutions pass 211/240 and wrong consonants 222/240. Forced choice supplies an onset on all ten bare controls. The old preview varies only vowels, with two reused m attacks and an empty onset on Martin.
+- **Root cause** The vowel metric uses the 48–83% region, compares vowels within the supplied onset row and never scores the initial consonant. The six-way classifier tests discrimination on recordings assumed to contain one of six attacks, with no absence class. Neither is an intelligibility test for generated CVs.
+- **Temporary workaround** Reject both measures as standalone evidence of an audible consonant. Use explicit no-attack controls and score complete onset and vowel transcriptions together. The single model listener has limited reliability.
+- **Required regression test** test_missing_onset_cannot_pass_joint_grade and test_falsification_controls. Keep the original reference clips and destructive controls separate.
