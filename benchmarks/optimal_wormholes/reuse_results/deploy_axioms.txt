@@ -1,0 +1,4 @@
+'Wormhole.Nested.Reuse.output_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Reuse.cost_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Reuse.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Reuse.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
