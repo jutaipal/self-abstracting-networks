@@ -1,0 +1,110 @@
+{
+  "controls": {
+    "HgI": {
+      "cycles": 8,
+      "errors": {
+        "actual1_consistent": 69,
+        "actual1_line_possible": 19,
+        "actual3_consistent": 69,
+        "actual3_line_possible": 19,
+        "ambiguous": 17,
+        "clean1_consistent": 69,
+        "clean1_line_possible": 19,
+        "clean3_consistent": 69,
+        "clean3_line_possible": 19,
+        "invisible": 69,
+        "unique_edge": 2
+      },
+      "levels_checked": 83,
+      "limit": 20.090235029663233,
+      "noise": {
+        "1": {
+          "consistent": 4052,
+          "line_possible": 44
+        },
+        "3": {
+          "consistent": 4096
+        }
+      },
+      "unmerged": [
+        "consistent",
+        "consistent"
+      ],
+      "unmerged_chi2": 11.087296640132164
+    },
+    "HgII": {
+      "cycles": 11,
+      "errors": {
+        "actual1_no_fit": 63,
+        "actual3_consistent": 34,
+        "actual3_line_possible": 29,
+        "ambiguous": 24,
+        "clean1_consistent": 34,
+        "clean1_line_possible": 29,
+        "clean3_consistent": 34,
+        "clean3_line_possible": 29,
+        "invisible": 32,
+        "offset_only": 3,
+        "unique_edge": 7
+      },
+      "levels_checked": 57,
+      "limit": 24.724970311318277,
+      "noise": {
+        "1": {
+          "consistent": 4067,
+          "line_possible": 28,
+          "located": 1
+        },
+        "3": {
+          "consistent": 4096
+        }
+      },
+      "unmerged": [
+        "no_fit",
+        "consistent"
+      ],
+      "unmerged_chi2": 67.59191243683642
+    }
+  },
+  "masks": {
+    "HgI": {
+      "1x_beyond_topology": 0,
+      "1x_consistent": 2,
+      "1x_correct": 0,
+      "1x_line_possible": 34,
+      "1x_wrong": 0,
+      "3x_beyond_topology": 0,
+      "3x_consistent": 5,
+      "3x_correct": 0,
+      "3x_line_possible": 31,
+      "3x_wrong": 0,
+      "exact_invisible": 1,
+      "exact_line_possible": 35,
+      "forced_correct": 15,
+      "overlap3": 0,
+      "pairs": 36,
+      "topology_calls": 0,
+      "topology_correct": 0
+    },
+    "HgII": {
+      "1x_beyond_topology": 0,
+      "1x_correct": 0,
+      "1x_no_fit": 34,
+      "1x_wrong": 0,
+      "3x_beyond_topology": 1,
+      "3x_consistent": 7,
+      "3x_correct": 7,
+      "3x_line_possible": 20,
+      "3x_located": 7,
+      "3x_wrong": 0,
+      "exact_invisible": 4,
+      "exact_line_possible": 23,
+      "exact_unique": 7,
+      "forced_correct": 17,
+      "overlap3": 6,
+      "pairs": 34,
+      "topology_calls": 7,
+      "topology_correct": 7
+    }
+  }
+}
