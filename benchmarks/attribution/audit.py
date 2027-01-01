@@ -63,13 +63,15 @@ def audit():
         rebuilt = reduced.sc(parts[a] | parts[b]).to_dict()
         require(rebuilt == plan, "SC to H-ASA to SC mismatch")
         pairs.append([a, b, len(requested), len(parts[a] & parts[b])])
-    # Independent projection test. Swap the logged proposer and implementer on each of these
+    # Independent projection test. Swap the logged actors on each of these
     # connected pairs, holding claims and graph fixed. Both actors still exist in the data.
     swaps = []
     for a, b in [("hierarchy", "orchestrator"), ("ur_request", "writer"),
                  ("trap_request", "trap_design"), ("inference_request", "inference_engine"),
                  ("mdl", "prototype"), ("path_early", "sign_trap"),
-                 ("review", "director_theory"), ("layer_request", "layer_code")]:
+                 ("review", "director_theory"), ("layer_request", "layer_code"),
+                 ("asa_request", "asa_loop"), ("sc_objective", "sc"),
+                 ("claude_review_request_20261227", "claude_priorart_reachability")]:
         altered = Ledger(deepcopy(ledger.data))
         x, y = altered.rows[a], altered.rows[b]
         for field in ("actor", "basis"):
@@ -140,8 +142,21 @@ def audit():
     term = ("peel", ("union", 0, 1), ("peel", 1, 0))
     keep = evaluate_set(R, bridge.forward.write(term), ledger.rows, (a, b))
     require(keep == a and a & b and b-a, "shared parent protection")
+    stages = ["regulatory_context", "sc_objective", "prior", "asa_request", "theory_timing"]
+    require(groups["programme"] == set(stages), "keep programme distinct from the later software")
+    require(all(ledger.rows[i]["actor"] == "JT" for i in stages), "programme attribution")
+    require({"kind": "means_for", "to": "sc_objective"} in ledger.rows["asa_request"]["links"]
+            and {"kind": "generalises", "to": "sc_objective"} in ledger.rows["sc_origin"]["links"]
+            and ledger.rows["theory_timing"]["basis"] == "self_report", "lost objective or chronology")
+    require({"sc_objective", "sc_origin", "sc"} <= groups["composition"]
+            and "sc" not in groups["programme"] and "theory_timing" in groups["duality"],
+            "goal, implementation and later formal work conflated")
+    require(not any(ledger.rows[i]["actor"] == "Claude" and
+                    ledger.rows[i]["role"] == "implementation" for i in groups["adversary"]),
+            "review turned into implementation")
     unknown = sorted(ledger.restrict(union, actor="unknown"))
-    require(unknown == ["asa_loop"], "review any changed gaps")
+    require(not unknown and ledger.rows["asa_loop"]["actor"] == "Gemini"
+            and ledger.rows["asa_loop"]["basis"] == "linked_session", "lost ASA session credit")
     for key, basis in (("prototype", "artifact_match"), ("snapshot", "artifact_match"),
                        ("sign_trap", "conversation_match"), ("global_certificate", "conversation_match"),
                        ("review", "document_match")):
@@ -161,6 +176,92 @@ def audit():
                 malformed_plans_rejected=3*len(groups), malformed_ledgers_rejected=4,
                 shared_example=dict(shared=sorted(a&b), composition_only=sorted(b-a),
                                     removed_if_naive=sorted(a&b), restored=sorted(keep)))
+
+
+def provenance_checks(ledger, raw):
+    """Check what the archived comparison establishes, including the negative evidence."""
+    crosswalk = ledger.data["revision"]["claude_supplement"]
+    mapping = crosswalk["mapping"]
+    source = json.loads(raw[crosswalk["source"]])
+    require(len(mapping) == len(source["records"]) == len(set(mapping.values())) == 11,
+            "incomplete supplement")
+    for record in source["records"]:
+        key = record["id"]
+        local = ledger.rows[mapping[key]]
+        require(record["actor"] == local["actor"], "changed review attribution")
+        spans = [e for e in local["evidence"] if e["ref"] == crosswalk["source"]]
+        lines = raw[crosswalk["source"]].splitlines()
+        require(any(f'"id": "{key}"' in "\n".join(lines[e["first"]-1:e["last"]]) for e in spans),
+                "wrong supplement citation")
+        if record["basis"] == "unresolved":
+            require(local.get("adoption") == "unresolved", "draft treated as adopted")
+    require(mapping["asa_concept_jt_corroborated"] == "asa_request" and
+            "asa_concept_jt_corroborated" not in ledger.rows, "double-counted request")
+    require(re.findall(r"^(\d+)\. >", raw["asafirst"], re.M) == list("123456"), "first six prompts")
+    commits = list(csv.DictReader(raw["commitmeta"].splitlines(), delimiter="\t"))
+    require(len(commits) == len({r["commit"] for r in commits}) == 70, "duplicate comparison")
+    counts = {}
+    for group, name, status, expected in [
+            ("claude_comparison", "Claude", "valid", 4),
+            ("antigravity_comparison", "jutaipal", "unsigned", 4),
+            ("asa_directory", "Antigravity Agent", "unsigned", 50),
+            ("asa_directory", "jutaipal", "unsigned", 12)]:
+        rows = [r for r in commits if r["sample"] == group and r["author"] == name]
+        require(len(rows) == expected and all(r["committer"] == name and
+                r["github_signature_reason"] == status for r in rows), "metadata coverage")
+        counts.setdefault(group, {})[name] = len(rows)
+    directory = [r for r in commits if r["sample"] == "asa_directory"]
+    require(directory[0]["commit"] == ledger.sources["asafirst"]["commit"]
+            and directory[-1]["commit"] == "71a89115bb5363bac1bca08dfc1b3bca479728d7"
+            and all(r["claude_in_message"] == r["coauthor_trailers"] == "0" for r in directory),
+            "inspect changed commit evidence")
+    for ref in ("asamodel", "asabench", "loop", "asatest"):
+        require(ledger.sources[ref]["commit"] == directory[0]["commit"] and
+                ".gemini/antigravity-cli/scratch" in raw[ref], "workspace evidence")
+    trace = ledger.rows["asa_loop"]["session"]
+    report = trace["reported_actions"]
+    require(trace["id"] == "52369521-981c-41cd-83f7-2a4eb6c1c113" and
+            trace["model"] == "gemini-4-neon-high" and trace["environment"] == "Antigravity" and
+            trace["commit"] == directory[0]["commit"] and
+            report["timestamp_utc"] == directory[0]["author_date_utc"], "session identity or time")
+    # Only the relayed account describes the local tool calls.
+    require(report["source"] == "objectives" and report["zip_import"] is False and
+            report["operation"] == "git commit" and report["step"] == 223 and
+            all(t in raw[report["source"]] for t in
+                [trace["id"], trace["model"], trace["commit"], "step 223", "ZIP import",
+                 *(v[11:19] for v in report["file_writes_utc"] + [report["timestamp_utc"]])]),
+            "relayed action record")
+    origin = origin_prompts(raw, trace)
+    coverage = {}
+    for idx, (key, count) in enumerate([("asafirst", 6), ("asa7", 7), ("asa9", 9)]):
+        commit = ledger.sources[key]["commit"]
+        require(commit == directory[idx]["commit"], "unexpected ASA revision")
+        # Remove only the Markdown blockquote and list prefixes.
+        blocks = raw[key].strip().split("\n\n")[2:]
+        comparable = [re.sub(r"^(?:\d+\. |   )> ?", "", block, flags=re.M) for block in blocks]
+        require(comparable == origin[:count], "mismatched prompt history " + key)
+        coverage[commit] = count
+    require("build now" in origin[4] and "math and lean4 now" in origin[19],
+            "ASA request chronology")
+    return dict(claude_supplement_entries=len(mapping), new_review_records=len(mapping)-1,
+                labels=counts, first_asa_files_referencing_workspace=4,
+                origin_session=trace["id"], model_in_archive=trace["model"],
+                matching_prefixes=coverage, direct_commit_evidence="relayed Antigravity report")
+
+
+def origin_prompts(raw, trace):
+    """Count the appended origin once and check both published copies."""
+    require(raw["origthread"] == raw["origthreadcopy"] and raw["origindex"] == raw["origindexcopy"],
+            "archive copies differ")
+    require(raw["origthread"].startswith(raw["priority1"]), "previous archive changed")
+    suffix = raw["origthread"][len(raw["priority1"]):]
+    session, short = trace["id"], trace["commit"][:8]
+    header = f'## Thread `{session}` (85 prompts) — ORIGIN OF COMMIT `{short}` (`{trace["model"]}`, 2026-12-28)'
+    require(header in suffix.splitlines() and any(session in line and short in line and "| 85 |" in line
+            for line in raw["origindex"].splitlines()), "archive omits origin evidence")
+    entries = re.findall(r"^### Prompt (\d+)\n~~~text\n([\s\S]*?)\n~~~\s*$", suffix, re.M)
+    require([int(j) for j, _ in entries] == list(range(1, 86)), "origin prompt numbering")
+    return [t for _, t in entries]
 
 
 def recovery_checks(ledger, raw):
@@ -186,8 +287,12 @@ def recovery_checks(ledger, raw):
             require([int(j) for j, _ in entries] == list(range(1, int(n)+1)), "archive numbering")
             sizes.append(int(n))
             bodies.extend(t for _, t in entries)
+    require((len(sizes), len(bodies), len(set(bodies))) == (17, 527, 480), "previous archive")
+    origin = origin_prompts(raw, ledger.rows["asa_loop"]["session"])
+    sizes.append(len(origin))
+    bodies.extend(origin)
     truncations = [int(n) for t in bodies for n in re.findall(r"<truncated (\d+) bytes>", t)]
-    require((len(sizes), len(bodies), len(set(bodies))) == (17, 527, 480)
+    require((len(sizes), len(bodies), len(set(bodies))) == (18, 612, 564)
             and truncations == [596, 3616, 6211], "archive coverage")
 
     def tsv(key):
@@ -257,12 +362,15 @@ def historical(cache):
                 positive_rank_untagged_then_labelled=counts,
                 distinct_source_ranges=n, source_files=len(raw), prices=prices,
                 mean_bits=means, per_bank_saving=(means["translate_power"]-means["mixed"])*512,
-                staircase=trap, recovery=recovery_checks(ledger, raw))
+                staircase=trap, recovery=recovery_checks(ledger, raw),
+                provenance=provenance_checks(ledger, raw))
 
 
 def index():
     ledger = Ledger()
     lines = ["# SAN contribution index", "",
+             "**Composition (SC) was the original objective. Adversarial self-abstraction (ASA) "
+             "was the means. The mathematical account came later.** [Research history](README.md#research-history)", "",
              "Each link points to a fixed file revision. The labels describe documented acts. "
              "The same person or system can contribute at several stages.", "",
              "[Interpretation and tests](README.md) · [Session evidence](RECOVERY.md) · [Gaps](GAPS.md) · [Machine-readable records](attribution.json)", "",
@@ -278,6 +386,9 @@ def index():
         actor = ledger.data["actors"][row["actor"]]
         role = row["role"].replace("_"," ")
         if row["basis"].endswith("_match"):
+            role += " · " + row["basis"].replace("_", " ")
+        if row["basis"] in ("self_report", "negative_search", "git_and_archive",
+                           "linked_session", "reported_session"):
             role += " · " + row["basis"].replace("_", " ")
         lines.append(f"| {key} | {actor} · {role} | {desc} | {' '.join(refs)} |")
     return "\n".join(lines) + "\n"

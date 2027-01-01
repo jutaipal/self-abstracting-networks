@@ -8,7 +8,7 @@
     5
   ],
   "base_code": "932ca5c9dcc56ac11576d7d3baed3f0a4a765658",
-  "scope": "Selected evidence about SAN. One ID per documented act. Links include noncausal context. The music archive is a user-side record with occasional pasted advice. Its copies share one Git blob. The four additional archives contain user turns, repetitions, omissions and relayed drafts. ChatGPT attributions distinguish delivered files from historical conversation matches.",
+  "scope": "Selected evidence about SAN. One ID per documented act. Links include noncausal context. The music archive is a user-side record with occasional pasted advice. Its copies share one Git blob. The four additional archives contain user turns, repetitions, omissions and relayed drafts. ChatGPT attributions distinguish delivered files from historical conversation matches. The programme group distinguishes the original practical objective from the named software and later theory. Retrospective dating is marked as self-report.",
   "actors": {
     "JT": "Jussi Taipale",
     "Claude": "Claude",
@@ -22,9 +22,13 @@
     "ChatGPT": "ChatGPT (historical session, variant unknown)"
   },
   "outputs": {
+    "programme": [
+      "theory_timing"
+    ],
     "origins": [
       "archive_delivery",
-      "memory"
+      "memory",
+      "sc_objective"
     ],
     "preamble": [
       "scope_edit",
@@ -41,7 +45,8 @@
       "asa_loop",
       "view_test",
       "recursive_build",
-      "rule_conversion"
+      "rule_conversion",
+      "asa_commit_check"
     ],
     "inference": [
       "inference_engine"
@@ -93,9 +98,91 @@
     ],
     "voice": [
       "vela"
+    ],
+    "claude_review": [
+      "asa_loop_absent_from_claude_history",
+      "claude_priorart_reachability",
+      "claude_priorart_sequence_models",
+      "claude_statmech_verification",
+      "claude_dream_metric_reproduction",
+      "claude_ensemble_control_gap",
+      "claude_vep_power_analysis",
+      "claude_scaling_framing",
+      "claude_combination_proposals"
     ]
   },
   "records": [
+    {
+      "id": "regulatory_context",
+      "actor": "JT",
+      "role": "research_context",
+      "preamble": "record",
+      "claim": "Taipale dates his group’s work on the gene regulatory code to 2003. Differences between biophysical measurements and the features learned by end-to-end CNNs motivated the project.",
+      "evidence": [
+        {
+          "ref": "objectives",
+          "first": 8,
+          "last": 8,
+          "span_sha256": "415aa91fa21af293e1ce64388011c7bffaad9204bb41268de0d358c6ffd2925e"
+        },
+        {
+          "ref": "objectives",
+          "first": 14,
+          "last": 14,
+          "span_sha256": "ff709ff8dc343b9cbaed17148938e20bcddf49d3e15cbb3b06c9762354903fd7"
+        },
+        {
+          "ref": "prior",
+          "first": 7,
+          "last": 7,
+          "span_sha256": "86a8e6a151236c5a71db5e409e56694e9a0e7480d3d6e2802a6cb0d5aec3fd02"
+        }
+      ],
+      "links": [],
+      "basis": "self_report",
+      "note": "The integration difficulty was already familiar in the field. This records the group’s experience. The date applies to the research programme alone."
+    },
+    {
+      "id": "sc_objective",
+      "actor": "JT",
+      "role": "objective",
+      "preamble": "stated",
+      "claim": "Composition was the original objective. Combine experimentally measured biophysical features with what end-to-end models learn from cell-based data in one predictive model.",
+      "evidence": [
+        {
+          "ref": "objectives",
+          "first": 8,
+          "last": 8,
+          "span_sha256": "415aa91fa21af293e1ce64388011c7bffaad9204bb41268de0d358c6ffd2925e"
+        },
+        {
+          "ref": "objectives",
+          "first": 20,
+          "last": 20,
+          "span_sha256": "9b8c8342de14b67450c2378f2f2f70321fc5700a3a7df974a1f91bec581b8323"
+        },
+        {
+          "ref": "8e5597e2",
+          "first": 5,
+          "last": 5,
+          "span_sha256": "7295fb55696f44032ebfdee115c4c3f3dc60d3aa343ccd60207f477c6587cbfa"
+        },
+        {
+          "ref": "prior",
+          "first": 7,
+          "last": 7,
+          "span_sha256": "86a8e6a151236c5a71db5e409e56694e9a0e7480d3d6e2802a6cb0d5aec3fd02"
+        }
+      ],
+      "links": [
+        {
+          "kind": "motivated_by",
+          "to": "regulatory_context"
+        }
+      ],
+      "basis": "self_report",
+      "note": "Taipale uses SC retrospectively for this goal. The name, general interface and software came later."
+    },
     {
       "id": "rewire",
       "actor": "JT",
@@ -1315,15 +1402,21 @@
           "span_sha256": "7295fb55696f44032ebfdee115c4c3f3dc60d3aa343ccd60207f477c6587cbfa"
         }
       ],
-      "links": [],
-      "basis": "user_record"
+      "links": [
+        {
+          "kind": "documents",
+          "to": "sc_objective"
+        }
+      ],
+      "basis": "user_record",
+      "note": "The 20 December prompt describes the practical aim in the terminology of sequence-to-expression modelling."
     },
     {
       "id": "asa_request",
       "actor": "JT",
       "role": "proposal",
       "preamble": "additional",
-      "claim": "Have a discriminator detect missing structure in an interpretable generator, revise it and suggest experiments.",
+      "claim": "Propose adversarial self-abstraction (ASA) as the means to achieve composition. Use a learned critic to expose gaps in the interpretable model, revise the model and choose experiments that could improve both.",
       "evidence": [
         {
           "ref": "advice",
@@ -1342,23 +1435,155 @@
           "first": 30,
           "last": 30,
           "span_sha256": "f812df89214855c17247090397315cc929ed7d83ac112e2ba8833e5e78e7ac8b"
+        },
+        {
+          "ref": "objectives",
+          "first": 20,
+          "last": 20,
+          "span_sha256": "9b8c8342de14b67450c2378f2f2f70321fc5700a3a7df974a1f91bec581b8323"
+        },
+        {
+          "ref": "asafirst",
+          "first": 5,
+          "last": 26,
+          "span_sha256": "1e9f9550d92a2a9e1f039056ab054be7a63b7a286e68ec06174cbe039864a69f"
+        },
+        {
+          "ref": "claudesupp",
+          "first": 13,
+          "last": 40,
+          "span_sha256": "c67ec44fc8d04b6dfdc7ad5cd866589b15736542892a1c19cdee98df7fbb0b20"
+        },
+        {
+          "ref": "claudenotes",
+          "first": 14,
+          "last": 20,
+          "span_sha256": "0b43dfb003f8303f802e2a5851326c0d92df19046bcea71a137f9dc6d8920030"
+        },
+        {
+          "ref": "origthread",
+          "first": 685,
+          "last": 724,
+          "span_sha256": "a37bcadcb791abcd4be74a224844f9a383136576fbf981ab4722a4f4f71a37a2"
         }
       ],
       "links": [
         {
           "kind": "related",
           "to": "prior"
+        },
+        {
+          "kind": "means_for",
+          "to": "sc_objective"
         }
       ],
-      "basis": "user_record"
+      "basis": "user_record",
+      "note": "Prompts 1–6 record Taipale’s design and build instructions. The Claude review supplement corroborates the request. See asa_loop for implementation.",
+      "corroboration": {
+        "ref": "claudesupp",
+        "id": "asa_concept_jt_corroborated"
+      }
+    },
+    {
+      "id": "theory_timing",
+      "actor": "JT",
+      "role": "retrospective",
+      "preamble": "record",
+      "claim": "The mathematical understanding came later. The original goal and strategy preceded the analysis of composition and decomposition, graph representations and mathematical descriptions.",
+      "evidence": [
+        {
+          "ref": "objectives",
+          "first": 8,
+          "last": 8,
+          "span_sha256": "415aa91fa21af293e1ce64388011c7bffaad9204bb41268de0d358c6ffd2925e"
+        },
+        {
+          "ref": "objectives",
+          "first": 20,
+          "last": 25,
+          "span_sha256": "f1760228e3a786620fdcfada6919dc2e823a606cc31244791ba81a5a278956ca"
+        },
+        {
+          "ref": "dual",
+          "first": 7,
+          "last": 15,
+          "span_sha256": "61ee667f6775fef197b3460319fec72af571a6ff819222dc6bf8d9d09eb67df1"
+        },
+        {
+          "ref": "ur",
+          "first": 9,
+          "last": 13,
+          "span_sha256": "eb54472a38a9f1265e312e593b6233f761a6a9a90ffdeef42ce4cdb48c921ad0"
+        },
+        {
+          "ref": "d0355d7a",
+          "first": 7,
+          "last": 12,
+          "span_sha256": "4703deb661490ab8dd2c14d18e84448804ecb421651dd9eb64c7feb285d53026"
+        },
+        {
+          "ref": "origthread",
+          "first": 716,
+          "last": 719,
+          "span_sha256": "b4e5206be0b1e43a16644996b27c1b851de042e26472a08488852c8b7824a850"
+        },
+        {
+          "ref": "origthread",
+          "first": 791,
+          "last": 794,
+          "span_sha256": "a22d3ec4776af59111774d783d45812e3feb1134144e9f88281a586fe777a61b"
+        }
+      ],
+      "links": [
+        {
+          "kind": "interprets",
+          "to": "asa_request"
+        },
+        {
+          "kind": "interprets",
+          "to": "sc_objective"
+        }
+      ],
+      "basis": "self_report",
+      "note": "In the ASA thread, prompt 5 requests the build and prompt 20 later requests mathematics and Lean proofs. This establishes the order of those requests. The broader chronology comes from Taipale. No general orthogonality theorem is implied."
     },
     {
       "id": "asa_loop",
-      "actor": "unknown",
+      "actor": "Gemini",
       "role": "implementation",
       "preamble": "additional",
-      "claim": "Implement a synthetic adversarial loop with an omitted mechanism and active experimental design.",
+      "claim": "Implement the first adversarial self-abstractor in Antigravity, including the synthetic loop with an omitted mechanism and active experimental design.",
       "evidence": [
+        {
+          "ref": "origthread",
+          "first": 683,
+          "last": 683,
+          "span_sha256": "aaf0be1f1416007a310fcd37a92a4c0d9c8dba053efdb405113885c21714cecb"
+        },
+        {
+          "ref": "origthread",
+          "first": 716,
+          "last": 739,
+          "span_sha256": "cb8915ca9282e47259d58f3bf9990e0fe5d1bbbaa0531cf7ec55945d3fd40b9b"
+        },
+        {
+          "ref": "origthreadcopy",
+          "first": 683,
+          "last": 683,
+          "span_sha256": "aaf0be1f1416007a310fcd37a92a4c0d9c8dba053efdb405113885c21714cecb"
+        },
+        {
+          "ref": "objectives",
+          "first": 39,
+          "last": 43,
+          "span_sha256": "c3fdef301351ef4355902d1c38f72c058581c8c5525b6c6ab14e1bc02ddedcd8"
+        },
+        {
+          "ref": "commitmeta",
+          "first": 10,
+          "last": 12,
+          "span_sha256": "77df1a5e9100fc27e40d0bbc5374e68ee2f62df93bc5ce20dfe597f107ad91b0"
+        },
         {
           "ref": "loop",
           "first": 1,
@@ -1372,22 +1597,22 @@
           "span_sha256": "1a4b6530341cc118e083bccfaef16fd28db699ea2f40dda84acef028af1a717b"
         },
         {
-          "ref": "priority1",
-          "first": 12,
-          "last": 20,
-          "span_sha256": "eb00ed20aa6504dccaf87bc8d2b2dcafaa3672478b9e7147e217f8e4c92633e5"
+          "ref": "asamodel",
+          "first": 19,
+          "last": 19,
+          "span_sha256": "d66652508e6c16c4f9cc5d4620194c07110c7304875595ff0e3903a5dd08654c"
         },
         {
-          "ref": "priority1",
-          "first": 207,
-          "last": 213,
-          "span_sha256": "37a46650cc1ae2e03445122c8d7ed8dff91ade6a36ad3275e5e6566606460c45"
+          "ref": "asabench",
+          "first": 28,
+          "last": 28,
+          "span_sha256": "d66652508e6c16c4f9cc5d4620194c07110c7304875595ff0e3903a5dd08654c"
         },
         {
-          "ref": "receipts",
-          "first": 57,
-          "last": 57,
-          "span_sha256": "240b0080a8b813debc528885757342d503413ee634503daa3ea297a1f4308b64"
+          "ref": "asatest",
+          "first": 6,
+          "last": 6,
+          "span_sha256": "d66652508e6c16c4f9cc5d4620194c07110c7304875595ff0e3903a5dd08654c"
         }
       ],
       "links": [
@@ -1396,8 +1621,25 @@
           "to": "asa_request"
         }
       ],
-      "note": "The 01:03 commit points to an Antigravity working directory. Its account and the later missions do not identify the initial implementing session.",
-      "basis": "unresolved"
+      "note": "The origin archive links Gemini gemini-4-neon-high to 7fdb581b. Antigravity reports direct file writes and a direct Git commit at step 223. The public prompt archive and Git establish the session link and matching time. The local tool log was unavailable for independent inspection.",
+      "basis": "linked_session",
+      "session": {
+        "id": "52369521-981c-41cd-83f7-2a4eb6c1c113",
+        "model": "gemini-4-neon-high",
+        "environment": "Antigravity",
+        "commit": "7fdb581b224987765bfa9db109ca3d4eada1715b",
+        "reported_actions": {
+          "source": "objectives",
+          "file_writes_utc": [
+            "2026-12-28T00:26:11Z",
+            "2026-12-28T01:02:38Z"
+          ],
+          "step": 223,
+          "operation": "git commit",
+          "timestamp_utc": "2026-12-28T01:03:20Z",
+          "zip_import": false
+        }
+      }
     },
     {
       "id": "critic_invention",
@@ -3420,10 +3662,14 @@
         {
           "kind": "related",
           "to": "tail_request"
+        },
+        {
+          "kind": "generalises",
+          "to": "sc_objective"
         }
       ],
       "basis": "user_record",
-      "note": "Direct evidence for the design request. The phrase about liking the name leaves coinage open. This revises the earlier unresolved record."
+      "note": "This later music-thread request specifies the named interface. The original practical goal is sc_objective. The first suggestion of the name remains open."
     },
     {
       "id": "sc_path",
@@ -3847,6 +4093,10 @@
         {
           "kind": "compares",
           "to": "peeler"
+        },
+        {
+          "kind": "context",
+          "to": "theory_timing"
         }
       ],
       "basis": "user_record"
@@ -3899,7 +4149,12 @@
           "span_sha256": "fe197b1e89640c295f956d2e13f7aed8b43303191ce5b338f5cd77de328e09ef"
         }
       ],
-      "links": [],
+      "links": [
+        {
+          "kind": "context",
+          "to": "theory_timing"
+        }
+      ],
       "basis": "user_record"
     },
     {
@@ -4310,6 +4565,388 @@
       ],
       "note": "The user requested a README update. This is separate from the opening paragraphs.",
       "basis": "linked_session"
+    },
+    {
+      "id": "claude_review_request_20261227",
+      "actor": "JT",
+      "role": "request",
+      "preamble": "record",
+      "claim": "Ask for a critical assessment of SAN against prior work and challenge the initial review’s branch coverage.",
+      "evidence": [
+        {
+          "ref": "claudesupp",
+          "first": 67,
+          "last": 85,
+          "span_sha256": "7473f44ae6b4da04603dc55144d27b3694704afa1e47299320611710a1d92b66"
+        },
+        {
+          "ref": "claudereview",
+          "first": 8,
+          "last": 28,
+          "span_sha256": "762dccfd0f90c1791a33a176d8c89e0c1583473ff5ab6c6feeed0f6fd1be6b72"
+        }
+      ],
+      "links": [],
+      "basis": "user_record",
+      "supplement_basis": "established"
+    },
+    {
+      "id": "claude_priorart_reachability",
+      "actor": "Claude",
+      "role": "criticism",
+      "preamble": "record",
+      "claim": "Compare the trap with earlier work on weighted low-rank loss, splitting and function-preserving expansion.",
+      "evidence": [
+        {
+          "ref": "claudesupp",
+          "first": 86,
+          "last": 100,
+          "span_sha256": "ae0e23db64073dc78c61c307cd9d04315fabdb953a21114bbfa8696b7a535c71"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "claude_review_request_20261227"
+        }
+      ],
+      "basis": "reported_session",
+      "note": "Credit for placing the work in context. The original proofs remain separate.",
+      "supplement_basis": "established"
+    },
+    {
+      "id": "claude_priorart_sequence_models",
+      "actor": "Claude",
+      "role": "criticism",
+      "preamble": "record",
+      "claim": "Compare the sequence-model work with earlier occupancy, sequence syntax and allele-specific binding studies.",
+      "evidence": [
+        {
+          "ref": "claudesupp",
+          "first": 101,
+          "last": 114,
+          "span_sha256": "fd3e3772ccb2f430f6fe704919f10793104fe3dcd1379f2fe295aa93aa1794b4"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "claude_review_request_20261227"
+        }
+      ],
+      "basis": "reported_session",
+      "note": "The review’s novelty assessment remains a judgement.",
+      "supplement_basis": "established"
+    },
+    {
+      "id": "claude_statmech_verification",
+      "actor": "Claude",
+      "role": "verification",
+      "preamble": "result",
+      "claim": "Report checks of the existing partition function against enumeration and its adjoint against numerical differences.",
+      "evidence": [
+        {
+          "ref": "claudesupp",
+          "first": 115,
+          "last": 136,
+          "span_sha256": "16f12f4b9b19c6f74e259474343d05be45341529b4ec199ddb38b2b6530ca23b"
+        },
+        {
+          "ref": "claudenotes",
+          "first": 41,
+          "last": 46,
+          "span_sha256": "27e81e3f7815db47d13eb79041e0e664cdf4f0cafd7c0eb95a60b340dc1d79c5"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "claude_review_request_20261227"
+        }
+      ],
+      "basis": "reported_session",
+      "note": "The review identifies the code and records the comparison. It does not claim the underlying implementation.",
+      "supplement_basis": "established"
+    },
+    {
+      "id": "claude_dream_metric_reproduction",
+      "actor": "Claude",
+      "role": "verification",
+      "preamble": "result",
+      "claim": "Report reproducing the DREAM composite from nine subsets to five decimal places.",
+      "evidence": [
+        {
+          "ref": "claudesupp",
+          "first": 137,
+          "last": 169,
+          "span_sha256": "dbd2056c0a86910cb2dc0c2fd97722d0148306b0c4a6091b7b949d2ab3f0d3eb"
+        },
+        {
+          "ref": "claudenotes",
+          "first": 41,
+          "last": 46,
+          "span_sha256": "27e81e3f7815db47d13eb79041e0e664cdf4f0cafd7c0eb95a60b340dc1d79c5"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "claude_review_request_20261227"
+        }
+      ],
+      "basis": "reported_session",
+      "note": "Credit for checking the calculation. The underlying scores were already in the repository.",
+      "supplement_basis": "established"
+    },
+    {
+      "id": "claude_ensemble_control_gap",
+      "actor": "Claude",
+      "role": "criticism",
+      "preamble": "record",
+      "claim": "Flag the missing comparison with a seed ensemble of a single architecture when interpreting gains from combining architectures.",
+      "evidence": [
+        {
+          "ref": "claudesupp",
+          "first": 170,
+          "last": 183,
+          "span_sha256": "11536540ca6f0138db402bf46ce128e7c9d13be4d0db30406b239e4606094cd9"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "claude_review_request_20261227"
+        }
+      ],
+      "basis": "reported_session",
+      "supplement_basis": "established"
+    },
+    {
+      "id": "claude_vep_power_analysis",
+      "actor": "Claude",
+      "role": "statistical_review",
+      "preamble": "record",
+      "claim": "Question claims of a zero-shot variant-effect advantage. The reported ADASTRA intervals from 241 observations each include zero.",
+      "evidence": [
+        {
+          "ref": "claudesupp",
+          "first": 184,
+          "last": 224,
+          "span_sha256": "d076b2e8df35e7fa68306ac49a72cb1007e2c8ff8bd09df75e5e1ecce70939a3"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "claude_review_request_20261227"
+        }
+      ],
+      "basis": "reported_session",
+      "note": "The review does not establish equality of the models or replace a paired test of their difference.",
+      "supplement_basis": "established"
+    },
+    {
+      "id": "claude_scaling_framing",
+      "actor": "Claude",
+      "role": "draft",
+      "preamble": "record",
+      "claim": "Propose framing existing results around how the gain from a biophysical prior changes with training-set size.",
+      "evidence": [
+        {
+          "ref": "claudesupp",
+          "first": 225,
+          "last": 239,
+          "span_sha256": "7a5896721b6a6037763b99b363760089d7dc6bbbb6ef0e1a5d8a48071e79f6c5"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "claude_review_request_20261227"
+        }
+      ],
+      "basis": "reported_session",
+      "note": "Adoption unresolved. The review cites existing measurements.",
+      "supplement_basis": "unresolved",
+      "adoption": "unresolved"
+    },
+    {
+      "id": "claude_combination_proposals",
+      "actor": "Claude",
+      "role": "draft",
+      "preamble": "record",
+      "claim": "Propose three combinations involving initialisation, occupancy and angular representation.",
+      "evidence": [
+        {
+          "ref": "claudesupp",
+          "first": 240,
+          "last": 257,
+          "span_sha256": "418a2cddad18fce08cde5f4d1673922506ac3e62002613f7f09cfbef5c68f6c1"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "claude_review_request_20261227"
+        }
+      ],
+      "basis": "reported_session",
+      "note": "Adoption unresolved. No implementation credit follows from the proposals.",
+      "supplement_basis": "unresolved",
+      "adoption": "unresolved"
+    },
+    {
+      "id": "asa_loop_absent_from_claude_history",
+      "actor": "Claude",
+      "role": "provenance_check",
+      "preamble": "result",
+      "claim": "Four targeted searches by the Claude reviewer found no originating thread. The 27 December review reports no contribution to the first ASA implementation.",
+      "evidence": [
+        {
+          "ref": "claudesupp",
+          "first": 41,
+          "last": 66,
+          "span_sha256": "32657137e0f48673697ee8ad3a6ce995f7f2e3cf2428a0d8145659deeb29261e"
+        },
+        {
+          "ref": "claudereview",
+          "first": 30,
+          "last": 38,
+          "span_sha256": "7811c39b5380d50012a4c9c8aae1f33e7d6fd26cef6f27375ede38d779c6733e"
+        },
+        {
+          "ref": "claudesupp",
+          "first": 259,
+          "last": 269,
+          "span_sha256": "51d26a6203edfa8774f60b8ecf037922dacde371d29870a29100379a21e3e8d0"
+        },
+        {
+          "ref": "claudenotes",
+          "first": 48,
+          "last": 54,
+          "span_sha256": "0612768e215d66720cf1b1fac533679e50de9064f7f5dfa8e6c18b9427ca35d9"
+        },
+        {
+          "ref": "origthread",
+          "first": 683,
+          "last": 683,
+          "span_sha256": "aaf0be1f1416007a310fcd37a92a4c0d9c8dba053efdb405113885c21714cecb"
+        }
+      ],
+      "links": [
+        {
+          "kind": "checks",
+          "to": "asa_loop"
+        }
+      ],
+      "basis": "negative_search",
+      "note": "The searches had limited coverage. The separate Antigravity origin archive identifies the implementing session.",
+      "supplement_basis": "negative"
+    },
+    {
+      "id": "asa_commit_check",
+      "actor": "Codex",
+      "role": "provenance_check",
+      "preamble": "result",
+      "claim": "Compare all 62 commits listed for the ASA directory at 71a89115 with four Claude commits and four documented Antigravity GenInt commits. Match the first three ASA prompt logs against the recovered origin thread.",
+      "evidence": [
+        {
+          "ref": "commitmeta",
+          "first": 1,
+          "last": 9,
+          "span_sha256": "366cb624f3eaf14ea764cf1bbd54a8fb01727cd1d828f3ffb3717e17995eb921"
+        },
+        {
+          "ref": "commitmeta",
+          "first": 10,
+          "last": 71,
+          "span_sha256": "854155fd9054f7f8dd6887053950a232e59bd721214d9a12834294a15ae5104b"
+        },
+        {
+          "ref": "genint25",
+          "first": 3,
+          "last": 22,
+          "span_sha256": "9d2eb02d11705e66db33e3de1191f771dc7f22f0517daa11b7e07f498a89e5b0"
+        },
+        {
+          "ref": "claude",
+          "first": 5,
+          "last": 11,
+          "span_sha256": "8524e645cb7e0fe9b3b0f309a7fd7617aa213c14bac1d66ea9b60c07265a7a2b"
+        },
+        {
+          "ref": "claudereview",
+          "first": 1,
+          "last": 8,
+          "span_sha256": "fa60662c4bc654c381f329c831e5020a536102e85e102462c41d8a4e9e74bffc"
+        },
+        {
+          "ref": "claudesupp",
+          "first": 1,
+          "last": 12,
+          "span_sha256": "964409115f3fd862a1176687b0deaaa4d8727d6192c7a082bbc66b692a9c9d47"
+        },
+        {
+          "ref": "objectives",
+          "first": 29,
+          "last": 37,
+          "span_sha256": "32f23a0e663dadf3369d5a0ed617aedd0705af97a15a9fe113ba67a042120122"
+        },
+        {
+          "ref": "origindex",
+          "first": 24,
+          "last": 24,
+          "span_sha256": "11fb7ec554951fa2aabedeb6a916f4053bafa6583b3e6861af6b2dc43749edf2"
+        },
+        {
+          "ref": "origindexcopy",
+          "first": 24,
+          "last": 24,
+          "span_sha256": "11fb7ec554951fa2aabedeb6a916f4053bafa6583b3e6861af6b2dc43749edf2"
+        },
+        {
+          "ref": "origthread",
+          "first": 683,
+          "last": 739,
+          "span_sha256": "3c29024721f961e1f6aabf3b61a03a8e9ad369ec76cd8132d1b855a068a7e815"
+        },
+        {
+          "ref": "origthreadcopy",
+          "first": 683,
+          "last": 739,
+          "span_sha256": "3c29024721f961e1f6aabf3b61a03a8e9ad369ec76cd8132d1b855a068a7e815"
+        },
+        {
+          "ref": "asafirst",
+          "first": 5,
+          "last": 26,
+          "span_sha256": "1e9f9550d92a2a9e1f039056ab054be7a63b7a286e68ec06174cbe039864a69f"
+        },
+        {
+          "ref": "asa7",
+          "first": 5,
+          "last": 28,
+          "span_sha256": "ec8ecc0500714ec01883df99bf3c9d30d8caa954325962eebc6a24345876b625"
+        },
+        {
+          "ref": "asa9",
+          "first": 5,
+          "last": 32,
+          "span_sha256": "d3b278ca751a26f456f3b024dacdf2ecad878040fc1d89e9288f16bbedfa80ae"
+        }
+      ],
+      "links": [
+        {
+          "kind": "checks",
+          "to": "asa_loop"
+        },
+        {
+          "kind": "compares",
+          "to": "asa_loop_absent_from_claude_history"
+        }
+      ],
+      "basis": "git_and_archive",
+      "note": "The directory contains 50 Antigravity Agent and 12 jutaipal labels. Four Claude comparisons name Claude and have valid signatures. Four GenInt comparisons use the same unsigned account label as the first ASA commit. Git labels alone cannot identify a model. Both archive copies agree. The three logs match the first six, seven and nine prompts in order."
     }
   ],
   "sources": {
@@ -5033,15 +5670,110 @@
       "path": "archive/weighted_hasse_dream.py",
       "url": "https://github.com/jutaipal/self-abstracting-networks/blob/1b3e7f34a5b63f00187537e7ea7109fa3f4ed73d/archive/weighted_hasse_dream.py",
       "blob": "8bb56a6626417a347219cae9070671bfa93b7e17"
+    },
+    "objectives": {
+      "commit": "5422146a6c2cc5e8b8093b2a660762b1e1a5e470",
+      "path": "prompts/2027-01-01-san-objective-and-method.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/5422146a6c2cc5e8b8093b2a660762b1e1a5e470/prompts/2027-01-01-san-objective-and-method.md",
+      "blob": "92171b40e72b2bbc9d2a9085dbf009cc5c90ef71"
+    },
+    "asafirst": {
+      "commit": "7fdb581b224987765bfa9db109ca3d4eada1715b",
+      "path": "adversarial_self_abstractor/PROMPTS.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/7fdb581b224987765bfa9db109ca3d4eada1715b/adversarial_self_abstractor/PROMPTS.md",
+      "blob": "0b5b42194742b732a1a960805f24017228663ef5"
+    },
+    "claudereview": {
+      "commit": "b8612bba21132d14eef5a120c79bc5de65c79244",
+      "path": "prompts/2026-12-27-claude-critical-review/README.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/b8612bba21132d14eef5a120c79bc5de65c79244/prompts/2026-12-27-claude-critical-review/README.md",
+      "blob": "1f4b7feeedbd16665f11eacf377a31355f94952f"
+    },
+    "claudesupp": {
+      "commit": "57ff6685a704ad8407ad9e36f5ade20f59245434",
+      "path": "benchmarks/attribution_supplement_20270101_claude_review/supplement.json",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/57ff6685a704ad8407ad9e36f5ade20f59245434/benchmarks/attribution_supplement_20270101_claude_review/supplement.json",
+      "blob": "4ccec4d6d7b135181fea08212940a60879729d72"
+    },
+    "claudenotes": {
+      "commit": "57ff6685a704ad8407ad9e36f5ade20f59245434",
+      "path": "benchmarks/attribution_supplement_20270101_claude_review/README.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/57ff6685a704ad8407ad9e36f5ade20f59245434/benchmarks/attribution_supplement_20270101_claude_review/README.md",
+      "blob": "eea664c13cca721fa43e11fd4fc75d1f1a4f4b20"
+    },
+    "commitmeta": {
+      "commit": "edfba3ee8b53e4da9ba90363f99e781a5f6fab2e",
+      "path": "benchmarks/attribution/commit_evidence.tsv",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/edfba3ee8b53e4da9ba90363f99e781a5f6fab2e/benchmarks/attribution/commit_evidence.tsv",
+      "blob": "e6b506f195d06707eff737b8fe5eb74857d5b7dc"
+    },
+    "asamodel": {
+      "commit": "7fdb581b224987765bfa9db109ca3d4eada1715b",
+      "path": "adversarial_self_abstractor/models_biophys.py",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/7fdb581b224987765bfa9db109ca3d4eada1715b/adversarial_self_abstractor/models_biophys.py",
+      "blob": "ede184034a8ec047956d793d705e3a6c365dfb33"
+    },
+    "asabench": {
+      "commit": "7fdb581b224987765bfa9db109ca3d4eada1715b",
+      "path": "adversarial_self_abstractor/run_sahu_benchmark.py",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/7fdb581b224987765bfa9db109ca3d4eada1715b/adversarial_self_abstractor/run_sahu_benchmark.py",
+      "blob": "cb06a8eb7c18705c0a412c402ec66c0a62ea11e6"
+    },
+    "asatest": {
+      "commit": "7fdb581b224987765bfa9db109ca3d4eada1715b",
+      "path": "adversarial_self_abstractor/test_adversarial_self_abstractor.py",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/7fdb581b224987765bfa9db109ca3d4eada1715b/adversarial_self_abstractor/test_adversarial_self_abstractor.py",
+      "blob": "5a24764490fe36f258d1dab1a9c725748a89d80e"
+    },
+    "genint25": {
+      "commit": "b8612bba21132d14eef5a120c79bc5de65c79244",
+      "path": "prompts/2026-12-25-genint-pfmc2-cnn-recovery/README.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/b8612bba21132d14eef5a120c79bc5de65c79244/prompts/2026-12-25-genint-pfmc2-cnn-recovery/README.md",
+      "blob": "f9e501fb9a85ded7e336f523f8cc2476a2e350fc"
+    },
+    "asa7": {
+      "commit": "9776ac37ec357836fd7604d7eae1e457abb62a06",
+      "path": "adversarial_self_abstractor/PROMPTS.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/9776ac37ec357836fd7604d7eae1e457abb62a06/adversarial_self_abstractor/PROMPTS.md",
+      "blob": "aae6fbafe4ac6f7a94f35a206889db1edeedc3ed"
+    },
+    "asa9": {
+      "commit": "40c6272ba842c5e4ac6bb088709a02d6ed7b02b7",
+      "path": "adversarial_self_abstractor/PROMPTS.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/40c6272ba842c5e4ac6bb088709a02d6ed7b02b7/adversarial_self_abstractor/PROMPTS.md",
+      "blob": "821f9ed09a96e757a44356145507f03c57a4cbdf"
+    },
+    "origthread": {
+      "commit": "3340838602a85ea837ba59c314424e4791b3dace",
+      "path": "docs/prompt_archives/priority_1_adversarial_self_abstractor.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/3340838602a85ea837ba59c314424e4791b3dace/docs/prompt_archives/priority_1_adversarial_self_abstractor.md",
+      "blob": "3e4307767aa4355a13a171008a8429338a453d22"
+    },
+    "origindex": {
+      "commit": "3340838602a85ea837ba59c314424e4791b3dace",
+      "path": "docs/prompt_archives/INDEX.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/3340838602a85ea837ba59c314424e4791b3dace/docs/prompt_archives/INDEX.md",
+      "blob": "73433814084ddd1e127b23c78c44763d4a618166"
+    },
+    "origthreadcopy": {
+      "commit": "d5a46c86b5b3bda3e9a015f4900e351f72fc6ac5",
+      "path": "signed_recursive_autoseed/prompt_archives/priority_1_adversarial_self_abstractor.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/d5a46c86b5b3bda3e9a015f4900e351f72fc6ac5/signed_recursive_autoseed/prompt_archives/priority_1_adversarial_self_abstractor.md",
+      "blob": "3e4307767aa4355a13a171008a8429338a453d22"
+    },
+    "origindexcopy": {
+      "commit": "d5a46c86b5b3bda3e9a015f4900e351f72fc6ac5",
+      "path": "signed_recursive_autoseed/prompt_archives/INDEX.md",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/d5a46c86b5b3bda3e9a015f4900e351f72fc6ac5/signed_recursive_autoseed/prompt_archives/INDEX.md",
+      "blob": "73433814084ddd1e127b23c78c44763d4a618166"
     }
   },
   "revision": {
-    "previous": "78df0a9022fb767dfdad39948506594a11ea1d52",
+    "previous": "f30d7c892612ca6d247d45bea986385c0725d10b",
     "changes": [
-      "Split prototype into the original dream trial and later rewrites. Credit snapshot preparation separately from intellectual origin.",
-      "Distinguish the proxy pair, strict local sign trap, expanded path, global certificate, numerical control and Claude staircase.",
-      "Match the independent H-ASA design and mission to their handoff. Separate user, drafting, review, formalisation and implementation roles.",
-      "Cross-check four Antigravity archives including the Layer Cake prompts in the music compression session. Keep the first ASA implementation unresolved."
+      "Separate a field-wide problem, the original composition objective, the adversarial strategy and the later mathematical account. Keep the SemanticComposer interface and its implementation distinct.",
+      "Map all eleven entries of the 27 December Claude review supplement. The corroboration of asa_request supplies evidence for one existing act.",
+      "Compare commit metadata and identify the first ASA implementation through the archived Antigravity session, the three matching prompt logs and the relayed tool record."
     ],
     "archive_copy": {
       "commit": "82371f1e84506e475fd33e22ea5fb77fc657f98b",
@@ -5073,6 +5805,22 @@
         "commit": "97e5eae8bf2de2a9994ec44158bc5c41225c8b0b",
         "path": "signed_recursive_autoseed/prompt_archives/priority_4_visionary_creativity_primitives.md",
         "blob": "938f7357b50b26c5767686d83635abef75340e89"
+      }
+    },
+    "claude_supplement": {
+      "source": "claudesupp",
+      "mapping": {
+        "asa_concept_jt_corroborated": "asa_request",
+        "asa_loop_absent_from_claude_history": "asa_loop_absent_from_claude_history",
+        "claude_review_request_20261227": "claude_review_request_20261227",
+        "claude_priorart_reachability": "claude_priorart_reachability",
+        "claude_priorart_sequence_models": "claude_priorart_sequence_models",
+        "claude_statmech_verification": "claude_statmech_verification",
+        "claude_dream_metric_reproduction": "claude_dream_metric_reproduction",
+        "claude_ensemble_control_gap": "claude_ensemble_control_gap",
+        "claude_vep_power_analysis": "claude_vep_power_analysis",
+        "claude_scaling_framing": "claude_scaling_framing",
+        "claude_combination_proposals": "claude_combination_proposals"
       }
     }
   }

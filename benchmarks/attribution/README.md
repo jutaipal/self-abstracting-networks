@@ -1,14 +1,44 @@
 # Where did SAN's ideas and results come from?
 
-**The opening paragraphs describe a research programme. They leave several consequential decisions open.** Jussi Taipale's early prompts already ask for internal rewiring, competition between alternative circuits, description length and memory. Later prompts introduce the adversarial comparison, the external hierarchy and translation between languages. The agents supplied concrete algorithms, proofs, controls and sometimes evidence against the motivating conjecture.
+**Composition (SC) was the original objective. Adversarial self-abstraction (ASA) was the means. The mathematical understanding came later.**
 
-[Read the 128 records with their sources](INDEX.md) · [Attribution set](attribution.json) · [Replay results](results.json) · [Code](attribution.py)
+The preamble sets out the problem and leaves many decisions open. Jussi Taipale's early prompts already ask for internal rewiring, competition between alternative circuits, description length and memory. Later prompts introduce the adversarial comparison, the external hierarchy and translation between languages. The agents supplied concrete algorithms, proofs, controls and sometimes evidence against the motivating conjecture.
 
-This is a selected audit of 17 overlapping outputs as of 1 January 2027. The reference preamble is [main at 8e5597e2, lines 1–5](https://github.com/jutaipal/self-abstracting-networks/blob/8e5597e285354b650dc65cc89f862e914744dbbc/README.md#L1-L5). It is important to separate what those lines say, what was already present before them, and what choices a successful implementation still has to make.
+[Read the 142 records with their sources](INDEX.md) · [Attribution set](attribution.json) · [Replay results](results.json) · [Code](attribution.py)
+
+This is a selected audit of 19 overlapping outputs as of 1 January 2027. The reference preamble is [main at 8e5597e2, lines 1–5](https://github.com/jutaipal/self-abstracting-networks/blob/8e5597e285354b650dc65cc89f862e914744dbbc/README.md#L1-L5). It is important to separate what those lines say, what was already present before them, and what choices a successful implementation still has to make.
+
+## Research history
+
+**The problem.** Jussi Taipale dates his group’s work on the gene regulatory code to 2003. His group saw a mismatch between biophysical measurements and features learned by end-to-end CNNs. Combining them was a familiar difficulty in the field. The date refers to the group’s research. [Taipale’s account](https://github.com/jutaipal/self-abstracting-networks/blob/5422146a6c2cc5e8b8093b2a660762b1e1a5e470/prompts/2027-01-01-san-objective-and-method.md#L5-L25) uses SC and ASA retrospectively.
+
+**The objective.** The group wanted one predictive model that could use measured biophysical features together with what the network learned from data. A [20 December 2026 prompt](https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-20-matrix-feature-revision/README.md#L7) describes this goal in the language of sequence-to-expression modelling. The [music discussion](https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/PROMPTS_ARCHIVE_2027_01_01.md#L2228-L2246) later gave the idea a general interface for composing features across domains. Taipale specified the interface and adopted the name SemanticComposer. Gemini implemented it.
+
+**The means.** In the [first six ASA prompts](https://github.com/jutaipal/self-abstracting-networks/blob/3340838602a85ea837ba59c314424e4791b3dace/docs/prompt_archives/priority_1_adversarial_self_abstractor.md#L683-L724), Taipale specified how a learned critic could expose omissions in an interpretable model, guide revision and suggest experiments that might improve both models. He asked for the build in prompt 5. Gemini implemented it in Antigravity.
+
+**The mathematics.** [Prompt 20](https://github.com/jutaipal/self-abstracting-networks/blob/3340838602a85ea837ba59c314424e4791b3dace/docs/prompt_archives/priority_1_adversarial_self_abstractor.md#L791-L794) asks for a mathematical analysis of ASA and Lean proofs. That order independently documents a build request followed by a theory request. On 1 January, Taipale asked [when composition and decomposition are dual](https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-sc-hasa-duality.md#L7-L15) and [how to translate between representations](https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2027-01-01-urhasa.md#L9-L13). The broader account of when the ideas became clear comes from Taipale. It neither dates all mathematical work in SAN to this period nor establishes a general orthogonality claim about graphs and mathematics.
+
+The `programme` group joins these five records of motivation, objective, early documentation, method and later interpretation. The `adversary`, `composition`, `duality` and `translation` groups preserve separate credits for subsequent work.
+
+## Who built the first ASA?
+
+[Antigravity session 52369521](https://github.com/jutaipal/self-abstracting-networks/blob/3340838602a85ea837ba59c314424e4791b3dace/docs/prompt_archives/priority_1_adversarial_self_abstractor.md#L683) identifies Gemini `gemini-4-neon-high` and [commit 7fdb581b](https://github.com/jutaipal/self-abstracting-networks/commit/7fdb581b224987765bfa9db109ca3d4eada1715b). The [second archive](https://github.com/jutaipal/self-abstracting-networks/blob/d5a46c86b5b3bda3e9a015f4900e351f72fc6ac5/signed_recursive_autoseed/prompt_archives/priority_1_adversarial_self_abstractor.md#L683) is byte-identical. The two copies count as one source of testimony. The initial commit and its two successors contain progressively longer copies of the same opening exchange.
+
+| Commit on 28 December 2026 | User prompts matching the 85-prompt session | Last recorded request |
+|---|---|---|
+| [7fdb581b](https://github.com/jutaipal/self-abstracting-networks/blob/7fdb581b224987765bfa9db109ca3d4eada1715b/adversarial_self_abstractor/PROMPTS.md#L5-L26) | 1–6 | Consider the name self-abstractor |
+| [9776ac37](https://github.com/jutaipal/self-abstracting-networks/blob/9776ac37ec357836fd7604d7eae1e457abb62a06/adversarial_self_abstractor/PROMPTS.md#L28) | 1–7 | Commit and continue |
+| [40c6272b](https://github.com/jutaipal/self-abstracting-networks/blob/40c6272ba842c5e4ac6bb088709a02d6ed7b02b7/adversarial_self_abstractor/PROMPTS.md#L30-L32) | 1–9 | Run one iteration and preserve previous versions |
+
+[Antigravity’s report relayed by Taipale](https://github.com/jutaipal/self-abstracting-networks/blob/5422146a6c2cc5e8b8093b2a660762b1e1a5e470/prompts/2027-01-01-san-objective-and-method.md#L39-L43) describes direct file writes from 00:26:11 to 01:02:38 UTC and a direct Git commit at step 223 at 01:03:20 UTC. It rules out a ZIP import. The Git timestamp agrees. The local tool log was unavailable for independent review.
+
+The [Git comparison](commit_evidence.tsv) covers all 62 commits listed for the ASA directory at `71a89115`. The author labels are Antigravity Agent on 50 and jutaipal on 12, including the first. Four Claude comparison commits identify Claude and have valid signatures. Four documented Antigravity GenInt commits also use the unsigned jutaipal account. Neither the account nor a workspace path determines which model ran. The archived session identifies the model.
+
+**Claude’s contribution.** The [27 December review](https://github.com/jutaipal/self-abstracting-networks/blob/b8612bba21132d14eef5a120c79bc5de65c79244/prompts/2026-12-27-claude-critical-review/README.md#L8-L38) covered prior work, numerical checks, statistical power and missing controls. Its [11 supplementary records](https://github.com/jutaipal/self-abstracting-networks/blob/57ff6685a704ad8407ad9e36f5ade20f59245434/benchmarks/attribution_supplement_20270101_claude_review/supplement.json) add ten acts in the ledger. The eleventh corroborates the existing `asa_request` record. The numerical checks are credited as reported by Claude. Adoption of its suggested framing and model combinations remains open. No evidence links that review to implementation of the first ASA.
 
 ## What the early records establish
 
-[Evidence and dates](RECOVERY.md) · [Remaining attribution gaps](GAPS.md) · [Gemini archives](https://github.com/jutaipal/self-abstracting-networks/blob/33b7adc0d275ccbe1d16a2f2c9494f26e6cbdcad/docs/prompt_archives/INDEX.md)
+[Earlier recovery snapshot](RECOVERY.md) · [Remaining attribution gaps](GAPS.md) · [Gemini archives](https://github.com/jutaipal/self-abstracting-networks/blob/3340838602a85ea837ba59c314424e4791b3dace/docs/prompt_archives/INDEX.md)
 
 | Question | Attribution | Check |
 |---|---|---|
@@ -18,7 +48,7 @@ This is a selected audit of 17 overlapping outputs as of 1 January 2027. The ref
 | Who specified Layer Cake? | In the [music compression conversation](https://github.com/jutaipal/self-abstracting-networks/blob/33b7adc0d275ccbe1d16a2f2c9494f26e6cbdcad/docs/prompt_archives/priority_4_visionary_creativity_primitives.md#L461-L478) Taipale asked to subtract features in layers, reconstruct jointly and stop at the sampling limit of mutual information. | The implementing Git identity is Antigravity Agent. The first exact test and one-bit switch proposals remain open. |
 | Who designed the H-ASA comparison? | Taipale requested hierarchical control. The ChatGPT review, attributed to Astra in SAN, specified a critic, an ideal decision value, matched decoys and a controlled comparison crossing hierarchy with human hints. Gemini formalised and implemented the director and ran the study. | The [mission](https://github.com/jutaipal/self-abstracting-networks/blob/33b7adc0d275ccbe1d16a2f2c9494f26e6cbdcad/docs/prompt_archives/priority_2_autoseed_graph_layer_cake.md#L338-L436) also refers to an earlier proposal. Its full contents are missing. |
 
-The four additional archives contain 527 numbered entries across 17 thread sections, with 480 distinct prompt bodies. These counts refer to messages, independent of the 17 output groups below. Most are user turns and some contain quoted drafts. The original synthetic adversarial loop remains the one record with an unknown actor.
+The four additional archives now contain 612 entries across 18 threads and 564 distinct prompt texts. The new origin thread adds 85 entries to the earlier snapshot. Three marked omissions remain in older threads. Repeated instructions and quoted drafts count as messages, with no implication of independent authorship.
 
 ## What the music archive changes
 
@@ -48,10 +78,10 @@ The archive has 408 consecutively numbered prompts and 407 distinct text strings
 
 | Contributor | Documented contribution | Evidential limit |
 |---|---|---|
-| Jussi Taipale | Research question, prior integration, long-tail comparison, adversarial generator and critic, hierarchy outside ASA, self-revising translator, tests of duality and grounding | A request establishes direction. A user may adopt suggestions or relay a drafted mission. |
+| Jussi Taipale | Original composition objective, prior integration, long-tail comparison, ASA strategy, adversarial generator and critic, hierarchy outside ASA, self-revising translator, tests of duality and grounding | A request establishes direction. A user may adopt suggestions or relay a drafted mission. |
 | ChatGPT | Rewiring pilots, first README package, discrete proxy example, sign trap and expanded paths, drafting and design reviews | File matches establish delivery. The proofs are linked by timing and content. Exact historical model variants are unknown. |
-| Claude | Challenged the inference from human learning to fixed-data accuracy, suggested separate tests and ablation, designed and ran the staircase benchmark | The critique is quoted inside a user message. The benchmark also has a Claude commit and session record. |
-| Gemini | Inference-time revisions, persistent SAN sessions, external H-ASA orchestration, director and critic, finite decision theorem, SC and the original singer | Session evidence varies by record. The Git author often reads Antigravity Agent. |
+| Claude | Challenged the inference from human learning to fixed-data accuracy, suggested separate tests and ablation, designed and ran the staircase benchmark, reviewed prior work and checked statistics | The earlier critique is quoted inside a user message. The staircase benchmark has a Claude commit. The 27 December review is a separate session. |
+| Gemini | First ASA implementation in Antigravity, inference-time revisions, persistent SAN sessions, external H-ASA orchestration, director and critic, finite decision theorem, SC and the original singer | Session evidence varies by record. The Git author often reads Antigravity Agent. |
 | OpenAI Codex | Critic visibility test, graph extraction, SC and H-ASA duality work, polynomial comparison, urHASA writers, common-language and intervention studies | Session records tie these artifacts to commits made through the project account. |
 | Antigravity Agent | Mixer transfer, planning, graph work and peeler redesign | Git identity for these changes. Individual entries lack an explicit implementation-to-model mapping. |
 | Astra | Relayed review of discovery and verification, bounded graphs and design direction | The independent H-ASA review is counted once under ChatGPT with its Astra attribution preserved. Other references retain the label in the source. |
@@ -68,7 +98,7 @@ A third distinction is between asking for a hierarchy and specifying when it pay
 
 ## How the attribution set works
 
-Each record has a stable ID, actor, role, claim, evidence basis, relation to the preamble, directed links and line-level references with SHA-256 digests. The links are curated relationships such as responds, measures, uses and parallels. They give readers context. A link alone establishes neither strict temporal priority nor a causal dependency. One record explicitly leaves the actor unresolved. Other entries can identify a review or Git label without identifying an underlying model.
+Each record has a stable ID, actor, role, claim, evidence basis, relation to the preamble, directed links and line-level references with SHA-256 digests. The links are curated relationships such as responds, measures, uses and parallels. They give readers context. A link alone establishes neither strict temporal priority nor a causal dependency. All 142 records have actor labels. Some identify a review, a Git account or a reported contribution. The [remaining gaps](GAPS.md) distinguish these from a known model or a documented first proposal.
 
 The preamble tags distinguish an express idea (`stated`), another premise, test or design (`additional`), an observed outcome (`result`) and a documentary event (`record`). These are interpretive tags. An additional idea can predate the prose. The group named `preamble` includes the surrounding discussion. To select only express claims, filter all records on `preamble="stated"`.
 
@@ -82,17 +112,17 @@ For two overlapping outputs A and B, retracting B from their union must preserve
 
 | Check | Observed |
 |---|---|
-| Source audit | 111 pinned SAN files, 292 distinct line ranges. Every downloaded file matched its Git blob and every recorded range matched its digest. |
-| SC → H-ASA → SC | All 136 unordered pairs of 17 groups matched exactly, including 63 with overlap. The 240 group memberships reduce to 128 records. |
-| urHASA | For each direction, all eight Boolean inputs and all 4,913 ordered triples of groups agreed with independent set arithmetic for the tested nested query. Union alone could express neither intersection nor removal. |
-| Damaged data | Rejected 51 altered plans and four malformed ledgers. |
-| Swapped actors | All eight swapped histories round-tripped against themselves and preserved the chosen SC style vector. All eight failed against the independently fixed ledger. |
+| Source audit | 127 pinned SAN file references, 336 distinct line ranges. Every downloaded file matched its Git blob and every recorded range matched its digest. |
+| SC → H-ASA → SC | All 171 unordered pairs of 19 groups matched exactly, including 101 with overlap. The 291 group memberships reduce to 142 records. |
+| urHASA | For each direction, all eight Boolean inputs and all 6,859 ordered triples of groups agreed with independent set arithmetic for the tested nested query. Union alone could express neither intersection nor removal. |
+| Damaged data | Rejected 57 altered plans and four malformed ledgers. |
+| Swapped actors | All eleven swapped histories round-tripped against themselves and preserved the chosen SC style vector. All eleven failed against the independently fixed ledger. |
 
 **Reversibility preserves a supplied history. It cannot establish authorship.** The controls test a deterministic adapter. They do not estimate a false-attribution rate or validate the human reading of each passage. Evidence remains partial, and the user archive omits many assistant responses. The archive for H-ASA places one instruction at 13:29 UTC while its associated outer-loop commit carries 13:27 UTC. The corresponding content agrees, but that clock ordering is unsuitable for a priority claim. I replayed the Boolean circuit twice and checked the sign-trap algebra independently. No model retraining or Lean build was repeated.
 
 ## Reproduce and extend
 
-The source check verifies the public blob and line digests, 13 early files against the original SHA-256 manifest, the prompt counts and the archived numerical controls. It cannot re-query conversations or private attachments. The upstream Autoseed Graph file is linked separately in `layer_code.external_source` and was checked at recovery time. The [evidence notes](RECOVERY.md) distinguish file matches, document matches and conversation matches.
+The source check verifies the public blob and line digests, 13 early files against the original SHA-256 manifest, the prompt counts, the two origin archives, the three Git prompt logs, the Claude supplement and the archived numerical controls. It cannot re-query conversations or private attachments. The upstream Autoseed Graph file is linked separately in `layer_code.external_source` and was checked at recovery time. The [evidence notes](RECOVERY.md) distinguish file matches, document matches and conversation matches.
 
 Use a checkout of `san-attribution-audit` with NumPy. Commands run from the repository root. The local replay needs only this branch. The optional source check also needs the cited Git objects from the research and prompts branches.
 
@@ -100,6 +130,8 @@ Use a checkout of `san-attribution-audit` with NumPy. Commands run from the repo
 export PYTHONPATH=.
 nohup python3 benchmarks/attribution/audit.py > attribution-replay.log 2>&1
 nohup python3 benchmarks/attribution/audit.py --git > attribution-evidence.log 2>&1
+nohup python3 benchmarks/attribution/attribution.py programme > programme.json
+nohup python3 benchmarks/attribution/attribution.py adversary claude_review > asa-review.json
 nohup python3 benchmarks/attribution/attribution.py origins testing --actor ChatGPT > early.json
 nohup python3 benchmarks/attribution/attribution.py direction --actor Gemini > director.json
 nohup python3 benchmarks/attribution/attribution.py translation composition --plan > plan.json
