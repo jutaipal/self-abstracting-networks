@@ -20,7 +20,7 @@ Braden Goddard (2020), [Multi year radiation measurement data, version 1](https:
 | Ra-226 | Liquid scintillation | 30,709 | Integral, 30 min real time |
 | Room | Environmental logger | 85,695 | Three simultaneous readings |
 
-**Deviation from the first plan.** A draft full-spectrum import stopped at the Mn-54 row stamped 2 November 2015, 12:08:02. Two channels contained date strings. That timestamp is outside the 40-minute window at 13:00. No source cells were repaired. The independent [totals analysis](lab_totals.py) reads the provided integrals for both NaI instruments. Those totals are rounded, so sensitivity to small variations is reduced. The planned analysis summing unrounded spectra remains outstanding. Neither NaI instrument supplies a predictor or target for the 2016 comparison.
+**Deviation from the first plan.** A draft full-spectrum import stopped at the Mn-54 row stamped 2 November 2015, 12:08:02. Two channels contained date strings. That timestamp is outside the 40-minute window at 13:00. No source cells were repaired. The independent [totals analysis](lab_totals.py) reads the provided integrals for both NaI instruments. Those totals are rounded, so sensitivity to small variations is reduced. The [raw-spectrum rerun](FORECAST.md) now provides the channel-sum comparison and the revised H-ASA forecast policy. Neither NaI instrument supplies a predictor or target for the 2016 comparison.
 
 ## What was compared
 
@@ -47,7 +47,7 @@ Use 5 May through 23 December, after recorded instrument changes and before the 
 
 No primary comparison passed both diagnostics at 0.05/12 with improvement in each half. For C-14 the director proposed the environmental group, with +21.57 net confirmation bits. The default H-ASA gate vetoed it for effect suppression. It also vetoed all 16 planted positives on this grid. The separate positive-bit check improved 16/16 positives and retained the baseline for all 8 nulls. These are diagnostics for this specialist family. The unmodified H-ASA deployment made no discovery.
 
-The largest of 15 [within-day correlations](lab_sync.json) of the errors after own history, clock and environment was C-14 with Ra-226, r = 0.0992, raw p = 0.0081, adjusted p = 0.121. The first-difference check gave r = 0.061, p = 0.193. Few complete days and fragmented runs weakened the shift test. Only 3/32 simulated shared signals passed at 0.05/15. Treat this screen as hypothesis generation.
+The largest of 15 [within-day correlations](lab_sync.json) of the errors after own history, clock and environment was C-14 with Ra-226, r = 0.0992, raw p = 0.0081, adjusted p = 0.121. The first-difference check gave r = 0.061, p = 0.193. Few complete days and fragmented runs weakened the shift test. After correcting the centering of simulated controls to match the observations, only 2/32 simulated shared signals passed at 0.05/15 (previously 3/32). All 15 measured pairs were unchanged. Treat this screen as hypothesis generation.
 
 ### Locked follow-up in 2016
 

@@ -133,3 +133,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 [Chronological radiation checks](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/decay/README.md) on `rsgl-replicated-graph-injection` found that fan state helped predict indoor radon activity in a secondary comparison. No tested digit alignment predicted later observations reliably. The stock H-ASA guard suppressed all planted positives. Test a separately monitored event stream and audit gate calibration before drawing physical conclusions.
 
 [Six-source comparison](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/decay/LAB.md) at the same site in 2015–16. Temperature helped predict measured C-14 counts in 5,671 later windows. C-14 and Ra-226 residuals missed the predeclared four-test threshold. Separate detector and source effects before interpreting the temperature gain.
+
+## Forecast gate and crossed radiation assignments · 1 January 2027
+
+[Raw reader, gate controls and identifiability](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/decay/FORECAST.md) on `rsgl-replicated-graph-injection`. The conditional-mean policy detected 16/16 original positives and 126/128 fresh strong positives with zero new selections in 512 nulls. Weak effects often escaped. Fixed real pairings give equal source and detector predictions. Crossed synthetic assignments resolve strong differential responses under additive assumptions. Test calibrated, compatible instruments and unseen assignments before physical attribution.
