@@ -2,6 +2,8 @@
 
 1 January 2027 · [Plan](PLAN.md) · [Retention follow-up](RETENTION.md) · [Decisions by cohort](final.tsv) · [Original investigation](../README.md) · [Prompt archive](https://github.com/jutaipal/self-abstracting-networks/blob/prompts/prompts/2027-01-01-isca-recovery.md)
 
+[Follow-up on weak effects, the FRME false alarm and the topological peeler](../weak/README.md)
+
 **All 30 requested cases were recovered.** The previous 258/288 became 288/288. The 30 scenarios represent 15 noise draws used twice, once with a site effect and once with both effects. All 30 forecasts improved on the held-out tail. Both methods made the same one false assignment in 4,992 common-response controls. The real radon records still do not identify the origin.
 
 ## Why the old rule stopped

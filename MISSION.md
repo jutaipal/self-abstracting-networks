@@ -149,3 +149,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Retaining sparse temperature contrasts · 1 January 2027
 
 [ISCA sensitivity and real replay](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/decay/crossover/power/refine/README.md) on `rsgl-replicated-graph-injection`. Balancing information within development splits and retaining supported chronological calls recovered all 30 historical misses from 15 paired seeds. The later ISCA challenge improved from 282 to 366 exact calls in 384 strong scenarios. Both rules produced the same one false alarm in 4,992 common controls. Persistent-noise and weak cases remain difficult. No real attribution passed.
+
+## Weak effects, false alarms and the topological peeler · 1 January 2027
+
+[Detector schedule experiments](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/decay/crossover/power/weak/README.md) on `rsgl-replicated-graph-injection` now include the reversible topological peeler from `unified-self-abstractor-api`. On fresh weak scenarios the conditional slope test improved from 361 to 779 exact recoveries out of 960. All 960 strong cases were correct. Filtering removed the earlier simulated FRME false alarm and no new controls triggered. The peeler alone made 84/1,344 false calls. Its GALL2 station proposal improved short-term prediction but failed to establish attribution. All three real transfers remain unresolved. The limiting weak contrast is the ISCA same-counter site comparison.
