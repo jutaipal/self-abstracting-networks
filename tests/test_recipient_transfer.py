@@ -46,6 +46,16 @@ class RecipientTests(unittest.TestCase):
                 np.testing.assert_array_equal((x-r)[:cut+1],(y-s)[:cut+1])
                 np.testing.assert_array_equal(g[:cut+1],h[:cut+1])
 
+    def test_compact_nonsquare_context(self):
+        # RC-01: both neighbour contractions must use the feature dimension.
+        from benchmarks.recipient_transfer.decoder import decode
+        x = example()
+        for p in (9,11,14):
+            for exact in (False,True):
+                data,_ = encode_recipient(x,p,exact=exact)
+                self.same(decode(data),x if exact else rounded(x,p))
+                self.same(decode(data),decode_recipient(data))
+
     def test_zero_context(self):
         x = example()
         x.weights[1].fill(0.)

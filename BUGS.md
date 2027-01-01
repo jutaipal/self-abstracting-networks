@@ -175,3 +175,16 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** The preparation label is a string. The per-model timing keys were integers. The shared serializer sorts before encoding keys as JSON strings.
 - **Temporary workaround** Replay the saved maps and choices for scores. Timings require a fresh run.
 - **Required regression test** `AlignmentTests.test_time_export_with_mixed_seed_and_label` checks the new timing writer, which normalizes the outer keys to strings. The rerun preserved both frozen files byte for byte. All 192 selected programs reproduced their saved hashes.
+
+## RC-01 · Compact recipient decoder contracted the wrong matrix axis
+
+- **Date** 2027-01-01
+- **Branch and commit** `math-graph-rank-splits`, compact decoder draft following `35c3c27b`. The main RCT1 implementation was unaffected.
+- **Severity** A separate estimate of the one-time decoder cost could not yet be verified.
+- **Status** Corrected after user approval. Verified all 112 archived programs and 224 logit arrays twice.
+- **Location** `benchmarks/recipient_transfer/decoder.py:26`, nested function `restore`.
+- **Minimal reproducer** Decode the primary payload for 75201 with the draft compact decoder. On the first step x[i] has length 64 and x[:i] is 0 by 64.
+- **Observed symptom and impact** NumPy raised a matmul dimension error before the first output row was restored. No scores were computed with the failed implementation.
+- **Root cause** Missing transpose on the preceding feature matrix in the row-wise Gram product. The corrected dimensions are (1 by d) times (d by i) times (i by target width).
+- **Temporary workaround** The primary decoder computes a full strictly lower triangular Gram matrix and already worked.
+- **Required regression test** `RecipientTests.test_compact_nonsquare_context` checks three precisions and exact tails with unequal layer widths. `benchmarks.recipient_transfer.audit` also verifies all saved models against their frozen targets, the main decoder and the original prediction hashes.
