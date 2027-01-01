@@ -1,0 +1,73 @@
+{
+  "12": {
+    "tree": 0,
+    "cut": 0,
+    "wrong": 0,
+    "abstain": 96,
+    "negative_calls": 0,
+    "unrestricted_calls": 0
+  },
+  "16": {
+    "tree": 0,
+    "cut": 0,
+    "wrong": 0,
+    "abstain": 96,
+    "negative_calls": 0,
+    "unrestricted_calls": 0
+  },
+  "20": {
+    "tree": 2,
+    "cut": 2,
+    "wrong": 0,
+    "abstain": 94,
+    "negative_calls": 0,
+    "unrestricted_calls": 0
+  },
+  "22": {
+    "tree": 34,
+    "cut": 34,
+    "wrong": 0,
+    "abstain": 62,
+    "negative_calls": 0,
+    "unrestricted_calls": 0
+  },
+  "25": {
+    "tree": 78,
+    "cut": 78,
+    "wrong": 0,
+    "abstain": 18,
+    "negative_calls": 0,
+    "unrestricted_calls": 0
+  },
+  "counterexample": {
+    "n": 33554432,
+    "counts": [
+      16777216,
+      10485759,
+      10485759,
+      4194304,
+      8912895,
+      4194304,
+      2621440,
+      8912895,
+      2621440,
+      1048576
+    ],
+    "truth": "crossing",
+    "inferred": {
+      "status": "ok",
+      "parent": [
+        2,
+        2,
+        -1
+      ],
+      "root": 2,
+      "arms": [
+        0,
+        1
+      ]
+    }
+  },
+  "min_mass": 0.005624929981084594,
+  "below_1_16": 77
+}

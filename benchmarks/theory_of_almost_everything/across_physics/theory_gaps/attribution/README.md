@@ -1,5 +1,7 @@
 # Can an internal observer locate the source of variation?
 
+[Follow-up on learning the boundary](discovery/README.md) removes control identities and known replay rates. It tests recovery of the last separate groups under imperfect capture.
+
 1 January 2027 · [First principles](../README.md) · [Preregistered simulation plan](PLAN.md) · [Design frozen before testing](https://github.com/jutaipal/self-abstracting-networks/commit/4425e4dff6d748ff60726f2f062fc97da0d1ca67) · [Proof audit](proof.log) · [Prompts](https://github.com/jutaipal/self-abstracting-networks/blob/prompts/prompts/2027-01-01-observer-attribution.md)
 
 **An observer can locate a source only relative to an independently established boundary.** Imagine running the same two component outputs through a composition again. If the result changes, those two outputs alone did not determine the answer. If the observer merely repeats the inputs to the components, a component could generate fresh variation after that point. Every observable outcome could then be identical to variation added by the composer.

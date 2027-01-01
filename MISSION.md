@@ -123,3 +123,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## When can an internal observer locate fresh variation? · 1 January 2027
 
 [Replay and attribution](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/attribution/README.md) on `rsgl-replicated-graph-injection` gives an exact condition on visible records and shows why hidden variation can move across an unobserved boundary. The four-setting design passed 576 simulated trials under the stated controls and failed on half when replay broke. Ground the actual copy points independently before assigning a physical cause.
+
+## Can the observer find its own boundary? · 1 January 2027
+
+[Anonymous replay controls](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/attribution/discovery/README.md) on `rsgl-replicated-graph-injection` uses repeated attempts to estimate reliability and recover an observable hierarchy. The highest-dose synthetic test recovered 96/96 trees with an effect floor. The fresh nested-or-disjoint test recovered 78/96 without that floor, abstaining on 18. A tiny hidden overlap fooled it. Independently vary retry dependence and check proposed disjointness next.
