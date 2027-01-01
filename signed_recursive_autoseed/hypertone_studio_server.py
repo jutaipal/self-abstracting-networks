@@ -577,12 +577,15 @@ def project_orthogonal_musical_controls(params: Dict) -> Tuple[Dict, Dict]:
     edgy = float(np.clip(params.get("edgy", 0.52), 0.0, 1.0))
     live = float(np.clip(params.get("live", 0.65), 0.0, 1.0))
     rand = float(np.clip(params.get("randomness", 0.30), 0.0, 1.0))
+    masterpiece = float(np.clip(params.get("masterpiece", 0.35), 0.0, 1.0))
+    inspiration = float(np.clip(params.get("inspiration", 0.30), 0.0, 1.0))
     nest_depth = float(np.clip(params.get("nestDepth", 0.50), 0.0, 1.0))
     subdiv = int(params.get("nestSubdiv", 3))
 
-    # 1. Orthogonalize Edgy & Random against Hit (Pareto interior cap when lock is high!)
+    # 1. Orthogonalize Edgy & Random against Hit AND Inspiration against Random (coherent foreign structure != noise!)
     edgy_eff = edgy * (1.0 - 0.30 * lock * max(0.0, hit - 0.65))
-    rand_eff = rand * (1.0 - 0.45 * lock * max(0.0, hit - 0.55))
+    rand_eff = rand * (1.0 - 0.45 * lock * max(0.0, hit - 0.55)) * (1.0 - 0.35 * lock * inspiration)
+    insp_eff = inspiration * (1.0 - 0.25 * lock * max(0.0, nest_depth - 0.70))
 
     # 2. Prevent density collision (Dim + Full Nest + ×4 at high BPM turns into noise mud!)
     bpm = float(np.clip(params.get("bpm", 104), 72, 140))
@@ -591,12 +594,12 @@ def project_orthogonal_musical_controls(params: Dict) -> Tuple[Dict, Dict]:
     if lock > 0.5 and params.get("motifDim") and subdiv == 4:
         subdiv = 2  # keep double-time diminution crisp & intelligible!
 
-    # 3. Guarantee musical breathing space (phrase rest fraction >= 0.22 when locked!)
-    breath_floor = 0.24 * lock
+    # 3. Guarantee musical breathing space (Masterpiece Vector widens contrast & breathing room!)
+    breath_floor = (0.24 + 0.10 * masterpiece) * lock
 
     # Compute exact Mahalanobis-style control stress before vs. after orthogonal projection
-    raw_stress = math.sqrt((edgy * hit) ** 2 + (rand * hit) ** 2 + max(0.0, nest_depth + (0.3 if params.get("motifDim") else 0) - 0.9) ** 2)
-    eff_stress = math.sqrt((edgy_eff * hit) ** 2 + (rand_eff * hit) ** 2 + max(0.0, nest_eff - 0.85) ** 2)
+    raw_stress = math.sqrt((edgy * hit) ** 2 + (rand * hit) ** 2 + (inspiration * rand) ** 2 + max(0.0, nest_depth + (0.3 if params.get("motifDim") else 0) - 0.9) ** 2)
+    eff_stress = math.sqrt((edgy_eff * hit) ** 2 + (rand_eff * hit) ** 2 + (insp_eff * rand_eff) ** 2 + max(0.0, nest_eff - 0.85) ** 2)
 
     eff = dict(params)
     eff.update({
@@ -604,6 +607,8 @@ def project_orthogonal_musical_controls(params: Dict) -> Tuple[Dict, Dict]:
         "edgy": edgy_eff,
         "live": live,
         "randomness": rand_eff,
+        "masterpiece": masterpiece,
+        "inspiration": insp_eff,
         "nestDepth": nest_eff,
         "nestSubdiv": subdiv,
         "breathFloor": breath_floor,
@@ -614,6 +619,8 @@ def project_orthogonal_musical_controls(params: Dict) -> Tuple[Dict, Dict]:
         "raw_stress": round(raw_stress, 3),
         "proj_stress": round(eff_stress, 3),
         "breath_floor": round(breath_floor, 2),
+        "masterpiece_pct": round(masterpiece * 100.0, 1),
+        "inspiration_pct": round(insp_eff * 100.0, 1),
     }
     return eff, audit
 
@@ -1204,14 +1211,51 @@ class HypertoneStudioEngine:
         active_theme = _slice_pwm(self.theme_intervals)
         active_user_nest = _slice_pwm(user_nest_intervals) if user_nest_intervals else []
 
+        # MASTERPIECE & INSPIRATION DIALS (Orthogonal Macro-Arc + Cross-Domain Residual Pedals!)
+        mp_dial = float(eff.get("masterpiece", 0.35))
+        insp_dial = float(eff.get("inspiration", 0.30))
+        macro_phase = (self.bar_counter // max(1, n_bars)) % 4  # 0:SEED, 1:EXPAND, 2:VOLTA, 3:SLEEP
+        macro_names = ("SEED", "EXPAND", "VOLTA", "SLEEP")
+        macro_swell_map = (
+            1.0 - 0.24 * mp_dial,
+            1.0 + 0.04 * mp_dial,
+            1.0 + 0.24 * mp_dial,
+            1.0 - 0.20 * mp_dial,
+        )
+        macro_swell = macro_swell_map[macro_phase]
+        sleep_drum_atten = (1.0 - 0.42 * mp_dial) if macro_phase == 3 else 1.0
+
         for bar in range(n_bars):
             abs_bar = self.bar_counter + bar
             bar_in_4 = abs_bar % 4
             sec_in_16 = (abs_bar // 4) % 4
             ch = chords4[bar]
             bar_t = bar * 4.0 * beat_s
-            is_burst = (bar_in_4 == 3) or (arc == "build") or (sec_in_16 == 2)
-            swell = (1.0 + live * (0.20 if is_burst else -0.10)) * (1.22 if arc == "build" else (0.68 if arc == "breathe" else 1.0))
+            is_burst = (bar_in_4 == 3) or (arc == "build") or (sec_in_16 == 2) or (macro_phase == 2 and mp_dial > 0.45)
+            swell = (1.0 + live * (0.20 if is_burst else -0.10)) * (1.22 if arc == "build" else (0.68 if arc == "breathe" else 1.0)) * macro_swell
+            drum_sw = swell * sleep_drum_atten
+
+            # Cross-domain INSPIRATION PEDAL: orthogonal Pointillism crystal flecks + Hypersphere stereo orbit + DnB ghost turnaround!
+            if insp_dial > 0.08 and not sellout:
+                c_notes = ch["chord"]
+                if len(c_notes) >= 2:
+                    # Pointillism klangfarbenmelodie flecks strictly in wide stereo pockets (pan +/- 0.72)
+                    for fi, bo_f in enumerate((1.5, 3.25)):
+                        if fi == 0 or insp_dial >= 0.40:
+                            fp = c_notes[(bar + fi) % len(c_notes)] + (24 if fi == 1 else 12)
+                            nest_b.add(
+                                synth_ji_crystal(fp, 0.48 * beat_s, 0.34 * insp_dial * macro_swell),
+                                bar_t + bo_f * beat_s,
+                                pan=(-0.74 if (bar + fi) % 2 == 0 else 0.74),
+                            )
+                # Gated DnB syncopated ghost rim/hat burst on turnaround bar (never crowds main melody!)
+                if insp_dial >= 0.45 and bar_in_4 == 3 and not ji_pure and inst_on.get("drums", True):
+                    for gb in (2.25, 2.75, 3.5):
+                        drums_b.add(
+                            synth_drum_hit("rim" if gb == 2.75 else "brush", 0.42 * insp_dial * drum_sw, abs_bar * 41 + int(gb * 10)),
+                            bar_t + gb * beat_s,
+                            pan=0.28 if gb == 3.5 else -0.24,
+                        )
 
             def jit(off_b: float, sc: float = 1.0) -> float:
                 if "sync" in v_cut_feats:
@@ -1222,7 +1266,9 @@ class HypertoneStudioEngine:
                 return bar_t + off_b * beat_s + sw + float(self.rng.uniform(0.0, 0.015 * live_r * sc * j_scale))
 
             # 1. DRUMS (Studio Acoustic Brushes / One-Drop / Metal Double-Kick / Rock + Per-Layer Rhythm Bias!)
-            if inst_on.get("drums", True) and not ji_pure:
+            # Poetry caesura breath on Volta bar 0 when Inspiration + Masterpiece are both high!
+            caesura_drop = (insp_dial >= 0.65 and mp_dial >= 0.65 and macro_phase == 2 and bar == 0)
+            if inst_on.get("drums", True) and not ji_pure and not caesura_drop:
                 if genre_a == "jazz" and not sellout:
                     for kb in (0.0, 2.0):
                         drums_b.add(synth_drum_hit("kick", 0.55 * swell, bar * 11 + int(kb)), jit(kb, 0.4), pan=0.0)
@@ -1451,6 +1497,7 @@ class HypertoneStudioEngine:
             "render_ms": round((time.time() - t0) * 1000.0, 1),
             "chords": [c["name"] for c in chords4],
             "n_notes": len(melody_notes),
+            "macro_phase": macro_names[macro_phase],
             "phrase_inference": phrase_inf,
             "split_state": {
                 "key_split": key_split,
@@ -1719,6 +1766,18 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
           <button type="button" class="vbtn sm lit-green" id="in-lead">Lead: AUTO</button>
           <button type="button" class="vbtn sm lit-cyan" id="ks-both">Keys Steer ON</button>
         </div>
+        <div class="sub-lbl" style="display:flex;justify-content:space-between;align-items:center;">
+          <span>Semantic Pedal Composer (SC → Audio)</span>
+          <span id="macroPhaseTag" style="color:#fbbf24;font-weight:800;">ARC: SEED</span>
+        </div>
+        <div class="row" style="gap:4px;">
+          <input type="text" id="sc-prompt" placeholder="e.g. Masterpiece + inspiration vector, cello lead..." style="flex:1;min-width:140px;background:#0d0f0c;color:#e7e5e4;border:1px solid #444a3e;border-radius:3px;padding:4px 6px;font-family:inherit;font-size:10px;" />
+          <select id="sc-voice" style="background:#0d0f0c;color:#fbbf24;border:1px solid #444a3e;border-radius:3px;padding:3px 5px;font-family:inherit;font-size:10px;">
+            <option value="cello">Cello</option>
+            <option value="guitar">Guitar</option>
+          </select>
+          <button type="button" class="vbtn sm lit-cyan" id="btn-sc-render" title="Render full multi-movement track via SemanticComposer + Semantic Pedalboard (/api/semantic_pedal)">RENDER SC</button>
+        </div>
         <!-- UNDER-THE-HOOD 2D LAYER CAKE CUTTER + k-MER/PWM TRUNCATION (VIRTUOSO BAY) -->
         <div class="sub-lbl pro-only" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;">
           <span>🍰 Cake Cutter &amp; k-mer/PWM Truncation</span>
@@ -1946,7 +2005,7 @@ const ST = {{
   a:[0.72,0.55,0.10,0.25,0.45,0.30], b:[0.20,0.30,0.15,0.65,0.55,0.40],
   nestMode:'pocket', nestDepth:0.50, nestSubdiv:3,
   mix:{{ drums:0.78, bass:0.82, chords:0.76, lead:0.88, reverb:0.34, tone:0.75 }},
-  relax:0.15, hit:0.68, edgy:0.52, live:0.65, randomness:0.30, bpm:104,
+  relax:0.15, hit:0.68, edgy:0.52, live:0.65, randomness:0.30, masterpiece:0.35, inspiration:0.30, bpm:104,
   visionEnabled:true, vision:1, sellout:false, jiPure:false, guard:true,
   inst:{{ drums:true, bass:true, chords:true, lead:true }},
   keySteer:'both', absLevel:1, phraseBars:2, keyTarget:'main', keySplit:false, keyVisionEnabled:true, keyVision:2, keyHit:0.20, keyEdgy:0.80,
@@ -2054,8 +2113,32 @@ mkCell(metaG, "relax", "RELAX Σ⁻¹", 0, 1, ST.relax, "cyan", pct, v => {{ ST.
 mkCell(metaG, "hit",   "Hit",       0, 1, ST.hit,   "amber", pct, v => {{ ST.hit = v; }});
 mkCell(metaG, "edgy",  "Edgy",      0, 1, ST.edgy,  "cyan", pct, v => {{ ST.edgy = v; }});
 mkCell(metaG, "live",  "LIVE! 88°", 0, 1, ST.live,  "amber", pct, v => {{ ST.live = v; }});
+mkCell(metaG, "masterpiece", "Masterpiece", 0, 1, ST.masterpiece, "amber", pct, v => {{ ST.masterpiece = v; }});
+mkCell(metaG, "inspiration", "Inspiration", 0, 1, ST.inspiration, "cyan",  pct, v => {{ ST.inspiration = v; }});
 mkCell(metaG, "rand",  "Random",    0, 1, ST.randomness, "cyan", pct, v => {{ ST.randomness = v; }});
 mkCell(metaG, "bpm",   "BPM",      74, 138, ST.bpm, "", v => Math.round(v), v => {{ ST.bpm = Math.round(v); }});
+
+const scBtn = document.getElementById("btn-sc-render");
+if (scBtn) {{
+  scBtn.onclick = async () => {{
+    const instr = (document.getElementById("sc-prompt").value || "").trim()
+      || "Compose your first masterpiece, use masterpiece vector and inspiration vector, credit Autoseed, Hierarchical Self Abstractors, and Splintered Hyperspheres";
+    const voice = document.getElementById("sc-voice").value || "cello";
+    setSt(`SEMANTIC PEDAL RENDERING (${{voice.toUpperCase()}})...`);
+    try {{
+      const r = await fetch("./api/semantic_pedal", {{
+        method: "POST",
+        headers: {{ "Content-Type": "application/json" }},
+        body: JSON.stringify({{ instruction: instr, lead_instrument: voice, filename: `semantic_${{voice}}_render.wav` }})
+      }});
+      const d = await r.json();
+      if (!r.ok || !d.ok) throw new Error(d.error || ("HTTP " + r.status));
+      setSt(`SEMANTIC PEDAL DONE: ${{d.meta.title}} (${{d.meta.duration_s}}s · ${{voice}} · orth ${{d.meta.orthogonality_score}}) -> ${{d.meta.wav_path}}`);
+    }} catch (e) {{
+      setSt("SEMANTIC PEDAL ERR: " + e.message, true);
+    }}
+  }};
+}}
 
 // Audio playback (GAPLESS 4-BAR STUDIO PHRASE STREAMING FROM PYTHON BACKEND!)
 let ctx = null, masterGain = null, nextStart = 0, fetchTimer = null, fetching = false, lastWavB64 = null, lastAudioBuf = null, lastRevBuf = null, activeSrcs = [];
@@ -2117,6 +2200,10 @@ async function fetchAndQueuePhrase() {{
 
     const m = data.metrics;
     document.getElementById("ch-out").textContent = data.chords.join(" → ");
+    if (data.macro_phase) {{
+      const tag = document.getElementById("macroPhaseTag");
+      if (tag) tag.textContent = "ARC: " + data.macro_phase;
+    }}
     if (data.layer_cake && data.layer_cake.rms_share) {{
       const s = data.layer_cake.rms_share;
       document.getElementById("cakeRmsReadout").textContent = `STRATA RMS: R ${{Math.round(s.rhythm*100)}}% · H ${{Math.round(s.harmony*100)}}% · M ${{Math.round(s.melody*100)}}% · ICING ${{Math.round(s.nest*100)}}%`;
@@ -3421,7 +3508,7 @@ def make_handler(engine: HypertoneStudioEngine, html_bytes: bytes):
             elif self.path.endswith("/api/semantic_pedal"):
                 try:
                     from pathlib import Path
-                    from signed_recursive_autoseed.semantic_pedalboard import render_semantic_pedal_track
+                    from semantic_pedalboard import render_semantic_pedal_track
                     n = int(self.headers.get("Content-Length", "0"))
                     body = self.rfile.read(n) if n > 0 else b"{}"
                     req = json.loads(body.decode("utf-8"))
@@ -3437,6 +3524,7 @@ def make_handler(engine: HypertoneStudioEngine, html_bytes: bytes):
                         instruction,
                         out_wav,
                         max_duration_override=req.get("max_duration_s"),
+                        lead_instrument=str(req.get("lead_instrument", "guitar")),
                         seed=int(req.get("seed", 2027)),
                     )
                     out = json.dumps({"ok": True, "meta": info}).encode("utf-8")

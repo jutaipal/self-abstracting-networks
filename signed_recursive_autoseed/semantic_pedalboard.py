@@ -324,6 +324,110 @@ def synth_singing_lead_guitar(
     return gain * st2
 
 
+def synth_bowed_cello(
+    midi_start: float,
+    dur_s: float,
+    *,
+    midi_bend_to: Optional[float] = None,
+    bend_delay_s: float = 0.04,
+    bend_time_s: float = 0.24,
+    vib_depth_semi: float = 0.24,
+    vib_rate_hz: float = 5.1,
+    vib_delay_s: float = 0.18,
+    bow_pressure: float = 0.78,
+    gain: float = 1.0,
+    seed: int = 1,
+) -> np.ndarray:
+    """Expressive physical-modeling bowed solo cello:
+      - Continuous Helmholtz slip-stick bowed string harmonic series (warm 1/k^1.22 rolloff),
+      - Authentic wooden cello body formant resonances (A0 ~92 Hz, B1- ~185 Hz, B1+ ~275 Hz, bridge hill ~780 Hz),
+      - Subtle rosin bow-hair friction transient on attack & smooth portamento + human vibrato!"""
+    n = max(int(dur_s * SR), 128)
+    t = np.arange(n, dtype=np.float64) / SR
+    rng = np.random.default_rng(seed)
+
+    # Smooth cello portamento / expressive pitch slide + warm lyrical vibrato
+    pitch = np.full(n, float(midi_start), dtype=np.float64)
+    if midi_bend_to is not None and abs(midi_bend_to - midi_start) > 1e-4:
+        u = np.clip((t - bend_delay_s) / max(bend_time_s, 0.04), 0.0, 1.0)
+        pitch = pitch + (midi_bend_to - midi_start) * (u * u * (3.0 - 2.0 * u))
+    if vib_depth_semi > 0.0 and dur_s > vib_delay_s:
+        ve = np.clip((t - vib_delay_s) / 0.28, 0.0, 1.0) ** 1.7
+        # Natural subtle vibrato rate drift (sounds human, never robotic LFO!)
+        vib_ph = 2.0 * np.pi * (vib_rate_hz * t + 0.12 * np.sin(1.7 * t))
+        pitch = pitch + vib_depth_semi * ve * np.sin(vib_ph)
+
+    freq = 440.0 * (2.0 ** ((pitch - 69.0) / 12.0))
+    phase = 2.0 * np.pi * np.cumsum(freq) / SR
+
+    # Bowed Helmholtz slip-stick excitation (rich odd+even harmonics with realistic bow-contact point notch)
+    bow_ratio = 0.125  # ~1/8 string length from bridge (warm concert solo position!)
+    body = np.zeros(n, dtype=np.float64)
+    # Bow swells dynamically across the note (espressivo crescendo -> gentle taper!)
+    swell_curve = 0.72 + 0.28 * np.sin(np.pi * np.clip(t / max(dur_s, 0.12), 0.0, 1.0))
+    for k in range(1, 14):
+        if k * float(np.max(freq)) > 9500.0:
+            break
+        comb_w = max(0.18, abs(math.sin(k * math.pi * bow_ratio)) / 0.38)
+        w = comb_w / (k ** (1.18 - 0.16 * bow_pressure))
+        # Higher harmonics bloom slightly slower as bow catches the string
+        h_atk = np.minimum(1.0, t / (0.045 + 0.012 * k))
+        body += w * h_atk * np.sin(k * phase + 0.18 * k)
+
+    # Subtle bow-hair rosin transient (band-passed noise strictly on bow catch & sustain)
+    rosin = fft_filter(rng.normal(0.0, 1.0, n), hp_hz=1200.0, lp_hz=4200.0, order=2)
+    rosin_env = 0.11 * np.exp(-t / 0.055) + 0.022 * swell_curve
+    raw = body * swell_curve + bow_pressure * rosin * rosin_env
+
+    # Apply realistic Stradivari/Montagnana cello wooden body formant filter in FFT domain!
+    f = np.fft.rfftfreq(n, 1.0 / SR)
+    f_safe = np.maximum(f, 20.0)
+    hp = (f ** 2) / (f ** 2 + 58.0 ** 2 + 1e-12)
+    lp = 1.0 / (1.0 + (f / (3600.0 + 900.0 * bow_pressure)) ** 4)
+    a0 = 1.0 + 0.55 * np.exp(-0.5 * ((np.log2(f_safe / 95.0)) / 0.32) ** 2)
+    b1m = 1.0 + 0.65 * np.exp(-0.5 * ((np.log2(f_safe / 185.0)) / 0.34) ** 2)
+    b1p = 1.0 + 0.52 * np.exp(-0.5 * ((np.log2(f_safe / 285.0)) / 0.36) ** 2)
+    bridge = 1.0 + 0.58 * np.exp(-0.5 * ((np.log2(f_safe / 780.0)) / 0.55) ** 2)
+    air = 1.0 + 0.25 * np.exp(-0.5 * ((np.log2(f_safe / 2200.0)) / 0.48) ** 2)
+    shaped = np.fft.irfft(np.fft.rfft(raw) * (hp * lp * a0 * b1m * b1p * bridge * air), n=n)
+
+    # Smooth legato bow envelope (zero sharp pick click!)
+    atk_s = min(0.085, 0.26 * dur_s)
+    rel_s = min(0.14, 0.28 * dur_s)
+    env = np.minimum(1.0, t / max(atk_s, 0.015)) * np.minimum(1.0, np.maximum(0.0, (dur_s - t) / max(rel_s, 0.02)))
+    sig = np.tanh(1.18 * shaped * env)
+    return gain * 0.72 * sig
+
+
+def synth_chamber_strings_ostinato(
+    root_midi: float, dur_s: float, *, spiccato: bool = False, intensity: float = 0.75, seed: int = 1
+) -> np.ndarray:
+    """Red-Plenty chamber cello+viola ensemble chord (Root + 5th + Octave) carved cleanly
+    around the solo cello vocal pocket so the soloist NEVER gets buried!"""
+    n = max(int(dur_s * SR), 128)
+    t = np.arange(n, dtype=np.float64) / SR
+    sig = np.zeros(n, dtype=np.float64)
+    # 3 voices with subtle ensemble chorus detuning
+    for idx, off in enumerate((0.0, 7.0, 12.0)):
+        f0 = midi_to_hz(root_midi + off)
+        for det in (0.9975, 1.0, 1.0026):
+            ph = 2.0 * np.pi * f0 * det * t + 0.6 * idx
+            sig += (0.55 if idx < 2 else 0.36) * (
+                np.sin(ph)
+                + 0.42 * np.sin(2.0 * ph)
+                + 0.22 * np.sin(3.0 * ph)
+                + 0.11 * np.sin(4.0 * ph)
+                + 0.05 * np.sin(5.0 * ph)
+            )
+    if spiccato:
+        env = np.minimum(1.0, t / 0.022) * np.exp(-t * 5.2) * np.minimum(1.0, np.maximum(0.0, (dur_s - t) / 0.03))
+    else:
+        env = np.minimum(1.0, t / 0.09) * np.minimum(1.0, np.maximum(0.0, (dur_s - t) / 0.12))
+    # Red Plenty spectral pocket carving: gentle dip at 340-750 Hz so solo cello sings right through!
+    shaped = fft_filter(sig * env * 0.15 * intensity, hp_hz=125.0, lp_hz=3100.0, notch_hz=520.0, notch_depth=0.34, notch_bw_oct=0.65)
+    return np.tanh(1.15 * shaped)
+
+
 def synth_power_chord(
     root_midi: float, dur_s: float, *, palm_mute: bool = False, drive: float = 7.2, seed: int = 1
 ) -> np.ndarray:
@@ -537,49 +641,87 @@ def render_semantic_pedal_track(
     out_wav_path: str | Path,
     *,
     max_duration_override: Optional[float] = None,
+    lead_instrument: str = "guitar",
     seed: int = 2027,
 ) -> Dict[str, Any]:
     """Compose and render a complete, multi-movement stereo 44.1 kHz WAV driven by
-    `SemanticComposer` + `SemanticPedalboard`."""
-    pedals = blueprint_to_pedals(instruction, max_duration_override=max_duration_override)
+    `SemanticComposer` + `SemanticPedalboard`.
 
-    # Target duration strictly <= pedals.max_duration_s (aim ~106.5s for 120s cap!)
+    Supports `lead_instrument="guitar"` (Karplus-Strong + 12AX7 tube lead) OR
+    `lead_instrument="cello"` (physical-modeling bowed solo cello with Red-Plenty
+    chamber-string spectral rebalancing & smooth unified-pulse transitions!)."""
+    pedals = blueprint_to_pedals(instruction, max_duration_override=max_duration_override)
+    voice = str(lead_instrument or "guitar").strip().lower()
+    if "cello" in instruction.lower() and voice == "guitar":
+        voice = "cello"
+    is_cello = (voice == "cello")
+
+    # Target duration strictly <= pedals.max_duration_s (aim ~108s for 120s cap!)
     target_cap = min(pedals.max_duration_s, 120.0)
-    # Scale section tempo gently if caller asked for a shorter cap (e.g. 60s)
-    time_scale = min(1.0, (target_cap - 4.0) / 102.5)
-    total_s = min(target_cap - 0.5, 106.5 * time_scale + 3.2)
+    time_scale = min(1.0, (target_cap - 4.0) / 104.0)
+    total_s = min(target_cap - 0.5, 107.8 * time_scale + 2.5)
     n_tot = int(round(total_s * SR))
 
     # Dedicated orthogonal buses so we can mix, carve, reverb, and measure true separation!
     bus_acoustic = StereoBus(n_tot)    # Autoseed acoustic pluck + harmonic motif
     bus_shards = StereoBus(n_tot)      # Splintered Hyperspheres orbiting shards + pointillism flecks
     bus_pad = StereoBus(n_tot)         # Cathedral/analog hollow-center harmonic halo
-    bus_lead = StereoBus(n_tot)        # Singing 12AX7 lead guitar (Macro Crystal melody)
-    bus_rhythm_g = StereoBus(n_tot)    # Wide stereo distorted power-chord guitars (Wake climax)
+    bus_lead = StereoBus(n_tot)        # Singing lead voice (solo cello OR 12AX7 electric guitar)
+    bus_rhythm_g = StereoBus(n_tot)    # Chamber string ostinato (cello mode) OR power chords (guitar mode)
     bus_bass = StereoBus(n_tot)        # Deep half-time sub-bass
-    bus_drums = StereoBus(n_tot)       # 171 BPM orthogonal DnB breakbeat + half-time groove
+    bus_drums = StereoBus(n_tot)       # Orthogonal dual-speed breakbeat + half-time groove
 
     # --------------------------------------------------------------------------
-    # MOVEMENT TIMING TABLE (scaled cleanly by `time_scale`, always <= 120s!)
+    # UNIFIED ELASTIC PULSE (ELIMINATES ALL JARRING BPM CLIFFS!)
+    # Every movement shares ONE continuous 104 BPM master pulse:
+    #   - Movement I   (0..18.5s): half-time intimate feel (8 bars @ 104 BPM)
+    #   - Movement II  (18.5..46.2s): orbiting 3-shard pulse (12 bars @ 104 BPM)
+    #   - Movement IIIA(46.2..64.6s): Wake expansion + 1.5x (156 BPM) DnB overlay (8 bars @ 104 BPM)
+    #   - Volta Air-Gap(64.6..66.9s): 4-beat poetic caesura (F -> F# liberation in cathedral tail!)
+    #   - Movement IIIB(66.9..85.4s): D Major / Lydian Climax with 2-bar Sleep taper (8 bars @ 104 BPM)
+    #   - Movement IV  (85.4..108s): Sleep Consolidation with gentle organic ritardando (7 bars)
     # --------------------------------------------------------------------------
-    # Movement I   : Autoseed (8 bars @ 92 BPM, 0.0s -> 20.87s)
-    # Movement II  : Splintered Hyperspheres (12 bars @ 108 BPM, 20.87s -> 47.54s)
-    # Movement IIIA: H-ASA Wake Expansion (8 bars @ 114 BPM, 47.54s -> 64.38s)
-    # Air-Gap Volta: Poetry Caesura & F -> F# Liberation Mutation (64.38s -> 66.15s)
-    # Movement IIIB: Information Wants to Be Free — D Major / Lydian Climax (8 bars @ 114 BPM, 66.15s -> 82.99s)
-    # Movement IV  : Sleep Consolidation & Compressed Return (8 bars @ 92 BPM -> rit., 82.99s -> 106.5s)
-    b1 = (60.0 / 92.0) * time_scale
-    b2 = (60.0 / 108.0) * time_scale
-    b3 = (60.0 / 114.0) * time_scale
-    b4 = (60.0 / 90.0) * time_scale
+    b_master = (60.0 / 104.0) * time_scale
+    b1 = b_master
+    b2 = b_master
+    b3 = b_master
+    b4 = b_master * 1.06
 
     t_m1 = 0.0
-    t_m2 = t_m1 + 32.0 * b1                # ~20.87s
-    t_m3a = t_m2 + 48.0 * b2               # ~47.54s
-    t_gap = t_m3a + 32.0 * b3              # ~64.38s
-    gap_dur = 1.78 * time_scale            # dramatic poetic caesura
-    t_m3b = t_gap + gap_dur                # ~66.16s
-    t_m4 = t_m3b + 32.0 * b3               # ~83.00s
+    t_m2 = t_m1 + 32.0 * b1                # ~18.46s
+    t_m3a = t_m2 + 48.0 * b2               # ~46.15s
+    t_gap = t_m3a + 32.0 * b3              # ~64.62s
+    gap_dur = 4.0 * b_master               # exact 1-bar poetic caesura (stays locked to the pulse!)
+    t_m3b = t_gap + gap_dur                # ~66.92s
+    t_m4 = t_m3b + 32.0 * b3               # ~85.38s
+
+    def _render_solo_note(
+        midi_start: float,
+        dur_s: float,
+        *,
+        midi_bend_to: Optional[float] = None,
+        bend_delay_s: float = 0.05,
+        bend_time_s: float = 0.22,
+        vib_depth_semi: float = 0.26,
+        vib_rate_hz: float = 5.2,
+        drive: float = 5.5,
+        gain: float = 1.0,
+        seed_i: int = 1,
+    ) -> np.ndarray:
+        if is_cello:
+            # Place cello in its warm, resonant concert baritone/tenor register (-12 semitones down from high guitar!)
+            m0 = midi_start - 12.0
+            m1 = None if midi_bend_to is None else (midi_bend_to - 12.0)
+            bp = float(np.clip(0.50 + 0.05 * drive, 0.55, 0.96))
+            return synth_bowed_cello(
+                m0, dur_s, midi_bend_to=m1, bend_delay_s=bend_delay_s, bend_time_s=bend_time_s,
+                vib_depth_semi=vib_depth_semi * 0.85, vib_rate_hz=vib_rate_hz,
+                bow_pressure=bp, gain=gain * 1.18, seed=seed_i,
+            )
+        return synth_singing_lead_guitar(
+            midi_start, dur_s, midi_bend_to=midi_bend_to, bend_delay_s=bend_delay_s, bend_time_s=bend_time_s,
+            vib_depth_semi=vib_depth_semi, vib_rate_hz=vib_rate_hz, drive=drive, gain=gain, seed=seed_i,
+        )
 
     # ==========================================================================
     # MOVEMENT I — AUTOSEED (0.0s -> ~20.9s): Minimal 4-Note Recursive Seed
@@ -640,11 +782,11 @@ def render_semantic_pedal_track(
         (30.0, 1.8, 69, None, 0.44),   # A4 resting on dominant breath
     ]
     for idx, (sb, db, mn, bto, gn) in enumerate(m1_lead_phrases):
-        sig = synth_singing_lead_guitar(
+        sig = _render_solo_note(
             mn, db * b1, midi_bend_to=bto, bend_delay_s=0.08, bend_time_s=0.24,
-            vib_depth_semi=0.24, vib_rate_hz=4.8, drive=3.0, gain=gn, seed=seed + 500 + idx
+            vib_depth_semi=0.24, vib_rate_hz=4.8, drive=3.0, gain=gn * (1.28 if is_cello else 1.0), seed_i=seed + 500 + idx
         )
-        bus_lead.add_mono(sig, t_m1 + sb * b1, pan=0.04, gain=0.68)
+        bus_lead.add_mono(sig, t_m1 + sb * b1, pan=0.04, gain=0.72)
 
     # ==========================================================================
     # MOVEMENT II — SPLINTERED HYPERSPHERES (~20.9s -> ~47.5s, 12 bars @ 108 BPM)
@@ -740,12 +882,26 @@ def render_semantic_pedal_track(
         (44.75, 3.0, 79, 81,  0.92),   # G5 -> A5 dramatic bend launch into Wake!
     ]
     for idx, (sb, db, mn, bto, gn) in enumerate(m2_lead):
-        sig = synth_singing_lead_guitar(
+        sig = _render_solo_note(
             mn, db * b2, midi_bend_to=bto, bend_delay_s=0.06, bend_time_s=0.22,
             vib_depth_semi=0.30, vib_rate_hz=5.3, drive=4.8 + 1.8 * pedals.guitar_overdrive,
-            gain=gn, seed=seed + 2000 + idx
+            gain=gn, seed_i=seed + 2000 + idx
         )
-        bus_lead.add_mono(sig, t_m2 + sb * b2, pan=0.0, gain=0.68)
+        bus_lead.add_mono(sig, t_m2 + sb * b2, pan=0.0, gain=0.72)
+
+    # Smooth 2-bar crescendo bridge into Movement III-A (zero sudden wall-of-sound shock!)
+    for b_idx, (gtr_r, ramp_g) in enumerate([(43, 0.24), (45, 0.44)]):
+        bt_br = t_m2 + (10 + b_idx) * 4.0 * b2
+        for sub_step in (0.0, 1.5, 2.5):
+            dur_ch = 1.15 * b2
+            if is_cello:
+                cL = synth_chamber_strings_ostinato(gtr_r, dur_ch, spiccato=False, intensity=0.85, seed=seed + 2800 + b_idx)
+                cR = synth_chamber_strings_ostinato(gtr_r, dur_ch, spiccato=False, intensity=0.85, seed=seed + 2900 + b_idx)
+            else:
+                cL = synth_power_chord(gtr_r, dur_ch, palm_mute=True, drive=5.0, seed=seed + 2800 + b_idx)
+                cR = synth_power_chord(gtr_r, dur_ch, palm_mute=True, drive=5.2, seed=seed + 2900 + b_idx)
+            bus_rhythm_g.add_mono(cL, bt_br + sub_step * b2, pan=-0.62, gain=ramp_g * 0.42)
+            bus_rhythm_g.add_mono(cR, bt_br + sub_step * b2 + 0.008, pan=0.62, gain=ramp_g * 0.42)
 
     # ==========================================================================
     # MOVEMENT III-A — H-ASA WAKE EXPANSION (~47.5s -> ~64.4s, 8 bars @ 114 BPM)
@@ -762,13 +918,19 @@ def render_semantic_pedal_track(
         bt = t_m3a + bar_i * 4.0 * b3
         sub_r, gtr_r, pad_v = m3a_prog[bar_i % 4]
 
-        # Wide stereo double-tracked Karplus-Strong power chords (pan -0.68 / +0.68)
+        # Wide stereo chamber strings ostinato (cello Red-Plenty mode!) OR double-tracked power chords (guitar mode)
         for sub_step, pm in [(0.0, False), (0.75, True), (1.5, False), (2.25, True), (2.75, True), (3.25, False)]:
-            dur_ch = (0.70 if not pm else 0.36) * b3
-            cL = synth_power_chord(gtr_r, dur_ch, palm_mute=pm, drive=6.8 * pedals.guitar_overdrive + 1.2, seed=seed + 3000 + bar_i * 19 + int(sub_step * 4))
-            cR = synth_power_chord(gtr_r, dur_ch, palm_mute=pm, drive=6.8 * pedals.guitar_overdrive + 1.4, seed=seed + 3500 + bar_i * 19 + int(sub_step * 4))
-            bus_rhythm_g.add_mono(cL, bt + sub_step * b3, pan=-0.68, gain=0.38)
-            bus_rhythm_g.add_mono(cR, bt + sub_step * b3 + 0.009, pan=0.68, gain=0.38)
+            dur_ch = (0.72 if not pm else 0.38) * b3
+            if is_cello:
+                cL = synth_chamber_strings_ostinato(gtr_r, dur_ch, spiccato=pm, intensity=0.86, seed=seed + 3000 + bar_i * 19 + int(sub_step * 4))
+                cR = synth_chamber_strings_ostinato(gtr_r, dur_ch, spiccato=pm, intensity=0.86, seed=seed + 3500 + bar_i * 19 + int(sub_step * 4))
+                rg_g = 0.56
+            else:
+                cL = synth_power_chord(gtr_r, dur_ch, palm_mute=pm, drive=6.8 * pedals.guitar_overdrive + 1.2, seed=seed + 3000 + bar_i * 19 + int(sub_step * 4))
+                cR = synth_power_chord(gtr_r, dur_ch, palm_mute=pm, drive=6.8 * pedals.guitar_overdrive + 1.4, seed=seed + 3500 + bar_i * 19 + int(sub_step * 4))
+                rg_g = 0.38
+            bus_rhythm_g.add_mono(cL, bt + sub_step * b3, pan=-0.68, gain=rg_g)
+            bus_rhythm_g.add_mono(cR, bt + sub_step * b3 + 0.009, pan=0.68, gain=rg_g)
 
         # Organ/hypersphere harmonic glue
         pL, pR = synth_hypersphere_pad(pad_v, 4.1 * b3, swell=0.65, bright=0.68, orbit_hz=0.28, phase0=bar_i)
@@ -826,25 +988,27 @@ def render_semantic_pedal_track(
         (28.0, 3.6, 85, 86,   0.96),   # C#6 -> D6 gripping climax bend -> cuts clean into the Air-Gap!
     ]
     for idx, (sb, db, mn, bto, gn) in enumerate(m3a_lead):
-        sig = synth_singing_lead_guitar(
+        sig = _render_solo_note(
             mn, db * b3, midi_bend_to=bto, bend_delay_s=0.04, bend_time_s=min(0.20, db * b3 * 0.45),
-            vib_depth_semi=0.30 if db >= 0.8 else 0.0, vib_rate_hz=5.6,
-            drive=6.2 + 1.8 * pedals.guitar_overdrive, gain=gn, seed=seed + 5000 + idx
+            vib_depth_semi=0.30 if db >= 0.8 else 0.0, vib_rate_hz=5.4,
+            drive=6.2 + 1.8 * pedals.guitar_overdrive, gain=gn, seed_i=seed + 5000 + idx
         )
-        bus_lead.add_mono(sig, t_m3a + sb * b3, pan=0.0, gain=0.70)
+        bus_lead.add_mono(sig, t_m3a + sb * b3, pan=0.0, gain=0.74)
 
     # ==========================================================================
-    # THE VOLTA / AIR-GAP CAESURA (~64.4s -> ~66.2s)
-    # Drums & distortion vanish abruptly -> pure crystal Autoseed mutates F -> F#!
-    # ("Information Wants to Be Free" — Minor constraint snaps into Major freedom!)
+    # THE VOLTA / AIR-GAP CAESURA (1 full 4-beat bar on the unified 104 BPM pulse!)
+    # Drums & rhythm withdraw smoothly into a warm pad breath while the crystal
+    # Autoseed mutates F -> F# ("Information Wants to Be Free"!)
     # ==========================================================================
+    pL_v, pR_v = synth_hypersphere_pad([50, 57, 62, 66], gap_dur + 1.2 * b_master, swell=0.44, bright=0.52, orbit_hz=0.14)
+    bus_pad.add_stereo(pL_v, pR_v, t_gap, gain=0.68)
     volta_motif = [74, 78, 81, 76]  # D5 -> **F#5** (LIBERATION!) -> A5 -> E5
     for k, mn in enumerate(volta_motif):
-        vt = t_gap + (0.14 + k * 0.38) * time_scale
-        bell = synth_crystal_bell(mn, 1.55 * time_scale, vel=0.95, glassy=0.34)
-        bus_shards.add_mono(bell, vt, pan=-0.45 + 0.30 * k, gain=1.08)
-        ac = synth_acoustic_autoseed_note(mn - 12, 1.45 * time_scale, vel=0.88, harmonic_shimmer=0.50, seed=seed + 5900 + k)
-        bus_acoustic.add_mono(ac, vt, pan=0.25 - 0.15 * k, gain=0.92)
+        vt = t_gap + (0.25 + k * 0.88) * b_master
+        bell = synth_crystal_bell(mn, 1.85 * b_master, vel=0.88, glassy=0.32)
+        bus_shards.add_mono(bell, vt, pan=-0.45 + 0.30 * k, gain=0.96)
+        ac = synth_acoustic_autoseed_note(mn - 12, 1.75 * b_master, vel=0.82, harmonic_shimmer=0.48, seed=seed + 5900 + k)
+        bus_acoustic.add_mono(ac, vt, pan=0.25 - 0.15 * k, gain=0.84)
 
     # ==========================================================================
     # MOVEMENT III-B — INFORMATION WANTS TO BE FREE (~66.2s -> ~83.0s, 8 bars @ 114 BPM)
@@ -869,13 +1033,21 @@ def render_semantic_pedal_track(
         pL, pR = synth_hypersphere_pad(pad_v, 4.35 * b3, swell=0.86, bright=0.88, orbit_hz=0.22, phase0=bar_i * 0.6)
         bus_pad.add_stereo(pL, pR, bt, gain=0.82)
 
-        # Wide uplifting open power-chord / octave guitars (not muddy palm-mutes — open anthemic ring!)
+        # Wide uplifting chamber strings (cello mode) OR open power-chord guitars (guitar mode)
+        # Smooth 2-bar decrescendo taper on Bars 6-7 so Sleep Consolidation enters seamlessly!
+        taper_w = 1.0 if bar_i < 6 else (0.68 if bar_i == 6 else 0.38)
         for sub_step in (0.0, 1.5, 2.5):
             dur_ch = (1.45 if sub_step != 1.5 else 0.95) * b3
-            cL = synth_power_chord(gtr_r, dur_ch, palm_mute=False, drive=5.4, seed=seed + 6000 + bar_i * 11 + int(sub_step * 2))
-            cR = synth_power_chord(gtr_r, dur_ch, palm_mute=False, drive=5.6, seed=seed + 6300 + bar_i * 11 + int(sub_step * 2))
-            bus_rhythm_g.add_mono(cL, bt + sub_step * b3, pan=-0.66, gain=0.35)
-            bus_rhythm_g.add_mono(cR, bt + sub_step * b3 + 0.008, pan=0.66, gain=0.35)
+            if is_cello:
+                cL = synth_chamber_strings_ostinato(gtr_r, dur_ch, spiccato=False, intensity=0.88 * taper_w, seed=seed + 6000 + bar_i * 11 + int(sub_step * 2))
+                cR = synth_chamber_strings_ostinato(gtr_r, dur_ch, spiccato=False, intensity=0.88 * taper_w, seed=seed + 6300 + bar_i * 11 + int(sub_step * 2))
+                rg_g = 0.56
+            else:
+                cL = synth_power_chord(gtr_r, dur_ch, palm_mute=False, drive=5.4, seed=seed + 6000 + bar_i * 11 + int(sub_step * 2))
+                cR = synth_power_chord(gtr_r, dur_ch, palm_mute=False, drive=5.6, seed=seed + 6300 + bar_i * 11 + int(sub_step * 2))
+                rg_g = 0.35 * taper_w
+            bus_rhythm_g.add_mono(cL, bt + sub_step * b3, pan=-0.66, gain=rg_g)
+            bus_rhythm_g.add_mono(cR, bt + sub_step * b3 + 0.008, pan=0.66, gain=rg_g)
 
         # Sparkling Pointillism + Converging Hypersphere Shards dancing around the anthem!
         for si, mn in enumerate(shard_v):
@@ -890,8 +1062,8 @@ def render_semantic_pedal_track(
         # Uplifting kinetic breakbeat + shimmering crash cymbals on Bars 0 & 4
         if bar_i in (0, 4):
             bus_drums.add_mono(synth_drum("crash", vel=0.84, seed=seed + 6600 + bar_i), bt, pan=-0.20 if bar_i == 0 else 0.20, gain=0.76)
-        # Taper drums cleanly on the final bar (Bar 7) so Sleep Consolidation enters seamlessly!
-        d_gain = 0.76 if bar_i < 7 else 0.42
+        # Taper drums gracefully across Bars 6 & 7 so Sleep Consolidation glides in with zero cliff!
+        d_gain = 0.76 if bar_i < 6 else (0.54 if bar_i == 6 else 0.28)
         for kb, kv in [(0.0, 0.94), (1.75, 0.68), (2.75, 0.84)]:
             if bar_i == 7 and kb > 1.0:
                 continue
@@ -930,12 +1102,19 @@ def render_semantic_pedal_track(
         (28.0, 3.8, 81, None, 0.86),   # A5 long luminous sustained release -> floats straight into Sleep!
     ]
     for idx, (sb, db, mn, bto, gn) in enumerate(m3b_lead):
-        sig = synth_singing_lead_guitar(
+        sig = _render_solo_note(
             mn, db * b3, midi_bend_to=bto, bend_delay_s=0.05, bend_time_s=0.22,
             vib_depth_semi=0.30, vib_rate_hz=5.3, drive=5.4 + 1.4 * pedals.guitar_overdrive,
-            gain=gn, seed=seed + 7500 + idx
+            gain=gn, seed_i=seed + 7500 + idx
         )
-        bus_lead.add_mono(sig, t_m3b + sb * b3, pan=0.0, gain=0.72)
+        bus_lead.add_mono(sig, t_m3b + sb * b3, pan=0.0, gain=0.76)
+
+    # Graceful singing solo bridge note floating right across the M3B -> Sleep Consolidation seam!
+    bridge_solo = _render_solo_note(
+        78, 5.2 * b4, midi_bend_to=74, bend_delay_s=1.8 * b4, bend_time_s=1.4 * b4,
+        vib_depth_semi=0.22, vib_rate_hz=4.9, drive=3.2, gain=0.68, seed_i=seed + 8099
+    )
+    bus_lead.add_mono(bridge_solo, t_m4 - 0.6 * b3, pan=0.0, gain=0.70)
 
     # ==========================================================================
     # MOVEMENT IV — SLEEP CONSOLIDATION (~83.0s -> ~106.5s, 8 bars @ 90 BPM -> rit.)
@@ -992,27 +1171,41 @@ def render_semantic_pedal_track(
     bus_pad.add_stereo(pL_end, pR_end, final_t, gain=0.78)
 
     # ==========================================================================
-    # 4. ORTHOGONAL SPECTRAL CARVING, CABINET VOICING & STUDIO MASTERING
+    # 4. ORTHOGONAL SPECTRAL CARVING, RED-PLENTY REBALANCING & STUDIO MASTERING
     # ==========================================================================
-    # Guitar speaker cabinet EQ on lead & rhythm electric guitars
-    lead_L = cabinet_ir_eq(bus_lead.L, lp_hz=3750.0, hp_hz=125.0, mid_hz=960.0, mid_boost=1.52, pres_hz=2550.0, pres_boost=1.28)
-    lead_R = cabinet_ir_eq(bus_lead.R, lp_hz=3750.0, hp_hz=125.0, mid_hz=960.0, mid_boost=1.52, pres_hz=2550.0, pres_boost=1.28)
-    rhy_L = cabinet_ir_eq(bus_rhythm_g.L, lp_hz=3300.0, hp_hz=155.0, mid_hz=760.0, mid_boost=1.18, pres_hz=2200.0, pres_boost=1.10)
-    rhy_R = cabinet_ir_eq(bus_rhythm_g.R, lp_hz=3300.0, hp_hz=155.0, mid_hz=760.0, mid_boost=1.18, pres_hz=2200.0, pres_boost=1.10)
-
-    # Add tailored concert-hall space to melodic/harmonic stems while keeping sub-bass & drums tight!
-    lead_L, lead_R = stereo_space_reverb(lead_L, lead_R, tail_s=2.4, wet=0.28, decay_s=0.62)
-    ac_L, ac_R = stereo_space_reverb(bus_acoustic.L, bus_acoustic.R, tail_s=2.8, wet=0.34, decay_s=0.72)
-    sh_L, sh_R = stereo_space_reverb(bus_shards.L, bus_shards.R, tail_s=3.0, wet=0.38, decay_s=0.78)
-    pad_L, pad_R = stereo_space_reverb(bus_pad.L, bus_pad.R, tail_s=2.6, wet=0.24, decay_s=0.68)
-    rhy_L, rhy_R = stereo_space_reverb(rhy_L, rhy_R, tail_s=1.4, wet=0.12, decay_s=0.34)
-    drm_L, drm_R = stereo_space_reverb(bus_drums.L, bus_drums.R, tail_s=1.0, wet=0.09, decay_s=0.24)
-    bass_L = fft_filter(bus_bass.L, hp_hz=30.0, lp_hz=210.0, order=2)
-    bass_R = fft_filter(bus_bass.R, hp_hz=30.0, lp_hz=210.0, order=2)
-
-    # Master sum with headroom-conscious bus balance (warm present acoustic & shards!)
-    mix_L = 1.42 * ac_L + 1.15 * sh_L + 0.92 * pad_L + 0.84 * lead_L + 0.66 * rhy_L + 0.86 * bass_L + 0.84 * drm_L
-    mix_R = 1.42 * ac_R + 1.15 * sh_R + 0.92 * pad_R + 0.84 * lead_R + 0.66 * rhy_R + 0.86 * bass_R + 0.84 * drm_R
+    if is_cello:
+        # Red Plenty Chamber Mastering: preserve warm cello body (80 Hz - 4.8 kHz), carve sub < 115 Hz & gentle drums!
+        lead_L = fft_filter(bus_lead.L, hp_hz=62.0, lp_hz=5400.0, order=2)
+        lead_R = fft_filter(bus_lead.R, hp_hz=62.0, lp_hz=5400.0, order=2)
+        rhy_L = fft_filter(bus_rhythm_g.L, hp_hz=125.0, lp_hz=3400.0, order=2)
+        rhy_R = fft_filter(bus_rhythm_g.R, hp_hz=125.0, lp_hz=3400.0, order=2)
+        lead_L, lead_R = stereo_space_reverb(lead_L, lead_R, tail_s=2.8, wet=0.34, decay_s=0.74)
+        ac_L, ac_R = stereo_space_reverb(bus_acoustic.L, bus_acoustic.R, tail_s=2.8, wet=0.34, decay_s=0.72)
+        sh_L, sh_R = stereo_space_reverb(bus_shards.L, bus_shards.R, tail_s=3.0, wet=0.38, decay_s=0.78)
+        pad_L, pad_R = stereo_space_reverb(bus_pad.L, bus_pad.R, tail_s=2.6, wet=0.26, decay_s=0.68)
+        rhy_L, rhy_R = stereo_space_reverb(rhy_L, rhy_R, tail_s=2.2, wet=0.26, decay_s=0.58)
+        drm_L, drm_R = stereo_space_reverb(bus_drums.L, bus_drums.R, tail_s=1.1, wet=0.11, decay_s=0.26)
+        bass_L = fft_filter(bus_bass.L, hp_hz=30.0, lp_hz=118.0, order=2)
+        bass_R = fft_filter(bus_bass.R, hp_hz=30.0, lp_hz=118.0, order=2)
+        # Red-Plenty central-planner bus allocation: solo cello leads clearly without fighting rhythm or sub!
+        mix_L = 1.38 * ac_L + 1.12 * sh_L + 0.86 * pad_L + 1.24 * lead_L + 0.78 * rhy_L + 0.76 * bass_L + 0.64 * drm_L
+        mix_R = 1.38 * ac_R + 1.12 * sh_R + 0.86 * pad_R + 1.24 * lead_R + 0.78 * rhy_R + 0.76 * bass_R + 0.64 * drm_R
+    else:
+        # Guitar speaker cabinet EQ on lead & rhythm electric guitars
+        lead_L = cabinet_ir_eq(bus_lead.L, lp_hz=3750.0, hp_hz=125.0, mid_hz=960.0, mid_boost=1.52, pres_hz=2550.0, pres_boost=1.28)
+        lead_R = cabinet_ir_eq(bus_lead.R, lp_hz=3750.0, hp_hz=125.0, mid_hz=960.0, mid_boost=1.52, pres_hz=2550.0, pres_boost=1.28)
+        rhy_L = cabinet_ir_eq(bus_rhythm_g.L, lp_hz=3300.0, hp_hz=155.0, mid_hz=760.0, mid_boost=1.18, pres_hz=2200.0, pres_boost=1.10)
+        rhy_R = cabinet_ir_eq(bus_rhythm_g.R, lp_hz=3300.0, hp_hz=155.0, mid_hz=760.0, mid_boost=1.18, pres_hz=2200.0, pres_boost=1.10)
+        lead_L, lead_R = stereo_space_reverb(lead_L, lead_R, tail_s=2.4, wet=0.28, decay_s=0.62)
+        ac_L, ac_R = stereo_space_reverb(bus_acoustic.L, bus_acoustic.R, tail_s=2.8, wet=0.34, decay_s=0.72)
+        sh_L, sh_R = stereo_space_reverb(bus_shards.L, bus_shards.R, tail_s=3.0, wet=0.38, decay_s=0.78)
+        pad_L, pad_R = stereo_space_reverb(bus_pad.L, bus_pad.R, tail_s=2.6, wet=0.24, decay_s=0.68)
+        rhy_L, rhy_R = stereo_space_reverb(rhy_L, rhy_R, tail_s=1.4, wet=0.12, decay_s=0.34)
+        drm_L, drm_R = stereo_space_reverb(bus_drums.L, bus_drums.R, tail_s=1.0, wet=0.09, decay_s=0.24)
+        bass_L = fft_filter(bus_bass.L, hp_hz=30.0, lp_hz=210.0, order=2)
+        bass_R = fft_filter(bus_bass.R, hp_hz=30.0, lp_hz=210.0, order=2)
+        mix_L = 1.42 * ac_L + 1.15 * sh_L + 0.92 * pad_L + 0.84 * lead_L + 0.66 * rhy_L + 0.86 * bass_L + 0.84 * drm_L
+        mix_R = 1.42 * ac_R + 1.15 * sh_R + 0.92 * pad_R + 0.84 * lead_R + 0.66 * rhy_R + 0.86 * bass_R + 0.84 * drm_R
 
     # Subtle DC block + gentle warm analog master glue (preserves full dynamic arc!)
     mix_L = fft_filter(mix_L, hp_hz=24.0, lp_hz=18500.0, order=2)
@@ -1068,6 +1261,8 @@ def render_semantic_pedal_track(
 
     return {
         "title": pedals.title,
+        "lead_instrument": voice,
+        "red_plenty_chamber_rebalance": is_cello,
         "wav_path": str(out_path),
         "sample_rate": SR,
         "channels": 2,
@@ -1104,10 +1299,11 @@ def main() -> None:
     ap.add_argument("--instruction", required=True, help="Natural-language SemanticComposer directive")
     ap.add_argument("--out", required=True, help="Output 44.1 kHz stereo WAV path")
     ap.add_argument("--max-duration", type=float, default=None, help="Optional override max duration in seconds")
+    ap.add_argument("--voice", default="guitar", choices=["guitar", "cello"], help="Solo lead voice (guitar or cello)")
     ap.add_argument("--seed", type=int, default=2027)
     args = ap.parse_args()
     meta = render_semantic_pedal_track(
-        args.instruction, args.out, max_duration_override=args.max_duration, seed=args.seed
+        args.instruction, args.out, max_duration_override=args.max_duration, lead_instrument=args.voice, seed=args.seed
     )
     print(json.dumps(meta, indent=2))
 
