@@ -98,3 +98,5 @@ nohup python -m branch.one_probe 85301 0 --answer 16300 > conclusion.log 2>&1
 * **Goal.** Infer dependence without a supplied sensor model. **Where this stops.** An unknown silent fallback could impersonate a legal computation. **Clue.** A measured veto can result from an invalid local substitution. **Likely next step.** Learn the fallback distribution from earlier interventions and withhold a distinct class of faults.
 * **Goal.** Identify the correct sharing scale. **Where this stops.** A common gate and a separate gate for each parent are hypotheses. **Clue.** A second parent resolves every remaining pair in this short language. **Likely next step.** Test whether a single deeper request can cover several independent gates and encode their separate states in distinct outputs.
 * **Scope.** Non-synthetic task logs and the separate biological prediction track remain untested. No conclusion follows about brains or general LLMs.
+
+[Discovering shared rules](../sharing/README.md) extends this experiment to four eligible parents and checks the minimum adaptive schedule.

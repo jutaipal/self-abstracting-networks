@@ -75,3 +75,5 @@ Test whether an outer writer can learn translations between supplied description
 [Learning the composition rules](benchmarks/urhasa/grammar_one/README.md) tests grammar transfer from short calculations to unseen chains and forks. Separate the ability to infer local substitutions from the assumption that substitutions in different branches are independent.
 
 [One controlled branch experiment](benchmarks/urhasa/grammar_one/branch/README.md) separates testing a shared grammar rule from testing every local permission. Measure how much the intervention changes identification of a new computation.
+
+[Shared composition rules](benchmarks/urhasa/grammar_one/sharing/README.md) tests whether short calculations and controlled measurements can identify which operations change together. Track the setup cost and subsequent cost of a fresh state separately.

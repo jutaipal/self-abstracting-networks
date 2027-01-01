@@ -127,3 +127,5 @@ The [correspondence theory](theory/README.md) now resolves the noiseless bijecti
 This is an engineering pilot. Predictive benefit, including the separate raw-sequence PWM500 track, is untested. The exact checks concern the stated domains and supply no probabilistic calibration or biological performance result.
 
 urHASA-training-loop · [One controlled experiment](grammar_one/branch/README.md) compares global and local branch permissions, one-shot transfer and the strict anonymous one-number limit.
+
+urHASA-training-loop · [Shared composition rules](grammar_one/sharing/README.md) tests exact adaptive schedules, unlabelled subpanel induction and one-shot transfer after a reset.
