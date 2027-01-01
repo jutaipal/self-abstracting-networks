@@ -198,6 +198,8 @@ class LongTailPWMStabilizer:
         if kind == "gate":
             thr = self.gate_thresholds_.get((idxs[0], idxs[1]), 1e-8)
             return X[:, idxs[0]] * (X[:, idxs[1]] > thr).astype(np.float64)
+        if kind == "pair_prod":
+            return X[:, idxs[0]] * X[:, idxs[1]]
         raise ValueError(f"Unknown term kind {kind!r}")
 
     def _design_matrix(self, X: np.ndarray, specs: Sequence[Tuple[str, Tuple[int, ...]]]) -> np.ndarray:
@@ -305,7 +307,7 @@ class LongTailPWMStabilizer:
             nll = float(n) * (const_bits + 0.5 * math.log2(max(mse_va, 1e-12)))
             model_b = 1.0 + param_bits  # intercept + crystal stage tag
             for kind, _ in specs:
-                if kind == "gate":
+                if kind in ("gate", "pair_prod"):
                     model_b += 3.0 + 2.0 * log2_d + param_bits
                 elif kind == "dormant":
                     model_b += 3.0 + log2_d + param_bits
@@ -486,9 +488,13 @@ class LongTailPWMStabilizer:
                     if float(max_scores[pos]) > het_thr:
                         opener_set.append(open_j_ids[int(pos)])
         openers = opener_set
-        # Vectorized screen across ALL common targets (`occ >= 5%`) against active + heteroskedastic openers
+        # Vectorized screen across ALL common targets (`occ >= 5%`) against active + heteroskedastic openers,
+        # PLUS a heavy-tail-guarded symmetric `pair_prod(x_i, x_j)` screen on sign-crossing columns so
+        # pure sign-epistasis / XOR (`x0 * x1`, zero main effect AND constant variance!) is recovered inside
+        # Stage 2's exact same `alpha_gates` budget and `3b + 2*log2(d)` Kraft code!
         gate_target_pool = sorted(set(common_idx) | used_feature_idx)
-        gate_cands: List[Tuple[float, int, int, float]] = []
+        # Candidate tuple: (t_stat, kind, i, j, thr_j)
+        gate_cands: List[Tuple[float, str, int, int, float]] = []
         corr_floor = min(0.10, 3.0 / math.sqrt(float(max(n_tr, 10))))
         if openers and gate_target_pool and self.max_context_gates > 0:
             X_pool_tr = X_tr[:, gate_target_pool]
@@ -518,18 +524,65 @@ class LongTailPWMStabilizer:
                         continue
                     t_g, _ = _sparse_activity_t_stat(G_mat[:, int(pos)], resid_tr, min_active=5)
                     if t_g > t_gate_screen:
-                        gate_cands.append((t_g, i, j, thr_j))
+                        gate_cands.append((t_g, "gate", i, j, thr_j))
+
+        # Guarded symmetric `pair_prod(x_i, x_j)` screen on sign-crossing light-tailed columns (XOR / bilinear!)
+        if self.max_context_gates > 0 and len(common_idx) >= 2:
+            sign_cols: List[int] = []
+            for j in common_idx:
+                col_j = X_tr[:, j]
+                if float(np.min(col_j)) < -1e-8 and float(np.max(col_j)) > 1e-8:
+                    sd_j = float(np.std(col_j))
+                    if sd_j > 1e-8:
+                        z_j = (col_j - float(np.mean(col_j))) / sd_j
+                        # Heavy-tail guard: never multiply two heavy-tailed columns (prevents OOS x^2 blowup!)
+                        is_heavy = (float(np.mean(z_j ** 4)) - 3.0 > 4.0) or (float(np.max(np.abs(z_j))) > 6.0)
+                        if not is_heavy:
+                            sign_cols.append(j)
+            if len(sign_cols) >= 2:
+                # Cap at 40 sign-crossing columns (prioritizing Stage-1 active + remaining common order)
+                if len(sign_cols) > 40:
+                    act_sc = [j for j in sign_cols if j in used_feature_idx]
+                    rem_sc = [j for j in sign_cols if j not in used_feature_idx]
+                    sign_cols = (act_sc + rem_sc)[:40]
+                X_sc_tr = X_tr[:, sign_cols]
+                r_c = resid_tr - float(np.mean(resid_tr))
+                r_n = float(np.linalg.norm(r_c)) + 1e-12
+                m_sc = len(sign_cols)
+                for a_pos in range(m_sc - 1):
+                    P_mat = X_sc_tr[:, a_pos : a_pos + 1] * X_sc_tr[:, a_pos + 1 :]
+                    P_c = P_mat - np.mean(P_mat, axis=0, keepdims=True)
+                    ss_p = np.sum(P_c * P_c, axis=0)
+                    valid_p = ss_p > 1e-10
+                    if not np.any(valid_p):
+                        continue
+                    corrs_p = np.zeros(P_mat.shape[1], dtype=np.float64)
+                    corrs_p[valid_p] = np.abs(P_c[:, valid_p].T @ r_c) / (np.sqrt(ss_p[valid_p]) * r_n)
+                    top_p = np.argsort(-corrs_p)[:3]
+                    for off in top_p:
+                        if corrs_p[off] < max(corr_floor, 0.12):
+                            continue
+                        t_p, _ = _sparse_activity_t_stat(P_mat[:, int(off)], resid_tr, min_active=5)
+                        if t_p > max(t_gate_screen, 3.5):
+                            ci = sign_cols[a_pos]
+                            cj = sign_cols[a_pos + 1 + int(off)]
+                            gate_cands.append((t_p, "pair_prod", ci, cj, 0.0))
+
         gate_cands.sort(key=lambda t: -t[0])
         gate_cands = gate_cands[: max(self.max_context_gates * 4, 24)]
 
         context_gates: List[Tuple[int, int]] = []
         if gate_cands:
             m_g = len(gate_cands)
-            for rank_g, (_, i, j, thr_j) in enumerate(gate_cands):
+            for rank_g, (_, g_kind, i, j, thr_j) in enumerate(gate_cands):
                 if len(context_gates) >= self.max_context_gates:
                     break
-                col_tr = X_tr[:, i] * (X_tr[:, j] > thr_j).astype(np.float64)
-                col_va = X_va[:, i] * (X_va[:, j] > thr_j).astype(np.float64)
+                if g_kind == "pair_prod":
+                    col_tr = X_tr[:, i] * X_tr[:, j]
+                    col_va = X_va[:, i] * X_va[:, j]
+                else:
+                    col_tr = X_tr[:, i] * (X_tr[:, j] > thr_j).astype(np.float64)
+                    col_va = X_va[:, i] * (X_va[:, j] > thr_j).astype(np.float64)
                 s_tr = float(np.dot(col_tr - float(np.mean(col_tr)), resid_tr))
                 s_va = float(np.dot(col_va - float(np.mean(col_va)), resid_va))
                 if s_tr * s_va <= 0.0:
@@ -537,8 +590,9 @@ class LongTailPWMStabilizer:
                 _, p_two = _sparse_activity_t_stat(col_va, resid_va, min_active=3)
                 p_one_g = 0.5 * p_two
                 if p_one_g <= min(0.25, alpha_gates / float(max(m_g - rank_g, 1))):
-                    self.gate_thresholds_[(i, j)] = thr_j
-                    trial_specs = selected_specs + [("gate", (i, j))]
+                    if g_kind == "gate":
+                        self.gate_thresholds_[(i, j)] = thr_j
+                    trial_specs = selected_specs + [(g_kind, (i, j))]
                     A_tr_t = self._design_matrix(X_tr, trial_specs)
                     w_t = self._fit_ridge(A_tr_t, y_tr)
                     A_va_t = self._design_matrix(X_va, trial_specs)
@@ -554,9 +608,13 @@ class LongTailPWMStabilizer:
                         context_gates.append((i, j))
                         if p_one_g <= strict_gates / float(max(m_g - rank_g, 1)):
                             strict_verified_set.add(i)
+                            if g_kind == "pair_prod":
+                                strict_verified_set.add(j)
                         else:
                             exploratory_set.add(i)
-                    else:
+                            if g_kind == "pair_prod":
+                                exploratory_set.add(j)
+                    elif g_kind == "gate":
                         self.gate_thresholds_.pop((i, j), None)
 
         rmse_after_gates = float(np.sqrt(np.mean(resid_va ** 2)))
@@ -873,7 +931,7 @@ def build_long_tail_pwm_pillar(
     n_params = 1 + n_terms + (1 if rep.prior_injection_alpha > 0.0 else 0)
     log2_d = math.log2(max(float(Xtr.shape[1]), 2.0))
     struct_bits = 1.0 + sum(
-        (3.0 + 2.0 * log2_d) if k == "gate" else ((3.0 + log2_d) if k == "dormant" else (1.0 + log2_d))
+        (3.0 + 2.0 * log2_d) if k in ("gate", "pair_prod") else ((3.0 + log2_d) if k == "dormant" else (1.0 + log2_d))
         for k, _ in stab.term_specs_
     ) + (2.0 if rep.prior_injection_alpha > 0.0 else 0.0)
 

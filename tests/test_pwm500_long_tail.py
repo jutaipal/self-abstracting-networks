@@ -187,3 +187,29 @@ def test_build_long_tail_pwm_pillar_integrates_leak_free_in_hasa_orchestrator():
     rep = orch.run()
     assert rep.champion_eval is not None
     assert rep.champion_eval.confirm_r2 > 0.92
+
+
+def test_long_tail_guarded_symmetric_xor_unmasks_weak_tail():
+    """Verify Stage 2 heavy-tail-guarded `pair_prod(x_i, x_j)` recovers pure symmetric XOR
+    (`1.8 * x0 * x1`, zero main effect AND constant variance!), which lowers residual s^2
+    and unmasks rare weak long-tail features (`x5, x6`) underneath."""
+    rng = np.random.default_rng(2031)
+    n, d = 900, 30
+    X = rng.choice([-1.0, 1.0], size=(n, 2)).astype(np.float64)
+    X_rest = rng.normal(0.0, 1.0, size=(n, d - 2))
+    # Rare 3% weak long-tail features at indices 5, 6
+    for j in (5, 6):
+        col = np.zeros(n, dtype=np.float64)
+        act = rng.random(n) < 0.035
+        col[act] = rng.uniform(1.0, 2.5, int(np.sum(act)))
+        X_rest[:, j - 2] = col
+    X_all = np.hstack([X, X_rest])
+    y_clean = 1.8 * X_all[:, 0] * X_all[:, 1] + 1.1 * X_all[:, 5] - 1.0 * X_all[:, 6]
+    y_noisy = y_clean + rng.normal(0.0, 0.25, size=n)
+
+    stab = LongTailPWMStabilizer(fp_tolerance=0.05)
+    rep = stab.fit(X_all[:700], y_noisy[:700], seed=2031)
+    r2_te = float(1.0 - np.mean((y_clean[700:] - stab.predict(X_all[700:])) ** 2) / np.var(y_clean[700:]))
+    assert ("pair_prod", (0, 1)) in stab.term_specs_
+    assert 5 in rep.all_selected_feature_indices() and 6 in rep.all_selected_feature_indices()
+    assert r2_te > 0.98
