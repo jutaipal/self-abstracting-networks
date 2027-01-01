@@ -171,3 +171,7 @@ singers, recording sessions and combinations. Compare flat and hierarchical
 controls at the same cost, blind the syllable order and score transcription.
 Retire the fixed alignment if a learned alignment transfers better. This
 voice-specific diagnostic makes no cross-domain architecture claim.
+
+## Follow-up
+
+[Vela integration and acoustic feedback](VELA.md) adds an opt-in onset-only preset, a frozen English speech critic and a replay against real sustained vowels.
