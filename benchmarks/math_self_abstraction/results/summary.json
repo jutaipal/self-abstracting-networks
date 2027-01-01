@@ -1,0 +1,270 @@
+{
+  "n": 3072,
+  "novel": 672,
+  "arms": {
+    "flat_power": {
+      "bits": 132.17122,
+      "header": 7.0,
+      "known_payload": 130.0925,
+      "novel_payload": 139.5327380952381
+    },
+    "mine_power": {
+      "bits": 106.39193,
+      "header": 847.66667,
+      "known_payload": 96.98333333333333,
+      "novel_payload": 132.42559523809524
+    },
+    "flat_falling": {
+      "bits": 108.34831,
+      "header": 7.0,
+      "known_payload": 110.2275,
+      "novel_payload": 101.57440476190476
+    },
+    "mine_falling": {
+      "bits": 82.43034,
+      "header": 813.0,
+      "known_payload": 76.32083333333334,
+      "novel_payload": 96.99107142857143
+    },
+    "flat_both": {
+      "bits": 42.47461,
+      "header": 7.0,
+      "known_payload": 42.5775,
+      "novel_payload": 42.044642857142854
+    },
+    "mine_both": {
+      "bits": 31.39453,
+      "header": 425.66667,
+      "known_payload": 26.656666666666666,
+      "novel_payload": 44.51488095238095
+    },
+    "translate_power": {
+      "bits": 85.50846,
+      "header": 1645.66667,
+      "known_payload": 71.285,
+      "novel_payload": 121.61309523809524
+    },
+    "recode_power": {
+      "bits": 39.71354,
+      "header": 860.0,
+      "known_payload": 35.935,
+      "novel_payload": 45.529761904761905
+    },
+    "translate_falling": {
+      "bits": 69.89388,
+      "header": 1373.66667,
+      "known_payload": 60.166666666666664,
+      "novel_payload": 92.36904761904762
+    },
+    "recode_falling": {
+      "bits": 39.58464,
+      "header": 828.0,
+      "known_payload": 35.99583333333333,
+      "novel_payload": 45.00892857142857
+    },
+    "full": {
+      "bits": 31.39453,
+      "header": 425.66667,
+      "known_payload": 26.656666666666666,
+      "novel_payload": 44.51488095238095,
+      "optimal": 3072,
+      "confirm_optimal": 960,
+      "worst": 0,
+      "search_ms": 0.55212,
+      "encode_ms": 24.68885
+    },
+    "frequency": {
+      "bits": 45.07096,
+      "header": 425.66667,
+      "known_payload": 43.780833333333334,
+      "novel_payload": 45.87797619047619,
+      "optimal": 956,
+      "confirm_optimal": 198,
+      "worst": 26,
+      "search_ms": 0.26955,
+      "encode_ms": 34.20428
+    },
+    "matches": {
+      "bits": 31.45898,
+      "header": 425.66667,
+      "known_payload": 26.685,
+      "novel_payload": 44.708333333333336,
+      "optimal": 3019,
+      "confirm_optimal": 958,
+      "worst": 10,
+      "search_ms": 2.60928,
+      "encode_ms": 32.03748
+    },
+    "values": {
+      "bits": 32.60807,
+      "header": 425.66667,
+      "known_payload": 28.085,
+      "novel_payload": 44.961309523809526,
+      "optimal": 2795,
+      "confirm_optimal": 882,
+      "worst": 26,
+      "search_ms": 1.13661,
+      "encode_ms": 39.50564
+    },
+    "power_nn": {
+      "bits": 33.08398,
+      "header": 425.66667,
+      "known_payload": 28.688333333333333,
+      "novel_payload": 44.982142857142854,
+      "optimal": 2758,
+      "confirm_optimal": 854,
+      "worst": 26,
+      "search_ms": 1.46387,
+      "encode_ms": 29.98371
+    },
+    "falling_nn": {
+      "bits": 31.97982,
+      "header": 425.66667,
+      "known_payload": 27.2925,
+      "novel_payload": 44.919642857142854,
+      "optimal": 2911,
+      "confirm_optimal": 924,
+      "worst": 26,
+      "search_ms": 1.09879,
+      "encode_ms": 26.64547
+    },
+    "both_nn": {
+      "bits": 31.71354,
+      "header": 425.66667,
+      "known_payload": 26.971666666666668,
+      "novel_payload": 44.848214285714285,
+      "optimal": 2959,
+      "confirm_optimal": 940,
+      "worst": 24,
+      "search_ms": 0.93387,
+      "encode_ms": 27.11348
+    },
+    "permuted": {
+      "bits": 45.27214,
+      "header": 425.66667,
+      "known_payload": 44.041666666666664,
+      "novel_payload": 45.86607142857143,
+      "optimal": 895,
+      "confirm_optimal": 163,
+      "worst": 26,
+      "search_ms": 0.90352,
+      "encode_ms": 28.46981
+    }
+  },
+  "recovered": {
+    "power": 46,
+    "falling": 47,
+    "both": 89
+  },
+  "null_bits": {
+    "flat_both": 42.66536,
+    "mine_both": 40.91536
+  },
+  "routing": {
+    "routed": 30.43424,
+    "separate": 32.88867
+  },
+  "strict_cross": 3,
+  "calls": 2492,
+  "single_source_penalty": [
+    1.0310077519379846,
+    1.031496062992126,
+    1.0275590551181102,
+    1.0271317829457365,
+    1.0300751879699248,
+    1.032520325203252,
+    1.0321285140562249,
+    0.9923954372623575,
+    1.0330578512396693,
+    1.0296296296296297,
+    1.0298507462686568,
+    1.0327868852459017
+  ],
+  "time_ms": {
+    "predict_raw_ms": 0.06255,
+    "predict_rebuilt_ms": 0.05062,
+    "decode_ms": 6.93205,
+    "teacher_ms": 0.49561
+  },
+  "train_ms": 238.85092,
+  "mining_ms": {
+    "power": 47.48981,
+    "falling": 44.02488,
+    "both": 76.43175
+  },
+  "peak_rss_kib": 43880,
+  "within": {
+    "bits": {
+      "expand_then_route": 43.95247,
+      "fixed_body_basis": 43.95247,
+      "power": 128.19271,
+      "falling": 99.88151,
+      "translate_power": 110.43555,
+      "translate_falling": 89.83529,
+      "mixed": 43.95247,
+      "flat_mixed": 54.49544,
+      "routed": 43.31673,
+      "separate": 46.24512,
+      "best_translation_in_hindsight": 88.84505
+    },
+    "strict_cross": 0,
+    "calls": 3020,
+    "transfer": {
+      "values": {
+        "optimal": 2237,
+        "bits": 45.82357,
+        "worst": 26
+      },
+      "both": {
+        "optimal": 2774,
+        "bits": 44.36589,
+        "worst": 24
+      },
+      "matches": {
+        "optimal": 2820,
+        "bits": 44.375,
+        "worst": 12
+      }
+    }
+  },
+  "between": {
+    "bits": {
+      "expand_then_route": 44.0625,
+      "fixed_body_basis": 149.71875,
+      "power": 147.67578,
+      "falling": 104.53711,
+      "translate_power": 47.86849,
+      "translate_falling": 53.17904,
+      "mixed": 44.0625,
+      "flat_mixed": 153.05534,
+      "routed": 149.2002,
+      "separate": 101.71973,
+      "best_translation_in_hindsight": 46.28581
+    },
+    "strict_cross": 3072,
+    "calls": 3072,
+    "transfer": {
+      "values": {
+        "optimal": 1845,
+        "bits": 56.51432,
+        "worst": 188
+      },
+      "both": {
+        "optimal": 1650,
+        "bits": 71.66341,
+        "worst": 194
+      },
+      "matches": {
+        "optimal": 3052,
+        "bits": 44.08008,
+        "worst": 4
+      }
+    }
+  },
+  "forms": {
+    "fit_ms": 5.35231,
+    "mine_ms": 38.56419,
+    "oracle_ms": 0.61504,
+    "tree_ms": 0.62288
+  }
+}
