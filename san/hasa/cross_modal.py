@@ -1630,7 +1630,9 @@ def merge_cross_modal_models(
         b_full = float(np.mean(ys) - a_full * np.mean(pm))
         cal_params.append((a_full, b_full))
 
-        if a_full > 0.05 and pos_slope_folds >= max(1, len(folds) // 2) and r2_m > 0.02:
+        # Scale-invariant positive correlation check (works regardless of unit ratio between p and y!)
+        corr_full = float(np.cov(pm, ys, ddof=0)[0, 1] / (math.sqrt(max(vx_full, 1e-12) * var_y) + 1e-12)) if vx_full >= 1e-12 else 0.0
+        if a_full > 0.0 and corr_full > 0.05 and pos_slope_folds >= max(1, len(folds) // 2) and r2_m > 0.02:
             accepted_m.append(m_idx)
         else:
             rejected_names.append(nm)
@@ -1649,11 +1651,11 @@ def merge_cross_modal_models(
             report=rep,
         )
 
-    # Step 2: Simplex Kantorovich + Gol'shtein-Tret'yakov unlabeled-consensus stabilized merge weights!
+    # Step 2: Scale-invariant Simplex Kantorovich + Gol'shtein-Tret'yakov unlabeled-consensus weights!
     K_acc = len(accepted_m)
     P_acc_oof = cal_oof[:, accepted_m]  # (n, K_acc)
-    # Inverse-MSE Kantorovich prior weights (anchor for proximal stabilization)
-    mse_acc = np.maximum(np.mean((ys[:, None] - P_acc_oof) ** 2, axis=0), 1e-6)
+    # Inverse-MSE Kantorovich prior weights (scale-invariant via var_y floor)
+    mse_acc = np.maximum(np.mean((ys[:, None] - P_acc_oof) ** 2, axis=0), 1e-6 * var_y)
     w_prior = (1.0 / mse_acc) / np.sum(1.0 / mse_acc)
 
     # Unlabeled consensus stabilization matrix: penalizes deviating from consensus on Xu
@@ -1665,13 +1667,15 @@ def merge_cross_modal_models(
         D_u = Pu_cal - pu_cons[:, None]
         C_unlab = (float(unlabeled_stab_weight) * (n / max(len(Pu_cal), 1))) * (D_u.T @ D_u)
 
+    prox_lam = 0.02 * var_y
+
     def _fit_simplex_weights(P_tr: np.ndarray, y_tr: np.ndarray) -> np.ndarray:
-        # Projected gradient descent on simplex with Gol'shtein-Tret'yakov proximal + unlabeled stabilizer
+        # Scale-invariant projected gradient descent on simplex with proximal + unlabeled stabilizer
         w = w_prior.copy()
-        H = (P_tr.T @ P_tr) / max(len(y_tr), 1) + C_unlab / max(len(y_tr), 1) + 0.05 * np.eye(K_acc)
-        g0 = (P_tr.T @ y_tr) / max(len(y_tr), 1) + 0.05 * w_prior
-        lr = 0.5 / max(float(np.linalg.norm(H, ord=2)), 1.0)
-        for _ in range(120):
+        H = (P_tr.T @ P_tr) / max(len(y_tr), 1) + C_unlab / max(len(y_tr), 1) + prox_lam * np.eye(K_acc)
+        g0 = (P_tr.T @ y_tr) / max(len(y_tr), 1) + prox_lam * w_prior
+        lr = 0.5 / max(float(np.linalg.norm(H, ord=2)), 1e-12)
+        for _ in range(150):
             grad = H @ w - g0
             w = w - lr * grad
             # Exact Euclidean projection onto probability simplex
@@ -1701,7 +1705,7 @@ def merge_cross_modal_models(
         Zx = (Xs - mu_x_g[None, :]) / sd_x_g[None, :]
         Zx_b = np.hstack([Zx, np.ones((n, 1), dtype=np.float64)])
         # Target soft responsibility per sample = inverse squared error of each accepted model!
-        err2 = np.maximum((ys[:, None] - P_acc_oof) ** 2, 1e-4)
+        err2 = np.maximum((ys[:, None] - P_acc_oof) ** 2, 1e-4 * var_y)
         inv_e = 1.0 / err2
         R_soft = inv_e / np.sum(inv_e, axis=1, keepdims=True)
         # Centered & clipped log-responsibilities avoid -inf outliers while staying crisp at regime boundaries!

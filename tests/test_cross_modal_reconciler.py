@@ -551,3 +551,16 @@ def test_deterministic_schwartz_rkhs_stabilizer_8d_sparse_linear_collapse_and_oo
         mode="cross_modal_residual", primary_model_name="primary", enable_neural_stabilizer=True, seed=101,
     )
     assert np.array_equal(m_c1.predict(X_id), m_c1_repeat.predict(X_id))
+
+    # (4) Scale-invariance check for `same_target`: rescaling y by 0.01x produces identical simplex weights!
+    y_st = p_fn(X_s) + rng.normal(0, 0.3, n_s)
+    m_st1 = merge_cross_modal_models(
+        {"strong": lambda X: p_fn(X), "weak": lambda X: 0.4 * X[:, 0] + rng.normal(0, 0.0, len(X))},
+        X_s, y_st, groups_stab=g_s, mode="same_target", enable_local_gating=False, seed=407,
+    )
+    m_st2 = merge_cross_modal_models(
+        {"strong": lambda X: p_fn(X), "weak": lambda X: 0.4 * X[:, 0]},
+        X_s, 0.01 * y_st, groups_stab=g_s, mode="same_target", enable_local_gating=False, seed=407,
+    )
+    assert abs(m_st1.report_.model_weights["strong"] - m_st2.report_.model_weights["strong"]) < 0.02
+    assert m_st2.report_.model_weights["strong"] > 0.90
