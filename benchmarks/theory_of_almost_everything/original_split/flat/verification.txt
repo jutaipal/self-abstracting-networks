@@ -1,0 +1,41 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'NonNested.term_local' depends on axioms: [propext]
+'NonNested.book_local' depends on axioms: [propext]
+'NonNested.essential' depends on axioms: [propext]
+'NonNested.atom_lower' depends on axioms: [propext, Quot.sound]
+'NonNested.flat_count' depends on axioms: [propext]
+'NonNested.separate_spec' depends on axioms: [propext, Quot.sound]
+'NonNested.combined_spec' depends on axioms: [propext]
+'NonNested.flat_optimum' depends on axioms: [propext, Quot.sound]
+'NonNested.joint_spec' depends on axioms: [propext, Quot.sound]
+'NonNested.push_injective' depends on axioms: [propext, Quot.sound]
+'NonNested.words_count' depends on axioms: [propext]
+'NonNested.words_nodup' depends on axioms: [propext, Quot.sound]
+'NonNested.words_all' depends on axioms: [propext, Quot.sound]
+'NonNested.row_bound' depends on axioms: [propext, Quot.sound]
+'NonNested.channel_lower' depends on axioms: [propext, Quot.sound]
+'NonNested.term_min' depends on axioms: [propext, Quot.sound]
+'NonNested.book_min' depends on axioms: [propext, Quot.sound]
+'NonNested.systems_range' depends on axioms: [propext, Quot.sound]
+'NonNested.cap_lower' depends on axioms: [propext, Quot.sound]
+'NonNested.neutral_lower' depends on axioms: [propext, Quot.sound]
+'NonNested.witnesses_cost' depends on axioms: [propext, Quot.sound]
+'NonNested.fits_whole' depends on axioms: [propext, Quot.sound]
+'NonNested.equal_optima' depends on axioms: [propext, Quot.sound]
+'NonNested.prefer_joint' depends on axioms: [propext, Quot.sound]
+'NonNested.prefer_flat' depends on axioms: [propext, Quot.sound]
+'NonNested.two_exact' depends on axioms: [propext, Quot.sound]
+'NonNested.small_terms' depends on axioms: [propext, Quot.sound]
+'NonNested.necessary' depends on axioms: [propext, Quot.sound]
+'NonNested.attainable' depends on axioms: [propext, Quot.sound]
+'NonNested.budget_iff' depends on axioms: [propext, Quot.sound]
+'NonNested.unique_count_at_minimum' depends on axioms: [propext, Quot.sound]
+'NonNested.strict_window' depends on axioms: [propext, Quot.sound]
+'NonNested.Previous.previous_iff' depends on axioms: [propext, Quot.sound]
+'NonNested.Previous.original_caps' depends on axioms: [propext, Quot.sound]
+Checked 34 Lean theorems
+even packets 18558 exact 30 representable output permutations out of 40320 01234567,01452367,02134657,02461357,04152637,04261537
+shortAnd packets 9810 exact 30 representable output permutations out of 40320 01234567,01452367,02134657,02461357,04152637,04261537
+shortSep packets 6894 exact 30 representable output permutations out of 40320 01234567,01452367,02134657,02461357,04152637,04261537
+Previous fifteen observations, no split / at most one split / at most two levels 31 29 27
+All tables matched

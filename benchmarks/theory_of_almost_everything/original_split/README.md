@@ -1,5 +1,7 @@
 # What the first binary distinction buys and what it costs
 
+[Strict no-nesting and bounded-nesting follow-up](flat/README.md) removes free bundling from the admissible language, tests a system with no selector, and proves the caps for this original fifteen-record code. The results on this page retain their original assumptions.
+
 **A binary split gives us a one-bit answer. Keeping only that answer compresses the state when the full state would cost more. An error is unavoidable precisely for a question that still distinguishes states we merged.**
 
 [Split.lean](Split.lean) · [Covers.lean](Covers.lean) · [Binary.lean](Binary.lean) · [Economy.lean](Economy.lean) · [Verification](verification.txt) · 1 January 2027
