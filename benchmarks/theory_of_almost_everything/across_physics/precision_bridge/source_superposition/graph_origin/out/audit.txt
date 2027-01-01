@@ -1,0 +1,4 @@
+Verified all 576 decoders, including the local tables and 1340928 scalar predictions counting repeats.
+Maximum decoded error: 1.4765966227514582e-14
+Common decoder: 3982 source bytes, 31879 bits with length, given Python and NumPy.
+Checked 72 graph cases, 1584 null permutations and the phase-unit ablation.
