@@ -1,4 +1,4 @@
-import Examples
+import PriceLimit
 
 #print axioms Wormhole.pick_none
 #print axioms Wormhole.pick_best
@@ -55,3 +55,7 @@ import Examples
 #print axioms Wormhole.Examples.no_storage_floor
 #print axioms Wormhole.Examples.peak_and_final_differ
 #print axioms Wormhole.Examples.no_future_oracle
+#print axioms Wormhole.Examples.low_rent_forces
+#print axioms Wormhole.Examples.high_rent_forces
+#print axioms Wormhole.Examples.both_attained
+#print axioms Wormhole.Examples.price_blind_impossible

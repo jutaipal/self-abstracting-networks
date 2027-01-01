@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 import sys
 
-modules = ("OptimalWormhole","Synthesis","Deployment","Counterfactual","Examples")
+modules = ("OptimalWormhole","Synthesis","Deployment","Counterfactual","Examples","PriceLimit")
 expected = []
 for module in modules:
     source = Path(module+".lean").read_text()

@@ -8,7 +8,7 @@ build=$(mktemp -d)
 trap 'rm -rf "$build"' EXIT
 export LEAN_PATH="$build"
 nohup lean --version > "$out/verification.txt" 2>&1
-for module in OptimalWormhole Synthesis Deployment Counterfactual Examples; do
+for module in OptimalWormhole Synthesis Deployment Counterfactual Examples PriceLimit; do
   echo "Check $module.lean with warnings fatal" >> "$out/verification.txt"
   nohup lean -DwarningAsError=true -o "$build/$module.olean" "$module.lean" >> "$out/verification.txt" 2>&1
 done
