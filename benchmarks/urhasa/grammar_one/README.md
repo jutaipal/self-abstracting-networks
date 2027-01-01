@@ -98,3 +98,5 @@ Seven local checks passed in each import order and 35 existing SAN tests passed.
 * **Acquisition, demonstrated only within this simulator.** Compare asking one question about a fork with a repetition of an old calculation when alternative grammars disagree about joint use.
 * **Exploration, deferred at the representation boundary.** Learn restrictions between siblings and charge for their code. Require better held-out likelihood on grammars with such restrictions and no loss on the present controls.
 * **Open problem.** A single deterministic parse can add false productions. Joint re-parsing repaired one failure. Test exact global optimisation on ambiguous banks before using the greedy result as a basis for larger graphs.
+
+[One controlled experiment](branch/README.md) tests the independence assumption using unseen tree requests, mixed parent permissions and one-shot transfer.

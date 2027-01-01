@@ -125,3 +125,5 @@ The [correspondence theory](theory/README.md) now resolves the noiseless bijecti
 * **Smallest discriminating experiment.** Hide the ordering of a small carrier with symmetries. Fit on partial correspondence pairs. Test whether a new query resolves ambiguity before permitting translation. Use fresh arities to evaluate routing.
 
 This is an engineering pilot. Predictive benefit, including the separate raw-sequence PWM500 track, is untested. The exact checks concern the stated domains and supply no probabilistic calibration or biological performance result.
+
+urHASA-training-loop · [One controlled experiment](grammar_one/branch/README.md) compares global and local branch permissions, one-shot transfer and the strict anonymous one-number limit.

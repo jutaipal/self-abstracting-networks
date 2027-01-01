@@ -73,3 +73,5 @@ Test whether an outer writer can learn translations between supplied description
 [One example and a new operation](benchmarks/urhasa/compose_one/README.md) tests identification of a callable composition from one scalar response without hints about the operands. Measure unique recovery separately from guesses. Test alternative grammars and false uniqueness before transferring a learned operation.
 
 [Learning the composition rules](benchmarks/urhasa/grammar_one/README.md) tests grammar transfer from short calculations to unseen chains and forks. Separate the ability to infer local substitutions from the assumption that substitutions in different branches are independent.
+
+[One controlled branch experiment](benchmarks/urhasa/grammar_one/branch/README.md) separates testing a shared grammar rule from testing every local permission. Measure how much the intervention changes identification of a new computation.
