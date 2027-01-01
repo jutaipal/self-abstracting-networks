@@ -188,3 +188,18 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** Test metadata lacked a required production field. The supervisor relied on automatic file disposal.
 - **Temporary workaround** None needed. The fixture now supplies an example source URL and the supervisor holds the nonblocking exclusive lock within a context manager.
 - **Required regression test** Keep the advisory replay, lost reply and stopped worker checks in test_field.py. Verify that no warning occurs and no worker inherits the API key.
+
+---
+
+## BUG-SIFT-20270101-02 • Planned cutoff counted as a worker failure
+
+- **Date** 2027-01-01
+- **Branch / base commit** sift-science-loop at c2c31021f70506b20f67fd9158833d95e92e53b3.
+- **Severity** Supervisor control flow. The planned stop can consume a failure slot and redundantly signal the worker group.
+- **Status** Reproduced with a fake clock and simulated subprocess. The normal field comparison is separate.
+- **Location** `benchmarks/sift/watch.py:97–116` in the base commit.
+- **Minimal reproducer** Set the four-hour deadline to 14400, run with no memory pressure or STOP file, launch a simulated running process before the deadline, advance the clock to 14401 and have the stop routine set its exit status to SIGTERM.
+- **Observed symptom and impact** The supervisor stopped the group and then entered the failure path, requesting another stop and reporting one failure at the time limit. A run with three earlier failures could report worker failure instead of time limit.
+- **Root cause** After stopping the group the inner loop breaks. The subsequent branch only handled resource pressure or STOP, leaving expiry to fall through.
+- **Temporary workaround** Inspect the log and final state together when the deadline is reached.
+- **Required regression test** Crossing the deadline should stop the group once, report time limit, retain checkpoints, leave the failure counter unchanged and never relaunch.
