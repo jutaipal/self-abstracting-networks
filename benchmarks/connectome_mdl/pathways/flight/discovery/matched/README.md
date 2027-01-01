@@ -70,8 +70,8 @@ For left-minus-right amplitude the graph coordinates beat raw calcium coordinate
 
 ### Open issues and falsification
 
-* **CONN-R03.** The additional optogenetic motor study matched 1,152 movie identifiers to bilateral mean wing profiles and body kinematics. Its profiles span the stimulation window and overlap the 30 ms target. This is a separate association experiment, never a causal forecast. The raw XYZ position scale conflicts with measured velocity. All motor files are provisional. Do not interpret their translation errors as mm or use them for six-axis conclusions. The main magnetic, confirmation and visual models do not depend on the motor files.
-* **CONN-R04.** A further refit-based shuffle check hit a numerical tie in term selection. It produced no accepted result. The original pipeline and untouched confirmation both replayed exactly. The optional control needs direct reuse of the frozen models. Both pending items are described in the repository bug log.
+* **CONN-R03 resolved for displacements.** The secondary optogenetic study matches 1,152 movies. Compute XYZ changes by integrating velocity in m/s over 30 ms and converting to mm. Cross-check via a second trapezoidal sum and [the raw positions](results/translation_checks.json) across all eight groups. The archive position scale remains unknown. Adding wing profiles overlapping the response window lowers error only for pitch in the pooled [association test](results/motor_scores.json). No prospective use of during-stimulation profiles is justified.
+* **CONN-R04 resolved for the pairing test.** [Frozen replay](stress.py) matches every stored forecast for both array layouts within 1e-10 before shuffling. Permute the other history as a unit within date, arm and pulse direction, independently for each held-out panel. Of 224 pitch and 234 roll movies, 216 and 226 can move. Across 1,999 draws the correct histories give 9.6% and 8.9% lower angle MSE and 24.9% and 31.6% lower wing MSE than the mean reassignment, respectively. Empirical lower-tail fractions with add-one correction are 0.0005 in all four [tests](results/stress.json). This conditional test assumes exchangeability and cannot exclude shared disturbances. Fresh term selection near numerical ties remains layout-sensitive. The historical solver is unchanged.
 * **Goal and wall.** Separating a neural policy from mechanics requires varying perceived rotation independently of body state. For example, in a latent controller with unknown motor-to-wing readout, any invertible remapping of the hidden motor command can be undone by the inverse readout. Wing and body observations alone cannot distinguish the two systems. In addition, the same pulse affects the putative input and outcome.
 * **Likely unlock.** Vary visual or haltere input at matched body states and independently perturb motor activity. Record sensory drive, distributed descending activity, both wing trajectories and full pose together. Require transfer to new animals and stimulus directions. A controller model should predict changed wing responses to the sensory intervention. A mechanics model given sufficient wing and body data should keep predicting motion across those interventions. Residual dependence on stimulus would challenge that separation.
 
@@ -90,10 +90,12 @@ mkdir "$work/raw" "$work/out"
 nohup python acquire.py "$work"
 nohup python extra.py "$work"
 nohup python records_matched.py "$work" "$work/raw"
+cp "$work/raw/"{magnetic.csv.gz,excluded.json,joins.json,translation_checks.json,motor.csv.gz} "$work/out/"
 nohup python verify_examples.py "$work" "$work/out"
 nohup python loop.py "$work/raw" "$work/out"
 nohup python confirm.py "$work" "$work/out" "$work/out"
 nohup python channels.py "$work/raw" "$work/out"
+nohup python stress.py "$work/raw" "$work/out"
 for f in "$work/out/"*; do cmp "$f" "results/$(basename "$f")"; done
 nohup python brief_matched.py "$work/report.pdf"
 cmp Flight-feedback.pdf "$work/report.pdf"

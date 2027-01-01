@@ -10,16 +10,19 @@
     "motor_swap": 270614,
     "rotation": 270615,
     "visual_selection": 270616,
-    "group_resampling": 270617
+    "group_resampling": 270617,
+    "stress": 270619
   },
   "unresolved": [
-    "CONN-R03 secondary motor XYZ units",
-    "CONN-R04 optional refit tie"
+    "native position scale unused",
+    "ties in fresh fits, fixed models used in shuffle"
   ],
   "repeat_verified": [
     "loop",
     "independent",
-    "visual"
+    "visual",
+    "motor",
+    "stress"
   ],
   "python": "3.12.16",
   "versions": {
@@ -39,10 +42,13 @@
     "loop_predictions.csv.gz": "77a0a51d9ef220e278c228d0f73995a09ac09925d04f2162b82a6a101aef2526",
     "loop_scores.json": "bf8d5886de6d2bf65c4eff88d1cd8d1f4f2444b06610d4b49e0c737f58d33060",
     "magnetic.csv.gz": "a9141bc5180e2b47407fb2dca02baed6d2737fac6842b36bb9a5f1d208a1a25f",
-    "motor.csv.gz": "803572e10b65cf1d24dc93ce7c6397def385c9b0521a7c922be17232ca8744d6",
-    "motor_models.json.gz": "78c816d53e399d5a827edc2c5c95b5266f0b327675f7b4438041a5a69a0b9b07",
-    "motor_predictions.csv.gz": "ce1780932b2ab98c438de1d210d32e485bd2ce7155707fb84a705dde304b4bce",
-    "motor_scores.json": "deea4345e27bdb9873d357b2d874bb4c78cdd9f4bb603019084378ac5c1d6233",
+    "motor.csv.gz": "7c30ff8424b8d5380dad7bf00da6656da04adc9c145dca6d4711afcad7f1892c",
+    "motor_models.json.gz": "3fea12870f701204406ee1891da97f6085dcfce467324f0d7e14d29008a74b55",
+    "motor_predictions.csv.gz": "4e76d146ebbdbbc05164329317ba3c57aaa8b51bef7ab19ea05400413ddd51c3",
+    "motor_scores.json": "28cd7f0dffe224934e6207603155cf944b0e7b706f26b25b02a8185fd1a0e84d",
+    "stress.csv.gz": "976397713b716859b66c6fe7e7c259ef5c0f39e4c4806aa081dd77d63311a3a4",
+    "stress.json": "93e0eca019b6b58e74c296479545f4f63b23794ba324166ad84660e5396ee365",
+    "translation_checks.json": "a95cd0f3a872e312931b7dca1b20ddf9eab83d1af8d92ce633336288e24c2240",
     "visual_models.json.gz": "762e49ec03c5e6db2d07978081d9598fad79be170ad05eac1e6b53f852bd248a",
     "visual_predictions.csv.gz": "c53cd1d45305bc62b33aa7288e5a5f921fc6cd82a3c7f82b4808cb39c6d3ad2b",
     "visual_scores.json": "9fbc7a4a3a3f002f4ee1ae9992670666a2436ed5b803b01fc41c52340cc68064"

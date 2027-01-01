@@ -1,0 +1,70 @@
+{
+ "pitch_angle": {
+  "swappable": 216,
+  "total": 224,
+  "fraction": 0.0005,
+  "skill_vs_swap": 0.0960410997747908,
+  "null_mean_mse": 3.6457337758347403,
+  "paired": {
+   "skill": 0.0960410997747907,
+   "ci": [
+    0.0675789726395786,
+    0.12588429336399506
+   ],
+   "groups": 36,
+   "win": 31,
+   "fraction": 0.0001
+  }
+ },
+ "pitch_wing": {
+  "swappable": 216,
+  "total": 224,
+  "fraction": 0.0005,
+  "skill_vs_swap": 0.2488496937837048,
+  "null_mean_mse": 29.30742509348068,
+  "paired": {
+   "skill": 0.24884969378370425,
+   "ci": [
+    0.1960520142768181,
+    0.28712143611289587
+   ],
+   "groups": 36,
+   "win": 31,
+   "fraction": 0.0001
+  }
+ },
+ "roll_angle": {
+  "swappable": 226,
+  "total": 234,
+  "fraction": 0.0005,
+  "skill_vs_swap": 0.08874759624612172,
+  "null_mean_mse": 17.618083969270636,
+  "paired": {
+   "skill": 0.08874759624612494,
+   "ci": [
+    0.055550055298218354,
+    0.12154814700776073
+   ],
+   "groups": 30,
+   "win": 24,
+   "fraction": 0.0001
+  }
+ },
+ "roll_wing": {
+  "swappable": 226,
+  "total": 234,
+  "fraction": 0.0005,
+  "skill_vs_swap": 0.31630852406577115,
+  "null_mean_mse": 148.02674475272528,
+  "paired": {
+   "skill": 0.31630852406577026,
+   "ci": [
+    0.2665133159954055,
+    0.3649855096751419
+   ],
+   "groups": 30,
+   "win": 26,
+   "fraction": 0.0001
+  }
+ }
+}

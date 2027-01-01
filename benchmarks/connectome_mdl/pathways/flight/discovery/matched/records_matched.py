@@ -72,7 +72,7 @@ def magnetic(dat,out):
     save(out/'excluded.json',skips)
     return frame
 def motor(dat,out):
-    rec=[];counts={}
+    rec=[];counts={};checks={}
     for p in sorted((dat/'opto_data').glob('*/*/*accelStruct.mat')):
         a=loadmat(p,simplify_cells=True)['avgBodyAccelStruct']
         b=loadmat(next(p.parent.glob('*wingKinPhase*')),simplify_cells=True)['wingKinPhaseGrandMeanStruct']
@@ -82,14 +82,27 @@ def motor(dat,out):
         source=p.parent.parent.name.split('_')[0];driver=p.parent.name
         t=a['t'];tidx=[np.argmin(abs(t-v)) for v in [0,.03]]
         np.testing.assert_allclose(t[tidx],[0,.03],atol=1e-9)
+        # CONN-R03. Integrate the measured world-frame velocity in m/s over seconds.
+        # Use archived position only as an independent check, never as a metric scale.
+        window=slice(tidx[0],tidx[1]+1)
+        tv=t[window];vel=a['linearVelMat'][:,window,:]
+        assert np.all(np.diff(tv)>0) and np.isfinite(vel).all()
+        disp=np.trapezoid(vel,tv,axis=1)
+        manual=np.einsum('j,ijk->ik',np.diff(tv),.5*(vel[:,1:]+vel[:,:-1]))
+        np.testing.assert_allclose(disp,manual,atol=1e-14,rtol=0)
+        old=a['linearPosMat'][:,tidx[1]]-a['linearPosMat'][:,tidx[0]]
+        gain=(disp*old).sum(0)/(disp**2).sum(0)
+        corr=np.diag(np.corrcoef(disp.T,old.T)[:3,3:])
+        assert (corr>.999).all() and np.all((gain>19000)&(gain<21000))
+        checks[source+'_'+driver]=dict(n=len(disp),native_per_m=gain,corr=corr,
+            manual_max_mm=1000*np.max(abs(manual-disp)),median_abs_mm=np.median(abs(1000*disp),0))
         before=len(rec)
         for i,k in enumerate(ka):
             if k not in lookup:continue
             j=lookup[k]
-            pos=1000*a['linearPosMat'][i,tidx,:]
             ang=a['anglePosMat'][i,tidx,:][:,[1,0,2]]
             delta=np.degrees(np.angle(np.exp(1j*(ang[1]-ang[0]))))
-            y=np.r_[pos[1]-pos[0],delta]
+            y=np.r_[1000*disp[i],delta]
             pre=np.r_[a['linearVelMat'][i,tidx[0]],a['angleVelMat'][i,tidx[0],[1,0,2]]]
             # Bilateral phase profiles, summarised in 4 disjoint phase bins per
             # angle. Their acquisition overlaps the outcome interval.
@@ -106,6 +119,7 @@ def motor(dat,out):
     print('motor',len(df),df.session.nunique(),counts)
     df.to_csv(out/'motor.csv.gz',index=False,compression=dict(method='gzip',mtime=0))
     save(out/'joins.json',counts)
+    save(out/'translation_checks.json',checks)
 def vision(dat,out):
     rec=[];flies=set()
     fields=['left_amp','right_amp','x_pos','y_pos','wb_freq','b1','b2','b3','i1','iii1','iii3','hg1','hg2','hg3','hg4','iii24']
