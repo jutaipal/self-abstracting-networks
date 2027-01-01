@@ -279,6 +279,72 @@ def _default_concept_library() -> Dict[str, StructuralConcept]:
             aliases=("writing poetry", "poetry", "poem", "verse"),
         ),
         StructuralConcept(
+            name="prose",
+            domain="literature",
+            granularity="continuous",
+            timescale="slow_macro",
+            topology="linear_arc",
+            density=0.72,
+            syncopation=0.10,
+            tension=0.25,
+            macro_invariants=(
+                "Preserve factual clarity, logical sequence, and literal referents",
+                "Maintain grammatical completeness and explicit connective scaffolding",
+            ),
+            injectable_motifs=(
+                "Expository clauses, explicit causal connectives, uniform paragraph cadence",
+            ),
+            medium_projections={
+                "poetry": "Unbroken narrative sentences stripped of meter, caesura, and line breaks.",
+                "music": "Even, unaccented spoken-cadence phrasing without metric periodicity.",
+            },
+            aliases=("prose", "plain prose", "technical prose", "essay"),
+        ),
+        StructuralConcept(
+            name="spoken_word",
+            domain="music",
+            granularity="discrete_atomic",
+            timescale="fast_micro",
+            topology="linear_arc",
+            density=0.75,
+            syncopation=0.35,
+            tension=0.30,
+            macro_invariants=(
+                "Lock consonant bursts, sibilants, and co-articulated CV transitions at 1.0x natural speed",
+                "Preserve full word intelligibility (F45 onset contrast invariant)",
+            ),
+            injectable_motifs=(
+                "Crisp unvoiced onsets, natural conversational pitch glides, rapid unstressed syllables",
+            ),
+            medium_projections={
+                "music": "Spoken lyrics with intact consonant articulation and conversational prosody.",
+                "poetry": "Direct conversational cadence grounded in everyday speech rhythm.",
+            },
+            aliases=("spoken word", "speech", "spoken", "spoken voice"),
+        ),
+        StructuralConcept(
+            name="singing",
+            domain="music",
+            granularity="continuous",
+            timescale="dual_nested",
+            topology="periodic_loop",
+            density=0.48,
+            syncopation=0.58,
+            tension=0.78,
+            macro_invariants=(
+                "Align voiced vowel P-centers dead-on musical beats (consonants anticipate pre-beat)",
+                "Sustain diaphragmatic breath support (messa di voce), pitch-locked melody, and singer's formant ring",
+            ),
+            injectable_motifs=(
+                "Pitch-locked melodic contours, delayed 5 Hz vibrato, vowel-only sustain, portamento glides",
+            ),
+            medium_projections={
+                "music": "Sustained pitched vowels with vibrato, breath support, and beat-locked P-centers.",
+                "poetry": "Lyrical musicality, resonant open vowels, and metric refrain.",
+            },
+            aliases=("singing", "sung voice", "vocal melody", "song"),
+        ),
+        StructuralConcept(
             name="biophysics",
             domain="science",
             granularity="continuous",
@@ -710,6 +776,125 @@ class SemanticComposer:
             v_kin = v_kin * (float(np.clip(crack_strength, 0.05, 1.5)) * float(np.sqrt(7.0)) / n_v)
         return v_kin
 
+    def speech_to_singing_vector(self, *, strength: float = 1.0) -> np.ndarray:
+        """Compute the 7D directional **Speech-to-Singing Vector** `λ · (v_singing - v_spoken_word)`.
+        Locks consonant/articulation intelligibility while shifting pitch quantization, vowel sustain,
+        breath support, and harmonic tension continuously from speech (λ=0) to singing (λ=1)."""
+        return float(strength) * (self.library["singing"].to_vector() - self.library["spoken_word"].to_vector())
+
+    def prose_to_poetry_vector(self, *, strength: float = 1.0) -> np.ndarray:
+        """Compute the 7D directional **Prose-to-Poetry Vector** `λ · (v_poetry - v_prose)`.
+        Preserves the core semantic truth/imagery spine while compressing expository filler (MDL peel),
+        increasing metric syncopation/caesura, and sharpening cadential tension."""
+        return float(strength) * (self.library["poetry"].to_vector() - self.library["prose"].to_vector())
+
+    def apply_prose_to_poetry(self, prose: str, *, strength: float = 1.0) -> Dict[str, Any]:
+        """Apply the **Prose-to-Poetry Vector** (`λ ∈ [0, 1.2]`) directly to English prose.
+        - Locks concrete content nouns/verbs as the semantic invariant spine (zero word salad).
+        - Peels bureaucratic filler (MDL compression) and projects clauses onto breath-paced lines
+          with caesura pauses and stressed line endings proportional to `strength`."""
+        lam = float(np.clip(strength, 0.0, 1.2))
+        raw = " ".join(prose.strip().split())
+        vec = self.prose_to_poetry_vector(strength=lam)
+        if lam < 0.15 or not raw:
+            return {
+                "strength": round(lam, 2),
+                "vector_7d": [round(float(x), 4) for x in vec],
+                "compression_ratio": 1.0,
+                "output": raw,
+            }
+
+        # 1. MDL filler-peeling (scales with λ — preserves every concrete image & verb!)
+        text = raw
+        if lam >= 0.35:
+            text = re.sub(r"\bin order to\b", "to", text, flags=re.IGNORECASE)
+            filler_phrases = [
+                r"\bit is important to note that\b",
+                r"\bthat is to say,?\b",
+                r"\bfurthermore,?\b",
+                r"\bmoreover,?\b",
+                r"\bhowever,?\b",
+                r"\btherefore,?\b",
+                r"\bessentially,?\b",
+                r"\bbasically,?\b",
+                r"\bactually,?\b",
+                r"\bvery\s+",
+                r"\bquite\s+",
+                r"\bthat\s+(?=(?:the|a|an|our|their|every|no|all)\b)",
+            ]
+            for pat in filler_phrases:
+                text = re.sub(pat, "", text, flags=re.IGNORECASE)
+        if lam >= 0.75:
+            # Trim redundant expository hedges while keeping core assertions intact
+            for pat in (r"\bwhich\s+is\b", r"\bthere\s+is\s+", r"\bwe\s+can\s+see\s+that\b", r"\bin\s+the\s+end,?\b"):
+                text = re.sub(pat, "", text, flags=re.IGNORECASE)
+        text = re.sub(r"\s{2,}", " ", text).strip(" ,")
+
+        # 2. Clause & breath-unit segmentation -> line breaks + caesura (scales with λ!)
+        # Split on sentence boundaries first, then on rhythmic hinges (;, :, —, ',', conjunctions)
+        clauses: List[str] = []
+        for sent in re.split(r"(?<=[.!?])\s+", text):
+            sent = sent.strip()
+            if not sent:
+                continue
+            if lam >= 0.50:
+                sub = re.split(r"\s*(?:[;—]|,\s+(?=(?:and|but|yet|while|until|where|when|though|so|or)\b)|,\s+)", sent)
+            else:
+                sub = re.split(r"\s*[;—]\s*", sent)
+            for s in sub:
+                s = s.strip(" ,;.")
+                if s:
+                    clauses.append(s)
+
+        # Wrap long clauses at rhythmic stress hinges (~5-7 words per poetic line at λ=1.0)
+        max_words = max(4, int(round(13 - 7 * min(lam, 1.0))))
+        lines: List[str] = []
+        stanza_breaks: List[int] = []
+        for idx_c, cl in enumerate(clauses):
+            words = cl.split()
+            while len(words) > max_words + 2:
+                # Prefer breaking right before a preposition/conjunction near midpoint
+                mid = max(3, min(max_words, len(words) // 2 + 1))
+                cut = mid
+                for j in range(max(2, mid - 2), min(len(words) - 2, mid + 3)):
+                    if words[j].lower() in ("and", "but", "yet", "or", "in", "of", "on", "to", "from", "with", "without", "through", "into", "over", "under", "until", "while"):
+                        cut = j
+                        break
+                lines.append(" ".join(words[:cut]).strip(" ,"))
+                words = words[cut:]
+            if words:
+                lines.append(" ".join(words).strip(" ,"))
+            if lam >= 0.85 and len(lines) >= 4 and len(lines) % 4 == 0 and idx_c < len(clauses) - 1:
+                stanza_breaks.append(len(lines))
+
+        # 3. Clean capitalization & subtle em-dash caesura at high λ
+        formatted: List[str] = []
+        for li, ln in enumerate(lines):
+            if not ln:
+                continue
+            ln_out = ln[0].upper() + ln[1:] if len(ln) > 1 else ln.upper()
+            if lam >= 0.90 and len(ln_out.split()) >= 5 and "—" not in ln_out:
+                w = ln_out.split()
+                for j in range(2, len(w) - 1):
+                    if w[j].lower() in ("yet", "but", "still", "only", "never"):
+                        ln_out = " ".join(w[:j]) + " — " + " ".join(w[j:])
+                        break
+            formatted.append(ln_out)
+            if (li + 1) in stanza_breaks:
+                formatted.append("")
+
+        poem = "\n".join(formatted).strip()
+        orig_words = max(1, len(raw.split()))
+        out_words = len(re.findall(r"\w+", poem))
+        return {
+            "strength": round(lam, 2),
+            "vector_7d": [round(float(x), 4) for x in vec],
+            "orthogonality_prose_vs_poetry": round(_cosine_orthogonality(self.library["prose"].to_vector(), self.library["poetry"].to_vector()), 4),
+            "compression_ratio": round(out_words / orig_words, 3),
+            "line_count": len([x for x in formatted if x]),
+            "output": poem,
+        }
+
     def inspiration_vector_retrieve(
         self,
         base: Optional[StructuralConcept],
@@ -720,7 +905,9 @@ class SemanticComposer:
     ) -> List[Tuple[StructuralConcept, float]]:
         """Free cross-domain association via the Inspiration Vector: retrieves the `top_k`
         most structurally orthogonal concepts from other areas of the composer's atlas."""
-        excl = set(n.lower() for n in exclude_names) | {"ordinary_work", "masterpiece_archetype"}
+        excl = set(n.lower() for n in exclude_names) | {
+            "ordinary_work", "masterpiece_archetype", "prose", "spoken_word", "singing",
+        }
         if base is not None:
             excl.add(base.name.lower())
             v_ref = base.to_vector()
