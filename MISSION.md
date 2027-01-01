@@ -165,3 +165,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Which costs reveal native operations? · 1 January 2027
 
 [Internal clock and native primitives](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/native_cost/README.md) on `rsgl-replicated-graph-injection`. With bounded timing error and an unknown positive integer clock gain, a symmetric reference cuts the minimum workload from nine to three dials per reading in a four-symbol simulator. Lean proves the thresholds. urH-ASA found both designs. Permitting an implementation to wait defeated identification even with all permitted operations. Quote the decoder background for each MDL comparison and keep time and message length separate.
+
+## Native-language costs in the physics archive · 1 January 2027
+
+[Decoder audit and laboratory proposal](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/native_cost/physics/README.md) on `rsgl-replicated-graph-injection`. In 908 records the matched math and graph representations decode to the same programs. With 7,621 measured values, selecting among term codes gave two to four templates. The best shipped archive used four. urH-ASA found a rubidium phase comparison that cancels quadratic height bias under a stated measurement model. The predicted 97 mrad is prospective. No test separated equivalent encodings.

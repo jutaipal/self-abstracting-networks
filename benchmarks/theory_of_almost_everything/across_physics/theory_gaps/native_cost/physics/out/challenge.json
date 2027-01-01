@@ -1,0 +1,91 @@
+{
+ "primary": [
+  {
+   "cm": 4.0,
+   "y": -125.0,
+   "sigma": 24.0,
+   "predicted": -220.3195107183355,
+   "observed_minus_predicted": 95.3195107183355
+  },
+  {
+   "cm": 9.0,
+   "y": -182.0,
+   "sigma": 28.0,
+   "predicted": -277.26938450150925,
+   "observed_minus_predicted": 95.26938450150925
+  }
+ ],
+ "independent_check_max_mrad": 2.941146135526651e-07,
+ "grid": 99,
+ "finer_shared": [
+  110.19291705943664,
+  131.95261215255402
+ ],
+ "finer_independent": [
+  98.74308409795015,
+  144.5625713094023
+ ],
+ "affine_imitation_quadratic_mrad_per_cm2": -2.5717460785145945,
+ "stress": {
+  "15": {
+   "affine": [
+    -30,
+    30
+   ],
+   "phase": [
+    80.19291671916542,
+    161.91502532788277
+   ],
+   "guaranteed": true
+  },
+  "24": {
+   "affine": [
+    -48,
+    48
+   ],
+   "phase": [
+    62.192916719165424,
+    179.91502532788277
+   ],
+   "guaranteed": true
+  },
+  "28": {
+   "affine": [
+    -56,
+    56
+   ],
+   "phase": [
+    54.192916719165424,
+    187.91502532788277
+   ],
+   "guaranteed": false
+  },
+  "95": {
+   "affine": [
+    -190,
+    190
+   ],
+   "phase": [
+    -79.80708328083458,
+    321.91502532788274
+   ],
+   "guaranteed": false
+  }
+ },
+ "half_amplitude_vs_full_15mrad": false,
+ "planning_sigma": 34.40930106817051,
+ "planning": {
+  "0": {
+   "blocks_per_height": 5,
+   "se_mrad": 15.388307249337075,
+   "reject_above_mrad": 76.94153624668537,
+   "power": 0.9217235378411041
+  },
+  "15": {
+   "blocks_per_height": 32,
+   "se_mrad": 6.082762530298219,
+   "reject_above_mrad": 60.4138126514911,
+   "power": 0.9145509577555919
+  }
+ }
+}

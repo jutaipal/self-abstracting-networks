@@ -6,6 +6,8 @@
 
 [Native primitives and internal clocks](native_cost/README.md) proves when timing can identify an instruction set, tests urH-ASA experiment design and measures the effect of a resident decoder on MDL.
 
+[QM and gravity on a common receiver](native_cost/physics/README.md) reprices the measured archive and tests proposed three- and four-height rubidium contrasts against instrumental bias.
+
 1 January 2027 · [Verified Lean declarations](proof.log) · [Question archive](https://github.com/jutaipal/self-abstracting-networks/blob/prompts/prompts/2027-01-01-compositional-theory-gaps.md) · [Earlier numerical checks](Numerics.md)
 
 **Composition alone does not force surprise.** One composed system hides information indefinitely while its visible output is perfectly predictable. In another, every finite record leaves both next bits possible. What differs is which distinctions the observation erases and whether they matter later. Neither result locates a physical origin for an unpredictable event.

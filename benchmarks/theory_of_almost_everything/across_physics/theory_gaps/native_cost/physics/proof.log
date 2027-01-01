@@ -1,0 +1,38 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'Attribution.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepBoth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.interaction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.constant_iff' does not depend on any axioms
+'Attribution.residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.hidden_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.recoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.common' does not depend on any axioms
+'Physics.archive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.affine' depends on axioms: [propext, Quot.sound]
+'Physics.two_fit' depends on axioms: [propext, Quot.sound]
+'Physics.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Physics.attained' depends on axioms: [propext, Quot.sound]
+'Physics.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeightControl.cancels' depends on axioms: [propext, Quot.sound]
+'HeightControl.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeightControl.tight' depends on axioms: [propext, Quot.sound]
+'HeightControl.margin' depends on axioms: [propext, Quot.sound]
+3.12.16 2.3.5 1.17.0 2.2.3
+Identical within each interface: 576 332
+indexed 0 median full 391.5
+indexed 1 median full 174.0
+nine [('3', 250), ('2', 278), ('1', 298), ('0', 270)]
+{'heights_cm': (-9, -3, 5), 'nominal_mrad': 123.44381176870053, 'envelope_mrad': [110.19291671916542, 131.91502532788277], 'settings': 969, 'distinct': 969, 'passing': 125, 'gap_mrad': 110.19291671916542, 'per_height_limit_mrad': 27.548229179791356, 'remaining_margin_mrad': 50.192916719165424, 'recoding_certified': False}
+{"primary": [{"cm": 4.0, "y": -125.0, "sigma": 24.0, "predicted": -220.3195107183355, "observed_minus_predicted": 95.3195107183355}, {"cm": 9.0, "y": -182.0, "sigma": 28.0, "predicted": -277.26938450150925, "observed_minus_predicted": 95.26938450150925}], "independent_check_max_mrad": 2.941146135526651e-07, "grid": 99, "finer_shared": [110.19291705943664, 131.95261215255402], "finer_independent": [98.74308409795015, 144.5625713094023], "affine_imitation_quadratic_mrad_per_cm2": -2.5717460785145945, "stress": {"15": {"affine": [-30, 30], "phase": [80.19291671916542, 161.91502532788277], "guaranteed": true}, "24": {"affine": [-48, 48], "phase": [62.192916719165424, 179.91502532788277], "guaranteed": true}, "28": {"affine": [-56, 56], "phase": [54.192916719165424, 187.91502532788277], "guaranteed": false}, "95": {"affine": [-190, 190], "phase": [-79.80708328083458, 321.91502532788274], "guaranteed": false}}, "half_amplitude_vs_full_15mrad": false, "planning_sigma": 34.40930106817051, "planning": {"0": {"blocks_per_height": 5, "se_mrad": 15.388307249337075, "reject_above_mrad": 76.94153624668537, "power": 0.9217235378411041}, "15": {"blocks_per_height": 32, "se_mrad": 6.082762530298219, "reject_above_mrad": 60.4138126514911, "power": 0.9145509577555919}}}
+{"heights": [-9, -2, 5, 9], "numerators": [-22, 72, -99, 49], "denominator": 121, "n": 3876, "passing": 121, "nominal": 97.39543817609102, "grid_gap": 87.35434098307434, "finer_shared": [87.35434130479, 105.97072036669061], "finer_independent": [69.7586126529236, 125.41863098191136]}
+table 0 minimum 2114 plus one selector byte
+table 1 minimum 3583 plus one selector byte
+packed 0 minimum 2095 plus one selector byte
+packed 1 minimum 3580 plus one selector byte
+names 0 minimum 2164 plus one selector byte
+names 1 minimum 3599 plus one selector byte
+Independent replay matched all archived outputs.
