@@ -1,0 +1,7 @@
+# Frozen two-mass challenge
+
+The atom approximation failed. Keep this design exercise separate. Use the learned leading kernel, count the interaction once and assume point masses held stationary. Study masses of 2.5 × 10⁻¹⁴ kg each and homothetic settings with base spacing 450 µm and arm 250 µm. The search optimizes a lower bound on the smallest measurable margin against a separable witness and two matched contrasts. The hardware, coherence and nuisance budgets are hypothetical.
+
+Before finite-count scoring, lock the [plan](out/plan.json) and [three settings](out/experiment.tsv). Use 512 shots per correlator and, following the conservative bound computed from the locked design, also the next power of two above the sufficient count. Do not change the settings between budgets. Score each fixed budget separately. Test dephasing, local phase offsets, coherent and product models, arbitrary fixed strengths of inverse-cube and inverse-seventh-power mimics, a perfect inverse-distance mimic, degraded coherence and mismatched nuisance controls. Use 8 groups of 128 simulations with seeds 74901 to 74908, retaining the paired nuisance draws, expectations and counts. Check using independent density matrices.
+
+Post hoc apparatus diagnostic. Explore only offsets in time of ballistic apex relative to mirror from 0 to 0.55 s, holding the actual peak height fixed, and report the entire curve. Test the difference of the two atom residuals under an unknown common additive offset. No choice from this diagnostic replaces the primary model.
