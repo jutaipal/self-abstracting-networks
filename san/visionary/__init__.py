@@ -41,6 +41,12 @@ from .operators import (
     SubtractiveVisionOperator,
     VALID_VISION_MODES,
 )
+from .semantic_composer import (
+    CompositionBlueprint,
+    ConflictResolution,
+    SemanticComposer,
+    StructuralConcept,
+)
 from .solver import (
     EscapeReport,
     VisionaryDestructor,
@@ -55,6 +61,8 @@ from .solver import (
 
 __all__ = [
     "AdviceDeviationAdviser",
+    "CompositionBlueprint",
+    "ConflictResolution",
     "ControlProjectionResult",
     "CreativityDecomposition",
     "DeviationReport",
@@ -62,8 +70,10 @@ __all__ = [
     "NestedMacroInvariantOperator",
     "OrthogonalCraftAxisOperator",
     "PriorEffortField",
+    "SemanticComposer",
     "SigmaInvControlProjector",
     "StereotypicVisionOperator",
+    "StructuralConcept",
     "SubtractiveVisionOperator",
     "ThreeCreativityVectors",
     "ThreeVectorsReport",
