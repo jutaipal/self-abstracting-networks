@@ -74,17 +74,24 @@ def fit_inputs(s,abc):
     return source
 
 
-def past(s,w,abc):
+def history_design(s,w,n_short,n_total):
+    """Draw coordinates and a training split without evaluating any operation."""
     rng = np.random.default_rng([s,w,14])
-    rules = laws(s)[w]
-    train = legal(rules,1)+legal(rules,2)
-    keep = set(map(int,rng.choice(np.arange(16,len(train)),32,replace=False)))
-    order = rng.permutation(len(train))
-    thin = np.array([i<16 or i in keep for i in order])
-    cases = [train[i] for i in order]
+    keep = set(map(int,rng.choice(np.arange(n_short,n_total),min(32,n_total-n_short),replace=False)))
+    order = rng.permutation(n_total)
+    thin = np.array([i<n_short or i in keep for i in order])
     cube = np.indices((19,)*3).reshape(3,-1).T-9
     exterior = cube[abs(cube).max(axis=1)>5]
     x = exterior[rng.choice(len(exterior),64,replace=False)]
+    return x,order,thin
+
+
+def past(s,w,abc):
+    rules = laws(s)[w]
+    short = legal(rules,1)
+    train = short+legal(rules,2)
+    x,order,thin = history_design(s,w,len(short),len(train))
+    cases = [train[i] for i in order]
     y = oracle(abc,cases,x)
     return x,y,thin,cases
 

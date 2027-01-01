@@ -96,3 +96,7 @@ nohup python -m unittest -v sharing.tests branch.tests verify_grammar > tests.lo
 * **Goal.** Discover sharing without exhaustive prior coverage. **Where this stops.** Missing histories delete viable worlds. **Clue.** Pairs alone retain 122 extra worlds. **Likely next step.** Treat absent triples as unknown and choose which to measure before imposing a hard exclusion.
 * **Goal.** Generalise exact design beyond four sites. **Where this stops.** The verifier represents at most 127 joint worlds. **Clue.** Equivalent columns and relabelings can be merged. **Likely next step.** Prove bounds using symmetry reduction and report optimality gaps for larger systems.
 * **Scope.** No empirical inference about LLM internals, connectomes or other biological systems follows from these ideal, noiseless controls. No genome or PWM benchmark was evaluated in this synthetic pilot.
+
+### Standalone sampler repair
+
+The [standalone three-site experiment](fit_blind.py) now runs. UR-SH-01 was repaired by separating the coordinate draw from expression evaluation. The 22 schedules independently generated on three operations give exactly the same 94 four-site profiles as the retrospective projection experiment. Both adaptive objectives passed on 17 banks, 1,598 numerical cases. The prior discussion records the original run. See the [incomplete-data study](../incomplete/README.md) for the follow-up.

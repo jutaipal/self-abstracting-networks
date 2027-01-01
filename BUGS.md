@@ -230,3 +230,7 @@ The parent policy now prefers unaliased requests before comparing separation mar
 - **Impact and cause** The earlier sampler also evaluates the historical four-operation task, raising IndexError at operation 3. No independent three-operation dataset was collected. This does not affect the four-operation experiment.
 - **Temporary handling** Keep that draft outside the scored pipeline. The separate retrospective experiment projects a measured four-operation panel onto three sites and explicitly withholds the calibration bank from testing.
 - **Regression needed** Sample coordinates independently of operator count. Verify the original four-operation coordinates, full rank, a genuine three-operation history and disjoint tests.
+
+### UR-SH-01 resolution · 1 January 2027
+
+The sampler now draws coordinates from the two observed task counts without consulting any operation table. The three-operation run has 60 histories and a rank-35 design. The 16 original four-operation histories and fits replay byte for byte. The 22 independent three-operation schedules induce the same 94 profiles and pass 1,598 held-out transfer cases. See sharing/test_sampler.py.
