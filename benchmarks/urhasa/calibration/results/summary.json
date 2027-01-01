@@ -1,0 +1,775 @@
+{
+  "91871": {
+    "caps": {
+      "0": 18,
+      "1": 14
+    },
+    "overflow": 0
+  },
+  "91872": {
+    "caps": {
+      "1": 17,
+      "2": 13,
+      "3": 2
+    },
+    "overflow": 0
+  },
+  "91873": {
+    "caps": {
+      "1": 2,
+      "2": 16,
+      "3": 13,
+      "4": 1
+    },
+    "overflow": 1
+  },
+  "caps": {
+    "0": 18,
+    "1": 33,
+    "2": 29,
+    "3": 15,
+    "4": 1
+  },
+  "choices": {
+    "new": 295,
+    "only_new": 51,
+    "repeat": 176,
+    "stop": 2112,
+    "tie": 786
+  },
+  "deployment": {
+    "covered": 4051,
+    "rejected": 0,
+    "runs": 190,
+    "wrong": 0
+  },
+  "failures": {
+    "Inconsistent: local contradictions exceed the corruption allowance": 1
+  },
+  "groups": [
+    {
+      "beats_greedy": 0,
+      "budget": 0,
+      "decisions": {
+        "stop": 95
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.1575669789733625,
+        "optimum": 0.1575669789733625,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        1,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 1,
+      "decisions": {
+        "new": 17,
+        "stop": 78
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.21707088227227964,
+        "new": 0.21707088227227964,
+        "optimum": 0.21707088227227964,
+        "repeat": 0.1575669789733625,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        1,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 2,
+      "decisions": {
+        "repeat": 18,
+        "stop": 58,
+        "tie": 19
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.24733920012573682,
+        "new": 0.22225148082749122,
+        "optimum": 0.24733920012573682,
+        "repeat": 0.24733920012573682,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        1,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 4,
+      "budget": 3,
+      "decisions": {
+        "new": 4,
+        "stop": 51,
+        "tie": 40
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.288264307010596,
+        "new": 0.29151508100440404,
+        "optimum": 0.29151508100440404,
+        "repeat": 0.288264307010596,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        1,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 3,
+      "budget": 4,
+      "decisions": {
+        "repeat": 11,
+        "stop": 31,
+        "tie": 53
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.3909931880366907,
+        "new": 0.37906336347528713,
+        "optimum": 0.3936247669840591,
+        "repeat": 0.3936247669840591,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        1,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 5,
+      "budget": 5,
+      "decisions": {
+        "new": 2,
+        "stop": 29,
+        "tie": 64
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.3909931880366907,
+        "new": 0.39537915294897136,
+        "optimum": 0.39537915294897136,
+        "repeat": 0.3936247669840591,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        1,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 0,
+      "decisions": {
+        "stop": 95
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.5153657422865385,
+        "optimum": 0.5153657422865385,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        1,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 1,
+      "decisions": {
+        "new": 34,
+        "stop": 61
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.5750634702822949,
+        "new": 0.5750634702822949,
+        "optimum": 0.5750634702822949,
+        "repeat": 0.5153657422865385,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        1,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 6,
+      "budget": 2,
+      "decisions": {
+        "repeat": 10,
+        "stop": 55,
+        "tie": 30
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.6031292228991312,
+        "new": 0.6002344860570259,
+        "optimum": 0.6073397492149206,
+        "repeat": 0.6073397492149206,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        1,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 24,
+      "budget": 3,
+      "decisions": {
+        "new": 24,
+        "stop": 36,
+        "tie": 35
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.6224790681003695,
+        "new": 0.663220627882177,
+        "optimum": 0.663220627882177,
+        "repeat": 0.6224790681003695,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        1,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 11,
+      "budget": 4,
+      "decisions": {
+        "repeat": 5,
+        "stop": 32,
+        "tie": 58
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.6901622466349413,
+        "new": 0.7063903168103798,
+        "optimum": 0.7092850536524852,
+        "repeat": 0.7092850536524852,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        1,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 18,
+      "budget": 5,
+      "decisions": {
+        "new": 17,
+        "stop": 23,
+        "tie": 55
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.6941096150559939,
+        "new": 0.7387027154540478,
+        "optimum": 0.7387027154540478,
+        "repeat": 0.7103376852314325,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        1,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 0,
+      "decisions": {
+        "stop": 95
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.1575669789733625,
+        "optimum": 0.1575669789733625,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        1,
+        2
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 1,
+      "decisions": {
+        "stop": 95
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.1575669789733625,
+        "optimum": 0.1575669789733625,
+        "repeat": 0.1575669789733625,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        1,
+        2
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 2,
+      "decisions": {
+        "new": 17,
+        "repeat": 18,
+        "stop": 60
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.24584281209684103,
+        "new": 0.21707088227227964,
+        "optimum": 0.24584281209684103,
+        "repeat": 0.18633890879792386,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        1,
+        2
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 3,
+      "decisions": {
+        "repeat": 18,
+        "stop": 58,
+        "tie": 19
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.24733920012573682,
+        "new": 0.22225148082749122,
+        "optimum": 0.24733920012573682,
+        "repeat": 0.24733920012573682,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        1,
+        2
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 4,
+      "decisions": {
+        "repeat": 11,
+        "stop": 44,
+        "tie": 40
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.30545728946673634,
+        "new": 0.288264307010596,
+        "optimum": 0.30545728946673634,
+        "repeat": 0.30545728946673634,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        1,
+        2
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 5,
+      "decisions": {
+        "repeat": 11,
+        "stop": 44,
+        "tie": 40
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.30545728946673634,
+        "new": 0.29089588595796445,
+        "optimum": 0.30545728946673634,
+        "repeat": 0.30545728946673634,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        1,
+        2
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 0,
+      "decisions": {
+        "stop": 95
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.5153657422865385,
+        "optimum": 0.5153657422865385,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        1,
+        2
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 1,
+      "decisions": {
+        "stop": 95
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.5153657422865385,
+        "optimum": 0.5153657422865385,
+        "repeat": 0.5153657422865385,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        1,
+        2
+      ]
+    },
+    {
+      "beats_greedy": 11,
+      "budget": 2,
+      "decisions": {
+        "new": 21,
+        "repeat": 17,
+        "stop": 55,
+        "tie": 2
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.5857652246682599,
+        "new": 0.5750634702822949,
+        "optimum": 0.593923119405102,
+        "repeat": 0.5497517071988193,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        1,
+        2
+      ]
+    },
+    {
+      "beats_greedy": 6,
+      "budget": 3,
+      "decisions": {
+        "repeat": 10,
+        "stop": 55,
+        "tie": 30
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.6031292228991312,
+        "new": 0.6002344860570259,
+        "optimum": 0.6073397492149206,
+        "repeat": 0.6073397492149206,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        1,
+        2
+      ]
+    },
+    {
+      "beats_greedy": 10,
+      "budget": 4,
+      "decisions": {
+        "repeat": 14,
+        "stop": 41,
+        "tie": 40
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.6357246821354572,
+        "new": 0.6224790681003695,
+        "optimum": 0.6420404716091415,
+        "repeat": 0.6420404716091415,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        1,
+        2
+      ]
+    },
+    {
+      "beats_greedy": 5,
+      "budget": 5,
+      "decisions": {
+        "repeat": 5,
+        "stop": 41,
+        "tie": 49
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.6391457347670362,
+        "new": 0.6391457347670362,
+        "optimum": 0.6420404716091415,
+        "repeat": 0.6420404716091415,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        1,
+        2
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 0,
+      "decisions": {
+        "stop": 95
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.1575669789733625,
+        "optimum": 0.1575669789733625,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        2,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 1,
+      "decisions": {
+        "only_new": 17,
+        "stop": 78
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.21707088227227964,
+        "new": 0.21707088227227964,
+        "optimum": 0.21707088227227964,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        2,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 9,
+      "budget": 2,
+      "decisions": {
+        "new": 26,
+        "stop": 69
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.21707088227227964,
+        "new": 0.22225148082749122,
+        "optimum": 0.22225148082749122,
+        "repeat": 0.1575669789733625,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        2,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 4,
+      "budget": 3,
+      "decisions": {
+        "new": 4,
+        "stop": 65,
+        "tie": 26
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.22225148082749122,
+        "new": 0.22550225482129924,
+        "optimum": 0.22550225482129924,
+        "repeat": 0.22225148082749122,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        2,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 12,
+      "budget": 4,
+      "decisions": {
+        "new": 12,
+        "repeat": 18,
+        "stop": 46,
+        "tie": 19
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.24733920012573682,
+        "new": 0.2307654127160361,
+        "optimum": 0.2558531320142817,
+        "repeat": 0.24733920012573682,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        2,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 10,
+      "budget": 5,
+      "decisions": {
+        "new": 2,
+        "stop": 35,
+        "tie": 58
+      },
+      "error": "0",
+      "mean_fraction": {
+        "greedy": 0.37380020558055027,
+        "new": 0.3808177494401994,
+        "optimum": 0.3808177494401994,
+        "repeat": 0.37906336347528713,
+        "stop": 0.1575669789733625
+      },
+      "prices": [
+        2,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 0,
+      "decisions": {
+        "stop": 95
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.5153657422865385,
+        "optimum": 0.5153657422865385,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        2,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 0,
+      "budget": 1,
+      "decisions": {
+        "only_new": 34,
+        "stop": 61
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.5750634702822949,
+        "new": 0.5750634702822949,
+        "optimum": 0.5750634702822949,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        2,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 6,
+      "budget": 2,
+      "decisions": {
+        "new": 40,
+        "stop": 55
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.5924274685131662,
+        "new": 0.6002344860570259,
+        "optimum": 0.6002344860570259,
+        "repeat": 0.5153657422865385,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        2,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 27,
+      "budget": 3,
+      "decisions": {
+        "new": 27,
+        "stop": 36,
+        "tie": 32
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.6002344860570259,
+        "new": 0.6441339405756754,
+        "optimum": 0.6441339405756754,
+        "repeat": 0.6002344860570259,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        2,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 37,
+      "budget": 4,
+      "decisions": {
+        "new": 31,
+        "repeat": 10,
+        "stop": 32,
+        "tie": 22
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.6031292228991312,
+        "new": 0.6664146423300614,
+        "optimum": 0.6735199054879561,
+        "repeat": 0.6073397492149206,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        2,
+        1
+      ]
+    },
+    {
+      "beats_greedy": 27,
+      "budget": 5,
+      "decisions": {
+        "new": 17,
+        "stop": 23,
+        "tie": 55
+      },
+      "error": "1/4",
+      "mean_fraction": {
+        "greedy": 0.6734955799682746,
+        "new": 0.7358079786119426,
+        "optimum": 0.7358079786119426,
+        "repeat": 0.7063903168103798,
+        "stop": 0.5153657422865385
+      },
+      "prices": [
+        2,
+        1
+      ]
+    }
+  ],
+  "overflow": 1,
+  "panels": 96,
+  "policies": 3420
+}
