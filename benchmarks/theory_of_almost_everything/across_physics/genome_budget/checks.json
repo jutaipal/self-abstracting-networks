@@ -1,0 +1,26 @@
+{
+  "eukaryote_count": 8742900,
+  "uniform_id_bits": 24,
+  "prokaryote_size_assumption_bp": 3000000,
+  "prokaryote_count_matching_assembly_total": 3103105557,
+  "AGC_published": {
+    "human_assemblies": 96,
+    "input_GB": 293.2,
+    "archive_GB": 1.45,
+    "incremental_MB_block_one": [
+      20,
+      25
+    ],
+    "incremental_MB_block_fifty": [
+      5,
+      8
+    ]
+  },
+  "AGC_decimal_bits": 11600000000,
+  "AGC_incremental_bits_block_fifty": [
+    40000000,
+    64000000
+  ],
+  "one_percent_of_assembly_total_TB": "23.2732916725",
+  "illustrative_extra_saving_at_0_001_bit_per_bp_TB": "1.163664583625"
+}
