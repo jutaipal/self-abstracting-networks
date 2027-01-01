@@ -1,0 +1,6537 @@
+{
+  "training": [
+    "6e76656298943db260b1591d7e809db682676bf7ec075aca6aadaf5067952dbc",
+    "a3931850da5c001cfe96cc756316148857db4be655449437ca4a6386541fb33e",
+    "d77a1f9c30edd2bcd65894974269ea305265fb918ced8ed9888717dde16cdee6",
+    "8dacb4c9443f5198d9aba889d3d18cea4fdf63a47a7357d01b900ab64a843bbf",
+    "de49c82714043f9d3b1f1e27e7e6e0a6fb503a37c3e78fa2514e550b33b73aa6",
+    "9d554af5b792c5edaea7831a876d82c624cfeaa392ddd35fbc0b163f7107847e",
+    "092c3f3a2c735fd72f0b03c9105967b826ec4bc2694e9712ab4ca986184a07a1",
+    "5758a002e58444d836f3059b36e03b6963595662eb7de657659e1f609af4940c",
+    "92f8a95b71453f7db14c5de52c74bac994b3b072335531c96ac961bc4869711c",
+    "53ad232f9218076e3bcb886ed922d2bf53b43da3ad427c8ea1fbf33623aae96e",
+    "d0445cb543d434379c9a996943bc4cef60b8bf03d588a713c8ae1d8635bdf9cc",
+    "1fbd0ddd171d4ff2d1383b5cf0f314e9edeb6355c63b0c693f5d2dddfb62b681",
+    "8e0ae69be11387580e5097a4cd8a3a768884cfc9caf0371499ad6fa3e8dd692b",
+    "3fe1a1703224ef85eac064c45a5f8efc80aee7de4ea0761f2dfd973a0e9bdd66",
+    "4b7adbc3bf1b04138c0594fdf4614b04bf571e1f3df7f0d4b410d1c3b3251baa",
+    "fdac416470360713c1394d465b65def7af76062e2f0c6555b98d81b42564a9e2",
+    "fc6bff64aab0f7d3f5710c53256fce2db75290ea92d0294069ca5d52e7c95739",
+    "879efee7fac133199936e29c594aefc46ce73ff65ba31fee2ad5482436bb99fc",
+    "361a07bc3539db7fd6624d3ce2344c20bf91387762148a5e840f8925d2cf1eb6",
+    "1954f03417148867e2d5f96b09a57446ea80a140c1111651c865a0cf8db667aa",
+    "bd05a8faf2e76793844a12abcfca27c687ad4c5de5322b059f6a36daa913ab0b",
+    "a5dbc497df0b7ed42cc4094c7e9d99badefb062b2962e96577b0745c5758702f",
+    "6df18df5f574d3caffb2d1a7b48fd704e21aef1e46532f8bbf1ba58dd2875fe7",
+    "a479e0251549f3aaafe8143df1e7d2d3e48a6959012ca0a92f86acd2253e3866",
+    "47416b020b1dcac0039c4913a584139909e1b67cc7ad8111eccd2de9bcdfd49f",
+    "e6d019a2d1da32ea0a6c6cb85b5d5eab7aef45776c6032e5633a2c4163a277f7",
+    "b2d1409e420b7a0794bee7292150799bf56c0d259e298919e7034bf605b13142",
+    "5fd1ee2e73600fff2bcb667ed63c51475d999801ab882163eb23539d44d9e3a9",
+    "2404bed318c89301d39ae0d4aa82395c025935ed9258346bc392dd69ccf0e904",
+    "43e765a334a60b35533a8ed5955c2dc41d5a433f3bf51e19df221fa88e2ed456",
+    "697c2ca84208247ff282b175badf5e8ddf76ef9164ed64f3e6b643decc75a080",
+    "2dfc85fd852bead40f65a46e574628b9d871dba57903a8996899c39a6afda56f",
+    "2b83359255f8361e790340170b78a737d252bad2a87dbae8ff46be4b7d7e9ca3",
+    "ff8f4e7602ec1cfbb01d0796099b3b466658479c72d8f27811640950317c8162",
+    "69c3975ba0fde8d80ad37f8c4546dd75a05a8b68d05ec8ad6eaa744ec2419e3f",
+    "46f466612f34b76afc73a3862440c7c6788442ff8efdbb0a5fab93efe5e626da",
+    "fa0301cbf2c95bd00202d8e87506c4f9f2ec7b120dffa67b8e591a8a89891f1f",
+    "5890c868b65b647d95ea77762bac55566ae88b12ee7836a7335f191530bcfbb9",
+    "15809325f4824853313eefd153c99a03674fad206a8568dba38a8cd6ab1976e4",
+    "a1d46b8904327c96803ba4c42b698ca982664be4d0bdac6263325eff62debb8b",
+    "e31d7f149fdb46f5b39ccaca59bcda2d5be010a34b5c9cb3067324aa6619b5d9",
+    "f2f6e52a2ed6e6a1fe9c9e10d397ddeec20deb9e6a0903e861fde00baefc0fb1",
+    "140fd9e9522f2fb8c967e8bbe25b49f6fcdc974012272340c68d71547e818329",
+    "cee68f79b49aa8b12bf9667d64fcf1ad2a847105657aeb1335a20846f1b9b5ca",
+    "9c0e68f616ba2e4bc39ce181b708b1fb5334188beb15023f463ededb065aecf6",
+    "ede98511f9822bb65e9c71fd3c3c785a5403447feddb011b0107eae5dbc9d9e0",
+    "0e4841f80cb4c9c3189f2f2ffb32eac31e1aa27c2de36baffe6f6ba89fca19f4",
+    "96e3ab4b4726cf86040da04a3e82ce40d15ad1f0a9cc173ec6f8d089b958b14a",
+    "ba4ad56928f4c15eb05551f04f5eb378ad10b919791aeabff7b4f2e81ec3a294",
+    "05c4b2e8af59c1edad3993c62b3462ad46dc7dfaed1292f34f4a16dcf1bd87a9",
+    "918a22e607a9e87660016f50222004a6464ab62b1590e198fd7bfce6f620c12e",
+    "bfd0715ae2119851d8064cdc0c17164781d95f544efd5f0230bc094838a5e452",
+    "eb5ef1b4586c71674651ff089e53e19067ddeed56c489f69927bf6da2729088a",
+    "0c8971e1e987b7769386b2bda05f22f86b1e8b6e3dfe660641bb1d3fce73533c",
+    "802b0b096e06b9a1543c19352af866e1ba9e4bf35e3c1688d24f312f6b22a4bc",
+    "05bddc59ea0970f9504b34f8c161ab1ae9337cf10ece5ee46fb0947f4f51483b",
+    "f43a7b24477325e6edcd28855093fe5fa3a6f806bb5bd9ae05ff95da2fdca426",
+    "3e8c5cd3fc43655a4445a2bf476ff68d3bbb9390eeffb68b2043888b79286fd5",
+    "e286bf3f5cf6d3f27379f59ecb18fb9edebc83cb42a96a477201af99c9fac6fa",
+    "2c0a723f4f6ddbe5dcd418d5db2d9c42000d16edabe1e943361a70167cde3c35",
+    "dec1abccf0352f43868c23a6ae3ca0f1037043067193ca6c6951130111f2a044",
+    "ef541800d43dca68f8d721dd111cfca92e94f42b70312b253ae2cc4423be7dca",
+    "10e1c85996b27a51edc197322d14a6b6b04b5acc79ebea3368c57d526132b252",
+    "036bb4b5a81da44095ff249678c0b7ba1889ff606f158c2c4b67467caacaaaf8",
+    "88053bb6f55aa1ee91c9834df66d22d358f13d9f502b41adc263365466612b17",
+    "81d9d60c44160323e20437b97165d73fb956c66d64e3e297ea6d9aa2769732dd",
+    "219eee38d1cfa0e81686c08b6aab84781475af58294d67017370b725955463f1",
+    "09779e5fdec3db872a59dbd1e47fb2ff533cf50d8f636b50ba042ba4a54a07cd",
+    "f38bb7f8f9e7b9cbff40076e5eed91b216e0fcd6ffe67bebb34233f13d85cab6",
+    "148205f539b020de6fb89c990a4b55a7d370fe4f1d302af86ed59373fde2f800",
+    "b9afea2f29cfe4309a8a787b3e74a842be29fc04cae30f73eba1a962dcd1e8ca",
+    "8b6f7888479fd9470c66cc66328e1568c849020edb873f7c5e8a636ef8e015ab",
+    "6d9d6807f7bb723dec5e5522f877cef17bb53ed7ab7a4736ce3d385bd7cc0418",
+    "54ad7596e52031966833fa0f3600ebcb1d49cb551fa4a76dd53f16b101b84366",
+    "58092fa54942f089d3c2e2a35e64346d9ff7ed8989658633342532e866cfeaa9",
+    "01151a15932064a613d67dc7f31162276e24f7f270b343df688ac76f806c02b0",
+    "3640568a1075adf38e12dfbefbb5c9359eea7f1d72e1929a71a13f030b0b9978",
+    "650c3334dca6ac35786f98928cacdb77695caceee2b97e930c8f9f6b6f509b9b",
+    "77156d55659c07293324362f10a6a552d2c749f397385a65b0fba2f8e5c2e5dc",
+    "94bb50807c7c57bd72537e0328d17ec70c8fd71160c3c2c5b5f4cd8bdf43f654"
+  ],
+  "scores": [
+    {
+      "cv": [
+        "na",
+        "mi",
+        "ga",
+        "ka",
+        "sa",
+        "na",
+        "ru"
+      ],
+      "t": [
+        0.3,
+        0.8328947368421054,
+        1.2078947368421054,
+        1.8592105263157894,
+        2.206578947368421,
+        2.6999999999999997,
+        3.1421052631578945
+      ],
+      "midi": [
+        60,
+        64,
+        62,
+        65,
+        64,
+        59,
+        60
+      ],
+      "end": 4.109210526315789,
+      "title": "Ripples"
+    },
+    {
+      "cv": [
+        "ki",
+        "mi",
+        "no",
+        "so",
+        "ba",
+        "ni"
+      ],
+      "t": [
+        0.3,
+        0.710958904109589,
+        1.3068493150684932,
+        1.7383561643835617,
+        2.4780821917808216,
+        2.938356164383561
+      ],
+      "midi": [
+        57,
+        60,
+        62,
+        59,
+        64,
+        62
+      ],
+      "end": 3.965753424657534,
+      "title": "Beside you"
+    },
+    {
+      "cv": [
+        "sa",
+        "ku",
+        "ra",
+        "ga",
+        "sa",
+        "ku"
+      ],
+      "t": [
+        0.3,
+        0.90431654676259,
+        1.314388489208633,
+        1.7676258992805756,
+        2.350359712230216,
+        2.7820143884892086
+      ],
+      "midi": [
+        62,
+        59,
+        64,
+        62,
+        60,
+        57
+      ],
+      "end": 3.8611510791366905,
+      "title": "Blossom"
+    },
+    {
+      "cv": [
+        "so",
+        "ra",
+        "ga",
+        "su",
+        "mu"
+      ],
+      "t": [
+        0.3,
+        0.8142857142857143,
+        1.2428571428571429,
+        1.7785714285714287,
+        2.2071428571428573
+      ],
+      "midi": [
+        59,
+        63,
+        62,
+        57,
+        60
+      ],
+      "end": 3.064285714285714,
+      "title": "Sky"
+    },
+    {
+      "cv": [
+        "su",
+        "na",
+        "no",
+        "na",
+        "ka"
+      ],
+      "t": [
+        0.3,
+        0.7225352112676056,
+        1.2295774647887323,
+        1.6943661971830986,
+        2.243661971830986
+      ],
+      "midi": [
+        62,
+        65,
+        60,
+        59,
+        62
+      ],
+      "end": 3.130985915492958,
+      "title": "Sand"
+    }
+  ],
+  "render": [
+    {
+      "states": {
+        "context": {
+          "acoustic": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 7,
+            "vowel": 7,
+            "both": 7
+          },
+          "pitch": {
+            "cents": [
+              26.2484535020958,
+              -12.782666204770976,
+              10.01363659171011,
+              -2.460808560694204,
+              -4.588639869501094,
+              9.59522437404621,
+              -5.039885919482458
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 7,
+            "n": 7
+          },
+          "digest": "b7a1bb304567924cb24d5f41938b4da4ac9cad02d207d1d9f5abdba9b7bf5fbb",
+          "wave_error": 3.405873303054027e-06,
+          "worst": 0.524969070041916,
+          "failed": [],
+          "pitch_pass": true,
+          "live": 303108,
+          "archive": 896393
+        },
+        "full": {
+          "acoustic": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 7,
+            "vowel": 7,
+            "both": 7
+          },
+          "pitch": {
+            "cents": [
+              20.08604146063226,
+              -18.59100903766648,
+              8.418669935799244,
+              0.717180161579563,
+              -4.29702991650538,
+              6.764293680148967,
+              -8.629725207384126
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 7,
+            "n": 7
+          },
+          "digest": "f68adfa55474e5ad26fa81b2f8ac2529faaafa9d0c9bdfab518a84866cf881e8",
+          "wave_error": 1.2546814480386526,
+          "worst": 0.656864477267819,
+          "failed": [],
+          "pitch_pass": true,
+          "live": 261300,
+          "archive": 853618
+        },
+        "group": {
+          "acoustic": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "ri",
+              "pa",
+              "pa",
+              "sa",
+              "ra",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 3,
+            "vowel": 7,
+            "both": 3
+          },
+          "pitch": {
+            "cents": [
+              20.15027749017281,
+              -19.517575043520083,
+              7.830111539054542,
+              -0.8855472775539965,
+              -4.664358428915875,
+              7.254066642792623,
+              -8.592599017987595
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 7,
+            "n": 7
+          },
+          "digest": "a3f39b57186661013a12b1e2550812b4f7579c7f33627e0913f76c23e68abdc7",
+          "wave_error": 1.6430349248596832,
+          "worst": 2.0,
+          "failed": [
+            "onset/1",
+            "onset/2",
+            "onset/3",
+            "onset/5"
+          ],
+          "pitch_pass": true,
+          "live": 198588,
+          "archive": 789730
+        },
+        "vowel": {
+          "acoustic": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "ri",
+              "na",
+              "ra",
+              "na",
+              "ra",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 2,
+            "vowel": 7,
+            "both": 2
+          },
+          "pitch": {
+            "cents": [
+              6.047686799971416,
+              -18.38493555320747,
+              10.578746919723471,
+              3.6583002018924162,
+              -5.228841162876961,
+              9.150392238864242,
+              -8.945881719622776
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 7,
+            "n": 7
+          },
+          "digest": "a139c229aedd1906e25b2310b3060d324c3132747f4c0c8f722c497a50ffeef5",
+          "wave_error": 1.5858109251966475,
+          "worst": 2.001121763934112,
+          "failed": [
+            "local/0",
+            "onset/1",
+            "onset/2",
+            "local/2",
+            "onset/3",
+            "local/3",
+            "onset/4",
+            "local/4",
+            "onset/5",
+            "local/6"
+          ],
+          "pitch_pass": true,
+          "live": 135876,
+          "archive": 726170
+        },
+        "label": {
+          "acoustic": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 7,
+            "vowel": 7,
+            "both": 7
+          },
+          "pitch": {
+            "cents": [
+              19.984569388704585,
+              -18.49203430254147,
+              8.409996261200376,
+              0.7630291973719068,
+              -4.413554645234399,
+              6.902796843385659,
+              -8.8385882167604
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 7,
+            "n": 7
+          },
+          "digest": "0bf09acbbd4f995a78191dea9f19a41059f2eaaa90be122a79a4bdd86d4b4b54"
+        },
+        "plain": {
+          "acoustic": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "ri",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 6,
+            "vowel": 7,
+            "both": 6
+          },
+          "pitch": {
+            "cents": [
+              6.68103355193125,
+              5.207428117344534,
+              -4.634654438007601,
+              -8.203783175697936,
+              -3.237683312074296,
+              0.6162236710310935,
+              4.365913919520608
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 7,
+            "n": 7
+          },
+          "digest": "e32bd98106e620ff7c525be7a143142b308fa87cd9dcf128f736ed708cef8018"
+        }
+      },
+      "selected": {
+        "kept": "full",
+        "trace": [
+          {
+            "level": "context",
+            "live_bytes": 303108,
+            "archive_bytes": 896393,
+            "outcome": "accepted"
+          },
+          {
+            "level": "full",
+            "live_bytes": 261300,
+            "archive_bytes": 853618,
+            "outcome": "accepted"
+          },
+          {
+            "level": "group",
+            "live_bytes": 198588,
+            "archive_bytes": 789730,
+            "outcome": "failed F45"
+          }
+        ]
+      },
+      "pitch_only": {
+        "kept": "vowel",
+        "trace": [
+          {
+            "level": "context",
+            "live_bytes": 303108,
+            "archive_bytes": 896393,
+            "outcome": "accepted"
+          },
+          {
+            "level": "full",
+            "live_bytes": 261300,
+            "archive_bytes": 853618,
+            "outcome": "accepted"
+          },
+          {
+            "level": "group",
+            "live_bytes": 198588,
+            "archive_bytes": 789730,
+            "outcome": "accepted"
+          },
+          {
+            "level": "vowel",
+            "live_bytes": 135876,
+            "archive_bytes": 726170,
+            "outcome": "accepted"
+          }
+        ]
+      },
+      "base": 606216
+    },
+    {
+      "states": {
+        "context": {
+          "acoustic": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "ke",
+              "me",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "n": 6,
+            "onset": 6,
+            "vowel": 4,
+            "both": 4
+          },
+          "pitch": {
+            "cents": [
+              12.525069824888305,
+              -15.613162039154304,
+              -3.2604489210407337,
+              14.851877993782637,
+              -15.218963875411191,
+              5.0656001688257675
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 6,
+            "n": 6
+          },
+          "digest": "64887b60d5d54da902aefc3d1f78e59c5225a65ad4fe0abe84e98fd1372424f7",
+          "wave_error": 2.721669491298144e-06,
+          "worst": 2.0,
+          "failed": [
+            "vowel/0",
+            "vowel/1"
+          ],
+          "pitch_pass": true,
+          "live": 293016,
+          "archive": 866410
+        },
+        "full": {
+          "acoustic": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "ke",
+              "me",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "n": 6,
+            "onset": 6,
+            "vowel": 4,
+            "both": 4
+          },
+          "pitch": {
+            "cents": [
+              11.499209607623925,
+              -11.256683292568596,
+              -3.70905282210515,
+              15.969470425352938,
+              -19.349294594028834,
+              5.3228839106104715
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 6,
+            "n": 6
+          },
+          "digest": "776b35efe6766a89d30ecc18c00fb9802400457813a82f5a358747c9c57d81ab",
+          "wave_error": 1.4616033669993764,
+          "worst": 2.0,
+          "failed": [
+            "vowel/0",
+            "vowel/1"
+          ],
+          "pitch_pass": true,
+          "live": 252600,
+          "archive": 825252
+        },
+        "group": {
+          "acoustic": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "ke",
+              "me",
+              "ro",
+              "so",
+              "ba",
+              "ri"
+            ],
+            "n": 6,
+            "onset": 4,
+            "vowel": 4,
+            "both": 2
+          },
+          "pitch": {
+            "cents": [
+              11.34634723347881,
+              -11.433917492880028,
+              -4.595160658862369,
+              15.633747406275234,
+              -19.34496600554121,
+              4.393514824348131
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 6,
+            "n": 6
+          },
+          "digest": "d81926d35a6bb61e48275a14da67982b78fc0f6d938baecd29f6101d9c4af8de",
+          "wave_error": 1.5647923529394063,
+          "worst": 2.0,
+          "failed": [
+            "vowel/0",
+            "vowel/1",
+            "onset/2",
+            "onset/5"
+          ],
+          "pitch_pass": true,
+          "live": 191976,
+          "archive": 763484
+        },
+        "vowel": {
+          "acoustic": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "nu",
+              "re",
+              "no",
+              "ro",
+              "na",
+              "ru"
+            ],
+            "n": 6,
+            "onset": 1,
+            "vowel": 3,
+            "both": 1
+          },
+          "pitch": {
+            "cents": [
+              -2.673271509702772,
+              -5.74745688915209,
+              4.247198730033233,
+              15.719158624117426,
+              -21.089131934665602,
+              2.4851831405485427
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 6,
+            "n": 6
+          },
+          "digest": "f084832e7112d3d6cdbbb38040f8d677c9babecda557282e815e705c13b66c5c",
+          "wave_error": 1.385526569362108,
+          "worst": 2.0,
+          "failed": [
+            "onset/0",
+            "vowel/0",
+            "local/0",
+            "onset/1",
+            "vowel/1",
+            "local/1",
+            "order/1",
+            "local/2",
+            "onset/3",
+            "local/3",
+            "order/3",
+            "onset/4",
+            "local/4",
+            "onset/5",
+            "vowel/5",
+            "local/5"
+          ],
+          "pitch_pass": true,
+          "live": 131352,
+          "archive": 701941
+        },
+        "label": {
+          "acoustic": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "ke",
+              "me",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "n": 6,
+            "onset": 6,
+            "vowel": 4,
+            "both": 4
+          },
+          "pitch": {
+            "cents": [
+              11.844135026265576,
+              -11.374335570293624,
+              -3.4710331796804894,
+              15.92378581436833,
+              -19.388184627913688,
+              5.466039650504172
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 6,
+            "n": 6
+          },
+          "digest": "d11d29042464f2a892ef6e907e5b29e9db87abaab0d89634f0c0056ee8a354bd"
+        },
+        "plain": {
+          "acoustic": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "ke",
+              "me",
+              "no",
+              "so",
+              "ba",
+              "me"
+            ],
+            "n": 6,
+            "onset": 5,
+            "vowel": 3,
+            "both": 3
+          },
+          "pitch": {
+            "cents": [
+              18.489628257780623,
+              -4.142474046587267,
+              -7.329963357455199,
+              0.8541797070602115,
+              1.2506269684390645,
+              7.645158656821877
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 6,
+            "n": 6
+          },
+          "digest": "7196ea6fbacbf7f5fe11a6ba791df9ec53c5b6c32b6357c8480da11a568620d9"
+        }
+      },
+      "selected": {
+        "kept": null,
+        "trace": [
+          {
+            "level": "context",
+            "live_bytes": 293016,
+            "archive_bytes": 866410,
+            "outcome": "failed F45"
+          }
+        ]
+      },
+      "pitch_only": {
+        "kept": "vowel",
+        "trace": [
+          {
+            "level": "context",
+            "live_bytes": 293016,
+            "archive_bytes": 866410,
+            "outcome": "accepted"
+          },
+          {
+            "level": "full",
+            "live_bytes": 252600,
+            "archive_bytes": 825252,
+            "outcome": "accepted"
+          },
+          {
+            "level": "group",
+            "live_bytes": 191976,
+            "archive_bytes": 763484,
+            "outcome": "accepted"
+          },
+          {
+            "level": "vowel",
+            "live_bytes": 131352,
+            "archive_bytes": 701941,
+            "outcome": "accepted"
+          }
+        ]
+      },
+      "base": 586032
+    },
+    {
+      "states": {
+        "context": {
+          "acoustic": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "n": 6,
+            "onset": 6,
+            "vowel": 6,
+            "both": 6
+          },
+          "pitch": {
+            "cents": [
+              -8.176272574660288,
+              7.432104695460566,
+              -11.111676977007846,
+              -3.8490781849232008,
+              0.6929507197751263,
+              12.290821811738624
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 6,
+            "n": 6
+          },
+          "digest": "a74985e6ef86ef1e896c57ad1d355d1a9df3e3aa88e26d45a89386d61e81fe02",
+          "wave_error": 3.820885389710376e-06,
+          "worst": 0.24581643623477248,
+          "failed": [],
+          "pitch_pass": true,
+          "live": 285708,
+          "archive": 844712
+        },
+        "full": {
+          "acoustic": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "sa",
+              "pu",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "n": 6,
+            "onset": 5,
+            "vowel": 6,
+            "both": 5
+          },
+          "pitch": {
+            "cents": [
+              -7.479952181861336,
+              12.498916583468144,
+              -11.752506745148821,
+              -9.07874432419976,
+              3.33701382992831,
+              13.807333710637067
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 6,
+            "n": 6
+          },
+          "digest": "b1f6b3d96c9fec685894895794ec502c81405f45b268032f0948c2df5ba1955e",
+          "wave_error": 1.5220363644624675,
+          "worst": 2.0,
+          "failed": [
+            "onset/1"
+          ],
+          "pitch_pass": true,
+          "live": 246300,
+          "archive": 804303
+        },
+        "group": {
+          "acoustic": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "sa",
+              "pu",
+              "na",
+              "ga",
+              "sa",
+              "pu"
+            ],
+            "n": 6,
+            "onset": 3,
+            "vowel": 6,
+            "both": 3
+          },
+          "pitch": {
+            "cents": [
+              -7.263432001732326,
+              12.999848882439892,
+              -12.386717930524355,
+              -9.040043169978617,
+              3.24328410053522,
+              13.866318370678528
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 6,
+            "n": 6
+          },
+          "digest": "8eb461acd44d95b6b9c394df3472c25f7c45adedfd394cffc73f44b737fb0bb8",
+          "wave_error": 1.5275665211997722,
+          "worst": 2.0,
+          "failed": [
+            "onset/1",
+            "onset/2",
+            "onset/5"
+          ],
+          "pitch_pass": true,
+          "live": 187188,
+          "archive": 744279
+        },
+        "vowel": {
+          "acoustic": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "ne",
+              "ru",
+              "na",
+              "ne",
+              "ro",
+              "ru"
+            ],
+            "n": 6,
+            "onset": 0,
+            "vowel": 3,
+            "both": 0
+          },
+          "pitch": {
+            "cents": [
+              -7.471026355955473,
+              11.654683030873912,
+              -8.225396055788224,
+              -8.290093275263189,
+              2.628920815229776,
+              9.889531580407947
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 6,
+            "n": 6
+          },
+          "digest": "3e5b1677f34ebeb8d412d462c8f0d4e0056c8ee514bdd508254a21aa022fe324",
+          "wave_error": 1.7462399801439712,
+          "worst": 2.119775925998789,
+          "failed": [
+            "onset/0",
+            "vowel/0",
+            "local/0",
+            "onset/1",
+            "local/1",
+            "onset/2",
+            "order/2",
+            "onset/3",
+            "vowel/3",
+            "local/3",
+            "onset/4",
+            "vowel/4",
+            "local/4",
+            "onset/5",
+            "local/5",
+            "order/5"
+          ],
+          "pitch_pass": true,
+          "live": 128076,
+          "archive": 684258
+        },
+        "label": {
+          "acoustic": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "sa",
+              "pu",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "n": 6,
+            "onset": 5,
+            "vowel": 6,
+            "both": 5
+          },
+          "pitch": {
+            "cents": [
+              -7.484440728775553,
+              12.925357136360617,
+              -11.729022852211529,
+              -9.233846570166406,
+              3.4220752229989557,
+              13.775553097217198
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 6,
+            "n": 6
+          },
+          "digest": "c8bd4e3b7f8934a2b5aaab137d5c1bb584c05832e4a1490c54242a7ed67c1f97"
+        },
+        "plain": {
+          "acoustic": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "sa",
+              "ku",
+              "ra",
+              "ge",
+              "sa",
+              "ku"
+            ],
+            "n": 6,
+            "onset": 6,
+            "vowel": 5,
+            "both": 5
+          },
+          "pitch": {
+            "cents": [
+              -4.52776303677183,
+              -3.5317954196088976,
+              -2.1730145841156627,
+              -4.356605952509199,
+              -4.7515164885762715,
+              4.3509279799745855
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 6,
+            "n": 6
+          },
+          "digest": "6520bd4e48a3683c100e0b6b71f853807d776ee0439800939b4005ba83efaed2"
+        }
+      },
+      "selected": {
+        "kept": "context",
+        "trace": [
+          {
+            "level": "context",
+            "live_bytes": 285708,
+            "archive_bytes": 844712,
+            "outcome": "accepted"
+          },
+          {
+            "level": "full",
+            "live_bytes": 246300,
+            "archive_bytes": 804303,
+            "outcome": "failed F45"
+          }
+        ]
+      },
+      "pitch_only": {
+        "kept": "vowel",
+        "trace": [
+          {
+            "level": "context",
+            "live_bytes": 285708,
+            "archive_bytes": 844712,
+            "outcome": "accepted"
+          },
+          {
+            "level": "full",
+            "live_bytes": 246300,
+            "archive_bytes": 804303,
+            "outcome": "accepted"
+          },
+          {
+            "level": "group",
+            "live_bytes": 187188,
+            "archive_bytes": 744279,
+            "outcome": "accepted"
+          },
+          {
+            "level": "vowel",
+            "live_bytes": 128076,
+            "archive_bytes": 684258,
+            "outcome": "accepted"
+          }
+        ]
+      },
+      "base": 571416
+    },
+    {
+      "states": {
+        "context": {
+          "acoustic": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "n": 5,
+            "onset": 5,
+            "vowel": 5,
+            "both": 5
+          },
+          "pitch": {
+            "cents": [
+              17.50932276213007,
+              -37.87470389128703,
+              -14.97163041760723,
+              4.500909048663743,
+              18.110123052219024
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 5,
+            "n": 5
+          },
+          "digest": "21c9bc5a637d4e8a82c5900fac313ae74246e3c3ec4ffbcdb017b15c99aa7703",
+          "wave_error": 3.6411758440816108e-06,
+          "worst": 0.7574940778257405,
+          "failed": [],
+          "pitch_pass": true,
+          "live": 230376,
+          "archive": 680716
+        },
+        "full": {
+          "acoustic": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "sa",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "n": 5,
+            "onset": 5,
+            "vowel": 4,
+            "both": 4
+          },
+          "pitch": {
+            "cents": [
+              9.692309993500203,
+              -28.841495724372635,
+              -15.274150942251254,
+              4.0674229371288675,
+              18.235985404879557
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 5,
+            "n": 5
+          },
+          "digest": "7ea571c9bdde3ff30c31e3436a7e8d260749ec556c91a7999b3826d1ed20890d",
+          "wave_error": 1.2968477511655772,
+          "worst": 2.0,
+          "failed": [
+            "vowel/0"
+          ],
+          "pitch_pass": true,
+          "live": 198600,
+          "archive": 648416
+        },
+        "group": {
+          "acoustic": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "sa",
+              "na",
+              "pa",
+              "su",
+              "re"
+            ],
+            "n": 5,
+            "onset": 2,
+            "vowel": 3,
+            "both": 1
+          },
+          "pitch": {
+            "cents": [
+              9.93091584297963,
+              -29.113643427869192,
+              -16.44521999292283,
+              4.220353827621693,
+              18.341482978038584
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 5,
+            "n": 5
+          },
+          "digest": "7f8a0919435773a20601572fd8ccf03aba338508a3ec99f5fe14d39005d89fdb",
+          "wave_error": 1.517944064297723,
+          "worst": 2.0,
+          "failed": [
+            "vowel/0",
+            "onset/1",
+            "onset/2",
+            "onset/4",
+            "vowel/4",
+            "local/4"
+          ],
+          "pitch_pass": true,
+          "live": 150936,
+          "archive": 599938
+        },
+        "vowel": {
+          "acoustic": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "no",
+              "na",
+              "ra",
+              "ru",
+              "ru"
+            ],
+            "n": 5,
+            "onset": 0,
+            "vowel": 5,
+            "both": 0
+          },
+          "pitch": {
+            "cents": [
+              -2.9443552592674678,
+              -29.69048081434039,
+              -14.261277859181064,
+              4.053049899071993,
+              15.408070864546971
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 5,
+            "n": 5
+          },
+          "digest": "3b1d66f809078913501e4b79af6a29bc61f0445dfde31fc8f96f29ae9dae6f33",
+          "wave_error": 1.5289202501278314,
+          "worst": 2.0,
+          "failed": [
+            "onset/0",
+            "local/0",
+            "onset/1",
+            "onset/2",
+            "local/2",
+            "onset/3",
+            "local/3",
+            "order/3",
+            "onset/4",
+            "local/4",
+            "order/4"
+          ],
+          "pitch_pass": true,
+          "live": 103272,
+          "archive": 551607
+        },
+        "label": {
+          "acoustic": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "sa",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "n": 5,
+            "onset": 5,
+            "vowel": 4,
+            "both": 4
+          },
+          "pitch": {
+            "cents": [
+              9.622677358054716,
+              -28.839559578701028,
+              -15.258723505613489,
+              4.219280227278432,
+              18.264422201414618
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 5,
+            "n": 5
+          },
+          "digest": "bf2cb5ba5f713650514413184a3c0a0dacb145c3774c9eb1172e7554a356f19e"
+        },
+        "plain": {
+          "acoustic": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "sa",
+              "ra",
+              "ga",
+              "se",
+              "ma"
+            ],
+            "n": 5,
+            "onset": 5,
+            "vowel": 2,
+            "both": 2
+          },
+          "pitch": {
+            "cents": [
+              8.973487036864753,
+              -6.1761302404192975,
+              -4.4761071786233515,
+              -0.15168585574156168,
+              4.323540791733649
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 5,
+            "n": 5
+          },
+          "digest": "8b83e04a8abcdf2e6da2a26c001a8500a40a99c1a8d2679ab1db7aa8ea2eaf21"
+        }
+      },
+      "selected": {
+        "kept": "context",
+        "trace": [
+          {
+            "level": "context",
+            "live_bytes": 230376,
+            "archive_bytes": 680716,
+            "outcome": "accepted"
+          },
+          {
+            "level": "full",
+            "live_bytes": 198600,
+            "archive_bytes": 648416,
+            "outcome": "failed F45"
+          }
+        ]
+      },
+      "pitch_only": {
+        "kept": "vowel",
+        "trace": [
+          {
+            "level": "context",
+            "live_bytes": 230376,
+            "archive_bytes": 680716,
+            "outcome": "accepted"
+          },
+          {
+            "level": "full",
+            "live_bytes": 198600,
+            "archive_bytes": 648416,
+            "outcome": "accepted"
+          },
+          {
+            "level": "group",
+            "live_bytes": 150936,
+            "archive_bytes": 599938,
+            "outcome": "accepted"
+          },
+          {
+            "level": "vowel",
+            "live_bytes": 103272,
+            "archive_bytes": 551607,
+            "outcome": "accepted"
+          }
+        ]
+      },
+      "base": 460752
+    },
+    {
+      "states": {
+        "context": {
+          "acoustic": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "si",
+              "na",
+              "no",
+              "na",
+              "ko"
+            ],
+            "n": 5,
+            "onset": 5,
+            "vowel": 3,
+            "both": 3
+          },
+          "pitch": {
+            "cents": [
+              8.1456307181179,
+              -54.04590361863484,
+              21.019270960319773,
+              12.588714395388251,
+              3.513424762369141
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 4,
+            "n": 5
+          },
+          "digest": "fcf88b8481b243b85b58435e23c0ce794dbe3c6f4332e6cf24a7645327fa16f6",
+          "wave_error": 6.4340617149031774e-06,
+          "worst": 2.0,
+          "failed": [
+            "vowel/0",
+            "pitch/1",
+            "vowel/4"
+          ],
+          "pitch_pass": false,
+          "live": 234900,
+          "archive": 694273
+        },
+        "full": {
+          "acoustic": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "su",
+              "na",
+              "mo",
+              "na",
+              "ka"
+            ],
+            "n": 5,
+            "onset": 4,
+            "vowel": 5,
+            "both": 4
+          },
+          "pitch": {
+            "cents": [
+              1.8207809268196797,
+              -55.55439077300525,
+              21.006461046325057,
+              12.882117003287021,
+              1.8474268307209059
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 4,
+            "n": 5
+          },
+          "digest": "570ac8d38c71a2500d0ef84ade0aeb81461c9bc3846a31cccbf7d5267ec3728e",
+          "wave_error": 1.2739706652260594,
+          "worst": 2.0,
+          "failed": [
+            "pitch/1",
+            "onset/2"
+          ],
+          "pitch_pass": false,
+          "live": 202500,
+          "archive": 661303
+        },
+        "group": {
+          "acoustic": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "su",
+              "ra",
+              "ro",
+              "ra",
+              "pa"
+            ],
+            "n": 5,
+            "onset": 1,
+            "vowel": 5,
+            "both": 1
+          },
+          "pitch": {
+            "cents": [
+              2.4783392662766346,
+              -55.88494052111491,
+              21.982956230111085,
+              11.69218858350905,
+              1.1262988975340704
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 4,
+            "n": 5
+          },
+          "digest": "1ad47861ade7cbc0e58bc79de7073a137b49cc66e428a557339e9bc39692f01f",
+          "wave_error": 1.2364181437996085,
+          "worst": 2.0,
+          "failed": [
+            "pitch/1",
+            "onset/1",
+            "onset/2",
+            "onset/3",
+            "onset/4"
+          ],
+          "pitch_pass": false,
+          "live": 153900,
+          "archive": 611767
+        },
+        "vowel": {
+          "acoustic": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "nu",
+              "ra",
+              "mo",
+              "ra",
+              "re"
+            ],
+            "n": 5,
+            "onset": 0,
+            "vowel": 4,
+            "both": 0
+          },
+          "pitch": {
+            "cents": [
+              -8.518722639764746,
+              -54.37169197068488,
+              21.841151858492594,
+              8.829693052756738,
+              3.894076717036114
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 4,
+            "n": 5
+          },
+          "digest": "a7d4359aaf987e2e3115b0ee843ce481ddcd8cbb5e7bc00175a966d3c09cf689",
+          "wave_error": 1.5431852949578735,
+          "worst": 2.0,
+          "failed": [
+            "onset/0",
+            "local/0",
+            "pitch/1",
+            "onset/1",
+            "local/1",
+            "order/1",
+            "onset/2",
+            "onset/3",
+            "local/3",
+            "onset/4",
+            "vowel/4",
+            "local/4",
+            "order/4"
+          ],
+          "pitch_pass": false,
+          "live": 105300,
+          "archive": 562488
+        },
+        "label": {
+          "acoustic": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "su",
+              "na",
+              "mo",
+              "na",
+              "ka"
+            ],
+            "n": 5,
+            "onset": 4,
+            "vowel": 5,
+            "both": 4
+          },
+          "pitch": {
+            "cents": [
+              1.8494500083079402,
+              -55.63258390907049,
+              20.970029431338844,
+              12.889683987263652,
+              1.8279633887696036
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 4,
+            "n": 5
+          },
+          "digest": "a7ccc1e4a05558dc5e4759769a518e4e622106e60977ce7aea506b039c883a6c"
+        },
+        "plain": {
+          "acoustic": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "si",
+              "na",
+              "no",
+              "na",
+              "ke"
+            ],
+            "n": 5,
+            "onset": 5,
+            "vowel": 3,
+            "both": 3
+          },
+          "pitch": {
+            "cents": [
+              21.954032440971787,
+              -6.3997436008994555,
+              0.19562797619164485,
+              -3.086010841719599,
+              -4.725723729306992
+            ],
+            "coverage": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hits": 5,
+            "n": 5
+          },
+          "digest": "7910e2bb1b637888dc29d45188c8ec6c76589e1e86c65050d2e97b50e04685e4"
+        }
+      },
+      "selected": {
+        "kept": null,
+        "trace": [
+          {
+            "level": "context",
+            "live_bytes": 234900,
+            "archive_bytes": 694273,
+            "outcome": "failed F45"
+          }
+        ]
+      },
+      "pitch_only": {
+        "kept": null,
+        "trace": [
+          {
+            "level": "context",
+            "live_bytes": 234900,
+            "archive_bytes": 694273,
+            "outcome": "failed perception"
+          }
+        ]
+      },
+      "base": 469800
+    }
+  ],
+  "external": {
+    "Xi": {
+      "inventory": [
+        "b",
+        "g",
+        "k",
+        "m",
+        "n",
+        "p",
+        "r",
+        "s"
+      ],
+      "observed": [
+        {
+          "cv": [
+            "ka",
+            "ka",
+            "ki",
+            "ka",
+            "ku",
+            "ke",
+            "ka"
+          ],
+          "t": [
+            0.542,
+            0.951,
+            1.421,
+            1.823,
+            2.248,
+            2.637,
+            3.071
+          ],
+          "digest": "858f0d584f49336ca9588404637a737449db0b45cedde0751c45192346f5fa05",
+          "name": "Xi-ka.wav",
+          "calibration": {
+            "target": [
+              "ka",
+              "ka",
+              "ki",
+              "ka",
+              "ku",
+              "ke",
+              "ka"
+            ],
+            "pred": [
+              "ka",
+              "ba",
+              "ki",
+              "pa",
+              "pu",
+              "pe",
+              "pa"
+            ],
+            "n": 7,
+            "onset": 2,
+            "vowel": 7,
+            "both": 2
+          },
+          "training_readout": {
+            "target": [
+              "ka",
+              "ka",
+              "ki",
+              "ka",
+              "ku",
+              "ke",
+              "ka"
+            ],
+            "pred": [
+              "ka",
+              "ga",
+              "ki",
+              "pa",
+              "pu",
+              "ge",
+              "ga"
+            ],
+            "n": 7,
+            "onset": 2,
+            "vowel": 7,
+            "both": 2
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 13.83764114665415,
+              "local_db": 21.205327367566163,
+              "motion_db": 14.92209024477689,
+              "worst_db": 32.16872354412034,
+              "voiced": 0.8191126279863481
+            },
+            "group": {
+              "global_db": 10.017000290531856,
+              "local_db": 11.688911829168275,
+              "motion_db": 13.614022177853691,
+              "worst_db": 14.14231684905696,
+              "voiced": 0.9436860068259386
+            },
+            "label": {
+              "global_db": 9.912677981173582,
+              "local_db": 11.527725169210283,
+              "motion_db": 13.297622410885348,
+              "worst_db": 13.42398070071444,
+              "voiced": 0.9436860068259386
+            },
+            "full": {
+              "global_db": 9.916156635894968,
+              "local_db": 11.536784038468156,
+              "motion_db": 13.315193085753508,
+              "worst_db": 13.434876236644413,
+              "voiced": 0.9436860068259386
+            },
+            "context": {
+              "global_db": 10.355190792437318,
+              "local_db": 12.164906880277597,
+              "motion_db": 13.599237090785493,
+              "worst_db": 15.947316962937583,
+              "voiced": 0.9573378839590444
+            },
+            "wrong": {
+              "global_db": 12.244752786873907,
+              "local_db": 15.89150040443406,
+              "motion_db": 14.506223038715039,
+              "worst_db": 19.509145094051075,
+              "voiced": 0.8310580204778157
+            }
+          }
+        },
+        {
+          "cv": [
+            "ga",
+            "ga",
+            "gi",
+            "ga",
+            "gu",
+            "ge",
+            "ga"
+          ],
+          "t": [
+            0.526,
+            0.94,
+            1.42,
+            1.83,
+            2.28,
+            2.68,
+            3.12
+          ],
+          "digest": "2b1dc9eedd1a7bcc7d823b0cf93fa6da80abe4d4525e0243d291b5747f87e621",
+          "name": "Xi-ga.wav",
+          "calibration": {
+            "target": [
+              "ga",
+              "ga",
+              "gi",
+              "ga",
+              "gu",
+              "ge",
+              "ga"
+            ],
+            "pred": [
+              "ka",
+              "ba",
+              "bi",
+              "ba",
+              "bu",
+              "be",
+              "ba"
+            ],
+            "n": 7,
+            "onset": 0,
+            "vowel": 7,
+            "both": 0
+          },
+          "training_readout": {
+            "target": [
+              "ga",
+              "ga",
+              "gi",
+              "ga",
+              "gu",
+              "ge",
+              "ga"
+            ],
+            "pred": [
+              "ka",
+              "ga",
+              "pi",
+              "ga",
+              "gu",
+              "pi",
+              "ga"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 6,
+            "both": 4
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 14.474827278162481,
+              "local_db": 23.186617310829863,
+              "motion_db": 15.29295669661291,
+              "worst_db": 35.972362314889544,
+              "voiced": 0.8444816053511706
+            },
+            "group": {
+              "global_db": 9.197364118692615,
+              "local_db": 11.080461410971683,
+              "motion_db": 12.148867543452651,
+              "worst_db": 13.687261566334213,
+              "voiced": 0.8795986622073578
+            },
+            "label": {
+              "global_db": 9.091406940928414,
+              "local_db": 10.772839340068597,
+              "motion_db": 11.39648185569543,
+              "worst_db": 13.224605634124103,
+              "voiced": 0.8779264214046822
+            },
+            "full": {
+              "global_db": 9.090447123404088,
+              "local_db": 10.76973965267262,
+              "motion_db": 11.389206450683627,
+              "worst_db": 13.221603944787494,
+              "voiced": 0.8779264214046822
+            },
+            "context": {
+              "global_db": 9.193283150507026,
+              "local_db": 10.962112542303402,
+              "motion_db": 11.249742524095899,
+              "worst_db": 14.54089774043459,
+              "voiced": 0.8695652173913043
+            },
+            "wrong": {
+              "global_db": 11.285810242268413,
+              "local_db": 15.204122472270084,
+              "motion_db": 13.896270613483926,
+              "worst_db": 21.16804210526739,
+              "voiced": 0.9615384615384616
+            }
+          }
+        },
+        {
+          "cv": [
+            "ke",
+            "ke",
+            "ku",
+            "ko",
+            "ke",
+            "ko",
+            "ko"
+          ],
+          "t": [
+            0.533,
+            0.955,
+            1.415,
+            1.825,
+            2.245,
+            2.657,
+            3.115
+          ],
+          "digest": "64044a61a9398b4f6a87f27f3ff5ea535e76da79a4e8d4daff464dc12c328152",
+          "name": "Xi-ke.wav",
+          "calibration": {
+            "target": [
+              "ke",
+              "ke",
+              "ku",
+              "ko",
+              "ke",
+              "ko",
+              "ko"
+            ],
+            "pred": [
+              "ke",
+              "ke",
+              "gu",
+              "ko",
+              "ke",
+              "go",
+              "ko"
+            ],
+            "n": 7,
+            "onset": 5,
+            "vowel": 7,
+            "both": 5
+          },
+          "training_readout": {
+            "target": [
+              "ke",
+              "ke",
+              "ku",
+              "ko",
+              "ke",
+              "ko",
+              "ko"
+            ],
+            "pred": [
+              "ke",
+              "pe",
+              "ku",
+              "ko",
+              "ke",
+              "po",
+              "ko"
+            ],
+            "n": 7,
+            "onset": 5,
+            "vowel": 7,
+            "both": 5
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 14.60324544128601,
+              "local_db": 22.52742197684143,
+              "motion_db": 13.496864504437243,
+              "worst_db": 33.84966243487129,
+              "voiced": 0.790268456375839
+            },
+            "group": {
+              "global_db": 10.821799838963122,
+              "local_db": 12.002218815678802,
+              "motion_db": 13.443225628169515,
+              "worst_db": 14.961443059896155,
+              "voiced": 0.9177852348993288
+            },
+            "label": {
+              "global_db": 10.611421950631968,
+              "local_db": 11.554983235367544,
+              "motion_db": 13.06022761737971,
+              "worst_db": 14.879680169041562,
+              "voiced": 0.9177852348993288
+            },
+            "full": {
+              "global_db": 10.615086929474298,
+              "local_db": 11.566044251551052,
+              "motion_db": 13.092103466592732,
+              "worst_db": 14.886788795860301,
+              "voiced": 0.9177852348993288
+            },
+            "context": {
+              "global_db": 10.652152512671213,
+              "local_db": 11.747320304650465,
+              "motion_db": 13.441825038253484,
+              "worst_db": 13.751087226900532,
+              "voiced": 0.9261744966442953
+            },
+            "wrong": {
+              "global_db": 14.040716274925668,
+              "local_db": 18.199456848816236,
+              "motion_db": 13.494835543853036,
+              "worst_db": 23.56940021997034,
+              "voiced": 0.802013422818792
+            }
+          }
+        },
+        {
+          "cv": [
+            "ge",
+            "ge",
+            "gu",
+            "go",
+            "ge",
+            "go",
+            "go"
+          ],
+          "t": [
+            0.545,
+            0.968,
+            1.418,
+            1.838,
+            2.278,
+            2.696,
+            3.118
+          ],
+          "digest": "421f98ced2c459b118b5059ff2844d501fe6ca2d28ca3f3f845fbf3d66212298",
+          "name": "Xi-ge.wav",
+          "calibration": {
+            "target": [
+              "ge",
+              "ge",
+              "gu",
+              "go",
+              "ge",
+              "go",
+              "go"
+            ],
+            "pred": [
+              "ke",
+              "be",
+              "ku",
+              "po",
+              "ke",
+              "ko",
+              "ko"
+            ],
+            "n": 7,
+            "onset": 0,
+            "vowel": 7,
+            "both": 0
+          },
+          "training_readout": {
+            "target": [
+              "ge",
+              "ge",
+              "gu",
+              "go",
+              "ge",
+              "go",
+              "go"
+            ],
+            "pred": [
+              "ke",
+              "pi",
+              "ke",
+              "po",
+              "ki",
+              "po",
+              "ko"
+            ],
+            "n": 7,
+            "onset": 0,
+            "vowel": 4,
+            "both": 0
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 15.169542102146107,
+              "local_db": 24.413194327175702,
+              "motion_db": 13.947393757312543,
+              "worst_db": 38.89579396710882,
+              "voiced": 0.7929292929292929
+            },
+            "group": {
+              "global_db": 10.337800884247029,
+              "local_db": 12.027509516884544,
+              "motion_db": 11.892598804414135,
+              "worst_db": 14.913856455105648,
+              "voiced": 0.8265993265993266
+            },
+            "label": {
+              "global_db": 10.73339338687943,
+              "local_db": 12.903934779917021,
+              "motion_db": 12.090566949116576,
+              "worst_db": 16.370878608065023,
+              "voiced": 0.8282828282828283
+            },
+            "full": {
+              "global_db": 10.732516444869113,
+              "local_db": 12.90114862789319,
+              "motion_db": 12.087741983819113,
+              "worst_db": 16.368472236756162,
+              "voiced": 0.8282828282828283
+            },
+            "context": {
+              "global_db": 10.962474171459736,
+              "local_db": 13.031799631384139,
+              "motion_db": 12.02650084781246,
+              "worst_db": 17.718846132020094,
+              "voiced": 0.8367003367003367
+            },
+            "wrong": {
+              "global_db": 10.681791016338769,
+              "local_db": 12.859123148314383,
+              "motion_db": 11.81506558315193,
+              "worst_db": 19.876486980675388,
+              "voiced": 0.9208754208754208
+            }
+          }
+        },
+        {
+          "cv": [
+            "sa",
+            "sa",
+            "si",
+            "sa",
+            "su",
+            "se",
+            "sa"
+          ],
+          "t": [
+            0.548,
+            0.968,
+            1.418,
+            1.838,
+            2.278,
+            2.688,
+            3.107
+          ],
+          "digest": "9414dbe9bcdd819e5ffa9f0e569d58b8c3a7b7d81ffc3af92df7f2e58963cfeb",
+          "name": "Xi-sa.wav",
+          "calibration": {
+            "target": [
+              "sa",
+              "sa",
+              "si",
+              "sa",
+              "su",
+              "se",
+              "sa"
+            ],
+            "pred": [
+              "sa",
+              "sa",
+              "si",
+              "sa",
+              "su",
+              "se",
+              "ga"
+            ],
+            "n": 7,
+            "onset": 6,
+            "vowel": 7,
+            "both": 6
+          },
+          "training_readout": {
+            "target": [
+              "sa",
+              "sa",
+              "si",
+              "sa",
+              "su",
+              "se",
+              "sa"
+            ],
+            "pred": [
+              "sa",
+              "pa",
+              "si",
+              "sa",
+              "su",
+              "ke",
+              "ga"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 7,
+            "both": 4
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 11.752396366288295,
+              "local_db": 16.78680771184614,
+              "motion_db": 10.31851443952732,
+              "worst_db": 22.189724793531546,
+              "voiced": 0.8192567567567568
+            },
+            "group": {
+              "global_db": 9.749955300741503,
+              "local_db": 10.08040121299446,
+              "motion_db": 8.61166100566409,
+              "worst_db": 12.638570847683873,
+              "voiced": 0.9138513513513513
+            },
+            "label": {
+              "global_db": 10.18222910891291,
+              "local_db": 11.027705807568907,
+              "motion_db": 8.622168020207226,
+              "worst_db": 14.205669852910678,
+              "voiced": 0.9121621621621622
+            },
+            "full": {
+              "global_db": 10.18025905029429,
+              "local_db": 11.023958324157086,
+              "motion_db": 8.59132336795077,
+              "worst_db": 14.203388270871766,
+              "voiced": 0.9121621621621622
+            },
+            "context": {
+              "global_db": 10.013370922184587,
+              "local_db": 10.757044744240266,
+              "motion_db": 8.668628747284025,
+              "worst_db": 13.639506419720254,
+              "voiced": 0.9206081081081081
+            },
+            "wrong": {
+              "global_db": 15.288160511525463,
+              "local_db": 22.902633387159984,
+              "motion_db": 14.271302758444676,
+              "worst_db": 31.093349853563087,
+              "voiced": 0.8445945945945946
+            }
+          }
+        },
+        {
+          "cv": [
+            "se",
+            "se",
+            "su",
+            "so",
+            "se",
+            "so",
+            "so"
+          ],
+          "t": [
+            0.528,
+            0.963,
+            1.393,
+            1.813,
+            2.243,
+            2.673,
+            3.112
+          ],
+          "digest": "ccb6b72f3e5d2319e79aa47957ade8ab26cb796fd961850a8561a615c3e94fb7",
+          "name": "Xi-se.wav",
+          "calibration": {
+            "target": [
+              "se",
+              "se",
+              "su",
+              "so",
+              "se",
+              "so",
+              "so"
+            ],
+            "pred": [
+              "se",
+              "se",
+              "su",
+              "so",
+              "se",
+              "so",
+              "so"
+            ],
+            "n": 7,
+            "onset": 7,
+            "vowel": 7,
+            "both": 7
+          },
+          "training_readout": {
+            "target": [
+              "se",
+              "se",
+              "su",
+              "so",
+              "se",
+              "so",
+              "so"
+            ],
+            "pred": [
+              "ke",
+              "ke",
+              "se",
+              "so",
+              "se",
+              "so",
+              "so"
+            ],
+            "n": 7,
+            "onset": 5,
+            "vowel": 6,
+            "both": 4
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 11.974823731936215,
+              "local_db": 17.529296881003027,
+              "motion_db": 10.201432993088046,
+              "worst_db": 23.999376711988983,
+              "voiced": 0.8006700167504187
+            },
+            "group": {
+              "global_db": 10.41843828836709,
+              "local_db": 10.01926767855885,
+              "motion_db": 8.608811192690732,
+              "worst_db": 13.981100314567257,
+              "voiced": 0.9296482412060302
+            },
+            "label": {
+              "global_db": 10.855930991195713,
+              "local_db": 11.031088114174533,
+              "motion_db": 8.52659643925694,
+              "worst_db": 15.414982799159851,
+              "voiced": 0.9279731993299832
+            },
+            "full": {
+              "global_db": 10.85432940507288,
+              "local_db": 11.028091439556686,
+              "motion_db": 8.505853362355898,
+              "worst_db": 15.414100117317775,
+              "voiced": 0.9279731993299832
+            },
+            "context": {
+              "global_db": 11.033791313791825,
+              "local_db": 11.075629414118428,
+              "motion_db": 8.5455289399217,
+              "worst_db": 18.77943999578536,
+              "voiced": 0.9112227805695142
+            },
+            "wrong": {
+              "global_db": 15.264688396371403,
+              "local_db": 22.449630475626837,
+              "motion_db": 14.217409151558206,
+              "worst_db": 24.859181722402106,
+              "voiced": 0.8458961474036851
+            }
+          }
+        },
+        {
+          "cv": [
+            "na",
+            "na",
+            "ni",
+            "na",
+            "nu",
+            "ne",
+            "na"
+          ],
+          "t": [
+            0.541,
+            0.981,
+            1.406,
+            1.831,
+            2.256,
+            2.681,
+            3.11
+          ],
+          "digest": "57c8d654aa279fbf915fe7915898178b7af376aa1c888261ebbf552be3d7e4de",
+          "name": "Xi-na.wav",
+          "calibration": {
+            "target": [
+              "na",
+              "na",
+              "ni",
+              "na",
+              "nu",
+              "ne",
+              "na"
+            ],
+            "pred": [
+              "na",
+              "na",
+              "ni",
+              "na",
+              "nu",
+              "me",
+              "na"
+            ],
+            "n": 7,
+            "onset": 6,
+            "vowel": 7,
+            "both": 6
+          },
+          "training_readout": {
+            "target": [
+              "na",
+              "na",
+              "ni",
+              "na",
+              "nu",
+              "ne",
+              "na"
+            ],
+            "pred": [
+              "na",
+              "na",
+              "mi",
+              "na",
+              "ru",
+              "me",
+              "na"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 7,
+            "both": 4
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 11.762883661750607,
+              "local_db": 17.985852297342067,
+              "motion_db": 10.099864462429403,
+              "worst_db": 32.256136977817675,
+              "voiced": 0.9865092748735245
+            },
+            "group": {
+              "global_db": 9.633165426161,
+              "local_db": 10.422967348120574,
+              "motion_db": 8.660292362898675,
+              "worst_db": 14.024472523002038,
+              "voiced": 0.9915682967959528
+            },
+            "label": {
+              "global_db": 9.736130757443163,
+              "local_db": 10.771867923615085,
+              "motion_db": 8.247611284171345,
+              "worst_db": 14.37413359167914,
+              "voiced": 0.9865092748735245
+            },
+            "full": {
+              "global_db": 9.738662652242157,
+              "local_db": 10.772058687320031,
+              "motion_db": 8.25763046812127,
+              "worst_db": 14.376282635584348,
+              "voiced": 0.9865092748735245
+            },
+            "context": {
+              "global_db": 9.746573145928092,
+              "local_db": 10.544820831710249,
+              "motion_db": 8.334040041294767,
+              "worst_db": 12.872564391190043,
+              "voiced": 0.9865092748735245
+            },
+            "wrong": {
+              "global_db": 11.32745454013051,
+              "local_db": 14.801090998710164,
+              "motion_db": 10.55544911641932,
+              "worst_db": 17.1118222831714,
+              "voiced": 0.9291736930860034
+            }
+          }
+        },
+        {
+          "cv": [
+            "ne",
+            "ne",
+            "nu",
+            "no",
+            "ne",
+            "no",
+            "no"
+          ],
+          "t": [
+            0.534,
+            0.969,
+            1.409,
+            1.819,
+            2.249,
+            2.674,
+            3.139
+          ],
+          "digest": "fdb36e8d949bf6208adbaa66fe583dfcee5b9fe39cfe87a419439149325c8849",
+          "name": "Xi-ne.wav",
+          "calibration": {
+            "target": [
+              "ne",
+              "ne",
+              "nu",
+              "no",
+              "ne",
+              "no",
+              "no"
+            ],
+            "pred": [
+              "ne",
+              "ne",
+              "nu",
+              "no",
+              "ne",
+              "mo",
+              "ro"
+            ],
+            "n": 7,
+            "onset": 5,
+            "vowel": 7,
+            "both": 5
+          },
+          "training_readout": {
+            "target": [
+              "ne",
+              "ne",
+              "nu",
+              "no",
+              "ne",
+              "no",
+              "no"
+            ],
+            "pred": [
+              "ne",
+              "ne",
+              "ne",
+              "no",
+              "re",
+              "no",
+              "ro"
+            ],
+            "n": 7,
+            "onset": 5,
+            "vowel": 6,
+            "both": 4
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 12.52096786254564,
+              "local_db": 19.007205676889726,
+              "motion_db": 10.022416022765915,
+              "worst_db": 36.71213785204258,
+              "voiced": 0.9833610648918469
+            },
+            "group": {
+              "global_db": 10.856041057954398,
+              "local_db": 11.773781153547308,
+              "motion_db": 9.19885603658454,
+              "worst_db": 18.38711536744719,
+              "voiced": 0.9933444259567388
+            },
+            "label": {
+              "global_db": 11.038050988105235,
+              "local_db": 12.064680324573503,
+              "motion_db": 8.691167696759804,
+              "worst_db": 19.230949011843272,
+              "voiced": 0.9916805324459235
+            },
+            "full": {
+              "global_db": 11.0410457560748,
+              "local_db": 12.067019435409481,
+              "motion_db": 8.711469739278254,
+              "worst_db": 19.237315146647717,
+              "voiced": 0.9916805324459235
+            },
+            "context": {
+              "global_db": 10.922016797892304,
+              "local_db": 11.428787291600319,
+              "motion_db": 8.681271423466265,
+              "worst_db": 16.363618880490346,
+              "voiced": 0.9916805324459235
+            },
+            "wrong": {
+              "global_db": 12.766943950398279,
+              "local_db": 15.761239996601406,
+              "motion_db": 11.214248601328716,
+              "worst_db": 17.68399006995558,
+              "voiced": 0.9034941763727121
+            }
+          }
+        },
+        {
+          "cv": [
+            "ba",
+            "ba",
+            "bi",
+            "ba",
+            "bu",
+            "be",
+            "ba"
+          ],
+          "t": [
+            0.533,
+            0.953,
+            1.398,
+            1.833,
+            2.303,
+            2.703,
+            3.123
+          ],
+          "digest": "5fa48819bbfecd91b1c05384ed0e518814fa8ec6593776bdfb478cf86bcb25ac",
+          "name": "Xi-ba.wav",
+          "calibration": {
+            "target": [
+              "ba",
+              "ba",
+              "bi",
+              "ba",
+              "bu",
+              "be",
+              "ba"
+            ],
+            "pred": [
+              "ga",
+              "ba",
+              "gi",
+              "ba",
+              "gu",
+              "ge",
+              "ga"
+            ],
+            "n": 7,
+            "onset": 2,
+            "vowel": 7,
+            "both": 2
+          },
+          "training_readout": {
+            "target": [
+              "ba",
+              "ba",
+              "bi",
+              "ba",
+              "bu",
+              "be",
+              "ba"
+            ],
+            "pred": [
+              "ke",
+              "ga",
+              "gi",
+              "pa",
+              "pu",
+              "pe",
+              "pa"
+            ],
+            "n": 7,
+            "onset": 0,
+            "vowel": 6,
+            "both": 0
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 15.569897341280381,
+              "local_db": 25.15401791934916,
+              "motion_db": 14.357032605456736,
+              "worst_db": 37.48163549122734,
+              "voiced": 0.8127090301003345
+            },
+            "group": {
+              "global_db": 10.374571517481185,
+              "local_db": 12.98508412398975,
+              "motion_db": 10.789501264000652,
+              "worst_db": 14.901839407214512,
+              "voiced": 0.8260869565217391
+            },
+            "label": {
+              "global_db": 9.401468551062264,
+              "local_db": 10.143130731210059,
+              "motion_db": 9.900127090510662,
+              "worst_db": 11.550428959303511,
+              "voiced": 0.8294314381270903
+            },
+            "full": {
+              "global_db": 9.402524902682801,
+              "local_db": 10.14407249457444,
+              "motion_db": 9.903293741216766,
+              "worst_db": 11.553448970957017,
+              "voiced": 0.8277591973244147
+            },
+            "context": {
+              "global_db": 9.659325305509034,
+              "local_db": 10.299312214979553,
+              "motion_db": 9.906366954402879,
+              "worst_db": 12.481980859431046,
+              "voiced": 0.8494983277591973
+            },
+            "wrong": {
+              "global_db": 10.938035438369727,
+              "local_db": 14.283419074987902,
+              "motion_db": 12.620920971968465,
+              "worst_db": 16.35059812464798,
+              "voiced": 0.8361204013377926
+            }
+          }
+        },
+        {
+          "cv": [
+            "pa",
+            "pa",
+            "pi",
+            "pa",
+            "pu",
+            "pe",
+            "pa"
+          ],
+          "t": [
+            0.544,
+            0.974,
+            1.417,
+            1.828,
+            2.302,
+            2.694,
+            3.108
+          ],
+          "digest": "7a98ea07b011db4743db40d78aebf4b5accf6431ba3d64724bbe1ee548b0e8fb",
+          "name": "Xi-pa.wav",
+          "calibration": {
+            "target": [
+              "pa",
+              "pa",
+              "pi",
+              "pa",
+              "pu",
+              "pe",
+              "pa"
+            ],
+            "pred": [
+              "ga",
+              "pa",
+              "pi",
+              "ba",
+              "gu",
+              "pe",
+              "pa"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 7,
+            "both": 4
+          },
+          "training_readout": {
+            "target": [
+              "pa",
+              "pa",
+              "pi",
+              "pa",
+              "pu",
+              "pe",
+              "pa"
+            ],
+            "pred": [
+              "ka",
+              "ga",
+              "pi",
+              "pe",
+              "pu",
+              "pe",
+              "pa"
+            ],
+            "n": 7,
+            "onset": 5,
+            "vowel": 6,
+            "both": 4
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 14.409748899679474,
+              "local_db": 22.521003246739497,
+              "motion_db": 12.399319474329118,
+              "worst_db": 35.05425745113066,
+              "voiced": 0.8128161888701517
+            },
+            "group": {
+              "global_db": 9.162757662434206,
+              "local_db": 9.905963102625192,
+              "motion_db": 10.05118880343139,
+              "worst_db": 11.663792436291363,
+              "voiced": 0.8549747048903878
+            },
+            "label": {
+              "global_db": 9.411317075964599,
+              "local_db": 9.340774714153746,
+              "motion_db": 10.05166208300364,
+              "worst_db": 11.56459045383912,
+              "voiced": 0.8414839797639123
+            },
+            "full": {
+              "global_db": 9.410952832051686,
+              "local_db": 9.34000983668176,
+              "motion_db": 10.05109432488025,
+              "worst_db": 11.564030255515437,
+              "voiced": 0.8448566610455311
+            },
+            "context": {
+              "global_db": 9.648395808236653,
+              "local_db": 9.64711569527798,
+              "motion_db": 10.170313168469072,
+              "worst_db": 11.762946727909988,
+              "voiced": 0.8684654300168634
+            },
+            "wrong": {
+              "global_db": 14.419920399867603,
+              "local_db": 19.73998120516965,
+              "motion_db": 12.348919541127342,
+              "worst_db": 22.24449897079311,
+              "voiced": 0.8296795952782462
+            }
+          }
+        },
+        {
+          "cv": [
+            "be",
+            "be",
+            "bu",
+            "bo",
+            "be",
+            "bo",
+            "bo"
+          ],
+          "t": [
+            0.557,
+            0.975,
+            1.41,
+            1.836,
+            2.255,
+            2.69,
+            3.125
+          ],
+          "digest": "b6c1425ef35f61aabd2f67103e3230d9f7257f38a69efed69d2479d3fbaf9a88",
+          "name": "Xi-be.wav",
+          "calibration": {
+            "target": [
+              "be",
+              "be",
+              "bu",
+              "bo",
+              "be",
+              "bo",
+              "bo"
+            ],
+            "pred": [
+              "ge",
+              "ge",
+              "gu",
+              "go",
+              "be",
+              "go",
+              "go"
+            ],
+            "n": 7,
+            "onset": 1,
+            "vowel": 7,
+            "both": 1
+          },
+          "training_readout": {
+            "target": [
+              "be",
+              "be",
+              "bu",
+              "bo",
+              "be",
+              "bo",
+              "bo"
+            ],
+            "pred": [
+              "ke",
+              "pe",
+              "pe",
+              "po",
+              "ge",
+              "po",
+              "po"
+            ],
+            "n": 7,
+            "onset": 0,
+            "vowel": 6,
+            "both": 0
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 15.71453126664369,
+              "local_db": 25.522614987800345,
+              "motion_db": 13.880998790043833,
+              "worst_db": 39.459466884985204,
+              "voiced": 0.7925801011804384
+            },
+            "group": {
+              "global_db": 10.501289865488852,
+              "local_db": 13.244385177225585,
+              "motion_db": 10.48078390370552,
+              "worst_db": 17.02789595252792,
+              "voiced": 0.806070826306914
+            },
+            "label": {
+              "global_db": 9.397709333757577,
+              "local_db": 10.194827661687695,
+              "motion_db": 10.350953834745289,
+              "worst_db": 12.182428213843322,
+              "voiced": 0.8094435075885329
+            },
+            "full": {
+              "global_db": 9.399301565026,
+              "local_db": 10.197026811317405,
+              "motion_db": 10.359779850554172,
+              "worst_db": 12.183381153867877,
+              "voiced": 0.8094435075885329
+            },
+            "context": {
+              "global_db": 9.68006390606525,
+              "local_db": 10.441037824971476,
+              "motion_db": 10.455102601120982,
+              "worst_db": 12.222105926231754,
+              "voiced": 0.8381112984822934
+            },
+            "wrong": {
+              "global_db": 10.554497196033333,
+              "local_db": 13.130411876513856,
+              "motion_db": 11.228106625914481,
+              "worst_db": 18.278637687070184,
+              "voiced": 0.836424957841484
+            }
+          }
+        },
+        {
+          "cv": [
+            "pe",
+            "pe",
+            "pu",
+            "po",
+            "pe",
+            "po",
+            "po"
+          ],
+          "t": [
+            0.54,
+            0.977,
+            1.412,
+            1.832,
+            2.252,
+            2.712,
+            3.132
+          ],
+          "digest": "646b945dc90a488d903f73b8bbb6bba966b9b5db93e2856857c9aa51610e1cda",
+          "name": "Xi-pe.wav",
+          "calibration": {
+            "target": [
+              "pe",
+              "pe",
+              "pu",
+              "po",
+              "pe",
+              "po",
+              "po"
+            ],
+            "pred": [
+              "ke",
+              "ge",
+              "gu",
+              "ko",
+              "pe",
+              "ko",
+              "po"
+            ],
+            "n": 7,
+            "onset": 2,
+            "vowel": 7,
+            "both": 2
+          },
+          "training_readout": {
+            "target": [
+              "pe",
+              "pe",
+              "pu",
+              "po",
+              "pe",
+              "po",
+              "po"
+            ],
+            "pred": [
+              "ke",
+              "pe",
+              "pe",
+              "po",
+              "ge",
+              "po",
+              "go"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 6,
+            "both": 3
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 13.635885360224593,
+              "local_db": 21.979394766228086,
+              "motion_db": 12.255909016746571,
+              "worst_db": 35.67034523668242,
+              "voiced": 0.8060200668896321
+            },
+            "group": {
+              "global_db": 8.818709131067145,
+              "local_db": 9.743967721964735,
+              "motion_db": 9.627433261967461,
+              "worst_db": 12.221686605462766,
+              "voiced": 0.8561872909698997
+            },
+            "label": {
+              "global_db": 9.006137972269316,
+              "local_db": 9.180280494693372,
+              "motion_db": 10.093317514554457,
+              "worst_db": 10.027669977335744,
+              "voiced": 0.8411371237458194
+            },
+            "full": {
+              "global_db": 9.005402754874611,
+              "local_db": 9.177002371190639,
+              "motion_db": 10.085334975727488,
+              "worst_db": 10.02017138638557,
+              "voiced": 0.8411371237458194
+            },
+            "context": {
+              "global_db": 9.485287316644447,
+              "local_db": 9.192571923174826,
+              "motion_db": 9.963189014686115,
+              "worst_db": 10.947169137137486,
+              "voiced": 0.8946488294314381
+            },
+            "wrong": {
+              "global_db": 14.306348147974235,
+              "local_db": 20.111786588540546,
+              "motion_db": 12.204155822729591,
+              "worst_db": 23.040123877021372,
+              "voiced": 0.8210702341137124
+            }
+          }
+        },
+        {
+          "cv": [
+            "ma",
+            "ma",
+            "mi",
+            "ma",
+            "mu",
+            "me",
+            "ma"
+          ],
+          "t": [
+            0.559,
+            0.974,
+            1.432,
+            1.849,
+            2.317,
+            2.734,
+            3.167
+          ],
+          "digest": "c62d0f224e57b89c6227629a033968110e5c1f1585d98a83e13c8a9487b17f29",
+          "name": "Xi-ma.wav",
+          "calibration": {
+            "target": [
+              "ma",
+              "ma",
+              "mi",
+              "ma",
+              "mu",
+              "me",
+              "ma"
+            ],
+            "pred": [
+              "ma",
+              "na",
+              "ri",
+              "ma",
+              "ru",
+              "me",
+              "ma"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 7,
+            "both": 4
+          },
+          "training_readout": {
+            "target": [
+              "ma",
+              "ma",
+              "mi",
+              "ma",
+              "mu",
+              "me",
+              "ma"
+            ],
+            "pred": [
+              "na",
+              "na",
+              "mi",
+              "na",
+              "mu",
+              "me",
+              "na"
+            ],
+            "n": 7,
+            "onset": 3,
+            "vowel": 7,
+            "both": 3
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 13.196554546923108,
+              "local_db": 20.00139957819185,
+              "motion_db": 9.390551127039666,
+              "worst_db": 33.38011861913661,
+              "voiced": 0.9916943521594684
+            },
+            "group": {
+              "global_db": 11.69255879499257,
+              "local_db": 11.51849465610479,
+              "motion_db": 8.48417131206626,
+              "worst_db": 15.117933227368367,
+              "voiced": 0.9933554817275747
+            },
+            "label": {
+              "global_db": 11.19895577061734,
+              "local_db": 11.009362877477892,
+              "motion_db": 7.549643372898209,
+              "worst_db": 14.615615489571281,
+              "voiced": 0.9983388704318937
+            },
+            "full": {
+              "global_db": 11.202356788317202,
+              "local_db": 11.009218797527348,
+              "motion_db": 7.559533329917472,
+              "worst_db": 14.618705381275978,
+              "voiced": 0.9983388704318937
+            },
+            "context": {
+              "global_db": 11.345579195638521,
+              "local_db": 10.677230899700206,
+              "motion_db": 7.485126447913565,
+              "worst_db": 12.683371139078265,
+              "voiced": 0.9950166112956811
+            },
+            "wrong": {
+              "global_db": 11.96630334862423,
+              "local_db": 12.090707518033325,
+              "motion_db": 8.244784699411667,
+              "worst_db": 14.280548344459161,
+              "voiced": 0.9916943521594684
+            }
+          }
+        },
+        {
+          "cv": [
+            "me",
+            "me",
+            "mu",
+            "mo",
+            "me",
+            "mo",
+            "mo"
+          ],
+          "t": [
+            0.555,
+            0.975,
+            1.445,
+            1.853,
+            2.29,
+            2.71,
+            3.149
+          ],
+          "digest": "640bf33ae965344e9e8069e8361b2097fff253aba909bf4f77b3749f3ba7499c",
+          "name": "Xi-me.wav",
+          "calibration": {
+            "target": [
+              "me",
+              "me",
+              "mu",
+              "mo",
+              "me",
+              "mo",
+              "mo"
+            ],
+            "pred": [
+              "ne",
+              "me",
+              "mu",
+              "ro",
+              "ne",
+              "ro",
+              "no"
+            ],
+            "n": 7,
+            "onset": 2,
+            "vowel": 7,
+            "both": 2
+          },
+          "training_readout": {
+            "target": [
+              "me",
+              "me",
+              "mu",
+              "mo",
+              "me",
+              "mo",
+              "mo"
+            ],
+            "pred": [
+              "ne",
+              "me",
+              "mu",
+              "mo",
+              "me",
+              "mo",
+              "mo"
+            ],
+            "n": 7,
+            "onset": 6,
+            "vowel": 7,
+            "both": 6
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 12.457527922338036,
+              "local_db": 18.897259411712547,
+              "motion_db": 9.36978629339175,
+              "worst_db": 34.31557522629388,
+              "voiced": 0.9866220735785953
+            },
+            "group": {
+              "global_db": 10.894120718834728,
+              "local_db": 11.332842747475144,
+              "motion_db": 8.6386680929347,
+              "worst_db": 17.11620833717775,
+              "voiced": 0.9949832775919732
+            },
+            "label": {
+              "global_db": 10.458653769157927,
+              "local_db": 10.90248461466226,
+              "motion_db": 7.773731200167713,
+              "worst_db": 16.690936532462484,
+              "voiced": 0.9949832775919732
+            },
+            "full": {
+              "global_db": 10.461667470986606,
+              "local_db": 10.903455290935794,
+              "motion_db": 7.789129555978676,
+              "worst_db": 16.69221857712899,
+              "voiced": 0.9949832775919732
+            },
+            "context": {
+              "global_db": 10.720120938705891,
+              "local_db": 10.93324327057049,
+              "motion_db": 7.693644434036708,
+              "worst_db": 15.219808740968956,
+              "voiced": 0.9966555183946488
+            },
+            "wrong": {
+              "global_db": 11.382376278355045,
+              "local_db": 12.127466780605939,
+              "motion_db": 8.173493174900347,
+              "worst_db": 14.887330087096844,
+              "voiced": 0.9933110367892977
+            }
+          }
+        },
+        {
+          "cv": [
+            "ra",
+            "ra",
+            "ri",
+            "ra",
+            "ru",
+            "re",
+            "ra"
+          ],
+          "t": [
+            0.547,
+            0.977,
+            1.407,
+            1.852,
+            2.277,
+            2.685,
+            3.117
+          ],
+          "digest": "eb5104f72f2df7babe6752680207f99cd281108e975315d51b667f87d2cff6cc",
+          "name": "Xi-ra.wav",
+          "calibration": {
+            "target": [
+              "ra",
+              "ra",
+              "ri",
+              "ra",
+              "ru",
+              "re",
+              "ra"
+            ],
+            "pred": [
+              "ra",
+              "ra",
+              "ri",
+              "ra",
+              "ru",
+              "me",
+              "ra"
+            ],
+            "n": 7,
+            "onset": 6,
+            "vowel": 7,
+            "both": 6
+          },
+          "training_readout": {
+            "target": [
+              "ra",
+              "ra",
+              "ri",
+              "ra",
+              "ru",
+              "re",
+              "ra"
+            ],
+            "pred": [
+              "ka",
+              "ra",
+              "ri",
+              "ra",
+              "ru",
+              "ne",
+              "na"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 7,
+            "both": 4
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 10.179423775286029,
+              "local_db": 14.451430392230215,
+              "motion_db": 8.294312843252252,
+              "worst_db": 29.373084983135037,
+              "voiced": 0.9831649831649831
+            },
+            "group": {
+              "global_db": 9.288069095896883,
+              "local_db": 9.374134928802798,
+              "motion_db": 7.984270502373131,
+              "worst_db": 13.926413898872442,
+              "voiced": 0.9865319865319865
+            },
+            "label": {
+              "global_db": 10.122074760205825,
+              "local_db": 10.070359379156445,
+              "motion_db": 8.028044359030101,
+              "worst_db": 15.570570592111595,
+              "voiced": 0.9932659932659933
+            },
+            "full": {
+              "global_db": 10.124894734722993,
+              "local_db": 10.071134713170936,
+              "motion_db": 8.037505538729834,
+              "worst_db": 15.578980650285024,
+              "voiced": 0.9932659932659933
+            },
+            "context": {
+              "global_db": 9.986503373357047,
+              "local_db": 9.246474901261486,
+              "motion_db": 7.794193025103519,
+              "worst_db": 10.905593621167219,
+              "voiced": 0.9983164983164983
+            },
+            "wrong": {
+              "global_db": 14.497553849963428,
+              "local_db": 21.825541170379353,
+              "motion_db": 10.485143651619193,
+              "worst_db": 29.91887844866728,
+              "voiced": 0.8703703703703703
+            }
+          }
+        },
+        {
+          "cv": [
+            "re",
+            "re",
+            "ru",
+            "ro",
+            "re",
+            "ro",
+            "ro"
+          ],
+          "t": [
+            0.537,
+            0.962,
+            1.412,
+            1.832,
+            2.272,
+            2.677,
+            3.142
+          ],
+          "digest": "19b1069c84dfaf4f8a9fc69c8a74ff1c271af0aac147a54cb2a03b35fdea9c07",
+          "name": "Xi-re.wav",
+          "calibration": {
+            "target": [
+              "re",
+              "re",
+              "ru",
+              "ro",
+              "re",
+              "ro",
+              "ro"
+            ],
+            "pred": [
+              "ma",
+              "re",
+              "ru",
+              "ro",
+              "re",
+              "mo",
+              "ro"
+            ],
+            "n": 7,
+            "onset": 5,
+            "vowel": 6,
+            "both": 5
+          },
+          "training_readout": {
+            "target": [
+              "re",
+              "re",
+              "ru",
+              "ro",
+              "re",
+              "ro",
+              "ro"
+            ],
+            "pred": [
+              "ne",
+              "ne",
+              "ru",
+              "no",
+              "re",
+              "no",
+              "ro"
+            ],
+            "n": 7,
+            "onset": 3,
+            "vowel": 7,
+            "both": 3
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 10.022938991195161,
+              "local_db": 14.911194772635733,
+              "motion_db": 7.987346092324723,
+              "worst_db": 28.5911846309465,
+              "voiced": 0.9866888519134775
+            },
+            "group": {
+              "global_db": 10.073128443985869,
+              "local_db": 10.069272855364483,
+              "motion_db": 8.202127707981694,
+              "worst_db": 15.38393026760169,
+              "voiced": 0.9950083194675541
+            },
+            "label": {
+              "global_db": 11.067607252082425,
+              "local_db": 11.429519963322749,
+              "motion_db": 8.394911580326445,
+              "worst_db": 17.233932651239957,
+              "voiced": 0.9966722129783694
+            },
+            "full": {
+              "global_db": 11.06982731548333,
+              "local_db": 11.428064421501134,
+              "motion_db": 8.399622327714109,
+              "worst_db": 17.233535338415017,
+              "voiced": 0.9966722129783694
+            },
+            "context": {
+              "global_db": 11.586621914176058,
+              "local_db": 11.929857271344794,
+              "motion_db": 8.509374659455018,
+              "worst_db": 13.09874257896089,
+              "voiced": 0.9983361064891847
+            },
+            "wrong": {
+              "global_db": 15.901477483813899,
+              "local_db": 23.409738873028644,
+              "motion_db": 10.016362484759245,
+              "worst_db": 30.213014382160598,
+              "voiced": 0.8835274542429284
+            }
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "context": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "ma",
+              "mi",
+              "pa",
+              "pa",
+              "sa",
+              "ra",
+              "re"
+            ],
+            "n": 7,
+            "onset": 3,
+            "vowel": 6,
+            "both": 2
+          },
+          "full": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "mi",
+              "ba",
+              "pa",
+              "sa",
+              "ra",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 7,
+            "both": 4
+          },
+          "group": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "ma",
+              "ri",
+              "pa",
+              "ba",
+              "sa",
+              "ra",
+              "no"
+            ],
+            "n": 7,
+            "onset": 1,
+            "vowel": 6,
+            "both": 1
+          },
+          "vowel": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "ma",
+              "ri",
+              "mu",
+              "ma",
+              "na",
+              "ra",
+              "ro"
+            ],
+            "n": 7,
+            "onset": 1,
+            "vowel": 5,
+            "both": 0
+          },
+          "label": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "mi",
+              "ba",
+              "pa",
+              "sa",
+              "ra",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 7,
+            "both": 4
+          },
+          "plain": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "ma",
+              "mi",
+              "pa",
+              "pa",
+              "sa",
+              "ra",
+              "ne"
+            ],
+            "n": 7,
+            "onset": 2,
+            "vowel": 6,
+            "both": 2
+          }
+        },
+        {
+          "context": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "ke",
+              "ma",
+              "no",
+              "so",
+              "ba",
+              "ru"
+            ],
+            "n": 6,
+            "onset": 5,
+            "vowel": 3,
+            "both": 3
+          },
+          "full": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "ke",
+              "me",
+              "no",
+              "so",
+              "ba",
+              "ru"
+            ],
+            "n": 6,
+            "onset": 5,
+            "vowel": 3,
+            "both": 3
+          },
+          "group": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "ke",
+              "me",
+              "no",
+              "so",
+              "pa",
+              "ru"
+            ],
+            "n": 6,
+            "onset": 4,
+            "vowel": 3,
+            "both": 2
+          },
+          "vowel": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "ma",
+              "na",
+              "mo",
+              "mo",
+              "ra",
+              "ru"
+            ],
+            "n": 6,
+            "onset": 0,
+            "vowel": 3,
+            "both": 0
+          },
+          "label": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "ke",
+              "me",
+              "no",
+              "so",
+              "ba",
+              "ru"
+            ],
+            "n": 6,
+            "onset": 5,
+            "vowel": 3,
+            "both": 3
+          },
+          "plain": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "ke",
+              "ma",
+              "no",
+              "so",
+              "pa",
+              "nu"
+            ],
+            "n": 6,
+            "onset": 5,
+            "vowel": 3,
+            "both": 2
+          }
+        },
+        {
+          "context": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "na",
+              "go",
+              "ra",
+              "ba",
+              "sa",
+              "ko"
+            ],
+            "n": 6,
+            "onset": 3,
+            "vowel": 4,
+            "both": 2
+          },
+          "full": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "sa",
+              "ga",
+              "ra",
+              "pa",
+              "sa",
+              "ko"
+            ],
+            "n": 6,
+            "onset": 4,
+            "vowel": 4,
+            "both": 3
+          },
+          "group": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "sa",
+              "bu",
+              "na",
+              "pa",
+              "sa",
+              "go"
+            ],
+            "n": 6,
+            "onset": 2,
+            "vowel": 5,
+            "both": 2
+          },
+          "vowel": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "mu",
+              "ru",
+              "ra",
+              "ru",
+              "ma",
+              "ro"
+            ],
+            "n": 6,
+            "onset": 1,
+            "vowel": 3,
+            "both": 1
+          },
+          "label": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "sa",
+              "ga",
+              "ra",
+              "pa",
+              "sa",
+              "ko"
+            ],
+            "n": 6,
+            "onset": 4,
+            "vowel": 4,
+            "both": 3
+          },
+          "plain": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "nu",
+              "ga",
+              "na",
+              "bu",
+              "sa",
+              "go"
+            ],
+            "n": 6,
+            "onset": 1,
+            "vowel": 2,
+            "both": 1
+          }
+        },
+        {
+          "context": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "ro",
+              "na",
+              "ba",
+              "sa",
+              "na"
+            ],
+            "n": 5,
+            "onset": 1,
+            "vowel": 3,
+            "both": 0
+          },
+          "full": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "so",
+              "na",
+              "ba",
+              "sa",
+              "na"
+            ],
+            "n": 5,
+            "onset": 2,
+            "vowel": 3,
+            "both": 1
+          },
+          "group": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "so",
+              "na",
+              "pa",
+              "sa",
+              "na"
+            ],
+            "n": 5,
+            "onset": 2,
+            "vowel": 3,
+            "both": 1
+          },
+          "vowel": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "mo",
+              "na",
+              "ra",
+              "ra",
+              "na"
+            ],
+            "n": 5,
+            "onset": 0,
+            "vowel": 3,
+            "both": 0
+          },
+          "label": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "so",
+              "na",
+              "ba",
+              "sa",
+              "na"
+            ],
+            "n": 5,
+            "onset": 2,
+            "vowel": 3,
+            "both": 1
+          },
+          "plain": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "ro",
+              "na",
+              "ba",
+              "sa",
+              "na"
+            ],
+            "n": 5,
+            "onset": 1,
+            "vowel": 3,
+            "both": 0
+          }
+        },
+        {
+          "context": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "nu",
+              "na",
+              "ro",
+              "ra",
+              "ka"
+            ],
+            "n": 5,
+            "onset": 2,
+            "vowel": 5,
+            "both": 2
+          },
+          "full": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "su",
+              "na",
+              "ro",
+              "na",
+              "ka"
+            ],
+            "n": 5,
+            "onset": 4,
+            "vowel": 5,
+            "both": 4
+          },
+          "group": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "su",
+              "na",
+              "ro",
+              "na",
+              "ga"
+            ],
+            "n": 5,
+            "onset": 3,
+            "vowel": 5,
+            "both": 3
+          },
+          "vowel": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "mu",
+              "ma",
+              "ro",
+              "ra",
+              "na"
+            ],
+            "n": 5,
+            "onset": 0,
+            "vowel": 5,
+            "both": 0
+          },
+          "label": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "su",
+              "na",
+              "ro",
+              "na",
+              "ka"
+            ],
+            "n": 5,
+            "onset": 4,
+            "vowel": 5,
+            "both": 4
+          },
+          "plain": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "ni",
+              "ma",
+              "no",
+              "ra",
+              "ka"
+            ],
+            "n": 5,
+            "onset": 2,
+            "vowel": 4,
+            "both": 2
+          }
+        }
+      ]
+    },
+    "Milk": {
+      "inventory": [
+        "k",
+        "m",
+        "n",
+        "p",
+        "r",
+        "s"
+      ],
+      "observed": [
+        {
+          "cv": [
+            "ke",
+            "ke",
+            "ku",
+            "ko",
+            "ke",
+            "ko",
+            "ko"
+          ],
+          "t": [
+            0.178947,
+            0.703774,
+            1.2368609999999998,
+            1.7706300000000001,
+            2.2765150000000003,
+            2.826218,
+            3.341663
+          ],
+          "digest": "10ac89e336b49222a55fe6c8c81404a3b9b6e31effe2f820c4adee7f80a53964",
+          "name": "ke_ke_ku_ko_ke_ko_ko.wav",
+          "calibration": {
+            "target": [
+              "ke",
+              "ke",
+              "ku",
+              "ko",
+              "ke",
+              "ko",
+              "ko"
+            ],
+            "pred": [
+              "se",
+              "ke",
+              "ku",
+              "ko",
+              "ke",
+              "ko",
+              "ko"
+            ],
+            "n": 7,
+            "onset": 6,
+            "vowel": 7,
+            "both": 6
+          },
+          "training_readout": {
+            "target": [
+              "ke",
+              "ke",
+              "ku",
+              "ko",
+              "ke",
+              "ko",
+              "ko"
+            ],
+            "pred": [
+              "ke",
+              "ke",
+              "ku",
+              "ko",
+              "ke",
+              "ko",
+              "ko"
+            ],
+            "n": 7,
+            "onset": 7,
+            "vowel": 7,
+            "both": 7
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 13.030020028767789,
+              "local_db": 21.313375627941866,
+              "motion_db": 16.16615443201888,
+              "worst_db": 33.42563325057577,
+              "voiced": 0.8387096774193549
+            },
+            "group": {
+              "global_db": 9.497292411060153,
+              "local_db": 13.707431149579174,
+              "motion_db": 15.47919925986288,
+              "worst_db": 15.059311711724627,
+              "voiced": 0.9368863955119214
+            },
+            "label": {
+              "global_db": 8.64977374239441,
+              "local_db": 11.446726229856376,
+              "motion_db": 14.793534741249381,
+              "worst_db": 12.514201788416592,
+              "voiced": 0.9326788218793829
+            },
+            "full": {
+              "global_db": 8.65561838286398,
+              "local_db": 11.460587481359752,
+              "motion_db": 14.832826897556286,
+              "worst_db": 12.528595248851284,
+              "voiced": 0.9340813464235624
+            },
+            "context": {
+              "global_db": 9.192097717886353,
+              "local_db": 12.475575644038221,
+              "motion_db": 15.438182343638625,
+              "worst_db": 14.462566404816698,
+              "voiced": 0.9298737727910238
+            },
+            "wrong": {
+              "global_db": 11.637411738486144,
+              "local_db": 18.31633470631698,
+              "motion_db": 16.23601096228763,
+              "worst_db": 20.930397767327037,
+              "voiced": 0.8485273492286115
+            }
+          }
+        },
+        {
+          "cv": [
+            "ma",
+            "ma",
+            "mi",
+            "ma",
+            "mu",
+            "me",
+            "ma"
+          ],
+          "t": [
+            0.178947,
+            0.594701,
+            1.02584,
+            1.441234,
+            1.843005,
+            2.2845299999999997,
+            2.734621
+          ],
+          "digest": "bab0fdf05f77c05b152034753f03e9d3cdb7cb6b7d5e79f8c87b211ef31210c8",
+          "name": "ma_ma_mi_ma_mu_me_ma.wav",
+          "calibration": {
+            "target": [
+              "ma",
+              "ma",
+              "mi",
+              "ma",
+              "mu",
+              "me",
+              "ma"
+            ],
+            "pred": [
+              "na",
+              "ma",
+              "mi",
+              "ma",
+              "mu",
+              "me",
+              "ma"
+            ],
+            "n": 7,
+            "onset": 6,
+            "vowel": 7,
+            "both": 6
+          },
+          "training_readout": {
+            "target": [
+              "ma",
+              "ma",
+              "mi",
+              "ma",
+              "mu",
+              "me",
+              "ma"
+            ],
+            "pred": [
+              "na",
+              "ma",
+              "mi",
+              "ma",
+              "nu",
+              "me",
+              "na"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 7,
+            "both": 4
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 9.846035085065648,
+              "local_db": 14.636318353219353,
+              "motion_db": 8.42882723354339,
+              "worst_db": 24.278267892429447,
+              "voiced": 0.9915397631133672
+            },
+            "group": {
+              "global_db": 7.520970809280711,
+              "local_db": 7.868945316465072,
+              "motion_db": 7.390284579093066,
+              "worst_db": 8.418949086648697,
+              "voiced": 0.9932318104906938
+            },
+            "label": {
+              "global_db": 7.222379598838414,
+              "local_db": 7.277183893538268,
+              "motion_db": 6.730136874249598,
+              "worst_db": 7.940343445458476,
+              "voiced": 0.9983079526226735
+            },
+            "full": {
+              "global_db": 7.224709528579502,
+              "local_db": 7.2780143719669885,
+              "motion_db": 6.740861574843788,
+              "worst_db": 7.943213367829474,
+              "voiced": 0.9983079526226735
+            },
+            "context": {
+              "global_db": 7.265367805237136,
+              "local_db": 7.1397184773317,
+              "motion_db": 6.721972708412227,
+              "worst_db": 7.607737160394845,
+              "voiced": 0.9949238578680203
+            },
+            "wrong": {
+              "global_db": 8.081088274883674,
+              "local_db": 8.607327009582908,
+              "motion_db": 7.245967342148215,
+              "worst_db": 9.40598130174743,
+              "voiced": 0.9915397631133672
+            }
+          }
+        },
+        {
+          "cv": [
+            "se",
+            "se",
+            "su",
+            "so",
+            "se",
+            "so",
+            "so"
+          ],
+          "t": [
+            0.23072499999999999,
+            0.6863579999999999,
+            1.158511,
+            1.596929,
+            2.045442,
+            2.505906,
+            2.96398
+          ],
+          "digest": "a5ddc180887547ce6a56afc0293e0a52a0052915cba8f61d4126f196d6f6bf6e",
+          "name": "se_se_su_so_se_so_so.wav",
+          "calibration": {
+            "target": [
+              "se",
+              "se",
+              "su",
+              "so",
+              "se",
+              "so",
+              "so"
+            ],
+            "pred": [
+              "sa",
+              "se",
+              "su",
+              "so",
+              "se",
+              "sa",
+              "so"
+            ],
+            "n": 7,
+            "onset": 7,
+            "vowel": 5,
+            "both": 5
+          },
+          "training_readout": {
+            "target": [
+              "se",
+              "se",
+              "su",
+              "so",
+              "se",
+              "so",
+              "so"
+            ],
+            "pred": [
+              "sa",
+              "se",
+              "su",
+              "so",
+              "se",
+              "so",
+              "so"
+            ],
+            "n": 7,
+            "onset": 7,
+            "vowel": 6,
+            "both": 6
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 15.316944695522109,
+              "local_db": 21.204865251735992,
+              "motion_db": 9.244711079505098,
+              "worst_db": 24.43310709776273,
+              "voiced": 0.7843450479233227
+            },
+            "group": {
+              "global_db": 9.111798660507128,
+              "local_db": 9.473159701023556,
+              "motion_db": 7.593699284548371,
+              "worst_db": 12.102971063813351,
+              "voiced": 0.9121405750798722
+            },
+            "label": {
+              "global_db": 8.853449636915311,
+              "local_db": 8.666987411434121,
+              "motion_db": 7.629663683582448,
+              "worst_db": 10.470055960310507,
+              "voiced": 0.9105431309904153
+            },
+            "full": {
+              "global_db": 8.851279086136202,
+              "local_db": 8.661921689160568,
+              "motion_db": 7.624152636939654,
+              "worst_db": 10.462139586849968,
+              "voiced": 0.9105431309904153
+            },
+            "context": {
+              "global_db": 8.674715406706905,
+              "local_db": 8.078054221913684,
+              "motion_db": 7.629673479551907,
+              "worst_db": 10.272929016998006,
+              "voiced": 0.8945686900958466
+            },
+            "wrong": {
+              "global_db": 19.609323624376923,
+              "local_db": 31.4866623499983,
+              "motion_db": 14.07017420389476,
+              "worst_db": 35.71862013090516,
+              "voiced": 0.8258785942492013
+            }
+          }
+        },
+        {
+          "cv": [
+            "ra",
+            "ra",
+            "ri",
+            "ra",
+            "ru",
+            "re",
+            "ra"
+          ],
+          "t": [
+            0.133542,
+            0.5405699999999999,
+            0.969143,
+            1.38751,
+            1.821,
+            2.268478,
+            2.667012
+          ],
+          "digest": "9aae34b79bc36516266fbc9e8b6a0bc793c2d4b480bc8e73068e635305e38d84",
+          "name": "ra_ra_ri_ra_ru_re_ra.wav",
+          "calibration": {
+            "target": [
+              "ra",
+              "ri",
+              "ra",
+              "ru",
+              "re",
+              "ra"
+            ],
+            "pred": [
+              "ra",
+              "ri",
+              "na",
+              "ru",
+              "ru",
+              "ra"
+            ],
+            "n": 6,
+            "onset": 5,
+            "vowel": 5,
+            "both": 4
+          },
+          "training_readout": {
+            "target": [
+              "ra",
+              "ri",
+              "ra",
+              "ru",
+              "re",
+              "ra"
+            ],
+            "pred": [
+              "ra",
+              "ri",
+              "na",
+              "ru",
+              "re",
+              "ra"
+            ],
+            "n": 6,
+            "onset": 5,
+            "vowel": 6,
+            "both": 5
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 10.661076375520974,
+              "local_db": 14.308327782511398,
+              "motion_db": 9.514720477931368,
+              "worst_db": 29.68726666292605,
+              "voiced": 0.9454855195911414
+            },
+            "group": {
+              "global_db": 9.554931354441367,
+              "local_db": 13.279501464118901,
+              "motion_db": 9.875392193179993,
+              "worst_db": 15.302127489424441,
+              "voiced": 0.948892674616695
+            },
+            "label": {
+              "global_db": 8.987994500750675,
+              "local_db": 12.16155042619518,
+              "motion_db": 10.54191675270328,
+              "worst_db": 16.87475305728087,
+              "voiced": 0.9557069846678024
+            },
+            "full": {
+              "global_db": 8.988322351882422,
+              "local_db": 12.15986998189567,
+              "motion_db": 10.523639660133908,
+              "worst_db": 16.874585575335107,
+              "voiced": 0.9557069846678024
+            },
+            "context": {
+              "global_db": 8.19707627087299,
+              "local_db": 10.174957572840075,
+              "motion_db": 10.057853718166248,
+              "worst_db": 11.926635103075755,
+              "voiced": 0.9608177172061328
+            },
+            "wrong": {
+              "global_db": 13.102605073157958,
+              "local_db": 19.875911571727944,
+              "motion_db": 11.077241958355701,
+              "worst_db": 30.373336035668494,
+              "voiced": 0.8858603066439523
+            }
+          }
+        },
+        {
+          "cv": [
+            "na",
+            "na",
+            "ni",
+            "na",
+            "nu",
+            "ne",
+            "na"
+          ],
+          "t": [
+            0.19886199999999998,
+            0.713539,
+            1.2638800000000001,
+            1.7402449999999998,
+            2.266067,
+            2.748737,
+            3.252186
+          ],
+          "digest": "7f1bf336ec6683ff7e3fc86f4645f8f67813a6187f05f0fb7a3de56041df297b",
+          "name": "na_na_ni_na_nu_ne_na.wav",
+          "calibration": {
+            "target": [
+              "na",
+              "na",
+              "ni",
+              "na",
+              "nu",
+              "ne",
+              "na"
+            ],
+            "pred": [
+              "ma",
+              "na",
+              "mi",
+              "na",
+              "nu",
+              "re",
+              "na"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 7,
+            "both": 4
+          },
+          "training_readout": {
+            "target": [
+              "na",
+              "na",
+              "ni",
+              "na",
+              "nu",
+              "ne",
+              "na"
+            ],
+            "pred": [
+              "na",
+              "na",
+              "mi",
+              "na",
+              "ne",
+              "ne",
+              "na"
+            ],
+            "n": 7,
+            "onset": 6,
+            "vowel": 6,
+            "both": 5
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 11.936461537749139,
+              "local_db": 16.586927823805073,
+              "motion_db": 10.00305474031391,
+              "worst_db": 32.13668804213525,
+              "voiced": 1.0
+            },
+            "group": {
+              "global_db": 9.163790969539527,
+              "local_db": 10.800992163594751,
+              "motion_db": 8.30774298202653,
+              "worst_db": 14.986872892613908,
+              "voiced": 0.9956584659913169
+            },
+            "label": {
+              "global_db": 8.802515828016665,
+              "local_db": 10.397988445281948,
+              "motion_db": 7.982375664106555,
+              "worst_db": 15.190170581966896,
+              "voiced": 1.0
+            },
+            "full": {
+              "global_db": 8.803154889266475,
+              "local_db": 10.399042028750978,
+              "motion_db": 7.994244067564883,
+              "worst_db": 15.194204882631908,
+              "voiced": 1.0
+            },
+            "context": {
+              "global_db": 8.863808544938916,
+              "local_db": 10.272453399276214,
+              "motion_db": 8.077189925908892,
+              "worst_db": 13.518925684097848,
+              "voiced": 1.0
+            },
+            "wrong": {
+              "global_db": 12.473376930216736,
+              "local_db": 17.329524860968682,
+              "motion_db": 10.448278011644836,
+              "worst_db": 21.127147630565275,
+              "voiced": 0.9319826338639653
+            }
+          }
+        },
+        {
+          "cv": [
+            "pe",
+            "pe",
+            "pu",
+            "po",
+            "pe",
+            "po",
+            "po"
+          ],
+          "t": [
+            0.18053999999999998,
+            0.715406,
+            1.272758,
+            1.825683,
+            2.379406,
+            2.945078,
+            3.496305
+          ],
+          "digest": "6b91888ad4add0cd213866311c8f6d074954694dc4c0f23e14edd114ca53ee5d",
+          "name": "pe_pe_pu_po_pe_po_po.wav",
+          "calibration": {
+            "target": [
+              "pe",
+              "pe",
+              "pu",
+              "po",
+              "pe",
+              "po",
+              "po"
+            ],
+            "pred": [
+              "ke",
+              "pe",
+              "ku",
+              "ko",
+              "ke",
+              "ko",
+              "ko"
+            ],
+            "n": 7,
+            "onset": 1,
+            "vowel": 7,
+            "both": 1
+          },
+          "training_readout": {
+            "target": [
+              "pe",
+              "pe",
+              "pu",
+              "po",
+              "pe",
+              "po",
+              "po"
+            ],
+            "pred": [
+              "ke",
+              "pe",
+              "ku",
+              "po",
+              "pa",
+              "po",
+              "ko"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 6,
+            "both": 3
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 14.589472668517836,
+              "local_db": 25.101488947890385,
+              "motion_db": 14.706475111734697,
+              "worst_db": 37.35964017737346,
+              "voiced": 0.8613728129205922
+            },
+            "group": {
+              "global_db": 9.623272893482879,
+              "local_db": 12.85688888807955,
+              "motion_db": 12.011062801108695,
+              "worst_db": 16.52431777351393,
+              "voiced": 0.901749663526245
+            },
+            "label": {
+              "global_db": 9.749680335297349,
+              "local_db": 12.204725324438554,
+              "motion_db": 13.033438028692862,
+              "worst_db": 15.273116154496591,
+              "voiced": 0.8882907133243607
+            },
+            "full": {
+              "global_db": 9.748270904408635,
+              "local_db": 12.20015003199573,
+              "motion_db": 13.024946428665114,
+              "worst_db": 15.267568574676627,
+              "voiced": 0.8882907133243607
+            },
+            "context": {
+              "global_db": 9.959955608383153,
+              "local_db": 12.262524862594708,
+              "motion_db": 12.987427878776833,
+              "worst_db": 14.019149184578147,
+              "voiced": 0.9219380888290714
+            },
+            "wrong": {
+              "global_db": 14.456824579506309,
+              "local_db": 23.26417403143478,
+              "motion_db": 14.59952047996722,
+              "worst_db": 29.25139564220086,
+              "voiced": 0.873485868102288
+            }
+          }
+        },
+        {
+          "cv": [
+            "me",
+            "me",
+            "mu",
+            "mo",
+            "me",
+            "mo",
+            "mo"
+          ],
+          "t": [
+            0.163015,
+            0.5694739999999999,
+            0.990032,
+            1.42002,
+            1.84939,
+            2.3066400000000002,
+            2.729635
+          ],
+          "digest": "41885632c29396fd3dd3b3d8c51be2049a6b30994f0c3d1db904f5e43e1e54e2",
+          "name": "me_me_mu_mo_me_mo_mo.wav",
+          "calibration": {
+            "target": [
+              "me",
+              "mu",
+              "mo",
+              "me",
+              "mo",
+              "mo"
+            ],
+            "pred": [
+              "me",
+              "mu",
+              "mo",
+              "me",
+              "mo",
+              "mo"
+            ],
+            "n": 6,
+            "onset": 6,
+            "vowel": 6,
+            "both": 6
+          },
+          "training_readout": {
+            "target": [
+              "me",
+              "mu",
+              "mo",
+              "me",
+              "mo",
+              "mo"
+            ],
+            "pred": [
+              "me",
+              "mu",
+              "mo",
+              "ne",
+              "mo",
+              "no"
+            ],
+            "n": 6,
+            "onset": 4,
+            "vowel": 6,
+            "both": 4
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 10.085232848009904,
+              "local_db": 14.648364689875516,
+              "motion_db": 7.7327026420303016,
+              "worst_db": 26.6356492925041,
+              "voiced": 0.9881956155143339
+            },
+            "group": {
+              "global_db": 7.984866916618241,
+              "local_db": 8.758019837750293,
+              "motion_db": 7.543642948944007,
+              "worst_db": 11.140718249329595,
+              "voiced": 0.9983136593591906
+            },
+            "label": {
+              "global_db": 7.640677921122101,
+              "local_db": 8.010918206827936,
+              "motion_db": 6.595914200061897,
+              "worst_db": 10.46690803073336,
+              "voiced": 0.9983136593591906
+            },
+            "full": {
+              "global_db": 7.643346089170834,
+              "local_db": 8.013670778557694,
+              "motion_db": 6.608510494451565,
+              "worst_db": 10.46948028433676,
+              "voiced": 0.9983136593591906
+            },
+            "context": {
+              "global_db": 7.768944972169023,
+              "local_db": 8.042079175114718,
+              "motion_db": 6.654248866139723,
+              "worst_db": 9.417078408660531,
+              "voiced": 1.0
+            },
+            "wrong": {
+              "global_db": 8.755093120641256,
+              "local_db": 9.659709500041068,
+              "motion_db": 7.219127654926002,
+              "worst_db": 11.145418155669114,
+              "voiced": 0.9949409780775716
+            }
+          }
+        },
+        {
+          "cv": [
+            "ka",
+            "ka",
+            "ki",
+            "ka",
+            "ku",
+            "ke",
+            "ka"
+          ],
+          "t": [
+            0.075,
+            0.46569,
+            0.9022939999999999,
+            1.295087,
+            1.740465,
+            2.1344049999999997,
+            2.537192
+          ],
+          "digest": "dec7bb442e0f0904b3fdcd4f188a9d04fc77761026a754ff77935c142414ffd3",
+          "name": "ka_ka_ki_ka_ku_ke_ka.wav",
+          "calibration": {
+            "target": [
+              "ka",
+              "ki",
+              "ka",
+              "ku",
+              "ke",
+              "ka"
+            ],
+            "pred": [
+              "ka",
+              "ki",
+              "ka",
+              "ku",
+              "ke",
+              "ka"
+            ],
+            "n": 6,
+            "onset": 6,
+            "vowel": 6,
+            "both": 6
+          },
+          "training_readout": {
+            "target": [
+              "ka",
+              "ki",
+              "ka",
+              "ku",
+              "ke",
+              "ka"
+            ],
+            "pred": [
+              "ko",
+              "ki",
+              "ka",
+              "ku",
+              "ke",
+              "ka"
+            ],
+            "n": 6,
+            "onset": 6,
+            "vowel": 5,
+            "both": 5
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 14.154177198485135,
+              "local_db": 20.372605612910284,
+              "motion_db": 17.282306568814406,
+              "worst_db": 22.3763220996978,
+              "voiced": 0.778169014084507
+            },
+            "group": {
+              "global_db": 11.441040482136037,
+              "local_db": 15.928024948616475,
+              "motion_db": 16.80047648063735,
+              "worst_db": 21.630802803054394,
+              "voiced": 0.9066901408450704
+            },
+            "label": {
+              "global_db": 10.257421565098225,
+              "local_db": 13.397523980980257,
+              "motion_db": 15.794947242514088,
+              "worst_db": 18.722744545022728,
+              "voiced": 0.9066901408450704
+            },
+            "full": {
+              "global_db": 10.262007371498846,
+              "local_db": 13.406250350810234,
+              "motion_db": 15.823320793324564,
+              "worst_db": 18.731035927372762,
+              "voiced": 0.9084507042253521
+            },
+            "context": {
+              "global_db": 10.087063187355529,
+              "local_db": 12.75163331141281,
+              "motion_db": 15.970802054985018,
+              "worst_db": 16.35424662009942,
+              "voiced": 0.9049295774647887
+            },
+            "wrong": {
+              "global_db": 13.758570349721746,
+              "local_db": 19.813495046043773,
+              "motion_db": 17.850088040649645,
+              "worst_db": 23.376548498385365,
+              "voiced": 0.7834507042253521
+            }
+          }
+        },
+        {
+          "cv": [
+            "re",
+            "re",
+            "ru",
+            "ro",
+            "re",
+            "ro",
+            "ro"
+          ],
+          "t": [
+            0.098,
+            0.504458,
+            0.932393,
+            1.3383019999999999,
+            1.7404670000000002,
+            2.1730950000000004,
+            2.5786149999999997
+          ],
+          "digest": "bb8efea9d05ed8e38508475ec753a9203e0c590a17987ca339cfaf81928bcdf1",
+          "name": "re_re_ru_ro_re_ro_ro.wav",
+          "calibration": {
+            "target": [
+              "re",
+              "ru",
+              "ro",
+              "re",
+              "ro",
+              "ro"
+            ],
+            "pred": [
+              "re",
+              "ru",
+              "ro",
+              "re",
+              "ro",
+              "ro"
+            ],
+            "n": 6,
+            "onset": 6,
+            "vowel": 6,
+            "both": 6
+          },
+          "training_readout": {
+            "target": [
+              "re",
+              "ru",
+              "ro",
+              "re",
+              "ro",
+              "ro"
+            ],
+            "pred": [
+              "re",
+              "ru",
+              "ro",
+              "re",
+              "ro",
+              "ro"
+            ],
+            "n": 6,
+            "onset": 6,
+            "vowel": 6,
+            "both": 6
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 9.633321689557969,
+              "local_db": 12.85405082744727,
+              "motion_db": 10.284241807016768,
+              "worst_db": 27.683585744589163,
+              "voiced": 0.9461805555555556
+            },
+            "group": {
+              "global_db": 9.06467944499832,
+              "local_db": 11.009941109464535,
+              "motion_db": 10.199388096722975,
+              "worst_db": 14.800823971999147,
+              "voiced": 0.9548611111111112
+            },
+            "label": {
+              "global_db": 9.239968902273894,
+              "local_db": 10.792355581343687,
+              "motion_db": 10.43236799865405,
+              "worst_db": 17.7038163323232,
+              "voiced": 0.9565972222222222
+            },
+            "full": {
+              "global_db": 9.242182613272368,
+              "local_db": 10.787245676594654,
+              "motion_db": 10.40873040311897,
+              "worst_db": 17.696187233824705,
+              "voiced": 0.9565972222222222
+            },
+            "context": {
+              "global_db": 9.237717798669975,
+              "local_db": 10.170881929150346,
+              "motion_db": 10.595538632766326,
+              "worst_db": 13.748274219754178,
+              "voiced": 0.9618055555555556
+            },
+            "wrong": {
+              "global_db": 13.551575149760998,
+              "local_db": 19.96765798221097,
+              "motion_db": 11.658389836527018,
+              "worst_db": 29.362945700100784,
+              "voiced": 0.9027777777777778
+            }
+          }
+        },
+        {
+          "cv": [
+            "sa",
+            "sa",
+            "si",
+            "sa",
+            "su",
+            "se",
+            "sa"
+          ],
+          "t": [
+            0.221166,
+            0.615451,
+            1.029684,
+            1.424003,
+            1.8613389999999999,
+            2.277962,
+            2.674671
+          ],
+          "digest": "821b2d43d88b733f12a62eefa1fa22487de220d6719288da56cf70b27611ea84",
+          "name": "sa_sa_si_sa_su_se_sa.wav",
+          "calibration": {
+            "target": [
+              "sa",
+              "sa",
+              "si",
+              "sa",
+              "su",
+              "se",
+              "sa"
+            ],
+            "pred": [
+              "sa",
+              "sa",
+              "si",
+              "sa",
+              "su",
+              "se",
+              "sa"
+            ],
+            "n": 7,
+            "onset": 7,
+            "vowel": 7,
+            "both": 7
+          },
+          "training_readout": {
+            "target": [
+              "sa",
+              "sa",
+              "si",
+              "sa",
+              "su",
+              "se",
+              "sa"
+            ],
+            "pred": [
+              "sa",
+              "sa",
+              "si",
+              "so",
+              "su",
+              "se",
+              "sa"
+            ],
+            "n": 7,
+            "onset": 7,
+            "vowel": 6,
+            "both": 6
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 13.331132428757517,
+              "local_db": 19.18437730646974,
+              "motion_db": 9.568936050166464,
+              "worst_db": 21.643393763498445,
+              "voiced": 0.7350877192982456
+            },
+            "group": {
+              "global_db": 7.5128578017682885,
+              "local_db": 9.100827589881533,
+              "motion_db": 8.245811745558587,
+              "worst_db": 15.193417036962078,
+              "voiced": 0.875438596491228
+            },
+            "label": {
+              "global_db": 7.423719233992962,
+              "local_db": 8.688332810328381,
+              "motion_db": 8.398911755561382,
+              "worst_db": 13.672507513720442,
+              "voiced": 0.8736842105263158
+            },
+            "full": {
+              "global_db": 7.423045494535981,
+              "local_db": 8.687348808632855,
+              "motion_db": 8.404959879341265,
+              "worst_db": 13.680094901906974,
+              "voiced": 0.8736842105263158
+            },
+            "context": {
+              "global_db": 7.445761613311046,
+              "local_db": 7.646602014968598,
+              "motion_db": 8.346768764843352,
+              "worst_db": 8.490112209419996,
+              "voiced": 0.887719298245614
+            },
+            "wrong": {
+              "global_db": 18.571834627274164,
+              "local_db": 29.90284279131383,
+              "motion_db": 13.552243680764116,
+              "worst_db": 36.457030674381656,
+              "voiced": 0.7719298245614035
+            }
+          }
+        },
+        {
+          "cv": [
+            "pa",
+            "pa",
+            "pi",
+            "pa",
+            "pu",
+            "pe",
+            "pa"
+          ],
+          "t": [
+            0.380484,
+            0.885553,
+            1.388284,
+            1.914917,
+            2.438363,
+            2.954638,
+            3.504311
+          ],
+          "digest": "7f6b3f83edc13326ef8d537ab02b178c84bd0cdd74110419c38411587cbed66f",
+          "name": "pa_pa_pi_pa_pu_pe_pa.wav",
+          "calibration": {
+            "target": [
+              "pa",
+              "pa",
+              "pi",
+              "pa",
+              "pu",
+              "pe",
+              "pa"
+            ],
+            "pred": [
+              "pa",
+              "pa",
+              "pi",
+              "pa",
+              "pu",
+              "pe",
+              "pa"
+            ],
+            "n": 7,
+            "onset": 7,
+            "vowel": 7,
+            "both": 7
+          },
+          "training_readout": {
+            "target": [
+              "pa",
+              "pa",
+              "pi",
+              "pa",
+              "pu",
+              "pe",
+              "pa"
+            ],
+            "pred": [
+              "ka",
+              "pa",
+              "pi",
+              "pa",
+              "pu",
+              "pe",
+              "pa"
+            ],
+            "n": 7,
+            "onset": 6,
+            "vowel": 7,
+            "both": 6
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 17.689308505769116,
+              "local_db": 31.37430504288168,
+              "motion_db": 16.594773645975597,
+              "worst_db": 41.66004209160115,
+              "voiced": 0.8394886363636364
+            },
+            "group": {
+              "global_db": 11.124708549621333,
+              "local_db": 17.810255947191454,
+              "motion_db": 13.634982925718662,
+              "worst_db": 18.795200010927633,
+              "voiced": 0.8835227272727273
+            },
+            "label": {
+              "global_db": 9.396390683004016,
+              "local_db": 13.46736197661898,
+              "motion_db": 12.224653510127919,
+              "worst_db": 14.375234522136541,
+              "voiced": 0.8764204545454546
+            },
+            "full": {
+              "global_db": 9.39708178849406,
+              "local_db": 13.469067114996065,
+              "motion_db": 12.234549408147853,
+              "worst_db": 14.375910134966528,
+              "voiced": 0.8778409090909091
+            },
+            "context": {
+              "global_db": 9.36787131338696,
+              "local_db": 12.97557853907839,
+              "motion_db": 11.93174553949473,
+              "worst_db": 14.255446306558545,
+              "voiced": 0.890625
+            },
+            "wrong": {
+              "global_db": 16.157730588778715,
+              "local_db": 27.80878799194744,
+              "motion_db": 14.49516838522179,
+              "worst_db": 30.56804299510037,
+              "voiced": 0.8522727272727273
+            }
+          }
+        },
+        {
+          "cv": [
+            "ne",
+            "ne",
+            "nu",
+            "no",
+            "ne",
+            "no",
+            "no"
+          ],
+          "t": [
+            0.096,
+            0.5370219999999999,
+            1.0098099999999999,
+            1.436041,
+            1.8703420000000002,
+            2.336104,
+            2.778788
+          ],
+          "digest": "570dca9897b1afd70ef6698f872f986fea12e3a771dc3d1402016d580ffea896",
+          "name": "ne_ne_nu_no_ne_no_no.wav",
+          "calibration": {
+            "target": [
+              "ne",
+              "nu",
+              "no",
+              "ne",
+              "no",
+              "no"
+            ],
+            "pred": [
+              "me",
+              "mu",
+              "mo",
+              "me",
+              "mo",
+              "ma"
+            ],
+            "n": 6,
+            "onset": 0,
+            "vowel": 5,
+            "both": 0
+          },
+          "training_readout": {
+            "target": [
+              "ne",
+              "nu",
+              "no",
+              "ne",
+              "no",
+              "no"
+            ],
+            "pred": [
+              "ne",
+              "nu",
+              "no",
+              "ne",
+              "no",
+              "no"
+            ],
+            "n": 6,
+            "onset": 6,
+            "vowel": 6,
+            "both": 6
+          },
+          "quality": {
+            "vowel": {
+              "global_db": 11.359999500001221,
+              "local_db": 16.52703150202415,
+              "motion_db": 9.416023863956253,
+              "worst_db": 26.902221281113157,
+              "voiced": 0.9918831168831169
+            },
+            "group": {
+              "global_db": 9.759345327774762,
+              "local_db": 10.269300782036755,
+              "motion_db": 8.215427567869089,
+              "worst_db": 13.546944262321743,
+              "voiced": 1.0
+            },
+            "label": {
+              "global_db": 10.060895078904785,
+              "local_db": 10.562901546608462,
+              "motion_db": 7.697257297838417,
+              "worst_db": 13.858189676831135,
+              "voiced": 0.9983766233766234
+            },
+            "full": {
+              "global_db": 10.062024660445843,
+              "local_db": 10.560430411635956,
+              "motion_db": 7.704423504130053,
+              "worst_db": 13.85470222986807,
+              "voiced": 0.9983766233766234
+            },
+            "context": {
+              "global_db": 10.210295199959415,
+              "local_db": 10.872258851388278,
+              "motion_db": 7.898564081981552,
+              "worst_db": 13.803144010331724,
+              "voiced": 0.9983766233766234
+            },
+            "wrong": {
+              "global_db": 11.203860044959784,
+              "local_db": 13.908859871991444,
+              "motion_db": 10.285190746302172,
+              "worst_db": 15.623652285610314,
+              "voiced": 0.8993506493506493
+            }
+          }
+        }
+      ],
+      "predictions": [
+        {
+          "context": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "ri",
+              "pe",
+              "ku",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 5,
+            "vowel": 5,
+            "both": 4
+          },
+          "full": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "ri",
+              "pa",
+              "pa",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 7,
+            "both": 4
+          },
+          "group": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "ri",
+              "pa",
+              "pa",
+              "sa",
+              "ra",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 3,
+            "vowel": 7,
+            "both": 3
+          },
+          "vowel": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "ri",
+              "me",
+              "re",
+              "re",
+              "ra",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 2,
+            "vowel": 4,
+            "both": 2
+          },
+          "label": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "ri",
+              "pa",
+              "pa",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 4,
+            "vowel": 7,
+            "both": 4
+          },
+          "plain": {
+            "target": [
+              "na",
+              "mi",
+              "ga",
+              "ka",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "pred": [
+              "na",
+              "mi",
+              "pe",
+              "ku",
+              "sa",
+              "na",
+              "ru"
+            ],
+            "n": 7,
+            "onset": 6,
+            "vowel": 5,
+            "both": 5
+          }
+        },
+        {
+          "context": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "su",
+              "mu",
+              "ma",
+              "so",
+              "ra",
+              "ru"
+            ],
+            "n": 6,
+            "onset": 2,
+            "vowel": 2,
+            "both": 1
+          },
+          "full": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "su",
+              "me",
+              "mo",
+              "so",
+              "pa",
+              "ru"
+            ],
+            "n": 6,
+            "onset": 2,
+            "vowel": 3,
+            "both": 1
+          },
+          "group": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "pu",
+              "me",
+              "mo",
+              "so",
+              "ra",
+              "ru"
+            ],
+            "n": 6,
+            "onset": 2,
+            "vowel": 3,
+            "both": 1
+          },
+          "vowel": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "nu",
+              "ru",
+              "ma",
+              "ro",
+              "ra",
+              "ru"
+            ],
+            "n": 6,
+            "onset": 0,
+            "vowel": 2,
+            "both": 0
+          },
+          "label": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "su",
+              "me",
+              "ma",
+              "so",
+              "pa",
+              "ru"
+            ],
+            "n": 6,
+            "onset": 2,
+            "vowel": 2,
+            "both": 1
+          },
+          "plain": {
+            "target": [
+              "ki",
+              "mi",
+              "no",
+              "so",
+              "ba",
+              "ni"
+            ],
+            "pred": [
+              "su",
+              "mu",
+              "ma",
+              "so",
+              "pa",
+              "mu"
+            ],
+            "n": 6,
+            "onset": 2,
+            "vowel": 2,
+            "both": 1
+          }
+        },
+        {
+          "context": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "se",
+              "pu",
+              "na",
+              "ra",
+              "sa",
+              "pu"
+            ],
+            "n": 6,
+            "onset": 2,
+            "vowel": 5,
+            "both": 1
+          },
+          "full": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "se",
+              "pu",
+              "ne",
+              "pa",
+              "sa",
+              "ku"
+            ],
+            "n": 6,
+            "onset": 3,
+            "vowel": 4,
+            "both": 2
+          },
+          "group": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "se",
+              "pu",
+              "na",
+              "pa",
+              "sa",
+              "pu"
+            ],
+            "n": 6,
+            "onset": 2,
+            "vowel": 5,
+            "both": 1
+          },
+          "vowel": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "ne",
+              "ru",
+              "me",
+              "re",
+              "ra",
+              "ru"
+            ],
+            "n": 6,
+            "onset": 0,
+            "vowel": 3,
+            "both": 0
+          },
+          "label": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "se",
+              "pu",
+              "ne",
+              "pa",
+              "sa",
+              "ku"
+            ],
+            "n": 6,
+            "onset": 3,
+            "vowel": 4,
+            "both": 2
+          },
+          "plain": {
+            "target": [
+              "sa",
+              "ku",
+              "ra",
+              "ga",
+              "sa",
+              "ku"
+            ],
+            "pred": [
+              "se",
+              "pu",
+              "ne",
+              "pe",
+              "sa",
+              "pu"
+            ],
+            "n": 6,
+            "onset": 2,
+            "vowel": 3,
+            "both": 1
+          }
+        },
+        {
+          "context": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "so",
+              "ne",
+              "pe",
+              "su",
+              "ma"
+            ],
+            "n": 5,
+            "onset": 3,
+            "vowel": 2,
+            "both": 2
+          },
+          "full": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "so",
+              "ne",
+              "pe",
+              "su",
+              "me"
+            ],
+            "n": 5,
+            "onset": 3,
+            "vowel": 2,
+            "both": 2
+          },
+          "group": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "so",
+              "na",
+              "pe",
+              "su",
+              "re"
+            ],
+            "n": 5,
+            "onset": 2,
+            "vowel": 3,
+            "both": 2
+          },
+          "vowel": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "no",
+              "ne",
+              "re",
+              "ru",
+              "ru"
+            ],
+            "n": 5,
+            "onset": 0,
+            "vowel": 3,
+            "both": 0
+          },
+          "label": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "so",
+              "ne",
+              "pe",
+              "su",
+              "me"
+            ],
+            "n": 5,
+            "onset": 3,
+            "vowel": 2,
+            "both": 2
+          },
+          "plain": {
+            "target": [
+              "so",
+              "ra",
+              "ga",
+              "su",
+              "mu"
+            ],
+            "pred": [
+              "sa",
+              "ne",
+              "pe",
+              "su",
+              "ma"
+            ],
+            "n": 5,
+            "onset": 3,
+            "vowel": 1,
+            "both": 1
+          }
+        },
+        {
+          "context": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "su",
+              "na",
+              "ro",
+              "na",
+              "ka"
+            ],
+            "n": 5,
+            "onset": 4,
+            "vowel": 5,
+            "both": 4
+          },
+          "full": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "su",
+              "na",
+              "ro",
+              "na",
+              "pa"
+            ],
+            "n": 5,
+            "onset": 3,
+            "vowel": 5,
+            "both": 3
+          },
+          "group": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "su",
+              "ra",
+              "ro",
+              "ra",
+              "pa"
+            ],
+            "n": 5,
+            "onset": 1,
+            "vowel": 5,
+            "both": 1
+          },
+          "vowel": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "nu",
+              "re",
+              "ro",
+              "ra",
+              "re"
+            ],
+            "n": 5,
+            "onset": 0,
+            "vowel": 3,
+            "both": 0
+          },
+          "label": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "su",
+              "na",
+              "ro",
+              "na",
+              "pa"
+            ],
+            "n": 5,
+            "onset": 3,
+            "vowel": 5,
+            "both": 3
+          },
+          "plain": {
+            "target": [
+              "su",
+              "na",
+              "no",
+              "na",
+              "ka"
+            ],
+            "pred": [
+              "su",
+              "na",
+              "ro",
+              "na",
+              "ka"
+            ],
+            "n": 5,
+            "onset": 4,
+            "vowel": 5,
+            "both": 4
+          }
+        }
+      ]
+    }
+  }
+}
