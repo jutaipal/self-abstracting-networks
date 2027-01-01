@@ -8,6 +8,9 @@ self-abstraction loop (`SANSession`)**:
   - Tier 2 (`SymbolicASAWorker`, `ParallelEKIScoutWorker`, `SymmetryReformulatorWorker`,
     `VisionaryRedTeamWorker`): autonomous specialists operationalizing `ParallelEKITheory.lean`.
   - Tier 3 (`CrystalFluidConsolidator`): bidirectional Crystal <-> Fluid consolidation.
+
+Optional experiment timing and release checks use ExperimentCalendar and
+StableRelease. See benchmarks/hasa_anytime/README.md for assumptions and replay.
 """
 from __future__ import annotations
 
