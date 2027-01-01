@@ -126,3 +126,5 @@ diff -qr results "$work/results"
 For readback alone run `nohup python verify.py "$work/inputs" results`. Compressed bytes can depend on the gzip or zlib version. The brief is reproducible with ReportLab 4.4.10 using `nohup python brief.py` on the committed results.
 
 Seven new tests, 29 existing urHASA tests, 24 polynomial tests and 12 projector functions passed. The main sweep took about 65 seconds after loading, peaking near 400 MiB RSS, the 396 controls 116 seconds, and translating three whole versions of the primary fly took about 16 seconds. CPU timings on a shared host are illustrative. Rerunning ordinary SAN tests does not require the source archives.
+
+[Tests on actual neuronal responses](responses/README.md) compare graph compositions with recorded worm stimulation responses and test timing transfer in larval sensory recordings.
