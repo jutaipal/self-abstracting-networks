@@ -8,6 +8,8 @@ This follow-up to the [urHASA writer](../README.md) studies the missing alignmen
 
 ## What is supplied and what is inferred
 
+[Calibrating the noise allowance](Calibration.lean) and [choosing whether to repeat](RepeatChoice.lean) cover historical replicate pairs and priced probes. See the [sampling assumptions and tests](../calibration/README.md).
+
 The [noisy observation extension](../noise/README.md) treats incomplete tables, bounded false answers, per-expression error and optimal adaptive acquisition. [Uncertain](Uncertain.lean), [NoisePlan](NoisePlan.lean) and [Repeat](Repeat.lean) have a [separate Lean audit](noise_audit.txt).
 
 The follow-up [finite implementation and nested tests](../discovery/README.md) now infer the candidate maps and the common fragment from local observation tables through `UrHASA.discover`. The historical proofs and five-symbol checks below predate that implementation.

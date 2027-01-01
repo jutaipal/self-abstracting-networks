@@ -21,6 +21,8 @@ for name, fn in runpy.run_path("tests/test_universal_math_graph_projector.py").i
         suite.addTest(unittest.FunctionTestCase(fn))
 raise SystemExit(not unittest.TextTestRunner().run(suite).wasSuccessful())
 PY
+python3 "$root/calibration/exact.py" > "$out/risk.tsv"
+cmp "$root/calibration/results/risk.tsv" "$out/risk.tsv"
 python3 -m benchmarks.urhasa.calibration.run "$out"
 for f in summary.json scores.tsv audit.json.gz; do
     cmp "$root/calibration/results/$f" "$out/$f"

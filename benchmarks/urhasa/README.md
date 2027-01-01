@@ -10,6 +10,8 @@ On the binary Boolean development example it invented `N(x,x)` while writing in 
 
 ## Use a pair of languages
 
+[Calibrate from archived repeats](calibration/README.md) with `UrHASA.calibrated` to compare a repeat, a new probe and stopping under one budget.
+
 For acoustic or other measured action effects, [UrHASA.interventions](voice/README.md) matches hidden controls and checks proposed edits on held-out cases.
 
 For missing or contradictory measurements, [UrHASA.noisy](noise/README.md) derives the uniformly translatable expressions and selects the next experiment under a hard budget and permitted translation error.

@@ -218,3 +218,14 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** Expected equality held only for predicting the nonzero row. In the four other folds the nonzero row is available to the donor and contributes d/4. Mean squared error is d²/4, versus d²/5 under zero and 4d²/25 when all donor rows are used.
 - **Temporary workaround** None.
 - **Required regression test** Check all three analytic expectations separately in each direction.
+
+## UR-N02 · Minimum-disagreement comparison
+
+- **ID** UR-N02, **date** 2027-01-01, **branch/base** urHASA at e2f0985.
+- **Severity** P2, optional benchmark only. **Status** Awaiting approval to correct the draft.
+- **Location** benchmarks/urhasa/calibration/risk.py:38 in the uncommitted comparison draft.
+- **Minimal reproducer** With failure imported from benchmarks.urhasa.calibration.exact, evaluate `failure(5, 4, 1)`.
+- **Observed symptom and impact** TypeError for a missing argument p. The minimum-disagreement comparison stopped at the first nonempty archive. The other experiments are independent of this baseline.
+- **Root cause** The draft passed only the horizon, number of blocks and rank to the four-argument function.
+- **Temporary workaround** Leave this comparator unreported. The primary rank calculation and shared-bias controls run separately.
+- **Required regression test** Verify all 90 rows, including empty archives and nonzero flip rates, against a direct check of the minimum order statistic.
