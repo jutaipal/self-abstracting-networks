@@ -1,0 +1,21 @@
+{
+  "date": "2027-01-01",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "base": "f963e036e50dd6dfe8a2defaaa4e0f6902076312",
+  "branch": "urHASA-connectome-mdl",
+  "research_commits": [
+    "dc275b7b0717bee58d6d0d251dcc6bbca28e92a6",
+    "b828fc3163b1a05ec7ed2e2895892f7aec9ae7ca",
+    "c0cdd5e11848df75c601e0235390c10c75f86640",
+    "9f12c18ab65a0fd640e7e6fdaeec70403943537a",
+    "7c1deb09cc87c244efe0e3cd15bbac5dd1c348f7"
+  ],
+  "prompts": [
+    "OK, but does the model reproduce the input output relationship of the connectomes. Also, can you load actual neuronal recordings for the worm and fly and use urH-ASA to derive the computational hierarchy itself, without supplying the segmentation? Test which math operations are needed to predict held-out responses."
+  ],
+  "approval": {
+    "question": "The fly fits and trial predictions finished, but my new summary script reused the stimulus variable for a comparison vector. That stopped the final JSON export. Your coding instructions ask for approval before corrections. May I rename that variable and rerun the checks?",
+    "answer": "Yes, correct it and rerun"
+  }
+}
