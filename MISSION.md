@@ -99,3 +99,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Derive graph invariants before interpreting them · 1 January 2027
 
 [Graph-first urHASA study](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/graph_origin/README.md) on `rsgl-replicated-graph-injection` recovers the space of reference-independent contrasts from graph actions. A transverse geometry exposes a linear term invisible on a line. Scalar readouts still leave scale ambiguous. With the main code, sharing the path formula alone ties the shortest full program. Require any cross-domain gain to beat this baseline after pricing the language and the calibrations.
+
+## Distinguish prediction from a change of language · 1 January 2027
+
+[Two-reading urHASA experiment](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/graph_origin/unanchored/README.md) on `rsgl-replicated-graph-injection` resolved the four scalar fits only after adding a mechanical reference. Relative impulse reversal defeats every case. Arbitrary task splits and within-formula vocabularies preserve predictions. [Observer-only control](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/graph_origin/unanchored/observer/README.md) detects memory in a scalar projection, yet a purely visible recurrence matches the hidden model exactly. Require an intervention on which the two accounts disagree before inferring the mechanism.

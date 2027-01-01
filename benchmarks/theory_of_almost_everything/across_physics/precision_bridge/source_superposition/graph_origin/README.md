@@ -1,5 +1,7 @@
 # From interaction graphs to physics predictions
 
+**Follow-up** · [Two readings without a phase anchor](unanchored/README.md) · [Can an observer see hidden dynamics through the projection?](unanchored/observer/README.md)
+
 1 January 2027 · [Protocol](PROTOCOL.md) · [Graph invariants](out/topology.tsv) · [Predictions](out/transfer.tsv) · [MDL comparison](out/mdl.tsv) · [Replay](#replay) · [Earlier two-source experiment](../README.md)
 
 **A reusable loop rule emerged. The evidence does not identify one underlying theory of quantum mechanics and gravity.** The graph and its local transformation tables determined the phase combinations that survive arbitrary choices of local reference. Weighted simulations then identified the cosine response and inverse-distance kernel in a supplied family. Without calibrated phases a change of scale produces exactly the same interference and different predictions for the separate parts. Even with calibration the static gravitational clock needs an extra law.

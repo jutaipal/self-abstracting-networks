@@ -1,5 +1,7 @@
 # The Theory of Almost Everything across physics
 
+**Follow-up** · [Two readings without a phase anchor](precision_bridge/source_superposition/graph_origin/unanchored/README.md) · [Can an observer see hidden dynamics through the projection?](precision_bridge/source_superposition/graph_origin/unanchored/observer/README.md)
+
 **Does the graph supply a shorter joint theory?** [urHASA reverse search](precision_bridge/source_superposition/graph_origin/README.md) tests unseen cycles, a phase calibration ablation and decodable math, graph and mixed programs.
 
 **What fixes the two-mass prediction?** [Weak-field H-ASA study](precision_bridge/source_superposition/README.md) reports a failed absolute rubidium-phase check and derives a conditional four-fringe test with explicit counterexamples.
