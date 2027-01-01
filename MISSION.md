@@ -56,6 +56,8 @@ Everything about *how* you solve the problem is free. Only these scientific inte
 
 ## urHASA branch objective
 
+[Fixed graph and one-example transfer](benchmarks/urhasa/loop/README.md) connects numerical composition, writer compilation, gradient training and independent noise estimates. Reuse resolves one unknown sign from one clean label. Two possible rules and two signs require a second informative question. Compare next against direct extraction under changes in prior reliability.
+
 [Primitive induction](benchmarks/urhasa/induction/README.md) recovers digit transitions, comparison and role exchange from opaque answers. The next test is whether active observation can identify the same operations from sparse evidence when no query exposes a complete register.
 
 [Quantity and operation](benchmarks/urhasa/quantity/README.md) tests whether anonymous strings reveal distinct evidence and action rules. A signed sum with either local composition or the writer passed the unseen reversal test. Remove exact matched edits next and check how much evidence is needed to identify the operation.
