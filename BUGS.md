@@ -218,3 +218,7 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Cause** Ranking within each parent avoided a function shared with a chain where possible. Ordering parents by margin omitted the global preference for an unaliased candidate. In 85501/0 it selects alias 24063 instead of 4153. In 85503/1 it selects alias 23915 instead of 17247.
 - **Temporary handling** Exclude only the extra stress transfer comparison. Do not disable the assertion or expose additional answers.
 - **Regression needed** Enforce unaliased preference across parents before margin, then verify exact query and input agreement for all 48 histories and unchanged outputs for the first two cohorts.
+
+### UR-BR-01 resolution, 2027-01-01
+
+The parent policy now prefers unaliased requests before comparing separation margins. Reran all three cohorts and the complete independent audit. All 48 input and tree identities matched the frozen choices, the original transfer files were byte-identical, and the two new stress files also reproduced exactly. No test remains excluded.

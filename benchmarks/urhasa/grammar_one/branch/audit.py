@@ -1,6 +1,5 @@
-"""Verify raw responses in the two transfer cohorts and every stress intervention."""
+"""Verify raw responses in the three transfer cohorts and every stress intervention."""
 from unittest import TestSuite,TextTestRunner
-from unittest.mock import patch
 from collections import Counter
 from itertools import product
 import numpy as np
@@ -12,15 +11,10 @@ import data
 
 
 def verify():
-    # The optional parent-specific stress comparison has its own provenance.
-    # Scope only the downstream numerical replay to completed transfer cohorts.
-    tests_to_run=[tests.Audit(n) for n in sorted(dir(tests.Audit))
-                  if n.startswith('test_') and n!='test_direct_sensor_and_predictions']
+    tests_to_run=[tests.Audit(n) for n in sorted(dir(tests.Audit)) if n.startswith('test_')]
     if not TextTestRunner(verbosity=2).run(TestSuite(tests_to_run)).wasSuccessful():
         raise SystemExit(1)
     cohorts=list(tests.groups())
-    with patch.object(tests,'groups',return_value=iter(cohorts[:2])):
-        tests.Audit('test_direct_sensor_and_predictions').debug()
     verified=Counter()
     for name,items in cohorts:
         guard=tests.load(name+'_guard')['worlds']
@@ -56,7 +50,7 @@ def verify():
                     assert fit['other_parents']==req['other_parents']
                     verified['raw_to_request']+=1
                 verified['questions']+=1
-    print(dict(verified),'plus direct transfer checks on primary and replica')
+    print(dict(verified),'plus direct transfer checks on primary, replica and stress')
 
 
 if __name__=='__main__':

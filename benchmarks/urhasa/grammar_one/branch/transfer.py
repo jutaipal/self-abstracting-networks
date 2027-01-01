@@ -38,7 +38,8 @@ def policies(cat,free,tied,known,pool):
         p = design(cat,free*mask,tied,known,pool)
         if p['status']=='ask':
             requests[key] = (p,own)
-    ordered = sorted(requests,key=lambda n:(-requests[n][0]['margin'],
+    ordered = sorted(requests,key=lambda n:(not requests[n][0]['unaliased'],
+                                            -requests[n][0]['margin'],
                                             requests[n][0]['row'],requests[n][0]['index']))
     shared = gate(['global'])
     local = gate(ordered)
@@ -46,7 +47,7 @@ def policies(cat,free,tied,known,pool):
     lp = local.plan(1).experiment
     assert sp.args==lp.args==(1,) and sp.side==lp.side=='left'
     # A single global gate is testable at any site. Under independent gates
-    # urH-ASA ties on guaranteed coverage, broken by ordered numerical margin.
+    # urH-ASA ties on guaranteed coverage, preferring unique witnesses before margin.
     return shared,sp,local,lp,requests[lp.name]
 
 

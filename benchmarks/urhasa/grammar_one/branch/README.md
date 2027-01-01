@@ -4,7 +4,7 @@
 
 [Brief](output/pdf/One_experiment_for_two_branches.pdf) · [Opening study](../README.md) · [Protocol](PROTOCOL.md) · [Stress plan](STRESS.md) · [Guarded transfer](TRANSFER.md) · [All numerical results](results/)
 
-1 January 2027. Jussi Taipale and OpenAI Codex, GPT-6, reasoning setting unavailable. SAN urHASA-training-loop from b9a07ec, H-ASA 0.5.0, contract 0.1. This is a new synthetic benchmark. No public API, defaults or main changes. No paid inference or GPU. A CPU run takes a few minutes with one BLAS thread. The analytic arguments below and the finite checks are separate from [the earlier Lean result](../Grammar.lean). A new optional proof draft stopped at a rewrite under a lambda and is excluded.
+1 January 2027. Jussi Taipale and OpenAI Codex, GPT-6, reasoning setting unavailable. SAN urHASA-training-loop from b9a07ec, H-ASA 0.5.0, contract 0.1. This is a new synthetic benchmark. No public API, defaults or main changes. No paid inference or GPU. A CPU run takes a few minutes with one BLAS thread. The analytic arguments below and the finite checks are separate from [the earlier Lean result](../Grammar.lean). [OneProbe.lean](OneProbe.lean) now proves six results, including exact separation with one observation and the two-site obstruction. Lean 4.16.0 checks both files.
 
 ## Chronology and boundary
 
@@ -83,14 +83,15 @@ Run with the repository root on PYTHONPATH from benchmarks/urhasa/grammar_one, u
 nohup python -m branch.freeze > freeze.log 2>&1
 nohup python -m branch.score > score.log 2>&1
 nohup python -m branch.stress > stress.log 2>&1
-nohup python -c "from branch.transfer import run; run('primary'); run('replica')" > guarded.log 2>&1
+nohup python -m branch.transfer > guarded.log 2>&1
+nohup lean branch/OneProbe.lean > proof.log 2>&1
 nohup sha256sum -c branch/{FROZEN,PRIMARY,STRESS,TRANSFER}.sha256 > replay.log 2>&1
 nohup python -m branch.audit > audit.log 2>&1
 nohup python -m branch.one_probe 85301 0 > request.log 2>&1
 nohup python -m branch.one_probe 85301 0 --answer 16300 > conclusion.log 2>&1
 ```
 
-[UR-BR-01](../../../../BUGS.md) affects only the additional parent-planner transfer comparison on the stress banks. Two proposed questions differ from the frozen selection. The assertion stops that extra comparison. Calling branch.transfer without arguments also attempts it. The verified commands above cover the two completed transfer cohorts. No stress one-shot score is inferred. The structural stress results use the original frozen question priority. [Independent replay](audit.py) compares the actual held-out numbers to the simulator on both completed transfer cohorts, checks the response sets, and regenerates one request per cohort directly from input–output arrays.
+[UR-BR-01](../../../../BUGS.md) is resolved. The parent ranking now preserves the priority of unaliased experiments before comparing margins. The frozen question and numerical input match on all 48 histories. All 192 counterfactual permission checks and all six audit tests passed. [Independent replay](audit.py) verifies target answers in all three cohorts. The two original transfer cohorts are byte-identical. The additional [stress transfer](results/stress_transfer.json) reached 73.93% without Red Plenty and 70.85% with it at random. Active selection reached 97.89% and 97.20%. Both new stress outputs repeated byte for byte. The historical PDF predates this repair.
 
 ## Open problems
 
