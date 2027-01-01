@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 expected = []
-for name in ["StopBounds","StopSearch","StopProof","StopPolicy","StopReplay"]:
+for name in ["StopBounds","StopSearch","StopProof","StopPolicy","StopReplay","StopDecision"]:
     source = Path(name+".lean").read_text()
     assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide)\b", source)
     expected.extend("Wormhole.Nested.Stop."+n for n in re.findall(r"^theorem (\S+)",source,re.M))

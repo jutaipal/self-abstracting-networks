@@ -1,4 +1,4 @@
-import StopReplay
+import StopDecision
 
 #print axioms Wormhole.Nested.Stop.path_snoc
 #print axioms Wormhole.Nested.Stop.root_path
@@ -34,3 +34,7 @@ import StopReplay
 #print axioms Wormhole.Nested.Stop.actual
 #print axioms Wormhole.Nested.Stop.trained_clip
 #print axioms Wormhole.Nested.Stop.realised
+#print axioms Wormhole.Nested.Stop.live_optimum
+#print axioms Wormhole.Nested.Stop.buy_next
+#print axioms Wormhole.Nested.Stop.online
+#print axioms Wormhole.Nested.Stop.too_short
