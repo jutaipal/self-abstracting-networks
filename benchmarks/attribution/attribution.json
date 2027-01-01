@@ -68,7 +68,8 @@
     "mixer": [
       "music_extraction",
       "deep_transfer",
-      "perceptual_guidance"
+      "perceptual_guidance",
+      "music_compression"
     ],
     "planning": [
       "planning",
@@ -1042,6 +1043,92 @@
       "note": "This records receipt of a mission. It cannot identify who drafted it."
     },
     {
+      "id": "hierarchy_probe",
+      "actor": "JT",
+      "role": "question",
+      "preamble": "additional",
+      "claim": "Ask why hierarchical Autoseed misses musical levels and propose iteratively abstracting what remains.",
+      "evidence": [
+        {
+          "ref": "iterative",
+          "first": 3,
+          "last": 7,
+          "span_sha256": "c30416927761b12fc4cab9afbf6d2fb1788ec751f6064f0b1e29f1fffe221d9f"
+        },
+        {
+          "ref": "feedbackorigin",
+          "first": 7,
+          "last": 9,
+          "span_sha256": "717bc2fb99eea5c5daa337e5165a8fa1c4242f43d6f8b5843516daa7f43ba657"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "music_mission"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "hierarchy_design",
+      "actor": "Codex",
+      "role": "experiment_design",
+      "preamble": "additional",
+      "claim": "Propose learning transformations between repeated phrases, disrupting only their relationships in controls and revisiting earlier matches.",
+      "evidence": [
+        {
+          "ref": "iterative",
+          "first": 3,
+          "last": 12,
+          "span_sha256": "792863e47deefc3eca3e317674636dff0cb74139630faac1c569f154f248a5de"
+        },
+        {
+          "ref": "geminiquest",
+          "first": 1,
+          "last": 11,
+          "span_sha256": "0bf96c678de48575976c84374c9828e3128cf22ad38291c394d66fdce1350398"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "hierarchy_probe"
+        }
+      ],
+      "basis": "linked_session",
+      "note": "This assignment is a documented proposal. It cannot establish which parts Gemini received."
+    },
+    {
+      "id": "music_compression",
+      "actor": "Antigravity",
+      "role": "experiment_design",
+      "preamble": "additional",
+      "claim": "Apply the earlier compression theory to music and compare conditional information and joint fitting variants of Layer Cake.",
+      "evidence": [
+        {
+          "ref": "wormreport",
+          "first": 1,
+          "last": 5,
+          "span_sha256": "0dd4be3ad39a0ebdc60c1c6251f84594b1470536e106905daff1f334841c62e7"
+        },
+        {
+          "ref": "wormreport",
+          "first": 131,
+          "last": 141,
+          "span_sha256": "5493d4c75de7f8ee8862be6f6a4a42eb103f9d34958fb9da638b964834bc60df"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "hierarchy_design"
+        }
+      ],
+      "basis": "git_label",
+      "note": "The report credits the earlier theory. The conversation that selected the Layer Cake algorithm remains a separate recovery target."
+    },
+    {
       "id": "mix_request",
       "actor": "JT",
       "role": "experiment_request",
@@ -1188,6 +1275,12 @@
       "preamble": "additional",
       "claim": "Use listening and visual judgment as a high-bandwidth way to notice structural errors that a summary score misses.",
       "evidence": [
+        {
+          "ref": "feedbackorigin",
+          "first": 7,
+          "last": 9,
+          "span_sha256": "717bc2fb99eea5c5daa337e5165a8fa1c4242f43d6f8b5843516daa7f43ba657"
+        },
         {
           "ref": "perception",
           "first": 46,
@@ -3234,6 +3327,30 @@
       "path": "AGENTS.md",
       "blob": "0b52ccbba6f77dc87e6da2ca6a15124925e2f546",
       "url": "https://github.com/jutaipal/self-abstracting-networks/blob/f189f057ba765facf76d0c83513255700ec396dd/AGENTS.md"
+    },
+    "feedbackorigin": {
+      "commit": "efbd0269dafd67c656f48f2dbf20f80f0bc99f24",
+      "path": "2026-12-29-feature-exchange-perceptual-audit.md",
+      "blob": "aedddd449def828dbb11fcb88e68b13cf5f5d52b",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/efbd0269dafd67c656f48f2dbf20f80f0bc99f24/2026-12-29-feature-exchange-perceptual-audit.md"
+    },
+    "iterative": {
+      "commit": "efbd0269dafd67c656f48f2dbf20f80f0bc99f24",
+      "path": "2026-12-29-transformations-and-hierarchy.md",
+      "blob": "e66dc61fa353a833522c0ba32e9d033d98c624e2",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/efbd0269dafd67c656f48f2dbf20f80f0bc99f24/2026-12-29-transformations-and-hierarchy.md"
+    },
+    "geminiquest": {
+      "commit": "5343db16d15c50e37719b70f134036699d12b54a",
+      "path": "adversarial_self_abstractor/particular/relations/NEXT.md",
+      "blob": "2d558dd9b1c56e65dc43bce97984dde1970bd274",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/5343db16d15c50e37719b70f134036699d12b54a/adversarial_self_abstractor/particular/relations/NEXT.md"
+    },
+    "wormreport": {
+      "commit": "e890128019585d93a205693daab7df5136b39369",
+      "path": "adversarial_self_abstractor/particular/music_demo/README.md",
+      "blob": "c2ca906e6ab7976c82d565fc58f0c648e6d1c2dd",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/e890128019585d93a205693daab7df5136b39369/adversarial_self_abstractor/particular/music_demo/README.md"
     }
   },
   "revision": {

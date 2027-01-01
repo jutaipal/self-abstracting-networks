@@ -2,9 +2,26 @@
 
 **The opening paragraphs describe a research programme. They leave several consequential decisions open.** Jussi Taipale's early prompts already ask for internal rewiring, competition between alternative circuits, description length and memory. Later prompts introduce the adversarial comparison, the external hierarchy and translation between languages. The agents supplied concrete algorithms, proofs, controls and sometimes evidence against the motivating conjecture.
 
-[Read the 52 records with their sources](INDEX.md) · [Attribution set](attribution.json) · [Replay results](results.json) · [Code](attribution.py)
+[Read the 93 records with their sources](INDEX.md) · [Attribution set](attribution.json) · [Replay results](results.json) · [Code](attribution.py)
 
-This is a selected audit of 12 overlapping outputs as of 1 January 2027. The reference preamble is [main at 8e5597e2, lines 1–5](https://github.com/jutaipal/self-abstracting-networks/blob/8e5597e285354b650dc65cc89f862e914744dbbc/README.md#L1-L5). It is important to separate what those lines say, what was already present before them, and what choices a successful implementation still has to make.
+This is a selected audit of 17 overlapping outputs as of 1 January 2027. The reference preamble is [main at 8e5597e2, lines 1–5](https://github.com/jutaipal/self-abstracting-networks/blob/8e5597e285354b650dc65cc89f862e914744dbbc/README.md#L1-L5). It is important to separate what those lines say, what was already present before them, and what choices a successful implementation still has to make.
+
+## What the music archive changes
+
+**Taipale specified the general interface. Gemini implemented it. A separate API review shaped the boundary between semantic and numerical operations.** The previous audit left the proposer unresolved because it had the code and a later comparison request. [Music prompts 377–380](https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/PROMPTS_ARCHIVE_2027_01_01.md#L2228-L2246) explicitly request a general injector, cross-domain composition, nesting and a numerical path that reports its guarantees. The user accepts the name in prompt 379. The original suggestion of the name remains unattributed. [Prompt 384](https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/PROMPTS_ARCHIVE_2027_01_01.md#L2263-L2301) relays the API review, and [the archive header](https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/PROMPTS_ARCHIVE_2027_01_01.md#L1-L7) links the implementation to Gemini and Antigravity.
+
+[Which evidence to recover next](GAPS.md) · [Earlier audit](https://github.com/jutaipal/self-abstracting-networks/tree/4567ddcf74bef9da7829f3bff0227e18b5086be3/benchmarks/attribution)
+
+| Music-thread input | Transfer into the research programme |
+|---|---|
+| [Whole-piece and short-window classifiers, superficial mixtures](https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/PROMPTS_ARCHIVE_2027_01_01.md#L980-L1030) | The [residual proposer](https://github.com/jutaipal/self-abstracting-networks/blob/0d91585365b0196f247ecb78026a8da0d43dd094/san/asa/deeplift_proposer.py#L1-L15) and [confounder audit](https://github.com/jutaipal/self-abstracting-networks/blob/0d91585365b0196f247ecb78026a8da0d43dd094/san/guards/confounder.py#L1-L12) explicitly cite the mixer theory. |
+| [Preserve a base while nesting new detail, then reverse the process](https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/PROMPTS_ARCHIVE_2027_01_01.md#L1040-L1070) | The [few-shot planning module](https://github.com/jutaipal/self-abstracting-networks/blob/0cbf7a3e6277f99fd472a856f327bfa8f75e7b4f/san/hasa/red_plenty.py#L1-L14) carries over the idea of keeping large-scale structure fixed during augmentation. |
+| [Topology and sequential Holm screening](https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/PROMPTS_ARCHIVE_2027_01_01.md#L1541-L1591) | A subsequent [Astra review](https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/PROMPTS_ARCHIVE_2027_01_01.md#L1795-L1809) separates early exploration from verification and requests reversible peeling. |
+| [Ordinary, associative and visionary directions](https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/PROMPTS_ARCHIVE_2027_01_01.md#L1596-L1605) | A [separate Codex audit](https://github.com/jutaipal/self-abstracting-networks/blob/4c62868c8fa16ed28697143236be1cbb8004934d/benchmarks/creativity_vector_null/README.md#L7-L21) challenged the interpretation. We recounted the archived Gaussian controls. At 64 × 5 and 220 × 40 the visionary rank was positive in 100/100 runs with arbitrary labels at each size, versus 1/100 and 0/100 without labels. A positive rank by itself is insufficient evidence of creativity. |
+| [Formula for two frames relayed from Astra](https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/PROMPTS_ARCHIVE_2027_01_01.md#L1874-L1906) | The [frame consolidator](https://github.com/jutaipal/self-abstracting-networks/blob/baa6f3645a9d037d0cd337d9ae2cf0538cae27d7/san/hasa/frame_consolidator.py#L1-L17) names the same three Codex commits. This is one formal contribution and a later implementation. |
+| [Voice model comparison and onset control](https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/PROMPTS_ARCHIVE_2027_01_01.md#L2415-L2427) | The original singer and the later Vela changes have distinct records. The handoff cites the same commits as the Codex archive. |
+
+The archive has 408 consecutively numbered prompts and 407 distinct text strings. The two repository copies have identical Git blobs. We count them once. A user message can contain an earlier assistant answer, an adopted suggestion or another person's feedback. The archive is insufficient for attributing every turn to its first author. A technical transfer does not by itself establish an improvement in prediction.
 
 ## The preamble itself has a history
 
@@ -19,10 +36,10 @@ This is a selected audit of 12 overlapping outputs as of 1 January 2027. The ref
 |---|---|---|
 | Jussi Taipale | Research question, prior integration, long-tail comparison, adversarial generator and critic, hierarchy outside ASA, self-revising translator, tests of duality and grounding | A request establishes direction. A user may adopt suggestions or relay a drafted mission. |
 | Claude | Challenged the inference from human learning to fixed-data accuracy, suggested separate tests and ablation, designed and ran the staircase benchmark | The critique is quoted inside a user message. The benchmark also has a Claude commit and session record. |
-| Gemini | Inference-time revisions, persistent SAN sessions, external H-ASA orchestration, director and critic, finite decision theorem | These assignments use explicit model-to-commit associations. The Git author often reads Antigravity Agent. |
+| Gemini | Inference-time revisions, persistent SAN sessions, external H-ASA orchestration, director and critic, finite decision theorem, SC and the original singer | Session evidence varies by record. The Git author often reads Antigravity Agent. |
 | OpenAI Codex | Critic visibility test, graph extraction, SC and H-ASA duality work, polynomial comparison, urHASA writers, common-language and intervention studies | Session records tie these artifacts to commits made through the project account. |
-| Antigravity Agent | SC implementation, numerical bridge and reversible peeler redesign | Git label only for these entries. SC's original proposer and the underlying model remain unresolved here. |
-| Astra | Referenced design review and peeler audit | Indirect references. The designer of any individual algorithm cannot be inferred from the review mentions. |
+| Antigravity Agent | Mixer transfer, planning, graph work and peeler redesign | Git identity for these changes. Individual entries lack an explicit implementation-to-model mapping. |
+| Astra | Relayed review of discovery and verification, bounded graphs and design direction | Same-commit handoffs between Astra and Codex count once. The separate early director review is still incomplete. |
 
 The unit is a **documented act**. The same idea can have a proposer, a critic, a person who commissioned a test, a programmer and a later evaluator. For example, [a user prompt quotes Claude's criticism and then asks to formalise it](https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-17-reachability-transfer-homology/README.md#L37-L52). The ledger separates the criticism from its adoption. Counting commits, lines or records as shares of intellectual credit would misclassify this exchange.
 
@@ -36,7 +53,7 @@ A third distinction is between asking for a hierarchy and specifying when it pay
 
 ## How the attribution set works
 
-Each record has a stable ID, actor, role, claim, evidence basis, relation to the preamble, directed links and line-level references with SHA-256 digests. The links are curated relationships such as responds, measures, uses and parallels. They give readers context. A link alone establishes neither strict temporal priority nor a causal dependency. Five records explicitly leave the actor unresolved. Other entries can identify a review or Git label without identifying an underlying model.
+Each record has a stable ID, actor, role, claim, evidence basis, relation to the preamble, directed links and line-level references with SHA-256 digests. The links are curated relationships such as responds, measures, uses and parallels. They give readers context. A link alone establishes neither strict temporal priority nor a causal dependency. Four records explicitly leave the actor unresolved. Other entries can identify a review or Git label without identifying an underlying model.
 
 The preamble tags distinguish an express idea (`stated`), another premise, test or design (`additional`), an observed outcome (`result`) and a documentary event (`record`). These are interpretive tags. An additional idea can predate the prose. The group named `preamble` includes the surrounding discussion. To select only express claims, filter all records on `preamble="stated"`.
 
@@ -44,16 +61,16 @@ The preamble tags distinguish an express idea (`stated`), another premise, test 
 - **H-ASA** uses the existing finite graph and polynomial subgraph extractor. Each record gets an input marker. Each node adds its marker and the expressions of its listed predecessors. With nonnegative coefficients, the support is exactly the documentary closure by induction. Each subgraph is encoded, decoded and evaluated on unit markers. Support counts a shared ancestor once. Path multiplicity has no interpretation as credit. The registry retains typed edges and provides the chosen roots.
 - **urHASA** learns both directions between set union, intersection and difference, and a Boolean ring with XOR and multiplication. The input is a pair of complete, aligned membership tables. Pointwise equality of the primitive rewrites extends to nested terms by structural induction. The translator acts on record membership. It receives no evidence from which to discover a person's identity.
 
-For two overlapping outputs A and B, retracting B from their union must preserve shared contributions. The retained set is `(A ∪ B) ∖ (B ∖ A) = A`. In the translation and composition example the common SC implementation and its unresolved origin survive. Simply deleting all of B would lose both. Without the named roots or another trace, union cannot be inverted uniquely.
+For two overlapping outputs A and B, retracting B from their union must preserve shared contributions. The retained set is `(A ∪ B) ∖ (B ∖ A) = A`. In the translation and composition example the common SC implementation and its documented proposal survive. Simply deleting all of B would lose both. Without the named roots or another trace, union cannot be inverted uniquely.
 
 ## Verification
 
 | Check | Observed |
 |---|---|
-| Source audit | 47 pinned files, 98 distinct line ranges. Every downloaded file matched its Git blob and every recorded range matched its digest. |
-| SC → H-ASA → SC | All 66 unordered pairs of 12 groups matched exactly, including 22 with overlap. The 90 group memberships reduce to 52 records. |
-| urHASA | For each direction, all eight Boolean inputs and all 1,728 ordered triples of groups agreed with independent set arithmetic for the tested nested query. Union alone could express neither intersection nor removal. |
-| Damaged data | Rejected 36 altered plans and four malformed ledgers. |
+| Source audit | 79 pinned files, 183 distinct line ranges. Every downloaded file matched its Git blob and every recorded range matched its digest. |
+| SC → H-ASA → SC | All 136 unordered pairs of 17 groups matched exactly, including 60 with overlap. The 197 group memberships reduce to 93 records. |
+| urHASA | For each direction, all eight Boolean inputs and all 4,913 ordered triples of groups agreed with independent set arithmetic for the tested nested query. Union alone could express neither intersection nor removal. |
+| Damaged data | Rejected 51 altered plans and four malformed ledgers. |
 | Swapped actors | All four swapped histories round-tripped against themselves and preserved the chosen SC style vector. All four failed against the independently fixed ledger. |
 
 **Reversibility preserves a supplied history. It cannot establish authorship.** The controls test a deterministic adapter. They do not estimate a false-attribution rate or validate the human reading of each passage. Evidence remains partial, and the user archive omits many assistant responses. The archive for H-ASA places one instruction at 13:29 UTC while its associated outer-loop commit carries 13:27 UTC. The corresponding content agrees, but that clock ordering is unsuitable for a priority claim. No benchmark training or Lean verification was repeated in this audit.
@@ -81,8 +98,8 @@ local = book.from_plan(plan, *names)
 graph, roots = local.hasa()
 part, code, paths = local.decompose(graph, roots["translation"])
 assert part == book.compose("translation")
-unresolved = book.restrict(part, actor="unknown")
-assert "sc_origin" in unresolved
+assert "sc_origin" in book.restrict(part, actor="JT")
+assert "sc" in book.restrict(part, actor="Gemini")
 ```
 
 To extend the history, add a new ID for each proposal, investigation, correction or measurement. Link the exact prompt and artifact revisions separately. Record quotations and adopted advice under distinct roles. For missing evidence retain the unknown label until an independent source resolves it. A stronger future audit would have a second reader code a blinded sample of prompt–artifact pairs and report disagreements. The counterfactual value of a hint would require paired, independently reset research runs with the same prior information and budget, with and without that hint.
