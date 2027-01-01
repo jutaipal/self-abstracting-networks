@@ -220,3 +220,36 @@ def test_mdl_forced_generalization_and_hypersphere_stripping():
     assert ev_ood["rmse"] < 0.30
     assert compute_crystal_mdl_bits(model.active_features, len(y_cf)) > 0.0
 
+
+def test_bug019_and_bug020_high_r2_fluid_absorption_and_ood_x_saturation():
+    """Verify BUG-019 (Crystal absorbs exact symbolic laws from high-R^2 Fluid without linear-
+    deflation veto) and BUG-020 (CalibratedFluidMLP smoothly saturates extreme 75-sigma x_std spikes)."""
+    import torch
+    from san.hasa.bidirectional_residual import _build_fluid_mlp
+
+    # BUG-020: 75-sigma input spike stays strictly bounded near c=8.0 saturation envelope
+    torch.manual_seed(0)
+    mlp = _build_fluid_mlp(d_x=6, d_phi=0, hidden_dim=32, depth=2, injection_mode="calibrated_gated", injection_clip=8.0)
+    mlp.eval()
+    with torch.no_grad():
+        y_in = mlp(torch.zeros((4, 6), dtype=torch.float32)).numpy()
+        y_spike = mlp(torch.full((4, 6), 75.0, dtype=torch.float32)).numpy()
+        y_cap = mlp(torch.full((4, 6), 8.0, dtype=torch.float32)).numpy()
+    assert np.all(np.isfinite(y_spike))
+    assert float(np.max(np.abs(y_spike))) <= 1.5 * float(np.max(np.abs(y_cap))) + float(np.max(np.abs(y_in))) + 1e-4
+
+    # BUG-019: Exact 3-term Lorentz law recovers all 3 terms, deactivates Fluid, and hits OOD R^2 > 0.999
+    rng = np.random.default_rng(42)
+    X = rng.normal(0.0, 1.0, (1200, 9))
+    y = X[:, 0] + X[:, 4] * X[:, 8] - X[:, 5] * X[:, 7] + 0.02 * rng.normal(size=1200)
+    X_ood = rng.normal(0.0, 2.5, (300, 9))
+    y_ood = X_ood[:, 0] + X_ood[:, 4] * X_ood[:, 8] - X_ood[:, 5] * X_ood[:, 7] + 0.02 * rng.normal(size=300)
+    cfg = BidirectionalConfig(max_rounds=3, fluid_epochs_per_round=80, device="cpu", seed=42)
+    model = BidirectionalResidualAbstractor(
+        X[:600], y[:600], X[600:790], y[600:790], X[790:950], y[790:950], config=cfg
+    )
+    rep = model.fit()
+    assert set(rep.final_crystal_features) == {"linear_0", "pair_prod_4_8", "pair_prod_5_7"}
+    assert rep.final_fluid_retained is False and rep.final_fluid_alpha == 0.0
+    assert model.evaluate_split(X_ood, y_ood)["r2"] > 0.999
+
