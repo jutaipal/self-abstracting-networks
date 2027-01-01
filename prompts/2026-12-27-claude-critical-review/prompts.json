@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "archive_id": "2026-12-27-claude-critical-review",
+    "descriptive_title": "Critical review of SAN and the cited repositories against prior work, coverage challenge, and full review including the flagship branch",
+    "original_chat_title": "(not retained in the session record)",
+    "original_chat_id": null,
+    "original_chat_url": null,
+    "archive_created_date": "2027-01-01",
+    "conversation_date_range": "27 December 2026 10:19 to 10:36 (Europe/London); the session was resumed on 1 January 2027.",
+    "timezone": "Europe/London (UTC+00:00)",
+    "model_at_archiving": "Claude (Opus 5)",
+    "reasoning_effort_at_archiving": null,
+    "historical_model_per_turn": "Partly known. The session environment reported Opus 5.6 (claude-opus-5-6) at the start; a later session notice reported Opus 5 (claude-opus-5), and the turn at 10:31 carried an explicit model-switch notice to claude-opus-5. Prompts 2 and 3 and the 1 January turn were therefore served by Opus 5. Prompt 1 began on Opus 5.6.",
+    "historical_reasoning_effort_per_turn": null,
+    "completeness": "Complete set of research user messages for 27 December 2026, in order, transcribed by the assistant from the live conversation rather than from an account export. Assistant and tool output are not included. One later user message, of 1 January 2027, is deliberately excluded: it was a provenance-recovery instruction whose author asked that it not be archived. No text is reconstructed; nothing is inferred.",
+    "timestamp_provenance": "Times are taken from the message headers of the session itself and are accurate to the minute. No timestamps are inferred or fabricated.",
+    "scope": "User messages only. This session produced no new mechanism, experiment or code for the repository; it was a review, prior-art and verification session. See the attribution supplement branch for what it did and did not contribute.",
+    "related_repository_branches": [
+      "flagship",
+      "vep-3d-steric-clutter",
+      "mechanism-resolved-benchmarks",
+      "formal-fog-theory",
+      "genint-pfmc2-cnn-recovery"
+    ],
+    "related_commits": [],
+    "not_related_to": [
+      {
+        "commit": "7fdb581b224987765bfa9db109ca3d4eada1715b",
+        "finding": "No textual or conceptual overlap was found between this session and the Adversarial Self-Abstractor commit of 28 December 2026 01:03 UTC. The six prompts preserved in that commit's adversarial_self_abstractor/PROMPTS.md are the user's own and predate this session's review in content. This session is recorded as NOT a contributor to that commit."
+      }
+    ]
+  },
+  "prompts": [
+    {
+      "n": 1,
+      "time": "2026-12-27T10:19",
+      "status": "visible_verbatim",
+      "prompt": "can you critically review the self-abstracting-networks repo and the ones cited there to see if we have made meaningful progress over known prior work, and list the 3 biggest practical and theoretical advances in order of importance, if you find any worth mentioning. Think also if combining some approaches tried has potential. Also 2-3 bullet points there, keep the text short, so bullet points with 2-3 sentences. what and why, if you know or have intuition about why. but success beats explanation"
+    },
+    {
+      "n": 2,
+      "time": "2026-12-27T10:31",
+      "status": "visible_verbatim",
+      "prompt": "did you review the whole thing, or got stuck in particular branch and gave up looking at the others or flagship?"
+    },
+    {
+      "n": 3,
+      "time": "2026-12-27T10:36",
+      "status": "visible_verbatim",
+      "prompt": "OK read the full stuff and comment"
+    }
+  ]
+}
