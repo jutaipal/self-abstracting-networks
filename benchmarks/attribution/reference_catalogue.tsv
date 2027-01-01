@@ -1,0 +1,69 @@
+entry	source	score	lineage	evidence	use
+found:525	Allgower & Georg (1990)	1	-	found:500	Continuation as a comparison for warp.
+found:526	Attia, Alexanderian & Saibaba (2018)	2	-	end:10-16	Targeted covariance reduction explicitly cites their theorem.
+found:527	Barron, Rissanen & Yu (1998)	1	-	found:307-311	Later account of MDL. No separate charge for restating it.
+found:528	Chaloner & Verdinelli (1995)	1	-	found:443-446	Bayesian design background.
+found:529	Clausewitz (1832)	1	-	found:374-378 priority2:659	Historical comparison added in the bibliography discussion.
+found:530	Dudkin & Ershov (1965)	2	-	kn:7-11	Named aggregation and disaggregation routine.
+found:531	Gol’shtein & Tret’yakov (1989/1996)	2	-	kn:16-18	Named proximal update.
+found:532	Goodfellow et al. (2014)	1	-	found:309-314 priority2:659 origthread:687-703	Adversarial learning precedent. No direct derivation of the original ASA request from GANs is established.
+found:533	Gutmann & Hyvärinen (2010)	1	-	found:319-322	Density-ratio interpretation of a critic.
+found:534	Heaps (1978)	2	heaps	vision:10-15	Vocabulary growth used to investigate saturation.
+found:535	Howard (1966)	1	-	found:382-389	Analogy to the value of directing.
+found:536	James & Stein (1961)	1	-	found:451-455	Shrinkage analogy. The planner mixture is a separate calculation.
+found:537	Kantorovich (1939)	3	kantorovich	music:1112 red:7-15	Shadow prices in planning. The school is named. Priority between his books is unknown.
+found:538	Kantorovich (1959)	2	-	kn:19-21	Capacity rental test explicitly invokes this work. No second allocation of the planning record.
+found:539	Kolmogorov (1965)	3	kolmogorov	priority4:423-428 music:1765-1770 finitist:480-489	Named compression landscape and later finite circuit search.
+found:540	Krogh & Vedelsby (1995)	2	-	found:360-365	Explicit ensemble ambiguity identity in the mathematical argument.
+found:541	Li & Vitányi (2008)	1	-	found:307-310	Background on description complexity.
+found:542	Lindley (1956)	1	-	found:443-446	Bayesian information gain background.
+found:543	Moltke (1869)	1	-	priority2:372-376 priority2:659 found:374-378 rhtime:7-10	Mission command is explicit. The design does not identify a unique text. The helper review mentions a different year.
+found:544	Nitta et al. (2015)	3	autoseed	prior:9 music:15 music:340 priority2:649	Published Autoseed anchor. Reuse of the method is documented in several domains.
+found:545	Novozhilov (1967)	2	-	kn:12-15	Named feedback cost and context partition.
+found:546	Popper (1934/1959)	3	-	session:323-326 rhtheory:141 found:445-446	Explicit foil for narrow search. SAN’s comparator does not establish that Popper prescribed it.
+found:547	Rissanen (1978)	3	mdl	early:34 receipts:15 mg:872	MDL was an early design rule. A later implementation names Rissanen.
+found:548	Schmidhuber (1992)	1	-	found:309-314	Adversarial antecedent in the retrospective review.
+found:549	Shannon (1948)	3	shannon	music:793 rhp47:6 rhcode:516-525 priority4:466-478	Feedback entropy explicitly requested. The basis contains the separate mutual information use.
+found:550	Simon (1962)	2	-	found:374-378 rhtime:7-10	Hierarchy as historical comparison in SAN and an explicit timescale test in the helper review.
+found:551	Solomonoff (1964)	1	-	found:307-310	Inductive inference background.
+found:552	Spufford (2010)	3	spufford	music:1060 red:7-15 found:451-453	Explicit inspiration for reversing generation into learning.
+found:553	Ukkonen (1992)	1	-	music:340 found:234-236	Important distinction. Taipale explicitly credits collaboration with Esko Ukkonen, but the link to this precise q-gram paper is retrospective.
+found:554	Vovk, Gammerman & Shafer (2005)	1	-	found:491 rhp46:5-9	Conformal calibration background. The contemporary prompt starts from Autoseed.
+found:555	Weitzman (1979)	2	-	end:624-637 found:431-435	Reservation price under binary payoff assumptions.
+rhrefs:5	Johnson-Laird (2010)	2	-	rhearly:5-7 rhread:13	Named rationale for representing alternative possibilities.
+rhrefs:6	Jolma et al. (2013)	2	-	rhread:64-66 rhrefs:6	Concrete example for selection-induced patterns in the helper. Its reference list qualifies the panel interpretation.
+rhrefs:7	Wendel (1962)	2	-	trade:20-24	Explicit random-gradient probability under stated assumptions.
+rhrefs:8	Gordan’s alternative	2	-	trade:8-14 end:484 end:547-551	Separation criterion passed from the helper to the trade-off diagnostic.
+rhrefs:9	Fliege & Svaiter (2000)	0	-	-	Multicriteria background pointer.
+rhrefs:10	Shoval et al. (2012)	0	-	-	Evolutionary trade-off pointer.
+rhrefs:11	Robinson (1950)	0	-	-	Ecological correlation pointer.
+rhrefs:12	Ioannidis (2005)	0	-	-	False discoveries background.
+rhrefs:13	Benjamini & Hochberg (1995)	2	-	topo:285-295 topo:564-568	Alternative discovery gate implemented in the peeler. Route via the helper unestablished.
+rhrefs:14	Gelman & Loken (2013/14)	2	-	rhread:73-75 rhcode:412-417	Adaptive searches and multiple comparisons.
+rhrefs:15	Tversky & Kahneman (1974)	0	-	-	Heuristics and biases pointer.
+rhrefs:26	Lampinen et al. (2024)	2	-	rhearly:7 rhread:13	Motivates the concern about shared human and model errors.
+rhrefs:27	Eisape et al. (2024)	2	-	rhearly:7 rhread:13	Reasoning errors as a motivation for auditing models.
+rhrefs:33	Evans & Stanovich (2013)	2	-	rhearly:7	Dual processing in the rationale for separate stages.
+rhrefs:34	Wason (1960)	2	-	rhearly:7	Hypothesis elimination in the original layer design.
+rhrefs:35	Klayman & Ha (1987)	2	-	rhearly:7	Choice of discriminating tests in the same design.
+rhrefs:36	Green & Swets (1966)	2	-	rhearly:5-7	Signal detection motivates different costs for missed proposals and false acceptance.
+rhrefs:37	Altman & Bland (1995)	0	-	-	Pointer on absence of evidence. No separate link located.
+rhrefs:38	Croskerry (2003)	2	-	failure:9 rhread:24-31	Trigger paired with formal check.
+rhrefs:39	Gigerenzer & Gaissmaier (2011)	2	-	failure:9 rhread:24-31	When simple heuristics fit their environment.
+rhrefs:43	Shewhart (1931)	2	-	rhread:75	Common versus assignable variation for F42.
+rhrefs:44	Deming (1986)	2	-	rhread:75 failure:189-192 rhcode:405-410	Tampering guard for apparently validated processes.
+rhrefs:45	Ioannidis (2008)	2	-	rhread:75	Inflation after selection in F42.
+rhrefs:46	Gelman & Carlin (2014)	2	-	rhread:75	Magnitude exaggeration in F42.
+rhrefs:47	Berk et al. (2013)	2	-	rhread:75	Selection-aware verification as a rationale. No claim the adviser runs PoSI.
+rhrefs:48	Zöllner & Pritchard (2007)	0	-	-	Winner’s curse pointer.
+rhtheory:209	Avery, MacLeod & McCarty (1944)	1	-	rhtheory:154	Molecular biology example.
+rhtheory:210	Fisher (1935)	1	-	rhread:69	Randomisation and factorial design. No attribution of narrow search to Fisher.
+rhtheory:211	Gilbert & Müller-Hill (1967)	1	-	rhtheory:154	Operator example.
+rhtheory:212	Jacob & Monod (1961)	1	-	rhtheory:154	Regulatory mechanisms as historical context.
+rhtheory:213	Linnaeus (1735)	1	-	rhtheory:152	Biological diversity as historical context.
+rhtheory:215	Ptashne (1967, paired entry)	1	-	rhtheory:154	Repressor example.
+rhtheory:216	Sutton (2019)	3	sutton	prior:7 priority2:799-804 rhtheory:27-28	Explicit challenge to the programme and later knowledge injection discussion.
+rhtheory:217	Timoféeff-Ressovsky, Zimmer & Delbrück (1935)	1	-	rhtheory:154	Early molecular biology context.
+https://proceedings.mlr.press/v70/shrikumar17a.html	Shrikumar, Greenside & Kundaje (2017)	3	deep	music:980 music:1005 mixer:13-16 deep:14-15	DeepLIFT at two scales and transfer back to feature discovery.
+https://www.jstor.org/stable/4615733	Holm (1979)	3	holm	music:1576 topo:389-401	Explicit request and implementation of a sequential screening rule.
+https://www.biorxiv.org/content/10.1101/2025.01.22.634321v2	Rafi, Kiyota, Yachie & de Boer (v2)	3	leak	claude:79-80	A specific link prompted the homology leakage question.

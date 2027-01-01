@@ -1,0 +1,3825 @@
+{
+ "absdiff": 199,
+ "adviser": {
+  "eligible_sessions": 20,
+  "f45_eligible": 80,
+  "flags": {
+   "F06": 357,
+   "F34": 120,
+   "F41": 120,
+   "F43": 357
+  },
+  "screens": 565,
+  "tasks": {
+   "contrast": {
+    "algorithmic": {
+     "any_feature": 20,
+     "calls": 4.25,
+     "candidates": 74.35,
+     "cat_rate": 0.0016250000000000001,
+     "cov90": 0.8931249999999998,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.0,
+     "nll_bits": 0.9058405777999123,
+     "q99_err": 1.1535560703782912,
+     "r2": 0.9070647752299106,
+     "rmse": 0.45239156842836303,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    },
+    "helper": {
+     "any_feature": 20,
+     "calls": 6.0,
+     "candidates": 106.4,
+     "cat_rate": 0.0016250000000000001,
+     "cov90": 0.8931249999999998,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.0,
+     "nll_bits": 0.9058405777999123,
+     "q99_err": 1.1535560703782912,
+     "r2": 0.9070647752299106,
+     "rmse": 0.45239156842836303,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    },
+    "native": {
+     "any_feature": 20,
+     "calls": 0.0,
+     "candidates": 95.75,
+     "cat_rate": 0.0016250000000000001,
+     "cov90": 0.8931249999999998,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.0,
+     "nll_bits": 0.9058405777999123,
+     "q99_err": 1.1535560703782912,
+     "r2": 0.9070647752299106,
+     "rmse": 0.45239156842836303,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    },
+    "silent": {
+     "any_feature": 0,
+     "calls": 0.0,
+     "candidates": 44.5,
+     "cat_rate": 0.31412500000000004,
+     "cov90": 0.8907499999999999,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 20,
+     "identical": 0,
+     "mean_gain": 1.040164050833272,
+     "n_active": 0.0,
+     "nll_bits": 2.627792066667588,
+     "q99_err": 3.791488580090782,
+     "r2": -0.007755941339580042,
+     "rmse": 1.4925556192616347,
+     "sign_p": 1.9073486328125e-06,
+     "support_hit": 0.0
+    },
+    "wide": {
+     "any_feature": 20,
+     "calls": 0.0,
+     "candidates": 96.4,
+     "cat_rate": 0.0016250000000000001,
+     "cov90": 0.8931249999999998,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.0,
+     "nll_bits": 0.9058405777999123,
+     "q99_err": 1.1535560703782912,
+     "r2": 0.9070647752299106,
+     "rmse": 0.45239156842836303,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    }
+   },
+   "linear": {
+    "algorithmic": {
+     "any_feature": 20,
+     "calls": 5.0,
+     "candidates": 59.0,
+     "cat_rate": 0.1395,
+     "cov90": 0.901375,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.0,
+     "nll_bits": 2.0594383167359713,
+     "q99_err": 2.505790111938384,
+     "r2": 0.895918138960238,
+     "rmse": 1.0068641237700007,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    },
+    "helper": {
+     "any_feature": 20,
+     "calls": 6.0,
+     "candidates": 75.9,
+     "cat_rate": 0.1395,
+     "cov90": 0.901375,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.0,
+     "nll_bits": 2.0594383167359713,
+     "q99_err": 2.505790111938384,
+     "r2": 0.895918138960238,
+     "rmse": 1.0068641237700007,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    },
+    "native": {
+     "any_feature": 20,
+     "calls": 0.0,
+     "candidates": 72.9,
+     "cat_rate": 0.1395,
+     "cov90": 0.901375,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.0,
+     "nll_bits": 2.0594383167359713,
+     "q99_err": 2.505790111938384,
+     "r2": 0.895918138960238,
+     "rmse": 1.0068641237700007,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    },
+    "silent": {
+     "any_feature": 20,
+     "calls": 0.0,
+     "candidates": 49.2,
+     "cat_rate": 0.1395,
+     "cov90": 0.901375,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.0,
+     "nll_bits": 2.0594383167359713,
+     "q99_err": 2.505790111938384,
+     "r2": 0.895918138960238,
+     "rmse": 1.0068641237700007,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    },
+    "wide": {
+     "any_feature": 20,
+     "calls": 0.0,
+     "candidates": 91.55,
+     "cat_rate": 0.1395,
+     "cov90": 0.901375,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.0,
+     "nll_bits": 2.0594383167359713,
+     "q99_err": 2.505790111938384,
+     "r2": 0.895918138960238,
+     "rmse": 1.0068641237700007,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    }
+   },
+   "parity": {
+    "algorithmic": {
+     "any_feature": 20,
+     "calls": 5.0,
+     "candidates": 55.6,
+     "cat_rate": 0.0017500000000000003,
+     "cov90": 0.90425,
+     "distractors": 0.0,
+     "helper_losses": 20,
+     "helper_wins": 0,
+     "identical": 0,
+     "mean_gain": -1.595695961420955,
+     "n_active": 1.0,
+     "nll_bits": 0.9235984529519723,
+     "q99_err": 1.164328709797625,
+     "r2": 0.9498106275893218,
+     "rmse": 0.45862543862101396,
+     "sign_p": 1.9073486328125e-06,
+     "support_hit": 1.0
+    },
+    "helper": {
+     "any_feature": 0,
+     "calls": 6.0,
+     "candidates": 63.3,
+     "cat_rate": 0.8595,
+     "cov90": 0.9981249999999999,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 0.0,
+     "nll_bits": 3.0863142084395765,
+     "q99_err": 3.0904584757742453,
+     "r2": -0.0033389443763900293,
+     "rmse": 2.0543214000419687,
+     "sign_p": 1.0,
+     "support_hit": 0.0
+    },
+    "native": {
+     "any_feature": 0,
+     "calls": 0.0,
+     "candidates": 60.45,
+     "cat_rate": 0.8595,
+     "cov90": 0.9981249999999999,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 0.0,
+     "nll_bits": 3.0863142084395765,
+     "q99_err": 3.0904584757742453,
+     "r2": -0.0033389443763900293,
+     "rmse": 2.0543214000419687,
+     "sign_p": 1.0,
+     "support_hit": 0.0
+    },
+    "silent": {
+     "any_feature": 0,
+     "calls": 0.0,
+     "candidates": 36.6,
+     "cat_rate": 0.8595,
+     "cov90": 0.9981249999999999,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 0.0,
+     "nll_bits": 3.0863142084395765,
+     "q99_err": 3.0904584757742453,
+     "r2": -0.0033389443763900293,
+     "rmse": 2.0543214000419687,
+     "sign_p": 1.0,
+     "support_hit": 0.0
+    },
+    "wide": {
+     "any_feature": 0,
+     "calls": 0.0,
+     "candidates": 68.15,
+     "cat_rate": 0.8595,
+     "cov90": 0.9981249999999999,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 0.0,
+     "nll_bits": 3.0863142084395765,
+     "q99_err": 3.0904584757742453,
+     "r2": -0.0033389443763900293,
+     "rmse": 2.0543214000419687,
+     "sign_p": 1.0,
+     "support_hit": 0.0
+    }
+   },
+   "product": {
+    "algorithmic": {
+     "any_feature": 20,
+     "calls": 5.0,
+     "candidates": 58.9,
+     "cat_rate": 0.0008750000000000001,
+     "cov90": 0.901,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.0,
+     "nll_bits": 0.9003452615585038,
+     "q99_err": 1.1632515759122064,
+     "r2": 0.9512883647176219,
+     "rmse": 0.45093114754006347,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    },
+    "helper": {
+     "any_feature": 20,
+     "calls": 6.0,
+     "candidates": 102.05,
+     "cat_rate": 0.0008750000000000001,
+     "cov90": 0.901,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.0,
+     "nll_bits": 0.9003452615585038,
+     "q99_err": 1.1632515759122064,
+     "r2": 0.9512883647176219,
+     "rmse": 0.45093114754006347,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    },
+    "native": {
+     "any_feature": 20,
+     "calls": 0.0,
+     "candidates": 91.3,
+     "cat_rate": 0.0008750000000000001,
+     "cov90": 0.901,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.0,
+     "nll_bits": 0.9003452615585038,
+     "q99_err": 1.1632515759122064,
+     "r2": 0.9512883647176219,
+     "rmse": 0.45093114754006347,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    },
+    "silent": {
+     "any_feature": 0,
+     "calls": 0.0,
+     "candidates": 38.15,
+     "cat_rate": 0.859,
+     "cov90": 0.998,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 20,
+     "identical": 0,
+     "mean_gain": 1.5994191539260352,
+     "n_active": 0.0,
+     "nll_bits": 3.0831185115347557,
+     "q99_err": 3.0761184629630804,
+     "r2": -0.005547835263747358,
+     "rmse": 2.050350301466098,
+     "sign_p": 1.9073486328125e-06,
+     "support_hit": 0.0
+    },
+    "wide": {
+     "any_feature": 20,
+     "calls": 0.0,
+     "candidates": 92.7,
+     "cat_rate": 0.0008750000000000001,
+     "cov90": 0.901,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.0,
+     "nll_bits": 0.9003452615585038,
+     "q99_err": 1.1632515759122064,
+     "r2": 0.9512883647176219,
+     "rmse": 0.45093114754006347,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    }
+   },
+   "rare": {
+    "algorithmic": {
+     "any_feature": 20,
+     "calls": 5.0,
+     "candidates": 59.1,
+     "cat_rate": 0.000375,
+     "cov90": 0.9001250000000003,
+     "distractors": 0.0,
+     "helper_losses": 5,
+     "helper_wins": 0,
+     "identical": 15,
+     "mean_gain": -0.0011761119065002406,
+     "n_active": 1.0,
+     "nll_bits": 0.9067955393124653,
+     "q99_err": 1.128837903100576,
+     "r2": 0.8077461063416974,
+     "rare_rmse": 0.48102234467248983,
+     "rmse": 0.4530055276216854,
+     "sign_p": 0.0625,
+     "support_hit": 1.0
+    },
+    "helper": {
+     "any_feature": 20,
+     "calls": 5.7,
+     "candidates": 98.55,
+     "cat_rate": 0.000375,
+     "cov90": 0.89975,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.4,
+     "nll_bits": 0.9110686957794705,
+     "q99_err": 1.1312147253144218,
+     "r2": 0.8067278542762439,
+     "rare_rmse": 0.4810290765406666,
+     "rmse": 0.4541816395281855,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    },
+    "native": {
+     "any_feature": 20,
+     "calls": 0.0,
+     "candidates": 88.5,
+     "cat_rate": 0.000375,
+     "cov90": 0.89975,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 1.4,
+     "nll_bits": 0.9110686957794705,
+     "q99_err": 1.1312147253144218,
+     "r2": 0.8067278542762439,
+     "rare_rmse": 0.4810290765406666,
+     "rmse": 0.4541816395281855,
+     "sign_p": 1.0,
+     "support_hit": 1.0
+    },
+    "silent": {
+     "any_feature": 6,
+     "calls": 0.0,
+     "candidates": 53.9,
+     "cat_rate": 0.07012499999999999,
+     "cov90": 0.9298750000000002,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 20,
+     "identical": 0,
+     "mean_gain": 0.5563593685708297,
+     "n_active": 0.45,
+     "nll_bits": 2.0808994275398147,
+     "q99_err": 3.836732920545601,
+     "r2": 0.06089974312071382,
+     "rare_rmse": 3.4443308255247502,
+     "rmse": 1.0105410080990151,
+     "sign_p": 1.9073486328125e-06,
+     "support_hit": 0.0
+    },
+    "wide": {
+     "any_feature": 20,
+     "calls": 0.0,
+     "candidates": 91.7,
+     "cat_rate": 0.000375,
+     "cov90": 0.9001250000000003,
+     "distractors": 0.0,
+     "helper_losses": 5,
+     "helper_wins": 0,
+     "identical": 15,
+     "mean_gain": -0.0011761119065002406,
+     "n_active": 1.0,
+     "nll_bits": 0.9067955393124653,
+     "q99_err": 1.128837903100576,
+     "r2": 0.8077461063416974,
+     "rare_rmse": 0.48102234467248983,
+     "rmse": 0.4530055276216854,
+     "sign_p": 0.0625,
+     "support_hit": 1.0
+    }
+   },
+   "shuffle": {
+    "algorithmic": {
+     "any_feature": 0,
+     "calls": 4.0,
+     "candidates": 46.65,
+     "cat_rate": 0.859625,
+     "cov90": 0.99925,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 0.0,
+     "nll_bits": 3.081542324789647,
+     "q99_err": 3.053116362733956,
+     "r2": -0.003044576152637668,
+     "rmse": 2.0480384873004955,
+     "sign_p": 1.0,
+     "support_hit": 0.0
+    },
+    "helper": {
+     "any_feature": 0,
+     "calls": 6.0,
+     "candidates": 64.6,
+     "cat_rate": 0.859625,
+     "cov90": 0.99925,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 0.0,
+     "nll_bits": 3.081542324789647,
+     "q99_err": 3.053116362733956,
+     "r2": -0.003044576152637668,
+     "rmse": 2.0480384873004955,
+     "sign_p": 1.0,
+     "support_hit": 0.0
+    },
+    "native": {
+     "any_feature": 0,
+     "calls": 0.0,
+     "candidates": 61.6,
+     "cat_rate": 0.859625,
+     "cov90": 0.99925,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 0.0,
+     "nll_bits": 3.081542324789647,
+     "q99_err": 3.053116362733956,
+     "r2": -0.003044576152637668,
+     "rmse": 2.0480384873004955,
+     "sign_p": 1.0,
+     "support_hit": 0.0
+    },
+    "silent": {
+     "any_feature": 0,
+     "calls": 0.0,
+     "candidates": 41.25,
+     "cat_rate": 0.859625,
+     "cov90": 0.99925,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 0.0,
+     "nll_bits": 3.081542324789647,
+     "q99_err": 3.053116362733956,
+     "r2": -0.003044576152637668,
+     "rmse": 2.0480384873004955,
+     "sign_p": 1.0,
+     "support_hit": 0.0
+    },
+    "wide": {
+     "any_feature": 0,
+     "calls": 0.0,
+     "candidates": 68.15,
+     "cat_rate": 0.859625,
+     "cov90": 0.99925,
+     "distractors": 0.0,
+     "helper_losses": 0,
+     "helper_wins": 0,
+     "identical": 20,
+     "mean_gain": 0.0,
+     "n_active": 0.0,
+     "nll_bits": 3.081542324789647,
+     "q99_err": 3.053116362733956,
+     "r2": -0.003044576152637668,
+     "rmse": 2.0480384873004955,
+     "sign_p": 1.0,
+     "support_hit": 0.0
+    }
+   }
+  }
+ },
+ "cost": {
+  "algorithmic": {
+   "candidates": 58.93333333333333,
+   "cpu_s": 0.1316921757750002
+  },
+  "helper": {
+   "candidates": 85.13333333333334,
+   "cpu_s": 0.19255975439166687
+  },
+  "native": {
+   "candidates": 78.41666666666667,
+   "cpu_s": 0.14134373333333355
+  },
+  "silent": {
+   "candidates": 43.93333333333333,
+   "cpu_s": 0.11239709326666676
+  },
+  "wide": {
+   "candidates": 84.775,
+   "cpu_s": 0.1584890756999998
+  }
+ },
+ "evidence": {
+  "08a87efdc87209c90a76e671979ebeb4a9b3587b": {
+   "bits": 11.25,
+   "keys": [
+    "confound"
+   ],
+   "pct": 0.3460473700399877,
+   "unique_required": 0
+  },
+  "09f2514cb19aa874b8e8a483f06f4025c84c3f0a": {
+   "bits": 12.25,
+   "keys": [
+    "dream"
+   ],
+   "pct": 0.3768071362657644,
+   "unique_required": 0
+  },
+  "0b52ccbba6f77dc87e6da2ca6a15124925e2f546": {
+   "bits": 14.0,
+   "keys": [
+    "perguide"
+   ],
+   "pct": 0.4306367271608736,
+   "unique_required": 0
+  },
+  "0b5b42194742b732a1a960805f24017228663ef5": {
+   "bits": 8.333333333333334,
+   "keys": [
+    "asafirst"
+   ],
+   "pct": 0.2563313852148057,
+   "unique_required": 0
+  },
+  "14a83dd2d8e004adff6ec143c9dd0cc76d5441c7": {
+   "bits": 13.333333333333334,
+   "keys": [
+    "pioneer"
+   ],
+   "pct": 0.4101302163436891,
+   "unique_required": 0
+  },
+  "1615e4fc8bb8587b165deebff73b188bdbc9d81a": {
+   "bits": 11.0,
+   "keys": [
+    "rewrite"
+   ],
+   "pct": 0.3383574284835435,
+   "unique_required": 0
+  },
+  "17ca0686277fde9889b1f3924a86bf06eaf017f1": {
+   "bits": 11.666666666666666,
+   "keys": [
+    "prices"
+   ],
+   "pct": 0.35886393930072796,
+   "unique_required": 0
+  },
+  "1bea96f555aa50f1db27f708c5741759d1e50fc8": {
+   "bits": 9.333333333333334,
+   "keys": [
+    "priority0"
+   ],
+   "pct": 0.2870911514405824,
+   "unique_required": 0
+  },
+  "1e4bb202c07c183578db5ee59b27ab3d4bc57102": {
+   "bits": 9.333333333333334,
+   "keys": [
+    "sresults"
+   ],
+   "pct": 0.2870911514405824,
+   "unique_required": 0
+  },
+  "1f4b7feeedbd16665f11eacf377a31355f94952f": {
+   "bits": 0.0,
+   "keys": [
+    "claudereview"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "2028ffe899109c551f0482316024f9927e8e3164": {
+   "bits": 11.666666666666666,
+   "keys": [
+    "ccontrol"
+   ],
+   "pct": 0.35886393930072796,
+   "unique_required": 0
+  },
+  "23749014d18cb3d4fbfdbe39807c621aeedb67b3": {
+   "bits": 53.333333333333336,
+   "keys": [
+    "frames"
+   ],
+   "pct": 1.6405208653747565,
+   "unique_required": 1
+  },
+  "262ed5885277d4b5245ccc43ed10de4b7c1f4918": {
+   "bits": 20.0,
+   "keys": [
+    "seam"
+   ],
+   "pct": 0.6151953245155337,
+   "unique_required": 0
+  },
+  "28469b31ff84d11aed9f254d7c149420813680d9": {
+   "bits": 11.666666666666666,
+   "keys": [
+    "abench"
+   ],
+   "pct": 0.35886393930072796,
+   "unique_required": 0
+  },
+  "28f1d8303f87164c13abb12bbc1a4169e6e26c97": {
+   "bits": 11.666666666666666,
+   "keys": [
+    "effect"
+   ],
+   "pct": 0.35886393930072796,
+   "unique_required": 0
+  },
+  "2c04c4c6ff62d8f3b1060d2ba2217d8a9d38e13e": {
+   "bits": 9.333333333333334,
+   "keys": [
+    "anchors"
+   ],
+   "pct": 0.2870911514405824,
+   "unique_required": 0
+  },
+  "2ce593734420b97a1885e9ad71c386264e8ef7f1": {
+   "bits": 0.0,
+   "keys": [
+    "69700662"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "2d558dd9b1c56e65dc43bce97984dde1970bd274": {
+   "bits": 20.0,
+   "keys": [
+    "geminiquest"
+   ],
+   "pct": 0.6151953245155337,
+   "unique_required": 0
+  },
+  "2e9bd7ce5192f3c6dcee66a31a14b9e1d3c357aa": {
+   "bits": 14.0,
+   "keys": [
+    "b7fe9995"
+   ],
+   "pct": 0.4306367271608736,
+   "unique_required": 0
+  },
+  "3a2e2ade0bbc568bf77f618b1ae55b715495b468": {
+   "bits": 17.5,
+   "keys": [
+    "ur"
+   ],
+   "pct": 0.5382959089510919,
+   "unique_required": 0
+  },
+  "3a61cc6aff342a8c3f37c341305b04bb1c4e22de": {
+   "bits": 113.66666666666667,
+   "keys": [
+    "reach"
+   ],
+   "pct": 3.4963600943299498,
+   "unique_required": 3
+  },
+  "3d578cfc1aacd59f6acc1aacd7b48c40f05e9af9": {
+   "bits": 60.0,
+   "keys": [
+    "translate"
+   ],
+   "pct": 1.8455859735466011,
+   "unique_required": 1
+  },
+  "3d906eb7f206c57cfaa2b2057669b58368ee83ca": {
+   "bits": 7.0,
+   "keys": [
+    "equal"
+   ],
+   "pct": 0.2153183635804368,
+   "unique_required": 0
+  },
+  "3e4307767aa4355a13a171008a8429338a453d22": {
+   "bits": 14.761904761904763,
+   "keys": [
+    "origthread",
+    "origthreadcopy"
+   ],
+   "pct": 0.4540727395233701,
+   "unique_required": 0
+  },
+  "3eaf4a33b6ab7c24d9920ee5f41f2d1703a907c7": {
+   "bits": 20.0,
+   "keys": [
+    "masterpiece"
+   ],
+   "pct": 0.6151953245155337,
+   "unique_required": 0
+  },
+  "42cabe593f15719620cfb9349fef9a235ddfdab2": {
+   "bits": 28.0,
+   "keys": [
+    "mr"
+   ],
+   "pct": 0.8612734543217472,
+   "unique_required": 1
+  },
+  "44ae9ef4e2d9515e0dea89ee90608ef8b0f036c4": {
+   "bits": 6.428571428571429,
+   "keys": [
+    "loop"
+   ],
+   "pct": 0.1977413543085644,
+   "unique_required": 0
+  },
+  "44db47afb40ef0ed0fdeadfa093c50429bc65acb": {
+   "bits": 0.0,
+   "keys": [
+    "ddc98fdc"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "455a0e34aaf3a92cfdd827bbe0f463bbbc41483a": {
+   "bits": 17.0,
+   "keys": [
+    "reviewtop"
+   ],
+   "pct": 0.5229160258382036,
+   "unique_required": 0
+  },
+  "4a097d70d3b5f7d7e08533eda211a6166fc9729a": {
+   "bits": 20.0,
+   "keys": [
+    "77664c8c"
+   ],
+   "pct": 0.6151953245155337,
+   "unique_required": 0
+  },
+  "4ccec4d6d7b135181fea08212940a60879729d72": {
+   "bits": 8.333333333333334,
+   "keys": [
+    "claudesupp"
+   ],
+   "pct": 0.2563313852148057,
+   "unique_required": 0
+  },
+  "4ebbc9c974c6a3d116be736283560cede2a35692": {
+   "bits": 42.666666666666664,
+   "keys": [
+    "8e5597e2"
+   ],
+   "pct": 1.3124166922998053,
+   "unique_required": 0
+  },
+  "4ed9bbab4e701025dce31793e1a771b89a4b0309": {
+   "bits": 24.5,
+   "keys": [
+    "ad3eaba"
+   ],
+   "pct": 0.7536142725315288,
+   "unique_required": 0
+  },
+  "5068287c7758a5d1af9313db0d724062be5bc171": {
+   "bits": 9.333333333333334,
+   "keys": [
+    "vocal"
+   ],
+   "pct": 0.2870911514405824,
+   "unique_required": 0
+  },
+  "516faa8eefe8bd28056fc29ff2026b80c65b22e0": {
+   "bits": 47.0,
+   "keys": [
+    "priority3"
+   ],
+   "pct": 1.4457090126115042,
+   "unique_required": 0
+  },
+  "52927a3d8ac63f7df3b2a3f0e56507808dc7771b": {
+   "bits": 0.0,
+   "keys": [
+    "three"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "555e4443cee6a0ca2bdb93ad185233486192c9d7": {
+   "bits": 0.0,
+   "keys": [
+    "red"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "56b3119c743c17fb40124885af7a53031ba1e1c9": {
+   "bits": 17.5,
+   "keys": [
+    "ec922015"
+   ],
+   "pct": 0.5382959089510919,
+   "unique_required": 0
+  },
+  "56d668686896e1355fb77aaf05864bceefb16172": {
+   "bits": 580.75,
+   "keys": [
+    "music"
+   ],
+   "pct": 17.86373423561981,
+   "unique_required": 9
+  },
+  "5a24764490fe36f258d1dab1a9c725748a89d80e": {
+   "bits": 6.428571428571429,
+   "keys": [
+    "asatest"
+   ],
+   "pct": 0.1977413543085644,
+   "unique_required": 0
+  },
+  "5eac480ffc1c3e49c6f9bb1e3a56ab8bf0e47048": {
+   "bits": 11.666666666666666,
+   "keys": [
+    "ground"
+   ],
+   "pct": 0.35886393930072796,
+   "unique_required": 0
+  },
+  "60ea23896ea7a66c41569788fe67eeb2891c46c1": {
+   "bits": 7.333333333333333,
+   "keys": [
+    "gateruns"
+   ],
+   "pct": 0.22557161898902903,
+   "unique_required": 0
+  },
+  "617266ce9d512ce074ec8699bfd72842bc6d12cf": {
+   "bits": 45.0,
+   "keys": [
+    "vision"
+   ],
+   "pct": 1.3841894801599508,
+   "unique_required": 1
+  },
+  "628b02e424f443f779cda79cbbaa73e15d76951b": {
+   "bits": 9.333333333333334,
+   "keys": [
+    "localruns"
+   ],
+   "pct": 0.2870911514405824,
+   "unique_required": 0
+  },
+  "644e941d7a57a740a2558750de00889b53b33361": {
+   "bits": 16.5,
+   "keys": [
+    "f63315d5"
+   ],
+   "pct": 0.5075361427253153,
+   "unique_required": 0
+  },
+  "6460e4c505040157e35a29c37f61c915480ef6bf": {
+   "bits": 7.333333333333333,
+   "keys": [
+    "continuous"
+   ],
+   "pct": 0.22557161898902903,
+   "unique_required": 0
+  },
+  "65bdd4d0c592eee3295e5812f4d439ed7368be97": {
+   "bits": 25.666666666666668,
+   "keys": [
+    "proxy"
+   ],
+   "pct": 0.7895006664616016,
+   "unique_required": 0
+  },
+  "667b95ce990147842ac3f91da8fe35b301166797": {
+   "bits": 23.5,
+   "keys": [
+    "peelfirst"
+   ],
+   "pct": 0.7228545063057521,
+   "unique_required": 0
+  },
+  "6d3c6016ea18afebb6a6c861604de292612c70c3": {
+   "bits": 11.25,
+   "keys": [
+    "deep"
+   ],
+   "pct": 0.3460473700399877,
+   "unique_required": 0
+  },
+  "6d3e911060b1441d4f8bedea5a03bbc6f7b6ebba": {
+   "bits": 9.333333333333334,
+   "keys": [
+    "discrete"
+   ],
+   "pct": 0.2870911514405824,
+   "unique_required": 0
+  },
+  "6d85000ef6a04f5226d0beb36c47c3e436ca007e": {
+   "bits": 11.5,
+   "keys": [
+    "88eb3591"
+   ],
+   "pct": 0.35373731159643185,
+   "unique_required": 0
+  },
+  "6f1f9e940665719008f8862833df5c4dbeb01f37": {
+   "bits": 59.666666666666664,
+   "keys": [
+    "poly"
+   ],
+   "pct": 1.8353327181380088,
+   "unique_required": 1
+  },
+  "73433814084ddd1e127b23c78c44763d4a618166": {
+   "bits": 0.0,
+   "keys": [
+    "origindex",
+    "origindexcopy"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "74028b9dae7196927fb277725fcecbd355a104b1": {
+   "bits": 20.0,
+   "keys": [
+    "actuator"
+   ],
+   "pct": 0.6151953245155337,
+   "unique_required": 0
+  },
+  "7b853833a03eda94308288741fd4fc3984272ab3": {
+   "bits": 31.666666666666668,
+   "keys": [
+    "mixed"
+   ],
+   "pct": 0.9740592638162616,
+   "unique_required": 0
+  },
+  "7eb0cca5b48c776b2aa3a7eedefe2a16862fa711": {
+   "bits": 14.0,
+   "keys": [
+    "301c820"
+   ],
+   "pct": 0.4306367271608736,
+   "unique_required": 0
+  },
+  "7edddd40c0e8b971d2c1d7d0bfd40c525fec29bd": {
+   "bits": 11.666666666666666,
+   "keys": [
+    "2b2a9607"
+   ],
+   "pct": 0.35886393930072796,
+   "unique_required": 0
+  },
+  "81f14b3c24c6e918ede775ce05573aa1a45f9ac5": {
+   "bits": 96.75,
+   "keys": [
+    "early"
+   ],
+   "pct": 2.9760073823438944,
+   "unique_required": 2
+  },
+  "821f9ed09a96e757a44356145507f03c57a4cbdf": {
+   "bits": 0.0,
+   "keys": [
+    "asa9"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "8a0a8c315319188269e24b4dad71c2c4c341bbc3": {
+   "bits": 20.0,
+   "keys": [
+    "9c084fa6"
+   ],
+   "pct": 0.6151953245155337,
+   "unique_required": 0
+  },
+  "8bb56a6626417a347219cae9070671bfa93b7e17": {
+   "bits": 7.0,
+   "keys": [
+    "weighted"
+   ],
+   "pct": 0.2153183635804368,
+   "unique_required": 0
+  },
+  "8dd922cfa1c8a0e9bdb130dc51d285a2f9d0c7e2": {
+   "bits": 60.0,
+   "keys": [
+    "priority1"
+   ],
+   "pct": 1.8455859735466011,
+   "unique_required": 1
+  },
+  "8e63374e5138839e5cf957c8810f83e46c826f07": {
+   "bits": 13.333333333333334,
+   "keys": [
+    "twolog"
+   ],
+   "pct": 0.4101302163436891,
+   "unique_required": 0
+  },
+  "8e9283f55fafb104c908d669b067cc47447a6da4": {
+   "bits": 13.333333333333334,
+   "keys": [
+    "frontier"
+   ],
+   "pct": 0.4101302163436891,
+   "unique_required": 0
+  },
+  "8ecdbcc97b11ecf4871815a96080eea7fd854560": {
+   "bits": 0.0,
+   "keys": [
+    "musicase"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "8f5f025093eed286b39da39d08b8b02685dba51c": {
+   "bits": 21.666666666666668,
+   "keys": [
+    "advice"
+   ],
+   "pct": 0.6664616015584949,
+   "unique_required": 0
+  },
+  "92171b40e72b2bbc9d2a9085dbf009cc5c90ef71": {
+   "bits": 26.761904761904763,
+   "keys": [
+    "objectives"
+   ],
+   "pct": 0.8231899342326903,
+   "unique_required": 0
+  },
+  "9233cdee0c7b04d0f28ad07622bae1b08a45533a": {
+   "bits": 239.66666666666666,
+   "keys": [
+    "receipts"
+   ],
+   "pct": 7.372090638777812,
+   "unique_required": 0
+  },
+  "938f7357b50b26c5767686d83635abef75340e89": {
+   "bits": 31.333333333333332,
+   "keys": [
+    "priority4"
+   ],
+   "pct": 0.9638060084076694,
+   "unique_required": 0
+  },
+  "98f1499386d8aaa5e1f2f0b3a8085dc4a86d108f": {
+   "bits": 17.5,
+   "keys": [
+    "twotheory"
+   ],
+   "pct": 0.5382959089510919,
+   "unique_required": 0
+  },
+  "993cfac964189d2bc6ae6a0d2e25c387b5cb8e2a": {
+   "bits": 20.0,
+   "keys": [
+    "8bc3e719"
+   ],
+   "pct": 0.6151953245155337,
+   "unique_required": 0
+  },
+  "9afffdf2fe7b7c15303dfa6b58e4619847a472ca": {
+   "bits": 9.333333333333334,
+   "keys": [
+    "bool"
+   ],
+   "pct": 0.2870911514405824,
+   "unique_required": 0
+  },
+  "9bf50c2263287b896cd5e59b7e07936e1c946cc6": {
+   "bits": 0.0,
+   "keys": [
+    "recovery"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "a082092ce36d474603e6442ae0cd126edca08684": {
+   "bits": 28.666666666666668,
+   "keys": [
+    "prior"
+   ],
+   "pct": 0.8817799651389316,
+   "unique_required": 0
+  },
+  "a407589cdd5bb9a308234047471499d41579b2b8": {
+   "bits": 55.666666666666664,
+   "keys": [
+    "rdoc"
+   ],
+   "pct": 1.712293653234902,
+   "unique_required": 1
+  },
+  "a69a397d097133914ce4f1897e9e28d7827733c0": {
+   "bits": 6.666666666666667,
+   "keys": [
+    "injector"
+   ],
+   "pct": 0.20506510817184456,
+   "unique_required": 0
+  },
+  "a77c6ebd14f5478899546bf3fe9a2ab40a6fc546": {
+   "bits": 11.666666666666666,
+   "keys": [
+    "proxydata"
+   ],
+   "pct": 0.35886393930072796,
+   "unique_required": 0
+  },
+  "aae6fbafe4ac6f7a94f35a206889db1edeedc3ed": {
+   "bits": 0.0,
+   "keys": [
+    "asa7"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "aedddd449def828dbb11fcb88e68b13cf5f5d52b": {
+   "bits": 0.0,
+   "keys": [
+    "feedbackorigin"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "afa3d015e7600666b1f4cf2677129fe13ab93936": {
+   "bits": 0.0,
+   "keys": [
+    "redcode"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "afc7c94e6a4300cbd51d3126cc3847c8df9fd9a2": {
+   "bits": 16.5,
+   "keys": [
+    "scope"
+   ],
+   "pct": 0.5075361427253153,
+   "unique_required": 0
+  },
+  "b17e924698b77a77bc407d9766e5ede08e1664ce": {
+   "bits": 17.5,
+   "keys": [
+    "1aca9fa8"
+   ],
+   "pct": 0.5382959089510919,
+   "unique_required": 0
+  },
+  "b2765ba875145c73b37fb59ab2b50ce1571bf108": {
+   "bits": 7.0,
+   "keys": [
+    "hasse"
+   ],
+   "pct": 0.2153183635804368,
+   "unique_required": 0
+  },
+  "b3383ee2d9ee4d9673240ef71680751dfb9bb1f5": {
+   "bits": 22.5,
+   "keys": [
+    "dual"
+   ],
+   "pct": 0.6920947400799754,
+   "unique_required": 0
+  },
+  "b51e34a727aa867e2d4a6ce2f5a76405ee238496": {
+   "bits": 86.33333333333333,
+   "keys": [
+    "claude"
+   ],
+   "pct": 2.655593150825387,
+   "unique_required": 2
+  },
+  "b7eb97b8ffec95ae40d84bed2a401ac4bcfe8f8e": {
+   "bits": 9.333333333333334,
+   "keys": [
+    "trap"
+   ],
+   "pct": 0.2870911514405824,
+   "unique_required": 0
+  },
+  "b8fd3c54b31b79299c4dc3bc0e16cada095f2674": {
+   "bits": 9.333333333333334,
+   "keys": [
+    "sbench"
+   ],
+   "pct": 0.2870911514405824,
+   "unique_required": 0
+  },
+  "b9557c9e181c696693a164147511f53a8290b012": {
+   "bits": 16.666666666666668,
+   "keys": [
+    "b44fb82d"
+   ],
+   "pct": 0.5126627704296114,
+   "unique_required": 0
+  },
+  "bc0cd0ee3b4815b0f39dff5a05043fd0a78f3a31": {
+   "bits": 61.5,
+   "keys": [
+    "convert"
+   ],
+   "pct": 1.8917256228852661,
+   "unique_required": 1
+  },
+  "bc347904e69fff46057c48d3ac1902adaa88ebad": {
+   "bits": 38.083333333333336,
+   "keys": [
+    "manifest"
+   ],
+   "pct": 1.171434430431662,
+   "unique_required": 0
+  },
+  "bd7fdbc8fbf83cbb297a604fbd0e598bcec30a33": {
+   "bits": 0.0,
+   "keys": [
+    "projector"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "bf1337d3c24cb1255770397f5da2474b46f334e4": {
+   "bits": 11.666666666666666,
+   "keys": [
+    "aresults"
+   ],
+   "pct": 0.35886393930072796,
+   "unique_required": 0
+  },
+  "bf41a76b52540b9e686d6d65c3680932225b2319": {
+   "bits": 12.25,
+   "keys": [
+    "priority2"
+   ],
+   "pct": 0.3768071362657644,
+   "unique_required": 0
+  },
+  "c1c8607045efdad75a36c8be9a05594cb63655cd": {
+   "bits": 17.5,
+   "keys": [
+    "common"
+   ],
+   "pct": 0.5382959089510919,
+   "unique_required": 0
+  },
+  "c2ca906e6ab7976c82d565fc58f0c648e6d1c2dd": {
+   "bits": 27.666666666666668,
+   "keys": [
+    "wormreport"
+   ],
+   "pct": 0.851020198913155,
+   "unique_required": 0
+  },
+  "c321b9448ab60580d1b5d2c2264d1bbf58c6b4f9": {
+   "bits": 28.0,
+   "keys": [
+    "prims"
+   ],
+   "pct": 0.8612734543217472,
+   "unique_required": 1
+  },
+  "c9d783708f162f15117e162dbef0d60253189b8c": {
+   "bits": 28.0,
+   "keys": [
+    "sign"
+   ],
+   "pct": 0.8612734543217472,
+   "unique_required": 0
+  },
+  "cb06a8eb7c18705c0a412c402ec66c0a62ea11e6": {
+   "bits": 6.428571428571429,
+   "keys": [
+    "asabench"
+   ],
+   "pct": 0.1977413543085644,
+   "unique_required": 0
+  },
+  "d4874747202d1fd1f24b77c6b5d145d7a1a62d77": {
+   "bits": 22.5,
+   "keys": [
+    "d0355d7a"
+   ],
+   "pct": 0.6920947400799754,
+   "unique_required": 0
+  },
+  "d6374c6717178a4258a05d1d4b4f659eebfdac50": {
+   "bits": 11.666666666666666,
+   "keys": [
+    "craw"
+   ],
+   "pct": 0.35886393930072796,
+   "unique_required": 0
+  },
+  "dbe0ce6ba4b9137cd86fd705b073b87f297a2889": {
+   "bits": 55.0,
+   "keys": [
+    "capacity"
+   ],
+   "pct": 1.6917871424177175,
+   "unique_required": 1
+  },
+  "dd8b021781350b57a8c771a606f6f1590afbdc85": {
+   "bits": 0.0,
+   "keys": [
+    "shared"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "df349cc082b8cf81c6a6b22b02c0f2600cff63bc": {
+   "bits": 68.0,
+   "keys": [
+    "96d58090"
+   ],
+   "pct": 2.0916641033528145,
+   "unique_required": 1
+  },
+  "e229996cee7fd0837afcabe059365dc217655b35": {
+   "bits": 23.916666666666668,
+   "keys": [
+    "agentreport"
+   ],
+   "pct": 0.7356710755664924,
+   "unique_required": 0
+  },
+  "e270d426b614fa20b9d2b18a3aea9d2fce4fd189": {
+   "bits": 24.5,
+   "keys": [
+    "itsa"
+   ],
+   "pct": 0.7536142725315288,
+   "unique_required": 0
+  },
+  "e3a6691457b721399135ac6320ea929075227b0d": {
+   "bits": 5.5,
+   "keys": [
+    "wake"
+   ],
+   "pct": 0.16917871424177175,
+   "unique_required": 0
+  },
+  "e66dc61fa353a833522c0ba32e9d033d98c624e2": {
+   "bits": 20.0,
+   "keys": [
+    "iterative"
+   ],
+   "pct": 0.6151953245155337,
+   "unique_required": 0
+  },
+  "e6b506f195d06707eff737b8fe5eb74857d5b7dc": {
+   "bits": 6.428571428571429,
+   "keys": [
+    "commitmeta"
+   ],
+   "pct": 0.1977413543085644,
+   "unique_required": 0
+  },
+  "e73fe6f8755eac7ac70680eb1725929289711665": {
+   "bits": 6.666666666666667,
+   "keys": [
+    "9eebf544"
+   ],
+   "pct": 0.20506510817184456,
+   "unique_required": 0
+  },
+  "e7df1f0bba8e428ef825dde84b08d581cf0ae707": {
+   "bits": 91.91666666666667,
+   "keys": [
+    "session"
+   ],
+   "pct": 2.827335178919307,
+   "unique_required": 0
+  },
+  "ea013869f6b76ba18b6d36f4cf02c276cefa8b78": {
+   "bits": 20.0,
+   "keys": [
+    "fa3b0032"
+   ],
+   "pct": 0.6151953245155337,
+   "unique_required": 0
+  },
+  "eb82f372ad57178b793aeb9f875730283afcd64e": {
+   "bits": 11.0,
+   "keys": [
+    "algruns"
+   ],
+   "pct": 0.3383574284835435,
+   "unique_required": 0
+  },
+  "ec0448da19c6bbe3be399ad5f05e307d14cb909d": {
+   "bits": 22.5,
+   "keys": [
+    "mixer"
+   ],
+   "pct": 0.6920947400799754,
+   "unique_required": 0
+  },
+  "ec9571e8dc87df0436e860066d837ced94e12f00": {
+   "bits": 7.0,
+   "keys": [
+    "equaltsv"
+   ],
+   "pct": 0.2153183635804368,
+   "unique_required": 0
+  },
+  "ed666d4750d0d5a8676402f564eb1e12c653fe73": {
+   "bits": 22.666666666666668,
+   "keys": [
+    "crequest"
+   ],
+   "pct": 0.6972213677842715,
+   "unique_required": 0
+  },
+  "ede184034a8ec047956d793d705e3a6c365dfb33": {
+   "bits": 6.428571428571429,
+   "keys": [
+    "asamodel"
+   ],
+   "pct": 0.1977413543085644,
+   "unique_required": 0
+  },
+  "eea664c13cca721fa43e11fd4fc75d1f1a4f4b20": {
+   "bits": 8.333333333333334,
+   "keys": [
+    "claudenotes"
+   ],
+   "pct": 0.2563313852148057,
+   "unique_required": 0
+  },
+  "efb55fbcbc594fd4b2b4ae831fea9b9f01b0e0c7": {
+   "bits": 7.0,
+   "keys": [
+    "reachdata"
+   ],
+   "pct": 0.2153183635804368,
+   "unique_required": 0
+  },
+  "f2d374aefaefeeaea2cf16c88a5fef0a8d8a8fb8": {
+   "bits": 9.333333333333334,
+   "keys": [
+    "raw"
+   ],
+   "pct": 0.2870911514405824,
+   "unique_required": 0
+  },
+  "f56f8e2c1846144586ac100e4d41a22036a343ad": {
+   "bits": 38.583333333333336,
+   "keys": [
+    "perception"
+   ],
+   "pct": 1.1868143135445504,
+   "unique_required": 0
+  },
+  "f9029c82c470f72003d7bf0c87f4104859c870e5": {
+   "bits": 5.5,
+   "keys": [
+    "wake2"
+   ],
+   "pct": 0.16917871424177175,
+   "unique_required": 0
+  },
+  "f9ae249c2f05cfd2c6ec7152b42d83a2a74d2d48": {
+   "bits": 11.666666666666666,
+   "keys": [
+    "test"
+   ],
+   "pct": 0.35886393930072796,
+   "unique_required": 0
+  },
+  "f9e501fb9a85ded7e336f523f8cc2476a2e350fc": {
+   "bits": 0.0,
+   "keys": [
+    "genint25"
+   ],
+   "pct": 0.0,
+   "unique_required": 0
+  },
+  "fd20fa7e29921a19b04cacfd89bcc9ac334cdebd": {
+   "bits": 17.5,
+   "keys": [
+    "deepsearch"
+   ],
+   "pct": 0.5382959089510919,
+   "unique_required": 0
+  },
+  "fd9c153fbf639df2fcf3d65f62a0e2fc910880cc": {
+   "bits": 23.333333333333332,
+   "keys": [
+    "vlog"
+   ],
+   "pct": 0.7177278786014559,
+   "unique_required": 0
+  }
+ },
+ "labels": {
+  "?": {
+   "bits": 1730.0,
+   "chains": 0.0,
+   "count": 50.0,
+   "direct": 1827.0,
+   "max": 1730.0,
+   "min": 1730.0,
+   "pct": 53.214395570593666
+  },
+  "autoseed": {
+   "bits": 143.66666666666666,
+   "chains": 1.8333333333333333,
+   "count": 2.8333333333333335,
+   "direct": 143.66666666666666,
+   "max": 143.66666666666666,
+   "min": 143.66666666666666,
+   "pct": 4.41915308110325
+  },
+  "cognition": {
+   "bits": 172.0,
+   "chains": 2.0,
+   "count": 5.0,
+   "direct": 150.0,
+   "max": 172.0,
+   "min": 172.0,
+   "pct": 5.29067979083359
+  },
+  "command": {
+   "bits": 60.0,
+   "chains": 0.5,
+   "count": 1.5,
+   "direct": 60.0,
+   "max": 60.0,
+   "min": 60.0,
+   "pct": 1.8455859735466011
+  },
+  "deep": {
+   "bits": 73.66666666666667,
+   "chains": 0.3333333333333333,
+   "count": 1.6666666666666667,
+   "direct": 73.66666666666667,
+   "max": 73.66666666666667,
+   "min": 73.66666666666667,
+   "pct": 2.2659694452988823
+  },
+  "examples": {
+   "bits": 28.666666666666668,
+   "chains": 0.3333333333333333,
+   "count": 0.6666666666666666,
+   "direct": 28.666666666666668,
+   "max": 28.666666666666668,
+   "min": 28.666666666666668,
+   "pct": 0.8817799651389316
+  },
+  "family": {
+   "bits": 70.0,
+   "chains": 1.0,
+   "count": 2.0,
+   "direct": 70.0,
+   "max": 70.0,
+   "min": 70.0,
+   "pct": 2.1531836358043677
+  },
+  "hasse": {
+   "bits": 28.0,
+   "chains": 1.0,
+   "count": 1.0,
+   "direct": 28.0,
+   "max": 28.0,
+   "min": 28.0,
+   "pct": 0.8612734543217472
+  },
+  "heaps": {
+   "bits": 45.0,
+   "chains": 1.0,
+   "count": 1.0,
+   "direct": 45.0,
+   "max": 45.0,
+   "min": 45.0,
+   "pct": 1.3841894801599508
+  },
+  "helper": {
+   "bits": 122.0,
+   "chains": 1.5,
+   "count": 2.5,
+   "direct": 122.0,
+   "max": 122.0,
+   "min": 122.0,
+   "pct": 3.7526914795447555
+  },
+  "holm": {
+   "bits": 47.0,
+   "chains": 1.0,
+   "count": 1.0,
+   "direct": 47.0,
+   "max": 47.0,
+   "min": 47.0,
+   "pct": 1.4457090126115042
+  },
+  "kantorovich": {
+   "bits": 11.666666666666666,
+   "chains": 0.3333333333333333,
+   "count": 0.3333333333333333,
+   "direct": 11.666666666666666,
+   "max": 11.666666666666666,
+   "min": 11.666666666666666,
+   "pct": 0.35886393930072796
+  },
+  "kintsugi": {
+   "bits": 40.0,
+   "chains": 1.0,
+   "count": 1.0,
+   "direct": 40.0,
+   "max": 40.0,
+   "min": 40.0,
+   "pct": 1.2303906490310674
+  },
+  "kolmogorov": {
+   "bits": 28.0,
+   "chains": 0.5,
+   "count": 1.0,
+   "direct": 28.0,
+   "max": 28.0,
+   "min": 28.0,
+   "pct": 0.8612734543217472
+  },
+  "lab": {
+   "bits": 128.83333333333334,
+   "chains": 1.1666666666666667,
+   "count": 3.0,
+   "direct": 128.83333333333334,
+   "max": 128.83333333333334,
+   "min": 128.83333333333334,
+   "pct": 3.962883215420896
+  },
+  "leak": {
+   "bits": 28.0,
+   "chains": 1.0,
+   "count": 1.0,
+   "direct": 28.0,
+   "max": 28.0,
+   "min": 28.0,
+   "pct": 0.8612734543217472
+  },
+  "mdl": {
+   "bits": 179.5,
+   "chains": 3.5,
+   "count": 4.5,
+   "direct": 104.5,
+   "max": 179.5,
+   "min": 179.5,
+   "pct": 5.521378037526914
+  },
+  "nesting": {
+   "bits": 98.66666666666667,
+   "chains": 1.3333333333333333,
+   "count": 2.3333333333333335,
+   "direct": 98.66666666666667,
+   "max": 98.66666666666667,
+   "min": 98.66666666666667,
+   "pct": 3.0349636009432994
+  },
+  "perception": {
+   "bits": 28.0,
+   "chains": 1.0,
+   "count": 1.0,
+   "direct": 28.0,
+   "max": 28.0,
+   "min": 28.0,
+   "pct": 0.8612734543217472
+  },
+  "projector": {
+   "bits": 35.0,
+   "chains": 1.0,
+   "count": 1.0,
+   "direct": 35.0,
+   "max": 35.0,
+   "min": 35.0,
+   "pct": 1.0765918179021838
+  },
+  "sequence": {
+   "bits": 75.5,
+   "chains": 1.5,
+   "count": 2.0,
+   "direct": 75.5,
+   "max": 75.5,
+   "min": 75.5,
+   "pct": 2.3223623500461397
+  },
+  "shannon": {
+   "bits": 49.5,
+   "chains": 0.5,
+   "count": 1.0,
+   "direct": 49.5,
+   "max": 49.5,
+   "min": 49.5,
+   "pct": 1.5226084281759458
+  },
+  "spufford": {
+   "bits": 11.666666666666666,
+   "chains": 0.3333333333333333,
+   "count": 0.3333333333333333,
+   "direct": 11.666666666666666,
+   "max": 11.666666666666666,
+   "min": 11.666666666666666,
+   "pct": 0.35886393930072796
+  },
+  "sutton": {
+   "bits": 16.666666666666668,
+   "chains": 0.3333333333333333,
+   "count": 0.3333333333333333,
+   "direct": 16.666666666666668,
+   "max": 16.666666666666668,
+   "min": 16.666666666666668,
+   "pct": 0.5126627704296114
+  }
+ },
+ "labels_readable": {
+  "?": "No specific upstream source coded",
+  "autoseed": "Autoseed and string algorithms",
+  "cognition": "Human learning and dreaming",
+  "command": "Mission command",
+  "deep": "DeepLIFT",
+  "examples": "Repertoire contrasts, Mozart, Vivaldi and Dig Dug",
+  "family": "Family discussions of axioms and search",
+  "hasse": "Hasse ordering",
+  "heaps": "Heaps’ law",
+  "helper": "Reasoning helper",
+  "holm": "Holm sequential testing",
+  "kantorovich": "Kantorovich planning",
+  "kintsugi": "Kintsugi",
+  "kolmogorov": "Kolmogorov complexity",
+  "lab": "Regulatory measurements and learned models",
+  "leak": "Rafi et al. on homology leakage",
+  "mdl": "Minimum description length",
+  "nesting": "Guitar nesting, Malmsteen and Moore",
+  "perception": "Perceptual testing",
+  "projector": "The earlier graph–math writer",
+  "sequence": "Genint, motifscan and motifteach",
+  "shannon": "Information and channel theory",
+  "spufford": "Spufford’s Red Plenty",
+  "sutton": "Sutton’s Bitter Lesson"
+ },
+ "mapped_bits": 634.3333333333334,
+ "models": 4,
+ "n_chains": 24,
+ "other_indices": 6,
+ "prompt_comparison": {
+  "Haiku": {
+   "anywhere": {
+    "long": 31,
+    "long_only": [
+     "F07",
+     "F10",
+     "F16",
+     "F34",
+     "F37"
+    ],
+    "paired_p": 0.21875,
+    "short": 27,
+    "short_only": [
+     "F12"
+    ]
+   },
+   "target": {
+    "long": 31,
+    "long_only": [
+     "F03",
+     "F07",
+     "F10",
+     "F16",
+     "F25",
+     "F34",
+     "F37"
+    ],
+    "paired_p": 0.0703125,
+    "short": 25,
+    "short_only": [
+     "F12"
+    ]
+   }
+  },
+  "MAFALDA": {
+   "full": {
+    "auc": 0.9344444444444444,
+    "fp": 3,
+    "tp": 27
+   },
+   "plain": {
+    "auc": 0.9255555555555556,
+    "fp": 2,
+    "tp": 25
+   }
+  },
+  "Opus": {
+   "anywhere": {
+    "long": 38,
+    "long_only": [],
+    "paired_p": 1.0,
+    "short": 38,
+    "short_only": []
+   },
+   "target": {
+    "long": 38,
+    "long_only": [],
+    "paired_p": 1.0,
+    "short": 38,
+    "short_only": []
+   }
+  },
+  "open_tasks": {
+   "p1_L": 6,
+   "p1_T": 20,
+   "p2_L": 8,
+   "p2_T": 20,
+   "q1_L": 8,
+   "q1_T": 20,
+   "q2_L": 8,
+   "q2_T": 19
+  }
+ },
+ "recovery": {
+  "counts": {
+   "all_three_dormant": 197,
+   "independent_any": 200,
+   "independent_both": 197,
+   "independent_extra": 199,
+   "independent_only": 7,
+   "independent_pair": 199,
+   "independent_single": 198,
+   "invalid_reuse_any": 26,
+   "invalid_reuse_both": 0,
+   "invalid_reuse_extra": 26,
+   "invalid_reuse_pair": 0,
+   "invalid_reuse_single": 0,
+   "reuse_only": 26,
+   "shuffled_any": 7,
+   "shuffled_both": 0,
+   "shuffled_extra": 7,
+   "shuffled_pair": 0,
+   "shuffled_single": 0,
+   "singletons_any": 198,
+   "singletons_both": 0,
+   "singletons_extra": 11,
+   "singletons_pair": 0,
+   "singletons_single": 198
+  },
+  "noise_interval": [
+   0.014185525898385922,
+   0.0707809983509546
+  ],
+  "replicates": 200,
+  "two_sided_p": 0.0013187271542847157
+ },
+ "references": [
+  {
+   "bits": 0,
+   "entry": "found:525",
+   "evidence": "found:500",
+   "lineage": "-",
+   "score": 1,
+   "source": "Allgower & Georg (1990)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L525",
+   "use": "Continuation as a comparison for warp."
+  },
+  {
+   "bits": 0,
+   "entry": "found:526",
+   "evidence": "end:10-16",
+   "lineage": "-",
+   "score": 2,
+   "source": "Attia, Alexanderian & Saibaba (2018)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L526",
+   "use": "Targeted covariance reduction explicitly cites their theorem."
+  },
+  {
+   "bits": 0,
+   "entry": "found:527",
+   "evidence": "found:307-311",
+   "lineage": "-",
+   "score": 1,
+   "source": "Barron, Rissanen & Yu (1998)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L527",
+   "use": "Later account of MDL. No separate charge for restating it."
+  },
+  {
+   "bits": 0,
+   "entry": "found:528",
+   "evidence": "found:443-446",
+   "lineage": "-",
+   "score": 1,
+   "source": "Chaloner & Verdinelli (1995)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L528",
+   "use": "Bayesian design background."
+  },
+  {
+   "bits": 0,
+   "entry": "found:529",
+   "evidence": "found:374-378 priority2:659",
+   "lineage": "-",
+   "score": 1,
+   "source": "Clausewitz (1832)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L529",
+   "use": "Historical comparison added in the bibliography discussion."
+  },
+  {
+   "bits": 0,
+   "entry": "found:530",
+   "evidence": "kn:7-11",
+   "lineage": "-",
+   "score": 2,
+   "source": "Dudkin & Ershov (1965)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L530",
+   "use": "Named aggregation and disaggregation routine."
+  },
+  {
+   "bits": 0,
+   "entry": "found:531",
+   "evidence": "kn:16-18",
+   "lineage": "-",
+   "score": 2,
+   "source": "Gol’shtein & Tret’yakov (1989/1996)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L531",
+   "use": "Named proximal update."
+  },
+  {
+   "bits": 0,
+   "entry": "found:532",
+   "evidence": "found:309-314 priority2:659 origthread:687-703",
+   "lineage": "-",
+   "score": 1,
+   "source": "Goodfellow et al. (2014)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L532",
+   "use": "Adversarial learning precedent. No direct derivation of the original ASA request from GANs is established."
+  },
+  {
+   "bits": 0,
+   "entry": "found:533",
+   "evidence": "found:319-322",
+   "lineage": "-",
+   "score": 1,
+   "source": "Gutmann & Hyvärinen (2010)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L533",
+   "use": "Density-ratio interpretation of a critic."
+  },
+  {
+   "bits": 45.0,
+   "entry": "found:534",
+   "evidence": "vision:10-15",
+   "lineage": "heaps",
+   "score": 2,
+   "source": "Heaps (1978)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L534",
+   "use": "Vocabulary growth used to investigate saturation."
+  },
+  {
+   "bits": 0,
+   "entry": "found:535",
+   "evidence": "found:382-389",
+   "lineage": "-",
+   "score": 1,
+   "source": "Howard (1966)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L535",
+   "use": "Analogy to the value of directing."
+  },
+  {
+   "bits": 0,
+   "entry": "found:536",
+   "evidence": "found:451-455",
+   "lineage": "-",
+   "score": 1,
+   "source": "James & Stein (1961)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L536",
+   "use": "Shrinkage analogy. The planner mixture is a separate calculation."
+  },
+  {
+   "bits": 11.666666666666666,
+   "entry": "found:537",
+   "evidence": "music:1112 red:7-15",
+   "lineage": "kantorovich",
+   "score": 3,
+   "source": "Kantorovich (1939)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L537",
+   "use": "Shadow prices in planning. The school is named. Priority between his books is unknown."
+  },
+  {
+   "bits": 0,
+   "entry": "found:538",
+   "evidence": "kn:19-21",
+   "lineage": "-",
+   "score": 2,
+   "source": "Kantorovich (1959)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L538",
+   "use": "Capacity rental test explicitly invokes this work. No second allocation of the planning record."
+  },
+  {
+   "bits": 28.0,
+   "entry": "found:539",
+   "evidence": "priority4:423-428 music:1765-1770 finitist:480-489",
+   "lineage": "kolmogorov",
+   "score": 3,
+   "source": "Kolmogorov (1965)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L539",
+   "use": "Named compression landscape and later finite circuit search."
+  },
+  {
+   "bits": 0,
+   "entry": "found:540",
+   "evidence": "found:360-365",
+   "lineage": "-",
+   "score": 2,
+   "source": "Krogh & Vedelsby (1995)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L540",
+   "use": "Explicit ensemble ambiguity identity in the mathematical argument."
+  },
+  {
+   "bits": 0,
+   "entry": "found:541",
+   "evidence": "found:307-310",
+   "lineage": "-",
+   "score": 1,
+   "source": "Li & Vitányi (2008)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L541",
+   "use": "Background on description complexity."
+  },
+  {
+   "bits": 0,
+   "entry": "found:542",
+   "evidence": "found:443-446",
+   "lineage": "-",
+   "score": 1,
+   "source": "Lindley (1956)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L542",
+   "use": "Bayesian information gain background."
+  },
+  {
+   "bits": 0,
+   "entry": "found:543",
+   "evidence": "priority2:372-376 priority2:659 found:374-378 rhtime:7-10",
+   "lineage": "-",
+   "score": 1,
+   "source": "Moltke (1869)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L543",
+   "use": "Mission command is explicit. The design does not identify a unique text. The helper review mentions a different year."
+  },
+  {
+   "bits": 143.66666666666666,
+   "entry": "found:544",
+   "evidence": "prior:9 music:15 music:340 priority2:649",
+   "lineage": "autoseed",
+   "score": 3,
+   "source": "Nitta et al. (2015)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L544",
+   "use": "Published Autoseed anchor. Reuse of the method is documented in several domains."
+  },
+  {
+   "bits": 0,
+   "entry": "found:545",
+   "evidence": "kn:12-15",
+   "lineage": "-",
+   "score": 2,
+   "source": "Novozhilov (1967)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L545",
+   "use": "Named feedback cost and context partition."
+  },
+  {
+   "bits": 0,
+   "entry": "found:546",
+   "evidence": "session:323-326 rhtheory:141 found:445-446",
+   "lineage": "-",
+   "score": 3,
+   "source": "Popper (1934/1959)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L546",
+   "use": "Explicit foil for narrow search. SAN’s comparator does not establish that Popper prescribed it."
+  },
+  {
+   "bits": 179.5,
+   "entry": "found:547",
+   "evidence": "early:34 receipts:15 mg:872",
+   "lineage": "mdl",
+   "score": 3,
+   "source": "Rissanen (1978)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L547",
+   "use": "MDL was an early design rule. A later implementation names Rissanen."
+  },
+  {
+   "bits": 0,
+   "entry": "found:548",
+   "evidence": "found:309-314",
+   "lineage": "-",
+   "score": 1,
+   "source": "Schmidhuber (1992)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L548",
+   "use": "Adversarial antecedent in the retrospective review."
+  },
+  {
+   "bits": 49.5,
+   "entry": "found:549",
+   "evidence": "music:793 rhp47:6 rhcode:516-525 priority4:466-478",
+   "lineage": "shannon",
+   "score": 3,
+   "source": "Shannon (1948)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L549",
+   "use": "Feedback entropy explicitly requested. The basis contains the separate mutual information use."
+  },
+  {
+   "bits": 0,
+   "entry": "found:550",
+   "evidence": "found:374-378 rhtime:7-10",
+   "lineage": "-",
+   "score": 2,
+   "source": "Simon (1962)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L550",
+   "use": "Hierarchy as historical comparison in SAN and an explicit timescale test in the helper review."
+  },
+  {
+   "bits": 0,
+   "entry": "found:551",
+   "evidence": "found:307-310",
+   "lineage": "-",
+   "score": 1,
+   "source": "Solomonoff (1964)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L551",
+   "use": "Inductive inference background."
+  },
+  {
+   "bits": 11.666666666666666,
+   "entry": "found:552",
+   "evidence": "music:1060 red:7-15 found:451-453",
+   "lineage": "spufford",
+   "score": 3,
+   "source": "Spufford (2010)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L552",
+   "use": "Explicit inspiration for reversing generation into learning."
+  },
+  {
+   "bits": 0,
+   "entry": "found:553",
+   "evidence": "music:340 found:234-236",
+   "lineage": "-",
+   "score": 1,
+   "source": "Ukkonen (1992)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L553",
+   "use": "Important distinction. Taipale explicitly credits collaboration with Esko Ukkonen, but the link to this precise q-gram paper is retrospective."
+  },
+  {
+   "bits": 0,
+   "entry": "found:554",
+   "evidence": "found:491 rhp46:5-9",
+   "lineage": "-",
+   "score": 1,
+   "source": "Vovk, Gammerman & Shafer (2005)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L554",
+   "use": "Conformal calibration background. The contemporary prompt starts from Autoseed."
+  },
+  {
+   "bits": 0,
+   "entry": "found:555",
+   "evidence": "end:624-637 found:431-435",
+   "lineage": "-",
+   "score": 2,
+   "source": "Weitzman (1979)",
+   "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c4770200e6c22cce4261de4593288f068fcb357a/experiments/build_hasa_theory_pdf.py#L555",
+   "use": "Reservation price under binary payoff assumptions."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:5",
+   "evidence": "rhearly:5-7 rhread:13",
+   "lineage": "-",
+   "score": 2,
+   "source": "Johnson-Laird (2010)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L5",
+   "use": "Named rationale for representing alternative possibilities."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:6",
+   "evidence": "rhread:64-66 rhrefs:6",
+   "lineage": "-",
+   "score": 2,
+   "source": "Jolma et al. (2013)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L6",
+   "use": "Concrete example for selection-induced patterns in the helper. Its reference list qualifies the panel interpretation."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:7",
+   "evidence": "trade:20-24",
+   "lineage": "-",
+   "score": 2,
+   "source": "Wendel (1962)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L7",
+   "use": "Explicit random-gradient probability under stated assumptions."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:8",
+   "evidence": "trade:8-14 end:484 end:547-551",
+   "lineage": "-",
+   "score": 2,
+   "source": "Gordan’s alternative",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L8",
+   "use": "Separation criterion passed from the helper to the trade-off diagnostic."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:9",
+   "evidence": "-",
+   "lineage": "-",
+   "score": 0,
+   "source": "Fliege & Svaiter (2000)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L9",
+   "use": "Multicriteria background pointer."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:10",
+   "evidence": "-",
+   "lineage": "-",
+   "score": 0,
+   "source": "Shoval et al. (2012)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L10",
+   "use": "Evolutionary trade-off pointer."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:11",
+   "evidence": "-",
+   "lineage": "-",
+   "score": 0,
+   "source": "Robinson (1950)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L11",
+   "use": "Ecological correlation pointer."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:12",
+   "evidence": "-",
+   "lineage": "-",
+   "score": 0,
+   "source": "Ioannidis (2005)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L12",
+   "use": "False discoveries background."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:13",
+   "evidence": "topo:285-295 topo:564-568",
+   "lineage": "-",
+   "score": 2,
+   "source": "Benjamini & Hochberg (1995)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L13",
+   "use": "Alternative discovery gate implemented in the peeler. Route via the helper unestablished."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:14",
+   "evidence": "rhread:73-75 rhcode:412-417",
+   "lineage": "-",
+   "score": 2,
+   "source": "Gelman & Loken (2013/14)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L14",
+   "use": "Adaptive searches and multiple comparisons."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:15",
+   "evidence": "-",
+   "lineage": "-",
+   "score": 0,
+   "source": "Tversky & Kahneman (1974)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L15",
+   "use": "Heuristics and biases pointer."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:26",
+   "evidence": "rhearly:7 rhread:13",
+   "lineage": "-",
+   "score": 2,
+   "source": "Lampinen et al. (2024)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L26",
+   "use": "Motivates the concern about shared human and model errors."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:27",
+   "evidence": "rhearly:7 rhread:13",
+   "lineage": "-",
+   "score": 2,
+   "source": "Eisape et al. (2024)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L27",
+   "use": "Reasoning errors as a motivation for auditing models."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:33",
+   "evidence": "rhearly:7",
+   "lineage": "-",
+   "score": 2,
+   "source": "Evans & Stanovich (2013)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L33",
+   "use": "Dual processing in the rationale for separate stages."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:34",
+   "evidence": "rhearly:7",
+   "lineage": "-",
+   "score": 2,
+   "source": "Wason (1960)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L34",
+   "use": "Hypothesis elimination in the original layer design."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:35",
+   "evidence": "rhearly:7",
+   "lineage": "-",
+   "score": 2,
+   "source": "Klayman & Ha (1987)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L35",
+   "use": "Choice of discriminating tests in the same design."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:36",
+   "evidence": "rhearly:5-7",
+   "lineage": "-",
+   "score": 2,
+   "source": "Green & Swets (1966)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L36",
+   "use": "Signal detection motivates different costs for missed proposals and false acceptance."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:37",
+   "evidence": "-",
+   "lineage": "-",
+   "score": 0,
+   "source": "Altman & Bland (1995)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L37",
+   "use": "Pointer on absence of evidence. No separate link located."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:38",
+   "evidence": "failure:9 rhread:24-31",
+   "lineage": "-",
+   "score": 2,
+   "source": "Croskerry (2003)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L38",
+   "use": "Trigger paired with formal check."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:39",
+   "evidence": "failure:9 rhread:24-31",
+   "lineage": "-",
+   "score": 2,
+   "source": "Gigerenzer & Gaissmaier (2011)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L39",
+   "use": "When simple heuristics fit their environment."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:43",
+   "evidence": "rhread:75",
+   "lineage": "-",
+   "score": 2,
+   "source": "Shewhart (1931)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L43",
+   "use": "Common versus assignable variation for F42."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:44",
+   "evidence": "rhread:75 failure:189-192 rhcode:405-410",
+   "lineage": "-",
+   "score": 2,
+   "source": "Deming (1986)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L44",
+   "use": "Tampering guard for apparently validated processes."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:45",
+   "evidence": "rhread:75",
+   "lineage": "-",
+   "score": 2,
+   "source": "Ioannidis (2008)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L45",
+   "use": "Inflation after selection in F42."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:46",
+   "evidence": "rhread:75",
+   "lineage": "-",
+   "score": 2,
+   "source": "Gelman & Carlin (2014)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L46",
+   "use": "Magnitude exaggeration in F42."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:47",
+   "evidence": "rhread:75",
+   "lineage": "-",
+   "score": 2,
+   "source": "Berk et al. (2013)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L47",
+   "use": "Selection-aware verification as a rationale. No claim the adviser runs PoSI."
+  },
+  {
+   "bits": 0,
+   "entry": "rhrefs:48",
+   "evidence": "-",
+   "lineage": "-",
+   "score": 0,
+   "source": "Zöllner & Pritchard (2007)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/REFERENCES.md#L48",
+   "use": "Winner’s curse pointer."
+  },
+  {
+   "bits": 0,
+   "entry": "rhtheory:209",
+   "evidence": "rhtheory:154",
+   "lineage": "-",
+   "score": 1,
+   "source": "Avery, MacLeod & McCarty (1944)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/THEORY_OF_EXPERIMENTAL_SCIENCE.md#L209",
+   "use": "Molecular biology example."
+  },
+  {
+   "bits": 0,
+   "entry": "rhtheory:210",
+   "evidence": "rhread:69",
+   "lineage": "-",
+   "score": 1,
+   "source": "Fisher (1935)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/THEORY_OF_EXPERIMENTAL_SCIENCE.md#L210",
+   "use": "Randomisation and factorial design. No attribution of narrow search to Fisher."
+  },
+  {
+   "bits": 0,
+   "entry": "rhtheory:211",
+   "evidence": "rhtheory:154",
+   "lineage": "-",
+   "score": 1,
+   "source": "Gilbert & Müller-Hill (1967)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/THEORY_OF_EXPERIMENTAL_SCIENCE.md#L211",
+   "use": "Operator example."
+  },
+  {
+   "bits": 0,
+   "entry": "rhtheory:212",
+   "evidence": "rhtheory:154",
+   "lineage": "-",
+   "score": 1,
+   "source": "Jacob & Monod (1961)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/THEORY_OF_EXPERIMENTAL_SCIENCE.md#L212",
+   "use": "Regulatory mechanisms as historical context."
+  },
+  {
+   "bits": 0,
+   "entry": "rhtheory:213",
+   "evidence": "rhtheory:152",
+   "lineage": "-",
+   "score": 1,
+   "source": "Linnaeus (1735)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/THEORY_OF_EXPERIMENTAL_SCIENCE.md#L213",
+   "use": "Biological diversity as historical context."
+  },
+  {
+   "bits": 0,
+   "entry": "rhtheory:215",
+   "evidence": "rhtheory:154",
+   "lineage": "-",
+   "score": 1,
+   "source": "Ptashne (1967, paired entry)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/THEORY_OF_EXPERIMENTAL_SCIENCE.md#L215",
+   "use": "Repressor example."
+  },
+  {
+   "bits": 16.666666666666668,
+   "entry": "rhtheory:216",
+   "evidence": "prior:7 priority2:799-804 rhtheory:27-28",
+   "lineage": "sutton",
+   "score": 3,
+   "source": "Sutton (2019)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/THEORY_OF_EXPERIMENTAL_SCIENCE.md#L216",
+   "use": "Explicit challenge to the programme and later knowledge injection discussion."
+  },
+  {
+   "bits": 0,
+   "entry": "rhtheory:217",
+   "evidence": "rhtheory:154",
+   "lineage": "-",
+   "score": 1,
+   "source": "Timoféeff-Ressovsky, Zimmer & Delbrück (1935)",
+   "url": "https://github.com/jutaipal/reasoning_helper/blob/bc7cc70a7becf1b80743584f4596a7b443268d07/THEORY_OF_EXPERIMENTAL_SCIENCE.md#L217",
+   "use": "Early molecular biology context."
+  },
+  {
+   "bits": 73.66666666666667,
+   "entry": "https://proceedings.mlr.press/v70/shrikumar17a.html",
+   "evidence": "music:980 music:1005 mixer:13-16 deep:14-15",
+   "lineage": "deep",
+   "score": 3,
+   "source": "Shrikumar, Greenside & Kundaje (2017)",
+   "url": "https://proceedings.mlr.press/v70/shrikumar17a.html",
+   "use": "DeepLIFT at two scales and transfer back to feature discovery."
+  },
+  {
+   "bits": 47.0,
+   "entry": "https://www.jstor.org/stable/4615733",
+   "evidence": "music:1576 topo:389-401",
+   "lineage": "holm",
+   "score": 3,
+   "source": "Holm (1979)",
+   "url": "https://www.jstor.org/stable/4615733",
+   "use": "Explicit request and implementation of a sequential screening rule."
+  },
+  {
+   "bits": 28.0,
+   "entry": "https://www.biorxiv.org/content/10.1101/2025.01.22.634321v2",
+   "evidence": "claude:79-80",
+   "lineage": "leak",
+   "score": 3,
+   "source": "Rafi, Kiyota, Yachie & de Boer (v2)",
+   "url": "https://www.biorxiv.org/content/10.1101/2025.01.22.634321v2",
+   "use": "A specific link prompted the homology leakage question."
+  }
+ ],
+ "representative": [
+  [
+   1,
+   [
+    "wake_sleep"
+   ],
+   22,
+   [
+    "cognition"
+   ]
+  ],
+  [
+   2,
+   [
+    "sc_objective"
+   ],
+   36,
+   [
+    "lab"
+   ]
+  ],
+  [
+   3,
+   [
+    "soft_gates"
+   ],
+   22,
+   [
+    "?"
+   ]
+  ],
+  [
+   4,
+   [
+    "rewire"
+   ],
+   33,
+   [
+    "cognition"
+   ]
+  ],
+  [
+   5,
+   [
+    "path_early"
+   ],
+   22,
+   [
+    "?"
+   ]
+  ],
+  [
+   6,
+   [
+    "perceptual_guidance"
+   ],
+   28,
+   [
+    "perception"
+   ]
+  ],
+  [
+   7,
+   [
+    "draft"
+   ],
+   35,
+   [
+    "cognition"
+   ]
+  ],
+  [
+   8,
+   [
+    "dream"
+   ],
+   33,
+   [
+    "cognition"
+   ]
+  ],
+  [
+   9,
+   [
+    "boolean"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   10,
+   [
+    "forms_request"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   11,
+   [
+    "music_landscape"
+   ],
+   28,
+   [
+    "kolmogorov"
+   ]
+  ],
+  [
+   12,
+   [
+    "adoption"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   13,
+   [
+    "mix_request"
+   ],
+   41,
+   [
+    "deep",
+    "examples",
+    "lab"
+   ]
+  ],
+  [
+   14,
+   [
+    "trap_design",
+    "trap_result"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   15,
+   [
+    "api_mission"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   16,
+   [
+    "benchmark_request"
+   ],
+   28,
+   [
+    "sequence"
+   ]
+  ],
+  [
+   17,
+   [
+    "proxy_request"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   18,
+   [
+    "local_edits"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   19,
+   [
+    "sign_bench"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   20,
+   [
+    "voice_request"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   21,
+   [
+    "ordinary_vision"
+   ],
+   33,
+   [
+    "?"
+   ]
+  ],
+  [
+   22,
+   [
+    "path"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   23,
+   [
+    "anchor_path"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   24,
+   [
+    "primitive_code"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   25,
+   [
+    "extract"
+   ],
+   33,
+   [
+    "?"
+   ]
+  ],
+  [
+   26,
+   [
+    "tail_request"
+   ],
+   39,
+   [
+    "?"
+   ]
+  ],
+  [
+   27,
+   [
+    "trap_request"
+   ],
+   28,
+   [
+    "leak"
+   ]
+  ],
+  [
+   28,
+   [
+    "hasse_graph"
+   ],
+   28,
+   [
+    "hasse"
+   ]
+  ],
+  [
+   29,
+   [
+    "nest_request"
+   ],
+   41,
+   [
+    "nesting"
+   ]
+  ],
+  [
+   30,
+   [
+    "memory"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   31,
+   [
+    "vela"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   32,
+   [
+    "asa_request"
+   ],
+   50,
+   [
+    "lab",
+    "sequence"
+   ]
+  ],
+  [
+   33,
+   [
+    "discovery_brief"
+   ],
+   35,
+   [
+    "?"
+   ]
+  ],
+  [
+   34,
+   [
+    "capacity_request"
+   ],
+   35,
+   [
+    "?"
+   ]
+  ],
+  [
+   35,
+   [
+    "rule_conversion"
+   ],
+   35,
+   [
+    "?"
+   ]
+  ],
+  [
+   36,
+   [
+    "grounding"
+   ],
+   35,
+   [
+    "?"
+   ]
+  ],
+  [
+   37,
+   [
+    "family_question"
+   ],
+   35,
+   [
+    "family"
+   ]
+  ],
+  [
+   38,
+   [
+    "family_transfer"
+   ],
+   35,
+   [
+    "family"
+   ]
+  ],
+  [
+   39,
+   [
+    "writer"
+   ],
+   35,
+   [
+    "projector"
+   ]
+  ],
+  [
+   40,
+   [
+    "bounded_graph"
+   ],
+   40,
+   [
+    "mdl"
+   ]
+  ],
+  [
+   41,
+   [
+    "prices"
+   ],
+   35,
+   [
+    "mdl"
+   ]
+  ],
+  [
+   42,
+   [
+    "frame_rule"
+   ],
+   40,
+   [
+    "?"
+   ]
+  ],
+  [
+   43,
+   [
+    "prior"
+   ],
+   50,
+   [
+    "autoseed",
+    "lab",
+    "sutton"
+   ]
+  ],
+  [
+   44,
+   [
+    "critique"
+   ],
+   35,
+   [
+    "?"
+   ]
+  ],
+  [
+   45,
+   [
+    "escape_control"
+   ],
+   35,
+   [
+    "?"
+   ]
+  ],
+  [
+   46,
+   [
+    "director_theory"
+   ],
+   35,
+   [
+    "?"
+   ]
+  ],
+  [
+   47,
+   [
+    "vector_impl"
+   ],
+   40,
+   [
+    "?"
+   ]
+  ],
+  [
+   48,
+   [
+    "seam_vector"
+   ],
+   40,
+   [
+    "kintsugi"
+   ]
+  ],
+  [
+   49,
+   [
+    "planning_request"
+   ],
+   35,
+   [
+    "kantorovich",
+    "nesting",
+    "spufford"
+   ]
+  ],
+  [
+   50,
+   [
+    "creativity_null"
+   ],
+   35,
+   [
+    "?"
+   ]
+  ],
+  [
+   51,
+   [
+    "anchor_bench"
+   ],
+   35,
+   [
+    "?"
+   ]
+  ],
+  [
+   52,
+   [
+    "proxy_trap"
+   ],
+   35,
+   [
+    "?"
+   ]
+  ],
+  [
+   53,
+   [
+    "global_certificate"
+   ],
+   35,
+   [
+    "?"
+   ]
+  ],
+  [
+   54,
+   [
+    "common_language"
+   ],
+   35,
+   [
+    "?"
+   ]
+  ],
+  [
+   55,
+   [
+    "sc_path"
+   ],
+   46,
+   [
+    "?"
+   ]
+  ],
+  [
+   56,
+   [
+    "topology_request",
+    "holm_peeler"
+   ],
+   47,
+   [
+    "holm"
+   ]
+  ],
+  [
+   57,
+   [
+    "edits"
+   ],
+   42,
+   [
+    "?"
+   ]
+  ],
+  [
+   58,
+   [
+    "asa_loop"
+   ],
+   45,
+   [
+    "lab",
+    "sequence"
+   ]
+  ],
+  [
+   59,
+   [
+    "critic_invention"
+   ],
+   40,
+   [
+    "?"
+   ]
+  ],
+  [
+   60,
+   [
+    "director"
+   ],
+   40,
+   [
+    "command"
+   ]
+  ],
+  [
+   61,
+   [
+    "music_mission"
+   ],
+   53,
+   [
+    "autoseed"
+   ]
+  ],
+  [
+   62,
+   [
+    "frame_engine"
+   ],
+   40,
+   [
+    "mdl"
+   ]
+  ],
+  [
+   63,
+   [
+    "forms"
+   ],
+   40,
+   [
+    "mdl"
+   ]
+  ],
+  [
+   64,
+   [
+    "view_test"
+   ],
+   40,
+   [
+    "?"
+   ]
+  ],
+  [
+   65,
+   [
+    "translation"
+   ],
+   40,
+   [
+    "?"
+   ]
+  ],
+  [
+   66,
+   [
+    "hierarchical_graph"
+   ],
+   45,
+   [
+    "?"
+   ]
+  ],
+  [
+   67,
+   [
+    "duality"
+   ],
+   45,
+   [
+    "?"
+   ]
+  ],
+  [
+   68,
+   [
+    "mix_theory"
+   ],
+   45,
+   [
+    "deep",
+    "examples",
+    "lab"
+   ]
+  ],
+  [
+   69,
+   [
+    "peeler_review"
+   ],
+   51,
+   [
+    "helper"
+   ]
+  ],
+  [
+   70,
+   [
+    "orchestrator"
+   ],
+   40,
+   [
+    "command",
+    "helper"
+   ]
+  ],
+  [
+   71,
+   [
+    "deep_request",
+    "deep_transfer"
+   ],
+   45,
+   [
+    "deep"
+   ]
+  ],
+  [
+   72,
+   [
+    "vision_design"
+   ],
+   45,
+   [
+    "heaps"
+   ]
+  ],
+  [
+   73,
+   [
+    "hierarchy_design"
+   ],
+   40,
+   [
+    "?"
+   ]
+  ],
+  [
+   74,
+   [
+    "peeler"
+   ],
+   51,
+   [
+    "helper"
+   ]
+  ],
+  [
+   75,
+   [
+    "frontier_roles"
+   ],
+   40,
+   [
+    "?"
+   ]
+  ],
+  [
+   76,
+   [
+    "translation_request"
+   ],
+   40,
+   [
+    "?"
+   ]
+  ],
+  [
+   77,
+   [
+    "inference_engine"
+   ],
+   49,
+   [
+    "autoseed",
+    "cognition"
+   ]
+  ],
+  [
+   78,
+   [
+    "recursive_build"
+   ],
+   44,
+   [
+    "?"
+   ]
+  ],
+  [
+   79,
+   [
+    "algebra_rewrite"
+   ],
+   44,
+   [
+    "?"
+   ]
+  ],
+  [
+   80,
+   [
+    "layer_request"
+   ],
+   44,
+   [
+    "autoseed",
+    "shannon"
+   ]
+  ],
+  [
+   81,
+   [
+    "api_advice"
+   ],
+   44,
+   [
+    "?"
+   ]
+  ],
+  [
+   82,
+   [
+    "review"
+   ],
+   49,
+   [
+    "?"
+   ]
+  ],
+  [
+   83,
+   [
+    "prototype"
+   ],
+   49,
+   [
+    "cognition",
+    "mdl"
+   ]
+  ],
+  [
+   84,
+   [
+    "layer_code"
+   ],
+   55,
+   [
+    "autoseed",
+    "shannon"
+   ]
+  ],
+  [
+   85,
+   [
+    "three_split"
+   ],
+   22,
+   [
+    "?"
+   ]
+  ],
+  [
+   86,
+   [
+    "session_engine"
+   ],
+   28,
+   [
+    "?"
+   ]
+  ],
+  [
+   87,
+   [
+    "sc_origin"
+   ],
+   46,
+   [
+    "nesting"
+   ]
+  ],
+  [
+   88,
+   [
+    "sc_numeric"
+   ],
+   40,
+   [
+    "?"
+   ]
+  ]
+ ],
+ "score_counts": {
+  "0": 7,
+  "1": 22,
+  "2": 28,
+  "3": 11
+ },
+ "sha256": {
+  "attribution.json": "16a5a41c2619fdf8ecb475ff67d1c1223e4786aef2d6730dd3e9f2026577f9a3",
+  "helper_prompts.json": "d3575b0c9f0e674a6268d17b685dad8a3b20322cbff0c4da3c9f0a498d4ff83d",
+  "helper_recovery.json": "6fa5cdc02947b33a6e684bec6cadbf41d71664dadb8312995534ffe3fe4e6ec5",
+  "helper_trials.json": "b40f88b262bc92f55d03d20b655324ec945a786f9356e2f3e1f71dfc07a41c71",
+  "idea_results.json": "e117fd6af13d7b988c94c62b2ac85e96d0d138195caaae4af03d6489c7444695",
+  "influence_links.tsv": "153e8ba093a7e20ada609632e6d950a9912510f0de6ceb6be2a6c6d4b357efa2",
+  "influence_sources.json": "f5f44ea7ece420453c966148bd54a465e34fc4232f0715c3ac210c90e7f1b8f5",
+  "reference_catalogue.tsv": "ba57614aba36f42ba16ccaa1d98e6fc562624e3488f9a450e86e5a8f4b395f5c"
+ },
+ "total": 3251,
+ "traces": [
+  {
+   "chain": "prior",
+   "evidence": "objectives:7-9 claude:229 prior:7",
+   "grade": "D",
+   "interpretation": "Measured features and learned filters had to coexist. The early hybrid precedes the later mathematical account.",
+   "origins": "lab",
+   "records": "sc_objective"
+  },
+  {
+   "chain": "rewire",
+   "evidence": "early:13-28",
+   "grade": "D",
+   "interpretation": "The brain and dreaming supplied the analogy for revising a circuit.",
+   "origins": "cognition",
+   "records": "rewire dream"
+  },
+  {
+   "chain": "rewire",
+   "evidence": "early:22 receipts:19",
+   "grade": "L",
+   "interpretation": "Alternating phases continued that question. No particular wake–sleep paper can be assigned.",
+   "origins": "cognition",
+   "records": "wake_sleep"
+  },
+  {
+   "chain": "form",
+   "evidence": "claude:135",
+   "grade": "D",
+   "interpretation": "Human separation of algorithms and parameters served as the comparison.",
+   "origins": "cognition",
+   "records": "draft"
+  },
+  {
+   "chain": "rewire",
+   "evidence": "early:22-34 receipts:15",
+   "grade": "D",
+   "interpretation": "The pilot combined local competition and an explicit length criterion. No evidence the 1978 paper itself was read.",
+   "origins": "mdl cognition",
+   "records": "prototype"
+  },
+  {
+   "chain": "order",
+   "evidence": "receipts:19 receipts:35-36",
+   "grade": "D",
+   "interpretation": "The programs use Hasse ordering. Who first named it is unresolved.",
+   "origins": "hasse",
+   "records": "hasse_graph"
+  },
+  {
+   "chain": "benchmark",
+   "evidence": "mr:29-37",
+   "grade": "D",
+   "interpretation": "The rare-feature benchmark calls for motifscan, motifteach and genint.",
+   "origins": "sequence",
+   "records": "benchmark_request"
+  },
+  {
+   "chain": "prior",
+   "evidence": "prior:7-9",
+   "grade": "D",
+   "interpretation": "Experimental discrepancy, Autoseed motifs and a direct challenge to The Bitter Lesson.",
+   "origins": "lab autoseed sutton",
+   "records": "prior"
+  },
+  {
+   "chain": "adversary",
+   "evidence": "origthread:687-703 asafirst:5-15",
+   "grade": "D",
+   "interpretation": "Start with genint and motifscan, compare with learned data and repair omissions. Includes the motivation, not a derivation of the loop from any particular adversarial paper.",
+   "origins": "sequence lab",
+   "records": "asa_request asa_loop"
+  },
+  {
+   "chain": "inference",
+   "evidence": "itsa:12 ad3eaba:3-5",
+   "grade": "D",
+   "interpretation": "Counterexamples during human inference and Autoseed anomalies prompted the extension.",
+   "origins": "autoseed cognition",
+   "records": "inference_engine"
+  },
+  {
+   "chain": "control",
+   "evidence": "8bc3e719:6-13 router:36-63",
+   "grade": "D",
+   "interpretation": "The outer strategy uses the helper’s maturity policy and delegates work under a mission.",
+   "origins": "helper command",
+   "records": "orchestrator"
+  },
+  {
+   "chain": "control",
+   "evidence": "priority2:365-376 session:311-314",
+   "grade": "D",
+   "interpretation": "Delegate objectives, not the detailed procedure. The source names a practice, with no attribution to one historical book.",
+   "origins": "command",
+   "records": "director"
+  },
+  {
+   "chain": "music",
+   "evidence": "music:504-515",
+   "grade": "D",
+   "interpretation": "The adversarial music mission specifically asks to extract features with Autoseed.",
+   "origins": "autoseed",
+   "records": "music_mission"
+  },
+  {
+   "chain": "music",
+   "evidence": "priority4:419-433",
+   "grade": "D",
+   "interpretation": "Astra’s expansion of the compression question led to a music test of local minima.",
+   "origins": "kolmogorov",
+   "records": "music_landscape"
+  },
+  {
+   "chain": "layers",
+   "evidence": "priority4:461-478 wormreport:131-137",
+   "grade": "D",
+   "interpretation": "The proposal combines layered extraction with mutual information, followed by a joint fit. Shannon is a method lineage.",
+   "origins": "autoseed shannon",
+   "records": "layer_request layer_code"
+  },
+  {
+   "chain": "mixer",
+   "evidence": "music:980 mixer:9-16",
+   "grade": "D",
+   "interpretation": "Variants versus total expression suggested competing local and global tests. A mixed repertoire and DeepLIFT made them concrete.",
+   "origins": "lab deep examples",
+   "records": "mix_request mix_theory"
+  },
+  {
+   "chain": "mixer",
+   "evidence": "music:1005 deep:1-16",
+   "grade": "D",
+   "interpretation": "The optional proposer transfers DeepLIFT from the mixer to residual analysis.",
+   "origins": "deep",
+   "records": "deep_request deep_transfer"
+  },
+  {
+   "chain": "nest",
+   "evidence": "music:1040 music:2230-2245",
+   "grade": "D",
+   "interpretation": "The guitar example recurs in the request for a domain-general interface.",
+   "origins": "nesting",
+   "records": "nest_request sc_origin sc"
+  },
+  {
+   "chain": "perception",
+   "evidence": "feedbackorigin:9 perception:47-55 perguide:43",
+   "grade": "D",
+   "interpretation": "Use hearing and vision to find defects, and verify on fresh cases.",
+   "origins": "perception",
+   "records": "perceptual_guidance"
+  },
+  {
+   "chain": "planning",
+   "evidence": "music:1060 music:1112 red:7-15",
+   "grade": "D",
+   "interpretation": "Invert nested generation into few-shot planning. The report explicitly connects the book and shadow prices.",
+   "origins": "spufford kantorovich nesting",
+   "records": "planning_request"
+  },
+  {
+   "chain": "topology",
+   "evidence": "music:1576 peelfirst:315-322",
+   "grade": "D",
+   "interpretation": "The user named the sequential test and the code used it.",
+   "origins": "holm",
+   "records": "topology_request holm_peeler"
+  },
+  {
+   "chain": "peeler",
+   "evidence": "music:1795-1809 paudit:5-22",
+   "grade": "D",
+   "interpretation": "The Astra review explicitly used asymmetric discovery and verification. The ensuing code kept dormant hypotheses available.",
+   "origins": "helper",
+   "records": "peeler_review peeler"
+  },
+  {
+   "chain": "vision",
+   "evidence": "vision:9-15",
+   "grade": "D",
+   "interpretation": "The design names Heaps’ law as a way to measure exhaustion.",
+   "origins": "heaps",
+   "records": "vision_design"
+  },
+  {
+   "chain": "graphs",
+   "evidence": "music:1750-1755",
+   "grade": "D",
+   "interpretation": "Bound graph description length at stated error.",
+   "origins": "mdl",
+   "records": "bounded_graph"
+  },
+  {
+   "chain": "frames",
+   "evidence": "frames:257-261",
+   "grade": "D",
+   "interpretation": "MDL is an explicit secondary criterion after the frame count.",
+   "origins": "mdl",
+   "records": "frame_engine"
+  },
+  {
+   "chain": "family",
+   "evidence": "music:1989 music:2039 twotheory:4-13",
+   "grade": "D",
+   "interpretation": "A family discussion prompted two interpretations of proof and an iterative deepening challenge.",
+   "origins": "family",
+   "records": "family_question family_transfer"
+  },
+  {
+   "chain": "seam",
+   "evidence": "music:2342-2347 seam:408-425",
+   "grade": "D",
+   "interpretation": "Imperfections become a controlled variation, taking an analogy from visible repair.",
+   "origins": "kintsugi",
+   "records": "seam_vector"
+  },
+  {
+   "chain": "writer",
+   "evidence": "ur:10-14",
+   "grade": "D",
+   "interpretation": "The request to generalise the graph–math writer is explicit.",
+   "origins": "projector",
+   "records": "writer"
+  },
+  {
+   "chain": "forms",
+   "evidence": "mixed:5-15",
+   "grade": "L",
+   "interpretation": "The reversible polynomial dictionary charges both library and residual. This is a technical match to an MDL criterion.",
+   "origins": "mdl",
+   "records": "prices forms"
+  },
+  {
+   "chain": "leakage",
+   "evidence": "claude:76-80",
+   "grade": "D",
+   "interpretation": "The direct link to Rafi et al. prompted a leakage challenge. It does not explain the staircase design.",
+   "origins": "leak",
+   "records": "trap_request"
+  }
+ ]
+}

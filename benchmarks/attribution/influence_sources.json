@@ -1,0 +1,284 @@
+{
+  "found": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "c4770200e6c22cce4261de4593288f068fcb357a",
+    "path": "experiments/build_hasa_theory_pdf.py",
+    "sha": "5187e05582ddce89d34cf4f9b7aa57ac3af48c82"
+  },
+  "rhread": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "bc7cc70a7becf1b80743584f4596a7b443268d07",
+    "path": "README.md",
+    "sha": "82031b9b319fe5547fcf1b7c684f8068baf4d7aa"
+  },
+  "rhrefs": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "bc7cc70a7becf1b80743584f4596a7b443268d07",
+    "path": "REFERENCES.md",
+    "sha": "461da1feb9fefda5c032170721172469e7ef3fcc"
+  },
+  "rhtheory": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "bc7cc70a7becf1b80743584f4596a7b443268d07",
+    "path": "THEORY_OF_EXPERIMENTAL_SCIENCE.md",
+    "sha": "2f7bf97a6feda730ac40a41a4f263252d4095b2c"
+  },
+  "rhlayers": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "bc7cc70a7becf1b80743584f4596a7b443268d07",
+    "path": "REASONING_LAYERS.md",
+    "sha": "141ad79eca0fe492be62ac268a13ffba7968e8ac"
+  },
+  "rhearly": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "bfaf412ed7d92b14e29b4ddf10ddaaf4c23ea176",
+    "path": "REASONING_LAYERS.md",
+    "sha": "3b85c8e1e8aff0c333a61dd0a33eee4e7c4a3c40"
+  },
+  "rhp45": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "bc7cc70a7becf1b80743584f4596a7b443268d07",
+    "path": "PROMPTS_F45.md",
+    "sha": "359e6a3396d06fb8ce8e670e6cdd77e88624e6d1"
+  },
+  "rhp46": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "bc7cc70a7becf1b80743584f4596a7b443268d07",
+    "path": "PROMPTS_F46.md",
+    "sha": "7a32454242f994bca8e7c068c170baff4285eb5a"
+  },
+  "rhp47": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "bc7cc70a7becf1b80743584f4596a7b443268d07",
+    "path": "PROMPTS_F47.md",
+    "sha": "b44e445243547575f8908de17cb5fffe8bb52e68"
+  },
+  "paudit": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "4fee2568848df02bee7bc1da2f95af6230e2af75",
+    "path": "docs/TOPOLOGICAL_PEELER_ASTRA_AUDIT.md",
+    "sha": "455a0e34aaf3a92cfdd827bbe0f463bbbc41483a"
+  },
+  "trade": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "bc7cc70a7becf1b80743584f4596a7b443268d07",
+    "path": "TRADEOFFS.md",
+    "sha": "1f4ff977839b4e137ba528f8816af51ec5da0a9d"
+  },
+  "failure": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "bc7cc70a7becf1b80743584f4596a7b443268d07",
+    "path": "FAILURE_MODES.md",
+    "sha": "10e1208a74fe2f4eea10d9b4710fd9af182c13cb"
+  },
+  "ick": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "0e4c6f163c9ebd398a680d3e9f69e32ad6b8c0b9",
+    "path": "theory/experiments/aggressive_ick/README.md",
+    "sha": "4b318b08b773078b35e39ae5de98303c467c95bb"
+  },
+  "icktsv": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "0e4c6f163c9ebd398a680d3e9f69e32ad6b8c0b9",
+    "path": "theory/experiments/aggressive_ick/results.tsv",
+    "sha": "77088c2b85bbfb9924656bb064aa87515c27d043"
+  },
+  "peeltest": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "4fee2568848df02bee7bc1da2f95af6230e2af75",
+    "path": "tests/test_astra_topological_peeler_audit.py",
+    "sha": "103e26aab416d82d7f9b6faa38a3b5643ff97892"
+  },
+  "aguide": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "4fee2568848df02bee7bc1da2f95af6230e2af75",
+    "path": "AGENTS.md",
+    "sha": "1367a4374facf07057c368620a12999955df9233"
+  },
+  "router": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "4fee2568848df02bee7bc1da2f95af6230e2af75",
+    "path": "san/hasa/router.py",
+    "sha": "f61ebab1440c8e4e68b28f604b0b6d8776fbd9ac"
+  },
+  "kn": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "4fee2568848df02bee7bc1da2f95af6230e2af75",
+    "path": "san/hasa/kantorovich_novozhilov.py",
+    "sha": "1fbf42cf3c82f09fe718dd063a4e3ceaa168b669"
+  },
+  "end": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "4fee2568848df02bee7bc1da2f95af6230e2af75",
+    "path": "san/hasa/experimental_direction.py",
+    "sha": "c86ffb47bd3383dd0e976689b34bda36da58e83c"
+  },
+  "rhcode": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "4fee2568848df02bee7bc1da2f95af6230e2af75",
+    "path": "san/advisers/reasoning_helper.py",
+    "sha": "e294ffcea7b88228189c26a69b2a0c74e1712a00"
+  },
+  "sessioncode": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "4fee2568848df02bee7bc1da2f95af6230e2af75",
+    "path": "san/session/engine.py",
+    "sha": "48a20890b9c35fe35994a4faab9df3d95e08d04f"
+  },
+  "topo": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "4fee2568848df02bee7bc1da2f95af6230e2af75",
+    "path": "san/hasa/topology.py",
+    "sha": "f4be814eebef8051d58ed4b84c045c3389888802"
+  },
+  "finitist": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "4fee2568848df02bee7bc1da2f95af6230e2af75",
+    "path": "san/hasa/finitist_graph_mdl.py",
+    "sha": "92a514b416ea285418f95540b1d7eb93634dd15d"
+  },
+  "mg": {
+    "repo": "jutaipal/self-abstracting-networks",
+    "ref": "4fee2568848df02bee7bc1da2f95af6230e2af75",
+    "path": "san/hasa/math_graph_projector.py",
+    "sha": "809746ffe38eb8c7010b544397d6292820335827"
+  },
+  "okey": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/hard_pairs/key.json",
+    "sha": "c059200ca9f87625344ce085fb040fad96054e5a"
+  },
+  "oscores": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/hard_pairs/scores.csv",
+    "sha": "441176fffc167e4b64b8ae6c30718cd93d37e2d2"
+  },
+  "hhlong1": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/wild/haiku_pairs/long1.json",
+    "sha": "16f5d970faa7bbc7e522e5c491f3e0d9ae3e30e5"
+  },
+  "hhlong2": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/wild/haiku_pairs/long2.json",
+    "sha": "a3dbcd0b36562c9b3a5b4c8905f53a546cadf6d7"
+  },
+  "hhshort1": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/wild/haiku_pairs/short1.json",
+    "sha": "12e13768fa5a45ce0fff371716a4266b41a8da7c"
+  },
+  "hhshort2": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/wild/haiku_pairs/short2.json",
+    "sha": "11d620a83243ad238fa47cd5879b20983b79b19f"
+  },
+  "scsv": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/mafalda_test/dev_scores.csv",
+    "sha": "38e3fd2c703eefabbc7d2036c0d5f0f9a8a707b3"
+  },
+  "ocsv": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/open_tasks/scores.csv",
+    "sha": "a63bd48669cc025c25b764c80e71449cd82a5c31"
+  },
+  "rhfall": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/mafalda_test/RESULTS_DEV.md",
+    "sha": "060fc7c56650250db5166ec5f261f6dddb0300eb"
+  },
+  "rhopen": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/open_tasks/RESULTS.md",
+    "sha": "b6aeab5889449546d45c651023199394fb8c4198"
+  },
+  "hard": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/hard_pairs/RESULTS.md",
+    "sha": "09047eb032e511e6f86861edcfdc26d8472971c8"
+  },
+  "wild": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/wild/RESULTS.md",
+    "sha": "453686242877aed5a9afea1592b00caf4f3f4c92"
+  },
+  "rhroll": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "aabb47ee2b92fcb19efd17250373e93b070e924f",
+    "path": "prompts/2026-12-27-pioneering-agents-rollout.md",
+    "sha": "79c51f9a1057e5ff51800e2ec6bcc7f33906f46f"
+  },
+  "rhtransfer": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "35a00e59065eae4b5601b3940cf833f9b9d3b5e9",
+    "path": "REASONING_TRANSFER.md",
+    "sha": "bb60be7c3217655ddb45fbf20b337eaa830e6fc5"
+  },
+  "benchmark": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "35a00e59065eae4b5601b3940cf833f9b9d3b5e9",
+    "path": "benchmarks/B001-purpose-first/README.md",
+    "sha": "a1b865ec591961a4d0be8c743163898e083bf3a8"
+  },
+  "rhtime": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "7b665a4a78dac0307ae3540dfc7856e5f68118f0",
+    "path": "review/TEMPORAL_REVIEW.md",
+    "sha": "59e8b638021cd015685c1ce474e0e57c03f7dfd3"
+  },
+  "items": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/hard_pairs/items.txt",
+    "sha": "85b157aefbcceebaeb82fcec3780b02f51ee7a73"
+  },
+  "oproto": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/hard_pairs/PROTOCOL.md",
+    "sha": "00d4b6c36179fad05a5a01f0f5cdbeaa63ba9841"
+  },
+  "wproto": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/wild/PROTOCOL.md",
+    "sha": "aeb338ef62fb1bcc21d260b55049f338d8688eb2"
+  },
+  "oplong1": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/hard_pairs/answers/long1.json",
+    "sha": "9396ece0956d592c5229f39878a7fc17a2950b38"
+  },
+  "oplong2": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/hard_pairs/answers/long2.json",
+    "sha": "bdc9c4a6bf51b89505f525e005004b55644476ea"
+  },
+  "opshort1": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/hard_pairs/answers/short1.json",
+    "sha": "4a47625da5ed2c513904201012838b1de5672528"
+  },
+  "opshort2": {
+    "repo": "jutaipal/reasoning_helper",
+    "ref": "b484bb612fe3b50863ea4ac7e8c9423b905d68d9",
+    "path": "fallacy_detector/hard_pairs/answers/short2.json",
+    "sha": "7eafcea129ac9616ffa54d490c91c4b50637fa9a"
+  }
+}

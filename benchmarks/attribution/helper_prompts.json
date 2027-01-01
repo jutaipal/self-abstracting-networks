@@ -1,0 +1,74 @@
+{
+ "Haiku": {
+  "anywhere": {
+   "long": 31,
+   "long_only": [
+    "F07",
+    "F10",
+    "F16",
+    "F34",
+    "F37"
+   ],
+   "paired_p": 0.21875,
+   "short": 27,
+   "short_only": [
+    "F12"
+   ]
+  },
+  "target": {
+   "long": 31,
+   "long_only": [
+    "F03",
+    "F07",
+    "F10",
+    "F16",
+    "F25",
+    "F34",
+    "F37"
+   ],
+   "paired_p": 0.0703125,
+   "short": 25,
+   "short_only": [
+    "F12"
+   ]
+  }
+ },
+ "MAFALDA": {
+  "full": {
+   "auc": 0.9344444444444444,
+   "fp": 3,
+   "tp": 27
+  },
+  "plain": {
+   "auc": 0.9255555555555556,
+   "fp": 2,
+   "tp": 25
+  }
+ },
+ "Opus": {
+  "anywhere": {
+   "long": 38,
+   "long_only": [],
+   "paired_p": 1.0,
+   "short": 38,
+   "short_only": []
+  },
+  "target": {
+   "long": 38,
+   "long_only": [],
+   "paired_p": 1.0,
+   "short": 38,
+   "short_only": []
+  }
+ },
+ "open_tasks": {
+  "p1_L": 6,
+  "p1_T": 20,
+  "p2_L": 8,
+  "p2_T": 20,
+  "q1_L": 8,
+  "q1_T": 20,
+  "q2_L": 8,
+  "q2_T": 19
+ }
+}
