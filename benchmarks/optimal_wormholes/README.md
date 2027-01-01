@@ -4,6 +4,10 @@
 
 [Protocol](PROTOCOL.md) · [General paths](OptimalWormhole.lean) · [Synthesis](Synthesis.lean) · [Timing and deployment](Deployment.lean) · [Necessity](Counterfactual.lean) · [Examples](Examples.lean) · [Price limit](PriceLimit.lean) · [Verification](results/verification.txt)
 
+## [Should the search start?](ENTRY.md)
+
+The paid decision pass builds a legal fallback from the observations. At half a bit per unit it improved all 105 previous wins, turned both ties into wins and recovered 54 of 55 losses. [Lean proves why one loss remains](EntryBarrier.lean) if inspection has a positive marginal cost. [Paired tests](entry_results/paired.tsv) distinguish the value of the fit from the cost of further search.
+
 ## [Choosing block sizes and checkpoints](SCHEDULE.md)
 
 The [integer scheduler](Checkpoint.lean) minimises the worst delay in noticing a useful stopping point. With all planning costs charged, the half-bit test kept all 55 prior losses and introduced 48 more. The [economic theorem](ScheduleEconomic.lean) explains why unrestricted worst-case regret favours immediate output in this setting. [Per-input diagnosis](schedule_results/diagnosis.tsv) separates timing from setup costs.
