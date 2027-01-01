@@ -3396,6 +3396,28 @@ def make_handler(engine: HypertoneStudioEngine, html_bytes: bytes):
                 self.send_header("Content-Length", str(len(out)))
                 self.end_headers()
                 self.wfile.write(out)
+            elif self.path.endswith("/api/compose_crystal_fluid"):
+                try:
+                    from hypertone_crystal_fluid_composer import render_crystal_fluid_wav
+                    n = int(self.headers.get("Content-Length", "0"))
+                    body = self.rfile.read(n) if n > 0 else b"{}"
+                    req = json.loads(body.decode("utf-8"))
+                    out_wav = Path(__file__).resolve().parent / "results" / "hypertone_crystal_fluid_2027.wav"
+                    info = render_crystal_fluid_wav(
+                        out_wav,
+                        bpm=float(req.get("bpm", 112.0)),
+                        fluid_depth=float(req.get("fluid_depth", 0.78)),
+                        seed=int(req.get("seed", 2027)),
+                    )
+                    out = json.dumps({"ok": True, "meta": info}).encode("utf-8")
+                    self.send_response(200)
+                except Exception as exc:
+                    out = json.dumps({"ok": False, "error": str(exc)}).encode("utf-8")
+                    self.send_response(400)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(out)))
+                self.end_headers()
+                self.wfile.write(out)
             else:
                 self.send_response(404)
                 self.end_headers()
