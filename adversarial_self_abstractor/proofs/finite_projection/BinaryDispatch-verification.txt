@@ -1,0 +1,10 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+nohup lean -j1 -DwarningAsError=true BinaryDispatch.lean
+a67ec09d42a26598ee808dc4709a0e75d66709fe18bd62f697f444891544f8d6  BinaryDispatch.lean
+'BinaryDispatch.full_binary' does not depend on any axioms
+'BinaryDispatch.capacity' depends on axioms: [propext]
+'BinaryDispatch.shape' depends on axioms: [propext]
+'BinaryDispatch.run_compile' depends on axioms: [propext]
+'BinaryDispatch.recover' depends on axioms: [propext]
+'BinaryDispatch.depth_iff' depends on axioms: [propext]
+Exit code 0
