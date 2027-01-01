@@ -41,14 +41,14 @@ class Catalogue:
     cells: int
 
 
-def _closure(language, arity, limits):
+def _closure(language, arity, limits, *, projection=lambda x: x):
     """Least fixed point by depth. Retain one minimum-depth witness per table."""
     if type(arity) is not int or not 0 <= arity <= 8:
         raise ValueError("need arity in 0..8")
     rows = assignments(language.size, arity)
     terms = {}
     for i in range(arity):
-        terms.setdefault(tuple(r[i] for r in rows), i)
+        terms.setdefault(tuple(projection(r[i]) for r in rows), i)
     old = 0
     count = 0
     first = True

@@ -162,3 +162,14 @@
 - **Required regression test** Recompile the decoded output at fixed and shifted prices. Check identical codewords as well as coefficients at each return to the same price.
 
 The patch preserves input order when a DAG is already lowered and favours regenerated routes on ties. A further witness at seed 73559 went from 175 to 171 bits once after decoding a paid body, then stabilised. The deterministic learned-body writer now tries up to four strict improvements before returning. Tests cover both cases. The observed same-price codeword discrepancies fell from 11/40 to 0/40 sequences. All 60 follow-up expressions were stable across five passes. This is a bounded check, not a proof for every graph.
+
+## UR-N01 · Evaluating a profile across completions
+
+- **ID** UR-N01, **date** 2027-01-01, **branch/base** urHASA at e74d860.
+- **Severity** P0-Crash in development. **Status** FIXED before the first implementation commit.
+- **Location** san/hasa/urhasa/noisy.py:189–192, _Joint.profile.
+- **Minimal reproducer** Run RobustTests.test_missing_entire_operation_and_constants in tests/test_urhasa_noisy.py. Translate port 0 on a binary carrier while a constant is entirely unobserved.
+- **Observed symptom and impact** Four of nine initial tests raised ValueError outside the finite carrier during translation.
+- **Root cause** Language.evaluate expects individual indices. The simultaneous evaluator supplied a tuple of indices, one per completion. The new code now calls terms.evaluate with the simultaneous environment.
+- **Temporary workaround** None needed.
+- **Required regression test** The missing-constant test checks a projection before any observations and a closed term after learning both constants and a pairing.

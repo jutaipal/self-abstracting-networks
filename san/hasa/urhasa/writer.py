@@ -273,6 +273,12 @@ class UrHASA:
     backward: Writer
 
     @staticmethod
+    def noisy(left_rows, right_rows, **options):
+        """Complete noisy observations and plan budgeted experiments."""
+        from .noisy import NoisyLanguage
+        return NoisyLanguage.fit(left_rows, right_rows, **options)
+
+    @staticmethod
     def discover(left_rows, right_rows, **options):
         """Infer a common language from two sets of (name, inputs, output) rows."""
         from .discovery import CommonLanguage
