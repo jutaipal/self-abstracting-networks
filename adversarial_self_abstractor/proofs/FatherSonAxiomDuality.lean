@@ -22,6 +22,11 @@
        calling `A` "the axiom" and calling `B` "the axiom" explain the EXACT
        SAME set of true forms — showing why both perspectives describe the
        exact same mathematical structure!
+    4. `two_frame_duality_invariant_under_hilbert_vs_gentzen`:
+       Proves that 2-axiom-set coverage AND irreducibility (neither System 1 alone
+       nor System 2 alone suffices) are 100% INVARIANT to whether truth sits on
+       the root axioms (Hilbert / Son) or outside the connecting proof edges
+       (Gentzen–Tarski / Father)!
 -/
 
 namespace FatherSonAxiomDuality
@@ -139,5 +144,53 @@ theorem rerooting_axiom_preserves_exact_provable_truths {Form : Type}
     ∀ C : Form, FatherPath Edge A C ↔ FatherPath Edge B C := by
   intro C
   exact ⟨fun hAC => fatherPath_trans hBA hAC, fun hBC => fatherPath_trans hAB hBC⟩
+
+-- ==============================================================================
+-- PART IV: INVARIANCE OF THE 2-AXIOM-SET DUALITY TO WHERE TRUTH IS PLACED
+-- ==============================================================================
+
+private theorem son_iff_father_pure {Form : Type}
+    (top : Form) (IsAxiom : Form → Prop) (Step : Form → Form → Prop) :
+    ∀ C : Form, SonProof top IsAxiom Step C ↔ FatherPath (FatherEdge top IsAxiom Step) top C := by
+  exact (son_generative_iff_father_relational top (fun _ => True) IsAxiom Step
+          True.intro (fun _ _ => True.intro) (fun _ _ _ _ => True.intro)).1
+
+/-- **THEOREM 4 (Truth-Placement Invariance of 2-Axiom-Set Duality — Zero Axioms!):**
+    For ANY two axiom systems `(IsAx1, Step1)` and `(IsAx2, Step2)` over `Form`:
+    1. **Dual coverage** in Son's root-axiom view (`∀ C, Son1 C ∨ Son2 C`) holds
+       **IFF** dual coverage holds in Father's truth-edge view (`∀ C, Father1 top C ∨ Father2 top C`);
+    2. **Irreducibility of System 1** (`¬ ∀ C, Son1 C`) holds **IFF** `¬ ∀ C, Father1 top C`;
+    3. **Irreducibility of System 2** (`¬ ∀ C, Son2 C`) holds **IFF** `¬ ∀ C, Father2 top C`!
+    Thus the 2-axiom-set duality is 100% invariant to where the abstraction of truth is placed. -/
+theorem two_frame_duality_invariant_under_hilbert_vs_gentzen {Form : Type}
+    (top : Form)
+    (IsAx1 : Form → Prop) (Step1 : Form → Form → Prop)
+    (IsAx2 : Form → Prop) (Step2 : Form → Form → Prop) :
+    ((∀ C, SonProof top IsAx1 Step1 C ∨ SonProof top IsAx2 Step2 C) ↔
+     (∀ C, FatherPath (FatherEdge top IsAx1 Step1) top C ∨
+           FatherPath (FatherEdge top IsAx2 Step2) top C)) ∧
+    ((¬ ∀ C, SonProof top IsAx1 Step1 C) ↔
+     (¬ ∀ C, FatherPath (FatherEdge top IsAx1 Step1) top C)) ∧
+    ((¬ ∀ C, SonProof top IsAx2 Step2 C) ↔
+     (¬ ∀ C, FatherPath (FatherEdge top IsAx2 Step2) top C)) := by
+  have h1 := son_iff_father_pure top IsAx1 Step1
+  have h2 := son_iff_father_pure top IsAx2 Step2
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+  · intro h C
+    rcases h C with s1 | s2
+    · exact Or.inl ((h1 C).mp s1)
+    · exact Or.inr ((h2 C).mp s2)
+  · intro h C
+    rcases h C with f1 | f2
+    · exact Or.inl ((h1 C).mpr f1)
+    · exact Or.inr ((h2 C).mpr f2)
+  · intro hNot hAll
+    exact hNot (fun C => (h1 C).mpr (hAll C))
+  · intro hNot hAll
+    exact hNot (fun C => (h1 C).mp (hAll C))
+  · intro hNot hAll
+    exact hNot (fun C => (h2 C).mpr (hAll C))
+  · intro hNot hAll
+    exact hNot (fun C => (h2 C).mp (hAll C))
 
 end FatherSonAxiomDuality
