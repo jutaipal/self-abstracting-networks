@@ -235,10 +235,11 @@ def _rewrite(state, price, nested, limit, pricing):
     return SumLayer(d,tuple(pairs),U,state.bias)
 
 
-def write_sums(net, *, prices=SHIFT, nested=True, max_definitions=144,
+def write_sums(net, *, prices=(1.,), nested=True, max_definitions=144,
                pricing="definitions", staged=False):
     """Mine, expand, remine. Return the best neutral byte count, then fewest adds.
 
+    The default makes one neutral pass. Pass prices=SHIFT to cycle.
     By default a price multiplies the cost of a two-word definition. With
     pricing="calls" it instead multiplies each signed reference to a learned
     primitive relative to each original input, including inside definitions.

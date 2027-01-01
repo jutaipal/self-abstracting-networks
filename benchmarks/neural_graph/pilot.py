@@ -85,14 +85,14 @@ def mine(net,seed,key,folder,timing):
         table[name] = dict(**description(g),trace=trace)
     g = graphs["shift"]
     table["same_as_neutral"] = g.code()==graphs["neutral"].code()
-    if write_sums(g.restore())[0].code()!=g.code():
+    if write_sums(g.restore(),prices=SHIFT)[0].code()!=g.code():
         raise ArithmeticError("rewrite drift")
     (folder/(key+".sgn")).write_bytes(g.code())
     # Shuffle each output's input assignments, preserving its exact weight counts.
     rng = np.random.default_rng(seed+190000)
     shuffled = tuple(np.stack([rng.permutation(col) for col in w.T],axis=1) for w in net.weights)
     control = DenseReLU(shuffled,net.biases,net.divisor)
-    table["shuffled"] = description(write_sums(control)[0])
+    table["shuffled"] = description(write_sums(control,prices=SHIFT)[0])
     return graphs,table
 
 

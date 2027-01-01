@@ -5,6 +5,7 @@ import unittest
 import numpy as np
 
 from san.hasa import DenseReLU, read_archive, read_sums, write_archive, write_sums
+from san.hasa.neural_graph import SHIFT
 from san.hasa.neural_archive import (
     _prefix_menu, _prefix_decode, _prefix_encode, _wrap, _general, _trits, _untrits,
 )
@@ -52,7 +53,7 @@ class NeuralTests(unittest.TestCase):
         m = DenseReLU((W,np.ones((4,1),np.int8)),(np.zeros(4,np.int32),np.zeros(1,np.int32)),2)
         X = np.array(list(itertools.product(range(-2,3),repeat=4)))
         expected = abs(X[:,0]-X[:,1]+X[:,2]+X[:,3])
-        g,trace = write_sums(m)
+        g,trace = write_sums(m,prices=SHIFT)
         self.assertGreaterEqual(g.layers[0].depth,2)
         self.assertEqual(trace["layers"][0]["steps"][3]["definitions"],0)
         self.assertLess(g.layers[0].additions,np.count_nonzero(W))
@@ -70,8 +71,9 @@ class NeuralTests(unittest.TestCase):
             b = rng.integers(-25,25,17,dtype=np.int32)
             m = DenseReLU((w,),(b,),16)
             X = rng.integers(-20,20,(256,11))
-            graph,trace = write_sums(m)
-            self.assertEqual(graph.code(),write_sums(graph.restore())[0].code())
+            graph,trace = write_sums(m,prices=SHIFT)
+            self.assertEqual(graph.code(),write_sums(graph.restore(),prices=SHIFT)[0].code())
+            self.assertEqual(write_sums(m)[1]["prices"],(1.,))
             self.assertEqual(graph.code(),read_sums(graph.code()).code())
             np.testing.assert_array_equal(read_sums(graph.code()).logits(X),m.logits(X))
             for bill in trace["layers"][0]["steps"]:
