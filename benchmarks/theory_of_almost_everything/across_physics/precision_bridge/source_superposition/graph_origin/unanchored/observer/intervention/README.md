@@ -1,5 +1,7 @@
 # What remains after averaging?
 
+**Follow-up** · [Recover momentum, kinetic energy and relative mass from collision records](invariants/README.md)
+
 1 January 2027 · [Protocol](PROTOCOL.md) · [Observer study](../README.md) · [Frozen measurements](out/plan.json) · [Results](out/score.json) · [Reproduction](#reproduction)
 
 **Particle dynamics alone produced the effect.** Three descriptions were useful in this simulation. Tagged velocities determine the directional pressure tensor. Its trace determines scalar pressure and kinetic temperature at fixed density. Averaging loses correlations. A tilted detector recovered them, yet every result had a particle-level explanation. No independent law combining two universes was needed or identified. Neither this test nor the preceding phase test ran Semantic Composer.

@@ -107,3 +107,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Test the information cost of changing resolution · 1 January 2027
 
 [Internal observer and kinetic gas](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/graph_origin/unanchored/observer/intervention/README.md) on `rsgl-replicated-graph-injection` shows how a projection can leave a directional residual fully explained by particle dynamics. The finite three-bit transfer fails on independent Gaussian clouds. Test new observables before declaring a description sufficient. The action-aware recurrence survived all 3,280 short interventions.
+
+## Check what the dynamics conserve · 1 January 2027
+
+[Additive observables](benchmarks/theory_of_almost_everything/across_physics/precision_bridge/source_superposition/graph_origin/unanchored/observer/intervention/invariants/README.md) on `rsgl-replicated-graph-injection` recovered the same relative weights from linear and quadratic observables in eight synthetic mass systems. Require transfer to a held-out collision pair. The exact criterion failed with sensor noise. The normalizations disagreed for disconnected types. Preserve these limits before testing new instruments.
