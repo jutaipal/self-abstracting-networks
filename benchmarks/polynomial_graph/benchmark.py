@@ -89,7 +89,11 @@ def run():
                 assert expand_polynomial(graph) == truth and encode_program(graph) == code
                 err = abs(graph.eval_batch(X) - y)
                 m = result.best_by_method[name]
-                methods[name] = dict(**asdict(m), code=code, max_error=float(err.max()),
+                # Keep the original pre-weight benchmark schema for byte-for-byte replay.
+                original = {k: v for k, v in asdict(m).items()
+                            if k in ("method", "bits", "nodes", "bound", "cut", "products",
+                                     "residual_terms", "order", "normalize")}
+                methods[name] = dict(**original, code=code, max_error=float(err.max()),
                                      rmse=float(np.mean(err**2)**0.5))
                 runtime[name] = time_graph(graph, batch)
             rows.append(dict(seed=seed, case=case, perm=perm, values=samples,
