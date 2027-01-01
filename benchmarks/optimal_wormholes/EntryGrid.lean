@@ -1,4 +1,4 @@
-import EntryFocus
+import EntryDecision
 
 open Wormhole.Nested Wormhole.Nested.Stop Wormhole.Nested.Single Wormhole.Nested.Entry
 
@@ -53,8 +53,7 @@ def additional (id e : Nat) : Problem :=
     | _ => [x,x-2,x+3]
   {data:=rows, width:=3, e:=e, budget:=2048, rent:=0, capacity:=99}
 
-def recordAnswer (d : Problem) (p : Price) (mode : Mode) : IO String := do
-  let m := runJob d p mode
+def recordAnswer (d : Problem) (p : Price) (m : Meter) : IO String := do
   validate d p m
   let r := m.r
   let s := r.best
@@ -64,19 +63,20 @@ def recordAnswer (d : Problem) (p : Price) (mode : Mode) : IO String := do
 def trial (label : String) (d : Problem) (p : Price) : IO Unit := do
   let line := s!"{label}\t{d.e}\t{d.budget}\t{p.bits}\t{p.work}"
   if d.data.length + d.data.length > d.budget then
-    IO.println (line ++ "\t-\t-\t-\t-")
+    IO.println (line ++ "\t-\t-\t-\t-\t-")
     return
-  let a ← recordAnswer d p .directOnly
-  let b ← recordAnswer d p .guarded
-  let c ← recordAnswer d p .unguarded
+  let a ← recordAnswer d p (runJob d p .directOnly)
+  let b ← recordAnswer d p (runJob d p .guarded)
+  let c ← recordAnswer d p (runJob d p .unguarded)
+  let choice ← recordAnswer d p (choose d p)
   -- Only the offline evaluator continues beyond the controller's stop.
   let xs ← if admitted d p then
       checkPoints d p (d.budget+1) (first d) (seed d p)
     else pure []
-  IO.println (line ++ "\t" ++ a ++ "\t" ++ b ++ "\t" ++ c ++ "\t" ++ String.intercalate "," xs)
+  IO.println (line ++ "\t" ++ a ++ "\t" ++ b ++ "\t" ++ c ++ "\t" ++ choice ++ "\t" ++ String.intercalate "," xs)
 
 def main (args : List String) : IO Unit := do
-  IO.println "case\te\tB\tq\tp\tdirect\tguarded\tunguarded\tpath"
+  IO.println "case\te\tB\tq\tp\tdirect\tguarded\tunguarded\tchoice\tpath"
   if args == ["grid"] then
     for B in [8,40,200,2048] do
       for e in [0,1] do

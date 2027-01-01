@@ -20,25 +20,31 @@ Checking EntryCompile.lean
 Checking EntryBarrier.lean
 Checking EntryController.lean
 Checking EntryFocus.lean
+Checking EntryChoice.lean
+Checking EntryDecision.lean
 Checking EntryGrid.lean
-Paid entry results audited 36 dependencies ['Classical.choice', 'Quot.sound', 'propext']
+Paid entry results audited 55 dependencies ['Classical.choice', 'Quot.sound', 'propext']
 All compiled runs identical
-examples 48 jobs 44 funded three arms verified
-fresh 192 jobs 192 funded three arms verified
-grid 2592 jobs 2592 funded three arms verified
+examples 48 jobs 44 funded four arms verified
+fresh 192 jobs 192 funded four arms verified
+grid 2592 jobs 2592 funded four arms verified
 Original target with half-bit work price
 literal W/T/L 0/162/0 mean 109.0
 previous W/T/L 105/2/55 mean 98.6975
 veto W/T/L 105/0/57 mean 96.6883
 direct W/T/L 161/0/1 mean 77.1667
+choice W/T/L 161/0/1 mean 77.1667
 guarded W/T/L 161/0/1 mean 85.3981
 unguarded W/T/L 153/0/9 mean 85.6698
 full W/T/L 0/0/162 mean 306.2346
 exhaustive W/T/L 0/0/162 mean 510.7407
 Entered 153 vs direct 0/9/153 paid-pass best wins over direct 0 hindsight matches 8
 Optimal model 21 optimal bits 37
+Choice vs previous 105/0/0 mean change -19.6667 max change -8.0
 Previous -1 now W/T/L 105/0/0 vs previous 91/0/14 mean change -11.881 exact error count 24
+Choice vs previous 2/0/0 mean change -33.5 max change -33.5
 Previous 0 now W/T/L 2/0/0 vs previous 2/0/0 mean change -17.5 exact error count 2
+Choice vs previous 54/0/1 mean change -24.6545 max change 2.0
 Previous 1 now W/T/L 54/0/1 vs previous 54/0/1 mean change -15.8545 exact error count 55
 Direct assessment sensitivity, units per row plus one decision
 1 161/0/1
@@ -48,25 +54,26 @@ Direct assessment sensitivity, units per row plus one decision
 5 153/0/9
 6 153/0/9
 All budgets and prices. Counts are W/T/L against literals
-8 0 / 1 previous 0/162/0 direct 0/162/0 guarded 0/162/0 unguarded 0/162/0 entered 0 vs direct 0/162/0 optimal bits 1
-8 1 / 16 previous 0/162/0 direct 0/162/0 guarded 0/162/0 unguarded 0/162/0 entered 0 vs direct 0/162/0 optimal bits 1
-8 1 / 2 previous 0/162/0 direct 0/162/0 guarded 0/162/0 unguarded 0/162/0 entered 0 vs direct 0/162/0 optimal bits 1
-8 4 / 1 previous 0/162/0 direct 0/162/0 guarded 0/162/0 unguarded 0/162/0 entered 0 vs direct 0/162/0 optimal bits 1
-40 0 / 1 previous 0/162/0 direct 161/1/0 guarded 161/1/0 unguarded 161/1/0 entered 161 vs direct 0/162/0 optimal bits 37
-40 1 / 16 previous 0/0/162 direct 161/0/1 guarded 161/0/1 unguarded 161/0/1 entered 161 vs direct 0/1/161 optimal bits 37
-40 1 / 2 previous 0/0/162 direct 161/0/1 guarded 161/0/1 unguarded 153/0/9 entered 153 vs direct 0/9/153 optimal bits 37
-40 4 / 1 previous 0/162/0 direct 0/1/161 guarded 0/1/161 unguarded 0/1/161 entered 0 vs direct 0/162/0 optimal bits 37
-200 0 / 1 previous 161/1/0 direct 161/1/0 guarded 161/1/0 unguarded 161/1/0 entered 161 vs direct 112/50/0 optimal bits 144
-200 1 / 16 previous 155/6/1 direct 161/0/1 guarded 161/0/1 unguarded 161/0/1 entered 161 vs direct 2/1/159 optimal bits 144
-200 1 / 2 previous 105/2/55 direct 161/0/1 guarded 161/0/1 unguarded 153/0/9 entered 153 vs direct 0/9/153 optimal bits 37
-200 4 / 1 previous 0/162/0 direct 0/1/161 guarded 0/1/161 unguarded 0/1/161 entered 0 vs direct 0/162/0 optimal bits 37
-2048 0 / 1 previous 161/1/0 direct 161/1/0 guarded 161/1/0 unguarded 161/1/0 entered 161 vs direct 125/37/0 optimal bits 162
-2048 1 / 16 previous 149/6/7 direct 161/0/1 guarded 161/0/1 unguarded 161/0/1 entered 161 vs direct 2/1/159 optimal bits 148
-2048 1 / 2 previous 105/2/55 direct 161/0/1 guarded 161/0/1 unguarded 153/0/9 entered 153 vs direct 0/9/153 optimal bits 37
-2048 4 / 1 previous 0/162/0 direct 0/1/161 guarded 0/1/161 unguarded 0/1/161 entered 0 vs direct 0/162/0 optimal bits 37
+8 0 / 1 previous 0/162/0 direct 0/162/0 choice 0/162/0 guarded 0/162/0 unguarded 0/162/0 entered 0 vs direct 0/162/0 optimal bits 1
+8 1 / 16 previous 0/162/0 direct 0/162/0 choice 0/162/0 guarded 0/162/0 unguarded 0/162/0 entered 0 vs direct 0/162/0 optimal bits 1
+8 1 / 2 previous 0/162/0 direct 0/162/0 choice 0/162/0 guarded 0/162/0 unguarded 0/162/0 entered 0 vs direct 0/162/0 optimal bits 1
+8 4 / 1 previous 0/162/0 direct 0/162/0 choice 0/162/0 guarded 0/162/0 unguarded 0/162/0 entered 0 vs direct 0/162/0 optimal bits 1
+40 0 / 1 previous 0/162/0 direct 161/1/0 choice 161/1/0 guarded 161/1/0 unguarded 161/1/0 entered 161 vs direct 0/162/0 optimal bits 37
+40 1 / 16 previous 0/0/162 direct 161/0/1 choice 161/0/1 guarded 161/0/1 unguarded 161/0/1 entered 161 vs direct 0/1/161 optimal bits 37
+40 1 / 2 previous 0/0/162 direct 161/0/1 choice 161/0/1 guarded 161/0/1 unguarded 153/0/9 entered 153 vs direct 0/9/153 optimal bits 37
+40 4 / 1 previous 0/162/0 direct 0/1/161 choice 0/0/162 guarded 0/1/161 unguarded 0/1/161 entered 0 vs direct 0/162/0 optimal bits 37
+200 0 / 1 previous 161/1/0 direct 161/1/0 choice 161/1/0 guarded 161/1/0 unguarded 161/1/0 entered 161 vs direct 112/50/0 optimal bits 144
+200 1 / 16 previous 155/6/1 direct 161/0/1 choice 161/0/1 guarded 161/0/1 unguarded 161/0/1 entered 161 vs direct 2/1/159 optimal bits 144
+200 1 / 2 previous 105/2/55 direct 161/0/1 choice 161/0/1 guarded 161/0/1 unguarded 153/0/9 entered 153 vs direct 0/9/153 optimal bits 37
+200 4 / 1 previous 0/162/0 direct 0/1/161 choice 0/0/162 guarded 0/1/161 unguarded 0/1/161 entered 0 vs direct 0/162/0 optimal bits 37
+2048 0 / 1 previous 161/1/0 direct 161/1/0 choice 161/1/0 guarded 161/1/0 unguarded 161/1/0 entered 161 vs direct 125/37/0 optimal bits 162
+2048 1 / 16 previous 149/6/7 direct 161/0/1 choice 161/0/1 guarded 161/0/1 unguarded 161/0/1 entered 161 vs direct 2/1/159 optimal bits 148
+2048 1 / 2 previous 105/2/55 direct 161/0/1 choice 161/0/1 guarded 161/0/1 unguarded 153/0/9 entered 153 vs direct 0/9/153 optimal bits 37
+2048 4 / 1 previous 0/162/0 direct 0/1/161 choice 0/0/162 guarded 0/1/161 unguarded 0/1/161 entered 0 vs direct 0/162/0 optimal bits 37
 Disjoint three-row inputs
 literal W/T/L 0/192/0 mean 82.0
 direct W/T/L 190/0/2 mean 60.25
+choice W/T/L 190/0/2 mean 60.25
 guarded W/T/L 190/0/2 mean 66.5755
 unguarded W/T/L 178/0/14 mean 67.138
 exhaustive W/T/L 88/0/104 mean 86.6302

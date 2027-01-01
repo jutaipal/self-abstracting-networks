@@ -65,7 +65,7 @@ def evaluate(row):
     label, e, B, q, p = key(row)
     n, w, raw, plan, terms, masks, forced = models(label, e)
     if B < 2*n:
-        assert all(row[k] == "-" for k in (*ARMS,"path"))
+        assert all(row[k] == "-" for k in (*ARMS,"choice","path"))
         return None
     literal = q*raw + 2*n*p
     coarse = q*(1+8*n) + p*n
@@ -128,7 +128,26 @@ def evaluate(row):
     assert (flat < literal) == (live < literal)
     assert not blocks or live < literal
     assert blocks <= unblocks
+    # Fourth, post-protocol policy. Enumerate the regret of each possible
+    # action on every integer gross gain, using raw costs, no threshold.
+    possible = n * max(0, q*(8*(w-1)-w)-p)
+    cost = p*fee
+    def worst(go):
+        return max((cost-g if go else p)-min(0,cost-g) for g in range(possible+1))
+    decision = worst(True) < worst(False)
+    choice = tuple(map(int, row["choice"].split("/")))
+    fits = 3*n+fee <= B
+    if p == 0:
+        assert row["choice"] == row["guarded"]
+    elif fits and decision:
+        assert paid_pass and row["choice"] == row["direct"]
+        assert 0 <= literal+p*fee-flat <= possible
+    else:
+        charge = int(fits)
+        assert choice == (raw,n,0,0,0,n+charge,charge,0,0,0,literal+p*charge)
+    assert choice[:5] in terms and choice[1]+choice[5] <= B
     return dict(**dict(zip(KEYS,key(row))), literal=literal, setup=setup, direct=flat,
+                choice=choice[-1], choice_setup=choice[6], choice_blocks=choice[7],
                 guarded=live, unguarded=unguarded, blocks=blocks, unblocks=unblocks,
                 best_after_pass=min(costs), best_positive=min(costs[1:], default=None),
                 hindsight=min(literal,*costs), full=costs[-1], plan=plan, exhaustive=exhaustive,
@@ -175,7 +194,7 @@ def main(root):
             assert {(k[0],*k[3:]) for k in keys} == {(x,q,p) for x in SPECIAL for q,p in PRICES}
             assert len(keys) == 4*len(SPECIAL)
         groups[source] = [r for r in map(evaluate, rows) if r is not None]
-        print(source, len(rows), "jobs", len(groups[source]), "funded", "three arms verified")
+        print(source, len(rows), "jobs", len(groups[source]), "funded", "four arms verified")
     grid = groups["grid"]
     for r in grid:
         prior = old[key(r)]
@@ -191,12 +210,17 @@ def main(root):
     for r in focus:
         assert r["plan"] == 885
         assert (r["guarded"] < r["literal"]) == ((r["case"],r["e"]) != ("80",0))
+    assert wtl(focus,"choice") == "161/0/1"
+    assert all(r["choice"] < r["previous"] for r in focus if r["previous"] < r["literal"])
     save(root/"paired.tsv", focus)
     save(root/"other.tsv",groups["examples"]+groups["fresh"])
     print("Original target with half-bit work price")
-    summary(focus, ["literal","previous","veto","direct","guarded","unguarded","full","exhaustive"])
+    summary(focus, ["literal","previous","veto","direct","choice","guarded","unguarded","full","exhaustive"])
     for old_sign in [-1,0,1]:
         sub = [r for r in focus if sign(r["previous"]-r["literal"]) == old_sign]
+        print("Choice vs previous",wtl(sub,"choice","previous"), "mean change",
+              round(mean((r["choice"]-r["previous"])/2 for r in sub),4), "max change",
+              max((r["choice"]-r["previous"])/2 for r in sub))
         print("Previous",old_sign,"now W/T/L",wtl(sub,"guarded"),"vs previous",wtl(sub,"guarded","previous"),
               "mean change", round(mean((r["guarded"]-r["previous"])/2 for r in sub),4),
               "exact error count",sum(r["e"]==0 for r in sub))
@@ -209,12 +233,12 @@ def main(root):
         for q,p in PRICES:
             sub = [r for r in grid if (r["B"],r["q"],r["p"]) == (B,q,p)]
             print(B, p, "/", q, "previous",wtl(sub,"previous"),"direct",wtl(sub,"direct"),
-                  "guarded",wtl(sub,"guarded"),"unguarded",wtl(sub,"unguarded"),
+                  "choice",wtl(sub,"choice"), "guarded",wtl(sub,"guarded"),"unguarded",wtl(sub,"unguarded"),
                   "entered",sum(r["blocks"]>0 for r in sub),
                   "vs direct",wtl(sub,"guarded","direct"), "optimal bits",
                   sum(r["bits"]==r["exact_bits"] for r in sub))
     print("Disjoint three-row inputs")
-    summary(groups["fresh"], ["literal","direct","guarded","unguarded","exhaustive"])
+    summary(groups["fresh"], ["literal","direct","choice","guarded","unguarded","exhaustive"])
 
 
 if __name__ == "__main__":

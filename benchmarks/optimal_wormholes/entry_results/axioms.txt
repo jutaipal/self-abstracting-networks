@@ -34,3 +34,22 @@
 'Wormhole.Nested.Entry.grid_certificate' does not depend on any axioms
 'Wormhole.Nested.Entry.focus_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Wormhole.Nested.Entry.exact_loss' does not depend on any axioms
+'Wormhole.Nested.Entry.body_floor' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Entry.cheapest_le' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Entry.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Entry.actual_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Entry.zero_at' depends on axioms: [propext]
+'Wormhole.Nested.Entry.zero_size' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Entry.cheap_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Entry.hard_row' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Entry.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Entry.regret_exact' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Entry.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Entry.optimal_choice' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Entry.preserve_iff' does not depend on any axioms
+'Wormhole.Nested.Entry.zero_only' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Entry.pass_admitted' depends on axioms: [propext, Quot.sound]
+'Wormhole.Nested.Entry.declined_cost' depends on axioms: [propext]
+'Wormhole.Nested.Entry.choice_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Entry.choice_regret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wormhole.Nested.Entry.focus_choice' depends on axioms: [propext, Classical.choice, Quot.sound]

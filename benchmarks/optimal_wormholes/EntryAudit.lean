@@ -1,4 +1,4 @@
-import EntryFocus
+import EntryDecision
 
 #print axioms Wormhole.Nested.Entry.row_literal
 #print axioms Wormhole.Nested.Entry.row_leaf
@@ -36,3 +36,22 @@ import EntryFocus
 #print axioms Wormhole.Nested.Entry.grid_certificate
 #print axioms Wormhole.Nested.Entry.focus_exact
 #print axioms Wormhole.Nested.Entry.exact_loss
+#print axioms Wormhole.Nested.Entry.body_floor
+#print axioms Wormhole.Nested.Entry.cheapest_le
+#print axioms Wormhole.Nested.Entry.account
+#print axioms Wormhole.Nested.Entry.actual_saving
+#print axioms Wormhole.Nested.Entry.zero_at
+#print axioms Wormhole.Nested.Entry.zero_size
+#print axioms Wormhole.Nested.Entry.cheap_row
+#print axioms Wormhole.Nested.Entry.hard_row
+#print axioms Wormhole.Nested.Entry.endpoints
+#print axioms Wormhole.Nested.Entry.regret_exact
+#print axioms Wormhole.Nested.Entry.sharp
+#print axioms Wormhole.Nested.Entry.optimal_choice
+#print axioms Wormhole.Nested.Entry.preserve_iff
+#print axioms Wormhole.Nested.Entry.zero_only
+#print axioms Wormhole.Nested.Entry.pass_admitted
+#print axioms Wormhole.Nested.Entry.declined_cost
+#print axioms Wormhole.Nested.Entry.choice_safe
+#print axioms Wormhole.Nested.Entry.choice_regret
+#print axioms Wormhole.Nested.Entry.focus_choice
