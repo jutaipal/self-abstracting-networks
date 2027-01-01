@@ -1,0 +1,18 @@
+{
+  "date": "2027-01-01",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "base": "e38100be414d5dba803fccc02aa0d2b243baaf70",
+  "branch": "urHASA-connectome-mdl",
+  "research_commits": [
+    "03af914316ad1b7e0682bff9c9a3b64f9ccd30c1",
+    "86acb14fc2ef28e42ecd4a9c1d6d3b85bfae8020",
+    "733f5a52288a6e273e95a6f7611a0328cf092077",
+    "b4943fdca914bff9577eb2ba8d9c658793afa2b6",
+    "9689348843f10e22d937755e59b939faf83a233a"
+  ],
+  "prompts": [
+    "OK, can you now use urH-ASA to derive the closed-loop flight controller from the connectome and actual flight recordings, without supplying the control equations? Test whether it predicts held-out manoeuvres in all 6 degrees of freedom."
+  ],
+  "attachment": "Flight-control.pdf"
+}
