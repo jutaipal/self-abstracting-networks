@@ -1,0 +1,166 @@
+{
+ "primary": "unresolved",
+ "require_peel": "unresolved",
+ "native": "detector",
+ "prior": "unresolved",
+ "contrasts": {
+  "source": {
+   "identified": true,
+   "slopes": [
+    -0.3775019758130631,
+    -0.37851364616815747
+   ],
+   "raw_delta": 0.3107104127655546,
+   "differences": [
+    0.02841746662100908,
+    -0.1284569944082981,
+    0.01091551571539634
+   ],
+   "rho": [
+    0.8510735020524073,
+    0.9175002153451344
+   ],
+   "t": 0.012093191995118454,
+   "df": 167.90315924800595,
+   "p": 0.9903656211401292,
+   "serial_p": 2.7700601198472883e-62,
+   "stable": false,
+   "keep": false,
+   "eligible": false,
+   "shared": 0
+  },
+  "detector": {
+   "identified": true,
+   "slopes": [
+    -0.3775019758130631,
+    0.9516452325685817
+   ],
+   "raw_delta": -1.4863645545059865,
+   "differences": [
+    -1.4050943524466417,
+    -1.1400982523866912,
+    -1.299772792707508
+   ],
+   "rho": [
+    0.8510735020524073,
+    0.6399790434450525
+   ],
+   "t": -24.258624627686885,
+   "df": 2394.4285549693345,
+   "p": 2.0139928570178706e-116,
+   "serial_p": 1.085114877738023e-96,
+   "stable": true,
+   "keep": true,
+   "eligible": false,
+   "shared": 0
+  }
+ },
+ "gains": {
+  "detector": 0.21347941335271803,
+  "unresolved": 0.0
+ },
+ "topology": {
+  "source": {
+   "rows": 96,
+   "manifolds": [
+    {
+     "manifold_id": 1,
+     "seed_dim": 0,
+     "dims": [
+      0,
+      1
+     ],
+     "n_dims": 2,
+     "seed_p_value": 2.6425889786295043e-14,
+     "beta_0": 11,
+     "beta_1": 0,
+     "topological_form": "splintered_shards"
+    }
+   ],
+   "dormant": [],
+   "reopened": [
+    0,
+    1
+   ]
+  },
+  "detector": {
+   "rows": 96,
+   "manifolds": [
+    {
+     "manifold_id": 1,
+     "seed_dim": 0,
+     "dims": [
+      0
+     ],
+     "n_dims": 1,
+     "seed_p_value": 0.0,
+     "beta_0": 1,
+     "beta_1": 0,
+     "topological_form": "1d_non_gaussian"
+    }
+   ],
+   "dormant": [
+    1
+   ],
+   "reopened": [
+    0,
+    1
+   ]
+  }
+ },
+ "recovery": {
+  "source": {
+   "product": false,
+   "report": {
+    "n_dormant_scanned": 2,
+    "n_candidates_proposed_to_confirm": 2,
+    "retention_budget_B": 4,
+    "confirm_alpha": 0.05,
+    "n_verified_recovered": 0,
+    "recovered": []
+   }
+  },
+  "detector": {
+   "product": true,
+   "report": {
+    "n_dormant_scanned": 2,
+    "n_candidates_proposed_to_confirm": 4,
+    "retention_budget_B": 4,
+    "confirm_alpha": 0.05,
+    "n_verified_recovered": 2,
+    "recovered": [
+     {
+      "kind": "dormant_pair_prod",
+      "indices": [
+       0,
+       1
+      ],
+      "screen_corr": 0.2701,
+      "confirm_corr": 0.3936,
+      "confirm_pvalue": 0.0,
+      "bonferroni_threshold": 0.0125,
+      "accepted_on_confirm": true
+     },
+     {
+      "kind": "dormant_abs_diff",
+      "indices": [
+       0,
+       1
+      ],
+      "screen_corr": -0.2632,
+      "confirm_corr": -0.2286,
+      "confirm_pvalue": 0.0,
+      "bonferroni_threshold": 0.0125,
+      "accepted_on_confirm": true
+     }
+    ]
+   }
+  }
+ },
+ "rows": [
+  1504,
+  544,
+  543,
+  1109
+ ]
+}
