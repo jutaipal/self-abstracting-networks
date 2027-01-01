@@ -1,0 +1,45 @@
+{
+ "GM_Sr-90_29Mar2015to7Jan2016.csv": {
+  "rows": 20305,
+  "missing": 0,
+  "max_age_seconds": 1125
+ },
+ "GM_Tl-204_29Mar2015to27June2016.csv": {
+  "rows": 31114,
+  "missing": 0,
+  "max_age_seconds": 1226
+ },
+ "Triatheler_C-14_11Dec2014to13Dec2016.csv": {
+  "rows": 30012,
+  "missing": 0,
+  "max_age_seconds": 1968
+ },
+ "NaI_Co-60_1Dec2014to1June2016.csv": {
+  "rows": 25780,
+  "missing": 0,
+  "max_age_seconds": 1833,
+  "spectra": 5592,
+  "channels": 2048,
+  "changed_vs_published": 0,
+  "max_absolute_difference": 0.0
+ },
+ "NaI_Mn-54_30Nov2014to1May2016.csv": {
+  "rows": 22686,
+  "missing": 154,
+  "max_age_seconds": 2359,
+  "spectra": 5438,
+  "channels": 2048,
+  "changed_vs_published": 5438,
+  "max_absolute_difference": 50058.0
+ },
+ "Perals_Ra-226_8Jan2015to13Dec2016.csv": {
+  "rows": 30709,
+  "missing": 0,
+  "max_age_seconds": 1800
+ },
+ "envirodata_10Feb2015to13Dec2016.csv": {
+  "rows": 85695,
+  "missing": 0,
+  "max_age_seconds": 306
+ }
+}
