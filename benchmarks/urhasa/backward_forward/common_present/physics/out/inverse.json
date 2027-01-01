@@ -1,0 +1,148 @@
+{
+  "SC": {
+    "base": "height",
+    "conflicts": [
+      {
+        "axis": "timescale",
+        "concept_a": "height",
+        "concept_b": "angular_frequency",
+        "resolution_rule": "Nested two-speed hierarchy: 'height' anchors the slow macro cadence while 'angular_frequency' fires in fast micro-bursts strictly inside residual/turnaround windows.",
+        "value_a": "slow_macro",
+        "value_b": "fast_micro"
+      }
+    ],
+    "context_gates": [
+      "Active gate: share one length scale across both components"
+    ],
+    "credits": [],
+    "gigo_coherence_checks": [
+      "Target intelligibility: output MUST remain natively coherent as 'science' (zero word-salad / random noise).",
+      "Orthogonality check: every source concept must remain individually recognizable on its assigned scale without cancelling another source.",
+      "Crystal preservation check: stripping the injected micro-motifs must still leave the intact macro skeleton of 'height'."
+    ],
+    "guarantee_summary": "Cross-domain semantic composition: structural orthogonality & conflict nesting audited; NO statistical FWER/MDL guarantee (no numeric target y).",
+    "guarantee_tier": "structural_heuristic_no_fwer",
+    "has_formal_guarantee": false,
+    "injected": [
+      "angular_frequency"
+    ],
+    "inspiration_associations": [],
+    "instruction": "nested_inject(['height', 'angular_frequency'] -> science)",
+    "kintsugi_shift_7d": null,
+    "kintsugi_vector_applied": false,
+    "locked_crystal_invariants": [],
+    "masterpiece_shift_7d": null,
+    "masterpiece_vector_applied": false,
+    "max_duration_s": null,
+    "mode": "nested_inject",
+    "nested_injection_rules": [],
+    "orthogonality_score": 0.7418,
+    "redundant_warning": false,
+    "rendered_output": null,
+    "target_medium": "science",
+    "target_projections": [
+      "[height -> science] Map granularity=hierarchical, timescale=slow_macro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'.",
+      "[angular_frequency -> science] Map granularity=discrete_atomic, timescale=fast_micro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'."
+    ],
+    "target_vector_7d": [
+      0.0,
+      -1.0,
+      -0.5,
+      -0.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "title": null
+  },
+  "both": {
+    "D": 5.06488384206109e-08,
+    "ell": 6.630739971042674e-06,
+    "g": 8.799398540886912,
+    "omega": 1151.9814756985631
+  },
+  "forward": {
+    "attempts": 248,
+    "bits": "1110101100111010010000100011101011001110100100011000011001000011100110001110010001101010",
+    "stages": 1,
+    "terms": {
+      "ell": [
+        "cbrt",
+        [
+          "over",
+          [
+            "square",
+            [
+              "D"
+            ]
+          ],
+          [
+            "g"
+          ]
+        ]
+      ],
+      "omega": [
+        "cbrt",
+        [
+          "over",
+          [
+            "square",
+            [
+              "g"
+            ]
+          ],
+          [
+            "D"
+          ]
+        ]
+      ]
+    }
+  },
+  "heights_individual": [
+    {
+      "D": 4.978779628792127e-08,
+      "g": 8.724282003175576
+    },
+    {
+      "D": 5.1053865412691844e-08,
+      "g": 8.834511855165726
+    }
+  ],
+  "inverse": {
+    "attempts": 41,
+    "bits": "111001010001101001000011001010000101001000111001000011100110001110010001101010",
+    "stages": 1,
+    "terms": {
+      "D": [
+        "times",
+        [
+          "omega"
+        ],
+        [
+          "square",
+          [
+            "ell"
+          ]
+        ]
+      ],
+      "g": [
+        "times",
+        [
+          "ell"
+        ],
+        [
+          "square",
+          [
+            "omega"
+          ]
+        ]
+      ]
+    }
+  },
+  "reference": {
+    "D": 6.296223671135424e-08,
+    "ell": 7.394440860118993e-06,
+    "g": 9.804925,
+    "omega": 1151.5146512787028
+  }
+}

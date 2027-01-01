@@ -1,0 +1,114 @@
+{
+  "chosen": 1.0,
+  "composed": [
+    1.0899519949101247e-19,
+    1.0907308499493624e-18
+  ],
+  "empirical": [
+    1.2410749724715249e-19,
+    1.241961816571903e-18
+  ],
+  "gravity": [
+    1.0899519949101247e-19,
+    1.0907308499493622e-18
+  ],
+  "ids": [
+    "JILA",
+    "Wisconsin"
+  ],
+  "no_field": [
+    0.0,
+    0.0
+  ],
+  "plan": {
+    "base": "field",
+    "conflicts": [
+      {
+        "axis": "timescale",
+        "concept_a": "field",
+        "concept_b": "signal",
+        "resolution_rule": "Nested two-speed hierarchy: 'field' anchors the slow macro cadence while 'signal' fires in fast micro-bursts strictly inside residual/turnaround windows.",
+        "value_a": "slow_macro",
+        "value_b": "fast_micro"
+      }
+    ],
+    "context_gates": [
+      "Active gate: share one length scale across both components"
+    ],
+    "credits": [],
+    "gigo_coherence_checks": [
+      "Target intelligibility: output MUST remain natively coherent as 'science' (zero word-salad / random noise).",
+      "Orthogonality check: every source concept must remain individually recognizable on its assigned scale without cancelling another source.",
+      "Crystal preservation check: stripping the injected micro-motifs must still leave the intact macro skeleton of 'field'."
+    ],
+    "guarantee_summary": "Cross-domain semantic composition: structural orthogonality & conflict nesting audited; NO statistical FWER/MDL guarantee (no numeric target y).",
+    "guarantee_tier": "structural_heuristic_no_fwer",
+    "has_formal_guarantee": false,
+    "injected": [
+      "signal"
+    ],
+    "inspiration_associations": [],
+    "instruction": "nested_inject(['field', 'signal'] -> science)",
+    "kintsugi_shift_7d": null,
+    "kintsugi_vector_applied": false,
+    "locked_crystal_invariants": [],
+    "masterpiece_shift_7d": null,
+    "masterpiece_vector_applied": false,
+    "max_duration_s": null,
+    "mode": "nested_inject",
+    "nested_injection_rules": [],
+    "orthogonality_score": 0.7418,
+    "redundant_warning": false,
+    "rendered_output": null,
+    "target_medium": "science",
+    "target_projections": [
+      "[field -> science] Map granularity=hierarchical, timescale=slow_macro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'.",
+      "[signal -> science] Map granularity=discrete_atomic, timescale=fast_micro, topology=branched_tree (density=0.50, syncopation=0.50) into native primitives of 'science'."
+    ],
+    "target_vector_7d": [
+      0.0,
+      -1.0,
+      -0.5,
+      -0.5,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "title": null
+  },
+  "training_errors": [
+    1.1301503983650825e-16,
+    7.700751991825411e-17,
+    5.900375995912706e-17,
+    4.1e-17,
+    2.2996240040872942e-17,
+    4.992480081745883e-18,
+    3.1015039836508235e-17
+  ],
+  "values": [
+    -2.0,
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "writer": {
+    "attempts": 169,
+    "expr": [
+      "over",
+      [
+        "square",
+        [
+          "c"
+        ]
+      ],
+      [
+        "g"
+      ]
+    ],
+    "packet": "11100011100100100001100000",
+    "stages": 1
+  }
+}
