@@ -240,3 +240,23 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** The vowel metric uses the 48–83% region, compares vowels within the supplied onset row and never scores the initial consonant. The six-way classifier tests discrimination on recordings assumed to contain one of six attacks, with no absence class. Neither is an intelligibility test for generated CVs.
 - **Temporary workaround** Reject both measures as standalone evidence of an audible consonant. Use explicit no-attack controls and score complete onset and vowel transcriptions together. The single model listener has limited reliability.
 - **Required regression test** test_missing_onset_cannot_pass_joint_grade and test_falsification_controls. Keep the original reference clips and destructive controls separate.
+
+## F45-01 · Representation and readout blindness
+
+- **Date, branch, severity and status** 2027-01-01, urHASA, high for task acceptance. Opt-in check implemented in 81838441. Historical evaluations retain their original scope.
+- **Location** san/advisers/reasoning_helper.py, audit_context, previous F45 rule near line 419.
+- **Minimal reproducer** Pass only vowel accuracy, or R² = 0.9 without rare or catastrophic error fields. A missing contrast formerly gave no diagnostic. Compare the same ordered pair to its swap under a sum.
+- **Observed symptom and impact** A decision insensitive to a whole class of changes could be mistaken for task success. Previously the numeric trigger required high R² and an already measured failure.
+- **Root cause** No independent evidence channel for task distinctions.
+- **Temporary workaround** Demand independent component scores and destructive controls. The new contrast audit and veto implement that requirement when enabled.
+- **Required regression test** tests/test_f45.py exercises the adviser without R², exact collisions, tolerance and rollback.
+
+## F45-02 · Loaded shape contract
+
+- **Date, branch, severity and status** 2027-01-01, urHASA after 81838441, moderate, corrected before release.
+- **Location** benchmarks/urhasa/voice/multisinger/f45/grade.py, model load in run. san/hasa/urhasa/f45.py, LocalContrast.measure near line 25 in 81838441.
+- **Minimal reproducer** Construct the model directly from JSON fields and measure a 64 by 70 trace.
+- **Observed symptom and impact** The first retrospective rollback stopped before producing grades. The fitted models and predictions were already locked.
+- **Root cause** JSON restored a list where an immutable shape tuple was expected.
+- **Temporary workaround and resolution** Use LocalContrast.from_dict to restore the tuple fields. Reuse the exact frozen SHA-256.
+- **Required regression test** test_json_roundtrip, frozen predictions check and complete replay.

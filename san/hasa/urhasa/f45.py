@@ -19,6 +19,15 @@ class LocalContrast:
     scores: tuple
     null_max: tuple
 
+    @classmethod
+    def from_dict(cls, record):
+        """Restore immutable fields after a JSON round trip."""
+        values = dict(record)
+        values['shape'] = tuple(values['shape'])
+        values['scores'] = tuple(tuple(s) for s in values['scores'])
+        values['null_max'] = tuple(values['null_max'])
+        return cls(**values)
+
     def measure(self, trace):
         x = np.asarray(trace, dtype=float)
         if x.shape != self.shape or not np.isfinite(x).all():

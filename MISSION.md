@@ -75,3 +75,5 @@ Test whether an outer writer can learn translations between supplied description
 [MIT voicebank transfer](benchmarks/urhasa/voice/multisinger/README.md) separates a new voice from a new recording by a known voice. Retain local profiles until a pooled model beats them on both error and identity, including consonants.
 
 [Audible voice transfer](benchmarks/urhasa/voice/multisinger/sharing/README.md) checks for absent attacks explicitly. A vowel can score perfectly after the consonant has vanished. Require joint transcriptions with negative and positive controls before reporting syllable success.
+
+[Task sensitivity at multiple scales](docs/F45_TASK_CHECKS.md) tests which distinctions survive a representation and its decision. The [voice audit](benchmarks/urhasa/voice/multisinger/f45/README.md) separates anonymous discovery of local change from recognition of the requested sound.

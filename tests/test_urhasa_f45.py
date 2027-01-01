@@ -1,4 +1,6 @@
 import unittest
+import json
+from dataclasses import asdict
 import numpy as np
 from san.hasa.urhasa import UrHASA
 
@@ -23,6 +25,15 @@ class TestDiscovery(unittest.TestCase):
             UrHASA.discover_f45(x,groups*0,seed=4)
         with self.assertRaises(ValueError):
             UrHASA.discover_f45(x*float('nan'),groups,seed=4)
+
+    def test_json_roundtrip(self):
+        x = np.ones((12,16,3))
+        x[:,6:8,0] += 3
+        a = UrHASA.discover_f45(x,np.arange(len(x)),seed=721)
+        b = type(a).from_dict(json.loads(json.dumps(asdict(a))))
+        self.assertEqual(a,b)
+        self.assertEqual(a.measure(x[0]),b.measure(x[0]))
+        self.assertFalse(b.deficit(x[0]))
 
     def test_pseudoreplication(self):
         g = np.arange(10)

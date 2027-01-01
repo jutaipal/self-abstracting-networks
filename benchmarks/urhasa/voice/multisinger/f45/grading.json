@@ -1,0 +1,383 @@
+{
+  "Matteo": {
+    "test": "Yin",
+    "held_flags": {
+      "-": 5,
+      "b": 0,
+      "g": 0,
+      "m": 0,
+      "n": 0,
+      "p": 0,
+      "r": 0
+    },
+    "by_group": {
+      "original": {
+        "n": 6,
+        "flags": 0,
+        "abstained": 0,
+        "bad_attack_flagged": 0,
+        "bad_attack": 2,
+        "ids": [
+          0,
+          1,
+          10,
+          23,
+          38,
+          45
+        ],
+        "flag_ids": []
+      },
+      "bare": {
+        "n": 5,
+        "flags": 5,
+        "abstained": 0,
+        "bad_attack_flagged": 1,
+        "bad_attack": 1,
+        "ids": [
+          12,
+          41,
+          46,
+          58,
+          67
+        ],
+        "flag_ids": [
+          12,
+          41,
+          46,
+          58,
+          67
+        ]
+      },
+      "prior_cv": {
+        "n": 6,
+        "flags": 0,
+        "abstained": 0,
+        "bad_attack_flagged": 0,
+        "bad_attack": 3,
+        "ids": [
+          5,
+          14,
+          25,
+          27,
+          40,
+          57
+        ],
+        "flag_ids": []
+      },
+      "mute": {
+        "n": 6,
+        "flags": 6,
+        "abstained": 0,
+        "bad_attack_flagged": 6,
+        "bad_attack": 6,
+        "ids": [
+          7,
+          30,
+          49,
+          53,
+          61,
+          63
+        ],
+        "flag_ids": [
+          7,
+          30,
+          49,
+          53,
+          61,
+          63
+        ]
+      },
+      "synth": {
+        "n": 12,
+        "flags": 11,
+        "abstained": 0,
+        "bad_attack_flagged": 10,
+        "bad_attack": 11,
+        "ids": [
+          6,
+          11,
+          15,
+          17,
+          19,
+          31,
+          32,
+          37,
+          51,
+          52,
+          55,
+          62
+        ],
+        "flag_ids": [
+          11,
+          15,
+          17,
+          19,
+          31,
+          32,
+          37,
+          51,
+          52,
+          55,
+          62
+        ]
+      }
+    },
+    "semantics": {
+      "selected": {
+        "observed": 0.4174628796799953,
+        "upper_rank": 108,
+        "permutations": 720,
+        "p": 0.15
+      },
+      "remainder": {
+        "observed": -0.249375730881001,
+        "upper_rank": 664,
+        "permutations": 720,
+        "p": 0.9222222222222223
+      },
+      "difference": {
+        "observed": 0.6668386105609962,
+        "upper_rank": 46,
+        "permutations": 720,
+        "p": 0.06388888888888888
+      }
+    }
+  },
+  "Yin": {
+    "test": "Matteo",
+    "held_flags": {
+      "-": 5,
+      "b": 3,
+      "g": 0,
+      "m": 2,
+      "n": 1,
+      "p": 2,
+      "r": 3
+    },
+    "by_group": {
+      "original": {
+        "n": 6,
+        "flags": 2,
+        "abstained": 0,
+        "bad_attack_flagged": 0,
+        "bad_attack": 0,
+        "ids": [
+          22,
+          33,
+          42,
+          59,
+          66,
+          69
+        ],
+        "flag_ids": [
+          33,
+          66
+        ]
+      },
+      "bare": {
+        "n": 5,
+        "flags": 5,
+        "abstained": 0,
+        "bad_attack_flagged": 0,
+        "bad_attack": 0,
+        "ids": [
+          13,
+          21,
+          34,
+          47,
+          50
+        ],
+        "flag_ids": [
+          13,
+          21,
+          34,
+          47,
+          50
+        ]
+      },
+      "prior_cv": {
+        "n": 6,
+        "flags": 1,
+        "abstained": 0,
+        "bad_attack_flagged": 0,
+        "bad_attack": 0,
+        "ids": [
+          3,
+          39,
+          44,
+          56,
+          64,
+          68
+        ],
+        "flag_ids": [
+          64
+        ]
+      },
+      "mute": {
+        "n": 6,
+        "flags": 6,
+        "abstained": 0,
+        "bad_attack_flagged": 6,
+        "bad_attack": 6,
+        "ids": [
+          4,
+          8,
+          9,
+          16,
+          20,
+          60
+        ],
+        "flag_ids": [
+          4,
+          8,
+          9,
+          16,
+          20,
+          60
+        ]
+      },
+      "synth": {
+        "n": 12,
+        "flags": 12,
+        "abstained": 0,
+        "bad_attack_flagged": 11,
+        "bad_attack": 11,
+        "ids": [
+          6,
+          11,
+          15,
+          17,
+          19,
+          31,
+          32,
+          37,
+          51,
+          52,
+          55,
+          62
+        ],
+        "flag_ids": [
+          6,
+          11,
+          15,
+          17,
+          19,
+          31,
+          32,
+          37,
+          51,
+          52,
+          55,
+          62
+        ]
+      }
+    },
+    "semantics": {
+      "selected": {
+        "observed": 0.4174628796799953,
+        "upper_rank": 108,
+        "permutations": 720,
+        "p": 0.15
+      },
+      "remainder": {
+        "observed": -0.249375730881001,
+        "upper_rank": 664,
+        "permutations": 720,
+        "p": 0.9222222222222223
+      },
+      "difference": {
+        "observed": 0.6668386105609962,
+        "upper_rank": 46,
+        "permutations": 720,
+        "p": 0.06388888888888888
+      }
+    }
+  },
+  "rollback": [
+    {
+      "before": 3,
+      "after": 8,
+      "old": "accepted",
+      "guard": "failed F45",
+      "both": "failed F45"
+    },
+    {
+      "before": 5,
+      "after": 30,
+      "old": "accepted",
+      "guard": "failed F45",
+      "both": "failed F45"
+    },
+    {
+      "before": 14,
+      "after": 7,
+      "old": "failed perception",
+      "guard": "failed F45",
+      "both": "failed F45"
+    },
+    {
+      "before": 25,
+      "after": 49,
+      "old": "accepted",
+      "guard": "failed F45",
+      "both": "failed F45"
+    },
+    {
+      "before": 27,
+      "after": 63,
+      "old": "accepted",
+      "guard": "failed F45",
+      "both": "failed F45"
+    },
+    {
+      "before": 39,
+      "after": 20,
+      "old": "accepted",
+      "guard": "failed F45",
+      "both": "failed F45"
+    },
+    {
+      "before": 40,
+      "after": 53,
+      "old": "failed perception",
+      "guard": "failed F45",
+      "both": "failed F45"
+    },
+    {
+      "before": 44,
+      "after": 60,
+      "old": "accepted",
+      "guard": "failed F45",
+      "both": "failed F45"
+    },
+    {
+      "before": 56,
+      "after": 9,
+      "old": "accepted",
+      "guard": "failed F45",
+      "both": "failed F45"
+    },
+    {
+      "before": 57,
+      "after": 61,
+      "old": "failed perception",
+      "guard": "failed F45",
+      "both": "failed F45"
+    },
+    {
+      "before": 64,
+      "after": 16,
+      "old": "accepted",
+      "guard": "missing F45",
+      "both": "missing F45"
+    },
+    {
+      "before": 68,
+      "after": 4,
+      "old": "accepted",
+      "guard": "failed F45",
+      "both": "failed F45"
+    }
+  ],
+  "predictions_sha256": "1ea1b2e4bd0ed490fcb6a57be72a010f7e3044af22d644be99aeaa29e9a2a592"
+}
