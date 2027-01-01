@@ -1,0 +1,31 @@
+seed	name	api	n	tier	formula	internal_bits
+74101	Q	H-ASA	96	L1_unary	cos(x0)	26.0
+74101	G	H-ASA	96	L2b_implicit_fixed_point	FixPt(y^2=|x0|)	26.0
+74101	QG	H-ASA	192	L3a_orthogonal_smooth_residual	(((((cos(x0) + (-8/19)*(x1)^2) + (-19/24)*cos(x1)) + -1*sin(x1)) + (39/16)*log(1+|x1|)) + SmoothResid⊥[r2_val=0.999, ood_gate])	234.73
+74101	C	H-ASA	256	L3a_orthogonal_smooth_residual	(((9/20)*sin(x0) + (5/18)*cos(x0)) + SmoothResid⊥[r2_val=0.973, ood_gate])	203.77
+74101	C	SemanticComposer	256	raw	-1.9378 * hill2(x0) | +0.8686 * x1 * I(x0 > 4.361)	
+74101	C+time	H-ASA	256	L1_unary	cos(x2)	26.0
+74101	C+time	SemanticComposer	256	raw	-2.1163 * hill2(x0) | +0.1119 * x2 * I(x0 > 4.361)	
+74101	C+base	SemanticComposer	256	False		
+74101	QGC	H-ASA	448	L3a_orthogonal_smooth_residual	((((1/2)*cos(x0) + (7/22)*sin(x0)) + (6/13)*(x1*x2)) + SmoothResid⊥[r2_val=0.981, ood_gate])	267.53
+74101	QGC	SemanticComposer	448	raw	-0.9329 * hill2(x0)	
+74102	Q	H-ASA	96	L1_unary	cos(x0)	26.0
+74102	G	H-ASA	96	L2b_implicit_fixed_point	FixPt(y^2=|x0|)	26.0
+74102	QG	H-ASA	192	L3a_orthogonal_smooth_residual	(((((cos(x0) + (-17/21)*cos(x1)) + (-5/21)*(x1)^2) + (15/8)*(x1/(1+|x1|))) + (-5/16)*sin(x1)) + SmoothResid⊥[r2_val=0.998, ood_gate])	236.72
+74102	C	H-ASA	256	L3a_orthogonal_smooth_residual	(((11/18)*cos(x0) + (4/7)*sin(x0)) + SmoothResid⊥[r2_val=0.999, ood_gate])	203.24
+74102	C	SemanticComposer	256	raw	-0.0624 * lin(x0) | +1.2038 * x1 * I(x0 > 4.668)	
+74102	C+time	H-ASA	256	L1_unary	cos(x2)	26.0
+74102	C+time	SemanticComposer	256	raw	-0.3477 * lin(x0) | +0.2882 * x0 * I(x2 > 4.148) | +0.2637 * x1 * I(x0 > 4.668)	
+74102	C+base	SemanticComposer	256	False		
+74102	QGC	H-ASA	448	L3a_orthogonal_smooth_residual	(((3/4)*cos(x0) + (8/19)*sin(x0)) + SmoothResid⊥[r2_val=0.952, ood_gate])	215.74
+74102	QGC	SemanticComposer	448	raw	-2.0290 * hill2(x0) | +0.1540 * lin(x0)	
+74103	Q	H-ASA	96	L1_unary	cos(x0)	26.0
+74103	G	H-ASA	96	L2b_implicit_fixed_point	FixPt(y^2=|x0|)	26.0
+74103	QG	H-ASA	192	L3a_orthogonal_smooth_residual	(((((cos(x0) + (-11/13)*cos(x1)) + (-4/17)*(x1)^2) + (1/15)*sin(x1)) + (19/20)*(x1/(0.5+|x1|))) + SmoothResid⊥[r2_val=1.000, ood_gate])	234.34
+74103	C	H-ASA	256	L3a_orthogonal_smooth_residual	(((12/17)*sin(x0) + (4/11)*cos(x0)) + SmoothResid⊥[r2_val=0.998, ood_gate])	198.56
+74103	C	SemanticComposer	256	raw	-2.4687 * hill2(x0) | +0.1479 * lin(x0)	
+74103	C+time	H-ASA	256	L1_unary	cos(x2)	26.0
+74103	C+time	SemanticComposer	256	raw	-2.0870 * hill2(x0) | +0.1067 * x0 * I(x2 > 3.281)	
+74103	C+base	SemanticComposer	256	False		
+74103	QGC	H-ASA	448	L3a_orthogonal_smooth_residual	((((9/17)*cos(x0) + (3/7)*sin(x0)) + (7/22)*sin(x2)) + SmoothResid⊥[r2_val=0.963, ood_gate])	258.85
+74103	QGC	SemanticComposer	448	raw	-1.7776 * hill2(x0) | +0.0996 * lin(x0)	
