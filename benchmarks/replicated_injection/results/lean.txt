@@ -1,0 +1,6 @@
+'JointAdmission.uniform_certificate' depends on axioms: [propext, Quot.sound]
+'JointAdmission.refit_improves' depends on axioms: [propext, Quot.sound]
+'JointAdmission.rollback' depends on axioms: [propext, Quot.sound]
+'JointAdmission.duplicate_harm' does not depend on any axioms
+'JointAdmission.nonlinear_gate' does not depend on any axioms
+'JointAdmission.cold_sign' depends on axioms: [propext, Quot.sound]
