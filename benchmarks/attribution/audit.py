@@ -1,5 +1,6 @@
 """Deterministic interoperability and source checks. Run from the repo root with PYTHONPATH=."""
 import argparse
+import re
 import csv
 from copy import deepcopy
 import itertools
@@ -135,7 +136,9 @@ def audit():
     keep = evaluate_set(R, bridge.forward.write(term), ledger.rows, (a, b))
     require(keep == a and a & b and b-a, "shared parent protection")
     unknown = sorted(ledger.restrict(union, actor="unknown"))
-    require("sc_origin" in unknown, "invented proposer")
+    require("prototype" in unknown and "asa_loop" in unknown, "missing origin retained")
+    require(ledger.rows["sc_origin"]["actor"] == "JT" and ledger.rows["sc"]["actor"] == "Gemini"
+            and ledger.rows["api_advice"]["actor"] == "API", "lost music provenance")
     return dict(ledger_sha256=digest(ledger.data), records=len(union),
                 references=len(ledger.sources), groups=traces, actors_unresolved=unknown,
                 record_occurrences=sum(map(len, groups.values())), membership=checks,
@@ -161,7 +164,22 @@ def historical(cache):
     require(mse["mini_ag"] < mse["conditional"] < mse["recursive64"], "rank")
     header = lambda ref: raw[ref].split("\n")[2]
     require(header("69700662") == header("8e5597e2") != header("b44fb82d"), "header comparison")
-    return dict(distinct_source_ranges=n, source_files=len(raw), prices=prices,
+    prompts = re.findall(r"^### Prompt (\d+)\n~~~text\n([\s\S]*?)\n~~~\s*$",raw["music"],re.M)
+    require([int(k) for k,_ in prompts] == list(range(1,409)), "non-consecutive archive")
+    require(ledger.data["revision"]["archive_copy"]["blob"] == ledger.sources["music"]["blob"],
+            "the two copies were expected to be identical")
+    counts = {}
+    noise = list(csv.DictReader(raw["craw"].splitlines()))
+    for dim in [(64,5),(220,40)]:
+        rows = [r for r in noise if (int(r["n"]),int(r["d"])) == dim and float(r["shift"]) == 0]
+        pairs = {(int(r["seed"]),int(r["labels"])):int(r["vis_rank"]) for r in rows}
+        require(len(rows) == len(pairs) == 200 and set(pairs) == set(itertools.product(
+                range(100), (0,1))), "incomplete seed pairs")
+        counts["%dx%d"%dim] = [sum(pairs[i,l] > 0 for i in range(100)) for l in (0,1)]
+    require(counts == {"64x5":[1,100], "220x40":[0,100]}, "recount mismatch")
+    return dict(music_prompts=len(prompts), distinct_texts=len(set(t for _,t in prompts)),
+                positive_rank_untagged_then_labelled=counts,
+                distinct_source_ranges=n, source_files=len(raw), prices=prices,
                 mean_bits=means, per_bank_saving=(means["translate_power"]-means["mixed"])*512,
                 staircase=trap)
 

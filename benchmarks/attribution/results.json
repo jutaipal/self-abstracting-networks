@@ -1,7 +1,7 @@
 {
-  "ledger_sha256": "ffcc31cf0ea7c9fe4d492ce4ca574c64cbb5c3835c5ab4f4a94673a36d5d344d",
-  "records": 52,
-  "references": 47,
+  "ledger_sha256": "1dec780deedbaefcc389024ea298204911f6bddba6fcf689e2e785aee8761457",
+  "records": 90,
+  "references": 75,
   "groups": {
     "origins": {
       "ids": [
@@ -12,7 +12,7 @@
         "rewire",
         "snapshot"
       ],
-      "code": "000001101000001101000000000000000001000000010000000011000000100000000101100000001100000011100000100100001001101000101100110010001010100011110111100",
+      "code": "00000010110100001101000000000000000000010000000010000000001100000001000000000101100000001100000011100000100100001001101000101100110010001010100011110111100",
       "max_paths": 3,
       "packet_sha256": "0459dd5806be1fd3216089708cc040bc97e208819b3773e63bb8277f1e341b3e"
     },
@@ -26,7 +26,7 @@
         "rewire",
         "scope_edit"
       ],
-      "code": "00000110100000111000000000000000111000000111100001000000001000100001001100001010110000000110001110010000100111100010110001000110100110010101011100001111001101",
+      "code": "00000010110100001110000000000000000011100000001111000001000000000100010000010011000001010110000000110001110010000100111100010110001000110100110010101011100001111001101",
       "max_paths": 2,
       "packet_sha256": "a387c94c0724027df56f2b4a9565deb4ce560a1ba827dd90d5e48c097ce00665"
     },
@@ -41,7 +41,7 @@
         "trap_request",
         "trap_result"
       ],
-      "code": "0000011010000011110000001100000001110000010000000010010000010100000010110000011000000011011000000011000100010110000101000100011010011000011101010001111011100110011011110",
+      "code": "00000010110100001111000000011000000001110000001000000000100100000010100000001011000000110000000011011000000011000100010110000101000100011010011000011101010001111011100110011011110",
       "max_paths": 1,
       "packet_sha256": "77203d90c55be737cbd8d6a9b79d1c109ffa14cf07d24d2c2621aff0f41d3fca"
     },
@@ -53,7 +53,7 @@
         "prior",
         "view_test"
       ],
-      "code": "000001101000001010000010000000010001000010010000010011000010100100000001100010101100011101100100111100011010001001",
+      "code": "0000001011010000101000000100000000010001000001001000000100110000010100100000001100010101100011101100100111100011010001001",
       "max_paths": 2,
       "packet_sha256": "3b729117fac1873aa4f6224b5fa03272796c428f68ee45608119d77cbaed7140"
     },
@@ -65,7 +65,7 @@
         "inference_request",
         "rewire"
       ],
-      "code": "0000011010000010010000000000000011100000011110000101100000101111000000011000101011000111101001001111000",
+      "code": "00000010110100001001000000000000000011100000001111000001011000000101111000000011000101011000111101001001111000",
       "max_paths": 1,
       "packet_sha256": "73c6642f91195c7f88249cbd614c089ac039fcef3f1ccdd1ef9d13a9fead6643"
     },
@@ -81,7 +81,7 @@
         "session_engine",
         "session_request"
       ],
-      "code": "00000110100000010100000010000000010001000011000000011001000011010000011011000011100000011101000011110100000000011000010100110001001001100001110101000101101110001101011100011110111001100110110001110011111000100010000100100011001010011",
+      "code": "0000001011010000010100000001000000000100010000011000000001100100000110100000011011000001110000000111010000011110100000000011000010100110001001001100001110101000101101110001101011100011110111001100110110001110011111000100010000100100011001010011",
       "max_paths": 4,
       "packet_sha256": "5faca20577ccf1131378f9c1b3ed2d1c8fbb3ff847fadbb70f3d6735cea922f3"
     },
@@ -89,38 +89,73 @@
       "ids": [
         "extract",
         "hierarchical_graph",
+        "holm_peeler",
         "peeler",
-        "peeler_review"
+        "peeler_review",
+        "topology_request"
       ],
-      "code": "00000110100001110000111110001000000001001100001001111000001100010011100100101110",
-      "max_paths": 1,
-      "packet_sha256": "aecdccac131f3f4548931335c261452097521933ecc59f0fc1a4ef2c0e31abd9"
+      "code": "000000101101000011000000101100000010110100001011100000101111000100110000010011011000000011001001011000101101000011011010010001001100011110101011",
+      "max_paths": 2,
+      "packet_sha256": "aab209d469c461c967e946927ea924742d4b6709b6f4796f2a513240599a6eb2"
     },
     "composition": {
       "ids": [
+        "api_advice",
+        "asa_request",
+        "expressive_error",
+        "holm_peeler",
+        "mix_request",
+        "music_mission",
+        "nest_request",
+        "ordinary_vision",
+        "peeler",
+        "peeler_review",
+        "prior",
         "sc",
         "sc_numeric",
-        "sc_origin"
+        "sc_origin",
+        "sc_path",
+        "seam_vector",
+        "tail_engine",
+        "tail_request",
+        "topology_request",
+        "vector_impl",
+        "vector_request",
+        "vision_handoff"
       ],
-      "code": "000001101000010100010000100010001000010001110000011001011100",
-      "max_paths": 1,
-      "packet_sha256": "49369ad890ef5c901e8198f837b9d8680e0378ba08f0aa85772f1b4fe0c33442"
+      "code": "000000101101000000110010000001000000000100010000011111000010000100001001010000101100000010110100001011100000101111000011000000001100010000111100000011110100001111100000111111000100000000010000010001000010000100001100010001000001000101000100011010000000000011000010100110100001010101110001001010101000001010110100001011100110000111101111000100010111100011001100010000011110101001110011101100000100011111100011110100000100001101100001100011000100011100001110100100100001111100101100010000100110100010001100110100010010100110100011011101001100100111101000100010011101010100010100101010100100010101011100010101101101100101100101111100101110110000110001",
+      "max_paths": 9,
+      "packet_sha256": "066d070cce11ff663f7c747a9f2bf7a3ec96837d12f1bc868739ac4bc585526b"
     },
     "duality": {
       "ids": [
+        "asa_request",
+        "bounded_graph",
         "duality",
         "duality_request",
+        "frame_question",
+        "frame_rule",
+        "graph_theory",
+        "holm_peeler",
+        "mix_request",
+        "music_mission",
+        "nest_request",
         "peeler",
         "peeler_review",
+        "prior",
         "sc",
-        "sc_origin"
+        "sc_origin",
+        "sc_path",
+        "tail_request",
+        "topology_request"
       ],
-      "code": "00000110100000101100001111100010000000010000100010001000010010000010010110000000110001001110010011110001101000100010110011010",
-      "max_paths": 1,
-      "packet_sha256": "c65c777911da3914911017732921e97f3e9bb29fa90f5b4fab2194bc21c9b437"
+      "code": "000000101101000000100111000001000000000100010000011111000010000100001001010000101100000010110100001011100000101111000011010100001101100000110111000011100000001111000000111110000011111100010000000001001010000100101110000000000011000010100110100001010110110001001010101000001010011100001111010010001000101001000101110110100000111011110001100110101001100011001100001001101110001110111101001010111111100001111100000100010000100001100010001100010100011101100011100010010100100100011100100101100110",
+      "max_paths": 3,
+      "packet_sha256": "f51af195b857fb2a9df19dff91262230eb771c59315fe6a45fc8bd51dcabd734"
     },
     "translation": {
       "ids": [
+        "asa_request",
         "common_language",
         "common_request",
         "duality",
@@ -129,18 +164,26 @@
         "grounding",
         "grounding_request",
         "hierarchical_graph",
+        "holm_peeler",
+        "mix_request",
+        "music_mission",
+        "nest_request",
         "peeler",
         "peeler_review",
+        "prior",
         "sc",
         "sc_origin",
+        "sc_path",
+        "tail_request",
+        "topology_request",
         "translation",
         "translation_request",
         "ur_request",
         "writer"
       ],
-      "code": "0000011010000000100110000011111000100000000100001000100010000100100000100101000100110000100111000101000000101001000101010000101011000101100000101101000101110000101111100000000011000001000011100001100011110000110010001000010010001100010011001110001010100111000101110110100100001010010010010101011000010111000100011001100010010111110011001001111011100011011110110001110111011000111111111100011001011110100010001100001100011010100010100100000100011100011100100100100101",
-      "max_paths": 7,
-      "packet_sha256": "767ea6d66ea1c64f1947e221676605eab6f72e5b6479023a030c91b7419cc3b1"
+      "code": "000000101101000000111010000001000000000100010000011111000010000100001001010000101100000010110100001011100000101111000011110000001111100000111111000100000000010010100001001011000100110000010011010001001110000100111100010100000001010001000101001000010100110001010100000101010110000000000011000010100110100001010100110001111100001000111110001100000101100110000111110101000100011010100010010011101100010011011101100000011011110100010100100010100011100100001100011111100000100000100100011100100100100101100001010100111100011011101001100001011101010100001100101011100001101101100100100110101101100001110101110100010101101110100011101110000100010110110001100010111110001100011000110011100100101110010100101100110101100101111110110100110100110111100101000111000111001",
+      "max_paths": 10,
+      "packet_sha256": "d5f804df414121f0846eec3585072cc6f1f017bbc13e071e8da3058c8521ea33"
     },
     "compression": {
       "ids": [
@@ -153,42 +196,137 @@
         "prices",
         "rewire"
       ],
-      "code": "00000110100000010000000000000000000001000000010000001110000001111000110000000110001000110010100000001100000000111000010100010001001001100010110111001010110010001101101100011111101111",
+      "code": "000000101101000001000000000000000000000001000000001000000011100000001111000101011000010101110001011000100000001100000000111000010100010001001001100010110111001010110010001101101100011111101111",
       "max_paths": 2,
       "packet_sha256": "1d72cd70257ee91488b5bef29236392423c321de253deb8aecb484d31907c80a"
     },
     "guide": {
       "ids": [
+        "asa_request",
         "draft",
         "dream",
         "edits",
         "forms",
         "forms_request",
         "guide",
+        "holm_peeler",
         "mdl",
+        "mix_request",
+        "music_mission",
+        "nest_request",
         "peeler",
         "peeler_review",
         "prices",
+        "prior",
         "rewire",
         "sc",
-        "sc_origin"
+        "sc_origin",
+        "sc_path",
+        "tail_request",
+        "topology_request"
       ],
-      "code": "000001101000000110100000000000000000010000000100000011100000011110000111110001000000001000010001000100001100000001100010001100100001100111000000000110000000011100010101101000111100010000010011011000010001110100010011001010010001100111000101010100100010111010110001100101101001000010111100011111100011001",
+      "code": "000000101101000000101110000000000000000000010000000010000000111000000011110000010000000001000100000111110000100001000010010100001011000000101101000010111000001011110000111100000011111000001111110001000000000101011000010101110001011000000101100110000000000011000000000011100001010011010001010010111000101001110100000101011010000100101111000011111000100011001100110001101110011000100011101100010010011100100011110011111100001001100000100011011100001100001111100011100010011100100100010100100110100011010100101100010000101000100010101100111100010001101001100101010101011100100010101100101101",
+      "max_paths": 3,
+      "packet_sha256": "35ca2cf29d503554cfbe4f7ee26e804d31bac33f59be3c15372a3145994c98a0"
+    },
+    "mixer": {
+      "ids": [
+        "asa_request",
+        "deep_request",
+        "deep_transfer",
+        "feedback",
+        "mix_request",
+        "mix_theory",
+        "music_extraction",
+        "music_mission",
+        "nest_request",
+        "perceptual_guidance",
+        "prior"
+      ],
+      "code": "000000101101000001100000000100000000010001000001111100001000000000100001000010001000001000110000100100000010010100001001100000100111100000000011000010101110000111100100010011001000101111010001101110100010000111010000111011111000100110001100010101001110010000100101000110110101100101001011010111",
+      "max_paths": 4,
+      "packet_sha256": "90a28958d7e9a39da10ab19f102375a6fe62ec4f29de512df7bc6dd1ab3a8d69"
+    },
+    "planning": {
+      "ids": [
+        "asa_request",
+        "deep_request",
+        "deep_transfer",
+        "frontier_request",
+        "frontier_roles",
+        "mix_request",
+        "mix_theory",
+        "music_mission",
+        "nest_request",
+        "planning",
+        "planning_request",
+        "prior"
+      ],
+      "code": "0000001011010000011010000001000000000100010000011111000010000100001000100000100011000010010000001001010000101000000010100100001010100000101011100000000011000010110010000111101100010011101000101111010000111011101000011001111100010001000110001010100001000100110011100010111010010010000100101001011010111100101011100011001",
+      "max_paths": 4,
+      "packet_sha256": "8233970376a61082297f69c900870a051afcca86cd74e7cb28189394d446bc49"
+    },
+    "creativity": {
+      "ids": [
+        "asa_request",
+        "creativity_null",
+        "expressive_error",
+        "mix_request",
+        "music_mission",
+        "nest_request",
+        "ordinary_vision",
+        "prior",
+        "sc",
+        "sc_origin",
+        "sc_path",
+        "seam_vector",
+        "tail_request",
+        "three_split",
+        "three_vectors",
+        "topology_request",
+        "vector_impl",
+        "vector_request",
+        "vision_handoff"
+      ],
+      "code": "000000101101000000101001000001000000000100010000011111000010000100001001010000101100000011000000001100010000110010000011001100001101000000111100000011111000001111110001000000000100001100010001000001000101000100011010000000000011000010101011100001100011110000010100111000010110101100000111011010001000101111000100110111100001001100010011001110101000101011100100011001101110010100111101000110111111100001110100000100001111100001100010111100010100010000100011100010001100011100010010100101100100100100110100011101100111101000",
+      "max_paths": 6,
+      "packet_sha256": "ad0d95fbf5ec41fab6641f027a6d39df6033371e5ccf54506822003dd6edd163"
+    },
+    "frames": {
+      "ids": [
+        "bounded_graph",
+        "family_question",
+        "family_transfer",
+        "frame_engine",
+        "frame_question",
+        "frame_rule",
+        "graph_theory"
+      ],
+      "code": "00000010110100001110000011010100001101100000110111000011100000001110010000111010000011101110000000110001011110000111000100010110001000100100110001101010100101111001101",
       "max_paths": 2,
-      "packet_sha256": "fe78725675bace892e2359ed04e57334c20476424c838e393210141fce11831a"
+      "packet_sha256": "4cc3c0d5d742e48ad997ec2baf9ce7fce7facc2faf0f5c2e398164f1b257821a"
+    },
+    "voice": {
+      "ids": [
+        "singer",
+        "vela",
+        "voice_request"
+      ],
+      "code": "00000010110100010100010001110001001000000100100110000011001011100",
+      "max_paths": 1,
+      "packet_sha256": "f7cdf0b34348a4481da223f4fe4d774c0a03e57514ccfff649293557d9e13945"
     }
   },
   "actors_unresolved": [
     "asa_loop",
     "prototype",
-    "sc_origin",
     "sign_trap",
     "snapshot"
   ],
-  "record_occurrences": 90,
+  "record_occurrences": 194,
   "membership": {
     "sets": {
-      "triples": 1728,
+      "triples": 4913,
       "boolean_rows": 8,
       "term": [
         "peel",
@@ -508,7 +646,7 @@
       }
     },
     "ring": {
-      "triples": 1728,
+      "triples": 4913,
       "boolean_rows": 8,
       "term": [
         "xor",
@@ -665,25 +803,25 @@
     [
       "origins",
       "decomposition",
-      10,
-      0
-    ],
-    [
-      "origins",
-      "composition",
-      9,
-      0
-    ],
-    [
-      "origins",
-      "duality",
       12,
       0
     ],
     [
       "origins",
+      "composition",
+      28,
+      0
+    ],
+    [
+      "origins",
+      "duality",
+      25,
+      0
+    ],
+    [
+      "origins",
       "translation",
-      22,
+      31,
       0
     ],
     [
@@ -695,172 +833,292 @@
     [
       "origins",
       "guide",
-      16,
+      25,
       3
     ],
     [
-      "preamble",
-      "testing",
-      15,
-      0
-    ],
-    [
-      "preamble",
-      "adversary",
-      9,
-      3
-    ],
-    [
-      "preamble",
-      "inference",
-      9,
-      3
-    ],
-    [
-      "preamble",
-      "direction",
-      14,
-      2
-    ],
-    [
-      "preamble",
-      "decomposition",
-      11,
-      0
-    ],
-    [
-      "preamble",
-      "composition",
-      10,
-      0
-    ],
-    [
-      "preamble",
-      "duality",
-      13,
-      0
-    ],
-    [
-      "preamble",
-      "translation",
-      23,
-      0
-    ],
-    [
-      "preamble",
-      "compression",
-      12,
-      3
-    ],
-    [
-      "preamble",
-      "guide",
-      17,
-      3
-    ],
-    [
-      "testing",
-      "adversary",
-      13,
-      0
-    ],
-    [
-      "testing",
-      "inference",
-      13,
-      0
-    ],
-    [
-      "testing",
-      "direction",
+      "origins",
+      "mixer",
       17,
       0
     ],
     [
-      "testing",
-      "decomposition",
-      12,
-      0
-    ],
-    [
-      "testing",
-      "composition",
-      11,
-      0
-    ],
-    [
-      "testing",
-      "duality",
-      14,
-      0
-    ],
-    [
-      "testing",
-      "translation",
-      24,
-      0
-    ],
-    [
-      "testing",
-      "compression",
-      16,
-      0
-    ],
-    [
-      "testing",
-      "guide",
-      21,
-      0
-    ],
-    [
-      "adversary",
-      "inference",
-      10,
-      0
-    ],
-    [
-      "adversary",
-      "direction",
-      12,
-      2
-    ],
-    [
-      "adversary",
-      "decomposition",
-      9,
-      0
-    ],
-    [
-      "adversary",
-      "composition",
-      8,
-      0
-    ],
-    [
-      "adversary",
-      "duality",
-      11,
-      0
-    ],
-    [
-      "adversary",
-      "translation",
-      21,
-      0
-    ],
-    [
-      "adversary",
-      "compression",
-      13,
-      0
-    ],
-    [
-      "adversary",
-      "guide",
+      "origins",
+      "planning",
       18,
       0
     ],
     [
+      "origins",
+      "creativity",
+      25,
+      0
+    ],
+    [
+      "origins",
+      "frames",
+      13,
+      0
+    ],
+    [
+      "origins",
+      "voice",
+      9,
+      0
+    ],
+    [
+      "preamble",
+      "testing",
+      15,
+      0
+    ],
+    [
+      "preamble",
+      "adversary",
+      9,
+      3
+    ],
+    [
+      "preamble",
+      "inference",
+      9,
+      3
+    ],
+    [
+      "preamble",
+      "direction",
+      14,
+      2
+    ],
+    [
+      "preamble",
+      "decomposition",
+      13,
+      0
+    ],
+    [
+      "preamble",
+      "composition",
+      27,
+      2
+    ],
+    [
+      "preamble",
+      "duality",
+      24,
+      2
+    ],
+    [
+      "preamble",
+      "translation",
+      30,
+      2
+    ],
+    [
+      "preamble",
+      "compression",
+      12,
+      3
+    ],
+    [
+      "preamble",
+      "guide",
+      24,
+      5
+    ],
+    [
+      "preamble",
+      "mixer",
+      16,
+      2
+    ],
+    [
+      "preamble",
+      "planning",
+      17,
+      2
+    ],
+    [
+      "preamble",
+      "creativity",
+      24,
+      2
+    ],
+    [
+      "preamble",
+      "frames",
+      14,
+      0
+    ],
+    [
+      "preamble",
+      "voice",
+      10,
+      0
+    ],
+    [
+      "testing",
+      "adversary",
+      13,
+      0
+    ],
+    [
+      "testing",
+      "inference",
+      13,
+      0
+    ],
+    [
+      "testing",
+      "direction",
+      17,
+      0
+    ],
+    [
+      "testing",
+      "decomposition",
+      14,
+      0
+    ],
+    [
+      "testing",
+      "composition",
+      30,
+      0
+    ],
+    [
+      "testing",
+      "duality",
+      27,
+      0
+    ],
+    [
+      "testing",
+      "translation",
+      33,
+      0
+    ],
+    [
+      "testing",
+      "compression",
+      16,
+      0
+    ],
+    [
+      "testing",
+      "guide",
+      30,
+      0
+    ],
+    [
+      "testing",
+      "mixer",
+      19,
+      0
+    ],
+    [
+      "testing",
+      "planning",
+      20,
+      0
+    ],
+    [
+      "testing",
+      "creativity",
+      27,
+      0
+    ],
+    [
+      "testing",
+      "frames",
+      15,
+      0
+    ],
+    [
+      "testing",
+      "voice",
+      11,
+      0
+    ],
+    [
+      "adversary",
+      "inference",
+      10,
+      0
+    ],
+    [
+      "adversary",
+      "direction",
+      12,
+      2
+    ],
+    [
+      "adversary",
+      "decomposition",
+      11,
+      0
+    ],
+    [
+      "adversary",
+      "composition",
+      25,
+      2
+    ],
+    [
+      "adversary",
+      "duality",
+      22,
+      2
+    ],
+    [
+      "adversary",
+      "translation",
+      28,
+      2
+    ],
+    [
+      "adversary",
+      "compression",
+      13,
+      0
+    ],
+    [
+      "adversary",
+      "guide",
+      25,
+      2
+    ],
+    [
+      "adversary",
+      "mixer",
+      14,
+      2
+    ],
+    [
+      "adversary",
+      "planning",
+      15,
+      2
+    ],
+    [
+      "adversary",
+      "creativity",
+      22,
+      2
+    ],
+    [
+      "adversary",
+      "frames",
+      12,
+      0
+    ],
+    [
+      "adversary",
+      "voice",
+      8,
+      0
+    ],
+    [
       "inference",
       "direction",
       14,
@@ -869,25 +1127,25 @@
     [
       "inference",
       "decomposition",
-      9,
-      0
-    ],
-    [
-      "inference",
-      "composition",
-      8,
-      0
-    ],
-    [
-      "inference",
-      "duality",
       11,
       0
     ],
     [
       "inference",
+      "composition",
+      27,
+      0
+    ],
+    [
+      "inference",
+      "duality",
+      24,
+      0
+    ],
+    [
+      "inference",
       "translation",
-      21,
+      30,
       0
     ],
     [
@@ -899,134 +1157,434 @@
     [
       "inference",
       "guide",
-      15,
+      24,
       3
     ],
     [
-      "direction",
-      "decomposition",
-      13,
+      "inference",
+      "mixer",
+      16,
       0
     ],
     [
-      "direction",
-      "composition",
-      12,
-      0
-    ],
-    [
-      "direction",
-      "duality",
-      15,
-      0
-    ],
-    [
-      "direction",
-      "translation",
-      25,
-      0
-    ],
-    [
-      "direction",
-      "compression",
+      "inference",
+      "planning",
       17,
       0
     ],
     [
-      "direction",
-      "guide",
-      22,
-      0
-    ],
-    [
-      "decomposition",
-      "composition",
-      7,
-      0
-    ],
-    [
-      "decomposition",
-      "duality",
-      8,
-      2
-    ],
-    [
-      "decomposition",
-      "translation",
-      16,
-      4
-    ],
-    [
-      "decomposition",
-      "compression",
-      12,
-      0
-    ],
-    [
-      "decomposition",
-      "guide",
-      15,
-      2
-    ],
-    [
-      "composition",
-      "duality",
-      7,
-      2
-    ],
-    [
-      "composition",
-      "translation",
-      17,
-      2
-    ],
-    [
-      "composition",
-      "compression",
-      11,
-      0
-    ],
-    [
-      "composition",
-      "guide",
-      14,
-      2
-    ],
-    [
-      "duality",
-      "translation",
-      16,
-      6
-    ],
-    [
-      "duality",
-      "compression",
-      14,
-      0
-    ],
-    [
-      "duality",
-      "guide",
-      15,
-      4
-    ],
-    [
-      "translation",
-      "compression",
+      "inference",
+      "creativity",
       24,
       0
     ],
     [
+      "inference",
+      "frames",
+      12,
+      0
+    ],
+    [
+      "inference",
+      "voice",
+      8,
+      0
+    ],
+    [
+      "direction",
+      "decomposition",
+      15,
+      0
+    ],
+    [
+      "direction",
+      "composition",
+      29,
+      2
+    ],
+    [
+      "direction",
+      "duality",
+      26,
+      2
+    ],
+    [
+      "direction",
+      "translation",
+      32,
+      2
+    ],
+    [
+      "direction",
+      "compression",
+      17,
+      0
+    ],
+    [
+      "direction",
+      "guide",
+      29,
+      2
+    ],
+    [
+      "direction",
+      "mixer",
+      18,
+      2
+    ],
+    [
+      "direction",
+      "planning",
+      19,
+      2
+    ],
+    [
+      "direction",
+      "creativity",
+      26,
+      2
+    ],
+    [
+      "direction",
+      "frames",
+      16,
+      0
+    ],
+    [
+      "direction",
+      "voice",
+      12,
+      0
+    ],
+    [
+      "decomposition",
+      "composition",
+      24,
+      4
+    ],
+    [
+      "decomposition",
+      "duality",
+      21,
+      4
+    ],
+    [
+      "decomposition",
+      "translation",
+      25,
+      6
+    ],
+    [
+      "decomposition",
+      "compression",
+      14,
+      0
+    ],
+    [
+      "decomposition",
+      "guide",
+      24,
+      4
+    ],
+    [
+      "decomposition",
+      "mixer",
+      17,
+      0
+    ],
+    [
+      "decomposition",
+      "planning",
+      18,
+      0
+    ],
+    [
+      "decomposition",
+      "creativity",
+      24,
+      1
+    ],
+    [
+      "decomposition",
+      "frames",
+      13,
+      0
+    ],
+    [
+      "decomposition",
+      "voice",
+      9,
+      0
+    ],
+    [
+      "composition",
+      "duality",
+      28,
+      13
+    ],
+    [
+      "composition",
+      "translation",
+      34,
+      13
+    ],
+    [
+      "composition",
+      "compression",
+      30,
+      0
+    ],
+    [
+      "composition",
+      "guide",
+      31,
+      13
+    ],
+    [
+      "composition",
+      "mixer",
+      28,
+      5
+    ],
+    [
+      "composition",
+      "planning",
+      29,
+      5
+    ],
+    [
+      "composition",
+      "creativity",
+      25,
+      16
+    ],
+    [
+      "composition",
+      "frames",
+      29,
+      0
+    ],
+    [
+      "composition",
+      "voice",
+      25,
+      0
+    ],
+    [
+      "duality",
+      "translation",
+      29,
+      15
+    ],
+    [
+      "duality",
+      "compression",
+      27,
+      0
+    ],
+    [
+      "duality",
+      "guide",
+      28,
+      13
+    ],
+    [
+      "duality",
+      "mixer",
+      25,
+      5
+    ],
+    [
+      "duality",
+      "planning",
+      26,
+      5
+    ],
+    [
+      "duality",
+      "creativity",
+      28,
+      10
+    ],
+    [
+      "duality",
+      "frames",
+      22,
+      4
+    ],
+    [
+      "duality",
+      "voice",
+      22,
+      0
+    ],
+    [
+      "translation",
+      "compression",
+      33,
+      0
+    ],
+    [
       "translation",
       "guide",
-      25,
-      4
+      34,
+      13
+    ],
+    [
+      "translation",
+      "mixer",
+      31,
+      5
+    ],
+    [
+      "translation",
+      "planning",
+      32,
+      5
+    ],
+    [
+      "translation",
+      "creativity",
+      34,
+      10
+    ],
+    [
+      "translation",
+      "frames",
+      32,
+      0
+    ],
+    [
+      "translation",
+      "voice",
+      28,
+      0
     ],
     [
       "compression",
       "guide",
-      13,
+      22,
       8
+    ],
+    [
+      "compression",
+      "mixer",
+      19,
+      0
+    ],
+    [
+      "compression",
+      "planning",
+      20,
+      0
+    ],
+    [
+      "compression",
+      "creativity",
+      27,
+      0
+    ],
+    [
+      "compression",
+      "frames",
+      15,
+      0
+    ],
+    [
+      "compression",
+      "voice",
+      11,
+      0
+    ],
+    [
+      "guide",
+      "mixer",
+      28,
+      5
+    ],
+    [
+      "guide",
+      "planning",
+      29,
+      5
+    ],
+    [
+      "guide",
+      "creativity",
+      31,
+      10
+    ],
+    [
+      "guide",
+      "frames",
+      29,
+      0
+    ],
+    [
+      "guide",
+      "voice",
+      25,
+      0
+    ],
+    [
+      "mixer",
+      "planning",
+      15,
+      8
+    ],
+    [
+      "mixer",
+      "creativity",
+      25,
+      5
+    ],
+    [
+      "mixer",
+      "frames",
+      18,
+      0
+    ],
+    [
+      "mixer",
+      "voice",
+      14,
+      0
+    ],
+    [
+      "planning",
+      "creativity",
+      26,
+      5
+    ],
+    [
+      "planning",
+      "frames",
+      19,
+      0
+    ],
+    [
+      "planning",
+      "voice",
+      15,
+      0
+    ],
+    [
+      "creativity",
+      "frames",
+      26,
+      0
+    ],
+    [
+      "creativity",
+      "voice",
+      22,
+      0
+    ],
+    [
+      "frames",
+      "voice",
+      10,
+      0
     ]
   ],
   "translation_control_missing": [
@@ -1071,21 +1629,52 @@
       "rejected_by_pin": true
     }
   ],
-  "malformed_plans_rejected": 36,
+  "malformed_plans_rejected": 51,
   "malformed_ledgers_rejected": 4,
   "shared_example": {
     "shared": [
+      "asa_request",
+      "holm_peeler",
+      "mix_request",
+      "music_mission",
+      "nest_request",
+      "peeler",
+      "peeler_review",
+      "prior",
       "sc",
-      "sc_origin"
+      "sc_origin",
+      "sc_path",
+      "tail_request",
+      "topology_request"
     ],
     "composition_only": [
-      "sc_numeric"
+      "api_advice",
+      "expressive_error",
+      "ordinary_vision",
+      "sc_numeric",
+      "seam_vector",
+      "tail_engine",
+      "vector_impl",
+      "vector_request",
+      "vision_handoff"
     ],
     "removed_if_naive": [
+      "asa_request",
+      "holm_peeler",
+      "mix_request",
+      "music_mission",
+      "nest_request",
+      "peeler",
+      "peeler_review",
+      "prior",
       "sc",
-      "sc_origin"
+      "sc_origin",
+      "sc_path",
+      "tail_request",
+      "topology_request"
     ],
     "restored": [
+      "asa_request",
       "common_language",
       "common_request",
       "duality",
@@ -1094,10 +1683,18 @@
       "grounding",
       "grounding_request",
       "hierarchical_graph",
+      "holm_peeler",
+      "mix_request",
+      "music_mission",
+      "nest_request",
       "peeler",
       "peeler_review",
+      "prior",
       "sc",
       "sc_origin",
+      "sc_path",
+      "tail_request",
+      "topology_request",
       "translation",
       "translation_request",
       "ur_request",
@@ -1105,8 +1702,20 @@
     ]
   },
   "historical": {
-    "distinct_source_ranges": 98,
-    "source_files": 47,
+    "music_prompts": 408,
+    "distinct_texts": 407,
+    "positive_rank_untagged_then_labelled": {
+      "64x5": [
+        1,
+        100
+      ],
+      "220x40": [
+        0,
+        100
+      ]
+    },
+    "distinct_source_ranges": 177,
+    "source_files": 75,
     "prices": [
       {
         "seed": 73001,

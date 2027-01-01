@@ -8,7 +8,7 @@
     5
   ],
   "base_code": "932ca5c9dcc56ac11576d7d3baed3f0a4a765658",
-  "scope": "Selected SAN contributions. Links give documentary context, not causal dependence. Prompt credit concerns the request. Input wording may reflect prior discussion.",
+  "scope": "Selected evidence about SAN. One ID per documented act. Links include noncausal context. The music archive is a user-side record with occasional pasted advice. Its copies share one Git blob.",
   "actors": {
     "JT": "Jussi Taipale",
     "Claude": "Claude",
@@ -16,7 +16,9 @@
     "Codex": "OpenAI Codex (GPT-6 session)",
     "Antigravity": "Antigravity Agent (Git identity only)",
     "Astra": "Astra (referenced review)",
-    "unknown": "Unresolved"
+    "unknown": "Unresolved",
+    "API": "API thread (relayed advice)",
+    "family": "Family feedback (reported by J. Taipale)"
   },
   "outputs": {
     "origins": [
@@ -46,10 +48,12 @@
       "extract"
     ],
     "composition": [
-      "sc_numeric"
+      "sc_numeric",
+      "seam_vector"
     ],
     "duality": [
-      "duality"
+      "duality",
+      "frame_rule"
     ],
     "translation": [
       "grounding",
@@ -60,6 +64,26 @@
     ],
     "guide": [
       "guide"
+    ],
+    "mixer": [
+      "music_extraction",
+      "deep_transfer",
+      "perceptual_guidance"
+    ],
+    "planning": [
+      "planning",
+      "frontier_roles"
+    ],
+    "creativity": [
+      "creativity_null",
+      "seam_vector"
+    ],
+    "frames": [
+      "frame_engine",
+      "family_transfer"
+    ],
+    "voice": [
+      "vela"
     ]
   },
   "records": [
@@ -960,12 +984,467 @@
       "basis": "linked_session"
     },
     {
+      "id": "music_mission",
+      "actor": "Astra",
+      "role": "advice",
+      "preamble": "additional",
+      "claim": "Frame an adversarial music experiment with an interpretable generator, neural critic and revision of explicit rules.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 504,
+          "last": 525,
+          "span_sha256": "06a57d1a487e3c055b54f66d95d1451af337786ffd39cc74fc76507d796fe8f5"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "asa_request"
+        }
+      ],
+      "basis": "relayed_advice",
+      "note": "Astra is named in the handoff. This is a proposed experiment, with a separate Git repository as its target."
+    },
+    {
+      "id": "music_extraction",
+      "actor": "Gemini",
+      "role": "commission_received",
+      "preamble": "record",
+      "claim": "A distinct Gemini self-extraction session records a request to test hierarchical rules in music alongside other domains.",
+      "evidence": [
+        {
+          "ref": "musicase",
+          "first": 1,
+          "last": 6,
+          "span_sha256": "0789c0f0ef4ec9fda3868b901a26fa7db84f2f779c279929e3c8de3a978a6db0"
+        },
+        {
+          "ref": "musicase",
+          "first": 15,
+          "last": 22,
+          "span_sha256": "84ebe1af471d4d45ff26bbb2ee4a56ed8664af7f590d248d1c67e5fa11c36522"
+        },
+        {
+          "ref": "musicase",
+          "first": 49,
+          "last": 53,
+          "span_sha256": "5136f994fcae2ab7e4f8e7697ac45026a48e6b135830f1ebd59874abd8c6bc28"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "music_mission"
+        }
+      ],
+      "basis": "linked_session",
+      "note": "This records receipt of a mission. It cannot identify who drafted it."
+    },
+    {
+      "id": "mix_request",
+      "actor": "JT",
+      "role": "experiment_request",
+      "preamble": "additional",
+      "claim": "Compare a requested mixture with what whole-piece and short-window classifiers recover. Challenge trivial shortcuts.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 980,
+          "last": 985,
+          "span_sha256": "d697bcbb45eb82735da028747b31b192f32eff0df82d23dc474b1e5a223987d9"
+        },
+        {
+          "ref": "music",
+          "first": 995,
+          "last": 995,
+          "span_sha256": "a79b5713eadae5d3f20a707427583dc27cd6d166f6e5bc04a1ddc3f6b642ad21"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "music_mission"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "mix_theory",
+      "actor": "Antigravity",
+      "role": "formalisation",
+      "preamble": "additional",
+      "claim": "Relate local and global style classifiers to local variants and global prediction, and decompose a logit change into position contributions.",
+      "evidence": [
+        {
+          "ref": "mixer",
+          "first": 1,
+          "last": 16,
+          "span_sha256": "dcd61ab4220ba7d85033bdd57db63fda30f8858443d720f77cd4cc5cd87fa846"
+        },
+        {
+          "ref": "music",
+          "first": 980,
+          "last": 985,
+          "span_sha256": "d697bcbb45eb82735da028747b31b192f32eff0df82d23dc474b1e5a223987d9"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "mix_request"
+        }
+      ],
+      "basis": "git_label",
+      "note": "Implementation is pinned to the Git label. The music log supplies closely matching instructions but no per-commit model receipt."
+    },
+    {
+      "id": "deep_request",
+      "actor": "JT",
+      "role": "commission",
+      "preamble": "additional",
+      "claim": "Ask to add optional DeepLIFT-style feature proposals and context stripping to SAN after testing musical mixtures.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 1005,
+          "last": 1030,
+          "span_sha256": "b806d96d4f52eeb08c494a7a8cb127cdc7fef5c5cca486bdf7a17c5448095f9d"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "mix_request"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "deep_transfer",
+      "actor": "Antigravity",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Add a residual proposer and a confounder-channel audit. Both modules cite the music mixer theory.",
+      "evidence": [
+        {
+          "ref": "deep",
+          "first": 1,
+          "last": 15,
+          "span_sha256": "59e2555ee1b1aeae02b95e8335c701aca055083f881ae691c4cadc82acf67991"
+        },
+        {
+          "ref": "confound",
+          "first": 1,
+          "last": 12,
+          "span_sha256": "1876a013e978d1cc8b7b683911a6f6aea8619ffe47350df4d50c331074540ec2"
+        },
+        {
+          "ref": "perception",
+          "first": 29,
+          "last": 34,
+          "span_sha256": "8de361c45987d8c9d13b6bf30b8a085230fa4bb57477dabaee1a85ca6c987b11"
+        }
+      ],
+      "links": [
+        {
+          "kind": "uses",
+          "to": "mix_theory"
+        },
+        {
+          "kind": "responds",
+          "to": "deep_request"
+        }
+      ],
+      "basis": "git_label",
+      "note": "Implementation is pinned to the Git label. The music log supplies closely matching instructions but no per-commit model receipt."
+    },
+    {
+      "id": "nest_request",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Preserve a base style while nesting a second style inside it. Flag segmentation, loss of theme and overly regular insertions.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 1040,
+          "last": 1055,
+          "span_sha256": "9bf7886e9d81df11a48f1e476af07b0961a7ee32f7a4ddbd5fed64da2d82b706"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "mix_request"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "feedback",
+      "actor": "JT",
+      "role": "criterion",
+      "preamble": "additional",
+      "claim": "Use listening and visual judgment as a high-bandwidth way to notice structural errors that a summary score misses.",
+      "evidence": [
+        {
+          "ref": "perception",
+          "first": 46,
+          "last": 55,
+          "span_sha256": "230e8bd9536f44416818334bac8395a98db7cf9423a7f780cafccbe77d9781d8"
+        },
+        {
+          "ref": "music",
+          "first": 1050,
+          "last": 1055,
+          "span_sha256": "599d591c6ee51ee80598906c0c342e9b147180d0dd286df6f006546c8d7850b7"
+        },
+        {
+          "ref": "music",
+          "first": 1122,
+          "last": 1122,
+          "span_sha256": "2d8a81687ec0bc7fd005873cc33e6fb3b25a7d42ab42d43e0bb4e82cbd00032f"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "nest_request"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "perceptual_guidance",
+      "actor": "Codex",
+      "role": "documentation",
+      "preamble": "record",
+      "claim": "Add guidance to locate errors with perceptual feedback and test the proposed explanation on fresh examples.",
+      "evidence": [
+        {
+          "ref": "perception",
+          "first": 3,
+          "last": 7,
+          "span_sha256": "b6b54cdd78f6e7185eebad0e703a9334f5901fa4d8fca84a52af38e628f753ad"
+        },
+        {
+          "ref": "perguide",
+          "first": 43,
+          "last": 43,
+          "span_sha256": "bc9e58be846be85e37c3e75e80d40dd7757923514e2d9288bd821ed9e426129d"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "feedback"
+        }
+      ],
+      "basis": "linked_session"
+    },
+    {
+      "id": "planning_request",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Ask whether inverting the nested synthesis process could help few-shot learning. Request limits on which contexts inherit a feature.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 1060,
+          "last": 1070,
+          "span_sha256": "33bce7ed5965714154e4beaae4c639140c861f8e7c98af8ea9911dbf5f98a1d8"
+        },
+        {
+          "ref": "music",
+          "first": 1102,
+          "last": 1107,
+          "span_sha256": "2f99070e80da5ea3b0b7f0f19f6c6255cb28c619eede7b251b5e65029934b706"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "nest_request"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "planning",
+      "actor": "Antigravity",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Connect nested generation and scarce-data estimation through prior mixing and preservation of the main structure during augmentation.",
+      "evidence": [
+        {
+          "ref": "red",
+          "first": 1,
+          "last": 8,
+          "span_sha256": "c4a88d6278f4ebfb68b35fa0fc366ff85bf34a55a157a5ac4f1f43b9fb1c7b40"
+        },
+        {
+          "ref": "redcode",
+          "first": 1,
+          "last": 14,
+          "span_sha256": "1630d251b50982f3c1a0cfc6d683514758997a0bd0508908a4fb6c3f510f0230"
+        },
+        {
+          "ref": "perception",
+          "first": 22,
+          "last": 23,
+          "span_sha256": "37870bd7ac6e30b89fd34034f57b011799025735111c0f42bc434338d68ab6fe"
+        },
+        {
+          "ref": "perception",
+          "first": 29,
+          "last": 33,
+          "span_sha256": "b49653fe7f8c9a9a7885674ddb427d232d126ad103d4fe55adc385c2f87d8653"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "planning_request"
+        }
+      ],
+      "basis": "git_label",
+      "note": "Implementation is pinned to the Git label. The music log supplies closely matching instructions but no per-commit model receipt."
+    },
+    {
+      "id": "frontier_request",
+      "actor": "JT",
+      "role": "question",
+      "preamble": "additional",
+      "claim": "Ask if ASA itself is the neural pioneer or if a separate neural search process is required.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 1090,
+          "last": 1095,
+          "span_sha256": "54d81cc4ff5b7b989c87647d36cbf8a968786d072b714a17e0eb27d40a20d701"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "deep_request"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "frontier_roles",
+      "actor": "Antigravity",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Separate the neural proposer, the represented frontier and the audit of what remains. Implement the three roles in H-ASA.",
+      "evidence": [
+        {
+          "ref": "pioneer",
+          "first": 1,
+          "last": 10,
+          "span_sha256": "62feec6c39cc9634271938f488cd92e136bffa2ca0d8c0d3539d1a652ca301cb"
+        },
+        {
+          "ref": "frontier",
+          "first": 1,
+          "last": 18,
+          "span_sha256": "69636fb382211d78ccceaf5bcf5b908d9de49c7f8e3f12de62849845b1c4ed1d"
+        },
+        {
+          "ref": "perception",
+          "first": 18,
+          "last": 20,
+          "span_sha256": "73b3986ff85e507e49ab8c522593308a019bbdb2b254b4b1cf7e24ee3d50a89f"
+        },
+        {
+          "ref": "perception",
+          "first": 29,
+          "last": 33,
+          "span_sha256": "b49653fe7f8c9a9a7885674ddb427d232d126ad103d4fe55adc385c2f87d8653"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "frontier_request"
+        },
+        {
+          "kind": "uses",
+          "to": "deep_transfer"
+        }
+      ],
+      "basis": "git_label",
+      "note": "Implementation is pinned to the Git label. The music log supplies closely matching instructions but no per-commit model receipt."
+    },
+    {
+      "id": "topology_request",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Ask about topology, then propose sequential Holm screening, extracting a manifold around the strongest feature and continuing on the remainder.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 1541,
+          "last": 1546,
+          "span_sha256": "36a9d7b36ed8f81dd9b538cd56bcdb2447f78f3df69bb6ca2b77332465a4d7d4"
+        },
+        {
+          "ref": "music",
+          "first": 1571,
+          "last": 1591,
+          "span_sha256": "444b9cb340b68e7516785411f638a5f775a51cf6629a23f57c34dd5a41c49001"
+        }
+      ],
+      "links": [],
+      "basis": "user_record",
+      "note": "The user asks about the peeler by name after discussing the mechanism. The intervening assistant reply is absent."
+    },
+    {
+      "id": "holm_peeler",
+      "actor": "Antigravity",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement Holm screening and sequential manifold removal.",
+      "evidence": [
+        {
+          "ref": "peelfirst",
+          "first": 315,
+          "last": 326,
+          "span_sha256": "bd71eab6008a467787307cfb2762d1245a0b8b1da1fec9c28be5502a742672ec"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "topology_request"
+        }
+      ],
+      "basis": "git_label",
+      "note": "Implementation is pinned to the Git label. The music log supplies closely matching instructions but no per-commit model receipt."
+    },
+    {
       "id": "peeler_review",
       "actor": "Astra",
       "role": "review",
       "preamble": "record",
-      "claim": "The peeler implementation credits an Astra audit for a redesign.",
+      "claim": "Recommend separating discovery and verification, retaining dormant alternatives, checking ties and projections, and revisiting joint effects.",
       "evidence": [
+        {
+          "ref": "music",
+          "first": 1795,
+          "last": 1809,
+          "span_sha256": "f4895ff78dbd4c5407fabb3e15b0d3a22bd24e1b6d5accfb3db77a842146c5e6"
+        },
+        {
+          "ref": "reviewtop",
+          "first": 1,
+          "last": 6,
+          "span_sha256": "79f0a8debe7fe5a077ba793c93c53526090a32aecf4e0df6b0d2972af0a207c9"
+        },
         {
           "ref": "96d58090",
           "first": 1178,
@@ -973,9 +1452,14 @@
           "span_sha256": "49f2cee360201c233dd06dea21ac9c87369c8eb5aaa4542aaa5162e7d0c84602"
         }
       ],
-      "links": [],
-      "note": "Indirect credit, with no independent record here of the reviewer identity or individual suggestions.",
-      "basis": "review_mention"
+      "links": [
+        {
+          "kind": "reviews",
+          "to": "holm_peeler"
+        }
+      ],
+      "basis": "relayed_advice",
+      "note": "The text is attributed to Astra by the sender. The original assistant turn is absent."
     },
     {
       "id": "peeler",
@@ -993,79 +1477,579 @@
       ],
       "links": [
         {
+          "kind": "extends",
+          "to": "holm_peeler"
+        },
+        {
           "kind": "cites",
           "to": "peeler_review"
         }
       ],
-      "note": "Git author label for this implementation only. The underlying model is unresolved.",
+      "note": "Implementation is pinned to the Git label. The music log supplies closely matching instructions but no per-commit model receipt.",
       "basis": "git_label"
     },
     {
-      "id": "sc_origin",
-      "actor": "unknown",
-      "role": "origin",
-      "preamble": "record",
-      "claim": "Who first proposed the general SemanticComposer interface is unresolved in this sample.",
+      "id": "vision_handoff",
+      "actor": "JT",
+      "role": "commission",
+      "preamble": "additional",
+      "claim": "Bring an existing visual-art and music study of departures from convention into the music session for testing.",
       "evidence": [
         {
-          "ref": "88eb3591",
-          "first": 1,
-          "last": 7,
-          "span_sha256": "a3e86ba71ec3fbf7b4f15f533f707c10031d5eb4a7a1a85dde46c519ee453a4a"
-        },
-        {
-          "ref": "dual",
-          "first": 9,
-          "last": 14,
-          "span_sha256": "de3c6e6ebfcc9b0aa626818a570de8a6777f67f9fabf7e5d62125b0db1468d26"
+          "ref": "music",
+          "first": 706,
+          "last": 715,
+          "span_sha256": "a950f3a6e68c96adf41fb0afd9ef7186847e7f337b269e7707d3a9f6aaee5cf1"
         }
       ],
       "links": [],
-      "note": "The implementation and a subsequent comparison request do not establish origin.",
-      "basis": "unresolved"
+      "basis": "user_record",
+      "note": "The message explicitly relays another thread. It leaves the origin of the earlier method open."
     },
     {
-      "id": "sc",
+      "id": "ordinary_vision",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Distinguish ordinary from visionary creativity and choose associative as the middle label.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 1596,
+          "last": 1605,
+          "span_sha256": "050955c28fa61bd1bb5f2df5d884689c8028801cbd5ee88126fff897185c4629"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "vision_handoff"
+        },
+        {
+          "kind": "related",
+          "to": "topology_request"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "three_split",
+      "actor": "Gemini",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "The user credits Gemini with suggesting a three-way split in the manifold.",
+      "evidence": [
+        {
+          "ref": "crequest",
+          "first": 9,
+          "last": 11,
+          "span_sha256": "f4fe70b1f94ed6a6289a53df98b04c98cf957d5a1a50fdee6bfd449c1561536b"
+        },
+        {
+          "ref": "crequest",
+          "first": 21,
+          "last": 23,
+          "span_sha256": "40598dbaac1f0cc2ac1fbd27c6535e198726fe324a6484bd792506140f8234f3"
+        },
+        {
+          "ref": "music",
+          "first": 1596,
+          "last": 1605,
+          "span_sha256": "050955c28fa61bd1bb5f2df5d884689c8028801cbd5ee88126fff897185c4629"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "ordinary_vision"
+        }
+      ],
+      "basis": "secondhand",
+      "note": "Reported independently of the implementation. The original Gemini reply is missing."
+    },
+    {
+      "id": "three_vectors",
+      "actor": "Gemini",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement the ordinary, associative and visionary components in a numerical decomposition.",
+      "evidence": [
+        {
+          "ref": "crequest",
+          "first": 3,
+          "last": 11,
+          "span_sha256": "b5c6085a5ccda7b12bdf39435e42a39c9cd7b545c8497e488c8f97452e3f5eca"
+        },
+        {
+          "ref": "crequest",
+          "first": 21,
+          "last": 23,
+          "span_sha256": "40598dbaac1f0cc2ac1fbd27c6535e198726fe324a6484bd792506140f8234f3"
+        },
+        {
+          "ref": "three",
+          "first": 1,
+          "last": 20,
+          "span_sha256": "8bb2dfb5f7e22d5428fbf3c7edb080bfd990acd47ad8e542bef5c01c37d71bf0"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "ordinary_vision"
+        },
+        {
+          "kind": "related",
+          "to": "three_split"
+        }
+      ],
+      "basis": "reported_session",
+      "note": "Session attribution via the user report, screenshot description and matching implementation. No exclusive claim of origin."
+    },
+    {
+      "id": "creativity_null",
+      "actor": "Codex",
+      "role": "measurement",
+      "preamble": "result",
+      "claim": "On independent Gaussian inputs, arbitrary supplied labels gave positive visionary rank in 100 of 100 cases at each tested shape. Without labels the counts were 1 and 0.",
+      "evidence": [
+        {
+          "ref": "crequest",
+          "first": 3,
+          "last": 5,
+          "span_sha256": "b33c4d0be437282d578faee7370953209598c31ace3d1d2055493f5c9b33cd07"
+        },
+        {
+          "ref": "ccontrol",
+          "first": 1,
+          "last": 21,
+          "span_sha256": "19bf18512a56b32aaa471bd7376a6b889862991e47aff18f3c56c7acabf2a931"
+        },
+        {
+          "ref": "craw",
+          "first": 1,
+          "last": 401,
+          "span_sha256": "b8553d947c20ac747c181e49cda2dc4526c0b48fe4b8029de6560e2608fe60c6"
+        }
+      ],
+      "links": [
+        {
+          "kind": "tests",
+          "to": "three_vectors"
+        }
+      ],
+      "basis": "linked_session",
+      "note": "Recounted from existing rows. The rank alone cannot certify novelty. This diagnostic concerns the tested version."
+    },
+    {
+      "id": "bounded_graph",
+      "actor": "Astra",
+      "role": "advice",
+      "preamble": "additional",
+      "claim": "Request constructive bounded-degree universality, charged libraries, ambiguity sets and finite-horizon error bounds.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 1750,
+          "last": 1760,
+          "span_sha256": "2b0898cc0de83a31c95aaf3346ab81174ca7266fc4367ccd678bd7e335c7fb41"
+        }
+      ],
+      "links": [],
+      "basis": "relayed_advice",
+      "note": "The music thread relays Astra's agenda."
+    },
+    {
+      "id": "graph_theory",
+      "actor": "Antigravity",
+      "role": "formalisation",
+      "preamble": "additional",
+      "claim": "Record finite constructions and bounds in the S3 workstream, identifying the fourth stage as the Astra agenda.",
+      "evidence": [
+        {
+          "ref": "projector",
+          "first": 1,
+          "last": 11,
+          "span_sha256": "10ef6735022afa4622388df5122bef0eddd142783a0448a8a7980730852b3a37"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "bounded_graph"
+        }
+      ],
+      "basis": "git_label",
+      "note": "Implementation is pinned to the Git label. The music log supplies closely matching instructions but no per-commit model receipt."
+    },
+    {
+      "id": "frame_question",
+      "actor": "JT",
+      "role": "question",
+      "preamble": "additional",
+      "claim": "Ask whether two sets of axioms suffice when several descriptions can cover the same solutions.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 1819,
+          "last": 1824,
+          "span_sha256": "ff72aa75ece163258f7fa04f4eed4e61668dae8bb92e2acd2368a2010d6b6f16"
+        },
+        {
+          "ref": "music",
+          "first": 1854,
+          "last": 1859,
+          "span_sha256": "6595fe08889d445d7eb1309684c114c04b3474d063ccf051e41288ba04eb1ed4"
+        },
+        {
+          "ref": "twolog",
+          "first": 7,
+          "last": 9,
+          "span_sha256": "37b9a6722ee29992a74331dc1f47e705c00bdac22fe0f7719fe6cb01b978f931"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "graph_theory"
+        }
+      ],
+      "basis": "user_record",
+      "note": "Closely related requests in two archives count as one question here."
+    },
+    {
+      "id": "frame_rule",
+      "actor": "Codex",
+      "role": "formalisation",
+      "preamble": "additional",
+      "claim": "For fixed proof routes with independent binary requirements, relate minimum frame count to conflict colouring. Consider alternative proofs.",
+      "evidence": [
+        {
+          "ref": "twolog",
+          "first": 3,
+          "last": 5,
+          "span_sha256": "c74d85b6b8300a21df1ee031357a0a91a2d1f49620d75a9da8be3130b1876fb9"
+        },
+        {
+          "ref": "music",
+          "first": 1874,
+          "last": 1897,
+          "span_sha256": "a5ea63ef492754f9e7ad8da4b3aba1f1707a70e202021fbd9625d549a015245c"
+        },
+        {
+          "ref": "music",
+          "first": 1901,
+          "last": 1906,
+          "span_sha256": "160aae6c504cec60212e881b57defbed9e4e9069513fc825170ff955ce17c0f0"
+        },
+        {
+          "ref": "frames",
+          "first": 5,
+          "last": 13,
+          "span_sha256": "d92de65f91b5d6925ff5e288c9aee9e910af574f0d17b12aa0f78367b96de05e"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "frame_question"
+        }
+      ],
+      "basis": "linked_session",
+      "note": "The music archive calls this Astra. The linked Codex record supplies the same three commits. Count the work once."
+    },
+    {
+      "id": "frame_engine",
       "actor": "Antigravity",
       "role": "implementation",
       "preamble": "additional",
-      "claim": "Implement SemanticComposer for combining structural concepts, invariants and context gates.",
+      "claim": "Integrate the conflict-graph criterion and search over alternative routes into the frame consolidator.",
       "evidence": [
+        {
+          "ref": "frames",
+          "first": 1,
+          "last": 17,
+          "span_sha256": "4bde734ea2b71145f0c1f702b5e5f7d5d5b9e5f649694b3b545caec22d43fa40"
+        }
+      ],
+      "links": [
+        {
+          "kind": "uses",
+          "to": "frame_rule"
+        }
+      ],
+      "basis": "git_label",
+      "note": "Implementation is pinned to the Git label. The music log supplies closely matching instructions but no per-commit model receipt."
+    },
+    {
+      "id": "family_question",
+      "actor": "family",
+      "role": "critique",
+      "preamble": "additional",
+      "claim": "Challenge the relation between axioms and truths, and separately point out missing iterative deepening.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 1989,
+          "last": 1989,
+          "span_sha256": "7f90d5ceefcf23344e8b56101b5595a32f0a5bd9c27af38506c80cc4c691d750"
+        },
+        {
+          "ref": "music",
+          "first": 2039,
+          "last": 2039,
+          "span_sha256": "653fc5fb11efee638050528351f6d0dc127397d9b32cdef627d107fd44e58295"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "frame_question"
+        }
+      ],
+      "basis": "secondhand",
+      "note": "Reported by Taipale. These are conceptual inputs and a feature request."
+    },
+    {
+      "id": "family_transfer",
+      "actor": "Antigravity",
+      "role": "formalisation",
+      "preamble": "additional",
+      "claim": "Formalise a relation between two presentations of inference and add bounded beam iterative deepening to the projector.",
+      "evidence": [
+        {
+          "ref": "twotheory",
+          "first": 1,
+          "last": 12,
+          "span_sha256": "240a8affda102a49f682145d58569c623ae159f921a28d375d3d24cd2b145b3e"
+        },
+        {
+          "ref": "twotheory",
+          "first": 47,
+          "last": 70,
+          "span_sha256": "b8e4eb8d17aab06d67f103c543081eb18f88daeede77b724f9fc546454d8fae7"
+        },
+        {
+          "ref": "deepsearch",
+          "first": 1128,
+          "last": 1143,
+          "span_sha256": "26f0bb7f5457de3a081c93ac4abb282821989cca5324b28428e5bfea882309bb"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "family_question"
+        }
+      ],
+      "basis": "git_label",
+      "note": "Implementation is pinned to the Git label. The music log supplies closely matching instructions but no per-commit model receipt."
+    },
+    {
+      "id": "tail_request",
+      "actor": "JT",
+      "role": "experiment_request",
+      "preamble": "additional",
+      "claim": "Ask whether long-tail features can be stabilised or injected, and ask for a PWM500 test.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 2054,
+          "last": 2064,
+          "span_sha256": "fe6e3e56a6f93f828ffa6291591fbf52854e375d5b681ea8ded4c0e6a2c9cbf3"
+        }
+      ],
+      "links": [
+        {
+          "kind": "related",
+          "to": "topology_request"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "tail_engine",
+      "actor": "Antigravity",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement long-tail stabilisation with a reversible backbone and residual injection.",
+      "evidence": [
+        {
+          "ref": "actuator",
+          "first": 1,
+          "last": 23,
+          "span_sha256": "8beffd3bc2a35c54ba2e76ac6a6662b703ba89fb3b6bd0b2bde3e4e1933e9ade"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "tail_request"
+        },
+        {
+          "kind": "related",
+          "to": "peeler"
+        }
+      ],
+      "basis": "git_label",
+      "note": "Implementation is pinned to the Git label. The music log supplies closely matching instructions but no per-commit model receipt."
+    },
+    {
+      "id": "sc_origin",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Specify a general cross-domain interface for nested feature injection and combinations across media. Adopt the name SemanticComposer.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 2230,
+          "last": 2240,
+          "span_sha256": "847b1a66bc7589bb4766106ae4e55c0888194a5762bfe823040df7b8238f0801"
+        },
+        {
+          "ref": "music",
+          "first": 2255,
+          "last": 2255,
+          "span_sha256": "4ecc13607db77085ed7419a347230a0776908945992541cbc41c6a36b4e61407"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "nest_request"
+        },
+        {
+          "kind": "related",
+          "to": "tail_request"
+        }
+      ],
+      "basis": "user_record",
+      "note": "Direct evidence for the design request. The phrase about liking the name leaves coinage open. This revises the earlier unresolved record."
+    },
+    {
+      "id": "sc_path",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Ask for the numerical feature injector as a path within the general composer and an explicit report of whether a guarantee applies.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 2240,
+          "last": 2245,
+          "span_sha256": "08206e41a89a58d6e63fbeb5a3778561d669629dc194dd4693cef83154faffab"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "sc_origin"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "sc",
+      "actor": "Gemini",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Implement the general SemanticComposer interface and an initial numerical path.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 1,
+          "last": 6,
+          "span_sha256": "04833356b0792940f62404372822b6c448460ff314eccad1a4d27f73ee5991cc"
+        },
+        {
+          "ref": "music",
+          "first": 2230,
+          "last": 2245,
+          "span_sha256": "10b1706064c6fa675521afa2e6b0833c0c986d963b263402ae9b436fc2717c11"
+        },
+        {
+          "ref": "music",
+          "first": 2431,
+          "last": 2431,
+          "span_sha256": "aaabf4226c7917904bb4a49f504b3f2e42fae0f9b1f233ec9bd86272f1a75abc"
+        },
         {
           "ref": "88eb3591",
           "first": 1,
           "last": 7,
           "span_sha256": "a3e86ba71ec3fbf7b4f15f533f707c10031d5eb4a7a1a85dde46c519ee453a4a"
-        },
-        {
-          "ref": "88eb3591",
-          "first": 17,
-          "last": 22,
-          "span_sha256": "3015b05428340b3621e2c35aa510907c9560b69de2491ec814cacbaae2e1e06d"
         },
         {
           "ref": "88eb3591",
           "first": 368,
           "last": 378,
           "span_sha256": "df18861133c03c2424a9193cc0cf34a7996ed86195ec46048558aa83a77b8b61"
+        },
+        {
+          "ref": "88eb3591",
+          "first": 566,
+          "last": 585,
+          "span_sha256": "046aee6c470a81b50e810822f4567fe2fccccb529758176a12a15dd2a4136746"
         }
       ],
       "links": [
         {
-          "kind": "related",
-          "to": "sc_origin"
+          "kind": "responds",
+          "to": "sc_path"
         }
       ],
-      "note": "Git author label only. No inference about the underlying model.",
-      "basis": "git_label"
+      "basis": "linked_session",
+      "note": "The archive names Gemini/Antigravity for SC. The commit has the matching Git label."
+    },
+    {
+      "id": "api_advice",
+      "actor": "API",
+      "role": "review",
+      "preamble": "additional",
+      "claim": "Propose a separate numerical injector, a lazy bridge, genuine contrast peeling, order-independent parsing, neutral coordinates and scale-independent checks.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 2265,
+          "last": 2285,
+          "span_sha256": "89e0ad0d9a05e9f42060d0634203de7c2703919edecee9fc2bc2a3c3e6d754eb"
+        }
+      ],
+      "links": [
+        {
+          "kind": "reviews",
+          "to": "sc"
+        }
+      ],
+      "basis": "relayed_advice",
+      "note": "The source thread is named. The reviewer and model are not independently identified."
     },
     {
       "id": "sc_numeric",
-      "actor": "Antigravity",
+      "actor": "Gemini",
       "role": "implementation",
       "preamble": "additional",
-      "claim": "Separate semantic planning from a lazy call to H-ASA for numerical residual injection.",
+      "claim": "Decouple semantic planning from a separately exposed numerical residual injector and keep a lazy bridge.",
       "evidence": [
+        {
+          "ref": "music",
+          "first": 1,
+          "last": 6,
+          "span_sha256": "04833356b0792940f62404372822b6c448460ff314eccad1a4d27f73ee5991cc"
+        },
+        {
+          "ref": "music",
+          "first": 2265,
+          "last": 2278,
+          "span_sha256": "b1fc88c37a31c938a9d7c57393fd55381f55699a9f15d1403c1be6a1ff6ea632"
+        },
+        {
+          "ref": "injector",
+          "first": 1,
+          "last": 14,
+          "span_sha256": "83ea9e006ddee949cfc2a40f99088c503f549d08a5aab221e1eec5e7c2432ef8"
+        },
         {
           "ref": "9eebf544",
           "first": 801,
@@ -1077,10 +2061,233 @@
         {
           "kind": "extends",
           "to": "sc"
+        },
+        {
+          "kind": "responds",
+          "to": "api_advice"
+        },
+        {
+          "kind": "uses",
+          "to": "tail_engine"
         }
       ],
-      "note": "The branch records Antigravity Agent. This does not establish novelty or statistical guarantees.",
-      "basis": "git_label"
+      "basis": "linked_session",
+      "note": "A bridge to a numeric implementation does not certify semantic attribution."
+    },
+    {
+      "id": "vector_request",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Request a direction from ordinary work toward an artist's best work and a distinct cross-domain source of inspiration.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 2306,
+          "last": 2317,
+          "span_sha256": "5aef93f654ca6eabbbd8b6c52d50db51bef88b862d9c62604108d51d12153b9d"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "sc"
+        },
+        {
+          "kind": "related",
+          "to": "ordinary_vision"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "vector_impl",
+      "actor": "Gemini",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Add a difference of concept vectors and retrieve other concepts by structural orthogonality.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 1,
+          "last": 6,
+          "span_sha256": "04833356b0792940f62404372822b6c448460ff314eccad1a4d27f73ee5991cc"
+        },
+        {
+          "ref": "masterpiece",
+          "first": 523,
+          "last": 550,
+          "span_sha256": "9adcc8804ee0ab720a242ce6d3b71aef3ca6d4a6907bee7bb4d8fbba3db20f23"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "vector_request"
+        }
+      ],
+      "basis": "reported_session",
+      "note": "The default implementation uses supplied archetypes. It does not learn an artist-specific contrast from raw works."
+    },
+    {
+      "id": "expressive_error",
+      "actor": "JT",
+      "role": "proposal",
+      "preamble": "additional",
+      "claim": "Ask whether repeatable imperfection could be modelled as an expressive direction and controlled independently.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 2332,
+          "last": 2347,
+          "span_sha256": "08832a13142ab0d085b453886f1f3fbaa37b93f65092572ec4e83021dffb21e5"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "vector_request"
+        }
+      ],
+      "basis": "user_record"
+    },
+    {
+      "id": "seam_vector",
+      "actor": "Gemini",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Encode a systematic deviation plus a component orthogonal to the base in the Kintsugi control.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 1,
+          "last": 6,
+          "span_sha256": "04833356b0792940f62404372822b6c448460ff314eccad1a4d27f73ee5991cc"
+        },
+        {
+          "ref": "seam",
+          "first": 679,
+          "last": 705,
+          "span_sha256": "7f6929a01f21b8bf77f90bcbee31f8e675dcb46fd9bf5bcda2e7bc485281a990"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "expressive_error"
+        },
+        {
+          "kind": "extends",
+          "to": "vector_impl"
+        }
+      ],
+      "basis": "reported_session",
+      "note": "Implementation of a proposed control. Its general perceptual validity is unestablished."
+    },
+    {
+      "id": "voice_request",
+      "actor": "JT",
+      "role": "experiment_request",
+      "preamble": "additional",
+      "claim": "Request singer support, flag fragmentation and request comparison against a voice model.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 2362,
+          "last": 2372,
+          "span_sha256": "7583a4eb7f94ca4a12f4e61f03f9bcde4c5e93db81120ef4ad50fb23f7c0c816"
+        },
+        {
+          "ref": "music",
+          "first": 2387,
+          "last": 2387,
+          "span_sha256": "aef9487d1d619ad74267b9b034bcf166a18e466e7fa6805141fd4c6ad769d637"
+        },
+        {
+          "ref": "music",
+          "first": 2412,
+          "last": 2412,
+          "span_sha256": "e650eef4f9c8f84b1ba0679ac29df021d2c1132f617bb65a41daacb39e9de8d8"
+        },
+        {
+          "ref": "vlog",
+          "first": 10,
+          "last": 14,
+          "span_sha256": "84fb5bebe82fe077567a056cc9f71fd56d5cce22aa0d89615799782d93107ab2"
+        }
+      ],
+      "links": [],
+      "basis": "user_record"
+    },
+    {
+      "id": "singer",
+      "actor": "Gemini",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Develop the original H-ASA voice engine through version four.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 1,
+          "last": 6,
+          "span_sha256": "04833356b0792940f62404372822b6c448460ff314eccad1a4d27f73ee5991cc"
+        },
+        {
+          "ref": "vocal",
+          "first": 5,
+          "last": 10,
+          "span_sha256": "6f3cb6bae9c2be22b536cc75ced16ead0108f4c2728d084332275011fda36f2d"
+        }
+      ],
+      "links": [
+        {
+          "kind": "responds",
+          "to": "voice_request"
+        }
+      ],
+      "basis": "linked_session",
+      "note": "The archive assigns the original engine to Gemini. The later Vela changes are separate."
+    },
+    {
+      "id": "vela",
+      "actor": "Codex",
+      "role": "implementation",
+      "preamble": "additional",
+      "claim": "Add a reversible onset controller, retain selected onset changes and roll back the global source and vowel changes.",
+      "evidence": [
+        {
+          "ref": "music",
+          "first": 5,
+          "last": 6,
+          "span_sha256": "258a9d9ff2f574a2c7fe617bffbc4d257c49f87825758ad022ad9255bcb2fb4a"
+        },
+        {
+          "ref": "music",
+          "first": 2417,
+          "last": 2426,
+          "span_sha256": "2c8f9a7d38750d210f640ba42b734ec58c0c646152abb9d0d2ace1a26f485f99"
+        },
+        {
+          "ref": "vlog",
+          "first": 3,
+          "last": 8,
+          "span_sha256": "f0b2af59e0f432cc1f58330c49c1103d797754a0a1f269bb214e44269fa6e111"
+        },
+        {
+          "ref": "vocal",
+          "first": 7,
+          "last": 26,
+          "span_sha256": "9156853104566f99f7548061990732161f0b3394247e1ff517c9c792610fe4ec"
+        }
+      ],
+      "links": [
+        {
+          "kind": "extends",
+          "to": "singer"
+        }
+      ],
+      "basis": "linked_session",
+      "note": "The handoff calls this Astra and cites the same commits as the Codex archive. Count once. The handoff requested integration."
     },
     {
       "id": "duality_request",
@@ -1859,6 +3066,187 @@
       "commit": "eb683acf638c975c136c36105f9e0737344442f6",
       "path": "prompts/2026-12-17-reachability-transfer-homology/README.md",
       "url": "https://github.com/jutaipal/self-abstracting-networks/blob/eb683acf638c975c136c36105f9e0737344442f6/prompts/2026-12-17-reachability-transfer-homology/README.md"
+    },
+    "music": {
+      "commit": "d4e10a5fe706a0caadb663b5e7f038d8bcd168db",
+      "path": "docs/PROMPTS_ARCHIVE_2027_01_01.md",
+      "blob": "56d668686896e1355fb77aaf05864bceefb16172",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/PROMPTS_ARCHIVE_2027_01_01.md"
+    },
+    "mixer": {
+      "commit": "82371f1e84506e475fd33e22ea5fb77fc657f98b",
+      "path": "signed_recursive_autoseed/THEORY_MIXER_AND_KNOWLEDGE_INJECTION.md",
+      "blob": "ec0448da19c6bbe3be399ad5f05e307d14cb909d",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/82371f1e84506e475fd33e22ea5fb77fc657f98b/signed_recursive_autoseed/THEORY_MIXER_AND_KNOWLEDGE_INJECTION.md"
+    },
+    "red": {
+      "commit": "82371f1e84506e475fd33e22ea5fb77fc657f98b",
+      "path": "signed_recursive_autoseed/THEORY_MODIFIED_RED_PLENTY_FEW_SHOT.md",
+      "blob": "555e4443cee6a0ca2bdb93ad185233486192c9d7",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/82371f1e84506e475fd33e22ea5fb77fc657f98b/signed_recursive_autoseed/THEORY_MODIFIED_RED_PLENTY_FEW_SHOT.md"
+    },
+    "pioneer": {
+      "commit": "82371f1e84506e475fd33e22ea5fb77fc657f98b",
+      "path": "signed_recursive_autoseed/THEORY_NEURAL_PIONEER_FRONTIER.md",
+      "blob": "14a83dd2d8e004adff6ec143c9dd0cc76d5441c7",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/82371f1e84506e475fd33e22ea5fb77fc657f98b/signed_recursive_autoseed/THEORY_NEURAL_PIONEER_FRONTIER.md"
+    },
+    "reviewtop": {
+      "commit": "d4e10a5fe706a0caadb663b5e7f038d8bcd168db",
+      "path": "docs/TOPOLOGICAL_PEELER_ASTRA_AUDIT.md",
+      "blob": "455a0e34aaf3a92cfdd827bbe0f463bbbc41483a",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/TOPOLOGICAL_PEELER_ASTRA_AUDIT.md"
+    },
+    "vocal": {
+      "commit": "b33ef7817e89eed75e71281ff83562862b1910a3",
+      "path": "signed_recursive_autoseed/reversible_voice/VELA.md",
+      "blob": "5068287c7758a5d1af9313db0d724062be5bc171",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/b33ef7817e89eed75e71281ff83562862b1910a3/signed_recursive_autoseed/reversible_voice/VELA.md"
+    },
+    "crequest": {
+      "commit": "968dc3ac58d0a071d1171211f37d1659aa6eaf01",
+      "path": "prompts/2027-01-01-creativity-vector-null-audit.md",
+      "blob": "ed666d4750d0d5a8676402f564eb1e12c653fe73",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/968dc3ac58d0a071d1171211f37d1659aa6eaf01/prompts/2027-01-01-creativity-vector-null-audit.md"
+    },
+    "ccontrol": {
+      "commit": "4c62868c8fa16ed28697143236be1cbb8004934d",
+      "path": "benchmarks/creativity_vector_null/README.md",
+      "blob": "2028ffe899109c551f0482316024f9927e8e3164",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/4c62868c8fa16ed28697143236be1cbb8004934d/benchmarks/creativity_vector_null/README.md"
+    },
+    "craw": {
+      "commit": "4c62868c8fa16ed28697143236be1cbb8004934d",
+      "path": "benchmarks/creativity_vector_null/cases.csv",
+      "blob": "d6374c6717178a4258a05d1d4b4f659eebfdac50",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/4c62868c8fa16ed28697143236be1cbb8004934d/benchmarks/creativity_vector_null/cases.csv"
+    },
+    "vlog": {
+      "commit": "968dc3ac58d0a071d1171211f37d1659aa6eaf01",
+      "path": "prompts/2027-01-01-vela-human-voice-feedback.md",
+      "blob": "fd9c153fbf639df2fcf3d65f62a0e2fc910880cc",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/968dc3ac58d0a071d1171211f37d1659aa6eaf01/prompts/2027-01-01-vela-human-voice-feedback.md"
+    },
+    "twolog": {
+      "commit": "968dc3ac58d0a071d1171211f37d1659aa6eaf01",
+      "path": "prompts/2026-12-31-two-local-assumptions.md",
+      "blob": "8e63374e5138839e5cf957c8810f83e46c826f07",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/968dc3ac58d0a071d1171211f37d1659aa6eaf01/prompts/2026-12-31-two-local-assumptions.md"
+    },
+    "musicase": {
+      "commit": "d4e10a5fe706a0caadb663b5e7f038d8bcd168db",
+      "path": "adversarial_self_extraction/PROMPTS.md",
+      "blob": "8ecdbcc97b11ecf4871815a96080eea7fd854560",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/adversarial_self_extraction/PROMPTS.md"
+    },
+    "confound": {
+      "commit": "0d91585365b0196f247ecb78026a8da0d43dd094",
+      "path": "san/guards/confounder.py",
+      "blob": "08a87efdc87209c90a76e671979ebeb4a9b3587b",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/0d91585365b0196f247ecb78026a8da0d43dd094/san/guards/confounder.py"
+    },
+    "deep": {
+      "commit": "0d91585365b0196f247ecb78026a8da0d43dd094",
+      "path": "san/asa/deeplift_proposer.py",
+      "blob": "6d3c6016ea18afebb6a6c861604de292612c70c3",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/0d91585365b0196f247ecb78026a8da0d43dd094/san/asa/deeplift_proposer.py"
+    },
+    "redcode": {
+      "commit": "0cbf7a3e6277f99fd472a856f327bfa8f75e7b4f",
+      "path": "san/hasa/red_plenty.py",
+      "blob": "afa3d015e7600666b1f4cf2677129fe13ab93936",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/0cbf7a3e6277f99fd472a856f327bfa8f75e7b4f/san/hasa/red_plenty.py"
+    },
+    "frontier": {
+      "commit": "565545f19975ae821edff164dd3ba3f24069116e",
+      "path": "san/hasa/pioneer_frontier.py",
+      "blob": "8e9283f55fafb104c908d669b067cc47447a6da4",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/565545f19975ae821edff164dd3ba3f24069116e/san/hasa/pioneer_frontier.py"
+    },
+    "three": {
+      "commit": "c57ce3287677e3d659f7262d951886c57814c50a",
+      "path": "san/visionary/creativity_vectors.py",
+      "blob": "52927a3d8ac63f7df3b2a3f0e56507808dc7771b",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/c57ce3287677e3d659f7262d951886c57814c50a/san/visionary/creativity_vectors.py"
+    },
+    "peelfirst": {
+      "commit": "aa046407b8dc6e96e6c1810ffc196eaee3337c81",
+      "path": "san/hasa/topology.py",
+      "blob": "667b95ce990147842ac3f91da8fe35b301166797",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/aa046407b8dc6e96e6c1810ffc196eaee3337c81/san/hasa/topology.py"
+    },
+    "actuator": {
+      "commit": "2bf222017daf0a2f6777862d7c6414e1b2958e60",
+      "path": "san/hasa/long_tail_pwm.py",
+      "blob": "74028b9dae7196927fb277725fcecbd355a104b1",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/2bf222017daf0a2f6777862d7c6414e1b2958e60/san/hasa/long_tail_pwm.py"
+    },
+    "frames": {
+      "commit": "baa6f3645a9d037d0cd337d9ae2cf0538cae27d7",
+      "path": "san/hasa/frame_consolidator.py",
+      "blob": "23749014d18cb3d4fbfdbe39807c621aeedb67b3",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/baa6f3645a9d037d0cd337d9ae2cf0538cae27d7/san/hasa/frame_consolidator.py"
+    },
+    "injector": {
+      "commit": "9eebf544cbc873fd13200f9c3fd4eca5a1369923",
+      "path": "san/hasa/certified_injector.py",
+      "blob": "a69a397d097133914ce4f1897e9e28d7827733c0",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/9eebf544cbc873fd13200f9c3fd4eca5a1369923/san/hasa/certified_injector.py"
+    },
+    "masterpiece": {
+      "commit": "a8ff7f36067c6f39be182578e6f3205d45a996cc",
+      "path": "san/visionary/semantic_composer.py",
+      "blob": "3eaf4a33b6ab7c24d9920ee5f41f2d1703a907c7",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/a8ff7f36067c6f39be182578e6f3205d45a996cc/san/visionary/semantic_composer.py"
+    },
+    "seam": {
+      "commit": "65ebd3ce548a2f71b6820e1cf6ae8c5597413342",
+      "path": "san/visionary/semantic_composer.py",
+      "blob": "262ed5885277d4b5245ccc43ed10de4b7c1f4918",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/65ebd3ce548a2f71b6820e1cf6ae8c5597413342/san/visionary/semantic_composer.py"
+    },
+    "twotheory": {
+      "commit": "12f178fda3f6842375bec910702eb956f5595519",
+      "path": "adversarial_self_abstractor/proofs/FatherSonAxiomDuality.lean",
+      "blob": "98f1499386d8aaa5e1f2f0b3a8085dc4a86d108f",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/12f178fda3f6842375bec910702eb956f5595519/adversarial_self_abstractor/proofs/FatherSonAxiomDuality.lean"
+    },
+    "deepsearch": {
+      "commit": "ed531be5804e42afc1ebfa4b327aa79b75e81906",
+      "path": "san/hasa/math_graph_projector.py",
+      "blob": "fd20fa7e29921a19b04cacfd89bcc9ac334cdebd",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/ed531be5804e42afc1ebfa4b327aa79b75e81906/san/hasa/math_graph_projector.py"
+    },
+    "projector": {
+      "commit": "d4e10a5fe706a0caadb663b5e7f038d8bcd168db",
+      "path": "docs/FINITIST_GRAPH_MATH_S3_M3_REPORT.md",
+      "blob": "bd7fdbc8fbf83cbb297a604fbd0e598bcec30a33",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/d4e10a5fe706a0caadb663b5e7f038d8bcd168db/docs/FINITIST_GRAPH_MATH_S3_M3_REPORT.md"
+    },
+    "perception": {
+      "commit": "efbd0269dafd67c656f48f2dbf20f80f0bc99f24",
+      "path": "prompts/2026-12-30-perceptual-feedback.md",
+      "blob": "f56f8e2c1846144586ac100e4d41a22036a343ad",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/efbd0269dafd67c656f48f2dbf20f80f0bc99f24/prompts/2026-12-30-perceptual-feedback.md"
+    },
+    "perguide": {
+      "commit": "f189f057ba765facf76d0c83513255700ec396dd",
+      "path": "AGENTS.md",
+      "blob": "0b52ccbba6f77dc87e6da2ca6a15124925e2f546",
+      "url": "https://github.com/jutaipal/self-abstracting-networks/blob/f189f057ba765facf76d0c83513255700ec396dd/AGENTS.md"
+    }
+  },
+  "revision": {
+    "previous": "4567ddcf74bef9da7829f3bff0227e18b5086be3",
+    "changes": [
+      "sc_origin now records the documented human proposal. Earliest coinage is open.",
+      "The music log ties sc and sc_numeric to Gemini and records an API review. The request, review and implementation have separate IDs.",
+      "peeler_review now includes the relayed Astra text. The initial design request is separate."
+    ],
+    "archive_copy": {
+      "commit": "82371f1e84506e475fd33e22ea5fb77fc657f98b",
+      "path": "signed_recursive_autoseed/PROMPTS_ARCHIVE_2027_01_01.md",
+      "blob": "56d668686896e1355fb77aaf05864bceefb16172"
     }
   }
 }
