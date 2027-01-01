@@ -1,5 +1,7 @@
 # What should a mathematical primitive cost?
 
+[Trained neural networks](../neural_graph/README.md) extend reversible conversion to lossless float32 archives and nested signed arithmetic for ternary ReLU models.
+
 **Follow-up.** [Reversible nested graph conversion and subgraph analysis](hierarchy/README.md) adds paid two-input operations that can call earlier ones. The results below describe the original single-definition experiment.
 
 [Three-page brief](Polynomial_graphs.pdf) · [Original protocol](PROTOCOL.md) · [Compiler](../../san/hasa/polynomial_graph.py) · [Graph library](../../san/hasa/polynomial_library.py) · [H-ASA worker](../../san/hasa/polynomial_worker.py)
