@@ -1,0 +1,123 @@
+{
+ "frozen": true,
+ "n_experiences": 126,
+ "n_human_hint_experiences": 0,
+ "total_director_bits": 25.0,
+ "rules": {
+  "stop": {
+   "action": "stop",
+   "intercept": 0.0,
+   "terms": [],
+   "train_r2": 0.0,
+   "n_samples": 0,
+   "struct_bits": 0.0
+  },
+  "local": {
+   "action": "local",
+   "intercept": 0.01572,
+   "terms": [
+    {
+     "expr": "d16",
+     "indices": [
+      16
+     ],
+     "weight": 0.78707
+    }
+   ],
+   "train_r2": 0.7254,
+   "n_samples": 126,
+   "struct_bits": 4.5
+  },
+  "aux": {
+   "action": "aux",
+   "intercept": -0.01042,
+   "terms": [
+    {
+     "expr": "d17",
+     "indices": [
+      17
+     ],
+     "weight": 0.99166
+    }
+   ],
+   "train_r2": 0.835,
+   "n_samples": 126,
+   "struct_bits": 4.5
+  },
+  "state": {
+   "action": "state",
+   "intercept": -0.01341,
+   "terms": [
+    {
+     "expr": "d18",
+     "indices": [
+      18
+     ],
+     "weight": 0.34478
+    },
+    {
+     "expr": "d19",
+     "indices": [
+      19
+     ],
+     "weight": 0.32571
+    }
+   ],
+   "train_r2": 0.6402,
+   "n_samples": 126,
+   "struct_bits": 7.0
+  },
+  "both": {
+   "action": "both",
+   "intercept": -0.02003,
+   "terms": [
+    {
+     "expr": "d19",
+     "indices": [
+      19
+     ],
+     "weight": 0.91744
+    }
+   ],
+   "train_r2": 0.8383,
+   "n_samples": 126,
+   "struct_bits": 4.5
+  },
+  "mixed": {
+   "action": "mixed",
+   "intercept": -0.02806,
+   "terms": [
+    {
+     "expr": "d20",
+     "indices": [
+      20
+     ],
+     "weight": 0.88642
+    }
+   ],
+   "train_r2": 0.7696,
+   "n_samples": 126,
+   "struct_bits": 4.5
+  }
+ },
+ "critic_history": [
+  {
+   "n_audited": 126,
+   "wasted_effort_rate": 0.0556,
+   "overlooked_source_rate": 0.1349,
+   "mean_regret": 0.01612,
+   "critic_residual_r2": 0.1322,
+   "n_high_regret": 17,
+   "summary": "Audited 126 decisions: wasted_effort=5.6%, overlooked=13.5%, mean_regret=0.0161, critic_R2=0.132."
+  },
+  {
+   "n_audited": 126,
+   "wasted_effort_rate": 0.0635,
+   "overlooked_source_rate": 0.1429,
+   "mean_regret": 0.01244,
+   "critic_residual_r2": 0.1272,
+   "n_high_regret": 18,
+   "summary": "Audited 126 decisions: wasted_effort=6.3%, overlooked=14.3%, mean_regret=0.0124, critic_R2=0.127."
+  }
+ ]
+}
