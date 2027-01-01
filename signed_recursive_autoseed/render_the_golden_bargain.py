@@ -534,10 +534,14 @@ def _centroid_hz(L: np.ndarray, R: np.ndarray, t0: float, t1: float) -> float:
 
 
 class VelaHumanSingerAdapter:
-    """Clean H-ASA Domain Adapter for Astra's `reversible_voice.human` cycle-packet singer
-    (`voice.npz` + `palette.npz` + `edit()`). Starts from a real human sung vowel packet
-    and applies exact pitch-clock shifting + iterative vowel recoloring while preserving
-    real human phase, micro-timing, and vocal-fold texture!"""
+    """Clean H-ASA Domain Adapter for Astra's human-voice engines:
+      - `editor='palette'` (`vela_human`, commit `9ffc540d`): `reversible_voice.human`
+        cycle-packet pitch clock (`voice.npz`) + `palette.npz` vowel edit.
+      - `editor='urhasa'` (`vela_urhasa`, commit `144b905a`): `reversible_voice.human`
+        cycle-packet pitch clock (`voice.npz`) + Astra's new singer-specific urHASA
+        multisinger residual vowel editor (`benchmarks/urhasa/voice/multisinger/voices.json`,
+        320/360 = 88.9% held-out vowel accuracy across MIT banks Martin/Matteo/Yin,
+        preserving leading 14% attack excitation and 25% of source vocal colour)."""
 
     _VOWEL_MAP = {
         "ah": "a", "ao": "a", "aw": "a", "ay": "a",
@@ -547,14 +551,45 @@ class VelaHumanSingerAdapter:
         "oo": "u", "mm": "u",
     }
 
-    def __init__(self):
+    def __init__(self, *, editor: str = "palette", bank: str = "Martin", detail: float = 0.8):
         from reversible_voice.human.cycles import Packet
         from reversible_voice.human.edit import HERE, edit
+        self._editor = editor
+        self._bank = bank
+        self._detail = float(detail)
         self._edit = edit
         self._packet = Packet.load((HERE / "results" / "voice.npz").read_bytes())
-        with np.load(HERE / "results" / "palette.npz", allow_pickle=False) as pal:
-            self._palette = {k: pal[k].copy() for k in pal.files}
+        self._palette = None
+        self._urhasa_convert = None
+        self._urhasa_profile = None
+        if editor == "urhasa":
+            repo_root = str(THIS_DIR.parent)
+            if repo_root not in sys.path:
+                sys.path.insert(0, repo_root)
+            from benchmarks.urhasa.voice.multisinger import adapt as ms_adapt
+            from benchmarks.urhasa.voice.multisinger import data as ms_data
+            cfg = json.loads((ms_data.HERE / "voices.json").read_text())
+            self._urhasa_profile = ms_adapt.profiles(cfg, bank, self._detail)
+            self._urhasa_convert = ms_adapt.convert
+        else:
+            with np.load(HERE / "results" / "palette.npz", allow_pickle=False) as pal:
+                self._palette = {k: pal[k].copy() for k in pal.files}
         self._cache: Dict[Tuple[str, float], np.ndarray] = {}
+
+    def _render_packet_vowel(self, v_ch: str, steps: float) -> np.ndarray:
+        if self._editor == "urhasa":
+            from scipy.signal import resample_poly
+            x44 = self._packet.render(steps)
+            if v_ch == "a":
+                return x44
+            # Exact rational resampling: 44100 * 80 / 147 = 24000 Hz
+            x24 = resample_poly(x44, 80, 147).astype(np.float64)
+            y24 = self._urhasa_convert(x24, self._urhasa_profile, source="a", target=v_ch)
+            y44 = resample_poly(y24, 147, 80).astype(np.float64)
+            if len(y44) >= len(x44):
+                return y44[: len(x44)]
+            return np.pad(y44, (0, len(x44) - len(y44)))
+        return self._edit(self._packet, self._palette, source="a", target=v_ch, steps=steps)
 
     def synthesize_note(
         self,
@@ -575,7 +610,7 @@ class VelaHumanSingerAdapter:
         v_ch = self._VOWEL_MAP.get((vowel or "ah").lower(), "a")
         key = (v_ch, steps)
         if key not in self._cache:
-            self._cache[key] = self._edit(self._packet, self._palette, source="a", target=v_ch, steps=steps)
+            self._cache[key] = self._render_packet_vowel(v_ch, steps)
         base = self._cache[key]
 
         n_want = max(256, int(round(dur_s * SR)))
@@ -626,7 +661,8 @@ def render_score_to_wav(
       - `vocal_backend='formant'`: wordless cathedral choir preview
       - `vocal_backend='hasa'`: original self-extracted H-ASA v4 singer (preserved identically!)
       - `vocal_backend='vela'`: Astra's onset-controller Vela (`HASASingingEngine(learned_voice=Vela.for_singing())`)
-      - `vocal_backend='vela_human'`: Astra's human-first cycle-packet Vela (`reversible_voice.human`, commit `9ffc540d`)"""
+      - `vocal_backend='vela_human'`: Astra's human-first cycle-packet Vela (`reversible_voice.human`, commit `9ffc540d`)
+      - `vocal_backend='vela_urhasa'`: Astra's cycle-packet Vela + urHASA singer-specific residual vowel editor (`Martin`, `detail=0.8`, commit `144b905a`)"""
     bs = score.beat_s
     total_s = score.total_s
     n_tot = int(round(total_s * SR))
@@ -645,8 +681,11 @@ def render_score_to_wav(
         hasa_engine = HASASingingEngine(learned_voice=Vela.for_singing(), seed=seed)
         singer_name = "Vela (Reversible Primitives)"
     elif vocal_backend == "vela_human":
-        vela_human = VelaHumanSingerAdapter()
+        vela_human = VelaHumanSingerAdapter(editor="palette")
         singer_name = "Vela Human (Cycle-Packet Sung Voice)"
+    elif vocal_backend == "vela_urhasa":
+        vela_human = VelaHumanSingerAdapter(editor="urhasa", bank="Martin", detail=0.8)
+        singer_name = "Vela Human (urHASA Martin Residual Editor)"
 
     buses = {k: StereoBus(n_tot) for k in ("harp", "bells", "organ", "strings", "pad", "cello", "vocal", "bass", "perc")}
 
@@ -843,7 +882,7 @@ def render_score_to_wav(
 def main() -> None:
     import argparse
     ap = argparse.ArgumentParser(description="Render The Golden Bargain (SymbolicScore -> MIDI + Singer Manifest + WAV)")
-    ap.add_argument("--vocal-backend", default="vela_human", choices=["formant", "hasa", "vela", "vela_human"])
+    ap.add_argument("--vocal-backend", default="vela_urhasa", choices=["formant", "hasa", "vela", "vela_human", "vela_urhasa"])
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     res_dir = THIS_DIR / "results"
@@ -851,6 +890,7 @@ def main() -> None:
     mid_path = score.export_midi(res_dir / "the_golden_bargain.mid")
     manifest_path = score.export_singer_manifest(res_dir / "the_golden_bargain_singer_manifest.json")
     default_map = {
+        "vela_urhasa": "the_golden_bargain_vela_urhasa.wav",
         "vela_human": "the_golden_bargain_vela_human.wav",
         "vela": "the_golden_bargain_vela.wav",
         "hasa": "the_golden_bargain_hasa_v4.wav",
