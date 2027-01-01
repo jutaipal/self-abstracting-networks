@@ -276,31 +276,37 @@ def main() -> None:
     dag_cache = {"dags": dags_by_sp, "feats": dag_feats, "names": dag_names}
 
     arm_cfgs = [
-        ("1_NoTransfer_NoGuard",       False, False),
-        ("2_EB_Reuse_NoAnytimeGuard",  True,  False),
-        ("3_PolymorphicLifelong_Full", True,  True),
+        ("1_NoTransfer_NoGuard",       False, False, False),
+        ("2_EB_Reuse_NoAnytimeGuard",  True,  False, False),
+        ("3_PolymorphicLifelong_NoVoI", True, True,  False),
+        ("4_Polymorphic_VoI_Router",   True,  True,  True),
     ]
     stream_seeds = [0, 1, 2]
-    all_results: Dict[str, Any] = {nm: [] for nm, _, _ in arm_cfgs}
+    all_results: Dict[str, Any] = {nm: [] for nm, _, _, _ in arm_cfgs}
 
     for s in stream_seeds:
         stream = _build_60_task_stream(s, esol_prim, dag_cache)
         baseline_late_ms = None
-        for nm, use_eb, use_guard in arm_cfgs:
+        baseline_late_solves = None
+        for nm, use_eb, use_guard, use_voi in arm_cfgs:
             director = PolymorphicLifelongLanguageDirector(
                 alpha_fwer=0.05,
                 enable_eb_macro_reuse=use_eb,
                 enable_anytime_guard=use_guard,
+                enable_voi_router=use_voi,
             )
             reps = [director.run_task(it) for it in stream]
             sig_reps = [r for r in reps if not r.is_null]
             null_reps = [r for r in reps if r.is_null]
-            # Matched-task late-stream (last 20 tasks) feature-pool latency (eliminates modality order confounding!)
-            fp_late = [r.wall_ms for r in reps[40:] if (not r.is_null and r.modality != "graph_pde")]
-            late_ms = float(np.mean(fp_late)) if fp_late else 1.0
+            # Matched-task late-stream (last 20 tasks) feature-pool latency & solve count!
+            fp_late_reps = [r for r in reps[40:] if (not r.is_null and r.modality != "graph_pde")]
+            late_ms = float(np.mean([r.wall_ms for r in fp_late_reps])) if fp_late_reps else 1.0
+            late_solves = float(np.mean([r.ridge_solves for r in fp_late_reps])) if fp_late_reps else 1.0
             if nm == "1_NoTransfer_NoGuard":
                 baseline_late_ms = late_ms
+                baseline_late_solves = late_solves
             matched_speedup = float(baseline_late_ms) / max(late_ms, 1e-6) if baseline_late_ms is not None else 1.0
+            solve_speedup = float(baseline_late_solves) / max(late_solves, 1e-6) if baseline_late_solves is not None else 1.0
             fast_reuse_rate = 100.0 * float(np.mean([r.action_taken == "fast_macro_reuse" for r in sig_reps if r.modality != "graph_pde"]))
             fallback_rate = 100.0 * float(np.mean([r.action_taken == "fallback_expand" for r in sig_reps if r.modality != "graph_pde"]))
 
@@ -322,14 +328,17 @@ def main() -> None:
                 "fallback_pct": round(fallback_rate, 1),
                 "late_ms": round(late_ms, 2),
                 "late_speedup": round(matched_speedup, 2),
+                "late_solves": round(late_solves, 2),
+                "solve_speedup": round(solve_speedup, 2),
                 "final_promoted_macros": reps[-1].library_size,
                 "modality_r2": mod_r2,
             }
             all_results[nm].append(rec)
             print(
-                f"[Stream s={s} | {nm:26s}] Solve={rec['solve_rate_r2_075']:5.1f}% | R2={rec['mean_r2_signal']:.4f} | "
+                f"[Stream s={s} | {nm:27s}] Solve={rec['solve_rate_r2_075']:5.1f}% | R2={rec['mean_r2_signal']:.4f} | "
                 f"NullFD={rec['null_fd_count']}/{rec['null_total']} | FastReuse={rec['fast_reuse_pct']:4.1f}% | "
-                f"MatchedSpeedup={rec['late_speedup']:.2f}x | Lib={rec['final_promoted_macros']} | ModR2={mod_r2}",
+                f"WallSpd={rec['late_speedup']:.2f}x | SolveSpd={rec['solve_speedup']:.2f}x ({rec['late_solves']:.1f}) | "
+                f"Lib={rec['final_promoted_macros']} | ModR2={mod_r2}",
                 flush=True,
             )
 
@@ -343,6 +352,8 @@ def main() -> None:
             "null_fd_pct": round(float(np.mean([r["null_fd_pct"] for r in rows])), 2),
             "fast_reuse_pct": round(float(np.mean([r["fast_reuse_pct"] for r in rows])), 1),
             "late_speedup_mean": round(float(np.mean([r["late_speedup"] for r in rows])), 2),
+            "late_solves_mean": round(float(np.mean([r["late_solves"] for r in rows])), 2),
+            "solve_speedup_mean": round(float(np.mean([r["solve_speedup"] for r in rows])), 2),
             "final_promoted_macros_mean": round(float(np.mean([r["final_promoted_macros"] for r in rows])), 1),
             "modality_r2_mean": {
                 m_k: round(float(np.mean([r["modality_r2"][m_k] for r in rows])), 4)
@@ -350,12 +361,13 @@ def main() -> None:
             },
         }
 
-    print("\n=== PILLAR 5 POLYMORPHIC LIFELONG STREAM SUMMARY (3 × 60 = 180 Heterogeneous Tasks) ===", flush=True)
+    print("\n=== PILLAR 5B POLYMORPHIC LIFELONG + VOI ROUTER SUMMARY (3 × 60 = 180 Heterogeneous Tasks) ===", flush=True)
     for nm, sm in summary.items():
         print(
             f"  {nm:28s} | Solve={sm['solve_rate_mean']:5.1f}% | R2={sm['mean_r2_signal']:.4f} | "
             f"NullFD={sm['null_fd_total']} ({sm['null_fd_pct']:.1f}%) | FastReuse={sm['fast_reuse_pct']:4.1f}% | "
-            f"LateSpeedup={sm['late_speedup_mean']:.2f}x | Macros={sm['final_promoted_macros_mean']} | {sm['modality_r2_mean']}",
+            f"WallSpd={sm['late_speedup_mean']:.2f}x | SolveSpd={sm['solve_speedup_mean']:.2f}x | "
+            f"Macros={sm['final_promoted_macros_mean']} | {sm['modality_r2_mean']}",
             flush=True,
         )
 

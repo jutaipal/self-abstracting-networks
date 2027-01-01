@@ -26,6 +26,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import networkx as nx
 import numpy as np
+from scipy.sparse.csgraph import shortest_path
 
 
 _ATOMIC_MASS: Dict[str, float] = {
@@ -381,19 +382,26 @@ def scaffold_disjoint_split(
     for idx, sc in enumerate(scaffolds):
         by_scaf.setdefault(sc, []).append(idx)
 
+    N = len(scaffolds)
     items = list(by_scaf.items())
     rng.shuffle(items)
-    items.sort(key=lambda kv: len(kv[1]), reverse=True)
+    # Sort descending with randomized size-band jitter so similarly sized large scaffolds
+    # (e.g. FreeSolv benzene vs ACYCLIC_1/2) rotate across train/val/test across seeds!
+    items.sort(key=lambda kv: (len(kv[1]) > 0.28 * N, len(kv[1]) * float(rng.uniform(0.65, 1.35))), reverse=True)
 
-    N = len(scaffolds)
     targets = [frac_tr * N, frac_cf * N, (1.0 - frac_tr - frac_cf) * N]
     bins: List[List[int]] = [[], [], []]
     for sc, grp in items:
+        if len(grp) > 0.28 * N:
+            bins[0].extend(grp)
+            continue
+
         def _score(bi: int) -> float:
             rem = targets[bi] - len(bins[bi])
-            over = max(0.0, (len(bins[bi]) + len(grp)) - targets[bi] * 1.25)
+            over = max(0.0, (len(bins[bi]) + len(grp)) - targets[bi] * 1.35)
             return rem / max(targets[bi], 1.0) - 2.0 * over / max(targets[bi], 1.0)
-        jit = rng.uniform(-0.08, 0.08, size=3) if len(grp) <= 40 else np.zeros(3)
+
+        jit = rng.uniform(-0.30, 0.30, size=3)
         best_b = int(np.argmax([_score(i) + float(jit[i]) for i in range(3)]))
         bins[best_b].extend(grp)
 
@@ -408,7 +416,11 @@ def scaffold_disjoint_split(
 # ==============================================================================
 # 2. First-Principles Topological Distance (FIXPOINT_MINPLUS) & Cycle-Basis Primitives!
 # ==============================================================================
-def extract_molecular_graph_primitives(mols: Sequence[MolecularGraph]) -> Dict[str, Any]:
+def extract_molecular_graph_primitives(
+    mols: Sequence[MolecularGraph],
+    *,
+    _return_cache: bool = False,
+) -> Dict[str, Any]:
     """Compute exact graph-language feature libraries for all controlled arms:
       - `bag_of_atoms`: 12 features (SUM + MEAN of 6 elementary local atom channels; no edges!)
       - `lang_v4_local`: 1- and 2-hop local message-passing + pairwise local products (LangV4 baseline)
@@ -425,6 +437,8 @@ def extract_molecular_graph_primitives(mols: Sequence[MolecularGraph]) -> Dict[s
     v4_rows: List[np.ndarray] = []
     topo_rows: List[np.ndarray] = []
     fused_flags = np.zeros(N, dtype=bool)
+    d_cache: List[np.ndarray] = []
+    mcb_cache: List[List[List[int]]] = []
 
     v4_names: List[str] = []
     topo_names: List[str] = []
@@ -488,13 +502,9 @@ def extract_molecular_graph_primitives(mols: Sequence[MolecularGraph]) -> Dict[s
             v4_names = v4_n_loc
 
         # --- Arm 3: Exact Topological Distance (`FIXPOINT_MINPLUS`) & `CYCLE_BASIS` Primitives! ---
-        # 3a. Exact all-pairs shortest-path via Floyd-Warshall / min-plus fixpoint on A
-        INF = 1e6
-        D = np.where(A > 0.5, 1.0, INF)
-        np.fill_diagonal(D, 0.0)
-        for k_v in range(V):
-            D = np.minimum(D, D[:, k_v : k_v + 1] + D[k_v : k_v + 1, :])
-        finite_mask = D < (INF * 0.5)
+        # 3a. Exact all-pairs shortest-path via C-level unweighted BFS/Floyd-Warshall
+        D = shortest_path(A, directed=False, unweighted=True)
+        finite_mask = np.isfinite(D)
         D_fin = np.where(finite_mask, D, 0.0)
 
         diameter = float(np.max(D_fin)) if V > 1 else 0.0
@@ -532,6 +542,9 @@ def extract_molecular_graph_primitives(mols: Sequence[MolecularGraph]) -> Dict[s
         for u, v in zip(us, vs):
             G.add_edge(int(u), int(v))
         mcb = nx.minimum_cycle_basis(G)
+        if _return_cache:
+            d_cache.append(D_fin)
+            mcb_cache.append(mcb)
         ring_cnt = np.zeros(V, dtype=np.float64)
         min_ring_sz = np.zeros(V, dtype=np.float64)
         n_rings_tot = float(len(mcb))
@@ -640,7 +653,7 @@ def extract_molecular_graph_primitives(mols: Sequence[MolecularGraph]) -> Dict[s
         if idx_m == 0:
             topo_names = v4_n_loc + [nm for nm, _ in topo_extras]
 
-    return {
+    out = {
         "bag_of_atoms": np.vstack(bag_rows),
         "lang_v4_local": np.vstack(v4_rows),
         "lang_v4_names": v4_names,
@@ -650,12 +663,20 @@ def extract_molecular_graph_primitives(mols: Sequence[MolecularGraph]) -> Dict[s
         "y": np.array([m.y for m in mols], dtype=np.float64),
         "scaffolds": [m.scaffold_id for m in mols],
     }
+    if _return_cache:
+        out["_d_cache"] = d_cache
+        out["_mcb_cache"] = mcb_cache
+    return out
 
 
 # ==============================================================================
 # 3. Ionization-State, Hybridization & Electronic-Subgraph Primitives (Cracks LangV5 Wall 1!)
 # ==============================================================================
-def extract_molecular_electronic_primitives(mols: Sequence[MolecularGraph]) -> Dict[str, Any]:
+def extract_molecular_electronic_primitives(
+    mols: Sequence[MolecularGraph],
+    *,
+    _return_cache: bool = False,
+) -> Dict[str, Any]:
     """Extend `extract_molecular_graph_primitives` with elementary 1-to-2-hop formal-charge,
     valence hybridization (`sp/sp2/sp3`), pH-7.4 acid/base ionization-state graph predicates
     (carboxylic acid, tetrazole, basic aliphatic amine, amidine/guanidine, amide, sulfonamide,
@@ -664,7 +685,9 @@ def extract_molecular_electronic_primitives(mols: Sequence[MolecularGraph]) -> D
 
     Strictly pure graph predicates from SMILES (ZERO RDKit, ZERO precomputed descriptors!).
     """
-    base = extract_molecular_graph_primitives(mols)
+    base = extract_molecular_graph_primitives(mols, _return_cache=True)
+    d_cache = base.pop("_d_cache")
+    mcb_cache = base.pop("_mcb_cache")
     N = len(mols)
     elec_rows: List[np.ndarray] = []
     elec_names: List[str] = []
@@ -751,13 +774,8 @@ def extract_molecular_electronic_primitives(mols: Sequence[MolecularGraph]) -> D
         is_arom_nh = is_n * arom * (n_h >= 0.5).astype(np.float64)
         is_imine_n = is_n * (arom < 0.5).astype(np.float64) * ((W_dbl @ is_c) >= 0.5).astype(np.float64) * (1.0 - is_amidine_n)
 
-        # Tetrazole / acidic 5-ring (cycle with >= 4 N atoms)
-        G = nx.Graph()
-        G.add_nodes_from(range(V))
-        us, vs = np.nonzero(np.triu(A, k=1))
-        for u, v in zip(us, vs):
-            G.add_edge(int(u), int(v))
-        mcb = nx.minimum_cycle_basis(G)
+        # Tetrazole / acidic 5-ring (reuse cached minimum cycle basis!)
+        mcb = mcb_cache[idx_m]
         n_tetrazole = 0.0
         n_hetero_arom_rings = 0.0
         n_carbocyclic_arom_rings = 0.0
@@ -805,13 +823,8 @@ def extract_molecular_electronic_primitives(mols: Sequence[MolecularGraph]) -> D
         n_hbd = float(np.sum((is_o + is_n) * (n_h >= 0.5)))
         n_hba = float(np.sum(is_o) + np.sum(is_arom_n_hba) + np.sum(is_basic_amine_n) + np.sum(is_aniline_n) + np.sum(is_imine_n) + np.sum(is_nitrile_n))
 
-        # Exact APSP distance from ionizable centers to hydrophobic carbons (`FIXPOINT_MINPLUS`!)
-        INF = 1e6
-        D = np.where(A > 0.5, 1.0, INF)
-        np.fill_diagonal(D, 0.0)
-        for k_v in range(V):
-            D = np.minimum(D, D[:, k_v : k_v + 1] + D[k_v : k_v + 1, :])
-        D_fin = np.where(D < (INF * 0.5), D, 0.0)
+        # Exact APSP distance from ionizable centers to hydrophobic carbons (reuse cached `D_fin`!)
+        D_fin = d_cache[idx_m]
 
         ion_mask = (is_carboxyl_oh + is_sulfo_phospho_oh + is_basic_amine_n + is_amidine_n + (np.abs(q) > 0.5)) > 0.5
         ion_idx = np.flatnonzero(ion_mask)
@@ -943,5 +956,203 @@ def extract_molecular_electronic_primitives(mols: Sequence[MolecularGraph]) -> D
     X_elec = np.vstack(elec_rows)
     base["unified_electronic_topocycle"] = np.hstack([base["unified_topocycle"], X_elec])
     base["unified_electronic_topocycle_names"] = list(base["unified_topocycle_names"]) + elec_names
+    if _return_cache:
+        base["_d_cache"] = d_cache
+        base["_mcb_cache"] = mcb_cache
     return base
+
+
+_PAULING_CHI: Dict[str, float] = {
+    "C": 2.55, "N": 3.04, "O": 3.44, "F": 3.98,
+    "P": 2.19, "S": 2.58, "Cl": 3.16, "Br": 2.96, "I": 2.66, "B": 2.04,
+}
+
+
+def extract_molecular_hammett_primitives(mols: Sequence[MolecularGraph]) -> Dict[str, Any]:
+    """Pillar 3C (`W3` Chemistry Unlock): Pure-graph multi-hop `FIXPOINT` inductive
+    electronegativity diffusion, aromatic Hammett EWG/EDG resonance, intramolecular
+    5/6-membered H-bond closure (`APSP d in {3, 4}`), conformational rotatable bonds,
+    Wiener index, and graph-TPSA (ZERO RDKit, exact SMILES atom-order invariance!)."""
+    base = extract_molecular_electronic_primitives(mols, _return_cache=True)
+    d_cache = base.pop("_d_cache")
+    mcb_cache = base.pop("_mcb_cache")
+
+    ham_rows: List[np.ndarray] = []
+    ham_names: List[str] = []
+
+    for idx_m, m in enumerate(mols):
+        V = len(m.atoms)
+        A = m.A
+        W = m.W
+        deg = np.sum(A, axis=1)
+        deg_safe = np.maximum(deg, 1.0)
+        atoms = m.atoms
+        arom = m.is_aromatic
+        n_h = m.n_hydrogens
+        f_chg = m.formal_charge
+
+        D_fin = d_cache[idx_m] if idx_m < len(d_cache) else np.zeros((V, V), dtype=np.float64)
+        mcb = mcb_cache[idx_m] if idx_m < len(mcb_cache) else []
+
+        # Exact cycle-edge set (edges belonging to any chordless cycle in MCB)
+        ring_edges = set()
+        for cyc in mcb:
+            k_c = len(cyc)
+            for idx_c in range(k_c):
+                u_c, v_c = int(cyc[idx_c]), int(cyc[(idx_c + 1) % k_c])
+                ring_edges.add((min(u_c, v_c), max(u_c, v_c)))
+
+        is_c = np.array([1.0 if a == "C" else 0.0 for a in atoms], dtype=np.float64)
+        is_n = np.array([1.0 if a == "N" else 0.0 for a in atoms], dtype=np.float64)
+        is_o = np.array([1.0 if a == "O" else 0.0 for a in atoms], dtype=np.float64)
+        is_s = np.array([1.0 if a == "S" else 0.0 for a in atoms], dtype=np.float64)
+        is_hal = np.array([1.0 if a in ("F", "Cl", "Br", "I") else 0.0 for a in atoms], dtype=np.float64)
+        is_sp3 = m.X_rich[11]
+        in_ring = m.X_rich[14]
+
+        # 1. Exact Multi-Hop Inductive Electronegativity FIXPOINT Diffusion:
+        #    u_chi = (I - 0.48 * D^{-1} A)^{-1} (chi - chi_C + 0.65 * formal_charge)
+        chi = np.array([_PAULING_CHI.get(a, 2.55) - 2.55 for a in atoms], dtype=np.float64) + 0.65 * f_chg
+        P_rw = A / deg_safe[:, None]
+        u_chi = np.linalg.solve(np.eye(V, dtype=np.float64) - 0.48 * P_rw, chi)
+        ind_mean = float(np.mean(u_chi))
+        ind_max = float(np.max(u_chi))
+        ind_std = float(np.std(u_chi))
+        ind_on_n = float(np.mean(u_chi[is_n > 0.5])) if np.any(is_n > 0.5) else 0.0
+        ind_on_o = float(np.mean(u_chi[is_o > 0.5])) if np.any(is_o > 0.5) else 0.0
+        ind_on_c = float(np.sum(np.maximum(u_chi * is_c - 0.15, 0.0)))
+
+        # 2. Aromatic Hammett Resonance Substituents (EWG vs EDG attached to aromatic rings!)
+        # Identify carbonyl C (=O), sulfonyl S (=O), nitrile C (#N), CF3-like C
+        bo_eq2_o = np.sum((W >= 1.9) * is_o[None, :], axis=1)
+        bo_eq3_n = np.sum((W >= 2.8) * is_n[None, :], axis=1)
+        n_f_nbr = A @ np.array([1.0 if a == "F" else 0.0 for a in atoms], dtype=np.float64)
+        is_ewg_attach = (
+            ((is_c > 0.5) & (bo_eq2_o >= 1.0))
+            | ((is_s > 0.5) & (bo_eq2_o >= 1.0))
+            | ((is_c > 0.5) & (bo_eq3_n >= 1.0))
+            | ((is_n > 0.5) & (f_chg > 0.5))
+            | ((is_c > 0.5) & (n_f_nbr >= 2.0))
+            | (is_hal > 0.5)
+        ).astype(np.float64)
+        is_edg_attach = (
+            (((is_o > 0.5) & (arom < 0.5) & (np.max(W, axis=1) < 1.8))
+             | ((is_n > 0.5) & (arom < 0.5) & (bo_eq2_o < 0.5) & (f_chg <= 0.0)))
+        ).astype(np.float64)
+
+        arom_ewg = float(np.sum((arom > 0.5) * ((A @ is_ewg_attach) > 0.5)))
+        arom_edg = float(np.sum((arom > 0.5) * ((A @ is_edg_attach) > 0.5)))
+        hammett_net = arom_ewg - arom_edg
+        arom_het_shift = float(np.sum(((arom > 0.5) & ((is_n > 0.5) | (is_o > 0.5))) * u_chi))
+
+        # 3. Conformational Rotatable Bonds (non-ring single bond between non-terminal non-amide heavy atoms)
+        is_carbonyl_c = (is_c > 0.5) & (bo_eq2_o >= 1.0)
+        n_rot = 0.0
+        n_edges = 0.0
+        for u in range(V):
+            for v in range(u + 1, V):
+                if A[u, v] > 0.5:
+                    n_edges += 1.0
+                    if abs(W[u, v] - 1.0) < 0.15 and (u, v) not in ring_edges:
+                        if deg[u] >= 2.0 and deg[v] >= 2.0:
+                            # Exclude rigid planar amide C(=O)-N bonds
+                            is_amide_bond = (is_carbonyl_c[u] and is_n[v] > 0.5) or (is_carbonyl_c[v] and is_n[u] > 0.5)
+                            if not is_amide_bond:
+                                n_rot += 1.0
+        rot_frac = n_rot / max(n_edges, 1.0)
+        sp3_ring_c = float(np.sum((is_c > 0.5) * (is_sp3 > 0.5) * (in_ring > 0.5)))
+
+        # 4. Wiener Topological Index & Intramolecular 5/6-Ring H-Bond Closure (APSP d in {3, 4})
+        wiener_log = math.log1p(0.5 * float(np.sum(D_fin)))
+        is_hbd = (((is_o > 0.5) | (is_n > 0.5)) & (n_h >= 0.5))
+        is_hba = ((is_o > 0.5) | (is_n > 0.5)) & (f_chg <= 0.0)
+        hbd_idx = np.flatnonzero(is_hbd)
+        hba_idx = np.flatnonzero(is_hba)
+        intra_hb_56 = 0.0
+        if len(hbd_idx) > 0 and len(hba_idx) > 0:
+            sub_d = D_fin[np.ix_(hbd_idx, hba_idx)]
+            intra_hb_56 = float(np.sum((sub_d >= 2.5) & (sub_d <= 4.5)))
+
+        # 5. Pure-Graph Topological Polar Surface Area (Ertl-style atomic contributions from pure graph!)
+        tpsa_g = float(
+            20.23 * np.sum((is_o > 0.5) & (n_h >= 0.5))
+            + 13.14 * np.sum((is_o > 0.5) & (n_h < 0.5))
+            + 26.02 * np.sum((is_n > 0.5) & (n_h >= 0.5) & (arom < 0.5))
+            + 15.79 * np.sum((is_n > 0.5) & (n_h >= 0.5) & (arom > 0.5))
+            + 12.89 * np.sum((is_n > 0.5) & (n_h < 0.5) & (arom > 0.5))
+            + 3.24 * np.sum((is_n > 0.5) & (n_h < 0.5) & (arom < 0.5))
+            + 25.30 * np.sum((is_s > 0.5) & (bo_eq2_o >= 1.0))
+        )
+
+        # 6. Site-Localized pKa Beta-Effect (specifically on basic amine N & acidic OH centers, not blurred globally!)
+        is_carboxyl_c = (is_c > 0.5) & (bo_eq2_o >= 1.0)
+        is_sulfonyl_s = (is_s > 0.5) & (bo_eq2_o >= 1.5)
+        adj_ewg_center = ((A @ (is_carboxyl_c.astype(np.float64) + is_sulfonyl_s.astype(np.float64))) >= 0.5)
+        adj_arom = ((A @ arom) >= 0.5)
+        is_basic_amine_loc = (
+            (is_n > 0.5) & (arom < 0.5) & (np.max(W, axis=1) < 1.8) & (~adj_ewg_center) & (~adj_arom) & (f_chg >= 0.0)
+        )
+        is_acid_oh_loc = (is_o > 0.5) & (n_h >= 0.5) & adj_ewg_center
+        ind_on_basic_amine = float(np.sum(u_chi[is_basic_amine_loc])) if np.any(is_basic_amine_loc) else 0.0
+        ind_on_acid_oh = float(np.sum(u_chi[is_acid_oh_loc])) if np.any(is_acid_oh_loc) else 0.0
+
+        # Beta-EWG (exact 2-hop path from basic amine to O, N, F, Cl, Br, carbonyl, sulfonyl -> lowers amine pKa!)
+        ewg_atoms = ((is_o > 0.5) | (is_hal > 0.5) | is_carboxyl_c | is_sulfonyl_s).astype(np.float64)
+        beta_ewg_amine = 0.0
+        basic_idx = np.flatnonzero(is_basic_amine_loc)
+        ewg_idx = np.flatnonzero(ewg_atoms > 0.5)
+        if len(basic_idx) > 0 and len(ewg_idx) > 0:
+            sub_be = D_fin[np.ix_(basic_idx, ewg_idx)]
+            beta_ewg_amine = float(np.sum((sub_be >= 1.5) & (sub_be <= 2.5)))
+        intra_hb_ion = 0.0
+        ion_idx = np.flatnonzero(is_basic_amine_loc | is_acid_oh_loc)
+        if len(ion_idx) > 0 and len(hba_idx) > 0:
+            sub_ih = D_fin[np.ix_(ion_idx, hba_idx)]
+            intra_hb_ion = float(np.sum((sub_ih >= 2.5) & (sub_ih <= 4.5)))
+
+        # Pull basic amine count from electronic block for pKa-shift interaction
+        ion_base_idx = base["unified_electronic_topocycle_names"].index("ION_N_BASE")
+        ion_acid_idx = base["unified_electronic_topocycle_names"].index("ION_N_ACID")
+        n_base_m = float(base["unified_electronic_topocycle"][idx_m, ion_base_idx])
+        n_acid_m = float(base["unified_electronic_topocycle"][idx_m, ion_acid_idx])
+
+        ham_feats = [
+            ("IND_FIXP_MEAN", ind_mean),
+            ("IND_FIXP_MAX", ind_max),
+            ("IND_FIXP_STD", ind_std),
+            ("IND_FIXP_ON_N", ind_on_n),
+            ("IND_FIXP_ON_O", ind_on_o),
+            ("IND_FIXP_ON_C", ind_on_c),
+            ("IND_ON_BASIC_AMINE", ind_on_basic_amine),
+            ("IND_ON_ACID_OH", ind_on_acid_oh),
+            ("BETA_EWG_ON_AMINE", beta_ewg_amine),
+            ("INTRA_HB_ON_ION", intra_hb_ion),
+            ("HAMMETT_AROM_EWG", arom_ewg),
+            ("HAMMETT_AROM_EDG", arom_edg),
+            ("HAMMETT_NET_SIGMA", hammett_net),
+            ("HAMMETT_HET_SHIFT", arom_het_shift),
+            ("TOPO_N_ROTBONDS", n_rot),
+            ("TOPO_ROTBOND_FRAC", rot_frac),
+            ("TOPO_LOG1P_ROTBONDS", math.log1p(n_rot)),
+            ("TOPO_SP3_RING_C", sp3_ring_c),
+            ("TOPO_WIENER_LOG", wiener_log),
+            ("TOPO_INTRA_HBOND_56", intra_hb_56),
+            ("TOPO_LOG1P_INTRA_HB", math.log1p(intra_hb_56)),
+            ("TOPO_TPSA_GRAPH", tpsa_g),
+            ("DIV_SAFE(tpsa_g,V)", tpsa_g / float(V)),
+            ("LOG1P(tpsa_g)", math.log1p(tpsa_g)),
+            ("MUL(ind_n,ion_base)", ind_on_n * n_base_m),
+            ("MUL(ind_o,ion_acid)", ind_on_o * n_acid_m),
+            ("MUL(intra_hb,tpsa)", math.log1p(intra_hb_56) * math.log1p(tpsa_g)),
+            ("MUL(rot,wiener)", math.log1p(n_rot) * wiener_log),
+        ]
+        ham_rows.append(np.array([v for _, v in ham_feats], dtype=np.float64))
+        if idx_m == 0:
+            ham_names = [nm for nm, _ in ham_feats]
+
+    X_ham = np.vstack(ham_rows)
+    base["unified_hammett_topocycle"] = np.hstack([base["unified_electronic_topocycle"], X_ham])
+    base["unified_hammett_topocycle_names"] = list(base["unified_electronic_topocycle_names"]) + ham_names
+    return base
+
 

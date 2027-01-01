@@ -62,6 +62,23 @@ class MacroRegistryEntry:
 
 
 @dataclass
+class SupportTemplate:
+    """Previously confirmed multi-term program support indexed by a 4-dim structural signature."""
+
+    modality: str
+    feat_names: Tuple[str, ...]
+    sig_mean: np.ndarray        # shape (4,) strictly computed on (X_tr, y_tr)
+    n_hits: int = 1
+    mean_cf_r2: float = 0.0
+
+    def update(self, sig: np.ndarray, cf_r2: float) -> None:
+        self.n_hits += 1
+        w = 1.0 / float(self.n_hits)
+        self.sig_mean = (1.0 - w) * self.sig_mean + w * np.asarray(sig, dtype=np.float64)
+        self.mean_cf_r2 = (1.0 - w) * self.mean_cf_r2 + w * float(cf_r2)
+
+
+@dataclass
 class LifelongStepReport:
     """Audit record for a single step `t` in the polymorphic lifelong stream."""
 
@@ -80,6 +97,7 @@ class LifelongStepReport:
     false_discovery: bool
     wall_ms: float
     library_size: int
+    ridge_solves: int = 0
 
 
 def anytime_kraft_ville_penalty_bits(step_t: int, alpha: float = 0.05) -> float:
@@ -113,6 +131,72 @@ def _fhs_split_half_tprod(x: np.ndarray, y: np.ndarray, robust: bool = False) ->
     ta = ca * math.sqrt(max(len(xa) - 2, 1)) / math.sqrt(max(1.0 - ca * ca, 1e-6))
     tb = cb * math.sqrt(max(len(xb) - 2, 1)) / math.sqrt(max(1.0 - cb * cb, 1e-6))
     return float(ta * tb)
+
+
+def _fhs_split_half_tprod_batch(X: np.ndarray, y: np.ndarray, robust: bool = False) -> np.ndarray:
+    """Vectorized exact split-half FHS `ta * tb` across all columns of `X` in one BLAS pass."""
+    Xm = np.asarray(X, dtype=np.float64)
+    yv = np.asarray(y, dtype=np.float64).ravel()
+    n, d = Xm.shape
+    out = np.zeros(d, dtype=np.float64)
+    if n < 20 or d == 0 or float(np.std(yv)) < 1e-10:
+        return out
+    if robust:
+        med = float(np.median(yv))
+        mad = max(1.4826 * float(np.median(np.abs(yv - med))), 1e-6)
+        yv = np.clip((yv - med) / mad, -4.0, 4.0)
+
+    Xa, ya = Xm[0::2], yv[0::2]
+    Xb, yb = Xm[1::2], yv[1::2]
+    na, nb = len(ya), len(yb)
+    ya_c = ya - float(np.mean(ya))
+    yb_c = yb - float(np.mean(yb))
+    sya = float(np.sqrt(np.mean(ya_c * ya_c)))
+    syb = float(np.sqrt(np.mean(yb_c * yb_c)))
+    if sya < 1e-10 or syb < 1e-10:
+        return out
+
+    Xa_c = Xa - np.mean(Xa, axis=0, keepdims=True)
+    Xb_c = Xb - np.mean(Xb, axis=0, keepdims=True)
+    sxa = np.sqrt(np.mean(Xa_c * Xa_c, axis=0))
+    sxb = np.sqrt(np.mean(Xb_c * Xb_c, axis=0))
+    valid = (sxa >= 1e-10) & (sxb >= 1e-10)
+    if not np.any(valid):
+        return out
+
+    ca = np.zeros(d, dtype=np.float64)
+    cb = np.zeros(d, dtype=np.float64)
+    ca[valid] = (Xa_c[:, valid].T @ ya_c) / (float(na) * sxa[valid] * sya)
+    cb[valid] = (Xb_c[:, valid].T @ yb_c) / (float(nb) * sxb[valid] * syb)
+    ca = np.clip(ca, -0.999999, 0.999999)
+    cb = np.clip(cb, -0.999999, 0.999999)
+    ta = ca * math.sqrt(max(na - 2, 1)) / np.sqrt(np.maximum(1.0 - ca * ca, 1e-6))
+    tb = cb * math.sqrt(max(nb - 2, 1)) / np.sqrt(np.maximum(1.0 - cb * cb, 1e-6))
+    out[valid] = ta[valid] * tb[valid]
+    return out
+
+
+def _compute_task_signature(
+    X_tr: np.ndarray,
+    y_tr: np.ndarray,
+    fhs_scores: np.ndarray,
+) -> np.ndarray:
+    """4-dim scale- & sign-invariant structural signature computed strictly on `(X_tr, y_tr)`."""
+    yv = np.asarray(y_tr, dtype=np.float64).ravel()
+    med = float(np.median(yv))
+    mad = 1.4826 * float(np.median(np.abs(yv - med)))
+    sd = max(float(np.std(yv)), 1e-8)
+    s0 = min(mad / sd, 2.0)  # tail-heaviness / outlierness (sign- & scale-invariant!)
+    s1 = math.log1p(float(len(yv))) / 10.0  # sample-size regime
+    s2 = float(np.mean(np.abs(X_tr) < 1e-8))  # feature sparsity / binary-gate fraction
+    pos = np.maximum(np.asarray(fhs_scores, dtype=np.float64), 0.0)
+    tot_pos = float(np.sum(pos))
+    if tot_pos > 1e-6:
+        top3 = float(np.sum(np.sort(pos)[-min(3, len(pos)):]))
+        s3 = top3 / tot_pos  # split-half FHS spectral concentration (sign-invariant!)
+    else:
+        s3 = 0.0
+    return np.array([s0, s1, s2, s3], dtype=np.float64)
 
 
 def _fit_ridge_tab(
@@ -176,12 +260,15 @@ class PolymorphicLifelongLanguageDirector:
         alpha_fwer: float = 0.05,
         enable_eb_macro_reuse: bool = True,
         enable_anytime_guard: bool = True,
+        enable_voi_router: bool = True,
     ):
         self.alpha_fwer = float(alpha_fwer)
         self.enable_eb_macro_reuse = bool(enable_eb_macro_reuse)
         self.enable_anytime_guard = bool(enable_anytime_guard)
+        self.enable_voi_router = bool(enable_voi_router)
         self.step_count: int = 0
         self.registry: Dict[Tuple[str, str], MacroRegistryEntry] = {}
+        self.templates: Dict[str, List[SupportTemplate]] = {}
         self.history: List[LifelongStepReport] = []
         # Online contextual bandit counts per modality (tracks fast-reuse hit rate)
         self.modality_stats: Dict[str, Dict[str, float]] = {}
@@ -202,6 +289,36 @@ class PolymorphicLifelongLanguageDirector:
                 self.registry[key] = MacroRegistryEntry(name=nm, modality=modality, first_seen_step=self.step_count)
             self.registry[key].update_eb(float(w), float(se))
 
+    def _record_template(self, modality: str, names: Sequence[str], sig: np.ndarray, cf_r2: float) -> None:
+        """Store or update a confirmed multi-term program support template indexed by structural signature."""
+        if not names or cf_r2 < 0.40:
+            return
+        canon = tuple(sorted(set(names)))
+        bucket = self.templates.setdefault(modality, [])
+        for tpl in bucket:
+            if tpl.feat_names == canon:
+                tpl.update(sig, cf_r2)
+                return
+        bucket.append(
+            SupportTemplate(
+                modality=modality,
+                feat_names=canon,
+                sig_mean=np.asarray(sig, dtype=np.float64).copy(),
+                n_hits=1,
+                mean_cf_r2=float(cf_r2),
+            )
+        )
+
+    @staticmethod
+    def _cf_nll_bits(y_cf: np.ndarray, y_pred: np.ndarray, robust: bool) -> float:
+        n_cf = len(y_cf)
+        r = y_cf - y_pred
+        if robust:
+            s = max(1.4826 * float(np.median(np.abs(r))), 1e-4)
+            return (n_cf * math.log(s) + 2.5 * float(np.sum(np.log1p((r / s) ** 2 / 4.0)))) / math.log(2.0)
+        mse = max(float(np.mean(r * r)), 1e-12)
+        return 0.5 * float(n_cf) * math.log2(2.0 * math.pi * math.e * mse)
+
     def _select_from_feature_pool(
         self,
         X_tr: np.ndarray,
@@ -215,39 +332,57 @@ class PolymorphicLifelongLanguageDirector:
         anytime_bits: float,
         max_terms: int = 8,
         candidate_subset: Optional[List[int]] = None,
-    ) -> Tuple[List[int], List[str], np.ndarray, float, np.ndarray, np.ndarray, np.ndarray, float]:
-        """Split-half FHS + Anytime Kraft-Ville confirmation selector (supports promoted-macro discount!)."""
+        init_selected: Optional[List[int]] = None,
+        precomputed_s0: Optional[np.ndarray] = None,
+    ) -> Tuple[List[int], List[str], np.ndarray, float, np.ndarray, np.ndarray, np.ndarray, float, int]:
+        """Split-half FHS + Anytime Kraft-Ville confirmation selector (supports warm-start & solve counting!)."""
         n_tr, n_cf = len(y_tr), len(y_cf)
         b0 = float(np.median(y_tr)) if robust else float(np.mean(y_tr))
-
-        def _nll(yt: np.ndarray, yp: np.ndarray) -> float:
-            r = yt - yp
-            if robust:
-                s = max(1.4826 * float(np.median(np.abs(r))), 1e-4)
-                return (n_cf * math.log(s) + 2.5 * float(np.sum(np.log1p((r / s) ** 2 / 4.0)))) / math.log(2.0)
-            mse = max(float(np.mean(r * r)), 1e-12)
-            return 0.5 * float(n_cf) * math.log2(2.0 * math.pi * math.e * mse)
-
-        base_nll = _nll(y_cf, np.full(n_cf, b0))
+        base_nll = self._cf_nll_bits(y_cf, np.full(n_cf, b0), robust=robust)
         best_nll = base_nll
         promoted_set = set(self.promoted_macros_for(modality)) if self.enable_eb_macro_reuse else set()
 
         pool = list(range(X_tr.shape[1])) if candidate_subset is None else list(candidate_subset)
+        pool_arr = np.asarray(pool, dtype=np.int64)
         selected: List[int] = []
         cur_w = np.zeros(0)
         cur_b = b0
         cur_mu = np.zeros(0)
         cur_sd = np.ones(0)
         cur_se = np.zeros(0)
+        n_solves = 0
 
-        for step_k in range(max_terms):
-            pred_tr = (((X_tr[:, selected] - cur_mu) / cur_sd) @ cur_w + cur_b) if selected else np.full(n_tr, cur_b)
-            res_tr = y_tr - pred_tr
+        # Optional warm-start from a VoI partial-match template (verified strictly on val_confirm!)
+        if init_selected:
+            cols0 = list(dict.fromkeys(int(j) for j in init_selected if j in pool))
+            if cols0:
+                wc, bc, muc, sdc, sec = _fit_ridge_tab(X_tr[:, cols0], y_tr, X_cf[:, cols0], y_cf, robust=robust)
+                n_solves += 1
+                nll_c = self._cf_nll_bits(y_cf, ((X_cf[:, cols0] - muc) / sdc) @ wc + bc, robust=robust)
+                req0 = anytime_bits + sum(
+                    (4.5 if feat_names[j] in promoted_set else 7.0) + 0.5 * math.log2(max(n_cf, 2))
+                    for j in cols0
+                )
+                if nll_c + req0 < best_nll:
+                    selected = cols0
+                    cur_w, cur_b, cur_mu, cur_sd, cur_se = wc, bc, muc, sdc, sec
+                    best_nll = nll_c
+
+        for step_k in range(len(selected), max_terms):
+            if step_k == 0 and precomputed_s0 is not None:
+                sc_all = precomputed_s0
+            else:
+                pred_tr = (((X_tr[:, selected] - cur_mu) / cur_sd) @ cur_w + cur_b) if selected else np.full(n_tr, cur_b)
+                res_tr = y_tr - pred_tr
+                sc_all = np.zeros(X_tr.shape[1], dtype=np.float64)
+                if len(pool_arr) > 0:
+                    sc_all[pool_arr] = _fhs_split_half_tprod_batch(X_tr[:, pool_arr], res_tr, robust=robust)
+
             scored = []
             for j in pool:
                 if j in selected:
                     continue
-                sc = _fhs_split_half_tprod(X_tr[:, j], res_tr, robust=robust)
+                sc = float(sc_all[j])
                 if sc > 12.0:
                     scored.append((sc, j))
             if not scored:
@@ -260,12 +395,13 @@ class PolymorphicLifelongLanguageDirector:
             for _, j in scored[:8]:
                 cols = selected + [j]
                 wc, bc, muc, sdc, sec = _fit_ridge_tab(X_tr[:, cols], y_tr, X_cf[:, cols], y_cf, robust=robust)
-                nll_c = _nll(y_cf, ((X_cf[:, cols] - muc) / sdc) @ wc + bc)
+                n_solves += 1
+                nll_c = self._cf_nll_bits(y_cf, ((X_cf[:, cols] - muc) / sdc) @ wc + bc, robust=robust)
                 # Amortized header-bit discount (-2.5 bits) for Variance-Component EB promoted macros!
                 is_prom = feat_names[j] in promoted_set
                 term_cost = (4.5 if is_prom else 7.0) + 0.5 * math.log2(max(n_cf, 2))
                 # First accepted term pays the full anytime Kraft-Ville sequential FWER bar!
-                extra_anytime = anytime_bits if step_k == 0 else 0.0
+                extra_anytime = anytime_bits if len(selected) == 0 else 0.0
                 if nll_c + term_cost + extra_anytime < best_j_nll:
                     best_j_nll = nll_c
                     best_j = j
@@ -277,7 +413,7 @@ class PolymorphicLifelongLanguageDirector:
             best_nll = best_j_nll
 
         gain = max(0.0, base_nll - best_nll)
-        return selected, [feat_names[j] for j in selected], cur_w, cur_b, cur_mu, cur_sd, cur_se, gain
+        return selected, [feat_names[j] for j in selected], cur_w, cur_b, cur_mu, cur_sd, cur_se, gain, n_solves
 
     def run_task(self, item: PolymorphicTaskItem) -> LifelongStepReport:
         """Process one incoming polymorphic task in the lifelong stream with zero manual routing."""
@@ -289,6 +425,7 @@ class PolymorphicLifelongLanguageDirector:
         anytime_bits = anytime_kraft_ville_penalty_bits(t, self.alpha_fwer) if self.enable_anytime_guard else 0.0
         mod = item.modality
         pl = item.payload
+        n_solves = 0
 
         if mod == "graph_pde":
             # Typed nonlinear PDE / multi-param vector-leash dispatch via Pillar 1 `san.lang.ir`!
@@ -327,51 +464,142 @@ class PolymorphicLifelongLanguageDirector:
             X_cf, y_cf = pl["X_cf"], pl["y_cf"]
             X_te, y_te_clean = pl["X_te"], pl["y_te_clean"]
             feat_names: List[str] = pl["feat_names"]
+            name_to_idx = {nm: idx for idx, nm in enumerate(feat_names)}
             robust = bool(item.has_noise_shift)
             cat_thr = float(pl.get("cat_thr", 1.5 if mod == "molecule_graph" else 0.5))
 
             prom_names = self.promoted_macros_for(mod) if self.enable_eb_macro_reuse else []
-            prom_idxs = [feat_names.index(nm) for nm in prom_names if nm in feat_names]
+            prom_set = set(prom_names)
+            prom_idxs = [name_to_idx[nm] for nm in prom_names if nm in name_to_idx]
+
+            # Single vectorized split-half FHS screen (shared identically across all arms for fair timing!)
+            s0 = _fhs_split_half_tprod_batch(X_tr, y_tr, robust=robust)
+            sig = _compute_task_signature(X_tr, y_tr, s0)
+            b0 = float(np.median(y_tr)) if robust else float(np.mean(y_tr))
+            base_nll = self._cf_nll_bits(y_cf, np.full(len(y_cf), b0), robust=robust)
+            vy_cf = max(float(np.var(y_cf)), 1e-8)
+            cf_r2_bar = 0.74 if mod == "molecule_graph" else 0.90
 
             action = "full_discovery"
             used_prom = 0
-            # Fast-path Variance-Component EB macro reuse when >= 3 promoted macros exist in this dialect!
-            if len(prom_idxs) >= 3:
-                sel, nms, w, b, mu, sd, se, gain = self._select_from_feature_pool(
+            sel: List[int] = []
+            nms: List[str] = []
+            w = np.zeros(0)
+            b = b0
+            mu = np.zeros(0)
+            sd = np.ones(0)
+            se = np.zeros(0)
+            gain = 0.0
+
+            if float(np.max(s0)) <= 12.0:
+                # Zero features pass split-half FHS screen -> immediate Anytime-safe null abstain!
+                action = "null_abstain"
+            elif self.enable_eb_macro_reuse and self.enable_voi_router and self.templates.get(mod):
+                # Pillar 5B (LangV5 Wall 3): Low-Regret 4-Dim Structural-Signature + VoI Template Router!
+                pos_s0 = np.maximum(s0, 0.0)
+                tot_pos = max(float(np.sum(pos_s0)), 1e-6)
+                scored_tpls: List[Tuple[float, List[int], SupportTemplate]] = []
+                for tpl in self.templates.get(mod, []):
+                    cols_t = [name_to_idx[nm] for nm in tpl.feat_names if nm in name_to_idx]
+                    if len(cols_t) != len(tpl.feat_names) or not cols_t:
+                        continue
+                    max_col_s = float(np.max(s0[cols_t]))
+                    if max_col_s <= 12.0:
+                        continue
+                    cov_t = float(np.mean(s0[cols_t] > 12.0))
+                    e_t = float(np.sum(pos_s0[cols_t])) / tot_pos
+                    sim_sig = 1.0 / (1.0 + float(np.linalg.norm(sig - tpl.sig_mean)))
+                    voi = e_t * (0.4 + 0.6 * cov_t) * (0.5 + 0.5 * sim_sig) * (0.7 + 0.3 * min(max(tpl.mean_cf_r2, 0.0), 1.0))
+                    scored_tpls.append((voi, cols_t, tpl))
+                scored_tpls.sort(key=lambda z: z[0], reverse=True)
+
+                best_tpl_fit = None
+                best_tpl_cf_r2 = -1e9
+                best_tpl_obj: Optional[SupportTemplate] = None
+                # Probe at most top-2 VoI templates (1 ridge solve each instead of ~40 stepwise solves!)
+                for voi_sc, cols_t, tpl in scored_tpls[:2]:
+                    if voi_sc < 0.14:
+                        break
+                    wc, bc, muc, sdc, sec = _fit_ridge_tab(X_tr[:, cols_t], y_tr, X_cf[:, cols_t], y_cf, robust=robust)
+                    n_solves += 1
+                    p_cf = ((X_cf[:, cols_t] - muc) / sdc) @ wc + bc
+                    nll_c = self._cf_nll_bits(y_cf, p_cf, robust=robust)
+                    gain_c = max(0.0, base_nll - nll_c)
+                    req_c = anytime_bits + sum(
+                        (4.5 if feat_names[j] in prom_set else 7.0) + 0.5 * math.log2(max(len(y_cf), 2))
+                        for j in cols_t
+                    )
+                    cf_r2_c = 1.0 - float(np.mean((y_cf - p_cf) ** 2)) / vy_cf
+                    if gain_c > req_c and cf_r2_c > best_tpl_cf_r2:
+                        best_tpl_cf_r2 = cf_r2_c
+                        best_tpl_fit = (cols_t, [feat_names[j] for j in cols_t], wc, bc, muc, sdc, sec, gain_c)
+                        best_tpl_obj = tpl
+                        if cf_r2_c >= cf_r2_bar:
+                            break  # Instant one-shot VoI hit!
+
+                if best_tpl_fit is not None and best_tpl_cf_r2 >= cf_r2_bar:
+                    sel, nms, w, b, mu, sd, se, gain = best_tpl_fit
+                    action = "fast_macro_reuse"
+                    used_prom = sum(1 for nm in nms if nm in prom_set)
+                    if best_tpl_obj is not None:
+                        best_tpl_obj.update(sig, best_tpl_cf_r2)
+                else:
+                    # Warm-start reversible fallback when partial template already captured >= 45% cf R2!
+                    warm = best_tpl_fit[0] if (best_tpl_fit is not None and best_tpl_cf_r2 >= 0.45) else None
+                    sel, nms, w, b, mu, sd, se, gain, ns_f = self._select_from_feature_pool(
+                        X_tr, y_tr, X_cf, y_cf, feat_names, mod,
+                        robust=robust, anytime_bits=anytime_bits, max_terms=10,
+                        init_selected=warm, precomputed_s0=s0,
+                    )
+                    n_solves += ns_f
+                    if best_tpl_fit is not None and best_tpl_fit[7] > gain:
+                        sel, nms, w, b, mu, sd, se, gain = best_tpl_fit
+                        action = "fast_macro_reuse"
+                    else:
+                        action = ("fallback_expand" if warm is not None else "full_discovery") if sel else "null_abstain"
+                    used_prom = sum(1 for nm in nms if nm in prom_set)
+            elif self.enable_eb_macro_reuse and (not self.enable_voi_router) and len(prom_idxs) >= 3:
+                # Legacy Pillar 5A ablation (promoted-subset stepwise without VoI template routing)
+                sel, nms, w, b, mu, sd, se, gain, ns_p = self._select_from_feature_pool(
                     X_tr, y_tr, X_cf, y_cf, feat_names, mod,
                     robust=robust, anytime_bits=anytime_bits, max_terms=min(8, len(prom_idxs)),
-                    candidate_subset=prom_idxs,
+                    candidate_subset=prom_idxs, precomputed_s0=s0,
                 )
-                # Compute confirmation R2 of fast-path reuse; trigger Reversible Fallback if underfitting!
+                n_solves += ns_p
                 p_cf = (((X_cf[:, sel] - mu) / sd) @ w + b) if sel else np.full(len(y_cf), b)
-                vy_cf = max(float(np.var(y_cf)), 1e-8)
                 cf_r2 = 1.0 - float(np.mean((y_cf - p_cf) ** 2)) / vy_cf
-                cf_r2_bar = 0.76 if mod == "molecule_graph" else 0.91
-                if sel and cf_r2 >= cf_r2_bar:
+                if sel and cf_r2 >= (0.76 if mod == "molecule_graph" else 0.91):
                     action = "fast_macro_reuse"
                     used_prom = len(sel)
                 else:
-                    # Reversible Language Fallback to full dialect vocabulary!
-                    sel_f, nms_f, w_f, b_f, mu_f, sd_f, se_f, gain_f = self._select_from_feature_pool(
+                    sel_f, nms_f, w_f, b_f, mu_f, sd_f, se_f, gain_f, ns_f = self._select_from_feature_pool(
                         X_tr, y_tr, X_cf, y_cf, feat_names, mod,
                         robust=robust, anytime_bits=anytime_bits, max_terms=10,
+                        precomputed_s0=s0,
                     )
+                    n_solves += ns_f
                     if gain_f > gain + 4.0:
                         sel, nms, w, b, mu, sd, se, gain = sel_f, nms_f, w_f, b_f, mu_f, sd_f, se_f, gain_f
                         action = "fallback_expand" if sel else "null_abstain"
                     else:
                         action = "fast_macro_reuse" if sel else "null_abstain"
-                    used_prom = sum(1 for nm in nms if nm in prom_names)
+                    used_prom = sum(1 for nm in nms if nm in prom_set)
             else:
-                sel, nms, w, b, mu, sd, se, gain = self._select_from_feature_pool(
+                sel, nms, w, b, mu, sd, se, gain, ns_f = self._select_from_feature_pool(
                     X_tr, y_tr, X_cf, y_cf, feat_names, mod,
                     robust=robust, anytime_bits=anytime_bits, max_terms=10,
+                    precomputed_s0=s0,
                 )
+                n_solves += ns_f
                 action = "full_discovery" if sel else "null_abstain"
-                used_prom = sum(1 for nm in nms if nm in prom_names)
+                used_prom = sum(1 for nm in nms if nm in prom_set)
 
             if sel:
                 self._register_usage(mod, nms, w, se)
+                p_cf_fin = ((X_cf[:, sel] - mu) / sd) @ w + b
+                cf_r2_fin = 1.0 - float(np.mean((y_cf - p_cf_fin) ** 2)) / vy_cf
+                if self.enable_eb_macro_reuse and self.enable_voi_router and action != "fast_macro_reuse":
+                    self._record_template(mod, nms, sig, cf_r2_fin)
                 pred_te = ((X_te[:, sel] - mu) / sd) @ w + b
             else:
                 pred_te = np.full(len(y_te_clean), b, dtype=np.float64)
@@ -400,6 +628,7 @@ class PolymorphicLifelongLanguageDirector:
             false_discovery=bool(item.is_null and n_terms > 0),
             wall_ms=round((time.perf_counter() - t0) * 1000.0, 2),
             library_size=sum(1 for e in self.registry.values() if e.promoted),
+            ridge_solves=n_solves,
         )
         self.history.append(rep)
         return rep

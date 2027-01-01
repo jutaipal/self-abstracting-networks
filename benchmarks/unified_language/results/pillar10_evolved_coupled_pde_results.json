@@ -1,0 +1,67 @@
+{
+  "benchmark": "pillar10_evolved_coupled_pde",
+  "elapsed_s": 53.6,
+  "audits": {
+    "coupled_2reg_ift_max_grad_err": 4.5330250664221694e-10,
+    "ift_pass": true,
+    "supercritical_asts_pruned": "50/50",
+    "unstable_prune_pct": 100.0,
+    "nan_count_across_100_random_asts": 0
+  },
+  "summary": {
+    "E1_Evolved_FitzHughNagumo_2Reg": {
+      "base_2hop_rmse": 0.0417,
+      "single_reg_v5_rmse": 0.1207,
+      "evolved_2reg_rmse": 0.0408,
+      "evolved_2reg_r2": 0.9976,
+      "evolved_2reg_cat_pct": 0.07,
+      "gain_vs_1reg": 2.96,
+      "mean_params": 5.6,
+      "mean_jnorm": 0.765,
+      "example_ast_s0": "FIXPOINT_2REG(u = +0.389*x0 + -0.392*v + +0.288*M_u; v = +0.393*x1 + +0.570*M_v)"
+    },
+    "E2_Evolved_GrayScott_CrossCat": {
+      "base_2hop_rmse": 0.0769,
+      "single_reg_v5_rmse": 0.1716,
+      "evolved_2reg_rmse": 0.0857,
+      "evolved_2reg_r2": 0.9929,
+      "evolved_2reg_cat_pct": 0.64,
+      "gain_vs_1reg": 2.0,
+      "mean_params": 5.0,
+      "mean_jnorm": 0.7796,
+      "example_ast_s0": "FIXPOINT_2REG(u = +0.460*x0 + -0.361*v + +0.353*M_u; v = +0.482*x1 + +0.591*M_v)"
+    },
+    "E3_Evolved_TanhNeuralField_2Reg": {
+      "base_2hop_rmse": 0.0454,
+      "single_reg_v5_rmse": 0.1174,
+      "evolved_2reg_rmse": 0.0357,
+      "evolved_2reg_r2": 0.9986,
+      "evolved_2reg_cat_pct": 0.0,
+      "gain_vs_1reg": 3.29,
+      "mean_params": 5.0,
+      "mean_jnorm": 0.7029,
+      "example_ast_s0": "FIXPOINT_2REG(u = +0.444*x0 + -0.440*v + +0.342*tanh_Mu; v = +0.442*x1 + +0.496*M_v)"
+    },
+    "E4_FitzHughNagumo_CompoundSpikes": {
+      "base_2hop_rmse": 0.1527,
+      "single_reg_v5_rmse": 0.1322,
+      "evolved_2reg_rmse": 0.0804,
+      "evolved_2reg_r2": 0.9896,
+      "evolved_2reg_cat_pct": 1.0,
+      "gain_vs_1reg": 1.64,
+      "mean_params": 4.8,
+      "mean_jnorm": 0.7916,
+      "example_ast_s0": "FIXPOINT_2REG(u = +0.393*x0 + -0.423*v + +0.256*M_u; v = +0.424*x1 + +0.513*M_v)"
+    },
+    "E5_PureNoise_2Reg_Null": {
+      "fd_count": 0,
+      "n_seeds": 5,
+      "fd_rate_pct": 0.0
+    },
+    "E6_OutlierSpikes_2Reg_Null": {
+      "fd_count": 0,
+      "n_seeds": 5,
+      "fd_rate_pct": 0.0
+    }
+  }
+}

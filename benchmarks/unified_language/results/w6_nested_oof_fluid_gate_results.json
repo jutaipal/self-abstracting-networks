@@ -1,0 +1,66 @@
+{
+  "benchmark": "w6_nested_oof_fluid_gate",
+  "ESOL": {
+    "Pure_MPNN_16ch": {
+      "rmse_mean": 0.8346,
+      "r2_mean": 0.8348,
+      "spearman_mean": 0.9228,
+      "cat_pct_mean": 6.7
+    },
+    "SharedVal_Gate": {
+      "rmse_mean": 0.9146,
+      "r2_mean": 0.8014,
+      "spearman_mean": 0.9005,
+      "cat_pct_mean": 9.02,
+      "modes": {
+        "crystal_only": 3,
+        "frozen_res": 0,
+        "joint_skip": 2
+      }
+    },
+    "NestedUntouchedVal_Gate": {
+      "rmse_mean": 0.7945,
+      "r2_mean": 0.8504,
+      "spearman_mean": 0.927,
+      "cat_pct_mean": 6.4,
+      "modes": {
+        "crystal_only": 0,
+        "frozen_res": 3,
+        "joint_skip": 2
+      }
+    },
+    "nested_null_fd": "0/5"
+  },
+  "FreeSolv": {
+    "Pure_MPNN_16ch": {
+      "rmse_mean": 1.938,
+      "r2_mean": 0.5604,
+      "spearman_mean": 0.782,
+      "cat_pct_mean": 27.47
+    },
+    "SharedVal_Gate": {
+      "rmse_mean": 1.8384,
+      "r2_mean": 0.5982,
+      "spearman_mean": 0.784,
+      "cat_pct_mean": 27.44,
+      "modes": {
+        "crystal_only": 5,
+        "frozen_res": 0,
+        "joint_skip": 0
+      }
+    },
+    "NestedUntouchedVal_Gate": {
+      "rmse_mean": 1.4404,
+      "r2_mean": 0.7495,
+      "spearman_mean": 0.8848,
+      "cat_pct_mean": 11.23,
+      "modes": {
+        "crystal_only": 0,
+        "frozen_res": 3,
+        "joint_skip": 2
+      }
+    },
+    "nested_null_fd": "0/5"
+  },
+  "elapsed_s": 216.55
+}

@@ -115,5 +115,51 @@ With **SGL Walls 1, 2, 3**, **FHS Walls 4 & 6**, **Remaining Wall A (VarPro Riem
 - `functional-hypersphere-subtraction` (`69fc522`): Core `san.fhs` theory, 9-regime benchmark, closed-loop `IterativeFHSLoop`, 5+1 composable noise primitives, Track 2 DNA & ESOL Delaney validation.
 - `self-abstracting-graph-language` (`b9e65e5`): Recursively self-abstracting GPU graph programming language (`T1..T6` -> `U1..U6`, 4-page PDF brief).
 - `sgl-recursion-cost-pilot` (`e27a8c9`): Two-register recursive memory pilot for depth-8 graph parity and active-query open problem.
-- `fhs-sgl-synthesis` (this branch): Joint synthesis solving SGL Walls 1, 2, 3, SGL adaptive random-noise primitives, FHS Walls 4 (including VarPro Riemannian refinement `< 0.25` ID) & 6 (`DNA_MPRA_Compound_Noise`), and Stage 8 de novo raw 120-bp ACGT DNA discovery (`san/fhs/sequence.py`).
+- `self-abstracting-lang-v4` (`4d0e91a`) & `self-abstracting-lang-v5` (`0b4b35c`): Global/weighted IR, Jacobian-certified 1-reg AST fixpoint, 3 real MoleculeNet datasets (`ESOL`, `FreeSolv`, `Lipophilicity`), and polymorphic online LinUCB stream.
+- `rsgl-v05-theory-and-real-graphs` (`ffd200b`) & `rsgl-v06-se3-protein-and-belief-dag` (`11f6662`): Variance-component EB, nonlinear Newton-IFT adjoint, ISCAS-85 circuits (`c3540`/`c6288`), Rocklin MegaScale SE(3) proteins, dense spectral contractions, and 107+ Lean 4 proofs.
+- `fhs-sgl-synthesis` (this branch): Unified zero-torch **`san/lang/` + `san/fhs/`** package resolving **Remaining Wall B**, **Remaining Wall D2 (continuous degenerate PWMs + Pillar 4B Unified MDL DNA Selector)**, **`LangV4 Walls 1–3`**, **`LangV5 Wall 1` (pH-7.4 ionization chemistry on ChEMBL Lipophilicity)**, **`LangV5 Wall 2` (grammar-synthesized `k=2` coupled nonlinear AST `FIXPOINT` + block-JVP + coupled IFT)**, **`LangV5 Wall 3` (4-dim structural-signature + VoI lifelong router)**, **`RSGL v0.5 V5_M1` & `RSGL v0.6 V6_M1` (covariance + bounded-cutset reconvergent DAG BP)**, **`V6_M2` (SE(3) rotamer clash/cavity + screened Coulomb + Boltzmann cross-assay nuisance transfer)**, and **`V6_M3` (matrix-free `O(K|E|)` Chebyshev/Lanczos spectral scaling to `V = 10,000`)**.
 
+---
+
+## 5. Unified Zero-Torch `san.lang` Cross-Thread Handoff (Pillars 1–10 + 2B/3B/4B/5B)
+
+Full verification dossier: [`../unified_language/TECHNICAL_REPORT.md`](../unified_language/TECHNICAL_REPORT.md)  
+4-page Human Research Brief PDF: [`../unified_language/Unified_Self_Abstracting_Language_Report.pdf`](../unified_language/Unified_Self_Abstracting_Language_Report.pdf)
+
+### Direct Drop-In Integration Recipes for Sibling Threads (`rsgl-v07` & `self-abstracting-lang-v6`)
+
+1. **For `rsgl-v07` on Physical ISCAS-85 `c6288.bench` (`V6_M1_RECONVERGENT_CORRELATION_DAG`):**
+   ```python
+   from san.lang.dag_logic import parse_iscas85_bench, dag_gate_belief_propagation, dag_cutset_conditioned_bp, dag_topo_depth, dag_topo_backward_observability
+   dag = parse_iscas85_bench("c6288.bench")              # O(V+E), automatic cycle detection via dag.has_cycle
+   p_cov, reconv = dag_gate_belief_propagation(dag, reconvergence=True)   # exact 4-NAND XOR = 0.5000, 47ms on 2,371 gates
+   p_cut, cut_k  = dag_cutset_conditioned_bp(dag, max_cone_depth=5, max_cutset=5)  # exact nested 8-NAND XOR = 0.2500
+   ```
+2. **For `rsgl-v07` on Large `V = 10,000+` Sparse Graphs (`V6_M3_MATRIX_FREE_SPECTRAL_SCALING`):**
+   ```python
+   from san.lang.spectral import extract_matrix_free_spectral_features
+   cert = extract_matrix_free_spectral_features(A_sparse, n_probes=64)    # 577ms at V=10,000; Cheb err=2.8e-16; 0% null FP
+   ```
+3. **For `rsgl-v07` on MegaScale PDBs + Domainome 1.0 Transfer (`V6_M2_ROTAMER_REPACKING_AND_CROSS_ASSAY`):**
+   ```python
+   from san.lang.se3_geom import extract_se3_residue_environment, extract_mutation_se3_features, fit_boltzmann_assay_nuisance_link
+   env = extract_se3_residue_environment(prot)                            # SO(3)xR^3 invariant (<1e-11)
+   x_mut, names = extract_mutation_se3_features(env, pos, wt, mut, mode="se3_full_wtzero")  # WT->WT == 0.0000 identically
+   boltz_params = fit_boltzmann_assay_nuisance_link(-ddg_pred_cal, y_domainome_cal)         # Huber-robust 4-param transfer
+   ```
+4. **For `self-abstracting-lang-v6` on ChEMBL Lipophilicity / BACE / BBBP (`LangV5 Wall 1`):**
+   ```python
+   from san.lang.molecular import load_moleculenet_csv_pure_python, extract_molecular_electronic_primitives
+   mols = load_moleculenet_csv_pure_python("lipophilicity.csv", smiles_col="smiles", target_col="exp")  # ZERO RDKit
+   feats = extract_molecular_electronic_primitives(mols)                  # C-level APSP + MCB + pH-7.4 acid/base + X_rich
+   ```
+5. **For `self-abstracting-lang-v6` on Grammar-Synthesized `k>=2` Coupled Nonlinear PDE ASTs (`LangV5 Wall 2`):**
+   ```python
+   from san.lang.coupled_ast_fixpoint import evolve_coupled_fixpoint_ast
+   res = evolve_coupled_fixpoint_ast(M_tr, x0_tr, x1_tr, y_tr, M_cf, x0_cf, x1_cf, y_cf)  # ZERO PDE templates; 4.5e-10 coupled IFT; 100% unstable pruning
+   ```
+6. **For `self-abstracting-lang-v6` on Low-Regret Structural-Signature Lifelong Routing (`LangV5 Wall 3`):**
+   ```python
+   from san.lang.lifelong_director import PolymorphicLifelongLanguageDirector
+   director = PolymorphicLifelongLanguageDirector(enable_eb_macro_reuse=True, enable_anytime_guard=True, enable_voi_router=True)
+   ```

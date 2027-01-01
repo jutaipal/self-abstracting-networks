@@ -118,7 +118,23 @@ def test_pillar2_reconvergent_nand_xor_and_deep_multiplier():
     assert abs(p_rec[idx_s] - 0.500000) < 1e-9, f"Expected exact 0.5 on 4-NAND XOR, got {p_rec[idx_s]}"
     assert p_rec[idx_c] == 0.0 and p_rec[idx_x] == 0.0
 
-    # 2. Deep 16x16 array multiplier (c6288 scale: >2000 gates, depth > 110)
+    # 2. Nested 8-NAND XOR(a, XOR(a, AND(b1, b2))) == AND(b1, b2) -> exact p = 0.2500 via Cutset BP!
+    from san.lang import dag_cutset_conditioned_bp
+    dag_nest = build_circuit_dag(
+        "nested_8nand_xor",
+        inputs=["a", "b1", "b2"],
+        gates={
+            "b": ("AND", ["b1", "b2"]),
+            "n1": ("NAND", ["a", "b"]), "n2": ("NAND", ["a", "n1"]), "n3": ("NAND", ["b", "n1"]), "x1": ("NAND", ["n2", "n3"]),
+            "m1": ("NAND", ["a", "x1"]), "m2": ("NAND", ["a", "m1"]), "m3": ("NAND", ["x1", "m1"]), "out": ("NAND", ["m2", "m3"]),
+        },
+    )
+    p_cut, csz = dag_cutset_conditioned_bp(dag_nest, max_cone_depth=6, max_cutset=5)
+    idx_out = dag_nest.nodes.index("out")
+    assert abs(p_cut[idx_out] - 0.250000) < 1e-9, f"Expected exact 0.25 on nested 8-NAND XOR, got {p_cut[idx_out]}"
+    assert csz[idx_out] == 3.0
+
+    # 3. Deep 16x16 array multiplier (c6288 scale: >2000 gates, depth > 110)
     mult16 = make_array_multiplier_circuit(16)
     d_fwd, d_bwd = dag_topo_depth(mult16)
     assert mult16.n_nodes > 2000 and int(np.max(d_fwd)) > 110
@@ -397,4 +413,112 @@ def test_pillar9_se3_exact_invariance_wtzero_and_antisymmetry():
     pred = predict_boltzmann_assay_link(ddg, pars)
     assert float(np.sqrt(np.mean((pred - y_ab) ** 2))) < 0.03
 
+
+def test_pillar10_coupled_ast_fixpoint_ift_and_pruning():
+    """Verify exact O(1)-memory 2-register coupled AST IFT gradients (<1e-8) and
+    automatic block-JVP pruning of unstable supercritical mutated ASTs."""
+    from san.lang import (
+        CoupledASTProgram,
+        coupled_ift_adjoint_and_grad,
+        solve_coupled_ast_fixpoint,
+    )
+
+    rng = np.random.default_rng(1010)
+    G, V = 2, 10
+    M = np.zeros((G, V, V), dtype=np.float64)
+    for g in range(G):
+        A = np.zeros((V, V), dtype=np.float64)
+        for i in range(V):
+            A[i, (i + 1) % V] = A[(i + 1) % V, i] = 1.0
+        M[g] = A / np.maximum(A.sum(axis=1, keepdims=True), 1.0)
+    x0 = rng.normal(size=(G, V))
+    x1 = rng.normal(size=(G, V))
+
+    prog = CoupledASTProgram(
+        atoms_u=["M_u", "cubic_u", "v", "x0"],
+        atoms_v=["M_v", "uv2", "u", "x1"],
+        weights_u=np.array([0.40, -0.25, -0.20, 0.45]),
+        weights_v=np.array([0.35, 0.18, 0.25, 0.35]),
+    )
+    sol = solve_coupled_ast_fixpoint(prog, M, x0, x1)
+    assert sol.converged and sol.certified_contractive and sol.max_block_jnorm < 0.985
+
+    gu = rng.normal(size=(G, V))
+    gv = rng.normal(size=(G, V))
+    _, _, gwu, gwv = coupled_ift_adjoint_and_grad(prog, M, x0, x1, sol.u, sol.v, gu, gv)
+    eps = 1e-6
+    for k in range(len(prog.weights_u)):
+        wp = prog.weights_u.copy(); wp[k] += eps
+        wm = prog.weights_u.copy(); wm[k] -= eps
+        sp = solve_coupled_ast_fixpoint(CoupledASTProgram(prog.atoms_u, prog.atoms_v, wp, prog.weights_v), M, x0, x1)
+        sm = solve_coupled_ast_fixpoint(CoupledASTProgram(prog.atoms_u, prog.atoms_v, wm, prog.weights_v), M, x0, x1)
+        fd = float(np.sum(gu * (sp.u - sm.u) + gv * (sp.v - sm.v)) / (2.0 * eps))
+        assert abs(gwu[k] - fd) < 1e-8
+
+    # Supercritical unstable loop must be rejected (`certified_contractive == False`, zero NaN!)
+    prog_bad = CoupledASTProgram(
+        atoms_u=["M_u", "v", "x0"], atoms_v=["M_v", "u", "x1"],
+        weights_u=np.array([1.65, -0.4, 0.5]), weights_v=np.array([1.50, 0.5, 0.5]),
+    )
+    sol_bad = solve_coupled_ast_fixpoint(prog_bad, M, x0, x1)
+    assert not sol_bad.certified_contractive
+    assert np.all(np.isfinite(sol_bad.u)) and np.all(np.isfinite(sol_bad.v))
+
+
+def test_pillar5b_voi_lifelong_router_speedup_and_null_guard():
+    """Verify Pillar 5B structural-signature + VoI template router achieves one-shot macro reuse
+    on sign-flipped matching tasks with far fewer ridge solves and 0% FD on pure noise."""
+    from san.lang import PolymorphicLifelongLanguageDirector, PolymorphicTaskItem
+
+    rng = np.random.default_rng(5050)
+    names = [f"f{i}" for i in range(16)]
+
+    def _mk(tid: str, sgn: float, is_null: bool = False) -> PolymorphicTaskItem:
+        X = rng.normal(size=(450, 16))
+        yc = np.zeros(450) if is_null else sgn * (1.8 * X[:, 2] - 1.4 * X[:, 7])
+        yo = yc + rng.normal(scale=0.15 if not is_null else 1.0, size=450)
+        return PolymorphicTaskItem(
+            task_id=tid,
+            modality="graph_node",
+            is_null=is_null,
+            has_noise_shift=False,
+            payload={
+                "X_tr": X[:200], "y_tr": yo[:200],
+                "X_cf": X[200:300], "y_cf": yo[200:300],
+                "X_te": X[300:], "y_te_clean": yc[300:],
+                "feat_names": names,
+            },
+        )
+
+    director = PolymorphicLifelongLanguageDirector(
+        enable_eb_macro_reuse=True, enable_anytime_guard=True, enable_voi_router=True
+    )
+    r1 = director.run_task(_mk("t1_pos", +1.0))
+    r2 = director.run_task(_mk("t2_neg_signflip", -1.0))  # exact sign flip -> VoI 1-shot hit!
+    r3 = director.run_task(_mk("t3_null", 0.0, is_null=True))
+    assert r1.test_r2 > 0.95 and r2.test_r2 > 0.95
+    assert r2.action_taken == "fast_macro_reuse"
+    assert r2.ridge_solves <= 2 and r2.ridge_solves < r1.ridge_solves
+    assert not r3.false_discovery and r3.n_terms == 0
+
+
+def test_pillar3c_hammett_inductive_and_intramolecular_hbond():
+    """Verify Pillar 3C pure-graph inductive FIXPOINT diffusion, intramolecular 5/6-ring H-bond
+    detection, rotatable bond counting, and exact SMILES atom-order invariance (<1e-12)."""
+    from san.lang import extract_molecular_hammett_primitives, parse_smiles_to_graph
+
+    m_sal_a = parse_smiles_to_graph("O=C(O)c1ccccc1O")          # salicylic acid (intra 6-ring H-bond!)
+    m_sal_b = parse_smiles_to_graph("Oc1ccccc1C(=O)O")          # salicylic acid permuted SMILES!
+    m_tfe = parse_smiles_to_graph("FC(F)(F)CCN")                # strong inductive EWG on amine N
+    m_pra = parse_smiles_to_graph("CCCN")                       # unsubstituted aliphatic amine N
+    m_pen = parse_smiles_to_graph("CCCCC")                      # pentane: 2 rotatable bonds (C2-C3, C3-C4)
+    assert all(m is not None for m in (m_sal_a, m_sal_b, m_tfe, m_pra, m_pen))
+
+    pr = extract_molecular_hammett_primitives([m_sal_a, m_sal_b, m_tfe, m_pra, m_pen])
+    X = pr["unified_hammett_topocycle"]
+    names = pr["unified_hammett_topocycle_names"]
+    assert float(np.max(np.abs(X[0] - X[1]))) < 1e-12  # exact SMILES permutation invariance!
+    assert X[0, names.index("TOPO_INTRA_HBOND_56")] >= 2.0      # salicylic acid intra H-bond detected!
+    assert X[2, names.index("IND_FIXP_ON_N")] > X[3, names.index("IND_FIXP_ON_N")] + 0.015  # 3-bond CF3 inductive pull on N!
+    assert X[4, names.index("TOPO_N_ROTBONDS")] == 2.0          # pentane has exactly 2 rotatable bonds!
 

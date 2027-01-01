@@ -1,0 +1,1241 @@
+{
+  "benchmark": "pillar3c_hammett_crystal_v3",
+  "elapsed_s": 182.28,
+  "datasets": {
+    "ESOL": {
+      "n_molecules": 1128,
+      "top_terms_s0": [
+        "LOG1P_HP_WIENER",
+        "CYCLE_N_AROM_RINGS",
+        "IND_FIXP_ON_O",
+        "MINPLUS_MEAN_PATH"
+      ],
+      "summary": {
+        "1_Neutral_Crystal_v1": {
+          "rmse_mean": 1.0647,
+          "rmse_std": 0.1518,
+          "r2_mean": 0.7321,
+          "spearman_mean": 0.8784,
+          "cat_pct_mean": 16.2,
+          "sub_rmse_mean": 1.2442,
+          "n_terms_mean": 3.4,
+          "ms_mean": 67.2
+        },
+        "2_Electronic_Crystal_v2": {
+          "rmse_mean": 0.9923,
+          "rmse_std": 0.1195,
+          "r2_mean": 0.77,
+          "spearman_mean": 0.8857,
+          "cat_pct_mean": 11.5,
+          "sub_rmse_mean": 1.1469,
+          "n_terms_mean": 4.6,
+          "ms_mean": 92.3
+        },
+        "3_Hammett_Inductive_Crystal_v3": {
+          "rmse_mean": 1.0201,
+          "rmse_std": 0.1189,
+          "r2_mean": 0.7567,
+          "spearman_mean": 0.8757,
+          "cat_pct_mean": 13.16,
+          "sub_rmse_mean": 1.1589,
+          "n_terms_mean": 3.6,
+          "ms_mean": 87.6
+        },
+        "4_Shuffled_Null_Control_v3": {
+          "fd_count": 0,
+          "n_seeds": 5,
+          "fd_rate_pct": 0.0
+        }
+      },
+      "per_seed": {
+        "1_Neutral_Crystal_v1": [
+          {
+            "rmse": 0.9007,
+            "mae": 0.7335,
+            "r2": 0.7561,
+            "spearman": 0.888,
+            "cat_pct": 6.7,
+            "cat_resistance_pct": 93.3,
+            "q99": 2.8164,
+            "sub_rmse": 0.8679,
+            "sub_cat_pct": 4.17,
+            "seed": 42,
+            "ms": 72.5,
+            "n_terms": 4,
+            "terms": [
+              "LOG1P_HP_WIENER",
+              "CYCLE_N_AROM_RINGS",
+              "MEAN(nbr2_polar*is_C)",
+              "DIV_SAFE(intra_hb,1+polar)"
+            ]
+          },
+          {
+            "rmse": 1.1817,
+            "mae": 1.01,
+            "r2": 0.6508,
+            "spearman": 0.8736,
+            "cat_pct": 25.25,
+            "cat_resistance_pct": 74.75,
+            "q99": 2.7662,
+            "sub_rmse": 1.2619,
+            "sub_cat_pct": 20.37,
+            "seed": 43,
+            "ms": 35.3,
+            "n_terms": 1,
+            "terms": [
+              "LOG1P_HP_WIENER"
+            ]
+          },
+          {
+            "rmse": 1.2965,
+            "mae": 0.9903,
+            "r2": 0.6949,
+            "spearman": 0.8524,
+            "cat_pct": 24.48,
+            "cat_resistance_pct": 75.52,
+            "q99": 3.3316,
+            "sub_rmse": 1.7957,
+            "sub_cat_pct": 39.39,
+            "seed": 44,
+            "ms": 64.5,
+            "n_terms": 3,
+            "terms": [
+              "SUM(nonpolar_mass)",
+              "MEAN(hbd)",
+              "MEAN(mass)"
+            ]
+          },
+          {
+            "rmse": 1.0162,
+            "mae": 0.7775,
+            "r2": 0.7478,
+            "spearman": 0.8802,
+            "cat_pct": 13.02,
+            "cat_resistance_pct": 86.98,
+            "q99": 2.4512,
+            "sub_rmse": 1.2408,
+            "sub_cat_pct": 8.82,
+            "seed": 45,
+            "ms": 82.5,
+            "n_terms": 5,
+            "terms": [
+              "LOG1P_HP_WIENER",
+              "AROM_SUB_C",
+              "SUM(nonpolar_mass)",
+              "MEAN(nbr2_polar*is_C)",
+              "DIV_SAFE(polar,1+hp_c)"
+            ]
+          },
+          {
+            "rmse": 0.9286,
+            "mae": 0.7483,
+            "r2": 0.8108,
+            "spearman": 0.8979,
+            "cat_pct": 11.56,
+            "cat_resistance_pct": 88.44,
+            "q99": 2.5001,
+            "sub_rmse": 1.0545,
+            "sub_cat_pct": 11.36,
+            "seed": 46,
+            "ms": 81.4,
+            "n_terms": 4,
+            "terms": [
+              "LOG1P_HP_WIENER",
+              "AROM_SUB_C",
+              "MEAN(nbr2_polar*is_C)",
+              "DIV_SAFE(polar,1+hp_c)"
+            ]
+          }
+        ],
+        "2_Electronic_Crystal_v2": [
+          {
+            "rmse": 0.8481,
+            "mae": 0.7223,
+            "r2": 0.7838,
+            "spearman": 0.9061,
+            "cat_pct": 3.09,
+            "cat_resistance_pct": 96.91,
+            "q99": 1.6496,
+            "sub_rmse": 0.8191,
+            "sub_cat_pct": 6.25,
+            "seed": 42,
+            "ms": 83.7,
+            "n_terms": 4,
+            "terms": [
+              "LOG1P_HP_WIENER",
+              "CYCLE_N_AROM_RINGS",
+              "LOG1P(polar_open)",
+              "POLAR_INV_DIST"
+            ]
+          },
+          {
+            "rmse": 0.9814,
+            "mae": 0.8284,
+            "r2": 0.7591,
+            "spearman": 0.8977,
+            "cat_pct": 10.61,
+            "cat_resistance_pct": 89.39,
+            "q99": 2.1162,
+            "sub_rmse": 1.0954,
+            "sub_cat_pct": 18.52,
+            "seed": 43,
+            "ms": 87.9,
+            "n_terms": 4,
+            "terms": [
+              "LOG1P_HP_WIENER",
+              "C_HP_PURE_D2",
+              "MUL(hal,arom_rings)",
+              "DIV_SAFE(het_arom,1+arom_r)"
+            ]
+          },
+          {
+            "rmse": 1.2002,
+            "mae": 0.9831,
+            "r2": 0.7386,
+            "spearman": 0.8519,
+            "cat_pct": 19.79,
+            "cat_resistance_pct": 80.21,
+            "q99": 2.9024,
+            "sub_rmse": 1.4102,
+            "sub_cat_pct": 27.27,
+            "seed": 44,
+            "ms": 71.3,
+            "n_terms": 3,
+            "terms": [
+              "SUM(nonpolar_mass)",
+              "MEAN(hbd)",
+              "HP_EXPOSED"
+            ]
+          },
+          {
+            "rmse": 0.9115,
+            "mae": 0.6979,
+            "r2": 0.7971,
+            "spearman": 0.9005,
+            "cat_pct": 11.46,
+            "cat_resistance_pct": 88.54,
+            "q99": 2.3442,
+            "sub_rmse": 1.3345,
+            "sub_cat_pct": 26.47,
+            "seed": 45,
+            "ms": 128.5,
+            "n_terms": 9,
+            "terms": [
+              "LOG1P_HP_WIENER",
+              "AROM_SUB_C",
+              "SUM(nonpolar_mass)",
+              "DIV_SAFE(c_hp_pure,V)",
+              "POLAR_CLOSE_12",
+              "POLAR_OPEN_O",
+              "DIV_SAFE(polar,1+hp_c)",
+              "C_SP3_HP",
+              "FG_AROM_N_HBA"
+            ]
+          },
+          {
+            "rmse": 1.0203,
+            "mae": 0.8593,
+            "r2": 0.7715,
+            "spearman": 0.8723,
+            "cat_pct": 12.56,
+            "cat_resistance_pct": 87.44,
+            "q99": 2.42,
+            "sub_rmse": 1.0751,
+            "sub_cat_pct": 20.45,
+            "seed": 46,
+            "ms": 90.0,
+            "n_terms": 3,
+            "terms": [
+              "LOG1P_HP_WIENER",
+              "AROM_SUB_C",
+              "C_HP_PURE_D2"
+            ]
+          }
+        ],
+        "3_Hammett_Inductive_Crystal_v3": [
+          {
+            "rmse": 0.8311,
+            "mae": 0.6678,
+            "r2": 0.7924,
+            "spearman": 0.9024,
+            "cat_pct": 7.22,
+            "cat_resistance_pct": 92.78,
+            "q99": 1.9122,
+            "sub_rmse": 0.899,
+            "sub_cat_pct": 10.42,
+            "seed": 42,
+            "ms": 91.8,
+            "n_terms": 4,
+            "terms": [
+              "LOG1P_HP_WIENER",
+              "CYCLE_N_AROM_RINGS",
+              "IND_FIXP_ON_O",
+              "MINPLUS_MEAN_PATH"
+            ]
+          },
+          {
+            "rmse": 0.9894,
+            "mae": 0.8349,
+            "r2": 0.7552,
+            "spearman": 0.898,
+            "cat_pct": 10.1,
+            "cat_resistance_pct": 89.9,
+            "q99": 2.2703,
+            "sub_rmse": 1.1337,
+            "sub_cat_pct": 18.52,
+            "seed": 43,
+            "ms": 87.6,
+            "n_terms": 4,
+            "terms": [
+              "LOG1P_HP_WIENER",
+              "C_HP_PURE_D2",
+              "MUL(hal,arom_rings)",
+              "HAMMETT_HET_SHIFT"
+            ]
+          },
+          {
+            "rmse": 1.2002,
+            "mae": 0.9831,
+            "r2": 0.7386,
+            "spearman": 0.8519,
+            "cat_pct": 19.79,
+            "cat_resistance_pct": 80.21,
+            "q99": 2.9024,
+            "sub_rmse": 1.4102,
+            "sub_cat_pct": 27.27,
+            "seed": 44,
+            "ms": 71.7,
+            "n_terms": 3,
+            "terms": [
+              "SUM(nonpolar_mass)",
+              "MEAN(hbd)",
+              "HP_EXPOSED"
+            ]
+          },
+          {
+            "rmse": 1.0597,
+            "mae": 0.829,
+            "r2": 0.7258,
+            "spearman": 0.8541,
+            "cat_pct": 16.15,
+            "cat_resistance_pct": 83.85,
+            "q99": 2.7743,
+            "sub_rmse": 1.2763,
+            "sub_cat_pct": 26.47,
+            "seed": 45,
+            "ms": 103.8,
+            "n_terms": 4,
+            "terms": [
+              "LOG1P_HP_WIENER",
+              "AROM_SUB_C",
+              "IND_FIXP_MAX",
+              "LOG1P(mass)"
+            ]
+          },
+          {
+            "rmse": 1.0203,
+            "mae": 0.8593,
+            "r2": 0.7715,
+            "spearman": 0.8723,
+            "cat_pct": 12.56,
+            "cat_resistance_pct": 87.44,
+            "q99": 2.42,
+            "sub_rmse": 1.0751,
+            "sub_cat_pct": 20.45,
+            "seed": 46,
+            "ms": 83.0,
+            "n_terms": 3,
+            "terms": [
+              "LOG1P_HP_WIENER",
+              "AROM_SUB_C",
+              "C_HP_PURE_D2"
+            ]
+          }
+        ],
+        "4_Shuffled_Null_Control_v3": [
+          {
+            "seed": 42,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          },
+          {
+            "seed": 43,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          },
+          {
+            "seed": 44,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          },
+          {
+            "seed": 45,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          },
+          {
+            "seed": 46,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          }
+        ]
+      }
+    },
+    "FreeSolv": {
+      "n_molecules": 642,
+      "top_terms_s0": [
+        "DIV_SAFE(hbd+hba,V)",
+        "MEAN(w_deg)",
+        "FG_AMIDE_N"
+      ],
+      "summary": {
+        "1_Neutral_Crystal_v1": {
+          "rmse_mean": 1.8733,
+          "rmse_std": 0.2465,
+          "r2_mean": 0.5877,
+          "spearman_mean": 0.7695,
+          "cat_pct_mean": 26.59,
+          "sub_rmse_mean": 1.7036,
+          "n_terms_mean": 3.6,
+          "ms_mean": 42.8
+        },
+        "2_Electronic_Crystal_v2": {
+          "rmse_mean": 1.8384,
+          "rmse_std": 0.3181,
+          "r2_mean": 0.5982,
+          "spearman_mean": 0.784,
+          "cat_pct_mean": 27.44,
+          "sub_rmse_mean": 1.6888,
+          "n_terms_mean": 4.2,
+          "ms_mean": 61.9
+        },
+        "3_Hammett_Inductive_Crystal_v3": {
+          "rmse_mean": 1.8384,
+          "rmse_std": 0.3181,
+          "r2_mean": 0.5982,
+          "spearman_mean": 0.784,
+          "cat_pct_mean": 27.44,
+          "sub_rmse_mean": 1.6888,
+          "n_terms_mean": 4.2,
+          "ms_mean": 66.6
+        },
+        "4_Shuffled_Null_Control_v3": {
+          "fd_count": 0,
+          "n_seeds": 5,
+          "fd_rate_pct": 0.0
+        }
+      },
+      "per_seed": {
+        "1_Neutral_Crystal_v1": [
+          {
+            "rmse": 1.9277,
+            "mae": 1.5164,
+            "r2": 0.5604,
+            "spearman": 0.6583,
+            "cat_pct": 29.57,
+            "cat_resistance_pct": 70.43,
+            "q99": 5.9684,
+            "sub_rmse": 1.9277,
+            "sub_cat_pct": 29.57,
+            "seed": 42,
+            "ms": 60.7,
+            "n_terms": 4,
+            "terms": [
+              "MEAN(polar*w_nbr_C)",
+              "SUM(hbd)",
+              "MEAN(w_deg)",
+              "MEAN(polar)"
+            ]
+          },
+          {
+            "rmse": 1.8603,
+            "mae": 1.3921,
+            "r2": 0.6077,
+            "spearman": 0.8479,
+            "cat_pct": 23.08,
+            "cat_resistance_pct": 76.92,
+            "q99": 6.4922,
+            "sub_rmse": 1.6945,
+            "sub_cat_pct": 33.33,
+            "seed": 43,
+            "ms": 32.6,
+            "n_terms": 3,
+            "terms": [
+              "LOG1P(polar)",
+              "MEAN(ring)",
+              "SUM(hbd)"
+            ]
+          },
+          {
+            "rmse": 2.2468,
+            "mae": 1.7428,
+            "r2": 0.4387,
+            "spearman": 0.6071,
+            "cat_pct": 40.52,
+            "cat_resistance_pct": 59.48,
+            "q99": 7.6763,
+            "sub_rmse": 2.2468,
+            "sub_cat_pct": 40.52,
+            "seed": 44,
+            "ms": 56.1,
+            "n_terms": 4,
+            "terms": [
+              "MUL(hbd,polar)",
+              "SUM(polar*w_nbr_C)",
+              "MEAN(w_deg)",
+              "MEAN(polar*nbr_H)"
+            ]
+          },
+          {
+            "rmse": 1.8595,
+            "mae": 1.3874,
+            "r2": 0.5866,
+            "spearman": 0.8538,
+            "cat_pct": 22.61,
+            "cat_resistance_pct": 77.39,
+            "q99": 6.555,
+            "sub_rmse": 1.1771,
+            "sub_cat_pct": 0.0,
+            "seed": 45,
+            "ms": 30.5,
+            "n_terms": 3,
+            "terms": [
+              "LOG1P(polar)",
+              "MEAN(ring)",
+              "SUM(hbd)"
+            ]
+          },
+          {
+            "rmse": 1.4721,
+            "mae": 1.1847,
+            "r2": 0.7451,
+            "spearman": 0.8802,
+            "cat_pct": 17.16,
+            "cat_resistance_pct": 82.84,
+            "q99": 4.1117,
+            "sub_rmse": 1.4721,
+            "sub_cat_pct": 17.16,
+            "seed": 46,
+            "ms": 34.1,
+            "n_terms": 4,
+            "terms": [
+              "LOG1P(polar)",
+              "MEAN(aliph_C)",
+              "SUM(hbd)",
+              "LIGHT_HAL_F"
+            ]
+          }
+        ],
+        "2_Electronic_Crystal_v2": [
+          {
+            "rmse": 2.0783,
+            "mae": 1.6593,
+            "r2": 0.489,
+            "spearman": 0.6581,
+            "cat_pct": 36.52,
+            "cat_resistance_pct": 63.48,
+            "q99": 5.5116,
+            "sub_rmse": 2.0783,
+            "sub_cat_pct": 36.52,
+            "seed": 42,
+            "ms": 61.5,
+            "n_terms": 3,
+            "terms": [
+              "DIV_SAFE(hbd+hba,V)",
+              "MEAN(w_deg)",
+              "FG_AMIDE_N"
+            ]
+          },
+          {
+            "rmse": 1.6,
+            "mae": 1.1809,
+            "r2": 0.7098,
+            "spearman": 0.8892,
+            "cat_pct": 18.8,
+            "cat_resistance_pct": 81.2,
+            "q99": 5.3839,
+            "sub_rmse": 1.7763,
+            "sub_cat_pct": 33.33,
+            "seed": 43,
+            "ms": 61.8,
+            "n_terms": 5,
+            "terms": [
+              "LOG1P(polar_open)",
+              "MEAN(mass*ring)",
+              "POLAR_HBD_GRAPH",
+              "MEAN(mass)",
+              "FG_NITRO_N"
+            ]
+          },
+          {
+            "rmse": 2.3488,
+            "mae": 1.8464,
+            "r2": 0.3865,
+            "spearman": 0.6561,
+            "cat_pct": 42.24,
+            "cat_resistance_pct": 57.76,
+            "q99": 7.75,
+            "sub_rmse": 2.3488,
+            "sub_cat_pct": 42.24,
+            "seed": 44,
+            "ms": 74.7,
+            "n_terms": 4,
+            "terms": [
+              "DIV_SAFE(hbd+hba,1+c_hp)",
+              "MEAN(w_deg)",
+              "DIV_SAFE(hbd,mass)",
+              "SUM(polar*nbr_H)"
+            ]
+          },
+          {
+            "rmse": 1.5864,
+            "mae": 1.2007,
+            "r2": 0.6991,
+            "spearman": 0.8948,
+            "cat_pct": 16.52,
+            "cat_resistance_pct": 83.48,
+            "q99": 5.2815,
+            "sub_rmse": 0.662,
+            "sub_cat_pct": 0.0,
+            "seed": 45,
+            "ms": 54.0,
+            "n_terms": 5,
+            "terms": [
+              "LOG1P(polar_open)",
+              "MEAN(mass*ring)",
+              "MUL(hbd,polar)",
+              "FG_NITRO_N",
+              "MEAN(mass)"
+            ]
+          },
+          {
+            "rmse": 1.5786,
+            "mae": 1.1929,
+            "r2": 0.7068,
+            "spearman": 0.822,
+            "cat_pct": 23.13,
+            "cat_resistance_pct": 76.87,
+            "q99": 3.9856,
+            "sub_rmse": 1.5786,
+            "sub_cat_pct": 23.13,
+            "seed": 46,
+            "ms": 57.6,
+            "n_terms": 4,
+            "terms": [
+              "LOG1P(polar_open)",
+              "MEAN(aliph_C)",
+              "ELEC_N_F",
+              "FG_NITRO_N"
+            ]
+          }
+        ],
+        "3_Hammett_Inductive_Crystal_v3": [
+          {
+            "rmse": 2.0783,
+            "mae": 1.6593,
+            "r2": 0.489,
+            "spearman": 0.6581,
+            "cat_pct": 36.52,
+            "cat_resistance_pct": 63.48,
+            "q99": 5.5116,
+            "sub_rmse": 2.0783,
+            "sub_cat_pct": 36.52,
+            "seed": 42,
+            "ms": 62.4,
+            "n_terms": 3,
+            "terms": [
+              "DIV_SAFE(hbd+hba,V)",
+              "MEAN(w_deg)",
+              "FG_AMIDE_N"
+            ]
+          },
+          {
+            "rmse": 1.6,
+            "mae": 1.1809,
+            "r2": 0.7098,
+            "spearman": 0.8892,
+            "cat_pct": 18.8,
+            "cat_resistance_pct": 81.2,
+            "q99": 5.3839,
+            "sub_rmse": 1.7763,
+            "sub_cat_pct": 33.33,
+            "seed": 43,
+            "ms": 68.8,
+            "n_terms": 5,
+            "terms": [
+              "LOG1P(polar_open)",
+              "MEAN(mass*ring)",
+              "SUM(hbd)",
+              "MEAN(mass)",
+              "FG_NITRO_N"
+            ]
+          },
+          {
+            "rmse": 2.3488,
+            "mae": 1.8464,
+            "r2": 0.3865,
+            "spearman": 0.6561,
+            "cat_pct": 42.24,
+            "cat_resistance_pct": 57.76,
+            "q99": 7.75,
+            "sub_rmse": 2.3488,
+            "sub_cat_pct": 42.24,
+            "seed": 44,
+            "ms": 75.8,
+            "n_terms": 4,
+            "terms": [
+              "DIV_SAFE(hbd+hba,1+c_hp)",
+              "MEAN(w_deg)",
+              "DIV_SAFE(hbd,mass)",
+              "SUM(polar*nbr_H)"
+            ]
+          },
+          {
+            "rmse": 1.5864,
+            "mae": 1.2007,
+            "r2": 0.6991,
+            "spearman": 0.8948,
+            "cat_pct": 16.52,
+            "cat_resistance_pct": 83.48,
+            "q99": 5.2815,
+            "sub_rmse": 0.662,
+            "sub_cat_pct": 0.0,
+            "seed": 45,
+            "ms": 60.8,
+            "n_terms": 5,
+            "terms": [
+              "LOG1P(polar_open)",
+              "MEAN(mass*ring)",
+              "MUL(hbd,polar)",
+              "FG_NITRO_N",
+              "MEAN(mass)"
+            ]
+          },
+          {
+            "rmse": 1.5786,
+            "mae": 1.1929,
+            "r2": 0.7068,
+            "spearman": 0.822,
+            "cat_pct": 23.13,
+            "cat_resistance_pct": 76.87,
+            "q99": 3.9856,
+            "sub_rmse": 1.5786,
+            "sub_cat_pct": 23.13,
+            "seed": 46,
+            "ms": 65.4,
+            "n_terms": 4,
+            "terms": [
+              "LOG1P(polar_open)",
+              "MEAN(aliph_C)",
+              "ELEC_N_F",
+              "FG_NITRO_N"
+            ]
+          }
+        ],
+        "4_Shuffled_Null_Control_v3": [
+          {
+            "seed": 42,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          },
+          {
+            "seed": 43,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          },
+          {
+            "seed": 44,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          },
+          {
+            "seed": 45,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          },
+          {
+            "seed": 46,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          }
+        ]
+      }
+    },
+    "Lipophilicity": {
+      "n_molecules": 4200,
+      "top_terms_s0": [
+        "ION_CARBOXYL_OH",
+        "LOG1P_HP_WIENER",
+        "SUM(polar_dbl)",
+        "ION_BASIC_PRIM_SEC",
+        "FG_SULFONYL_S",
+        "DIV_SAFE(ion,V)",
+        "MUL(hal,arom_rings)",
+        "MEAN(deg)"
+      ],
+      "summary": {
+        "1_Neutral_Crystal_v1": {
+          "rmse_mean": 1.1032,
+          "rmse_std": 0.0336,
+          "r2_mean": 0.1933,
+          "spearman_mean": 0.4484,
+          "cat_pct_mean": 16.6,
+          "sub_rmse_mean": 1.2151,
+          "n_terms_mean": 3.6,
+          "ms_mean": 97.9
+        },
+        "2_Electronic_Crystal_v2": {
+          "rmse_mean": 0.8882,
+          "rmse_std": 0.0189,
+          "r2_mean": 0.4761,
+          "spearman_mean": 0.7028,
+          "cat_pct_mean": 8.7,
+          "sub_rmse_mean": 0.9534,
+          "n_terms_mean": 8.2,
+          "ms_mean": 266.7
+        },
+        "3_Hammett_Inductive_Crystal_v3": {
+          "rmse_mean": 0.8861,
+          "rmse_std": 0.0176,
+          "r2_mean": 0.479,
+          "spearman_mean": 0.7033,
+          "cat_pct_mean": 8.21,
+          "sub_rmse_mean": 0.9583,
+          "n_terms_mean": 9.6,
+          "ms_mean": 328.2
+        },
+        "4_Shuffled_Null_Control_v3": {
+          "fd_count": 0,
+          "n_seeds": 5,
+          "fd_rate_pct": 0.0
+        }
+      },
+      "per_seed": {
+        "1_Neutral_Crystal_v1": [
+          {
+            "rmse": 1.0796,
+            "mae": 0.86,
+            "r2": 0.1571,
+            "spearman": 0.4233,
+            "cat_pct": 15.76,
+            "cat_resistance_pct": 84.24,
+            "q99": 2.8368,
+            "sub_rmse": 1.1982,
+            "sub_cat_pct": 21.03,
+            "seed": 42,
+            "ms": 132.9,
+            "n_terms": 4,
+            "terms": [
+              "SUM(ring)",
+              "MEAN(polar_dbl)",
+              "POLAR_MEAN_DIST",
+              "MEAN(nbr2_polar*is_C)"
+            ]
+          },
+          {
+            "rmse": 1.1388,
+            "mae": 0.9272,
+            "r2": 0.2416,
+            "spearman": 0.5173,
+            "cat_pct": 18.07,
+            "cat_resistance_pct": 81.93,
+            "q99": 2.7935,
+            "sub_rmse": 1.308,
+            "sub_cat_pct": 25.68,
+            "seed": 43,
+            "ms": 80.7,
+            "n_terms": 4,
+            "terms": [
+              "MUL(nonpolar_mass,DIV_arom)",
+              "MEAN(polar)",
+              "MEAN(nbr_polar*is_C)",
+              "POLAR_MEAN_DIST"
+            ]
+          },
+          {
+            "rmse": 1.0666,
+            "mae": 0.8719,
+            "r2": 0.2001,
+            "spearman": 0.4558,
+            "cat_pct": 13.67,
+            "cat_resistance_pct": 86.33,
+            "q99": 2.77,
+            "sub_rmse": 1.1719,
+            "sub_cat_pct": 17.89,
+            "seed": 44,
+            "ms": 99.3,
+            "n_terms": 4,
+            "terms": [
+              "MEAN(deg)",
+              "LOG1P_HP_WIENER",
+              "SUM(polar_dbl)",
+              "MEAN(H)"
+            ]
+          },
+          {
+            "rmse": 1.1485,
+            "mae": 0.9257,
+            "r2": 0.1042,
+            "spearman": 0.3531,
+            "cat_pct": 17.94,
+            "cat_resistance_pct": 82.06,
+            "q99": 2.9065,
+            "sub_rmse": 1.2788,
+            "sub_cat_pct": 23.28,
+            "seed": 45,
+            "ms": 100.7,
+            "n_terms": 3,
+            "terms": [
+              "MEAN(polar)",
+              "MEAN(polar*deg)",
+              "MEAN(H)"
+            ]
+          },
+          {
+            "rmse": 1.0826,
+            "mae": 0.8968,
+            "r2": 0.2635,
+            "spearman": 0.4924,
+            "cat_pct": 17.55,
+            "cat_resistance_pct": 82.45,
+            "q99": 2.4968,
+            "sub_rmse": 1.1185,
+            "sub_cat_pct": 17.06,
+            "seed": 46,
+            "ms": 75.7,
+            "n_terms": 3,
+            "terms": [
+              "MEAN(hbd)",
+              "MUL(nonpolar_mass,DIV_arom)",
+              "MEAN(polar_dbl)"
+            ]
+          }
+        ],
+        "2_Electronic_Crystal_v2": [
+          {
+            "rmse": 0.8789,
+            "mae": 0.6894,
+            "r2": 0.4414,
+            "spearman": 0.654,
+            "cat_pct": 8.97,
+            "cat_resistance_pct": 91.03,
+            "q99": 2.317,
+            "sub_rmse": 0.9315,
+            "sub_cat_pct": 10.77,
+            "seed": 42,
+            "ms": 268.5,
+            "n_terms": 8,
+            "terms": [
+              "ION_CARBOXYL_OH",
+              "LOG1P_HP_WIENER",
+              "SUM(polar_dbl)",
+              "ION_BASIC_PRIM_SEC",
+              "FG_SULFONYL_S",
+              "DIV_SAFE(ion,V)",
+              "MUL(hal,arom_rings)",
+              "MEAN(deg)"
+            ]
+          },
+          {
+            "rmse": 0.8858,
+            "mae": 0.7165,
+            "r2": 0.5412,
+            "spearman": 0.7271,
+            "cat_pct": 10.19,
+            "cat_resistance_pct": 89.81,
+            "q99": 2.0624,
+            "sub_rmse": 0.9739,
+            "sub_cat_pct": 14.05,
+            "seed": 43,
+            "ms": 251.4,
+            "n_terms": 8,
+            "terms": [
+              "MUL(nonpolar_mass,DIV_arom)",
+              "ION_HAS_ACID",
+              "ION_BASIC_PRIM_SEC",
+              "FG_SULFONYL_S",
+              "MEAN(hbd_H)",
+              "LOG1P_HP_WIENER",
+              "LOG1P(ion_ph74)",
+              "FG_CARBONYL_O"
+            ]
+          },
+          {
+            "rmse": 0.9179,
+            "mae": 0.6903,
+            "r2": 0.4075,
+            "spearman": 0.6828,
+            "cat_pct": 7.17,
+            "cat_resistance_pct": 92.83,
+            "q99": 2.222,
+            "sub_rmse": 0.9815,
+            "sub_cat_pct": 7.32,
+            "seed": 44,
+            "ms": 293.0,
+            "n_terms": 9,
+            "terms": [
+              "DIV_SAFE(ion,V)",
+              "MEAN(deg)",
+              "DIV_SAFE(hbd+hba,V)",
+              "ION_CARBOXYL_OH",
+              "LOG1P_HP_WIENER",
+              "SUM(polar_dbl)",
+              "ION_BASIC_PRIM_SEC",
+              "FG_NITRO_N",
+              "ION_AMIDINE_GUAN"
+            ]
+          },
+          {
+            "rmse": 0.8613,
+            "mae": 0.6821,
+            "r2": 0.4962,
+            "spearman": 0.7293,
+            "cat_pct": 7.9,
+            "cat_resistance_pct": 92.1,
+            "q99": 2.1815,
+            "sub_rmse": 0.9265,
+            "sub_cat_pct": 11.52,
+            "seed": 45,
+            "ms": 292.1,
+            "n_terms": 9,
+            "terms": [
+              "NET_LIPO_PROXY",
+              "FG_ANILINE_N",
+              "ION_CARBOXYL_OH",
+              "MUL(amide,sulfon)",
+              "LOG1P(nonpolar_mass)",
+              "ION_BASIC_PRIM_SEC",
+              "SUM(polar_dbl)",
+              "ION_HP_MEAN_DIST",
+              "FG_NITRO_N"
+            ]
+          },
+          {
+            "rmse": 0.8972,
+            "mae": 0.72,
+            "r2": 0.4941,
+            "spearman": 0.7206,
+            "cat_pct": 9.25,
+            "cat_resistance_pct": 90.75,
+            "q99": 2.1923,
+            "sub_rmse": 0.9535,
+            "sub_cat_pct": 12.07,
+            "seed": 46,
+            "ms": 228.4,
+            "n_terms": 7,
+            "terms": [
+              "ION_CARBOXYL_OH",
+              "LOG1P_HP_WIENER",
+              "ION_BASIC_PRIM_SEC",
+              "MEAN(polar_dbl)",
+              "DIV_SAFE(hbd,mass)",
+              "ION_HAS_BASE",
+              "FG_ANILINE_N"
+            ]
+          }
+        ],
+        "3_Hammett_Inductive_Crystal_v3": [
+          {
+            "rmse": 0.8789,
+            "mae": 0.6894,
+            "r2": 0.4414,
+            "spearman": 0.654,
+            "cat_pct": 8.97,
+            "cat_resistance_pct": 91.03,
+            "q99": 2.317,
+            "sub_rmse": 0.9315,
+            "sub_cat_pct": 10.77,
+            "seed": 42,
+            "ms": 332.3,
+            "n_terms": 8,
+            "terms": [
+              "ION_CARBOXYL_OH",
+              "LOG1P_HP_WIENER",
+              "SUM(polar_dbl)",
+              "ION_BASIC_PRIM_SEC",
+              "FG_SULFONYL_S",
+              "DIV_SAFE(ion,V)",
+              "MUL(hal,arom_rings)",
+              "MEAN(deg)"
+            ]
+          },
+          {
+            "rmse": 0.9058,
+            "mae": 0.7408,
+            "r2": 0.5203,
+            "spearman": 0.7218,
+            "cat_pct": 10.6,
+            "cat_resistance_pct": 89.4,
+            "q99": 2.1059,
+            "sub_rmse": 0.9897,
+            "sub_cat_pct": 13.78,
+            "seed": 43,
+            "ms": 390.9,
+            "n_terms": 9,
+            "terms": [
+              "MUL(nonpolar_mass,DIV_arom)",
+              "ION_HAS_ACID",
+              "DIV_SAFE(tpsa_g,V)",
+              "LOG1P(ion_ph74)",
+              "IND_FIXP_MAX",
+              "ELEC_N_Cl",
+              "HAMMETT_NET_SIGMA",
+              "BETA_EWG_ON_AMINE",
+              "ION_BASIC_PRIM_SEC"
+            ]
+          },
+          {
+            "rmse": 0.9078,
+            "mae": 0.6881,
+            "r2": 0.4205,
+            "spearman": 0.6955,
+            "cat_pct": 6.22,
+            "cat_resistance_pct": 93.78,
+            "q99": 2.0783,
+            "sub_rmse": 1.0012,
+            "sub_cat_pct": 7.59,
+            "seed": 44,
+            "ms": 269.0,
+            "n_terms": 10,
+            "terms": [
+              "DIV_SAFE(ion,V)",
+              "DIV_SAFE(tpsa_g,V)",
+              "IND_ON_ACID_OH",
+              "MUL(arom_rings,LOG1P_DIAM)",
+              "MEAN(nonpolar_mass)",
+              "ION_AMIDINE_GUAN",
+              "C_SP3_HP",
+              "FG_NITRO_N",
+              "MEAN(polar_dbl)",
+              "BETA_EWG_ON_AMINE"
+            ]
+          },
+          {
+            "rmse": 0.8641,
+            "mae": 0.6794,
+            "r2": 0.4929,
+            "spearman": 0.7089,
+            "cat_pct": 8.17,
+            "cat_resistance_pct": 91.83,
+            "q99": 2.1768,
+            "sub_rmse": 0.9234,
+            "sub_cat_pct": 11.27,
+            "seed": 45,
+            "ms": 376.2,
+            "n_terms": 11,
+            "terms": [
+              "NET_LIPO_PROXY",
+              "FG_ANILINE_N",
+              "ION_CARBOXYL_OH",
+              "MEAN(polar_dbl)",
+              "IND_FIXP_MAX",
+              "ION_BASIC_PRIM_SEC",
+              "LOG1P_HP_WIENER",
+              "MUL(amide,sulfon)",
+              "BETA_EWG_ON_AMINE",
+              "MEAN(H)"
+            ]
+          },
+          {
+            "rmse": 0.874,
+            "mae": 0.6926,
+            "r2": 0.5199,
+            "spearman": 0.7364,
+            "cat_pct": 7.07,
+            "cat_resistance_pct": 92.93,
+            "q99": 2.105,
+            "sub_rmse": 0.9456,
+            "sub_cat_pct": 8.66,
+            "seed": 46,
+            "ms": 272.4,
+            "n_terms": 10,
+            "terms": [
+              "ION_CARBOXYL_OH",
+              "LOG1P_HP_WIENER",
+              "ION_BASIC_PRIM_SEC",
+              "MEAN(polar_dbl)",
+              "DIV_SAFE(hbd,mass)",
+              "ION_HAS_BASE",
+              "BETA_EWG_ON_AMINE",
+              "AROM_SUB_C",
+              "DIV_SAFE(tpsa_g,V)",
+              "FG_ANILINE_N"
+            ]
+          }
+        ],
+        "4_Shuffled_Null_Control_v3": [
+          {
+            "seed": 42,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          },
+          {
+            "seed": 43,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          },
+          {
+            "seed": 44,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          },
+          {
+            "seed": 45,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          },
+          {
+            "seed": 46,
+            "n_terms": 0,
+            "false_discovery": 0,
+            "terms": []
+          }
+        ]
+      }
+    }
+  },
+  "esol_adaptive_fluid_gate": {
+    "Pure_MPNN_16ch": {
+      "rmse_mean": 0.8346,
+      "r2_mean": 0.8348,
+      "spearman_mean": 0.9228,
+      "cat_pct_mean": 6.7
+    },
+    "FixedGate_12bits": {
+      "rmse_mean": 0.9146,
+      "r2_mean": 0.8014,
+      "spearman_mean": 0.9005,
+      "cat_pct_mean": 9.02,
+      "modes": {
+        "crystal_only": 3,
+        "frozen_res": 0,
+        "joint_skip": 2
+      }
+    },
+    "AdaptiveBICGate_5bits": {
+      "rmse_mean": 0.9146,
+      "r2_mean": 0.8014,
+      "spearman_mean": 0.9005,
+      "cat_pct_mean": 9.02,
+      "modes": {
+        "crystal_only": 3,
+        "frozen_res": 0,
+        "joint_skip": 2
+      }
+    }
+  }
+}

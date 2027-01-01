@@ -1,0 +1,646 @@
+{
+  "benchmark": "pillar4b_unified_dna_selector",
+  "elapsed_s": 349.09,
+  "regimes": {
+    "PartA_Exact8_MPRA": {
+      "summary": {
+        "selected_families": [
+          "exact_kmer",
+          "hybrid_union",
+          "hybrid_union"
+        ],
+        "Exact8_v1": {
+          "ood_rmse_mean": 1.2642,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 19.67,
+          "n_nodes_mean": 5.67
+        },
+        "ContPWM_v2": {
+          "ood_rmse_mean": 1.4165,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 19.6,
+          "n_nodes_mean": 5.67
+        },
+        "Hybrid_Union": {
+          "ood_rmse_mean": 1.1156,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 14.33,
+          "n_nodes_mean": 5.33
+        },
+        "Unified_MDL_Selector": {
+          "ood_rmse_mean": 1.1206,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 14.53,
+          "n_nodes_mean": 5.33
+        }
+      },
+      "per_seed": [
+        {
+          "selected_family": "exact_kmer",
+          "Exact8_v1": {
+            "id_rmse": 1.306,
+            "ood_rmse": 1.2549,
+            "rare_dimer_rmse": 1.0758,
+            "ood_cat_pct": 21.8,
+            "n_nodes": 5
+          },
+          "ContPWM_v2": {
+            "id_rmse": 1.2528,
+            "ood_rmse": 1.2759,
+            "rare_dimer_rmse": 2.4889,
+            "ood_cat_pct": 16.4,
+            "n_nodes": 8
+          },
+          "Hybrid_Union": {
+            "id_rmse": 1.2971,
+            "ood_rmse": 1.2398,
+            "rare_dimer_rmse": 1.0013,
+            "ood_cat_pct": 21.2,
+            "n_nodes": 5
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 1.306,
+            "ood_rmse": 1.2549,
+            "rare_dimer_rmse": 1.0758,
+            "ood_cat_pct": 21.8,
+            "n_nodes": 5
+          }
+        },
+        {
+          "selected_family": "hybrid_union",
+          "Exact8_v1": {
+            "id_rmse": 1.2474,
+            "ood_rmse": 1.2148,
+            "rare_dimer_rmse": 1.1433,
+            "ood_cat_pct": 22.2,
+            "n_nodes": 6
+          },
+          "ContPWM_v2": {
+            "id_rmse": 1.2529,
+            "ood_rmse": 1.4141,
+            "rare_dimer_rmse": 2.7719,
+            "ood_cat_pct": 16.8,
+            "n_nodes": 5
+          },
+          "Hybrid_Union": {
+            "id_rmse": 1.0044,
+            "ood_rmse": 0.9184,
+            "rare_dimer_rmse": 0.7622,
+            "ood_cat_pct": 9.6,
+            "n_nodes": 6
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 1.0044,
+            "ood_rmse": 0.9184,
+            "rare_dimer_rmse": 0.7622,
+            "ood_cat_pct": 9.6,
+            "n_nodes": 6
+          }
+        },
+        {
+          "selected_family": "hybrid_union",
+          "Exact8_v1": {
+            "id_rmse": 1.2615,
+            "ood_rmse": 1.323,
+            "rare_dimer_rmse": 2.797,
+            "ood_cat_pct": 15.0,
+            "n_nodes": 6
+          },
+          "ContPWM_v2": {
+            "id_rmse": 1.4179,
+            "ood_rmse": 1.5596,
+            "rare_dimer_rmse": 3.7977,
+            "ood_cat_pct": 25.6,
+            "n_nodes": 4
+          },
+          "Hybrid_Union": {
+            "id_rmse": 1.1877,
+            "ood_rmse": 1.1885,
+            "rare_dimer_rmse": 1.5795,
+            "ood_cat_pct": 12.2,
+            "n_nodes": 5
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 1.1877,
+            "ood_rmse": 1.1885,
+            "rare_dimer_rmse": 1.5795,
+            "ood_cat_pct": 12.2,
+            "n_nodes": 5
+          }
+        }
+      ]
+    },
+    "PartB_Degenerate_6to9bp_MPRA": {
+      "summary": {
+        "selected_families": [
+          "continuous_pwm",
+          "hybrid_union",
+          "continuous_pwm"
+        ],
+        "Exact8_v1": {
+          "ood_rmse_mean": 1.7699,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 35.93,
+          "n_nodes_mean": 4.67
+        },
+        "ContPWM_v2": {
+          "ood_rmse_mean": 1.3671,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 24.33,
+          "n_nodes_mean": 6.0
+        },
+        "Hybrid_Union": {
+          "ood_rmse_mean": 1.3557,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 23.93,
+          "n_nodes_mean": 7.33
+        },
+        "Unified_MDL_Selector": {
+          "ood_rmse_mean": 1.3605,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 24.0,
+          "n_nodes_mean": 6.0
+        }
+      },
+      "per_seed": [
+        {
+          "selected_family": "continuous_pwm",
+          "Exact8_v1": {
+            "id_rmse": 1.5925,
+            "ood_rmse": 1.8831,
+            "rare_dimer_rmse": 4.7689,
+            "ood_cat_pct": 35.2,
+            "n_nodes": 3
+          },
+          "ContPWM_v2": {
+            "id_rmse": 1.1288,
+            "ood_rmse": 1.3778,
+            "rare_dimer_rmse": 3.0027,
+            "ood_cat_pct": 22.4,
+            "n_nodes": 6
+          },
+          "Hybrid_Union": {
+            "id_rmse": 1.1152,
+            "ood_rmse": 1.3833,
+            "rare_dimer_rmse": 3.1103,
+            "ood_cat_pct": 22.8,
+            "n_nodes": 9
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 1.1288,
+            "ood_rmse": 1.3778,
+            "rare_dimer_rmse": 3.0027,
+            "ood_cat_pct": 22.4,
+            "n_nodes": 6
+          }
+        },
+        {
+          "selected_family": "hybrid_union",
+          "Exact8_v1": {
+            "id_rmse": 1.488,
+            "ood_rmse": 1.7377,
+            "rare_dimer_rmse": 4.0874,
+            "ood_cat_pct": 33.6,
+            "n_nodes": 5
+          },
+          "ContPWM_v2": {
+            "id_rmse": 1.0646,
+            "ood_rmse": 1.2658,
+            "rare_dimer_rmse": 2.611,
+            "ood_cat_pct": 25.0,
+            "n_nodes": 6
+          },
+          "Hybrid_Union": {
+            "id_rmse": 1.0505,
+            "ood_rmse": 1.246,
+            "rare_dimer_rmse": 2.5703,
+            "ood_cat_pct": 24.0,
+            "n_nodes": 6
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 1.0505,
+            "ood_rmse": 1.246,
+            "rare_dimer_rmse": 2.5703,
+            "ood_cat_pct": 24.0,
+            "n_nodes": 6
+          }
+        },
+        {
+          "selected_family": "continuous_pwm",
+          "Exact8_v1": {
+            "id_rmse": 1.4266,
+            "ood_rmse": 1.6889,
+            "rare_dimer_rmse": 2.4098,
+            "ood_cat_pct": 39.0,
+            "n_nodes": 6
+          },
+          "ContPWM_v2": {
+            "id_rmse": 0.9957,
+            "ood_rmse": 1.4576,
+            "rare_dimer_rmse": 4.1043,
+            "ood_cat_pct": 25.6,
+            "n_nodes": 6
+          },
+          "Hybrid_Union": {
+            "id_rmse": 1.0006,
+            "ood_rmse": 1.4379,
+            "rare_dimer_rmse": 4.1243,
+            "ood_cat_pct": 25.0,
+            "n_nodes": 7
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 0.9957,
+            "ood_rmse": 1.4576,
+            "rare_dimer_rmse": 4.1043,
+            "ood_cat_pct": 25.6,
+            "n_nodes": 6
+          }
+        }
+      ]
+    },
+    "PartC_Hybrid_ExactPlusDegenerate": {
+      "summary": {
+        "selected_families": [
+          "continuous_pwm",
+          "continuous_pwm",
+          "continuous_pwm"
+        ],
+        "Exact8_v1": {
+          "ood_rmse_mean": 1.6484,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 33.53,
+          "n_nodes_mean": 7.33
+        },
+        "ContPWM_v2": {
+          "ood_rmse_mean": 1.2244,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 20.47,
+          "n_nodes_mean": 6.67
+        },
+        "Hybrid_Union": {
+          "ood_rmse_mean": 1.2858,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 24.07,
+          "n_nodes_mean": 7.67
+        },
+        "Unified_MDL_Selector": {
+          "ood_rmse_mean": 1.2244,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 20.47,
+          "n_nodes_mean": 6.67
+        }
+      },
+      "per_seed": [
+        {
+          "selected_family": "continuous_pwm",
+          "Exact8_v1": {
+            "id_rmse": 1.5205,
+            "ood_rmse": 1.7698,
+            "rare_dimer_rmse": 3.6379,
+            "ood_cat_pct": 36.6,
+            "n_nodes": 8
+          },
+          "ContPWM_v2": {
+            "id_rmse": 1.1142,
+            "ood_rmse": 1.2651,
+            "rare_dimer_rmse": 2.561,
+            "ood_cat_pct": 22.2,
+            "n_nodes": 7
+          },
+          "Hybrid_Union": {
+            "id_rmse": 1.1768,
+            "ood_rmse": 1.3191,
+            "rare_dimer_rmse": 2.6785,
+            "ood_cat_pct": 25.6,
+            "n_nodes": 7
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 1.1142,
+            "ood_rmse": 1.2651,
+            "rare_dimer_rmse": 2.561,
+            "ood_cat_pct": 22.2,
+            "n_nodes": 7
+          }
+        },
+        {
+          "selected_family": "continuous_pwm",
+          "Exact8_v1": {
+            "id_rmse": 1.5292,
+            "ood_rmse": 1.616,
+            "rare_dimer_rmse": 3.0233,
+            "ood_cat_pct": 31.2,
+            "n_nodes": 7
+          },
+          "ContPWM_v2": {
+            "id_rmse": 1.1685,
+            "ood_rmse": 1.2403,
+            "rare_dimer_rmse": 2.6629,
+            "ood_cat_pct": 20.0,
+            "n_nodes": 6
+          },
+          "Hybrid_Union": {
+            "id_rmse": 1.2343,
+            "ood_rmse": 1.2983,
+            "rare_dimer_rmse": 2.7951,
+            "ood_cat_pct": 24.8,
+            "n_nodes": 8
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 1.1685,
+            "ood_rmse": 1.2403,
+            "rare_dimer_rmse": 2.6629,
+            "ood_cat_pct": 20.0,
+            "n_nodes": 6
+          }
+        },
+        {
+          "selected_family": "continuous_pwm",
+          "Exact8_v1": {
+            "id_rmse": 1.5861,
+            "ood_rmse": 1.5595,
+            "rare_dimer_rmse": 2.8093,
+            "ood_cat_pct": 32.8,
+            "n_nodes": 7
+          },
+          "ContPWM_v2": {
+            "id_rmse": 1.1464,
+            "ood_rmse": 1.1679,
+            "rare_dimer_rmse": 2.5056,
+            "ood_cat_pct": 19.2,
+            "n_nodes": 7
+          },
+          "Hybrid_Union": {
+            "id_rmse": 1.1996,
+            "ood_rmse": 1.2401,
+            "rare_dimer_rmse": 2.8023,
+            "ood_cat_pct": 21.8,
+            "n_nodes": 8
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 1.1464,
+            "ood_rmse": 1.1679,
+            "rare_dimer_rmse": 2.5056,
+            "ood_cat_pct": 19.2,
+            "n_nodes": 7
+          }
+        }
+      ]
+    },
+    "PartD_Planted_NULL": {
+      "summary": {
+        "selected_families": [
+          "null",
+          "null",
+          "null"
+        ],
+        "Exact8_v1": {
+          "ood_rmse_mean": 0.0047,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0
+        },
+        "ContPWM_v2": {
+          "ood_rmse_mean": 0.0047,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0
+        },
+        "Hybrid_Union": {
+          "ood_rmse_mean": 0.0047,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0
+        },
+        "Unified_MDL_Selector": {
+          "ood_rmse_mean": 0.0047,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0
+        }
+      },
+      "per_seed": [
+        {
+          "selected_family": "null",
+          "Exact8_v1": {
+            "id_rmse": 0.0053,
+            "ood_rmse": 0.0053,
+            "rare_dimer_rmse": 0.0053,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "ContPWM_v2": {
+            "id_rmse": 0.0053,
+            "ood_rmse": 0.0053,
+            "rare_dimer_rmse": 0.0053,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "Hybrid_Union": {
+            "id_rmse": 0.0053,
+            "ood_rmse": 0.0053,
+            "rare_dimer_rmse": 0.0053,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 0.0053,
+            "ood_rmse": 0.0053,
+            "rare_dimer_rmse": 0.0053,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          }
+        },
+        {
+          "selected_family": "null",
+          "Exact8_v1": {
+            "id_rmse": 0.0023,
+            "ood_rmse": 0.0023,
+            "rare_dimer_rmse": 0.0023,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "ContPWM_v2": {
+            "id_rmse": 0.0023,
+            "ood_rmse": 0.0023,
+            "rare_dimer_rmse": 0.0023,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "Hybrid_Union": {
+            "id_rmse": 0.0023,
+            "ood_rmse": 0.0023,
+            "rare_dimer_rmse": 0.0023,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 0.0023,
+            "ood_rmse": 0.0023,
+            "rare_dimer_rmse": 0.0023,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          }
+        },
+        {
+          "selected_family": "null",
+          "Exact8_v1": {
+            "id_rmse": 0.0064,
+            "ood_rmse": 0.0064,
+            "rare_dimer_rmse": 0.0064,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "ContPWM_v2": {
+            "id_rmse": 0.0064,
+            "ood_rmse": 0.0064,
+            "rare_dimer_rmse": 0.0064,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "Hybrid_Union": {
+            "id_rmse": 0.0064,
+            "ood_rmse": 0.0064,
+            "rare_dimer_rmse": 0.0064,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 0.0064,
+            "ood_rmse": 0.0064,
+            "rare_dimer_rmse": 0.0064,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          }
+        }
+      ]
+    },
+    "PartE_RandomACGT_NULL": {
+      "summary": {
+        "selected_families": [
+          "null",
+          "null",
+          "null"
+        ],
+        "Exact8_v1": {
+          "ood_rmse_mean": 0.006,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0
+        },
+        "ContPWM_v2": {
+          "ood_rmse_mean": 0.006,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0
+        },
+        "Hybrid_Union": {
+          "ood_rmse_mean": 0.006,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0
+        },
+        "Unified_MDL_Selector": {
+          "ood_rmse_mean": 0.006,
+          "rare_e5_mean": 0.0,
+          "cat_pct_mean": 0.0,
+          "n_nodes_mean": 0.0
+        }
+      },
+      "per_seed": [
+        {
+          "selected_family": "null",
+          "Exact8_v1": {
+            "id_rmse": 0.0047,
+            "ood_rmse": 0.0047,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "ContPWM_v2": {
+            "id_rmse": 0.0047,
+            "ood_rmse": 0.0047,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "Hybrid_Union": {
+            "id_rmse": 0.0047,
+            "ood_rmse": 0.0047,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 0.0047,
+            "ood_rmse": 0.0047,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          }
+        },
+        {
+          "selected_family": "null",
+          "Exact8_v1": {
+            "id_rmse": 0.0004,
+            "ood_rmse": 0.0004,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "ContPWM_v2": {
+            "id_rmse": 0.0004,
+            "ood_rmse": 0.0004,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "Hybrid_Union": {
+            "id_rmse": 0.0004,
+            "ood_rmse": 0.0004,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 0.0004,
+            "ood_rmse": 0.0004,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          }
+        },
+        {
+          "selected_family": "null",
+          "Exact8_v1": {
+            "id_rmse": 0.0129,
+            "ood_rmse": 0.0129,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "ContPWM_v2": {
+            "id_rmse": 0.0129,
+            "ood_rmse": 0.0129,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "Hybrid_Union": {
+            "id_rmse": 0.0129,
+            "ood_rmse": 0.0129,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          },
+          "Unified_MDL_Selector": {
+            "id_rmse": 0.0129,
+            "ood_rmse": 0.0129,
+            "rare_dimer_rmse": 0.0,
+            "ood_cat_pct": 0.0,
+            "n_nodes": 0
+          }
+        }
+      ]
+    }
+  }
+}
