@@ -24,6 +24,27 @@ This document is the exact machine-actionable specification for calling, extendi
   - Persistent Steerable Multi-Round Session (pure JSON persistence, zero pickle): `from san.session import SANSession, SessionBudget, FeatureSpec, InterventionRecord, RoundReport, make_feature_spec`
   - Stall-Triggered Visionary Escape, Manifold Controls & Advice Deviation (pure stdlib + NumPy, zero Torch/SciPy): `from san.visionary import PriorEffortField, VisionaryEscapeSolver, VisionaryDestructor, VisionaryDirectionProposer, VisionaryJump, EscapeReport, SubtractiveVisionOperator, StereotypicVisionOperator, NestedMacroInvariantOperator, VALID_VISION_MODES, SigmaInvControlProjector, ControlProjectionResult, OrthogonalCraftAxisOperator, run_advice_deviation_ladder, DeviationReport, VisionaryAdviser, AdviceDeviationAdviser, VALID_DEVIATION_MODES, bessel_ratio_vmf, optimal_vmf_kappa, sample_vmf_sphere, sample_beyond_horizon_radius`
   - MDL-Gated Online Node Registry, Bit Attribution & Dudkin–Ershov Hierarchy Selector (pure stdlib + NumPy, zero Torch/SciPy): `from san.hasa import DualAutoseedNodeRegistry, OnlineNodeIngestionDecision, BitAttributionCertificate, HierarchyMDLSelection, dudkin_ershov_hierarchy_mdl_select`
+  - **Certified Numeric Residual Injector (`SAN`, pure NumPy, `san.core.Predictor` + `HasRules`):** `from san.hasa import CertifiedResidualInjector, inject_certified_residual` — wraps `LongTailPWMStabilizer`; `predict(X, base_pred=...) -> san.core.Prediction`; reports `has_formal_guarantee=True`, `guarantee_tier="lean_mdl_fwer_pfer"`, scale-invariant `base_orth_cosine`, `explain_terms()`, `get_rules()`, and `to_hasa_pillar()`.
+  - **Cross-Domain Semantic Composer (`SC`, pure stdlib + NumPy, strictly decoupled — `import san.visionary` MUST NOT import `san.hasa`):** `from san.visionary import SemanticComposer, StructuralConcept, CompositionBlueprint, ConflictResolution` — `compose(instruction=..., base=..., inject=..., target_medium=..., mode=..., context_gate=..., llm_fn=...) -> CompositionBlueprint` (`has_formal_guarantee=False`, `guarantee_tier="structural_heuristic_no_fwer"`, 7D domain-neutral structural vector, supports `nested_inject`, `orthogonal_fuse`, and `contrast_peel`; lazy bridge `compose_numeric(X, y, ...)` raises `ValueError` if either `X` or `y` is `None`).
+
+### Quick Selector & 3-Line Contracts (`SAN` vs. `SC`)
+
+| Use Case | Entry Point | Return Type | `has_formal_guarantee` |
+|---|---|---|---|
+| Numeric residual / long-tail feature / prior injection on `(X, y)` | `san.hasa.inject_certified_residual(X, y, ...)` | `CertifiedResidualInjector` (`Predictor` → `Prediction`) | `True` (`lean_mdl_fwer_pfer`) |
+| Full multi-cycle symbolic + EKI orchestration | `san.hasa.HASAOrchestrator` | `HASARunReport` | `True` (`Tier0Gatekeeper` Kraft MDL) |
+| Cross-domain semantic / structural composition (no numeric `y`) | `san.visionary.SemanticComposer().compose(...)` | `CompositionBlueprint` | `False` (`structural_heuristic_no_fwer`) |
+
+```python
+# Certified Numeric Injector (SAN)
+from san.hasa import inject_certified_residual
+inj = inject_certified_residual(X_tr, y_tr, base_pred=base_tr, fp_tolerance=0.05)
+pred = inj.predict(X_te, base_pred=base_te)  # san.core.Prediction; inj.get_rules()
+
+# Cross-Domain Semantic Composer (SC)
+from san.visionary import SemanticComposer
+bp = SemanticComposer().compose("Peel baroque shred from Yngwie")  # mode == "contrast_peel"
+```
 - **Adding a New Learning Algorithm (Zero Inheritance Required):**
   - Implement `predict(X) -> np.ndarray | Prediction` (`Predictor`) for offline models, or `predict_one(x)` / `observe(x, y)` / `revise()` / `start_episode()` (`OnlineLearner`) for online models, or `propose(data, residuals, current_rules)` (`FeatureProposer`) to plug into ASA.
   - Rules, uncertainty decompositions, MDL accounting, and checkpointing are strictly optional; never fabricate dummy rules for continuous architectures.

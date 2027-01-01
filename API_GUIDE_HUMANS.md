@@ -19,6 +19,31 @@
 | **Interactive Multi-Round Session & Advisers** — persistent steerable discovery | `from san.session import SANSession, SessionBudget` · `from san.advisers import AlgorithmicAdviser, OptunaStrategyAdviser, CPSATCombinatorialAdviser, ReasoningHelperAdviser, LLMAdviser, MockLLMProvider, HumanAdviser, CompositeAdviser` | Optional persistent sessions (`step`/`run`/`ask`/`tell`/`pause`/`save`/`load`/`rollback`) with independent `val_confirm` Kraft gating, `reasoning_helper` F03–F47 + 2D `MaturityPolicy` audits, zero arbitrary code execution, `$0.00` default cost guard, and async human JSON suspension. |
 | **Stall-Triggered Visionary Escape, $\Sigma^{-1}$ Controls & Craft Axis** — clear blocks beyond horizon, whiten multi-axis controls & test advice | `from san.visionary import PriorEffortField, VisionaryEscapeSolver, VisionaryDestructor, SubtractiveVisionOperator, StereotypicVisionOperator, NestedMacroInvariantOperator, SigmaInvControlProjector, OrthogonalCraftAxisOperator, run_advice_deviation_ladder, VisionaryAdviser, AdviceDeviationAdviser` | Pure stdlib + NumPy: 4 geometric visionary modes (`expansive`, `subtractive`, `stereotypic`, `nested`), $\Sigma^{-1}$ orthogonal multi-control projection with continuous `RELAX` dial, orthogonal micro-craft (`LIVE!/HAND-MADE!`) axis with zero primary drift, and `lazy_on_stall` 4-stage Advice-Deviation Ladder. |
 | **MDL-Gated Online Node Codec & Hierarchy Selector** — reversible lifelong nodes, bit attribution & Dudkin–Ershov stopping | `from san.hasa import DualAutoseedNodeRegistry, dudkin_ershov_hierarchy_mdl_select, BitAttributionCertificate` | Pure stdlib + NumPy: 3-level Dual Autoseed Codec with split-half OOS MDL novelty gate (`ΔL_MDL < 0`, zero false node bloat, `rollback_node`), exact leave-one-source-out bit attribution (`Δb(S)`), and parameter-free Dudkin–Ershov / MDL hierarchical stopping selector (`K=1..N` + nested `K_macro → K_micro`). |
+| **Certified Numeric Feature & Prior Injector (`SAN`)** — inject sparse long-tail features/priors into any `(X, y)` model with formal guarantees | `from san.hasa import CertifiedResidualInjector, inject_certified_residual` | Pure NumPy (`san.core.Predictor` + `HasRules`, returns `san.core.Prediction`): 4-stage alpha-spending/PFER `fp_tolerance` dial, `groups=` domain-safe confirm, scale-invariant affine-orthogonal residual (`|cos(f_base, Δf)| ≈ 0`), monotone Two-Part Holdout MDL, and zero-damage noise rejection (`has_formal_guarantee=True`). |
+| **Cross-Domain Semantic Composer (`SC`)** — orthogonal nested / fused / peeled composition across arbitrary concepts & media | `from san.visionary import SemanticComposer` | Pure stdlib + NumPy (zero `san.hasa` import): parses natural-language directives (`nested_inject`, `orthogonal_fuse`, `contrast_peel`), computes 7D domain-neutral orthogonality, resolves axis clashes by macro/micro nesting, and emits executable prompts + GIGO checks (`has_formal_guarantee=False`). |
+
+### Which One Should I Use? (SAN vs. SC Quick Decision Table)
+
+| Task | Use | Guarantee |
+| :--- | :--- | :--- |
+| **Inject candidate features or *in vitro* priors into a numeric `(X, y)` model** (DNA PWMs, protein DMS, finance) | `san.hasa.CertifiedResidualInjector` / `inject_certified_residual` | **`has_formal_guarantee = True`** (Lean-verified 4-stage PFER/FWER + Holdout MDL + zero-damage gate) |
+| **Run a full multi-cycle symbolic + EKI discovery mission** | `san.hasa.HASAOrchestrator` + `san.session.SANSession` | **`has_formal_guarantee = True`** (`Tier0Gatekeeper` + Kraft/Ville MDL) |
+| **Compose cross-domain styles, media, or conceptual directives** (*"Inject Yngwie into Moore guitar solo, nested"*, *"Combine drum and bass with pointillism for poetry"*) | `san.visionary.SemanticComposer` | **`has_formal_guarantee = False`** (structural orthogonality + conflict nesting + GIGO checklist; no numeric `y`) |
+
+### 3-Line Quickstarts: Certified Numeric Injector (`SAN`) & Semantic Composer (`SC`)
+```python
+# 1. Certified Numeric Feature / Prior Injector (returns `san.core.Prediction`, zero Torch!)
+from san.hasa import inject_certified_residual
+
+inj = inject_certified_residual(X_tr, y_tr, base_pred=base_tr, groups=domains, fp_tolerance=0.05)
+pred = inj.predict(X_te, base_pred=base_te)   # pred.mean, pred.uncertainty; inj.explain_terms(), inj.get_rules()
+
+# 2. Cross-Domain Semantic Composer (standalone `san.visionary`, zero `san.hasa` import!)
+from san.visionary import SemanticComposer
+
+bp = SemanticComposer().compose("Combine drum and bass with pointillism for poetry")
+print(bp.has_formal_guarantee, bp.orthogonality_score, bp.structured_prompt)
+```
 
 ### Minimal Composition Example (Any Algorithm + ITSA + Causal Eval)
 ```python

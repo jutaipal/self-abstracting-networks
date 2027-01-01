@@ -27,8 +27,6 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
-from san.hasa.topology import HolmManifoldPeeler, _standardize
-
 
 @dataclass
 class CreativityDecomposition:
@@ -146,6 +144,8 @@ class ThreeCreativityVectors:
         return Vt[:r] if r > 0 else np.zeros((0, M.shape[1]))
 
     def fit(self, X: np.ndarray, shard_labels: Optional[Sequence[Any]] = None) -> "ThreeCreativityVectors":
+        from san.hasa.topology import HolmManifoldPeeler, _standardize
+
         X = np.asarray(X, dtype=np.float64)
         n, d = X.shape
         Xs, mu, sd, _ = _standardize(X)

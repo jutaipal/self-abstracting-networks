@@ -1,19 +1,21 @@
-"""Stall-Triggered Visionary Escape Solver (`san.visionary`).
+"""Stall-Triggered Visionary Escape Solver & Cross-Domain Semantic Composer (`san.visionary`).
 
-Pure stdlib + NumPy optional specialist module unifying:
-  - `PriorEffortField`: prior-effort masking, sell-out density gradient `v_sell(z0)`,
-    uninhabitable zero-variance constraint filtering, realizable road-less-travelled
-    axis weights, negative-PMI forbidden-hole pairs, outward bulge cues, and directional
-    prior horizon `H_prior(z0, d)`.
-  - `VisionaryEscapeSolver`: ONE stall-triggered escape solver combining beyond-horizon
-    (`R >= R_min > H_curr`) sparse (`s in {1, 2, 3} << D`) vague-vision vMF cones,
-    forbidden-hole jumps, minimax Warp-11 sparse teleportation (`kappa = 0`), adaptive
-    basin-escape escalation (`R <- 2R`), and a Kraft-accounted `VisionaryDestructor`.
-  - `VisionaryDirectionProposer`: thin `san.core.FeatureProposer` adapter for ASA.
-  - `run_advice_deviation_ladder`: light 4-stage anti-slop ladder (`follow` -> `perturbed`
-    -> `orthogonal` + `reverse` -> `out_of_advice` Warp 11) defaulting to `lazy_on_stall`.
-  - `VisionaryAdviser` & `AdviceDeviationAdviser`: `san.advisers.Adviser`-compatible
-    anti-centroid counterweight and lightweight deviation wrapper for any LLM/human adviser.
+Pure stdlib + NumPy standalone specialist module (zero PyTorch, zero `san.hasa` import):
+  - `SemanticComposer` (**SC API**): lightweight cross-domain structural composer
+    (`nested_inject`, `orthogonal_fuse`, `contrast_peel`) with 7D domain-neutral orthogonality,
+    conflict-nesting rules, context-gates, and GIGO coherence checks (`has_formal_guarantee=False`).
+    Quickstart (2 lines):
+        from san.visionary import SemanticComposer
+        bp = SemanticComposer().compose("Inject Yngwie into Moore guitar solo, nested")
+  - **Which one should I use?**
+      * Cross-domain / natural-language / artistic composition (no numeric `y`) ->
+        `san.visionary.SemanticComposer` (`has_formal_guarantee=False`).
+      * Certified numeric feature/prior injection on `(X, y)` (DNA, proteins, finance) ->
+        `san.hasa.CertifiedResidualInjector` / `san.hasa.inject_certified_residual` (`has_formal_guarantee=True`).
+      * Full multi-cycle discovery mission -> `san.hasa.HASAOrchestrator`.
+  - `PriorEffortField`, `VisionaryEscapeSolver`, `VisionaryDestructor`, `ThreeCreativityVectors`,
+    `SigmaInvControlProjector`, `OrthogonalCraftAxisOperator`, `run_advice_deviation_ladder`,
+    `VisionaryAdviser`, and `AdviceDeviationAdviser`.
 """
 from __future__ import annotations
 

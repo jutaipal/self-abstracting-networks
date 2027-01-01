@@ -1,19 +1,50 @@
-"""Tests for unified `SemanticComposer` covering BOTH execution paths:
-  1. Cross-domain semantic path (`has_formal_guarantee=False`):
-       - "Inject Yngvie into Moore guitar solo, nested"
-       - "Combine pointillism with drum and bass for writiting poetry"
-       - Unseen custom concept graceful handling + optional `llm_fn` callback.
-  2. Certified quantitative path (`has_formal_guarantee=True`, `guarantee_tier="lean_mdl_fwer_pfer"`):
-       - Direct numeric `compose(X=..., y=...)` on `PWM500`,
-       - Nested affine-orthogonal injection into an existing `base_pred` (`<base_pred, Δf> = 0`),
-       - Zero-damage rejection when candidate features are pure noise!
+"""Comprehensive verification tests for decoupled `SemanticComposer` (`san.visionary`)
+and `CertifiedResidualInjector` / `inject_certified_residual` (`san.hasa`).
+
+Verifies every architectural and regression requirement:
+  1. Strict module decoupling (subprocess isolation: `import san.visionary` NEVER imports `san.hasa` or `torch`).
+  2. SemanticComposer modes & bug fixes:
+       - "Inject Yngvie into Moore guitar solo, nested" (fuzzy spelling match without hardcoded typos!),
+       - "Combine drum and bass with pointillism for poetry" (reversed order with multi-word alias!),
+       - "Peel Yngwie from Gary Moore" / "Peel baroque shred from Yngwie" (`contrast_peel` emits genuine subtraction rules!),
+       - Domain-neutral 7D structural vector (no arbitrary music/visual_art bias!).
+  3. Certified numeric injector (`san.hasa.CertifiedResidualInjector` + `inject_certified_residual`):
+       - Implements `san.core.Predictor` (returns `san.core.Prediction`) and `san.core.HasRules` (`get_rules()`),
+       - Scale-invariant cosine orthogonality (`|cos(f_base_c, Δf_orth)| < 1e-10`),
+       - Does NOT label arbitrary datasets `"biophysics"`,
+       - Recovers PWM500 (`R² > 0.96`), boosts base predictor (`+0.10 R²`), and rejects pure noise with zero damage,
+       - `SemanticComposer.compose_numeric(X=..., y=None)` raises a clear `ValueError`.
 """
 from __future__ import annotations
 
+import subprocess
+import sys
 import numpy as np
+import pytest
 
-from san.hasa import make_pwm500_long_tail_benchmark
-from san.visionary import SemanticComposer
+from san.core import HasRules, Prediction, Predictor
+from san.hasa import (
+    CertifiedResidualInjector,
+    inject_certified_residual,
+    make_pwm500_long_tail_benchmark,
+)
+from san.visionary import SemanticComposer, StructuralConcept
+
+
+def test_san_visionary_import_is_strictly_decoupled_from_san_hasa_and_torch():
+    """Subprocess isolation check: `import san.visionary` MUST NOT pull in `san.hasa` or `torch`."""
+    code = (
+        "import sys; import san.visionary; "
+        "from san.visionary import SemanticComposer; "
+        "bp = SemanticComposer().compose('Combine drum and bass with pointillism for poetry'); "
+        "assert 'san.hasa' not in sys.modules, f'Unexpected san.hasa import: {[k for k in sys.modules if k.startswith(\"san.hasa\")]}'; "
+        "assert 'torch' not in sys.modules; "
+        "assert bp.has_formal_guarantee is False; "
+        "print('DECOUPLED_OK')"
+    )
+    res = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=False)
+    assert res.returncode == 0, f"Subprocess decoupling check failed:\nSTDOUT: {res.stdout}\nSTDERR: {res.stderr}"
+    assert "DECOUPLED_OK" in res.stdout
 
 
 def test_semantic_composer_yngwie_into_moore_nested():
@@ -26,100 +57,152 @@ def test_semantic_composer_yngwie_into_moore_nested():
     assert bp.target_medium == "music"
     assert bp.has_formal_guarantee is False
     assert bp.guarantee_tier == "structural_heuristic_no_fwer"
-    assert bp.orthogonality_score > 0.30
+    assert bp.orthogonality_score > 0.25
     conflict_axes = {c.axis for c in bp.conflicts}
     assert {"granularity", "timescale", "density"}.issubset(conflict_axes)
     assert len(bp.locked_crystal_invariants) >= 2
     assert len(bp.context_gates) >= 1
     assert "FORMAL GUARANTEE: False" in bp.structured_prompt
     assert bp.rendered_output is None
+    # Blueprint stays cleanly decoupled from numeric fields
+    assert not hasattr(bp, "numeric_injector")
 
 
-def test_semantic_composer_pointillism_dnb_poetry_and_llm_callback():
+def test_semantic_composer_reversed_order_multiword_alias_and_spelling_tolerance():
+    """Reversed order 'Combine drum and bass with pointillism for poetry' MUST NOT split 'drum and bass' on 'and'."""
     comp = SemanticComposer()
-    seen_prompts = []
+    bp_rev = comp.compose("Combine drum and bass with pointillism for poetry")
+    bp_fwd = comp.compose("Combine pointillism with drum and bass for poetry")
 
-    def fake_llm(prompt: str) -> str:
-        seen_prompts.append(prompt)
-        return "rust. spark. iron— // sub-low hum // click-tick-flash."
+    assert bp_rev.mode == "orthogonal_fuse"
+    assert bp_rev.target_medium == "poetry"
+    assert {c.name for c in bp_rev.injected_concepts} == {"drum_and_bass", "pointillism"}
+    assert {c.name for c in bp_fwd.injected_concepts} == {"drum_and_bass", "pointillism"}
+    assert abs(bp_rev.orthogonality_score - bp_fwd.orthogonality_score) < 1e-12
 
-    bp = comp.compose(
-        "combine pointillism with drum and bass for writiting poetry",
-        llm_fn=fake_llm,
-    )
-    assert bp.mode == "orthogonal_fuse"
-    assert bp.base_concept is None
-    assert {c.name for c in bp.injected_concepts} == {"pointillism", "drum_and_bass"}
-    assert bp.target_medium == "poetry"
+    # Minor spelling variants still resolve cleanly without hardcoded typo aliases
+    bp_typo = comp.compose("combine pointillism with drum and bass for writiting poetry")
+    assert bp_typo.target_medium == "poetry"
+    assert {c.name for c in bp_typo.injected_concepts} == {"drum_and_bass", "pointillism"}
+
+
+def test_semantic_composer_contrast_peel_emits_genuine_subtraction_rules():
+    """'Peel X from Y' MUST enter `contrast_peel` mode and emit explicit subtraction/peeling rules."""
+    comp = SemanticComposer()
+    bp = comp.compose("Peel Yngwie from Gary Moore")
+
+    assert bp.mode == "contrast_peel"
+    assert bp.base_concept is not None and bp.base_concept.name == "gary_moore_solo"
+    assert len(bp.injected_concepts) == 1 and bp.injected_concepts[0].name == "yngwie_malmsteen"
     assert bp.has_formal_guarantee is False
-    assert any("pointillism -> poetry" in p for p in bp.target_projections)
-    assert any("drum_and_bass -> poetry" in p for p in bp.target_projections)
-    assert len(seen_prompts) == 1
-    assert bp.rendered_output == "rust. spark. iron— // sub-low hum // click-tick-flash."
+    assert all("PEEL / SUBTRACT" in r for r in bp.nested_injection_rules)
+    assert not any("Inject [" in r for r in bp.nested_injection_rules)
+    assert any("[residual:gary_moore_solo]" in inv for inv in bp.locked_crystal_invariants)
+    assert any("Subtraction audit" in g for g in bp.gigo_coherence_checks)
+    assert "CONTRAST-PEEL SUBTRACTION OPERATORS" in bp.structured_prompt
 
-    # Graceful handling of unseen custom concepts (never crashes!)
-    bp_custom = comp.compose("Inject brutalism into haiku, nested")
-    assert bp_custom.has_formal_guarantee is False
-    assert bp_custom.base_concept is not None and bp_custom.base_concept.name == "haiku"
-    assert bp_custom.injected_concepts[0].name == "brutalism"
+    # Also test arbitrary unseen X/Y ("Peel ornament from brutalism")
+    bp2 = comp.compose("Peel ornament from brutalism")
+    assert bp2.mode == "contrast_peel"
+    assert bp2.base_concept is not None and bp2.base_concept.name == "brutalism"
+    assert bp2.injected_concepts[0].name == "ornament"
+    assert any("PEEL / SUBTRACT" in r for r in bp2.nested_injection_rules)
 
 
-def test_semantic_composer_certified_numeric_path_direct_and_nested_base_pred():
+def test_structural_concept_vector_is_domain_neutral():
+    """Two concepts with identical structural axes in different domains MUST have identical 7D vectors."""
+    c_music = StructuralConcept(
+        name="a", domain="music", granularity="continuous", timescale="slow_macro",
+        topology="linear_arc", density=0.4, syncopation=0.2, tension=0.6,
+    )
+    c_art = StructuralConcept(
+        name="b", domain="visual_art", granularity="continuous", timescale="slow_macro",
+        topology="linear_arc", density=0.4, syncopation=0.2, tension=0.6,
+    )
+    v1, v2 = c_music.to_vector(), c_art.to_vector()
+    assert len(v1) == 7
+    np.testing.assert_allclose(v1, v2, atol=1e-12)
+
+
+def test_compose_numeric_requires_both_X_and_y():
     comp = SemanticComposer()
+    X_dummy = np.zeros((50, 4))
+    y_dummy = np.zeros(50)
+    with pytest.raises(ValueError, match="BOTH `X` and `y`"):
+        comp.compose_numeric(X=X_dummy, y=None)
+    with pytest.raises(ValueError, match="BOTH `X` and `y`"):
+        comp.compose_numeric(X=None, y=y_dummy)
+
+
+def test_certified_residual_injector_predictor_contract_scale_invariant_and_zero_damage():
+    """Verify `CertifiedResidualInjector` / `inject_certified_residual`:
+      - implements `san.core.Predictor` (returns `san.core.Prediction`) & `HasRules`,
+      - scale-invariant cosine orthogonality (`|cos| < 1e-10`) even when base_pred is scaled by 1e4!,
+      - never hardcodes 'biophysics' on arbitrary datasets,
+      - recovers PWM500 (`R² > 0.96`), boosts base predictor, and rejects pure noise with zero damage.
+    """
     data = make_pwm500_long_tail_benchmark(n_samples=1200, n_pwms=500, noise_std=0.25, seed=2027)
     X_tr, y_tr = data["X"][:960], data["y_noisy"][:960]
     X_te, y_te = data["X"][960:], data["y_clean"][960:]
     fnames = [f"PWM_{i}" for i in range(500)]
 
-    # 1. Direct certified numeric composition (`has_formal_guarantee == True`)
-    bp_num = comp.compose(
-        "Fit PWM500 with strict FWER",
-        X=X_tr,
-        y=y_tr,
-        feature_names=fnames,
-        fp_tolerance=0.05,
-        seed=2027,
-    )
-    assert bp_num.has_formal_guarantee is True
-    assert bp_num.guarantee_tier == "lean_mdl_fwer_pfer"
-    assert bp_num.numeric_report is not None and bp_num.numeric_report.mdl_monotone_ok is True
-    r2_te = float(1.0 - np.mean((y_te - bp_num.predict(X_te)) ** 2) / np.var(y_te))
+    # 1. Direct certified fit via 2-line API
+    inj = inject_certified_residual(X_tr, y_tr, feature_names=fnames, fp_tolerance=0.05, seed=2027)
+    assert isinstance(inj, Predictor)
+    assert isinstance(inj, HasRules)
+    assert inj.has_formal_guarantee is True
+    assert inj.guarantee_tier == "lean_mdl_fwer_pfer"
+    assert inj.report_ is not None and inj.report_.stabilizer_report.mdl_monotone_ok is True
+    assert "biophysics" not in str(inj.report_.to_dict()).lower()
+
+    pred = inj.predict(X_te)
+    assert isinstance(pred, Prediction)
+    assert pred.metadata["has_formal_guarantee"] is True
+    r2_te = float(1.0 - np.mean((y_te - pred.mean) ** 2) / np.var(y_te))
     assert r2_te > 0.96
-    assert any("PWM_" in term for term in bp_num.explain_terms())
+    assert any("PWM_" in term for term in inj.explain_terms())
+    rules = inj.get_rules()
+    assert len(rules) >= 15
 
-    # 2. Nested affine-orthogonal injection into an existing base predictor (e.g. only common PWMs 0..5!)
-    base_tr = X_tr[:, :6] @ np.array([2.4, -2.1, 1.9, -1.7, 1.6, -1.5])
-    base_te = X_te[:, :6] @ np.array([2.4, -2.1, 1.9, -1.7, 1.6, -1.5])
-    r2_base = float(1.0 - np.mean((y_te - base_te) ** 2) / np.var(y_te))
+    # 2. Scale-invariant affine-orthogonal nested injection into an existing base_pred (scaled 1000x!)
+    scale_f = 1000.0
+    base_tr = scale_f * (X_tr[:, :6] @ np.array([2.4, -2.1, 1.9, -1.7, 1.6, -1.5]))
+    base_te = scale_f * (X_te[:, :6] @ np.array([2.4, -2.1, 1.9, -1.7, 1.6, -1.5]))
+    y_tr_s = scale_f * y_tr
+    y_te_s = scale_f * y_te
+    r2_base = float(1.0 - np.mean((y_te_s - base_te) ** 2) / np.var(y_te_s))
 
-    bp_nest = comp.compose(
-        "Inject long-tail PWMs into base crystal, nested",
+    inj_nest = SemanticComposer().compose_numeric(
         X=X_tr,
-        y=y_tr,
+        y=y_tr_s,
         base_pred=base_tr,
         feature_names=fnames,
         fp_tolerance=0.05,
         seed=2027,
     )
-    assert bp_nest.has_formal_guarantee is True
-    assert bp_nest.base_injection_accepted is True
-    assert bp_nest.base_orth_dot < 1e-8
-    pred_nest = bp_nest.predict(X_te, base_pred=base_te)
-    r2_nest = float(1.0 - np.mean((y_te - pred_nest) ** 2) / np.var(y_te))
+    assert isinstance(inj_nest, CertifiedResidualInjector)
+    assert inj_nest.has_formal_guarantee is True
+    assert inj_nest.report_ is not None
+    assert inj_nest.report_.base_injection_accepted is True
+    assert inj_nest.report_.base_orth_cosine < 1e-10  # Scale-invariant even at 1000x scale!
+    assert inj_nest.report_.orthogonality_score > 0.999999
+    pred_nest = inj_nest.predict(X_te, base_pred=base_te)
+    assert isinstance(pred_nest, Prediction)
+    r2_nest = float(1.0 - np.mean((y_te_s - pred_nest.mean) ** 2) / np.var(y_te_s))
     assert r2_nest > r2_base + 0.10
 
     # 3. Pure-noise candidate features injected into base_pred -> zero-damage rejection!
     rng = np.random.default_rng(777)
     X_noise_tr = rng.normal(0.0, 1.0, size=(len(X_tr), 40))
     X_noise_te = rng.normal(0.0, 1.0, size=(len(X_te), 40))
-    bp_noise = comp.compose(
-        "Inject pure noise into base crystal, nested",
-        X=X_noise_tr,
-        y=y_tr,
-        base_pred=base_tr,
+    inj_noise = inject_certified_residual(
+        X_noise_tr,
+        y_tr,
+        base_pred=base_tr / scale_f,
         fp_tolerance=0.05,
         seed=777,
     )
-    assert bp_noise.has_formal_guarantee is True
-    assert bp_noise.base_injection_accepted is False
-    np.testing.assert_allclose(bp_noise.predict(X_noise_te, base_pred=base_te), base_te, atol=1e-12)
+    assert inj_noise.has_formal_guarantee is True
+    assert inj_noise.report_ is not None and inj_noise.report_.base_injection_accepted is False
+    pred_noise = inj_noise.predict(X_noise_te, base_pred=base_te / scale_f)
+    np.testing.assert_allclose(pred_noise.mean, base_te / scale_f, atol=1e-12)

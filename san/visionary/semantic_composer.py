@@ -1,45 +1,25 @@
 """Cross-Domain Structural Semantic Composer (`san.visionary.semantic_composer`).
 
-Pure Python + NumPy (zero PyTorch / external API dependencies).
+Pure Python + NumPy (zero PyTorch, zero `san.hasa` top-level import — strictly decoupled!).
 
-Translates our verified **Crystal + Orthogonal Nested Residual + Context-Gate + GIGO Guard**
-composition grammar into a general-purpose, LLM-agnostic **Semantic Composer** for
-structured cross-domain creation — e.g.:
+Translates our **Crystal + Orthogonal Nested Residual + Context-Gate + Contrast-Peel + GIGO Guard**
+composition grammar into a general-purpose, LLM-agnostic **Semantic Composer** for structured
+cross-domain creation, e.g.:
   - `"Inject Yngwie into Moore guitar solo, nested"`
-  - `"Combine pointillism with drum and bass for writing poetry"`
+  - `"Combine drum and bass with pointillism for poetry"`
+  - `"Peel baroque shred from Yngwie"`
 
-Design principles (honest separation of math vs. semantics):
-  1. **Structural Invariants & Numerical Orthogonality:**
-     Each concept/style carries explicit cross-modal structural axes (`granularity`,
-     `timescale`, `topology`, `density`, `syncopation`, `harmonic_tension`, `dynamics`,
-     `abstraction_level`) mapped to an 8D unit-scaled structural vector, allowing exact
-     computation of pairwise orthogonality (`1 - |cos|`) and direct axis conflicts.
-  2. **Conflict Resolution via Macro/Micro Nesting (Not Naive Averaging):**
-     When two styles conflict on an axis (e.g., `slow_macro` vs. `fast_micro`, or
-     `continuous` vs. `discrete_atomic`), naive blending produces mud/slop. Instead,
-     `SemanticComposer` locks the Base's macro invariants (`Crystal`), strips conflicting
-     macro overrides from the injected source (`⟨f_base, Δf⟩ = 0`), and nests the source's
-     motifs strictly inside residual / transitional slots behind an explicit **Context-Gate**.
-  3. **GIGO Anti-Slop Guard:**
-     Emits explicit coherence checks so cross-modal fusions preserve target-medium intelligibility
-     and fail closed if all sources collapse to degenerate/identical axes (`orthogonality ≈ 0`).
-  4. **LLM-Agnostic Execution:**
-     Works standalone (returning a complete, inspectable `CompositionBlueprint` + executable
-     `structured_prompt`), OR executes end-to-end when supplied with any callable
-     `llm_fn: Callable[[str], str]`. Never fabricates fake prose when `llm_fn` is omitted.
+For certified quantitative feature/prior injection on numeric `(X, y)` datasets, use
+`san.hasa.CertifiedResidualInjector` / `san.hasa.inject_certified_residual` directly (or
+call `SemanticComposer.compose_numeric(...)`, which lazily imports `san.hasa` on demand).
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import difflib
 import re
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 import numpy as np
-
-from san.hasa.long_tail_pwm import (
-    LongTailPWMReport,
-    LongTailPWMStabilizer,
-    build_long_tail_pwm_pillar,
-)
 
 
 @dataclass(frozen=True)
@@ -60,7 +40,11 @@ class StructuralConcept:
     aliases: Tuple[str, ...] = ()
 
     def to_vector(self) -> np.ndarray:
-        """Compact 8D numerical structural profile for orthogonality & conflict auditing."""
+        """Compact 7D domain-neutral structural profile for orthogonality & conflict auditing.
+
+        Uses strictly domain-neutral structural axes (`granularity`, `timescale`, `topology_x`,
+        `topology_y`, `density`, `syncopation`, `tension`) with ZERO arbitrary domain-label bias!
+        """
         g_map = {"continuous": -1.0, "hierarchical": 0.0, "discrete_atomic": 1.0}
         t_map = {"slow_macro": -1.0, "dual_nested": 0.0, "fast_micro": 1.0}
         top_map = {
@@ -80,7 +64,6 @@ class StructuralConcept:
                 2.0 * float(np.clip(self.density, 0.0, 1.0)) - 1.0,
                 2.0 * float(np.clip(self.syncopation, 0.0, 1.0)) - 1.0,
                 2.0 * float(np.clip(self.tension, 0.0, 1.0)) - 1.0,
-                1.0 if self.domain == "music" else (-1.0 if self.domain == "visual_art" else 0.0),
             ],
             dtype=np.float64,
         )
@@ -110,19 +93,14 @@ class ConflictResolution:
 
 @dataclass
 class CompositionBlueprint:
-    """Unified, inspectable result produced by `SemanticComposer` across BOTH paths:
-      - Quantitative / Certified path (`X, y` supplied): `has_formal_guarantee = True`,
-        backed by `LongTailPWMStabilizer` (Lean-verified 4-stage FWER/PFER + MDL + orthogonality).
-      - Cross-domain Semantic path (no numeric `(X, y)`): `has_formal_guarantee = False`,
-        backed by structural orthogonality, conflict-nesting rules, and GIGO coherence checks.
-    """
+    """Small, clean, inspectable structural plan produced by `SemanticComposer`."""
 
     instruction: str
-    mode: str  # "nested_inject" | "orthogonal_fuse" | "contrast_peel" | "certified_numeric_inject"
+    mode: str  # "nested_inject" | "orthogonal_fuse" | "contrast_peel"
     base_concept: Optional[StructuralConcept]
     injected_concepts: List[StructuralConcept]
     target_medium: str
-    orthogonality_score: float  # 1 - |cos|, higher = more complementary/orthogonal
+    orthogonality_score: float  # 1 - |cos| on 7D domain-neutral structural axes
     redundant_warning: bool
     conflicts: List[ConflictResolution]
     locked_crystal_invariants: List[str]
@@ -138,52 +116,6 @@ class CompositionBlueprint:
         "NO statistical FWER/MDL guarantee (no numeric target y)."
     )
     rendered_output: Optional[str] = None
-    # Populated ONLY on the certified numeric path (`has_formal_guarantee == True`):
-    numeric_injector: Optional[LongTailPWMStabilizer] = None
-    numeric_report: Optional[LongTailPWMReport] = None
-    base_orth_proj_coef: float = 0.0
-    base_orth_mu_base: float = 0.0
-    base_orth_mu_delta: float = 0.0
-    base_orth_dot: float = 0.0
-    base_injection_accepted: bool = True
-    feature_names: Optional[List[str]] = None
-
-    def predict(
-        self,
-        X: np.ndarray,
-        *,
-        base_pred: Optional[np.ndarray] = None,
-    ) -> np.ndarray:
-        """Predict using the certified numeric injector (only available when `has_formal_guarantee=True`)."""
-        if self.numeric_injector is None:
-            raise RuntimeError("predict() is only available for certified numeric compositions (provide X and y).")
-        Xa = np.atleast_2d(np.asarray(X, dtype=np.float64))
-        if base_pred is None:
-            return self.numeric_injector.predict(Xa)
-        fb = np.asarray(base_pred, dtype=np.float64).ravel()
-        if not self.base_injection_accepted:
-            return fb.copy()
-        raw_delta = self.numeric_injector.predict(Xa)
-        delta_orth = (raw_delta - self.base_orth_mu_delta) - self.base_orth_proj_coef * (fb - self.base_orth_mu_base)
-        return fb + delta_orth
-
-    def explain_terms(self) -> List[str]:
-        """Return human-readable equations for certified numeric compositions."""
-        if self.numeric_injector is None:
-            return list(self.nested_injection_rules)
-        out: List[str] = []
-        fnames = self.feature_names
-        for w, (kind, idxs) in zip(self.numeric_injector.term_weights_, self.numeric_injector.term_specs_):
-            def _nm(idx: int) -> str:
-                return fnames[idx] if (fnames is not None and idx < len(fnames)) else f"x{idx}"
-            if kind == "gate":
-                thr = self.numeric_injector.gate_thresholds_.get((idxs[0], idxs[1]), 1e-8)
-                out.append(f"{w:+.4f} * {_nm(idxs[0])} * I({_nm(idxs[1])} > {thr:.3f})")
-            elif kind == "pair_prod":
-                out.append(f"{w:+.4f} * {_nm(idxs[0])} * {_nm(idxs[1])}")
-            else:
-                out.append(f"{w:+.4f} * {kind}({_nm(idxs[0])})")
-        return out
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -203,9 +135,6 @@ class CompositionBlueprint:
             "context_gates": list(self.context_gates),
             "target_projections": list(self.target_projections),
             "gigo_coherence_checks": list(self.gigo_coherence_checks),
-            "base_orth_dot": round(self.base_orth_dot, 12),
-            "base_injection_accepted": self.base_injection_accepted,
-            "numeric_report": None if self.numeric_report is None else self.numeric_report.to_dict(),
             "rendered_output": self.rendered_output,
         }
 
@@ -235,7 +164,7 @@ def _default_concept_library() -> Dict[str, StructuralConcept]:
                 "music": "Slow minor-blues phrasing with sustained bent target notes and generous rests.",
                 "poetry": "Long, stretched vocal vowel lines with emotional pause and slow cadence.",
             },
-            aliases=("gary moore", "moore", "moore guitar solo", "gary moore guitar solo"),
+            aliases=("gary moore guitar solo", "moore guitar solo", "gary moore", "moore"),
         ),
         StructuralConcept(
             name="yngwie_malmsteen",
@@ -259,7 +188,7 @@ def _default_concept_library() -> Dict[str, StructuralConcept]:
                 "music": "Fast articulated harmonic-minor sweeps, diminished arpeggios, and pedal-tone runs.",
                 "poetry": "Ornate, rapid classical cascades of crisp multi-syllable Baroque imagery.",
             },
-            aliases=("yngwie", "yngvie", "malmsteen", "yngwie malmsteen", "neoclassical shred"),
+            aliases=("yngwie malmsteen", "neoclassical shred", "malmsteen", "yngwie"),
         ),
         StructuralConcept(
             name="pointillism",
@@ -329,7 +258,7 @@ def _default_concept_library() -> Dict[str, StructuralConcept]:
             medium_projections={
                 "poetry": "Stanzas, line breaks, syllable stress, caesura, and resonant imagery.",
             },
-            aliases=("poetry", "poem", "writing poetry", "writiting poetry", "verse"),
+            aliases=("writing poetry", "poetry", "poem", "verse"),
         ),
         StructuralConcept(
             name="biophysics",
@@ -366,10 +295,15 @@ def _cosine_orthogonality(v1: np.ndarray, v2: np.ndarray) -> float:
 
 
 class SemanticComposer:
-    """Cross-Domain Structural Semantic Composer grounded in Crystal + Nested Orthogonal Residual grammar.
+    """Cross-Domain Structural Semantic Composer (`san.visionary`).
 
-    Supports both programmatic composition (`compose(base=..., inject=[...], target_medium=...)`)
-    and natural-language instructions (`compose_from_instruction("Inject Yngwie into Moore guitar solo, nested")`).
+    Lightweight, standalone, zero-`san.hasa`-import structural composer supporting:
+      - `nested_inject`: lock Base Crystal macro invariants + nest Source motifs behind Context-Gates,
+      - `orthogonal_fuse`: fuse 2+ cross-domain structural operators into a target medium,
+      - `contrast_peel`: explicitly subtract/peel unwanted motifs from a Base while locking the residual!
+
+    For certified numeric injection on `(X, y)`, prefer `san.hasa.CertifiedResidualInjector`
+    (or call `compose_numeric(...)` which lazily imports `san.hasa` on demand).
     """
 
     def __init__(self, custom_concepts: Optional[Sequence[StructuralConcept]] = None) -> None:
@@ -383,27 +317,47 @@ class SemanticComposer:
         self.library[concept.name.lower()] = concept
         return self
 
+    def _all_aliases_longest_first(self) -> List[Tuple[str, StructuralConcept]]:
+        pairs: List[Tuple[str, StructuralConcept]] = []
+        for concept in self.library.values():
+            for a in (concept.name, concept.name.replace("_", " ")) + concept.aliases:
+                al = a.strip().lower()
+                if al:
+                    pairs.append((al, concept))
+        pairs.sort(key=lambda t: -len(t[0]))
+        return pairs
+
     def resolve_concept(self, name_or_phrase: str, *, fallback_domain: str = "custom") -> StructuralConcept:
-        """Look up a concept by canonical name or alias; cleanly constructs an honest custom
-        placeholder concept for unseen user styles (never silently crashes or hallucinates!)."""
+        """Look up a concept by canonical name, multi-word alias, or close spelling match;
+        cleanly constructs an honest custom placeholder concept for unseen user styles."""
         raw = name_or_phrase.strip()
         low = re.sub(r"\s+", " ", raw.lower())
         if low in self.library:
             return self.library[low]
-        # Exact or substring alias match (prefer longest matching alias)
-        best_match: Optional[Tuple[int, StructuralConcept]] = None
-        for concept in self.library.values():
-            candidates = (concept.name, concept.name.replace("_", " ")) + concept.aliases
-            for alias in candidates:
-                al = alias.lower()
-                if al == low or (len(al) >= 4 and al in low):
-                    score = len(al)
-                    if best_match is None or score > best_match[0]:
-                        best_match = (score, concept)
-        if best_match is not None:
-            return best_match[1]
 
-        # Honest custom structural stub for unseen concepts
+        # 1. Exact or substring match against known aliases (longest match first)
+        aliases_sorted = self._all_aliases_longest_first()
+        for al, concept in aliases_sorted:
+            if al == low or (len(al) >= 4 and al in low):
+                return concept
+
+        # 2. Clean spelling-variant fallback (handles e.g. "Yngvie" -> "yngwie", "writiting poetry" -> "poetry")
+        alias_keys = [al for al, _ in aliases_sorted]
+        close_full = difflib.get_close_matches(low, alias_keys, n=1, cutoff=0.78)
+        if close_full:
+            for al, concept in aliases_sorted:
+                if al == close_full[0]:
+                    return concept
+        # Word-level close match for short single/two-word phrases
+        tokens = [tok for tok in re.findall(r"[a-z]+", low) if len(tok) >= 5]
+        for tok in tokens:
+            close_tok = difflib.get_close_matches(tok, alias_keys, n=1, cutoff=0.80)
+            if close_tok:
+                for al, concept in aliases_sorted:
+                    if al == close_tok[0]:
+                        return concept
+
+        # 3. Honest custom structural stub for unseen concepts
         clean_id = re.sub(r"[^a-z0-9_]+", "_", low).strip("_") or "custom_concept"
         return StructuralConcept(
             name=clean_id,
@@ -420,18 +374,78 @@ class SemanticComposer:
             aliases=(low,),
         )
 
+    def _split_concept_list(self, text: str) -> List[str]:
+        """Split a phrase of 1+ concepts without tearing apart multi-word aliases like 'drum and bass'."""
+        protected = text.strip(" ,.")
+        placeholders: Dict[str, str] = {}
+        # Protect multi-word library aliases containing 'and'/'with' (longest first!)
+        for idx_a, (al, _) in enumerate(self._all_aliases_longest_first()):
+            if " " in al and re.search(re.escape(al), protected, flags=re.IGNORECASE):
+                tok = f"__ALIAS_{idx_a}__"
+                protected = re.sub(re.escape(al), tok, protected, flags=re.IGNORECASE)
+                placeholders[tok] = al
+
+        # Prefer splitting on explicit 'with' or '+' before falling back to 'and'
+        if re.search(r"\s+(?:with|\+)\s+", protected, flags=re.IGNORECASE):
+            raw_parts = re.split(r"\s+(?:with|\+)\s+", protected, flags=re.IGNORECASE)
+        else:
+            raw_parts = re.split(r"\s+(?:and|,)\s+", protected, flags=re.IGNORECASE)
+
+        out: List[str] = []
+        for p in raw_parts:
+            restored = p.strip(" ,.")
+            for tok, orig in placeholders.items():
+                restored = restored.replace(tok, orig)
+            if restored:
+                out.append(restored)
+        return out
+
     def parse_instruction(self, instruction: str) -> Dict[str, Any]:
-        """Parse natural-language composition directives such as:
+        """Parse natural-language composition directives cleanly (order-invariant across multi-word aliases!):
           - 'Inject Yngwie into Moore guitar solo, nested'
-          - 'Combine pointillism with drum and bass for writing poetry'
+          - 'Combine drum and bass with pointillism for poetry'
+          - 'Peel baroque shred from Yngwie' / 'Gary Moore without blues bends'
         """
         text = instruction.strip()
         low = text.lower()
-        mode = "nested_inject" if ("nested" in low or "inject" in low) else "orthogonal_fuse"
-        if "peel" in low or "subtract" in low or "without" in low:
-            mode = "contrast_peel"
 
-        # Pattern 1: "Inject <A> into <B> [for <M>] [, nested]"
+        # Pattern 1: Contrast-Peel ("Peel/Subtract/Remove <X> from <Y> [for <M>]")
+        m_peel = re.search(
+            r"(?:peel|subtract|strip|remove)\s+(.+?)\s+(?:from|out\s+of)\s+(.+?)(?:\s+for\s+(.+?))?\s*$",
+            text,
+            flags=re.IGNORECASE,
+        )
+        if m_peel:
+            peel_raw = m_peel.group(1).strip(" ,.")
+            base_raw = m_peel.group(2).strip(" ,.")
+            med_raw = m_peel.group(3).strip(" ,.") if m_peel.group(3) else None
+            base_c = self.resolve_concept(base_raw)
+            peel_list = [self.resolve_concept(p) for p in self._split_concept_list(peel_raw)]
+            return {
+                "mode": "contrast_peel",
+                "base": base_c,
+                "injected": peel_list,
+                "target_medium": self._infer_target_medium(med_raw, base_c, peel_list),
+            }
+
+        # Pattern 1b: "<Base> without <Peel> [for <M>]"
+        m_wo = re.search(
+            r"(.+?)\s+without\s+(.+?)(?:\s+for\s+(.+?))?\s*$",
+            text,
+            flags=re.IGNORECASE,
+        )
+        if m_wo:
+            base_c = self.resolve_concept(m_wo.group(1).strip(" ,."))
+            peel_list = [self.resolve_concept(p) for p in self._split_concept_list(m_wo.group(2).strip(" ,."))]
+            med_raw = m_wo.group(3).strip(" ,.") if m_wo.group(3) else None
+            return {
+                "mode": "contrast_peel",
+                "base": base_c,
+                "injected": peel_list,
+                "target_medium": self._infer_target_medium(med_raw, base_c, peel_list),
+            }
+
+        # Pattern 2: "Inject <A> into <B> [for <M>] [, nested]"
         m_inj = re.search(
             r"inject\s+(.+?)\s+into\s+(.+?)(?:\s+for\s+(.+?))?(?:,\s*nested|\s+nested)?\s*$",
             text,
@@ -442,39 +456,36 @@ class SemanticComposer:
             base_raw = m_inj.group(2).strip(" ,.")
             med_raw = m_inj.group(3).strip(" ,.") if m_inj.group(3) else None
             base_c = self.resolve_concept(base_raw)
-            src_parts = [p.strip() for p in re.split(r"\s+(?:and|with|\+)\s+", src_raw, flags=re.IGNORECASE) if p.strip()]
-            inj_list = [self.resolve_concept(p) for p in src_parts]
-            target_med = self._infer_target_medium(med_raw, base_c, inj_list)
+            inj_list = [self.resolve_concept(p) for p in self._split_concept_list(src_raw)]
             return {
                 "mode": "nested_inject",
                 "base": base_c,
                 "injected": inj_list,
-                "target_medium": target_med,
+                "target_medium": self._infer_target_medium(med_raw, base_c, inj_list),
             }
 
-        # Pattern 2: "Combine <A> with/and <B> [for <M>]"
+        # Pattern 3: "Combine/Fuse/Merge/Blend <sources...> [for/into/to write <M>]"
         m_comb = re.search(
-            r"(?:combine|fuse|merge|blend)\s+(.+?)\s+(?:with|and|\+)\s+(.+?)(?:\s+(?:for|into|to\s+make|to\s+write)\s+(.+?))?(?:,\s*nested|\s+nested)?\s*$",
+            r"(?:combine|fuse|merge|blend)\s+(.+?)(?:\s+(?:for|into|to\s+make|to\s+write)\s+(.+?))?(?:,\s*nested|\s+nested)?\s*$",
             text,
             flags=re.IGNORECASE,
         )
         if m_comb:
-            a_raw = m_comb.group(1).strip(" ,.")
-            b_raw = m_comb.group(2).strip(" ,.")
-            med_raw = m_comb.group(3).strip(" ,.") if m_comb.group(3) else None
-            c_a = self.resolve_concept(a_raw)
-            c_b = self.resolve_concept(b_raw)
-            target_med = self._infer_target_medium(med_raw, None, [c_a, c_b])
+            body_raw = m_comb.group(1).strip(" ,.")
+            med_raw = m_comb.group(2).strip(" ,.") if m_comb.group(2) else None
+            parts = self._split_concept_list(body_raw)
+            inj_list = [self.resolve_concept(p) for p in parts]
             return {
                 "mode": "nested_inject" if "nested" in low else "orthogonal_fuse",
                 "base": None,
-                "injected": [c_a, c_b],
-                "target_medium": target_med,
+                "injected": inj_list,
+                "target_medium": self._infer_target_medium(med_raw, None, inj_list),
             }
 
-        # Fallback: split on comma / "with" / "and"
-        parts = [p.strip(" ,.") for p in re.split(r"\s+(?:with|and|into|\+)\s+", text, flags=re.IGNORECASE) if p.strip()]
+        # Fallback: split cleanly while preserving multi-word aliases
+        parts = self._split_concept_list(text)
         concepts = [self.resolve_concept(p) for p in parts[:3]] if parts else [self.resolve_concept(text)]
+        mode = "nested_inject" if ("nested" in low and len(concepts) >= 2) else "orthogonal_fuse"
         base_c = concepts[0] if (mode == "nested_inject" and len(concepts) >= 2) else None
         inj = concepts[1:] if base_c is not None else concepts
         return {
@@ -491,16 +502,26 @@ class SemanticComposer:
         sources: Sequence[StructuralConcept],
     ) -> str:
         if explicit_medium:
-            low = explicit_medium.lower()
-            if any(k in low for k in ("poet", "poem", "verse", "haiku")):
-                return "poetry"
-            if any(k in low for k in ("guitar", "solo", "music", "song", "track", "melody")):
-                return "music"
-            if any(k in low for k in ("paint", "visual", "image", "art")):
-                return "visual_art"
-            if any(k in low for k in ("code", "algo", "science", "bio", "dna", "protein")):
-                return "science"
-            return explicit_medium.strip().lower()
+            low = explicit_medium.lower().strip()
+            # Direct keyword match or fuzzy match against known media words
+            med_keywords = {
+                "poetry": ("poet", "poem", "verse", "haiku", "poetry"),
+                "music": ("guitar", "solo", "music", "song", "track", "melody"),
+                "visual_art": ("paint", "visual", "image", "art"),
+                "science": ("code", "algo", "science", "bio", "dna", "protein"),
+            }
+            for med_name, kws in med_keywords.items():
+                if any(k in low for k in kws):
+                    return med_name
+            # Clean fuzzy token fallback (e.g. slight typos like "writiting poetry" or "poetri")
+            all_kw = [(k, m) for m, kws in med_keywords.items() for k in kws]
+            for tok in re.findall(r"[a-z]+", low):
+                hit = difflib.get_close_matches(tok, [k for k, _ in all_kw], n=1, cutoff=0.78)
+                if hit:
+                    for k, m in all_kw:
+                        if k == hit[0]:
+                            return m
+            return low
         if base is not None:
             return base.domain
         if sources:
@@ -519,6 +540,12 @@ class SemanticComposer:
         a = concepts[0]
         for b in concepts[1:]:
             if a.granularity != b.granularity and {a.granularity, b.granularity} == {"continuous", "discrete_atomic"}:
+                rule = (
+                    f"Strip '{b.name}' ({b.granularity}) artifacts while reinforcing '{a.name}' ({a.granularity}) continuity."
+                    if mode == "contrast_peel"
+                    else f"Separate scales: keep '{a.name}' ({a.granularity}) on the macro structural envelope, "
+                    f"and nest '{b.name}' ({b.granularity}) strictly inside micro-detail / transitional slots."
+                )
                 conflicts.append(
                     ConflictResolution(
                         axis="granularity",
@@ -526,13 +553,16 @@ class SemanticComposer:
                         value_a=a.granularity,
                         concept_b=b.name,
                         value_b=b.granularity,
-                        resolution_rule=(
-                            f"Separate scales: keep '{a.name}' ({a.granularity}) on the macro structural envelope, "
-                            f"and nest '{b.name}' ({b.granularity}) strictly inside micro-detail / transitional slots."
-                        ),
+                        resolution_rule=rule,
                     )
                 )
             if a.timescale != b.timescale and {a.timescale, b.timescale} == {"slow_macro", "fast_micro"}:
+                rule = (
+                    f"Peel '{b.name}' ({b.timescale}) bursts completely, retaining only '{a.name}' ({a.timescale}) pacing."
+                    if mode == "contrast_peel"
+                    else f"Nested two-speed hierarchy: '{a.name}' anchors the slow macro cadence while "
+                    f"'{b.name}' fires in fast micro-bursts strictly inside residual/turnaround windows."
+                )
                 conflicts.append(
                     ConflictResolution(
                         axis="timescale",
@@ -540,14 +570,17 @@ class SemanticComposer:
                         value_a=a.timescale,
                         concept_b=b.name,
                         value_b=b.timescale,
-                        resolution_rule=(
-                            f"Nested two-speed hierarchy: '{a.name}' anchors the slow macro cadence while "
-                            f"'{b.name}' fires in fast micro-bursts strictly inside residual/turnaround windows."
-                        ),
+                        resolution_rule=rule,
                     )
                 )
             if abs(a.density - b.density) >= 0.45:
                 sparse_c, dense_c = (a, b) if a.density < b.density else (b, a)
+                rule = (
+                    f"Enforce sparse residual density matching '{a.name}' by excising '{b.name}' clutter."
+                    if mode == "contrast_peel"
+                    else f"Context-gate '{dense_c.name}' so high-density bursts appear ONLY at gated peaks "
+                    f"or turnarounds, preserving '{sparse_c.name}' breathing room everywhere else."
+                )
                 conflicts.append(
                     ConflictResolution(
                         axis="density",
@@ -555,154 +588,10 @@ class SemanticComposer:
                         value_a=f"sparse ({sparse_c.density:.2f})",
                         concept_b=dense_c.name,
                         value_b=f"dense ({dense_c.density:.2f})",
-                        resolution_rule=(
-                            f"Context-gate '{dense_c.name}' so high-density bursts appear ONLY at gated peaks "
-                            f"or turnarounds, preserving '{sparse_c.name}' breathing room everywhere else."
-                        ),
+                        resolution_rule=rule,
                     )
                 )
         return conflicts
-
-    def compose_numeric(
-        self,
-        X: np.ndarray,
-        y: np.ndarray,
-        *,
-        base_pred: Optional[np.ndarray] = None,
-        prior_weights: Optional[np.ndarray] = None,
-        groups: Optional[np.ndarray] = None,
-        feature_names: Optional[Sequence[str]] = None,
-        fp_tolerance: float = 0.05,
-        max_common_terms: int = 24,
-        max_context_gates: int = 12,
-        max_dormant_recoveries: int = 24,
-        instruction: str = "",
-        seed: int = 2027,
-    ) -> CompositionBlueprint:
-        """Certified quantitative path of `SemanticComposer` (`has_formal_guarantee = True`).
-
-        Delegates to our Lean-verified 4-stage `LongTailPWMStabilizer`:
-          - When `base_pred is None`: fits a full 4-stage SAHA model with 4-stage alpha-spending
-            / PFER `fp_tolerance`, monotone Two-Part Holdout MDL, and optional Stage-4 orthogonal prior.
-          - When `base_pred` is supplied (e.g., an existing Crystal, Ridge, ESM-2, or H-ASA model):
-            fits candidate features strictly on the peeled residual `y - base_pred`, projects
-            the injected correction strictly orthogonally against `span{1, base_pred}`
-            (`<1, Δf> = 0` AND `<base_pred, Δf> = 0`), and verifies zero degradation on untouched
-            holdout before accepting (`base_injection_accepted`)!
-        """
-        Xa = np.atleast_2d(np.asarray(X, dtype=np.float64))
-        ya = np.asarray(y, dtype=np.float64).ravel()
-        n = len(Xa)
-        fnames = None if feature_names is None else [str(s) for s in feature_names]
-
-        stab = LongTailPWMStabilizer(
-            max_common_terms=max_common_terms,
-            max_context_gates=max_context_gates,
-            max_dormant_recoveries=max_dormant_recoveries,
-            fp_tolerance=fp_tolerance,
-        )
-
-        proj_c = 0.0
-        mu_b = 0.0
-        mu_d = 0.0
-        orth_dot = 0.0
-        accepted = True
-
-        if base_pred is None:
-            rep = stab.fit(Xa, ya, prior_weights=prior_weights, groups=groups, seed=seed)
-            orth_score = 1.0 if rep.prior_orthogonality_dot < 1e-6 else 0.5
-        else:
-            fb = np.asarray(base_pred, dtype=np.float64).ravel()
-            if len(fb) != n:
-                raise ValueError(f"base_pred length {len(fb)} != n_samples {n}")
-            # Reserve a clean untouched audit slice (group-disjoint when groups is provided!)
-            rng = np.random.default_rng(int(seed) + 17)
-            if groups is not None:
-                g_arr = np.asarray(groups).ravel()
-                uniq_g = np.unique(g_arr)
-                if len(uniq_g) >= 5:
-                    g_perm = rng.permutation(uniq_g)
-                    n_g_aud = max(1, int(round(len(uniq_g) * 0.20)))
-                    aud_g = set(g_perm[:n_g_aud].tolist())
-                    aud_mask = np.array([g in aud_g for g in g_arr], dtype=bool)
-                    idx_aud = np.where(aud_mask)[0]
-                    idx_fit = np.where(~aud_mask)[0]
-                else:
-                    perm = rng.permutation(n)
-                    n_aud = max(16, int(round(n * 0.20)))
-                    idx_aud, idx_fit = perm[:n_aud], perm[n_aud:]
-            else:
-                perm = rng.permutation(n)
-                n_aud = max(16, int(round(n * 0.20)))
-                idx_aud, idx_fit = perm[:n_aud], perm[n_aud:]
-
-            r_fit = ya[idx_fit] - fb[idx_fit]
-            g_fit = None if groups is None else np.asarray(groups).ravel()[idx_fit]
-            rep = stab.fit(Xa[idx_fit], r_fit, prior_weights=prior_weights, groups=g_fit, seed=seed)
-
-            # Affine-orthogonal deflation of injected delta against `span{1, base_pred}` on fit slice
-            fb_fit = fb[idx_fit]
-            raw_d_fit = stab.predict(Xa[idx_fit])
-            mu_b = float(np.mean(fb_fit))
-            mu_d = float(np.mean(raw_d_fit))
-            fb_c = fb_fit - mu_b
-            d_c = raw_d_fit - mu_d
-            fb_n2 = float(np.dot(fb_c, fb_c))
-            proj_c = float(np.dot(fb_c, d_c) / fb_n2) if fb_n2 > 1e-12 else 0.0
-            d_orth_fit = d_c - proj_c * fb_c
-            orth_dot = abs(float(np.dot(fb_fit, d_orth_fit)))
-
-            # Zero-damage untouched audit gate on `idx_aud`
-            fb_aud = fb[idx_aud]
-            y_aud = ya[idx_aud]
-            d_orth_aud = (stab.predict(Xa[idx_aud]) - mu_d) - proj_c * (fb_aud - mu_b)
-            mse_base = float(np.mean((y_aud - fb_aud) ** 2))
-            mse_inj = float(np.mean((y_aud - (fb_aud + d_orth_aud)) ** 2))
-            n_sel = len(stab.term_specs_) + (1 if rep.prior_injection_alpha > 0.0 else 0)
-            accepted = bool(n_sel > 0 and mse_inj < mse_base - 1e-9)
-            orth_score = 1.0 if orth_dot < 1e-6 else max(0.0, 1.0 - min(1.0, orth_dot / (fb_n2 + 1e-12)))
-
-        tier = "lean_mdl_fwer_pfer"
-        g_summary = (
-            f"CERTIFIED (Lean 4 SAHAProcessMDLAuditTheory): 4-stage PFER <= {rep.fp_tolerance:.3g}, "
-            f"monotone Two-Part Holdout MDL ({rep.mdl_monotone_ok}), "
-            f"affine-orthogonal residual (<f_base, Δf> = {orth_dot:.2e}), "
-            f"zero-damage gate accepted={accepted}."
-        )
-        bp = CompositionBlueprint(
-            instruction=instruction or "certified_numeric_inject",
-            mode="certified_numeric_inject",
-            base_concept=self.library.get("biophysics") if base_pred is not None else None,
-            injected_concepts=[],
-            target_medium="numeric",
-            orthogonality_score=orth_score,
-            redundant_warning=False,
-            conflicts=[],
-            locked_crystal_invariants=(
-                ["Base predictor `f_base` locked; injected residual strictly orthogonal (`<f_base, Δf> = 0`)."]
-                if base_pred is not None
-                else ["Stage 1 Common Crystal backbone fitted under strict confirm Holm + MDL."]
-            ),
-            nested_injection_rules=[],
-            context_gates=[f"Stage 2 context-gates & guarded pair_prod (n={len(rep.context_gate_pairs)})"],
-            target_projections=[f"Numeric feature space (D={Xa.shape[1]}, N={n})"],
-            gigo_coherence_checks=[g_summary],
-            structured_prompt="",
-            has_formal_guarantee=True,
-            guarantee_tier=tier,
-            guarantee_summary=g_summary,
-            rendered_output=None,
-            numeric_injector=stab,
-            numeric_report=rep,
-            base_orth_proj_coef=proj_c,
-            base_orth_mu_base=mu_b,
-            base_orth_mu_delta=mu_d,
-            base_orth_dot=orth_dot,
-            base_injection_accepted=accepted,
-            feature_names=fnames,
-        )
-        bp.nested_injection_rules = bp.explain_terms()
-        return bp
 
     def compose(
         self,
@@ -714,34 +603,8 @@ class SemanticComposer:
         mode: str = "auto",
         context_gate: Optional[str] = None,
         llm_fn: Optional[Callable[[str], str]] = None,
-        # Optional numeric data -> routes automatically to CERTIFIED quantitative path (`has_formal_guarantee=True`)!
-        X: Optional[np.ndarray] = None,
-        y: Optional[np.ndarray] = None,
-        base_pred: Optional[np.ndarray] = None,
-        prior_weights: Optional[np.ndarray] = None,
-        groups: Optional[np.ndarray] = None,
-        feature_names: Optional[Sequence[str]] = None,
-        fp_tolerance: float = 0.05,
-        seed: int = 2027,
     ) -> CompositionBlueprint:
-        """Unified general API:
-          - Provide `(X, y)` -> runs the **Certified Numeric Feature Injector** (`has_formal_guarantee=True`).
-          - Provide `instruction` or `(base, inject, target_medium)` without `(X, y)` -> runs the
-            **Cross-Domain Semantic Composer** (`has_formal_guarantee=False`, honest structural blueprint + prompt).
-        """
-        if X is not None and y is not None:
-            return self.compose_numeric(
-                X,
-                y,
-                base_pred=base_pred,
-                prior_weights=prior_weights,
-                groups=groups,
-                feature_names=feature_names,
-                fp_tolerance=fp_tolerance,
-                instruction=instruction or "",
-                seed=seed,
-            )
-
+        """Build a clean cross-domain structural `CompositionBlueprint` (`has_formal_guarantee=False`)."""
         if instruction is not None and base is None and not inject:
             parsed = self.parse_instruction(instruction)
             base = parsed["base"]
@@ -759,14 +622,18 @@ class SemanticComposer:
             c if isinstance(c, StructuralConcept) else self.resolve_concept(str(c)) for c in inject
         ]
         if base_c is None and not inj_cs:
-            raise ValueError("Provide `(X, y)` for certified numeric injection, or `instruction` / `base` / `inject`.")
+            raise ValueError("Provide `instruction`, or at least one of `base` / `inject`.")
 
         eff_mode = mode
         if eff_mode == "auto":
             eff_mode = "nested_inject" if (base_c is not None and len(inj_cs) >= 1) else "orthogonal_fuse"
-        eff_medium = self._infer_target_medium(target_medium, base_c, inj_cs)
+        if eff_mode not in ("nested_inject", "orthogonal_fuse", "contrast_peel"):
+            raise ValueError(f"Unsupported mode {eff_mode!r}; use 'nested_inject', 'orthogonal_fuse', or 'contrast_peel'.")
 
+        eff_medium = self._infer_target_medium(target_medium, base_c, inj_cs)
         all_concepts = ([base_c] if base_c is not None else []) + inj_cs
+
+        # Pairwise domain-neutral structural orthogonality (7D vector: 1 - |cos|)
         orth_scores: List[float] = []
         for i in range(len(all_concepts)):
             for j in range(i + 1, len(all_concepts)):
@@ -776,42 +643,71 @@ class SemanticComposer:
 
         conflicts = self._detect_and_resolve_conflicts(all_concepts, mode=eff_mode)
 
+        # 1. Locked Crystal Invariants + 2. Mode-specific Operators + 3. Context-Gates
         locked: List[str] = []
-        if base_c is not None:
-            locked.extend(base_c.macro_invariants)
-        else:
-            for c in inj_cs:
-                if c.macro_invariants:
-                    locked.append(f"[{c.name}] {c.macro_invariants[0]}")
-            med_c = self.library.get(eff_medium)
-            if med_c is not None:
-                locked.extend(f"[target:{eff_medium}] {inv}" for inv in med_c.macro_invariants)
-
-        inj_rules: List[str] = []
-        for c in inj_cs:
-            for motif in c.injectable_motifs:
-                if base_c is not None:
-                    inj_rules.append(
-                        f"Orthogonally nest [{c.name}] '{motif}' inside residual/transitional slots of [{base_c.name}] "
-                        f"without altering [{base_c.name}]'s macro target landmarks."
-                    )
-                else:
-                    inj_rules.append(f"Inject [{c.name}] structural operator: {motif}")
-
+        op_rules: List[str] = []
         gates: List[str] = []
-        if context_gate:
-            gates.append(f"Active gate: {context_gate}")
-        elif eff_mode == "nested_inject" and base_c is not None:
+
+        if eff_mode == "contrast_peel":
+            target_base = base_c or (inj_cs[0] if inj_cs else None)
+            peel_sources = inj_cs if base_c is not None else inj_cs[1:]
+            if target_base is not None:
+                locked.extend(
+                    f"[residual:{target_base.name}] Retain core invariant after peeling: {inv}"
+                    for inv in target_base.macro_invariants
+                )
+                if not locked:
+                    locked.append(f"[residual:{target_base.name}] Preserve orthogonal residual identity of '{target_base.name}'.")
+            for c in peel_sources:
+                if c.injectable_motifs:
+                    for motif in c.injectable_motifs:
+                        op_rules.append(
+                            f"PEEL / SUBTRACT [{c.name}]: remove '{motif}' completely from the output."
+                        )
+                else:
+                    op_rules.append(f"PEEL / SUBTRACT [{c.name}]: remove all signature clichés and patterns of '{c.name}'.")
             gates.append(
-                f"Gate injected bursts to transitional windows (e.g., bar turnarounds, cadence approaches, "
-                f"or climax peaks) — keep gate = 0 during sustained [{base_c.name}] core statements."
+                context_gate
+                or (
+                    "Peel gate = ACTIVE everywhere: reject any candidate motif matching the subtracted "
+                    f"source(s) {[c.name for c in peel_sources]}, keeping strictly the orthogonal complement."
+                )
             )
         else:
-            gates.append(
-                "Gate high-density / high-syncopation bursts into distinct rhythmic pockets separated by "
-                "clear low-density anchors so macro coherence survives."
-            )
+            if base_c is not None:
+                locked.extend(base_c.macro_invariants)
+            else:
+                for c in inj_cs:
+                    if c.macro_invariants:
+                        locked.append(f"[{c.name}] {c.macro_invariants[0]}")
+                med_c = self.library.get(eff_medium)
+                if med_c is not None:
+                    locked.extend(f"[target:{eff_medium}] {inv}" for inv in med_c.macro_invariants)
 
+            for c in inj_cs:
+                for motif in c.injectable_motifs:
+                    if base_c is not None:
+                        op_rules.append(
+                            f"Orthogonally nest [{c.name}] '{motif}' inside residual/transitional slots of [{base_c.name}] "
+                            f"without altering [{base_c.name}]'s macro target landmarks."
+                        )
+                    else:
+                        op_rules.append(f"Inject [{c.name}] structural operator: {motif}")
+
+            if context_gate:
+                gates.append(f"Active gate: {context_gate}")
+            elif eff_mode == "nested_inject" and base_c is not None:
+                gates.append(
+                    f"Gate injected bursts to transitional windows (e.g., bar turnarounds, cadence approaches, "
+                    f"or climax peaks) — keep gate = 0 during sustained [{base_c.name}] core statements."
+                )
+            else:
+                gates.append(
+                    "Gate high-density / high-syncopation bursts into distinct rhythmic pockets separated by "
+                    "clear low-density anchors so macro coherence survives."
+                )
+
+        # 4. Target-Medium Projections
         projections: List[str] = []
         for c in all_concepts:
             proj = c.medium_projections.get(eff_medium)
@@ -824,19 +720,30 @@ class SemanticComposer:
                     f"into native primitives of '{eff_medium}'."
                 )
 
+        # 5. GIGO Anti-Slop Coherence Checks
         gigo_checks = [
             f"Target intelligibility: output MUST remain natively coherent as '{eff_medium}' (zero word-salad / random noise).",
-            "Orthogonality check: every source concept must remain individually recognizable on its assigned scale without cancelling another source.",
         ]
-        if base_c is not None:
+        if eff_mode == "contrast_peel":
+            peel_names = [c.name for c in (inj_cs if base_c is not None else inj_cs[1:])]
             gigo_checks.append(
-                f"Crystal preservation check: stripping the injected micro-motifs must still leave the intact macro skeleton of '{base_c.name}'."
+                f"Subtraction audit: verify ZERO peeled motifs from {peel_names} leak into the final output, "
+                "while the residual base remains recognizable."
             )
+        else:
+            gigo_checks.append(
+                "Orthogonality check: every source concept must remain individually recognizable on its assigned scale without cancelling another source."
+            )
+            if base_c is not None:
+                gigo_checks.append(
+                    f"Crystal preservation check: stripping the injected micro-motifs must still leave the intact macro skeleton of '{base_c.name}'."
+                )
         if redundant_warning:
             gigo_checks.append(
                 "WARNING (low structural orthogonality < 0.12): selected concepts overlap heavily; differentiate along an explicit contrast axis."
             )
 
+        op_header = "2. CONTRAST-PEEL SUBTRACTION OPERATORS:" if eff_mode == "contrast_peel" else "2. ORTHOGONAL NESTED INJECTION OPERATORS:"
         prompt_lines = [
             f"TASK: {instruction_str or f'{eff_mode} into {eff_medium}'}",
             f"MODE: {eff_mode} | TARGET MEDIUM: {eff_medium} | STRUCTURAL ORTHOGONALITY: {orth_score:.2f} | FORMAL GUARANTEE: False (heuristic)",
@@ -844,16 +751,16 @@ class SemanticComposer:
             "1. LOCKED MACRO CRYSTAL INVARIANTS (do NOT overwrite):",
             *[f"   - {x}" for x in locked],
             "",
-            "2. ORTHOGONAL NESTED INJECTION OPERATORS:",
-            *[f"   - {x}" for x in inj_rules],
+            op_header,
+            *[f"   - {x}" for x in op_rules],
             "",
-            "3. CONTEXT-GATES (when/where injected elements fire):",
+            "3. CONTEXT-GATES:",
             *[f"   - {x}" for x in gates],
         ]
         if conflicts:
             prompt_lines.extend([
                 "",
-                "4. RESOLVED STRUCTURAL CONFLICTS (separate scales, do NOT average):",
+                "4. RESOLVED STRUCTURAL CONFLICTS:",
                 *[f"   - [{cf.axis}] {cf.resolution_rule}" for cf in conflicts],
             ])
         prompt_lines.extend([
@@ -877,7 +784,7 @@ class SemanticComposer:
             redundant_warning=redundant_warning,
             conflicts=conflicts,
             locked_crystal_invariants=locked,
-            nested_injection_rules=inj_rules,
+            nested_injection_rules=op_rules,
             context_gates=gates,
             target_projections=projections,
             gigo_coherence_checks=gigo_checks,
@@ -889,6 +796,49 @@ class SemanticComposer:
                 "NO statistical FWER/MDL guarantee (no numeric target y)."
             ),
             rendered_output=rendered,
+        )
+
+    def compose_numeric(
+        self,
+        X: Optional[np.ndarray],
+        y: Optional[np.ndarray],
+        *,
+        base_pred: Optional[np.ndarray] = None,
+        base_predictor: Any = None,
+        prior_weights: Optional[np.ndarray] = None,
+        groups: Optional[np.ndarray] = None,
+        feature_names: Optional[Sequence[str]] = None,
+        fp_tolerance: float = 0.05,
+        max_common_terms: int = 24,
+        max_context_gates: int = 12,
+        max_dormant_recoveries: int = 24,
+        seed: int = 2027,
+    ) -> Any:
+        """Thin lazy convenience bridge to `san.hasa.inject_certified_residual(...)`.
+
+        Imports `san.hasa` strictly inside this method so `san.visionary` stays 100% decoupled.
+        Returns a fitted `CertifiedResidualInjector` (`san.core.Predictor` with `has_formal_guarantee=True`).
+        """
+        if X is None or y is None:
+            raise ValueError(
+                "compose_numeric() requires BOTH `X` and `y`. "
+                "Pass both for certified numeric injection, or use compose(instruction=...) for semantic composition."
+            )
+        from san.hasa.certified_injector import inject_certified_residual
+
+        return inject_certified_residual(
+            X,
+            y,
+            base_pred=base_pred,
+            base_predictor=base_predictor,
+            prior_weights=prior_weights,
+            groups=groups,
+            feature_names=feature_names,
+            fp_tolerance=fp_tolerance,
+            max_common_terms=max_common_terms,
+            max_context_gates=max_context_gates,
+            max_dormant_recoveries=max_dormant_recoveries,
+            seed=seed,
         )
 
     def compose_from_instruction(

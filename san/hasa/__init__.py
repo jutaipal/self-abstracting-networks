@@ -108,6 +108,10 @@ from .kantorovich_novozhilov import (
     kantorovich_rental_slot_gate,
     novozhilov_feedback_cost_partition,
 )
+from .certified_injector import (
+    CertifiedResidualInjector,
+    inject_certified_residual,
+)
 from .long_tail_pwm import (
     LongTailPWMReport,
     LongTailPWMStabilizer,
@@ -262,6 +266,7 @@ __all__ = [
     "BoundedDegreeGraph",
     "BoundedDegreeNode",
     "CandidateEvaluation",
+    "CertifiedResidualInjector",
     "ContextAbstractionState",
     "ContinuousKantorovichMixResult",
     "CrossModalBridgeReport",
@@ -330,6 +335,7 @@ __all__ = [
     "detect_cross_modal_ood",
     "detect_cross_modal_ood_files",
     "exact_finite_kolmogorov_boolean",
+    "inject_certified_residual",
     "merge_cross_modal_models",
     "project_graph_to_math",
     "stern_brocot_snap",
