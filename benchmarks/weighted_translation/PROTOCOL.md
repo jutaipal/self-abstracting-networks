@@ -1,0 +1,15 @@
+# Single-source pressure experiment
+
+2027-01-01. Base a3125e88d2c658ca9f915c8a75828823fbb8c32f. This is an engineering test on existing checkpoints. A preliminary price trace on the first original network (75201) showed a transition near a 2-fold price on literal parameters. The mixed prices below are illustrative. No accuracy optimisation.
+
+## Interventions
+
+Freeze the network and grammar. Change only graph and math weights. Start with the original unrounded float32 DenseReLU and pass only the last EGP1 bytes forward. Use an unweighted pass, math prices 2, 2.5 and 16, graph price 16 with math at 1, math price 16 again, then equal prices. Test an independent graph fixture, a cold single conversion and unchanged or jointly rescaled weights. The hypothesis is that spending more per literal moves computations into paid signed sum graphs, with a reversible, source-independent optimum. Exact parameter recovery is mandatory. Population-level equivalence of predictions is outside the claim.
+
+Each intervention runs a fresh HASAOrchestrator cycle with a single 2A specialist. No labels are fitted. Screen and confirm the canonical reconstituted first logit against the input program on 256 and 65,536 synthetic uniform pixel vectors, reused across treatments. Charge actual bits at Tier 0. Include a short-probe control to show dependence of acceptance on audit sample count. These are teacher fidelity checks, never independent evidence of task performance. Independently execute mixed and graph programs in float64 on the existing ordinary and left-shifted digits. Test direct logits against an independent dense float64 calculation, count any changed decisions vs the original float32 model, and keep unrounded error and classification metrics.
+
+## Controls and costs
+
+Use all original, repeat and exchanged recipients in the prior study plus its four random-label fits. These panels reuse images. Keep fit seeds and label controls separate. Compare actual bytes with literal EGP1 and the exact SNR1 archive. Charge reader source as a one-time compressed extension on top of the common Python, NumPy and neural_archive runtime. Measure prefix reuse vs fixed port order for the chosen groups. Intervene on adjacency by permuting source coordinates together within each layer, preserving the rows intact, holding the constant port fixed. Re-optimise with the identical code. Use paired randomisation of equivalent networks (compensate hidden-unit changes in the next matrix and retain external input and output order). This probes dependence on the given order. It cannot establish donor transfer. Keep all seeds, per-model bills, audits, raw comparisons and one standalone example.
+
+The graph grammar, binary place values, contiguous group limit of five input ports, literal run limit of 127 and layer skeleton are supplied. Exact minimisation within that grammar makes a neutral return to the original optimum a prediction. A path-dependent improvement would require a changed search space or an initially incomplete search.
