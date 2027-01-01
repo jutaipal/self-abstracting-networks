@@ -1,5 +1,6 @@
 import Split
 import Covers
+import Economy
 
 #print axioms OriginalSplit.exact_iff
 #print axioms OriginalSplit.unavoidable
@@ -27,3 +28,12 @@ import Covers
 #print axioms OriginalSplit.extensional
 #print axioms OriginalSplit.bundle
 #print axioms OriginalSplit.unobserved
+#print axioms OriginalSplit.Economy.leaf_len
+#print axioms OriginalSplit.Economy.header_len
+#print axioms OriginalSplit.Economy.record_count
+#print axioms OriginalSplit.Economy.repair_lower
+#print axioms OriginalSplit.Economy.repair_attained
+#print axioms OriginalSplit.Economy.exact_price
+#print axioms OriginalSplit.Economy.floor_attained
+#print axioms OriginalSplit.Economy.floor_lower
+#print axioms OriginalSplit.Economy.frontier
