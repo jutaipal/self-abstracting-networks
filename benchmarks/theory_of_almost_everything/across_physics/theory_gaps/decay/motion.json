@@ -1,0 +1,96 @@
+{
+ "pitch": {
+  "winner": [
+   "clock_1.0",
+   "pi",
+   1,
+   416,
+   1
+  ],
+  "searched": 57344,
+  "train_n": 3579,
+  "train_accuracy": 0.5350656607991059,
+  "test_n": 1534,
+  "ties": 0,
+  "hits": 765,
+  "accuracy": 0.49869621903520206,
+  "p_shift": 0.524169921875,
+  "p_four": 1
+ },
+ "balloon": {
+  "winner": [
+   "clock_0.1",
+   "sqrt2",
+   1,
+   182,
+   1
+  ],
+  "searched": 57344,
+  "train_n": 872,
+  "train_accuracy": 0.5814220183486238,
+  "test_n": 374,
+  "ties": 1,
+  "hits": 194,
+  "accuracy": 0.5187165775401069,
+  "p_shift": 0.265869140625,
+  "p_four": 1
+ },
+ "cs1": {
+  "winner": [
+   "step_1.015625",
+   "sqrt2",
+   -1,
+   437,
+   -1
+  ],
+  "searched": 45056,
+  "train_n": 13339,
+  "train_accuracy": 0.5223779893545243,
+  "test_n": 5710,
+  "ties": 1945,
+  "hits": 2861,
+  "accuracy": 0.5010507880910683,
+  "p_shift": 0.436767578125,
+  "p_four": 1
+ },
+ "cs10": {
+  "winner": [
+   "step_1.015625",
+   "sqrt2",
+   -1,
+   145,
+   -1
+  ],
+  "searched": 45056,
+  "train_n": 41711,
+  "train_accuracy": 0.5097935796312724,
+  "test_n": 17853,
+  "ties": 591,
+  "hits": 8826,
+  "accuracy": 0.49437069400100825,
+  "p_shift": 0.920166015625,
+  "p_four": 1
+ },
+ "planted": {
+  "winner": [
+   "drift_0.25",
+   "sqrt2",
+   1,
+   317,
+   -1
+  ],
+  "searched": 45056,
+  "train_n": 3500,
+  "train_accuracy": 0.8957142857142857,
+  "test_n": 1500,
+  "ties": 0,
+  "hits": 1349,
+  "accuracy": 0.8993333333333333,
+  "p_shift": 0.000244140625,
+  "p_four": 0.0009765625
+ },
+ "hashes": {
+  "pi": "b4e24013ed3d6c57a185eae07329976d60fcfe9de2d1c1312999fae738b3e518",
+  "sqrt2": "dcaa740d120f36e6dc24b06cd2e268c997812cd6d39095e5f3ae4b9b97d15562"
+ }
+}

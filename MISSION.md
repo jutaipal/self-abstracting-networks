@@ -127,3 +127,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Can the observer find its own boundary? · 1 January 2027
 
 [Anonymous replay controls](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/attribution/discovery/README.md) on `rsgl-replicated-graph-injection` uses repeated attempts to estimate reliability and recover an observable hierarchy. The highest-dose synthetic test recovered 96/96 trees with an effect floor. The fresh nested-or-disjoint test recovered 78/96 without that floor, abstaining on 18. A tiny hidden overlap fooled it. Independently vary retry dependence and check proposed disjointness next.
+
+## Radiation forecasts and aligned sensor channels · 1 January 2027
+
+[Chronological radiation checks](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/decay/README.md) on `rsgl-replicated-graph-injection` found that fan state helped predict indoor radon activity in a secondary comparison. No tested digit alignment predicted later observations reliably. The stock H-ASA guard suppressed all planted positives. Test a separately monitored event stream and audit gate calibration before drawing physical conclusions.

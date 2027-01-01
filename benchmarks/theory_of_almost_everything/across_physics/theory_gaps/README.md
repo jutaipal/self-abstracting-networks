@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Measured radiation and paired sensors](decay/README.md) tests forecast transfer and the moving number line hypothesis.
+
 [Follow-up on source attribution](attribution/README.md) proves when repeat experiments can locate fresh variation and tests urH-ASA on hidden component and detector alternatives.
 
 1 January 2027 · [Verified Lean declarations](proof.log) · [Question archive](https://github.com/jutaipal/self-abstracting-networks/blob/prompts/prompts/2027-01-01-compositional-theory-gaps.md) · [Earlier numerical checks](Numerics.md)

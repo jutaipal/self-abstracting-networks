@@ -1,0 +1,4 @@
+'Travel.speed' depends on axioms: [propext]
+'Travel.tracking' depends on axioms: [propext, Quot.sound]
+'Travel.arbitrary' depends on axioms: [propext, Quot.sound]
+'Travel.injective' depends on axioms: [propext, Quot.sound]
