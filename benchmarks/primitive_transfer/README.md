@@ -130,3 +130,5 @@ The same-host repeat reproduced all model bytes, selection traces, predictions, 
 **Likely unlock.** Learn functional correspondences on a separate calibration set. Include each permutation, sign, scale and adapter in the bill.
 
 **Smallest discriminating test.** Apply known function-preserving hidden-unit permutations to a donor. Measure recovery before and after alignment, then freeze the aligner and test new networks against matched shuffles.
+
+**Follow-up.** [Functional alignment and charged transfer](../aligned_transfer/README.md) recovered all planted permutations and matched responses across independent fits. Most shuffled codes tied after charging the order. No same-position four-, eight- or sixteen-input expression reached the local 0.5% tolerance after optimal rescaling.
