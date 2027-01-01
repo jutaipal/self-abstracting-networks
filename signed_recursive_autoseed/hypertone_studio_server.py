@@ -1259,10 +1259,16 @@ class HypertoneStudioEngine:
         active_theme = _slice_pwm(self.theme_intervals)
         active_user_nest = _slice_pwm(user_nest_intervals) if user_nest_intervals else []
 
-        # MASTERPIECE, INSPIRATION & KINTSUGI DIALS (Macro-Arc + Cross-Domain Pedals + Systematic Golden Seam!)
+        # MASTERPIECE, INSPIRATION & KINTSUGI STOMPBOX PEDAL (Macro-Arc + Cross-Domain + Systematic Golden Seam!)
         mp_dial = float(eff.get("masterpiece", 0.35))
         insp_dial = float(eff.get("inspiration", 0.30))
-        kin_dial = float(eff.get("kintsugi", 0.25))
+        kin_on = bool(raw_params.get("kintsugiOn", True))
+        kin_mode = str(raw_params.get("kintsugiMode", "gold_seam")).strip().lower()
+        if kin_mode not in ("gold_seam", "monk_crack", "bow_grit", "wabi_sabi"):
+            kin_mode = "gold_seam"
+        kin_dial = float(eff.get("kintsugi", 0.25)) if kin_on else 0.0
+        kin_gold = float(np.clip(raw_params.get("kintsugiGold", 0.60), 0.0, 1.0)) if kin_on else 0.0
+        seams_gilded = 0
         macro_phase = (self.bar_counter // max(1, n_bars)) % 4  # 0:SEED, 1:EXPAND, 2:VOLTA, 3:SLEEP
         macro_names = ("SEED", "EXPAND", "VOLTA", "SLEEP")
         macro_swell_map = (
@@ -1284,15 +1290,30 @@ class HypertoneStudioEngine:
             swell = (1.0 + live * (0.20 if is_burst else -0.10)) * (1.22 if arc == "build" else (0.68 if arc == "breathe" else 1.0)) * macro_swell
             drum_sw = swell * sleep_drum_atten
 
-            # KINTSUGI PEDAL (Deterministic Systematic Signature — NOT random noise!):
-            # Consistent golden-seam harmonic chime (perfect 12th = +19 semitones) right on bar-3 turnaround seams!
-            if kin_dial > 0.10 and bar_in_4 == 3 and not sellout and len(ch["chord"]) >= 1:
-                seam_pitch = ch["chord"][0] + 19  # Luminous golden 3rd-harmonic overtone along the bar seam!
-                nest_b.add(
-                    synth_ji_crystal(seam_pitch, 1.35 * beat_s, 0.30 * kin_dial * macro_swell),
-                    bar_t + 3.5 * beat_s,
-                    pan=0.32 if (abs_bar % 2 == 0) else -0.32,
-                )
+            # KINTSUGI STOMPBOX PEDAL (Deterministic Systematic Signature b != 0 + Gold Seam Π_⊥(b) — ZERO random noise!):
+            if kin_on and (kin_dial > 0.05 or kin_gold > 0.05) and not sellout and len(ch["chord"]) >= 1:
+                chord_changed = (bar > 0 and chords4[bar]["name"] != chords4[bar - 1]["name"])
+                # 1. Golden Seam Highlight: illuminate chord fractures & bar-3 turnaround seams with +19 (12th) gold overtone!
+                if kin_gold > 0.05 and (bar_in_4 == 3 or (kin_mode == "gold_seam" and chord_changed)):
+                    seam_pitch = ch["chord"][0] + (19 if kin_mode != "wabi_sabi" else 12)
+                    seam_off = 3.5 if bar_in_4 == 3 else 0.08
+                    nest_b.add(
+                        synth_ji_crystal(seam_pitch, 1.45 * beat_s, 0.32 * kin_gold * macro_swell),
+                        bar_t + seam_off * beat_s,
+                        pan=0.36 if (abs_bar % 2 == 0) else -0.36,
+                    )
+                    seams_gilded += 1
+                # 2. Monk Crack: repeatable bruised minor-2nd harmonic pinch on beat 2 (signature dissonance, not mistake!)
+                if kin_mode == "monk_crack" and kin_dial > 0.08 and (bar % 2 == 1):
+                    root_c = ch["chord"][0] + 12
+                    chords_b.add(synth_rhodes_ep(root_c, 0.42 * beat_s, 0.28 * kin_dial), bar_t + 1.5 * beat_s, pan=-0.22)
+                    chords_b.add(synth_rhodes_ep(root_c + 1, 0.42 * beat_s, 0.26 * kin_dial), bar_t + 1.5 * beat_s, pan=0.22)
+                    seams_gilded += 1
+                # 3. Bow Grit: warm expressive sub-harmonic rosin growl under phrase entry
+                if kin_mode == "bow_grit" and kin_dial > 0.08 and bar_in_4 in (0, 2):
+                    grit_sig = synth_hollowbody_or_tube_guitar(ch["chord"][0] - 0.09, 1.2 * beat_s, vel=0.30 * kin_dial, overdrive=True, seed=abs_bar + 77)
+                    lead_b.add(grit_sig, bar_t + 0.02, pan=0.0, gain=0.42)
+                    seams_gilded += 1
 
             # Cross-domain INSPIRATION PEDAL: orthogonal Pointillism crystal flecks + Hypersphere stereo orbit + DnB ghost turnaround!
             if insp_dial > 0.08 and not sellout:
@@ -1530,6 +1551,12 @@ class HypertoneStudioEngine:
             for ch_i in (0, 1):
                 full[:, ch_i] = _lpf(full[:, ch_i], tone_fc, order=2)
 
+        # Optional Kintsugi Wabi-Sabi warm analog tape patina on the master bus
+        if kin_on and kin_mode == "wabi_sabi" and kin_dial > 0.08:
+            patina_fc = max(3200.0, 9200.0 - 4800.0 * kin_dial)
+            for ch_i in (0, 1):
+                full[:, ch_i] = _lpf(full[:, ch_i], patina_fc, order=2)
+
         # Clean DC removal + smooth edge micro-fades + warm studio soft-knee limiter (-1.2 dBFS!)
         full = full - np.mean(full, axis=0, keepdims=True)
         pk = float(np.max(np.abs(full)))
@@ -1560,6 +1587,13 @@ class HypertoneStudioEngine:
             "chords": [c["name"] for c in chords4],
             "n_notes": len(melody_notes),
             "macro_phase": macro_names[macro_phase],
+            "kintsugi_pedal": {
+                "on": kin_on,
+                "mode": kin_mode,
+                "crack_pct": round(kin_dial * 100.0, 1),
+                "gold_pct": round(kin_gold * 100.0, 1),
+                "seams_gilded": seams_gilded,
+            },
             "phrase_inference": phrase_inf,
             "split_state": {
                 "key_split": key_split,
@@ -1628,7 +1662,10 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
     ]
     pots = []
     for i, p in enumerate(engine.graph["pots"]):
-        pots.append({"pot_id": p["pot_id"], "name": STRUCT_NAMES[i][0], "sub": f"{STRUCT_NAMES[i][1]} (n={p['n_songs']})"})
+        if i < len(STRUCT_NAMES):
+            pots.append({"pot_id": p["pot_id"], "name": STRUCT_NAMES[i][0], "sub": f"{STRUCT_NAMES[i][1]} (n={p['n_songs']})"})
+        else:
+            pots.append({"pot_id": p["pot_id"], "name": p.get("name", p["pot_id"]), "sub": p.get("sub", "Masterpiece Corpus")})
     pots_json = json.dumps(pots, separators=(",", ":"))
     q_str = f"{engine.graph['graph_modularity_Q']:.3f}"
 
@@ -1840,6 +1877,21 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
             <option value="guitar">Guitar</option>
           </select>
           <button type="button" class="vbtn sm lit-cyan" id="btn-sc-render" title="Render full multi-movement track via SemanticComposer + Semantic Pedalboard (/api/semantic_pedal)">RENDER SC</button>
+        </div>
+        <!-- KINTSUGI 金 STOMPBOX PEDAL (SYSTEMATIC IMPERFECTION + GOLDEN SEAM) -->
+        <div style="background:linear-gradient(180deg,#1b1710,#110f0b);border:1px solid #855c18;border-radius:4px;padding:6px;margin-top:5px;margin-bottom:5px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+            <span style="font-size:9.5px;color:#fbbf24;font-weight:800;letter-spacing:0.06em;">金 KINTSUGI PEDAL · SYSTEMATIC SIGNATURE</span>
+            <button type="button" class="vbtn sm lit" id="btn-kintsugi-on" title="Engage/Bypass Kintsugi systematic-error golden seam stompbox">PEDAL: ON</button>
+          </div>
+          <div class="row" style="margin-bottom:5px;gap:3px;">
+            <button type="button" class="vbtn sm lit" id="km-gold_seam" title="Highlight chord &amp; phrase fractures with +19 luminous gold overtones + repeatable rubato">GOLD SEAM</button>
+            <button type="button" class="vbtn sm" id="km-monk_crack" title="Thelonious Monk repeatable bruised minor-2nd harmonic pinch on accents">MONK CRACK</button>
+            <button type="button" class="vbtn sm" id="km-bow_grit" title="Repeatable asymmetric bow-rosin / warm tube fracture under phrase starts">BOW GRIT</button>
+            <button type="button" class="vbtn sm" id="km-wabi_sabi" title="Warm analog patina + gentle asymmetric breathing seams">WABI-SABI</button>
+          </div>
+          <div class="sl-row"><span class="ta" style="min-width:56px;">CRACK b</span><input type="range" class="vslider amber" id="sl-kin-crack" min="0" max="1" step="0.01" value="0.30" /><span class="val" id="vl-kin-crack">30%</span></div>
+          <div class="sl-row"><span class="tb" style="min-width:56px;color:#fde68a;">GOLD Π⊥</span><input type="range" class="vslider amber" id="sl-kin-gold" min="0" max="1" step="0.01" value="0.60" /><span class="val" id="vl-kin-gold">60%</span></div>
         </div>
         <!-- UNDER-THE-HOOD 2D LAYER CAKE CUTTER + k-MER/PWM TRUNCATION (VIRTUOSO BAY) -->
         <div class="sub-lbl pro-only" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;">
@@ -2065,10 +2117,10 @@ const GENRES = {{
 
 const ST = {{
   playing:false, genreA:'jazz', genreB:'jazz',
-  a:[0.72,0.55,0.10,0.25,0.45,0.30], b:[0.20,0.30,0.15,0.65,0.55,0.40],
+  a:[0.72,0.55,0.10,0.25,0.45,0.30,0.25,0.15,0.10,0.10], b:[0.20,0.30,0.15,0.65,0.55,0.40,0.35,0.20,0.25,0.30],
   nestMode:'pocket', nestDepth:0.50, nestSubdiv:3,
   mix:{{ drums:0.78, bass:0.82, chords:0.76, lead:0.88, reverb:0.34, tone:0.75 }},
-  relax:0.15, hit:0.68, edgy:0.52, live:0.65, randomness:0.30, masterpiece:0.35, inspiration:0.30, kintsugi:0.25, bpm:104,
+  relax:0.15, hit:0.68, edgy:0.52, live:0.65, randomness:0.30, masterpiece:0.35, inspiration:0.30, kintsugi:0.30, kintsugiOn:true, kintsugiMode:'gold_seam', kintsugiGold:0.60, bpm:104,
   visionEnabled:true, vision:1, sellout:false, jiPure:false, guard:true,
   inst:{{ drums:true, bass:true, chords:true, lead:true }},
   keySteer:'both', absLevel:1, phraseBars:2, keyTarget:'main', keySplit:false, keyVisionEnabled:true, keyVision:2, keyHit:0.20, keyEdgy:0.80,
@@ -2178,8 +2230,31 @@ mkCell(metaG, "edgy",  "Edgy",      0, 1, ST.edgy,  "cyan", pct, v => {{ ST.edgy
 mkCell(metaG, "live",  "LIVE! 88°", 0, 1, ST.live,  "amber", pct, v => {{ ST.live = v; }});
 mkCell(metaG, "masterpiece", "Masterpiece", 0, 1, ST.masterpiece, "amber", pct, v => {{ ST.masterpiece = v; }});
 mkCell(metaG, "inspiration", "Inspiration", 0, 1, ST.inspiration, "cyan",  pct, v => {{ ST.inspiration = v; }});
-mkCell(metaG, "kintsugi",    "Kintsugi 金", 0, 1, ST.kintsugi,    "amber", pct, v => {{ ST.kintsugi = v; }});
 mkCell(metaG, "rand",  "Random",    0, 1, ST.randomness, "cyan", pct, v => {{ ST.randomness = v; }});
+
+// Wire KINTSUGI 金 Stompbox Pedal (Footswitch + 4 Systematic Crack Modes + Crack/Gold knobs)
+const kinBtn = document.getElementById("btn-kintsugi-on");
+const kinSlCrack = document.getElementById("sl-kin-crack");
+const kinSlGold = document.getElementById("sl-kin-gold");
+const kinModes = ["gold_seam", "monk_crack", "bow_grit", "wabi_sabi"];
+function refreshKintsugiUI() {{
+  if (kinBtn) {{
+    kinBtn.textContent = ST.kintsugiOn ? "PEDAL: ON" : "PEDAL: BYPASS";
+    kinBtn.classList.toggle("lit", !!ST.kintsugiOn);
+  }}
+  kinModes.forEach(m => {{
+    const el = document.getElementById("km-" + m);
+    if (el) el.classList.toggle("lit", ST.kintsugiOn && ST.kintsugiMode === m);
+  }});
+}}
+if (kinBtn) kinBtn.onclick = () => {{ ST.kintsugiOn = !ST.kintsugiOn; refreshKintsugiUI(); setSt("KINTSUGI PEDAL -> " + (ST.kintsugiOn ? ("ENGAGED (" + ST.kintsugiMode.toUpperCase() + ")") : "BYPASSED")); }};
+kinModes.forEach(m => {{
+  const el = document.getElementById("km-" + m);
+  if (el) el.onclick = () => {{ ST.kintsugiOn = true; ST.kintsugiMode = m; refreshKintsugiUI(); setSt("KINTSUGI PEDAL MODE -> " + m.toUpperCase()); }};
+}});
+if (kinSlCrack) kinSlCrack.oninput = () => {{ ST.kintsugi = Number(kinSlCrack.value); document.getElementById("vl-kin-crack").textContent = pct(ST.kintsugi); }};
+if (kinSlGold) kinSlGold.oninput = () => {{ ST.kintsugiGold = Number(kinSlGold.value); document.getElementById("vl-kin-gold").textContent = pct(ST.kintsugiGold); }};
+refreshKintsugiUI();
 mkCell(metaG, "bpm",   "BPM",      74, 138, ST.bpm, "", v => Math.round(v), v => {{ ST.bpm = Math.round(v); }});
 
 const scBtn = document.getElementById("btn-sc-render");
