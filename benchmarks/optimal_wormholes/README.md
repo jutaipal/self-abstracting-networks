@@ -4,6 +4,10 @@
 
 [Protocol](PROTOCOL.md) · [General paths](OptimalWormhole.lean) · [Synthesis](Synthesis.lean) · [Timing and deployment](Deployment.lean) · [Necessity](Counterfactual.lean) · [Examples](Examples.lean) · [Price limit](PriceLimit.lean) · [Verification](results/verification.txt)
 
+## [Which primitives to load and retain](DISCOVERY.md)
+
+Calibrate a three-fit policy on early observations from six Beijing sites. Test on six different stations in later years. The primary lossy rule reduced code size but failed the error criterion after confirmation in all twelve jobs. Exact compilation preserved four successes. [Frozen protocol](LOAD_PROTOCOL.md) · [Scores](load_results/evaluation.tsv) · [Limits under shift](TransferBarrier.lean)
+
 ## [Joint removal versus multiple axiom sets](PAIRED.md)
 
 Eight fits per method. The reduced hourly programs ran with 15 of 29 optional family references. Refitting on those inputs alone recovered none of the nine original prediction vectors. No hourly upgrade passed the gate. Daily search matched the minimum feasible family count 9/9, usually with raw inputs alone. [Lean coverage criterion](ArchiveCover.lean) · [Decisions](paired_results/picks.tsv)

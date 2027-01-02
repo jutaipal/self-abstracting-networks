@@ -1,0 +1,5 @@
+'TransferBarrier.robust_cap' does not depend on any axioms
+'TransferBarrier.paid_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransferBarrier.each_world_solvable' depends on axioms: [propext]
+'TransferBarrier.no_universal_rule' does not depend on any axioms
+'TransferBarrier.omit_sibling' depends on axioms: [propext, Quot.sound]
