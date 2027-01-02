@@ -22,6 +22,7 @@ def get(args):
     os.replace(tmp,path)
 with ThreadPoolExecutor(3) as ex:
     for name,(url,size) in files.items():
+        if len(sys.argv)>2 and sys.argv[2]=='NE' and not name.startswith('ms_'): continue
         file=p/name
         if file.exists() and file.stat().st_size==size:continue
         bs=20*1024**2
