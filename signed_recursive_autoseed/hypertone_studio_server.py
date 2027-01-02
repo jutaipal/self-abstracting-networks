@@ -1674,7 +1674,7 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HYPERTONE STUDIO MK.I — Local Python Studio Backend + Orthogonal Manifold</title>
+<title>HYPERTONE STUDIO MK.II · COMPOSITIONAL EDITION — Kintsugi Atlas + Semantic Composer</title>
 <style>
   :root {{
     --wood1:#54321a; --wood2:#2b1609; --steel1:#272b24; --steel2:#1b1e19;
@@ -1768,7 +1768,7 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
   <div class="chassis">
     <div class="top-bar">
       <div class="brass-plate">
-        <h1>HYPERTONE STUDIO MK.I</h1>
+        <h1>HYPERTONE STUDIO MK.II · COMPOSITIONAL EDITION</h1>
         <div class="sub">PYTHON STUDIO DSP BACKEND · 4-BAR PHRASE PLANNER · Σ⁻¹ ORTHOGONAL MANIFOLD · Q={q_str} · REF: NITTA ET AL.</div>
       </div>
       <div class="bar">
@@ -1879,8 +1879,9 @@ def build_studio_html(engine: HypertoneStudioEngine) -> str:
             <option value="cello">Kael · Cello (Chamber)</option>
             <option value="guitar">Sable · Guitar</option>
           </select>
-          <select id="sc-singer" style="background:#0d0f0c;color:#38bdf8;border:1px solid #444a3e;border-radius:3px;padding:3px 5px;font-family:inherit;font-size:10px;" title="Choose Singer: The Golden Bargain (Tri-Axiom MDL-balanced natural lead + real-human Vela halo), Vela Phrase-SC, Vela Speech-SC, Vela Expressive, Vela (urHASA Martin), Vela Human, Vela (Onset), Echo (Orig v4), or Formant Choir">
-            <option value="golden_bargain">Vela · Golden Bargain (Tri-Axiom)</option>
+          <select id="sc-singer" style="background:#0d0f0c;color:#38bdf8;border:1px solid #444a3e;border-radius:3px;padding:3px 5px;font-family:inherit;font-size:10px;" title="Choose Singer / Piece: Gold in the Seam (Finnish Symphonic Cello-Metal), The Golden Bargain Album Cut (Practiced Band + Improvised Vela + Extended Vowel Holds), Vela Phrase-SC, Vela Speech-SC, Vela Expressive, Vela (urHASA Martin), Vela Human, Vela (Onset), Echo (Orig v4), or Formant Choir">
+            <option value="golden_bargain">Vela · Golden Bargain (Album Cut)</option>
+            <option value="gold_in_the_seam">Gold in the Seam (Finnish Metal)</option>
             <option value="sc_phrase">Vela Phrase-SC (Natural)</option>
             <option value="sc_speech">Vela Speech-SC (Words)</option>
             <option value="vela_expressive">Vela Expressive (urHASA+)</option>
@@ -3676,10 +3677,19 @@ def make_handler(engine: HypertoneStudioEngine, html_bytes: bytes):
                         safe_name += ".wav"
                     out_wav = Path(__file__).resolve().parent / "results" / safe_name
                     singer_mode = str(req.get("singer", "none")).strip().lower()
-                    if singer_mode in ("golden_bargain", "sc_phrase", "sc_speech", "vela_expressive", "vela_urhasa", "vela_human", "vela", "hasa", "formant"):
+                    if singer_mode == "gold_in_the_seam":
+                        from render_gold_in_the_seam import render_gold_in_the_seam
+                        info = render_gold_in_the_seam(out_wav, seed=int(req.get("seed", 2027)))
+                    elif singer_mode in ("golden_bargain", "sc_phrase", "sc_speech", "vela_expressive", "vela_urhasa", "vela_human", "vela", "hasa", "formant"):
                         from render_the_golden_bargain import compose_the_golden_bargain_score, render_score_to_wav
                         score = compose_the_golden_bargain_score()
-                        info = render_score_to_wav(score, out_wav, vocal_backend=singer_mode, seed=int(req.get("seed", 2027)))
+                        is_album = (singer_mode == "golden_bargain")
+                        info = render_score_to_wav(
+                            score, out_wav, vocal_backend=singer_mode,
+                            practiced_band=bool(req.get("practiced_band", is_album)),
+                            improvise_vocals=bool(req.get("improvise_vocals", is_album)),
+                            seed=int(req.get("seed", 2027)),
+                        )
                     else:
                         info = render_semantic_pedal_track(
                             instruction,
