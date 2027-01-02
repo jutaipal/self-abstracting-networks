@@ -1,0 +1,52 @@
+{
+  "calibrated_backend": "ibm_torino (Heron: p_2q=0.0041, p_ro=0.0150)",
+  "n_shots": 8000,
+  "forward_scrambled_only": {
+    "max_1body_MI_bits": 0.0001,
+    "max_2body_MI_bits": 0.0009,
+    "q0_recovery_accuracy": 0.5045
+  },
+  "forward_plus_Loschmidt_echo": {
+    "max_1body_MI_bits": 0.7774,
+    "max_2body_MI_bits": 0.7776,
+    "q0_recovery_accuracy": 0.9643
+  },
+  "closed_4qubit_sink_cliff_d1_to_6": [
+    {
+      "n_resets_d": 1,
+      "sink_capacity_bits": 4,
+      "exceeds_Lean_bound_2d_gt_e": false,
+      "noisy_heron_reset_failure_rate": 0.021
+    },
+    {
+      "n_resets_d": 2,
+      "sink_capacity_bits": 4,
+      "exceeds_Lean_bound_2d_gt_e": false,
+      "noisy_heron_reset_failure_rate": 0.022
+    },
+    {
+      "n_resets_d": 3,
+      "sink_capacity_bits": 4,
+      "exceeds_Lean_bound_2d_gt_e": false,
+      "noisy_heron_reset_failure_rate": 0.0189
+    },
+    {
+      "n_resets_d": 4,
+      "sink_capacity_bits": 4,
+      "exceeds_Lean_bound_2d_gt_e": false,
+      "noisy_heron_reset_failure_rate": 0.0238
+    },
+    {
+      "n_resets_d": 5,
+      "sink_capacity_bits": 4,
+      "exceeds_Lean_bound_2d_gt_e": true,
+      "noisy_heron_reset_failure_rate": 0.4999
+    },
+    {
+      "n_resets_d": 6,
+      "sink_capacity_bits": 4,
+      "exceeds_Lean_bound_2d_gt_e": true,
+      "noisy_heron_reset_failure_rate": 0.5
+    }
+  ]
+}

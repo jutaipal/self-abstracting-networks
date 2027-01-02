@@ -1,0 +1,126 @@
+{
+  "n_candidate_primitives": 16,
+  "n_nested_scales": 6,
+  "strictly_causal_L1_to_L5_flat_bits": 56.0,
+  "strictly_causal_L1_to_L5_nested_bits": 40.07,
+  "total_nested_meta_MDL_gain_bits": 15.93,
+  "null_mean_gain_bits": -3.5,
+  "exact_perm_p_value": 0.0002,
+  "per_scale_forward_induction": [
+    {
+      "scale": "L0_Planck_Dirac_1e-35m",
+      "winning_primitives": [
+        "dual_fourier_reciprocal",
+        "local_flux_conservation",
+        "pauli_distinct_identity"
+      ],
+      "flat_prior_bits": 12.0,
+      "nested_meta_prior_bits": 12.0,
+      "mdl_gain_bits": 0.0,
+      "top4_predicted_hit_rate": null
+    },
+    {
+      "scale": "L1_Nuclear_AME2020_1e-15m",
+      "winning_primitives": [
+        "surface_vs_bulk_boundary",
+        "pauli_distinct_identity",
+        "dual_fourier_reciprocal"
+      ],
+      "flat_prior_bits": 12.0,
+      "nested_meta_prior_bits": 10.208,
+      "mdl_gain_bits": 1.792,
+      "top4_predicted_hit_rate": 0.667
+    },
+    {
+      "scale": "L2_Atomic_NIST_HI_1e-10m",
+      "winning_primitives": [
+        "dual_fourier_reciprocal",
+        "pauli_distinct_identity",
+        "local_flux_conservation"
+      ],
+      "flat_prior_bits": 12.0,
+      "nested_meta_prior_bits": 8.193,
+      "mdl_gain_bits": 3.807,
+      "top4_predicted_hit_rate": 1.0
+    },
+    {
+      "scale": "L3_Macro_Gas_Airplane_1e0m",
+      "winning_primitives": [
+        "local_flux_conservation",
+        "surface_vs_bulk_boundary"
+      ],
+      "flat_prior_bits": 8.0,
+      "nested_meta_prior_bits": 6.268,
+      "mdl_gain_bits": 1.732,
+      "top4_predicted_hit_rate": 1.0
+    },
+    {
+      "scale": "L4_Neutron_Star_TOV_1e4m",
+      "winning_primitives": [
+        "pauli_distinct_identity",
+        "surface_vs_bulk_boundary",
+        "local_flux_conservation"
+      ],
+      "flat_prior_bits": 12.0,
+      "nested_meta_prior_bits": 7.807,
+      "mdl_gain_bits": 4.193,
+      "top4_predicted_hit_rate": 1.0
+    },
+    {
+      "scale": "L5_Cosmology_Pantheon_1e26m",
+      "winning_primitives": [
+        "surface_vs_bulk_boundary",
+        "local_flux_conservation",
+        "dual_fourier_reciprocal"
+      ],
+      "flat_prior_bits": 12.0,
+      "nested_meta_prior_bits": 7.594,
+      "mdl_gain_bits": 4.406,
+      "top4_predicted_hit_rate": 1.0
+    }
+  ],
+  "rg_coarse_graining_256_sites": [
+    {
+      "nesting_depth_k": 0,
+      "n_macro_blocks": 256,
+      "total_conserved_charge": 256.0,
+      "microscopic_oscillation_std": 5.0
+    },
+    {
+      "nesting_depth_k": 1,
+      "n_macro_blocks": 128,
+      "total_conserved_charge": 256.0,
+      "microscopic_oscillation_std": 0.0
+    },
+    {
+      "nesting_depth_k": 2,
+      "n_macro_blocks": 64,
+      "total_conserved_charge": 256.0,
+      "microscopic_oscillation_std": 0.0
+    },
+    {
+      "nesting_depth_k": 3,
+      "n_macro_blocks": 32,
+      "total_conserved_charge": 256.0,
+      "microscopic_oscillation_std": 0.0
+    },
+    {
+      "nesting_depth_k": 4,
+      "n_macro_blocks": 16,
+      "total_conserved_charge": 256.0,
+      "microscopic_oscillation_std": 0.0
+    },
+    {
+      "nesting_depth_k": 5,
+      "n_macro_blocks": 8,
+      "total_conserved_charge": 256.0,
+      "microscopic_oscillation_std": 0.0
+    },
+    {
+      "nesting_depth_k": 6,
+      "n_macro_blocks": 4,
+      "total_conserved_charge": 256.0,
+      "microscopic_oscillation_std": 0.0
+    }
+  ]
+}

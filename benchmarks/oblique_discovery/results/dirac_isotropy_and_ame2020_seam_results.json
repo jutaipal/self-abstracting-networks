@@ -1,0 +1,52 @@
+{
+  "part1_discrete_dirac_fermion_walk": {
+    "mass_theta": 0.25,
+    "T_steps": 60,
+    "exact_unitary_norm": 1.0,
+    "max_amplitude_outside_light_cone_gt_T": 0.0,
+    "relativistic_dispersion_R2_low_k": 0.999308,
+    "klein_tunneling_demo": {
+      "incident_energy_E0": 0.5542,
+      "mass_gap_range": [
+        0.3042,
+        0.8042
+      ],
+      "T_free_V0_0": 1.0,
+      "T_inside_mass_gap_V0_eq_E0": 0.0004,
+      "T_supercritical_Klein_V0_gt_E0_plus_m": 0.7984,
+      "klein_transparency_rebound_ratio": 2008.5
+    }
+  },
+  "part2_poisson_random_graph_isotropy": {
+    "regular_square_lattice_1600": {
+      "quad4_anisotropy_r2_to_4_pct": 1.403,
+      "quad4_anisotropy_r4_to_7_pct": 0.567
+    },
+    "poisson_random_graph_1600_mean_10seeds": {
+      "quad4_anisotropy_r2_to_4_pct": 4.484,
+      "quad4_anisotropy_r4_to_7_pct": 3.819,
+      "anisotropy_reduction_factor_r2_to_4": 0.31
+    }
+  },
+  "part3_ame2020_valence_pauli_deformation": {
+    "n_dev_nuclei": 1740,
+    "n_outer_nuclei": 747,
+    "M3_outer_RMS_MeV": 1.6832,
+    "M4_linear_valence_Pauli_outer_RMS_MeV": 1.3013,
+    "M3_plus_blind_UMGP_valence_outer_RMS_MeV": 1.4253,
+    "UMGP_residual_outer_R2": 0.2829,
+    "UMGP_dev_MDL_gain_bits": 197.08,
+    "UMGP_expr": "((((-23/24)*sin(x1) + (5/14)*(x0*x1)) + (4/11)*(x1*x6)) + (-1/3)*x5)",
+    "M3_plus_blind_SAN_valence_outer_RMS_MeV": 1.545,
+    "SAN_residual_outer_R2": 0.1574,
+    "SAN_accepted_features": [
+      {
+        "round": 2,
+        "features": [
+          "abs_diff_1_2"
+        ]
+      }
+    ],
+    "SAN_shuffled_null_accepted": 0
+  }
+}
