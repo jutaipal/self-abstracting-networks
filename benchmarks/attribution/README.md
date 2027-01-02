@@ -4,6 +4,8 @@
 
 The preamble sets out the problem and leaves many decisions open. Jussi Taipale's early prompts already ask for internal rewiring, competition between alternative circuits, description length and memory. Later prompts introduce the adversarial comparison, the external hierarchy and translation between languages. The agents supplied concrete algorithms, proofs, controls and sometimes evidence against the motivating conjecture.
 
+[Reasoning helper repair and independent checks](RH_REPAIR.md) · [Three-page brief](RH_repair.pdf) · [Verified results](helper_repair.json)
+
 [RH-01 repair and fixed-compute tests](RH_COMPUTE.md) · [Recovery and catastrophic error brief](RH_compute.pdf) · [Trial results](helper_results.json)
 
 [Did the reasoning helper help?](INFLUENCES.md) · [Weighted references and intellectual origins](REFERENCE_MAP.md) · [Three-page brief](SAN_influences.pdf)

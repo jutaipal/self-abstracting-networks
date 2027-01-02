@@ -206,3 +206,13 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Regression criterion for a future revision** Compare mask strengths at fixed CPU with confirmed recovery, rare-event losses, true noise floors and correlated decoys. Preserve standalone API behaviour and do not use confirmation labels for ranking.
 
 **2 January 2027 · RH-02, RH-03 and RH-T1 repair on san-attribution-audit, based on e86ffab3.** The session and composite pass copies of the available budget, then charge their own ledgers once for the returned advice. The standalone helper charges only for a safe reply. At a stall, an existing training residual pair or triple now overrides the aggregate R² fallback. Explicit headroom, the independent confirmation gate and the 0.96 fallback for empty screens remain in place. This change allows another search and does not certify a mechanism or a noise floor. In the first draft the override also changed the label during progress on seed 712300, where a chance training pair scored 0.174. The final policy only changes a stalled decision. The isolation regression compares every scientific metric, audit and action while excluding only eval_wall_seconds. See tests/test_rh_repair.py for checks with high fit and low tail incidence, a real masked fit, perturbed confirmation labels, standalone, session and composite accounting.
+
+**Verification at [49def912](https://github.com/jutaipal/self-abstracting-networks/commit/49def91288b5ddccd752a9b35c031584aff09d79).** The original masked regression now recovers both pairs in 32/32 trials. The fresh comparison recovers both in 31/32, matching native SAN. The high-fit noise control never requested widening with the repaired helper. See [repair report](benchmarks/attribution/RH_REPAIR.md). The repair is scoped to the adviser. It does not remedy upstream filtering losses or guarantee exhaustive discovery.
+
+## RH-T2 · Optional rejection trace
+
+- **Date, location and status** 2 January 2027, `san-attribution-audit` after 49def912, low severity, separate draft analysis of seed 952125.
+- **Reproducer and cause** The draft tried to iterate `s.revision_history` directly. The RevisionHistory container stores a records list and does not implement iteration.
+- **Impact and scope** The extra trace stopped with TypeError after checking the native prediction digest. No timed run, summary or helper code calls this draft.
+- **Evidence available independently** The saved test predictions, active input sets and error counts agree for all three terminal models on this seed.
+- **Regression criterion** Trace the stored revisions and match the three archived terminal prediction digests before interpreting the rejection history.
