@@ -1,0 +1,428 @@
+{
+  "finite_realistic_evolution": {
+    "1_multiplicative_viability": {
+      "max_sustainable_U_at_50pct_info": 1.5,
+      "implied_human_functional_pct_at_75mut": 2.0,
+      "peak_effective_selected_U": 1.19,
+      "peak_at_U": 1.5,
+      "sweep": [
+        {
+          "U_func": 0.5,
+          "extinct": false,
+          "eq_mut_frac": 0.0193,
+          "retained_info_frac": 0.916,
+          "retained_bits_per_locus": 1.832
+        },
+        {
+          "U_func": 1.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0395,
+          "retained_info_frac": 0.8488,
+          "retained_bits_per_locus": 1.6977
+        },
+        {
+          "U_func": 1.5,
+          "extinct": false,
+          "eq_mut_frac": 0.0584,
+          "retained_info_frac": 0.7933,
+          "retained_bits_per_locus": 1.5865
+        },
+        {
+          "U_func": 2.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 2.5,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 3.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 4.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 6.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 9.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 14.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        }
+      ]
+    },
+    "2_noisy_ecological_viability": {
+      "max_sustainable_U_at_50pct_info": 2.0,
+      "implied_human_functional_pct_at_75mut": 2.67,
+      "peak_effective_selected_U": 1.83,
+      "peak_at_U": 2.0,
+      "sweep": [
+        {
+          "U_func": 0.5,
+          "extinct": false,
+          "eq_mut_frac": 0.0081,
+          "retained_info_frac": 0.9595,
+          "retained_bits_per_locus": 1.9191
+        },
+        {
+          "U_func": 1.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0131,
+          "retained_info_frac": 0.9392,
+          "retained_bits_per_locus": 1.8784
+        },
+        {
+          "U_func": 1.5,
+          "extinct": false,
+          "eq_mut_frac": 0.0159,
+          "retained_info_frac": 0.9284,
+          "retained_bits_per_locus": 1.8568
+        },
+        {
+          "U_func": 2.0,
+          "extinct": false,
+          "eq_mut_frac": 0.019,
+          "retained_info_frac": 0.9172,
+          "retained_bits_per_locus": 1.8343
+        },
+        {
+          "U_func": 2.5,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 3.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 4.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 6.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 9.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 14.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        }
+      ]
+    },
+    "3_soft_ecological_competition_noisy": {
+      "max_sustainable_U_at_50pct_info": 14.0,
+      "implied_human_functional_pct_at_75mut": 18.67,
+      "peak_effective_selected_U": 7.79,
+      "peak_at_U": 14.0,
+      "sweep": [
+        {
+          "U_func": 0.5,
+          "extinct": false,
+          "eq_mut_frac": 0.0032,
+          "retained_info_frac": 0.982,
+          "retained_bits_per_locus": 1.964
+        },
+        {
+          "U_func": 1.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0063,
+          "retained_info_frac": 0.9673,
+          "retained_bits_per_locus": 1.9346
+        },
+        {
+          "U_func": 1.5,
+          "extinct": false,
+          "eq_mut_frac": 0.0094,
+          "retained_info_frac": 0.9542,
+          "retained_bits_per_locus": 1.9085
+        },
+        {
+          "U_func": 2.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0127,
+          "retained_info_frac": 0.9407,
+          "retained_bits_per_locus": 1.8813
+        },
+        {
+          "U_func": 2.5,
+          "extinct": false,
+          "eq_mut_frac": 0.0156,
+          "retained_info_frac": 0.9298,
+          "retained_bits_per_locus": 1.8596
+        },
+        {
+          "U_func": 3.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0199,
+          "retained_info_frac": 0.9137,
+          "retained_bits_per_locus": 1.8273
+        },
+        {
+          "U_func": 4.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0273,
+          "retained_info_frac": 0.8881,
+          "retained_bits_per_locus": 1.7763
+        },
+        {
+          "U_func": 6.0,
+          "extinct": false,
+          "eq_mut_frac": 0.042,
+          "retained_info_frac": 0.841,
+          "retained_bits_per_locus": 1.682
+        },
+        {
+          "U_func": 9.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0763,
+          "retained_info_frac": 0.745,
+          "retained_bits_per_locus": 1.4899
+        },
+        {
+          "U_func": 14.0,
+          "extinct": false,
+          "eq_mut_frac": 0.1598,
+          "retained_info_frac": 0.5564,
+          "retained_bits_per_locus": 1.1127
+        }
+      ]
+    },
+    "4_synergistic_epistasis_with_noise": {
+      "max_sustainable_U_at_50pct_info": 2.5,
+      "implied_human_functional_pct_at_75mut": 3.33,
+      "peak_effective_selected_U": 2.36,
+      "peak_at_U": 2.5,
+      "sweep": [
+        {
+          "U_func": 0.5,
+          "extinct": false,
+          "eq_mut_frac": 0.0055,
+          "retained_info_frac": 0.9711,
+          "retained_bits_per_locus": 1.9422
+        },
+        {
+          "U_func": 1.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0076,
+          "retained_info_frac": 0.9617,
+          "retained_bits_per_locus": 1.9235
+        },
+        {
+          "U_func": 1.5,
+          "extinct": false,
+          "eq_mut_frac": 0.0092,
+          "retained_info_frac": 0.9548,
+          "retained_bits_per_locus": 1.9097
+        },
+        {
+          "U_func": 2.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0106,
+          "retained_info_frac": 0.9492,
+          "retained_bits_per_locus": 1.8984
+        },
+        {
+          "U_func": 2.5,
+          "extinct": false,
+          "eq_mut_frac": 0.0118,
+          "retained_info_frac": 0.9445,
+          "retained_bits_per_locus": 1.8889
+        },
+        {
+          "U_func": 3.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 4.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 6.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 9.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        },
+        {
+          "U_func": 14.0,
+          "extinct": true,
+          "eq_mut_frac": 0.75,
+          "retained_info_frac": 0.0,
+          "retained_bits_per_locus": 0.0
+        }
+      ]
+    },
+    "5_unrealistic_ideal_truncation": {
+      "max_sustainable_U_at_50pct_info": 14.0,
+      "implied_human_functional_pct_at_75mut": 18.67,
+      "peak_effective_selected_U": 8.39,
+      "peak_at_U": 14.0,
+      "sweep": [
+        {
+          "U_func": 0.5,
+          "extinct": false,
+          "eq_mut_frac": 0.0,
+          "retained_info_frac": 1.0,
+          "retained_bits_per_locus": 2.0
+        },
+        {
+          "U_func": 1.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0,
+          "retained_info_frac": 1.0,
+          "retained_bits_per_locus": 2.0
+        },
+        {
+          "U_func": 1.5,
+          "extinct": false,
+          "eq_mut_frac": 0.0,
+          "retained_info_frac": 1.0,
+          "retained_bits_per_locus": 2.0
+        },
+        {
+          "U_func": 2.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0,
+          "retained_info_frac": 1.0,
+          "retained_bits_per_locus": 1.9999
+        },
+        {
+          "U_func": 2.5,
+          "extinct": false,
+          "eq_mut_frac": 0.0012,
+          "retained_info_frac": 0.9924,
+          "retained_bits_per_locus": 1.9848
+        },
+        {
+          "U_func": 3.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0027,
+          "retained_info_frac": 0.9846,
+          "retained_bits_per_locus": 1.9692
+        },
+        {
+          "U_func": 4.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0076,
+          "retained_info_frac": 0.9619,
+          "retained_bits_per_locus": 1.9239
+        },
+        {
+          "U_func": 6.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0223,
+          "retained_info_frac": 0.9053,
+          "retained_bits_per_locus": 1.8106
+        },
+        {
+          "U_func": 9.0,
+          "extinct": false,
+          "eq_mut_frac": 0.0573,
+          "retained_info_frac": 0.7963,
+          "retained_bits_per_locus": 1.5926
+        },
+        {
+          "U_func": 14.0,
+          "extinct": false,
+          "eq_mut_frac": 0.1388,
+          "retained_info_frac": 0.5994,
+          "retained_bits_per_locus": 1.1988
+        }
+      ]
+    }
+  },
+  "cycle_vs_quasicycle_topology": {
+    "1_free_physical_S1_cycle": {
+      "survived_all_25_cycles": true,
+      "cycles_survived": 25,
+      "max_biochem_deviation_from_S1": 0.0,
+      "closed_upstairs_circle": true,
+      "net_helix_displacement_dg": 0.0,
+      "mean_env_tracking_error": 1.04
+    },
+    "2_uninformed_biochemical_loop": {
+      "survived_all_25_cycles": false,
+      "cycles_survived": 6,
+      "max_biochem_deviation_from_S1": 0.8813,
+      "closed_upstairs_circle": true,
+      "net_helix_displacement_dg": 0.0,
+      "mean_env_tracking_error": 0.24
+    },
+    "3_living_info_quasicycle_helix": {
+      "survived_all_25_cycles": true,
+      "cycles_survived": 25,
+      "max_biochem_deviation_from_S1": 0.1289,
+      "closed_upstairs_circle": false,
+      "net_helix_displacement_dg": 1.97,
+      "mean_env_tracking_error": 0.137
+    },
+    "4_error_catastrophe_high_holonomy": {
+      "survived_all_25_cycles": false,
+      "cycles_survived": 2,
+      "max_biochem_deviation_from_S1": 0.4938,
+      "closed_upstairs_circle": false,
+      "net_helix_displacement_dg": 0.281,
+      "mean_env_tracking_error": 0.361
+    }
+  }
+}
