@@ -1,0 +1,73 @@
+{
+  "exact_theoretical_seam_lines": {
+    "qbounce_neutron_gravity_levels_peV": [
+      1.407,
+      2.46,
+      3.321,
+      4.083,
+      4.78,
+      5.428
+    ],
+    "qbounce_neutron_gravity_spectral_lines_Hz": {
+      "n=1->n=2": 254.56,
+      "n=1->n=3": 462.98,
+      "n=1->n=4": 647.17,
+      "n=1->n=5": 815.55,
+      "n=1->n=6": 972.45
+    },
+    "gw150914_bekenstein_mukhanov_lines": {
+      "4_ln2 (1 bit)": {
+        "fundamental_f1_Hz": 28.25,
+        "first_5_lines_Hz": [
+          28.25,
+          56.49,
+          84.74,
+          112.98,
+          141.23
+        ]
+      },
+      "4_ln3 (spin-1)": {
+        "fundamental_f1_Hz": 44.77,
+        "first_5_lines_Hz": [
+          44.77,
+          89.53,
+          134.3,
+          179.07,
+          223.84
+        ]
+      },
+      "8_pi (Maggiore)": {
+        "fundamental_f1_Hz": 256.03,
+        "first_5_lines_Hz": [
+          256.03,
+          512.07,
+          768.1,
+          1024.14,
+          1280.17
+        ]
+      }
+    },
+    "gw150914_planck_echo_delay_ms": 114.68,
+    "gw150914_planck_echo_spectral_comb_df_Hz": 8.72
+  },
+  "synthetic_echo_spectral_comb_calibration": {
+    "true_echo_comb_df_Hz": 13.89,
+    "synthetic_echo_comb_z": 3.88,
+    "synthetic_echo_recovered_df_Hz": 14.0,
+    "synthetic_echo_empirical_p": 0.0099,
+    "synthetic_null_mean_max_z": 2.71,
+    "synthetic_null_95pct_z": 3.28
+  },
+  "real_gw150914_postmerger_spectral_comb": {
+    "window_ms": [
+      20.0,
+      520.0
+    ],
+    "real_max_comb_z": 2.34,
+    "real_best_df_Hz": 30.5,
+    "real_best_f0_Hz": 72.88,
+    "offsource_200_timeslide_null_mean_z": 2.69,
+    "offsource_200_timeslide_null_95pct_z": 3.45,
+    "real_gw150914_empirical_p": 0.7811
+  }
+}
