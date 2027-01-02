@@ -26,10 +26,13 @@ from visionary_creativity.metapainter_studio_server import (
     MAX_POST_BYTES,
     MK4_DIR,
     MK4_HTML_PATH,
+    MK5_DIR,
+    MK5_HTML_PATH,
     MetapainterStudioEngine,
     ReusableThreadingHTTPServer,
     make_handler,
 )
+from visionary_creativity.metapainter_mkv_primitives import f45_local_edge_contrast_audit
 from visionary_creativity.metapainter_desktop import _detect_lan_ip, _probe_existing_studio
 
 
@@ -72,7 +75,15 @@ def test_pwa_and_html_integrity():
     im192 = Image.open(os.path.join(MK4_DIR, "icon-192.png"))
     im512 = Image.open(os.path.join(MK4_DIR, "icon-512.png"))
     assert im192.size == (192, 192) and im512.size == (512, 512)
-    print("[PASS] PWA assets, icons, Service Worker, XSS escape & WebGL recovery verified.")
+
+    # MK.V HTML + PWA verification
+    assert os.path.exists(MK5_HTML_PATH), f"Missing {MK5_HTML_PATH}"
+    h5 = open(MK5_HTML_PATH, encoding="utf-8").read()
+    for req5 in ("METAPAINTER STUDIO MK.V", "uKintsugi", "btnWormholeJump", "btnRollbackBase", "btnSemanticCompose", "f45Badge"):
+        assert req5 in h5, f"Missing MK.V UI element: {req5}"
+    man5 = json.load(open(os.path.join(MK5_DIR, "manifest.webmanifest"), encoding="utf-8"))
+    assert man5["name"] == "METAPAINTER STUDIO MK.V"
+    print("[PASS] MK.IV & MK.V PWA assets, icons, Service Worker, XSS escape & WebGL recovery verified.")
 
 
 def test_cpu_server_endpoints_and_resilience():
@@ -147,6 +158,45 @@ def test_cpu_server_endpoints_and_resilience():
         code, av, _ = _http_json(base + "/api/audio_sync", "POST", {"hit": 0.15, "edgy": 0.8, "live": 0.7, "bpm": 124})
         assert code == 200 and av["ok"] is True and av["mapped_visual_state"]["bpm"] == 124.0
 
+        # 6b. MK.V Reversible Base Photo (Vela) + Exact Lossless Rollback + Kintsugi + Wormhole + Semantic Composer + F45 Veto!
+        code, bset, _ = _http_json(
+            base + "/metapainter/api/set_base_image", "POST",
+            {"filename": "vela_test.png", "image_base64": _make_test_png_b64((180, 90, 60), 99)},
+        )
+        assert code == 200 and bset["ok"] is True and bset["size"] == [512, 512]
+        code, rb, _ = _http_json(base + "/api/rollback_base_image", "POST", {"clear": False})
+        assert code == 200 and rb["ok"] is True and rb["max_abs_diff"] == 0.0
+        assert rb["image_data_url"] == bset["original_data_url"], "Lossless rollback must be byte-exact!"
+
+        code, ved, _ = _http_json(
+            base + "/api/synthesize", "POST",
+            {"useBaseImage": True, "photoToArt": 0.75, "edgeLock": 0.85, "kintsugi": 0.65, "seed": 3501},
+        )
+        assert code == 200 and ved["base_image_active"] is True and "f45_audit" in ved
+
+        code, wh, _ = _http_json(
+            base + "/metapainter/api/wormhole_jump", "POST",
+            {"hostW": [0.1, 0.1, 0.9, 0.2, 0.1, 0.1], "seed": 3505},
+        )
+        assert code == 200 and abs(wh["wormhole"]["cos_to_host"]) < 1e-4 and abs(wh["wormhole"]["cos_to_stock"]) < 1e-4
+
+        code, sc, _ = _http_json(
+            base + "/api/semantic_compose", "POST",
+            {"instruction": "Inject kintsugi gold into nocturne, nested masterpiece wormhole"},
+        )
+        assert code == 200 and sc["mode"] == "nested_inject" and sc["kintsugi"] >= 0.7 and sc["triggerWormhole"] is True
+
+        # F45 Blur Veto unit verification (synthetic sharp ref vs blurred -> must trigger veto & improve p15!)
+        from scipy.ndimage import gaussian_filter
+        sharp = np.zeros((128, 128, 3), dtype=np.float32)
+        sharp[24:104, 24:104] = 0.85; sharp[48:80, 48:80] = 0.15
+        blur = gaussian_filter(sharp, sigma=(4.5, 4.5, 0.0))
+        _, f45 = f45_local_edge_contrast_audit(blur, ref_rgb01=sharp, apply_gated_polish=True)
+        assert f45["f45_veto_triggered"] is True and f45["f45_post_p15_contrast"] > f45["f45_p15_contrast"]
+
+        code, clr, _ = _http_json(base + "/api/rollback_base_image", "POST", {"clear": True})
+        assert code == 200 and clr["cleared"] is True
+
         # 7. Malformed / hostile input resilience (400 & 413, never 500)
         code, err, _ = _http_json(base + "/api/ingest_image", "POST", {"image_base64": "!!!not_base64!!!"})
         assert code == 400
@@ -185,12 +235,15 @@ def test_gpu_engine_if_available():
     emb_before = eng.user_clip_embeds["U1"].copy()
     eng.ingest_image(raw2, "b.png", mode="merge")
     assert not np.allclose(emb_before, eng.user_clip_embeds["U1"]), "Merge must update CLIP embedding!"
-    out = eng.synthesize({"visR": 0.82, "stock": 0.04, "nestAmt": 0.80, "relax": 0.25, "userHostW": [0.7], "seed": 3401})
+    out = eng.synthesize({"visR": 0.82, "stock": 0.04, "nestAmt": 0.80, "relax": 0.25, "kintsugi": 0.55, "photoToArt": 0.65, "userHostW": [0.7], "seed": 3401})
     im = Image.open(io.BytesIO(base64.b64decode(out["image_data_url"].split(",", 1)[1])))
-    assert im.size == (512, 512) and float(np.asarray(im).mean()) > 5.0
+    assert im.size == (512, 512) and float(np.asarray(im).mean()) > 5.0 and "f45_audit" in out
+    # Verify exact GPU CLIP Wormhole orthogonality (<host, Pi_perp> == 0 and <stock, Pi_perp> == 0!)
+    wh = eng.wormhole_jump({"hostW": [0.1, 0.1, 0.9, 0.2, 0.1, 0.1], "seed": 3505})
+    assert abs(wh["wormhole"]["cos_to_host"]) < 1e-4 and abs(wh["wormhole"]["cos_to_stock"]) < 1e-4
     eng.remove_user_node(pot_id="U1")
     assert "U1" not in eng.user_clip_embeds
-    print(f"[PASS] GPU SD-Turbo synthesis ({out['elapsed_ms']} ms), CLIP merge blend & memory cleanup verified.")
+    print(f"[PASS] GPU SD-Turbo MK.V synthesis ({out['elapsed_ms']} ms), Wormhole orthogonality, CLIP merge & cleanup verified.")
 
 
 def main():

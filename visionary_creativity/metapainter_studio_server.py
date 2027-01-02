@@ -54,13 +54,36 @@ if REPO_ROOT not in sys.path:
 
 MK1_DIR = os.path.join(SCRIPT_DIR, "results", "stage31_metapainter_mki")
 MK4_DIR = os.path.join(SCRIPT_DIR, "results", "stage34_metapainter_mkiv")
+MK5_DIR = os.path.join(SCRIPT_DIR, "results", "stage35_metapainter_mkv")
 MK4_HTML_PATH = os.path.join(MK4_DIR, "metapainter_mkiv_instrument.html")
+MK5_HTML_PATH = os.path.join(MK5_DIR, "metapainter_mkv_instrument.html")
 PWA_FILES = {
     "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
     "/sw.js": ("sw.js", "application/javascript; charset=utf-8"),
     "/icon-192.png": ("icon-192.png", "image/png"),
     "/icon-512.png": ("icon-512.png", "image/png"),
 }
+
+from visionary_creativity.metapainter_mkv_primitives import (
+    FINE_ART_PROMPT,
+    KINTSUGI_SEAM_PROMPT,
+    MASTERPIECE_PROMPT,
+    ORDINARY_WORK_PROMPT,
+    PHOTO_PLAIN_PROMPT,
+    ReversibleImageResidualCanvas,
+    apply_kintsugi_and_art_clip_vectors,
+    compute_orthogonal_wormhole_jump,
+    compute_procedural_wormhole_jump,
+    f45_local_edge_contrast_audit,
+    parse_semantic_visual_instruction,
+    render_kintsugi_seam_overlay,
+)
+
+
+def _active_ui_dir_and_html() -> Tuple[str, str]:
+    if os.path.exists(MK5_HTML_PATH):
+        return MK5_DIR, MK5_HTML_PATH
+    return MK4_DIR, MK4_HTML_PATH
 
 COMMUNITY_PROMPTS = [
     "borderless macro close-up photography of luminous cobalt ultramarine and vermilion liquid pigment waves, deep atmospheric refraction, rich chiaroscuro depth",
@@ -287,6 +310,9 @@ class MetapainterStudioEngine:
 
         self.user_nodes: List[Dict[str, Any]] = []
         self.user_clip_embeds: Dict[str, np.ndarray] = {}
+        self.base_canvas = ReversibleImageResidualCanvas()
+        self._last_wormhole_embed: Optional[np.ndarray] = None
+        self._last_wormhole_meta: Optional[Dict[str, Any]] = None
         self.hypertone_url = hypertone_url
         self.last_state: Dict[str, Any] = dict(
             hostW=[0.12, 0.15, 0.92, 0.25, 0.08, 0.20],
@@ -352,7 +378,13 @@ class MetapainterStudioEngine:
                     self.e_sub = _enc(SUBTRACT_PROMPT)
                     self.e_peak = _enc(PEAK_PROMPT)
                     self.e_hm = _enc(HANDMADE_PROMPT)
-                    print(f"[METAPAINTER STUDIO] {dev.upper()} SD-Turbo engine online!", flush=True)
+                    # MK.V directional vectors: Photo->Fine Art, Ordinary->Masterpiece, Kintsugi Seam
+                    self.e_photo = _enc(PHOTO_PLAIN_PROMPT)
+                    self.e_fine_art = _enc(FINE_ART_PROMPT)
+                    self.e_ordinary = _enc(ORDINARY_WORK_PROMPT)
+                    self.e_masterpiece = _enc(MASTERPIECE_PROMPT)
+                    self.e_kintsugi = _enc(KINTSUGI_SEAM_PROMPT)
+                    print(f"[METAPAINTER STUDIO] {dev.upper()} SD-Turbo MK.V engine online!", flush=True)
                 else:
                     print("[METAPAINTER STUDIO] GPU unavailable -> fast procedural Curl-Morphogenesis engine online.", flush=True)
             except Exception as exc:
@@ -651,6 +683,11 @@ class MetapainterStudioEngine:
             qaMode=bool(payload.get("qaMode", False)),
             hueRot=float(payload.get("hueRot", 0.0)),
             lockHost=bool(payload.get("lockHost", False)),
+            kintsugi=float(np.clip(payload.get("kintsugi", 0.0), 0.0, 1.0)),
+            photoToArt=float(np.clip(payload.get("photoToArt", 0.0), 0.0, 1.2)),
+            edgeLock=float(np.clip(payload.get("edgeLock", 0.80), 0.0, 1.0)),
+            useBaseImage=bool(payload.get("useBaseImage", False)),
+            useWormhole=bool(payload.get("useWormhole", False)),
         )
 
         # Apply empirical Sigma^-1 Orthogonal Projection!
@@ -662,9 +699,10 @@ class MetapainterStudioEngine:
         )
 
         eff_r = 0.0 if stock > 0.85 else (0.25 + 2.35 * eff["visR"] * (1.0 - 0.85 * stock))
+        ref_rgb01 = self.base_canvas.orig_rgb01 if (ops["useBaseImage"] and self.base_canvas.active) else None
 
         if self.pipe is not None:
-            # RTX 3060 SD-Turbo Unified-Medium Latent Context-Split IAD with User-Node CLIP & Counterpoint Ops!
+            # RTX 3060 / Apple Silicon MPS SD-Turbo MK.V: Unified-Medium Latent IAD + Reversible Vela img2img + Kintsugi + Wormhole!
             e_host = np.tensordot(hw, self.e_comm, axes=(0, 0)).astype(np.float32)
             e_nest = (0.58 * np.tensordot(nw, self.e_comm, axes=(0, 0)) + 0.42 * self.e_chem[chem]).astype(np.float32)
             # Blend registered User-Artwork CLIP embeddings (U1..Un)
@@ -696,6 +734,25 @@ class MetapainterStudioEngine:
                 wh = 0.22 * eff["handmade"]
                 e_host = (1.0 - wh) * e_host + wh * self.e_hm
 
+            # Apply MK.V Kintsugi Seam & Photo->Fine Art / Masterpiece directional CLIP vectors!
+            if ops["photoToArt"] > 0.02 or ops["kintsugi"] > 0.02:
+                e_host = apply_kintsugi_and_art_clip_vectors(
+                    e_host,
+                    e_photo=self.e_photo, e_fine_art=self.e_fine_art,
+                    e_ordinary=self.e_ordinary, e_masterpiece=self.e_masterpiece,
+                    e_kintsugi=self.e_kintsugi,
+                    photo_to_art=ops["photoToArt"], kintsugi_strength=ops["kintsugi"] * 0.55,
+                )
+                e_nest = apply_kintsugi_and_art_clip_vectors(
+                    e_nest,
+                    e_photo=self.e_photo, e_fine_art=self.e_fine_art,
+                    e_ordinary=self.e_ordinary, e_masterpiece=self.e_masterpiece,
+                    e_kintsugi=self.e_kintsugi,
+                    photo_to_art=ops["photoToArt"] * 0.65, kintsugi_strength=ops["kintsugi"],
+                )
+            if ops["useWormhole"] and self._last_wormhole_embed is not None:
+                e_nest = (0.30 * e_nest + 0.70 * self._last_wormhole_embed).astype(np.float32)
+
             yy, xx = np.mgrid[0:64, 0:64].astype(np.float32) / 63.0
             ang = (seed % 360) * np.pi / 180.0
             wave = 0.5 + 0.5 * np.sin((xx * np.cos(ang) + yy * np.sin(ang)) * (5.2 * ops["scaleMul"]) + 0.9 * np.cos(yy * 4.1))
@@ -707,56 +764,116 @@ class MetapainterStudioEngine:
                 pocket_np = 0.5 * (pocket_np + pocket_np[:, ::-1])
 
             with self.lock:
-                # CPU-seeded generator moved to device works identically on CUDA & Apple Silicon MPS
                 gen_dev = "cpu" if self.device == "mps" else self.device
                 gen = self._torch.Generator(device=gen_dev).manual_seed(seed)
-                z_T = self._torch.randn((1, 4, 64, 64), generator=gen, device=gen_dev, dtype=self.pipe.unet.dtype).to(self.device)
+                z_noise = self._torch.randn((1, 4, 64, 64), generator=gen, device=gen_dev, dtype=self.pipe.unet.dtype).to(self.device)
                 if ops["symMode"] == 1:
-                    z_T = 0.72 * z_T + 0.28 * self._torch.flip(z_T, dims=[3])
+                    z_noise = 0.72 * z_noise + 0.28 * self._torch.flip(z_noise, dims=[3])
                 to_t = lambda emb: self._torch.from_numpy(emb).unsqueeze(0).to(device=self.device, dtype=self.pipe.unet.dtype)
 
-                def _run_denoise(pe_steps, pe_pocket=None, pm=None, bw=None):
-                    if self.device != "mps":
-                        return self._denoise_fn(self.pipe, pe_steps, z_T, pe_pocket_steps=pe_pocket, pocket_mask_64=pm, pocket_blend_weights=bw, num_steps=4)
-                    self.pipe.scheduler.set_timesteps(4, device=self.device)
-                    lat = z_T.clone() * self.pipe.scheduler.init_noise_sigma
+                if ref_rgb01 is not None and self.base_canvas.edge_mask_64 is not None:
+                    # VISUAL `Vela` / `urHASA` REVERSIBLE IMG2IMG WITH EDGE-CONTOUR CONSONANT LOCK!
+                    vae_dtype = next(self.pipe.vae.parameters()).dtype
+                    img_in = self._torch.from_numpy(ref_rgb01 * 2.0 - 1.0).permute(2, 0, 1).unsqueeze(0).to(device=self.device, dtype=vae_dtype)
                     with self._torch.no_grad():
-                        for i, t_step in enumerate(self.pipe.scheduler.timesteps):
+                        z0 = (self.pipe.vae.encode(img_in).latent_dist.mean * self.pipe.vae.config.scaling_factor).to(dtype=self.pipe.unet.dtype)
+                        strength = float(np.clip(0.26 + 0.46 * max(ops["photoToArt"], 0.35 * ops["kintsugi"]), 0.22, 0.84))
+                        self.pipe.scheduler.set_timesteps(4, device=self.device)
+                        t_all = self.pipe.scheduler.timesteps
+                        # Visual Consonant Lock: when edgeLock >= 0.50, start at t_all[-2] (50% noise) so
+                        # subject silhouettes/landmarks stay 100% intact while brushwork & lighting repaint freely!
+                        if ops["edgeLock"] >= 0.50 and ops["photoToArt"] <= 0.95:
+                            n_active = 2
+                        else:
+                            n_active = 2 if strength < 0.48 else (3 if strength < 0.78 else 4)
+                        t_run = t_all[-n_active:]
+                        lat = self.pipe.scheduler.add_noise(z0, z_noise, t_run[:1])
+                        e_main = self._anti_stock_fn(e_host, e_host, self.e_stock, vector_length_R=max(0.6, eff_r * 0.72), anti_stock_push=0.80 * (1.0 - stock))
+                        e_pock = self._anti_stock_fn(e_host, e_nest, self.e_stock, vector_length_R=max(0.8, eff_r * 0.90), anti_stock_push=0.85 * (1.0 - stock))
+                        pe_m, pe_p = to_t(e_main), to_t(e_pock)
+                        # Pocket mask gated AWAY from locked contours (`edgeLock` preserves visual consonants!)
+                        e64 = self.base_canvas.edge_mask_64
+                        pock_edge = np.clip(pocket_np * (1.0 - 0.82 * ops["edgeLock"] * e64), 0.04, 1.0).astype(np.float32)
+                        pm_t = self._torch.from_numpy(pock_edge)[None, None, :, :].to(device=self.device, dtype=self.pipe.unet.dtype)
+                        em_t = self._torch.from_numpy(e64)[None, None, :, :].to(device=self.device, dtype=self.pipe.unet.dtype)
+                        for idx_s, t_step in enumerate(t_run):
                             lat_in = self.pipe.scheduler.scale_model_input(lat, t_step)
-                            eps = self.pipe.unet(lat_in, t_step, encoder_hidden_states=pe_steps[i]).sample
-                            if pe_pocket is not None and pm is not None and bw is not None and float(bw[i]) > 1e-4:
-                                eps_p = self.pipe.unet(lat_in, t_step, encoder_hidden_states=pe_pocket[i]).sample
-                                m = (float(bw[i]) * pm).to(dtype=eps.dtype, device=eps.device)
-                                eps = (1.0 - m) * eps + m * eps_p
+                            eps_m = self.pipe.unet(lat_in, t_step, encoder_hidden_states=pe_m).sample
+                            if idx_s < n_active - 1:
+                                eps_p = self.pipe.unet(lat_in, t_step, encoder_hidden_states=pe_p).sample
+                                m = (0.72 * eff["nestAmt"] * pm_t).to(dtype=eps_m.dtype)
+                                eps = (1.0 - m) * eps_m + m * eps_p
+                            else:
+                                eps = eps_m
                             lat = self.pipe.scheduler.step(eps, t_step, lat, return_dict=False)[0]
-                        lat_dec = (lat / self.pipe.vae.config.scaling_factor).to(dtype=self._torch.float32)
+                            # Consonant-lock latent anchor strictly along crisp edge contours
+                            if idx_s == 0 and ops["edgeLock"] > 0.15 and n_active >= 2:
+                                next_t = t_run[1:2] if n_active >= 2 else t_run[-1:]
+                                z_ref_step = self.pipe.scheduler.add_noise(z0, z_noise, next_t) if idx_s + 1 < n_active else z0
+                                anchor_w = 0.52 * ops["edgeLock"] * em_t
+                                lat = (1.0 - anchor_w) * lat + anchor_w * z_ref_step
+                        lat_dec = (lat / self.pipe.vae.config.scaling_factor).to(dtype=vae_dtype)
                         img_t = self.pipe.vae.decode(lat_dec, return_dict=False)[0]
                         arr_np = ((img_t[0].float().clamp(-1, 1) + 1.0) * 0.5).permute(1, 2, 0).cpu().numpy()
-                    return Image.fromarray(np.clip(arr_np * 255.0, 0, 255).astype(np.uint8), mode="RGB")
-
-                if stock > 0.85:
-                    pe_s = to_t(self.e_stock)
-                    img = _run_denoise([pe_s] * 4)
+                    img = Image.fromarray(np.clip(arr_np * 255.0, 0, 255).astype(np.uint8), mode="RGB")
                 else:
-                    e_main = self._anti_stock_fn(e_host, e_host, self.e_stock, vector_length_R=eff_r * 0.78, anti_stock_push=0.90 * (1.0 - stock))
-                    e_pock = self._anti_stock_fn(e_host, e_nest, self.e_stock, vector_length_R=eff_r * (0.85 + 0.35 * eff["nestAmt"]), anti_stock_push=0.95 * (1.0 - stock))
-                    e_fin = self._anti_stock_fn(0.65 * e_main + 0.35 * e_pock, 0.60 * e_host + 0.40 * e_nest, self.e_stock, vector_length_R=eff_r * 0.72, anti_stock_push=0.85 * (1.0 - stock))
-                    pm_t = self._torch.from_numpy(pocket_np)[None, None, :, :].to(device=self.device, dtype=self.pipe.unet.dtype)
-                    img = _run_denoise(
-                        [to_t(e_main), to_t(e_main), to_t(e_main), to_t(e_fin)],
-                        pe_pocket=[to_t(e_pock), to_t(e_pock), to_t(e_pock), to_t(e_fin)],
-                        pm=pm_t,
-                        bw=[0.78 * eff["nestAmt"], 0.82 * eff["nestAmt"], 0.65 * eff["nestAmt"], 0.0],
-                    )
-            if ops["invert"] or abs(ops["hueRot"]) > 1e-2:
-                arr = np.asarray(img, dtype=np.float32) / 255.0
-                if ops["invert"]:
-                    arr = 1.0 - arr
-                if abs(ops["hueRot"]) > 1e-2:
-                    arr = _rotate_hue_preserve_luma(arr, ops["hueRot"])
-                img = Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8), mode="RGB")
+                    def _run_denoise(pe_steps, pe_pocket=None, pm=None, bw=None):
+                        if self.device != "mps":
+                            return self._denoise_fn(self.pipe, pe_steps, z_noise, pe_pocket_steps=pe_pocket, pocket_mask_64=pm, pocket_blend_weights=bw, num_steps=4)
+                        self.pipe.scheduler.set_timesteps(4, device=self.device)
+                        lat = z_noise.clone() * self.pipe.scheduler.init_noise_sigma
+                        with self._torch.no_grad():
+                            for i, t_step in enumerate(self.pipe.scheduler.timesteps):
+                                lat_in = self.pipe.scheduler.scale_model_input(lat, t_step)
+                                eps = self.pipe.unet(lat_in, t_step, encoder_hidden_states=pe_steps[i]).sample
+                                if pe_pocket is not None and pm is not None and bw is not None and float(bw[i]) > 1e-4:
+                                    eps_p = self.pipe.unet(lat_in, t_step, encoder_hidden_states=pe_pocket[i]).sample
+                                    m = (float(bw[i]) * pm).to(dtype=eps.dtype, device=eps.device)
+                                    eps = (1.0 - m) * eps + m * eps_p
+                                lat = self.pipe.scheduler.step(eps, t_step, lat, return_dict=False)[0]
+                            lat_dec = (lat / self.pipe.vae.config.scaling_factor).to(dtype=self._torch.float32)
+                            img_t = self.pipe.vae.decode(lat_dec, return_dict=False)[0]
+                            arr_np = ((img_t[0].float().clamp(-1, 1) + 1.0) * 0.5).permute(1, 2, 0).cpu().numpy()
+                        return Image.fromarray(np.clip(arr_np * 255.0, 0, 255).astype(np.uint8), mode="RGB")
+
+                    if stock > 0.85:
+                        pe_s = to_t(self.e_stock)
+                        img = _run_denoise([pe_s] * 4)
+                    else:
+                        e_main = self._anti_stock_fn(e_host, e_host, self.e_stock, vector_length_R=eff_r * 0.78, anti_stock_push=0.90 * (1.0 - stock))
+                        e_pock = self._anti_stock_fn(e_host, e_nest, self.e_stock, vector_length_R=eff_r * (0.85 + 0.35 * eff["nestAmt"]), anti_stock_push=0.95 * (1.0 - stock))
+                        e_fin = self._anti_stock_fn(0.65 * e_main + 0.35 * e_pock, 0.60 * e_host + 0.40 * e_nest, self.e_stock, vector_length_R=eff_r * 0.72, anti_stock_push=0.85 * (1.0 - stock))
+                        pm_t = self._torch.from_numpy(pocket_np)[None, None, :, :].to(device=self.device, dtype=self.pipe.unet.dtype)
+                        img = _run_denoise(
+                            [to_t(e_main), to_t(e_main), to_t(e_main), to_t(e_fin)],
+                            pe_pocket=[to_t(e_pock), to_t(e_pock), to_t(e_pock), to_t(e_fin)],
+                            pm=pm_t,
+                            bw=[0.78 * eff["nestAmt"], 0.82 * eff["nestAmt"], 0.65 * eff["nestAmt"], 0.0],
+                        )
+
+            arr = np.asarray(img, dtype=np.float32) / 255.0
+            if ops["kintsugi"] > 0.03 and stock <= 0.85:
+                arr = render_kintsugi_seam_overlay(arr, ops["kintsugi"] * 0.75, seed=seed)
+            if ops["invert"]:
+                arr = 1.0 - arr
+            if abs(ops["hueRot"]) > 1e-2:
+                arr = _rotate_hue_preserve_luma(arr, ops["hueRot"])
+            arr, f45_audit = f45_local_edge_contrast_audit(arr, ref_rgb01=ref_rgb01, apply_gated_polish=(stock <= 0.85))
+            img = Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8), mode="RGB")
         else:
-            img = self._render_procedural_png(hw.astype(np.float32), nw.astype(np.float32), u_hw, u_nw, eff, stock, seed, ops)
+            if ref_rgb01 is not None:
+                pal = self._blended_palette(hw.astype(np.float32), nw.astype(np.float32), u_hw, u_nw)
+                img, f45_audit = self.base_canvas.edit_procedural(
+                    palette=pal, photo_to_art=ops["photoToArt"], edge_lock=ops["edgeLock"],
+                    kintsugi=ops["kintsugi"], sub_peak=eff["subPeak"], seed=seed,
+                )
+            else:
+                img = self._render_procedural_png(hw.astype(np.float32), nw.astype(np.float32), u_hw, u_nw, eff, stock, seed, ops)
+                arr = np.asarray(img, dtype=np.float32) / 255.0
+                if ops["kintsugi"] > 0.03 and stock <= 0.85:
+                    arr = render_kintsugi_seam_overlay(arr, ops["kintsugi"], seed=seed)
+                arr, f45_audit = f45_local_edge_contrast_audit(arr, ref_rgb01=None, apply_gated_polish=(stock <= 0.85))
+                img = Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.uint8), mode="RGB")
 
         buf = io.BytesIO()
         img.save(buf, format="PNG")
@@ -767,11 +884,38 @@ class MetapainterStudioEngine:
             device=self.device,
             effective_R=round(eff_r, 3),
             sigma_inv_projection=eff,
+            f45_audit=f45_audit,
+            base_image_active=bool(ref_rgb01 is not None),
+            wormhole_meta=self._last_wormhole_meta if ops["useWormhole"] else None,
             seed=seed,
             chem=chem,
             operators=ops,
             user_nodes_active=len(self.user_nodes),
         )
+
+    def wormhole_jump(self, payload: Dict[str, Any]) -> Dict[str, Any]:
+        """Executes a 1-step exact Graph-to-Vector Wormhole Jump (`Phi -> Pi_perp -> Phi^-1`)."""
+        hw_raw = np.maximum(np.asarray(payload.get("hostW", self.last_state["hostW"])[:6], dtype=np.float64), 0.0)
+        hw = hw_raw / (float(np.sum(hw_raw)) + 1e-8)
+        seed = int(payload.get("seed", int(time.time() * 100) % 9000 + 1000)) & 0x7FFFFFFF
+        jump_r = float(np.clip(payload.get("jumpRadius", 2.4), 0.6, 3.6))
+
+        if self.pipe is not None:
+            e_host = np.tensordot(hw, self.e_comm, axes=(0, 0)).astype(np.float32)
+            wh = compute_orthogonal_wormhole_jump(e_host, self.e_stock, self.e_comm, hw, seed=seed, jump_radius=jump_r)
+            self._last_wormhole_embed = wh.pop("e_jumped")
+        else:
+            wh = compute_procedural_wormhole_jump(hw, seed=seed)
+            self._last_wormhole_embed = None
+        self._last_wormhole_meta = wh
+
+        syn_payload = dict(payload)
+        syn_payload["nestW"] = wh["nest_w_suggested"]
+        syn_payload["seed"] = seed
+        syn_payload["useWormhole"] = True
+        syn_out = self.synthesize(syn_payload)
+        syn_out["wormhole"] = wh
+        return syn_out
 
     def remove_user_node(self, pot_id: Optional[str] = None, index: Optional[int] = None) -> Dict[str, Any]:
         """Removes a user artwork node cleanly and keeps server + client node indices synchronized."""
@@ -846,10 +990,11 @@ def make_handler(engine: MetapainterStudioEngine):
         def do_GET(self):
             path = self.path.split("?", 1)[0]
             if path in ("/", "/index.html"):
-                if not os.path.exists(MK4_HTML_PATH):
-                    self._send_json({"error": f"UI not built yet: {MK4_HTML_PATH}"}, 500)
+                _, html_p = _active_ui_dir_and_html()
+                if not os.path.exists(html_p):
+                    self._send_json({"error": f"UI not built yet: {html_p}"}, 500)
                     return
-                with open(MK4_HTML_PATH, "rb") as f:
+                with open(html_p, "rb") as f:
                     body = f.read()
                 self.send_response(200)
                 self._cors()
@@ -863,7 +1008,10 @@ def make_handler(engine: MetapainterStudioEngine):
             if path in PWA_FILES or any(path.endswith(k) for k in PWA_FILES):
                 key = next(k for k in PWA_FILES if path == k or path.endswith(k))
                 fname, ctype = PWA_FILES[key]
-                fpath = os.path.join(MK4_DIR, fname)
+                ui_dir, _ = _active_ui_dir_and_html()
+                fpath = os.path.join(ui_dir, fname)
+                if not os.path.exists(fpath):
+                    fpath = os.path.join(MK4_DIR, fname)
                 if not os.path.exists(fpath):
                     self._send_json({"error": f"PWA asset missing: {fname}"}, 404)
                     return
@@ -883,10 +1031,11 @@ def make_handler(engine: MetapainterStudioEngine):
             if path in ("/api/health", "/health") or path.endswith("/api/health"):
                 self._send_json(dict(
                     ok=True,
-                    version="METAPAINTER-STUDIO-MK.IV",
+                    version="METAPAINTER-STUDIO-MK.V",
                     device=engine.device,
                     gpu_neural=(engine.pipe is not None),
                     user_nodes=len(engine.user_nodes),
+                    base_image_active=engine.base_canvas.active,
                     hypertone_url=engine.hypertone_url,
                     attribution_ceiling=engine.sigma_cal.get("attribution_ceiling", {}),
                 ))
@@ -958,6 +1107,31 @@ def make_handler(engine: MetapainterStudioEngine):
                     return
                 if path == "/api/remove_node" or path.endswith("/api/remove_node"):
                     self._send_json(engine.remove_user_node(pot_id=payload.get("pot_id"), index=payload.get("index")))
+                    return
+                if path == "/api/set_base_image" or path.endswith("/api/set_base_image"):
+                    b64 = str(payload.get("image_base64", ""))
+                    if "," in b64:
+                        b64 = b64.split(",", 1)[1]
+                    try:
+                        raw_img = base64.b64decode(b64, validate=True)
+                    except Exception as exc:
+                        self._send_json({"error": f"Invalid base64 image data: {exc}"}, 400)
+                        return
+                    try:
+                        out = engine.base_canvas.load(raw_img, filename=str(payload.get("filename", "base.png")))
+                    except Exception as exc:
+                        self._send_json({"error": f"Unreadable base image: {exc}"}, 400)
+                        return
+                    self._send_json(out)
+                    return
+                if path == "/api/rollback_base_image" or path.endswith("/api/rollback_base_image"):
+                    self._send_json(engine.base_canvas.rollback(clear=bool(payload.get("clear", False))))
+                    return
+                if path == "/api/wormhole_jump" or path.endswith("/api/wormhole_jump"):
+                    self._send_json(engine.wormhole_jump(payload))
+                    return
+                if path == "/api/semantic_compose" or path.endswith("/api/semantic_compose"):
+                    self._send_json(parse_semantic_visual_instruction(str(payload.get("instruction", ""))))
                     return
                 if path == "/api/audio_sync" or path.endswith("/api/audio_sync"):
                     self._send_json(engine.map_hypertone_audio_sync(payload))

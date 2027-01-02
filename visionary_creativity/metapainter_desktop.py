@@ -31,7 +31,7 @@ if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
 from visionary_creativity.metapainter_studio_server import (
-    MK4_HTML_PATH,
+    MK5_HTML_PATH,
     MetapainterStudioEngine,
     ReusableThreadingHTTPServer,
     make_handler,
@@ -74,10 +74,10 @@ def _open_window_or_browser(local_url: str, force_browser: bool, srv=None) -> No
     if use_webview:
         try:
             webview.create_window(
-                "METAPAINTER STUDIO MK.IV",
+                "METAPAINTER STUDIO MK.V",
                 url=local_url,
-                width=1320,
-                height=880,
+                width=1340,
+                height=900,
                 min_size=(820, 620),
                 background_color="#141712",
             )
@@ -117,10 +117,9 @@ def main():
         _open_window_or_browser(local_url, force_browser=args.browser, srv=None)
         return
 
-    if not os.path.exists(MK4_HTML_PATH):
-        from visionary_creativity.build_metapainter_mkiv import build_mk4_html, build_pwa_assets
-        build_mk4_html()
-        build_pwa_assets()
+    if not os.path.exists(MK5_HTML_PATH):
+        from visionary_creativity.build_metapainter_mkv import build_mk5_html_and_pwa
+        build_mk5_html_and_pwa()
 
     host = "0.0.0.0" if args.lan else "127.0.0.1"
     engine = MetapainterStudioEngine(

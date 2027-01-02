@@ -538,3 +538,15 @@ Directly instantiated the **Two-Act Speciation Law** (Act I: Bulge-Makers formin
   - Serves `metapainter_mkiv_instrument.html` at `GET /` with relative `./api/...` endpoints (drop-in Nginx `/www/metapainter/` ready), supporting RTX 3060 `SD-Turbo` OR instant CPU procedural Curl-Morphogenesis (`~153 ms/frame` with `--no-gpu`).
   - Adds **Live User-Artwork Ingestion (`📂 + LOAD IMAGE` / `⊕ MERGE POOL` → dynamic `U1..Un` paired `A·HOST / B·NEST` sliders)** working in BOTH Studio-server and offline browser Canvas modes, **8 Higher-Order Visual Counterpoint Operators** (`↕ Value Invert`, `⇄ Symmetry`, `½ Macro`, `2× Micro`, `Q ↔ A Dialogue`, `⟳ Palette +45°`, `★ Lock Host`, `↻ Reseed`), and **1-Click `🎵 HYPERTONE SYNC` Audio-Visual Bridge** (`POST ./api/audio_sync`).
   - Visually audited 6-panel operator & `U1` synthesis grid (`stage34_metapainter_mkiv_operators_audit.png`) and verified all HTTP endpoints end-to-end.
+
+
+---
+
+## Stage 35 — `METAPAINTER STUDIO MK.V`: Adopting Music-Thread Vela Img2Img, Kintsugi Seam, Wormhole Jump & `F45` Local Edge-Contrast Veto
+
+- **Cross-thread adoption from `signed-recursive-autoseed@87fd4c8c` & `unified-self-abstractor-api@bf377c0b`:**
+  1. **Reversible Human-Image Residual Editing (`metapainter_mkv_primitives.py` -> `ReversibleImageResidualCanvas`):** Exact lossless rollback (`max_abs_diff = 0.0 px`, `sha256`-verified) + edge-locked `SD-Turbo` `img2img` (`POST ./api/set_base_image`, `POST ./api/rollback_base_image`, `EDGE LOCK` visual consonant anchor).
+  2. **`Kintsugi Seam (b_crack + λ·Π_⊥)` & `Photo → Fine Art / Masterpiece` Vectors + `SemanticComposer` (`POST ./api/semantic_compose`):** Realizes `CompositionalAtlasCapstoneTheory` ("More Than Perfect" Kintsugi Optimality) in CLIP space + live 60 FPS WebGL2 molten-gold fracture shader (`uKintsugi`).
+  3. **1-Step Exact Orthogonal Wormhole Jump (`POST ./api/wormhole_jump`):** Implements `AntiMonaLisaIndividualityAndWormholeTheory` (`Φ → Π_⊥ → Φ⁻¹`), verified to machine orthogonality (`|⟨host, Π_⊥⟩| < 1e-4`, `|⟨stock, Π_⊥⟩| < 1e-4`) on both GPU CLIP and procedural 6D simplex.
+  4. **`F45` Local Edge-Contrast & Silhouette Veto + Gated Polish (`f45_local_edge_contrast_audit`):** Evaluates un-renormalized raw local Sobel contrast across an `8×8` spatial grid (catching both global plastic blur and local seam dropouts without global $R^2$ pooling) and applies bounded contour-preserving Gated Polish (`TwoAxiomTraversalMDLTheory`).
+- **Artifacts & Verification:** Built `results/stage35_metapainter_mkv/metapainter_mkv_instrument.html` + PWA manifest/SW/icons, visually audited 6-panel RTX 3060 `stage35_metapainter_mkv_audit.png`, and verified all CPU + GPU + HTTP + subpath-proxy + security regression tests in `visionary_creativity/tests/test_metapainter_studio.py`.
