@@ -217,3 +217,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ### Nested prediction on measured trajectories · 2 January 2027
 
 [Predictive retention](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/retention/README.md) on rsgl-replicated-graph-injection certifies 8, 6 and 4 bits per two-angle training message given a shared decoder at 50, 100 and 200 mrad. All 18 new-length runs missed the finest tolerance at least once. Use new independent trajectories to test whether reserving a margin improves whole-run coverage at matched table and message costs.
+
+### Paying for unseen trajectories · 2 January 2027
+
+[Model and message costs](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/transfer/README.md) on rsgl-replicated-graph-injection. Lean rules out a universal training-only price and certifies 11/9/6 bits conditional on a 337 mm/s² forecast bound. Six new smartphone pendulum trials passed at 20–30 s. At 5–15 s none of the 66 frozen models could satisfy all tolerances. Test causal detection of envelope failures on new releases, charging extra sensors, model storage and abstentions.

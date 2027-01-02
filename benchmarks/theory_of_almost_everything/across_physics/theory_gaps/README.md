@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Minimum extra bits including model cost](substrate/transfer/README.md) tests a training-only reserve on an independent smartphone pendulum experiment. The conditional prediction succeeded on six new trials at 20–30 s and failed the earlier-window stress test.
+
 [Minimum information for nested prediction](substrate/retention/README.md) tests the 100 ms forecast on 45 measured pendulum runs. Exact finite training minima coexist with errors at unseen lengths.
 
 [Finite observer experiments and review of Gemini’s universe](substrate/README.md) test apparatus controls, simulated physics and [nested abstraction](substrate/Nesting.md).
