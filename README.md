@@ -16,6 +16,8 @@ If successful, the program would improve predictive modelling, but also enable d
 
 **Predicting the whole from two responses** · [Illustrated brief](benchmarks/part_residuals/Predicting_the_whole.pdf) · [Methods, controls and replay](benchmarks/part_residuals/README.md). On 357 digits, urH-ASA explained 83.3% of the squared error remaining after bias correction. Predictions alone changed 125 of 2,856 decisions. Exact coding saved space when both part responses were available. Linear coding was smaller on this panel.
 
+**Learning when to reconstruct the graph** · [Illustrated brief](benchmarks/boundary_replay/When_to_look_again.pdf) · [Executable packets, methods and controls](benchmarks/boundary_replay/README.md). A calibrated compact fallback preserved 34,272 digit decisions on related views with 29.3% less storage than compressed float32. Direct coding at the fallback precision was smaller and faster. Retaining the full float32 fallback lost the storage comparison.
+
 ## Objective
 
 Turn biology into a quantitative, predictive hard science by developing learning systems that discover and quantitatively learn **many genuine mechanisms, including rare ones**, avoid fitting sampling noise, and require fewer computations and examples. The main biological target is sequence-to-expression and tissue-specific gene regulation, but the question is general. We seek compact predictive representations containing general rules and statistically supported particulars.
