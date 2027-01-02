@@ -1,0 +1,36 @@
+{
+ "passive": {
+  "depth": 3,
+  "gap": 32,
+  "words": [
+   "UMU"
+  ]
+ },
+ "disturbed_no_phase": null,
+ "disturbed": {
+  "depth": 4,
+  "gap": 64,
+  "words": [
+   "UVVU"
+  ]
+ },
+ "joint": {
+  "depth": 4,
+  "gap": 32,
+  "words": [
+   "UMU",
+   "UVVU"
+  ]
+ },
+ "all_origins": null,
+ "less_than_eight": {
+  "word": "UVVVVVVU",
+  "gap": 32,
+  "hi": [
+   64.0,
+   32.0,
+   32.0,
+   32.0
+  ]
+ }
+}
