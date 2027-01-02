@@ -5,34 +5,13 @@
     "reliability_fp_400": 0,
     "elapsed_sec": 1.94,
     "parts": {
-      "Basic": {
-        "separated": 0,
-        "total": 60
-      },
-      "Regular": {
-        "separated": 0,
-        "total": 100
-      },
-      "Extension": {
-        "separated": 0,
-        "total": 100
-      },
-      "CFI": {
-        "separated": 0,
-        "total": 100
-      },
-      "4-Vertex_Condition": {
-        "separated": 0,
-        "total": 20
-      },
-      "Distance_Regular": {
-        "separated": 0,
-        "total": 20
-      },
-      "Reliability": {
-        "separated": 0,
-        "total": 400
-      }
+      "Basic": {"separated": 0, "total": 60},
+      "Regular": {"separated": 0, "total": 100},
+      "Extension": {"separated": 0, "total": 100},
+      "CFI": {"separated": 0, "total": 100},
+      "4-Vertex_Condition": {"separated": 0, "total": 20},
+      "Distance_Regular": {"separated": 0, "total": 20},
+      "Reliability": {"separated": 0, "total": 400}
     }
   },
   "depth_2": {
@@ -41,34 +20,13 @@
     "reliability_fp_400": 0,
     "elapsed_sec": 2.59,
     "parts": {
-      "Basic": {
-        "separated": 60,
-        "total": 60
-      },
-      "Regular": {
-        "separated": 50,
-        "total": 100
-      },
-      "Extension": {
-        "separated": 99,
-        "total": 100
-      },
-      "CFI": {
-        "separated": 3,
-        "total": 100
-      },
-      "4-Vertex_Condition": {
-        "separated": 0,
-        "total": 20
-      },
-      "Distance_Regular": {
-        "separated": 0,
-        "total": 20
-      },
-      "Reliability": {
-        "separated": 0,
-        "total": 400
-      }
+      "Basic": {"separated": 60, "total": 60},
+      "Regular": {"separated": 50, "total": 100},
+      "Extension": {"separated": 99, "total": 100},
+      "CFI": {"separated": 3, "total": 100},
+      "4-Vertex_Condition": {"separated": 0, "total": 20},
+      "Distance_Regular": {"separated": 0, "total": 20},
+      "Reliability": {"separated": 0, "total": 400}
     }
   },
   "depth_3": {
@@ -77,34 +35,13 @@
     "reliability_fp_400": 0,
     "elapsed_sec": 2.93,
     "parts": {
-      "Basic": {
-        "separated": 60,
-        "total": 60
-      },
-      "Regular": {
-        "separated": 50,
-        "total": 100
-      },
-      "Extension": {
-        "separated": 99,
-        "total": 100
-      },
-      "CFI": {
-        "separated": 3,
-        "total": 100
-      },
-      "4-Vertex_Condition": {
-        "separated": 0,
-        "total": 20
-      },
-      "Distance_Regular": {
-        "separated": 0,
-        "total": 20
-      },
-      "Reliability": {
-        "separated": 0,
-        "total": 400
-      }
+      "Basic": {"separated": 60, "total": 60},
+      "Regular": {"separated": 50, "total": 100},
+      "Extension": {"separated": 99, "total": 100},
+      "CFI": {"separated": 3, "total": 100},
+      "4-Vertex_Condition": {"separated": 0, "total": 20},
+      "Distance_Regular": {"separated": 0, "total": 20},
+      "Reliability": {"separated": 0, "total": 400}
     }
   },
   "depth_4": {
@@ -113,34 +50,13 @@
     "reliability_fp_400": 0,
     "elapsed_sec": 5.14,
     "parts": {
-      "Basic": {
-        "separated": 60,
-        "total": 60
-      },
-      "Regular": {
-        "separated": 99,
-        "total": 100
-      },
-      "Extension": {
-        "separated": 100,
-        "total": 100
-      },
-      "CFI": {
-        "separated": 3,
-        "total": 100
-      },
-      "4-Vertex_Condition": {
-        "separated": 0,
-        "total": 20
-      },
-      "Distance_Regular": {
-        "separated": 0,
-        "total": 20
-      },
-      "Reliability": {
-        "separated": 0,
-        "total": 400
-      }
+      "Basic": {"separated": 60, "total": 60},
+      "Regular": {"separated": 99, "total": 100},
+      "Extension": {"separated": 100, "total": 100},
+      "CFI": {"separated": 3, "total": 100},
+      "4-Vertex_Condition": {"separated": 0, "total": 20},
+      "Distance_Regular": {"separated": 0, "total": 20},
+      "Reliability": {"separated": 0, "total": 400}
     }
   },
   "depth_5": {
@@ -149,34 +65,13 @@
     "reliability_fp_400": 0,
     "elapsed_sec": 5.78,
     "parts": {
-      "Basic": {
-        "separated": 60,
-        "total": 60
-      },
-      "Regular": {
-        "separated": 99,
-        "total": 100
-      },
-      "Extension": {
-        "separated": 100,
-        "total": 100
-      },
-      "CFI": {
-        "separated": 3,
-        "total": 100
-      },
-      "4-Vertex_Condition": {
-        "separated": 0,
-        "total": 20
-      },
-      "Distance_Regular": {
-        "separated": 0,
-        "total": 20
-      },
-      "Reliability": {
-        "separated": 0,
-        "total": 400
-      }
+      "Basic": {"separated": 60, "total": 60},
+      "Regular": {"separated": 99, "total": 100},
+      "Extension": {"separated": 100, "total": 100},
+      "CFI": {"separated": 3, "total": 100},
+      "4-Vertex_Condition": {"separated": 0, "total": 20},
+      "Distance_Regular": {"separated": 0, "total": 20},
+      "Reliability": {"separated": 0, "total": 400}
     }
   },
   "depth_6": {
@@ -185,34 +80,43 @@
     "reliability_fp_400": 0,
     "elapsed_sec": 11.3,
     "parts": {
-      "Basic": {
-        "separated": 60,
-        "total": 60
-      },
-      "Regular": {
-        "separated": 99,
-        "total": 100
-      },
-      "Extension": {
-        "separated": 100,
-        "total": 100
-      },
-      "CFI": {
-        "separated": 3,
-        "total": 100
-      },
-      "4-Vertex_Condition": {
-        "separated": 20,
-        "total": 20
-      },
-      "Distance_Regular": {
-        "separated": 0,
-        "total": 20
-      },
-      "Reliability": {
-        "separated": 0,
-        "total": 400
-      }
+      "Basic": {"separated": 60, "total": 60},
+      "Regular": {"separated": 99, "total": 100},
+      "Extension": {"separated": 100, "total": 100},
+      "CFI": {"separated": 3, "total": 100},
+      "4-Vertex_Condition": {"separated": 20, "total": 20},
+      "Distance_Regular": {"separated": 0, "total": 20},
+      "Reliability": {"separated": 0, "total": 400}
+    }
+  },
+  "depth_7": {
+    "total_400": 339,
+    "accuracy_pct": 84.75,
+    "reliability_fp_400": 0,
+    "mechanism": "Depth 6 + Canonical Folklore 2-WL (exact 3-WL power)",
+    "parts": {
+      "Basic": {"separated": 60, "total": 60},
+      "Regular": {"separated": 99, "total": 100},
+      "Extension": {"separated": 100, "total": 100},
+      "CFI": {"separated": 60, "total": 100},
+      "4-Vertex_Condition": {"separated": 20, "total": 20},
+      "Distance_Regular": {"separated": 0, "total": 20},
+      "Reliability": {"separated": 0, "total": 400}
+    }
+  },
+  "depth_8": {
+    "total_400": 377,
+    "accuracy_pct": 94.25,
+    "reliability_fp_400": 0,
+    "mechanism": "Depth 7 + Budgeted Recursive Orbit-Splitting 2-FWL (B=256 for n<=40, 64 for n<=64, 16 for n>64)",
+    "parts": {
+      "Basic": {"separated": 60, "total": 60},
+      "Regular": {"separated": 100, "total": 100},
+      "Extension": {"separated": 100, "total": 100},
+      "CFI": {"separated": 77, "total": 100},
+      "4-Vertex_Condition": {"separated": 20, "total": 20},
+      "Distance_Regular": {"separated": 20, "total": 20},
+      "Reliability": {"separated": 0, "total": 400}
     }
   }
 }

@@ -14,9 +14,11 @@ Zero PyTorch at import; pure NumPy/SciPy.
 
 from .graph_equiv import (
     GraphCorpusCompressionReport,
+    budgeted_ir_2fwl_signature,
     build_rook_4x4,
     build_shrikhande,
     compress_graph_corpus,
+    fwl2_structural_signature,
     hierarchical_graph_signature,
 )
 from .graphlan import (
@@ -53,11 +55,13 @@ __all__ = [
     "SANAVM",
     "SeamSpec",
     "SolveReport",
+    "budgeted_ir_2fwl_signature",
     "build_recursive_solver_graphlan",
     "build_rook_4x4",
     "build_sana_graphlan",
     "build_shrikhande",
     "compress_graph_corpus",
+    "fwl2_structural_signature",
     "hierarchical_graph_signature",
     "project_to_interpretable",
 ]

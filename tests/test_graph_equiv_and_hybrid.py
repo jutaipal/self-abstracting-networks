@@ -143,6 +143,13 @@ def test_depth6_ego_shell_permutation_invariance():
     rook_p = rook[np.ix_(perm, perm)]
     assert hierarchical_graph_signature(rook, depth=6) == hierarchical_graph_signature(rook_p, depth=6)
     assert hierarchical_graph_signature(rook, depth=6) != hierarchical_graph_signature(shrik, depth=6)
+    # Depth 7 (2-FWL) and Depth 8 (Budgeted Recursive Orbit-Splitting 2-FWL) invariance + separation
+    assert hierarchical_graph_signature(rook, depth=8, ir_budget=16) == hierarchical_graph_signature(
+        rook_p, depth=8, ir_budget=16
+    )
+    assert hierarchical_graph_signature(rook, depth=8, ir_budget=16) != hierarchical_graph_signature(
+        shrik, depth=8, ir_budget=16
+    )
 
 
 def test_dual_target_gauge_coulomb_relgamma_and_positive_null():
