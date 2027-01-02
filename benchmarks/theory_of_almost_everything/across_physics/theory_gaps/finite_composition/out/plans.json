@@ -1,0 +1,98 @@
+{
+ "S": {
+  "settings": [
+   "closed",
+   "left",
+   "right",
+   "both"
+  ],
+  "coefficients": [
+   1,
+   -1,
+   -1,
+   1
+  ],
+  "cost": 4,
+  "low": [
+   0,
+   8
+  ],
+  "high": [
+   0,
+   8
+  ],
+  "gap": 8,
+  "strict_error_limit": "1",
+  "all_plus": false
+ },
+ "T": {
+  "settings": [
+   "sham",
+   "launch"
+  ],
+  "coefficients": [
+   1,
+   -1
+  ],
+  "cost": 2,
+  "low": [
+   0,
+   -8
+  ],
+  "high": [
+   0,
+   -8
+  ],
+  "gap": 8,
+  "strict_error_limit": "2",
+  "all_plus": false
+ },
+ "R": {
+  "settings": [
+   "ordinary",
+   "restore"
+  ],
+  "coefficients": [
+   1,
+   -1
+  ],
+  "cost": 2,
+  "low": [
+   16,
+   0
+  ],
+  "high": [
+   16,
+   0
+  ],
+  "gap": 16,
+  "strict_error_limit": "4",
+  "all_plus": false
+ },
+ "E": {
+  "settings": [
+   "00",
+   "01",
+   "10",
+   "11"
+  ],
+  "coefficients": [
+   1,
+   1,
+   1,
+   -1
+  ],
+  "cost": 4,
+  "low": [
+   0,
+   80
+  ],
+  "high": [
+   64,
+   80
+  ],
+  "gap": 16,
+  "strict_error_limit": "2",
+  "all_plus": false
+ }
+}
