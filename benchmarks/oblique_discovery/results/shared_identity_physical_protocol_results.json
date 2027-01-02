@@ -1,0 +1,278 @@
+{
+  "partA_physical_identity_costs": {
+    "neutral_atom_tweezer_10uK": {
+      "Landauer_reset_per_bit_J": 9.569929616929081e-29,
+      "Margolus_Levitin_100ns_gate_J": 1.65651753648502e-27,
+      "notes": "Cleanest candidate for Astra's 2x2x2 test: tweezers allow physical separation to vary crosstalk independently of M!"
+    },
+    "superconducting_transmon_15mK": {
+      "Landauer_reset_per_bit_J": 1.435489442539362e-25,
+      "freq_crowding_min_gate_M4_ns": 8.0,
+      "freq_crowding_min_gate_M64_ns": 128.0,
+      "notes": "Strong natural M x K apparatus crosstalk via fixed microwave band; demands matched folded-address control!"
+    },
+    "neutron_star_Pauli_identity_bill_T0": {
+      "M_distinct_neutron_identities": 1.662076718738067e+57,
+      "Fermi_energy_per_identity_MeV": 82.4,
+      "degeneracy_pressure_Pa": 1.414317156304047e+33,
+      "bosonic_M1_shared_identity_pressure_Pa": 0.0,
+      "notes": "Bulk physical proof of Lean Theorem 2: maintaining M ~ 10^57 distinct identities forces ~10^34 Pa pressure at T=0!"
+    },
+    "Bekenstein_finite_space_identity_bit_J": {
+      "at_R_1mm": 3.487726783208595e-24,
+      "at_R_11.4km": 3.059409458954908e-31
+    }
+  },
+  "partB_randomized_2x2x2_protocol_simulation": [
+    {
+      "world": "World1_StandardQM_CleanNull",
+      "n_blocks": 80,
+      "naive_2x2_delta2_real": {
+        "latency_ns": {
+          "estimate": 1.7017,
+          "se": 1.3012,
+          "z_stat": 1.31,
+          "perm_p_two_sided": 0.18491,
+          "true_injected": 0.0
+        },
+        "error_pct": {
+          "estimate": 0.0255,
+          "se": 0.0436,
+          "z_stat": 0.58,
+          "perm_p_two_sided": 0.55022,
+          "true_injected": 0.0
+        },
+        "energy_fJ": {
+          "estimate": 0.0467,
+          "se": 0.0409,
+          "z_stat": 1.14,
+          "perm_p_two_sided": 0.26537,
+          "true_injected": 0.0
+        }
+      },
+      "cube_2x2x2_delta3": {
+        "latency_ns": {
+          "estimate": 1.6447,
+          "se": 2.0302,
+          "z_stat": 0.81,
+          "perm_p_two_sided": 0.4063,
+          "true_injected": 0.0
+        },
+        "error_pct": {
+          "estimate": -0.0017,
+          "se": 0.0521,
+          "z_stat": -0.03,
+          "perm_p_two_sided": 0.97551,
+          "true_injected": 0.0
+        },
+        "energy_fJ": {
+          "estimate": -0.0295,
+          "se": 0.0534,
+          "z_stat": -0.55,
+          "perm_p_two_sided": 0.5917,
+          "true_injected": 0.0
+        }
+      }
+    },
+    {
+      "world": "World2_StandardQM_StrongMatchedApparatusCrosstalk",
+      "n_blocks": 80,
+      "naive_2x2_delta2_real": {
+        "latency_ns": {
+          "estimate": 27.119,
+          "se": 1.3606,
+          "z_stat": 19.93,
+          "perm_p_two_sided": 0.0005,
+          "true_injected": 25.0
+        },
+        "error_pct": {
+          "estimate": 0.801,
+          "se": 0.0481,
+          "z_stat": 16.65,
+          "perm_p_two_sided": 0.0005,
+          "true_injected": 0.8
+        },
+        "energy_fJ": {
+          "estimate": 0.6265,
+          "se": 0.0396,
+          "z_stat": 15.8,
+          "perm_p_two_sided": 0.0005,
+          "true_injected": 0.6
+        }
+      },
+      "cube_2x2x2_delta3": {
+        "latency_ns": {
+          "estimate": 2.3803,
+          "se": 1.8505,
+          "z_stat": 1.29,
+          "perm_p_two_sided": 0.2049,
+          "true_injected": 0.0
+        },
+        "error_pct": {
+          "estimate": 0.0479,
+          "se": 0.0668,
+          "z_stat": 0.72,
+          "perm_p_two_sided": 0.47576,
+          "true_injected": 0.0
+        },
+        "energy_fJ": {
+          "estimate": 0.0331,
+          "se": 0.0595,
+          "z_stat": 0.56,
+          "perm_p_two_sided": 0.58871,
+          "true_injected": 0.0
+        }
+      }
+    },
+    {
+      "world": "World3_FiniteSharedResource_BuriedUnder4xCrosstalk",
+      "n_blocks": 80,
+      "naive_2x2_delta2_real": {
+        "latency_ns": {
+          "estimate": 31.2049,
+          "se": 1.4705,
+          "z_stat": 21.22,
+          "perm_p_two_sided": 0.0005,
+          "true_injected": 31.0
+        },
+        "error_pct": {
+          "estimate": 1.0086,
+          "se": 0.0478,
+          "z_stat": 21.08,
+          "perm_p_two_sided": 0.0005,
+          "true_injected": 1.05
+        },
+        "energy_fJ": {
+          "estimate": 0.7758,
+          "se": 0.0407,
+          "z_stat": 19.06,
+          "perm_p_two_sided": 0.0005,
+          "true_injected": 0.78
+        }
+      },
+      "cube_2x2x2_delta3": {
+        "latency_ns": {
+          "estimate": 3.4765,
+          "se": 1.8878,
+          "z_stat": 1.84,
+          "perm_p_two_sided": 0.07346,
+          "true_injected": 6.0
+        },
+        "error_pct": {
+          "estimate": 0.2972,
+          "se": 0.0591,
+          "z_stat": 5.03,
+          "perm_p_two_sided": 0.0005,
+          "true_injected": 0.25
+        },
+        "energy_fJ": {
+          "estimate": 0.2011,
+          "se": 0.0524,
+          "z_stat": 3.84,
+          "perm_p_two_sided": 0.0015,
+          "true_injected": 0.18
+        }
+      }
+    },
+    {
+      "world": "World4a_AdversarialAsymmetricApparatusLeak_RealArm",
+      "n_blocks": 80,
+      "naive_2x2_delta2_real": {
+        "latency_ns": {
+          "estimate": 30.5024,
+          "se": 1.2777,
+          "z_stat": 23.87,
+          "perm_p_two_sided": 0.0005,
+          "true_injected": 30.5
+        },
+        "error_pct": {
+          "estimate": 0.9655,
+          "se": 0.0431,
+          "z_stat": 22.43,
+          "perm_p_two_sided": 0.0005,
+          "true_injected": 1.02
+        },
+        "energy_fJ": {
+          "estimate": 0.7087,
+          "se": 0.0452,
+          "z_stat": 15.69,
+          "perm_p_two_sided": 0.0005,
+          "true_injected": 0.75
+        }
+      },
+      "cube_2x2x2_delta3": {
+        "latency_ns": {
+          "estimate": 5.9526,
+          "se": 1.968,
+          "z_stat": 3.02,
+          "perm_p_two_sided": 0.004,
+          "true_injected": 5.5
+        },
+        "error_pct": {
+          "estimate": 0.1685,
+          "se": 0.0631,
+          "z_stat": 2.67,
+          "perm_p_two_sided": 0.01,
+          "true_injected": 0.22
+        },
+        "energy_fJ": {
+          "estimate": 0.1107,
+          "se": 0.0594,
+          "z_stat": 1.86,
+          "perm_p_two_sided": 0.06447,
+          "true_injected": 0.15
+        }
+      }
+    },
+    {
+      "world": "World4b_BlindedSham_BothArmsFolded_CatchesAsymLeak",
+      "n_blocks": 80,
+      "naive_2x2_delta2_real": {
+        "latency_ns": {
+          "estimate": 30.9107,
+          "se": 1.2284,
+          "z_stat": 25.16,
+          "perm_p_two_sided": 0.0005,
+          "true_injected": 30.5
+        },
+        "error_pct": {
+          "estimate": 0.9542,
+          "se": 0.0326,
+          "z_stat": 29.28,
+          "perm_p_two_sided": 0.0005,
+          "true_injected": 1.02
+        },
+        "energy_fJ": {
+          "estimate": 0.7233,
+          "se": 0.0395,
+          "z_stat": 18.32,
+          "perm_p_two_sided": 0.0005,
+          "true_injected": 0.75
+        }
+      },
+      "cube_2x2x2_delta3": {
+        "latency_ns": {
+          "estimate": 5.907,
+          "se": 1.926,
+          "z_stat": 3.07,
+          "perm_p_two_sided": 0.004,
+          "true_injected": 5.5
+        },
+        "error_pct": {
+          "estimate": 0.1741,
+          "se": 0.0529,
+          "z_stat": 3.29,
+          "perm_p_two_sided": 0.003,
+          "true_injected": 0.22
+        },
+        "energy_fJ": {
+          "estimate": 0.085,
+          "se": 0.057,
+          "z_stat": 1.49,
+          "perm_p_two_sided": 0.13543,
+          "true_injected": 0.15
+        }
+      }
+    }
+  ]
+}
