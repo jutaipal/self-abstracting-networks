@@ -1,0 +1,38 @@
+{
+  "1_bmv_gravity_seam": {
+    "mass_kg": 1e-14,
+    "closest_separation_m": 0.0002,
+    "flight_time_s": 2.5,
+    "gravitational_entanglement_phase_rad": 0.7911149212894241,
+    "concurrence": 0.38532266324948133,
+    "chsh_quantum_seam": 2.1433371688221836,
+    "chsh_classical_seam_bound": 2.0,
+    "violates_bell_bound": true,
+    "exact_cz_pi_flight_time_s": 9.927737958947125
+  },
+  "2_stepwise_leggett_garg": {
+    "middle_measurement_drop_fork_A": 0.5,
+    "middle_measurement_drop_fork_B": 0.0,
+    "leggett_garg_K3_fork_A": 1.5,
+    "leggett_garg_K3_fork_B_bound": 1.0,
+    "violates_leggett_garg": true
+  },
+  "3_radioactive_information_wind": {
+    "c14_half_life_s": 180825048000.0,
+    "detector_resolution_s": 1e-09,
+    "timestamp_bits_per_decay": 69.26461784620608,
+    "landauer_outflow_300K_J": 1.988572553195046e-19,
+    "landauer_outflow_CMB_J": 1.8066181645776993e-21,
+    "de_sitter_horizon_radius_m": 1.658311322028199e+26,
+    "de_sitter_capacity_bits": 4.771300479114057e+122,
+    "log10_de_sitter_capacity_bits": 122.67863676770375,
+    "max_independent_c14_timestamps_before_cosmic_saturation": 6.888510508652726e+120
+  },
+  "4_sorkin_triple_slit_f56": {
+    "i3_born_exact_complex": 7.771561172376096e-16,
+    "i2_reference": -0.2000000000000004,
+    "i3_over_i2_born": 3.88578058618804e-15,
+    "i3_with_f56_hyperedge": 3.7500000000777166e-05,
+    "lab_upper_bound_sinha_et_al": 1e-05
+  }
+}

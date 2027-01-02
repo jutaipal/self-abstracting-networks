@@ -1,0 +1,68 @@
+{
+  "1_bmv_gravity_seam": {
+    "mass_kg": 1e-14,
+    "closest_separation_m": 0.0002,
+    "flight_time_s": 2.5,
+    "gravitational_entanglement_phase_rad": 0.7911149212894241,
+    "concurrence": 0.38532266324948133,
+    "chsh_quantum_seam": 2.1433371688221836,
+    "chsh_classical_seam_bound": 2.0,
+    "violates_bell_bound": true,
+    "exact_cz_pi_flight_time_s": 9.927737958947125
+  },
+  "2_stepwise_leggett_garg": {
+    "middle_measurement_drop_fork_A": 0.5,
+    "middle_measurement_drop_fork_B": 0.0,
+    "leggett_garg_K3_fork_A": 1.5,
+    "leggett_garg_K3_fork_B_bound": 1.0,
+    "violates_leggett_garg": true
+  },
+  "3_radioactive_information_wind": {
+    "c14_half_life_s": 180825048000.0,
+    "detector_resolution_s": 1e-09,
+    "timestamp_bits_per_decay": 69.26461784620608,
+    "landauer_outflow_300K_J": 1.988572553195046e-19,
+    "landauer_outflow_CMB_J": 1.8066181645776993e-21,
+    "de_sitter_horizon_radius_m": 1.658311322028199e+26,
+    "de_sitter_capacity_bits": 4.771300479114057e+122,
+    "log10_de_sitter_capacity_bits": 122.67863676770375,
+    "max_independent_c14_timestamps_before_cosmic_saturation": 6.888510508652726e+120
+  },
+  "4_sorkin_triple_slit_f56": {
+    "i3_born_exact_complex": 7.771561172376096e-16,
+    "i2_reference": -0.2000000000000004,
+    "i3_over_i2_born": 3.88578058618804e-15,
+    "i3_with_f56_hyperedge": 3.7500000000777166e-05,
+    "lab_upper_bound_sinha_et_al": 1e-05
+  },
+  "5_cross_representation_pi_shift": {
+    "observable_name": "Delta_L_cross (cross-representation MDL gain) & k-mer collapse",
+    "stream_length_bits": 1000,
+    "shifted_pi_ones_fraction": 0.507,
+    "shifted_pi_distinct_8mers_of_256": 250,
+    "shifted_pi_secret_offset": 13729,
+    "shifted_pi_recovered_offset": 13729,
+    "shifted_pi_exact_1000bit_prediction": true,
+    "assumed_rule_cost_bits": 64.0,
+    "unknown_offset_cost_bits_up_to_1e12": 39.86313713864835,
+    "min_stream_bits_for_p_le_2_minus_50": 154,
+    "delta_L_cross_bits_on_1000bit_pi_stream": 896.1368628613517,
+    "kraft_false_positive_bound_at_50_bits": 8.881784197001252e-16,
+    "sturmian_sqrt2_distinct_8mers_of_256": 9,
+    "sturmian_theoretical_exact_k_plus_1": 9,
+    "earth_cmb_velocity_m_s": 369820.0,
+    "earth_orbital_modulation_m_s": 29780.0,
+    "spatial_displacement_per_1ms_m": 369.82,
+    "spatial_displacement_per_1ns_m": 0.00036982000000000003,
+    "coaligned_1m_detector_lag_s": 2.704018171002109e-06,
+    "experimental_confounders_and_remedies": [
+      "Ensemble mixing: a macroscopic radioactive lump (~10^22 atoms) mixes unrelated per-atom offsets; test worldline-indexed rules on ONE single trapped ion/qubit interrogated repeatedly along its own proper time.",
+      "Spatial stride from Earth motion (~370 km/s vs CMB): consecutive ticks 1 ms apart are ~370 m apart in CMB space, NOT adjacent digits! Test spatial-field rules via co-aligned two-detector time-lag cross-correlation C(dr, dt) at dr = v_CMB * dt (~2.70 us per meter) with annual +/-30 km/s sidereal modulation."
+    ],
+    "honest_boundaries": [
+      "Positive Delta_L_cross >= 50 bits on held-out quantum data falsifies true randomness (p <= 2^-50).",
+      "Null result (Delta_L_cross <= 0) only bounds reachable (rule, offset, stride) tuples within search budget.",
+      "On spacelike-separated entangled pairs (CHSH > 2), independent local pi-tapes are ruled out by Bell's theorem."
+    ]
+  }
+}
