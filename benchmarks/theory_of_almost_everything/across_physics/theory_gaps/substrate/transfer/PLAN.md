@@ -1,0 +1,16 @@
+# Transfer under a priced nested code
+
+2 January 2027 · [Earlier study](../retention/README.md) · Branch rsgl-replicated-graph-injection at a5086427
+
+## Development and lock
+
+The first study used rotary angles. This is a new sensor, quantity and apparatus. Use the [smartphone experiment](https://github.com/gracedo1/pendulum-acceleration-analysis/tree/1bd816fbde2c1f52aefd6496c22618b6ea995e56) at the pinned commit. Check every original Git blob against [inputs.git](inputs.git). Train on all nine ordinary recordings at 10, 20 and 30 degrees. Reserve all six cardboard and mass files for one frozen evaluation. Their settings and public period summary are known. No held-out signals, fitted predictions or errors informed this design.
+
+I inspected ordinary-run ranges, differences and pilot regression residuals to choose the time window and engineering tolerances. Average the measured y-axis linear acceleration in nonoverlapping 100 ms bins on [20,30) seconds, rounded to integer mm/s². Also score [5,15) separately for early motion and handling. Within each window use the preceding six bins for each one-step forecast of (next, current). No direction, amplitude, geometry, future value, run name or time input. There are 94 transitions per run. Use maximum absolute coordinate error with e = 375, 500, 1000 mm/s². Probe 250 separately for infeasibility. Never drop difficult steps.
+
+## Decisions before testing
+
+1. Prove why data alone cannot identify the unseen minimum. Derive a conditional certificate for an explicitly assumed forecast error envelope. Charge the model even when the underlying language is shared.
+2. Use urH-ASA's probe writer for causal lag terms, persistence, constant-speed and zero baselines plus every nonempty subset of six lags with zero-intercept least squares and signed 16-bit Q12 weights. A model must be representable in every fold. Bound candidate error by the larger maximum over training and whole-run leave-one-out predictions. This is a training estimate. No exchangeability or universal coverage claim.
+3. Both coordinates use separate nested binary prefixes over 8192 integer values centred at zero. Clip the forecast to that range. Count current readings outside the range as failures. The robust plan covers the entire range of forecast centres plus the estimated residual at each centre. Compare against the cheapest nested prefixes fitting observed transitions, zero reserve, direct baselines and unquantized forecasts. Charge the fixed interpreter once and include the actual encoded model and all level choices once, then 94 transmissions at each of three levels. Also compare different reuse counts. Choose the minimum total in this class and use training squared error and packet order to break ties. Report infeasibility rather than silently increasing e.
+4. Freeze all plans before scoring new runs. Save worst error, complete runs, per-step failures and post hoc minima in the frozen class. Check overlap across runs. Repeat selection with 39 within-run circular target shifts starting at seed 872343. Replay exactly. No tuning from test outcomes. The formal results concern finite contracts, with separate executable checks of the numerical instances.
