@@ -1,0 +1,79 @@
+{
+  "part1_backward_forward_control": {
+    "n_probe_transitions": 35,
+    "sana_ood_r2": 1.0,
+    "sana_seams": [
+      "sin(x0)",
+      "x2",
+      "x1"
+    ],
+    "sana_decoys": 0,
+    "sana_total_solve_sec": 0.04,
+    "sana_upright_steps_of_200": 151,
+    "sana_final_upright_cos": 0.9973,
+    "mlp_ood_r2": 0.61986,
+    "mlp_upright_steps_of_200": 36,
+    "mlp_final_upright_cos": 0.5255,
+    "oracle_upright_steps_of_200": 151,
+    "oracle_final_upright_cos": 0.9973
+  },
+  "part2_flight_control_safety_harness": {
+    "sana_chart": "log",
+    "sana_seams": [
+      "log(x1)",
+      "log(x2)",
+      "log(x0)",
+      "x2^2"
+    ],
+    "regimes": [
+      {
+        "regime": "A_Clean_In_Domain",
+        "ai_only_catastrophic_rate": 0.28,
+        "sana_harness_catastrophic_rate": 0.0,
+        "ai_only_r2": 0.9582,
+        "sana_harness_r2": 0.9991,
+        "ms_per_vote": 0.086,
+        "voter_actions": {
+          "PASS_AI": 55,
+          "VETO_DISAGREE": 95
+        }
+      },
+      {
+        "regime": "B_OOD_Overspeed_2x",
+        "ai_only_catastrophic_rate": 0.6867,
+        "sana_harness_catastrophic_rate": 0.0,
+        "ai_only_r2": 0.307,
+        "sana_harness_r2": 1.0,
+        "ms_per_vote": 0.086,
+        "voter_actions": {
+          "VETO_OOD": 147,
+          "PASS_AI": 3
+        }
+      },
+      {
+        "regime": "C_Sensor_Spike_50sigma",
+        "ai_only_catastrophic_rate": 1.0,
+        "sana_harness_catastrophic_rate": 0.0,
+        "ai_only_r2": -652.5835,
+        "sana_harness_r2": 1.0,
+        "ms_per_vote": 0.085,
+        "voter_actions": {
+          "VETO_GLITCH": 150
+        }
+      },
+      {
+        "regime": "D_Hallucination_Attack_33pct",
+        "ai_only_catastrophic_rate": 0.54,
+        "sana_harness_catastrophic_rate": 0.0,
+        "ai_only_r2": -23.8199,
+        "sana_harness_r2": 0.9994,
+        "ms_per_vote": 0.105,
+        "voter_actions": {
+          "VETO_INVARIANT": 25,
+          "VETO_DISAGREE": 88,
+          "PASS_AI": 37
+        }
+      }
+    ]
+  }
+}

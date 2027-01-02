@@ -103,14 +103,30 @@ def _robust_whiten_params(X: np.ndarray, mad_clip: float = 8.0) -> Tuple[np.ndar
     Primitive 1 helper (F49): compute median, robust MAD scale, clip bounds
     (>8*MAD glitch guard), and standardized mean/std on training data only.
     Scale-invariant down to IEEE-754 floor (1e-300) for realistic SI physics.
+    For strictly positive multi-decade columns (max/min > 10), evaluates the
+    >8*MAD glitch guard in log-space so genuine orders-of-magnitude physical
+    variables (e.g. planetary masses 1e20..1e27 kg) are never clipped as glitches!
     """
-    med = np.median(X, axis=0)
-    mad = np.median(np.abs(X - med), axis=0) * 1.4826
-    # Fallback to std if binary/sparse column has MAD == 0
-    sd_raw = np.std(X, axis=0)
-    scale = np.where(mad > 1e-300, mad, np.where(sd_raw > 1e-300, sd_raw, 1.0))
-    lo = med - mad_clip * scale
-    hi = med + mad_clip * scale
+    d = X.shape[1]
+    lo = np.empty(d, dtype=np.float64)
+    hi = np.empty(d, dtype=np.float64)
+    for j in range(d):
+        col = X[:, j]
+        cmin, cmax = float(np.min(col)), float(np.max(col))
+        if cmin > 1e-300 and (cmax / cmin) > 10.0:
+            lc = np.log(col)
+            lmed = float(np.median(lc))
+            lmad = float(np.median(np.abs(lc - lmed))) * 1.4826
+            lscale = lmad if lmad > 1e-12 else max(float(np.std(lc)), 1.0)
+            lo[j] = math.exp(max(lmed - mad_clip * lscale, -690.0))
+            hi[j] = math.exp(min(lmed + mad_clip * lscale, 690.0))
+        else:
+            med = float(np.median(col))
+            mad = float(np.median(np.abs(col - med))) * 1.4826
+            sd_raw = float(np.std(col))
+            scale = mad if mad > 1e-300 else (sd_raw if sd_raw > 1e-300 else 1.0)
+            lo[j] = med - mad_clip * scale
+            hi[j] = med + mad_clip * scale
     Xc = np.clip(X, lo, hi)
     mu = np.mean(Xc, axis=0)
     sd = np.std(Xc, axis=0)
@@ -266,10 +282,10 @@ class RecursiveSCurHASA:
             return np.sin(2.0 * math.pi * spec.param * Z_pool[:, spec.cols[0]])
         raise ValueError(f"Unknown seam kind: {spec.kind}")
 
-    def _build_design(self, X_raw: np.ndarray, seams: Sequence[SeamSpec]) -> np.ndarray:
+    def _build_design(self, X_raw: np.ndarray, seams: Sequence[SeamSpec], apply_glitch_guard: bool = True) -> np.ndarray:
         assert self._whiten_params is not None
         mu, sd, lo, hi = self._whiten_params
-        X_clean = _clean_raw(X_raw, mu, lo, hi)
+        X_clean = _clean_raw(X_raw, mu, lo, hi) if apply_glitch_guard else np.asarray(X_raw, dtype=np.float64)
         Z_raw = (X_clean - mu) / sd
         if not seams:
             return np.zeros((len(X_raw), 0), dtype=np.float64)
@@ -1041,7 +1057,14 @@ class RecursiveSCurHASA:
             target_chart=chosen_chart,
         )
 
-    def predict(self, X: np.ndarray) -> np.ndarray:
+    def predict(self, X: np.ndarray, glitch_guard: bool = False) -> np.ndarray:
+        """
+        Evaluate the discovered symbolic law on `X`.
+        By default (`glitch_guard=False`), evaluates cleanly on arbitrary OOD
+        extrapolation coordinates (e.g. Uranus/Neptune/Pluto or 2x overspeed).
+        Set `glitch_guard=True` inside `SANASafetyHarness` when filtering live
+        corrupted sensor spikes (>8*MAD).
+        """
         assert self._beta is not None
         X_arr = np.asarray(X, dtype=np.float64)
         if not self._accepted_seams:
@@ -1049,10 +1072,12 @@ class RecursiveSCurHASA:
                 np.full(len(X_arr), float(self._beta[0]), dtype=np.float64),
                 self._target_chart,
             )
-        D = self._build_design(X_arr, self._accepted_seams)
+        D = self._build_design(X_arr, self._accepted_seams, apply_glitch_guard=glitch_guard)
         pred = _predict_ridge(D, self._beta)
         if self._l2_tail_beta is not None and self._l2_tail_cols > 0 and self._target_chart == "id":
-            Z = _apply_whiten(X_arr, *self._whiten_params)
+            mu, sd, lo, hi = self._whiten_params
+            X_c = _clean_raw(X_arr, mu, lo, hi) if glitch_guard else X_arr
+            Z = (X_c - mu) / sd
             k_c = self._l2_tail_cols
             cols = [Z[:, :k_c]]
             for i in range(k_c):

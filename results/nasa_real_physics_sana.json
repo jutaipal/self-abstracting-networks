@@ -1,0 +1,46 @@
+{
+  "nasa_kepler_third_law_ood": {
+    "n_train_inner_bodies": 12,
+    "test_outer_bodies": [
+      "Uranus",
+      "Neptune",
+      "Pluto"
+    ],
+    "sana_chart": "log",
+    "sana_expression": "(652475115.2) * exp((-1.502804062) + (1.499180561) * (log((a) / (4.14e+11))))",
+    "sana_ood_mean_rel_error": 0.00208,
+    "sana_ood_r2": 0.99996,
+    "rf_ood_mean_rel_error": 0.77016,
+    "rf_ood_r2": -4.02792
+  },
+  "nasa_surface_gravity_ood": {
+    "n_train_rocky_lunar": 15,
+    "test_giant_planets": [
+      "Uranus",
+      "Neptune",
+      "Saturn",
+      "Jupiter"
+    ],
+    "sana_chart": "log",
+    "sana_expression": "(2.919515066) * exp((-0.4800803533) + (1.005395645) * (log((M) / (8.932e+22))) + (-2.023223121) * (log((R) / (1821600))) + (-0.003852413399) * (((1821600) / (R))))",
+    "sana_ood_mean_rel_error": 0.02115,
+    "sana_ood_r2": 0.9973,
+    "rf_ood_mean_rel_error": 0.25607,
+    "rf_ood_r2": -0.55533
+  },
+  "nasa_escape_velocity_ood": {
+    "n_train_rocky_lunar": 15,
+    "test_giant_planets": [
+      "Uranus",
+      "Neptune",
+      "Saturn",
+      "Jupiter"
+    ],
+    "sana_chart": "log",
+    "sana_expression": "(3260.018239) * exp((-0.243504751) + (0.4999381321) * (log((M) / (8.932e+22))) + (-0.4922524154) * (log((R) / (1821600))) + (-0.003575824005) * (((R - (2202888.889)) / (1682440.487))))",
+    "sana_ood_mean_rel_error": 0.0568,
+    "sana_ood_r2": 0.95299,
+    "rf_ood_mean_rel_error": 0.65271,
+    "rf_ood_r2": -2.63103
+  }
+}

@@ -36,9 +36,17 @@
       "n": 9,
       "V": 512,
       "E_tot": 2304,
-      "verified_f2_c4free_edges": 1517,
-      "density": 0.65842,
-      "elapsed_sec": 6.76
+      "verified_f2_c4free_edges": 1532,
+      "density": 0.66493,
+      "elapsed_sec": 11.54
+    },
+    {
+      "n": 10,
+      "V": 1024,
+      "E_tot": 5120,
+      "verified_f2_c4free_edges": 3322,
+      "density": 0.64883,
+      "elapsed_sec": 4.94
     }
   ]
 }

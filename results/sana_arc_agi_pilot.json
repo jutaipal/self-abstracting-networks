@@ -1,0 +1,70 @@
+{
+  "source": "https://github.com/fchollet/ARC-AGI/tree/master/data/training",
+  "n_tasks_evaluated": 60,
+  "n_train_exact_matched": 10,
+  "n_heldout_test_solved": 10,
+  "precision_when_admitted": 1.0,
+  "elapsed_sec": 12.73,
+  "solved_tasks": [
+    {
+      "task": "007bbfb7.json",
+      "program": "kronecker_self",
+      "n_train": 5,
+      "n_test": 1
+    },
+    {
+      "task": "00d62c1b.json",
+      "program": "fill_holes(c=4)",
+      "n_train": 5,
+      "n_test": 1
+    },
+    {
+      "task": "0520fde7.json",
+      "program": "split_h_and(c=2)",
+      "n_train": 3,
+      "n_test": 1
+    },
+    {
+      "task": "0d3d703e.json",
+      "program": "recolor(id)",
+      "n_train": 4,
+      "n_test": 1
+    },
+    {
+      "task": "1b2d62fb.json",
+      "program": "split_h_nor(c=8)",
+      "n_train": 5,
+      "n_test": 1
+    },
+    {
+      "task": "1cf80156.json",
+      "program": "crop_nz",
+      "n_train": 3,
+      "n_test": 1
+    },
+    {
+      "task": "1e0a9b12.json",
+      "program": "gravity(down)",
+      "n_train": 3,
+      "n_test": 1
+    },
+    {
+      "task": "1f85a75f.json",
+      "program": "obj_largest",
+      "n_train": 2,
+      "n_test": 1
+    },
+    {
+      "task": "23b5c85d.json",
+      "program": "obj_smallest",
+      "n_train": 5,
+      "n_test": 1
+    },
+    {
+      "task": "28bf18c6.json",
+      "program": "tile(h_tile2)(crop_nz)",
+      "n_train": 3,
+      "n_test": 1
+    }
+  ]
+}
