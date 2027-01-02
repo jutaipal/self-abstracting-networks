@@ -1,11 +1,11 @@
 {
   "training_400": {
     "n_tasks": 400,
-    "n_admitted": 140,
-    "n_heldout_solved": 128,
-    "solve_rate_pct": 32.0,
-    "precision_when_admitted_pct": 91.43,
-    "elapsed_sec": 26.73,
+    "n_admitted": 144,
+    "n_heldout_solved": 132,
+    "solve_rate_pct": 33.0,
+    "precision_when_admitted_pct": 91.67,
+    "elapsed_sec": 27.15,
     "top_families": {
       "panels": 14,
       "tile": 12,
@@ -105,6 +105,10 @@
         "program": "subregion(quad_tl)(crop_nz)"
       },
       {
+        "task": "2204b7a8.json",
+        "program": "morph_nearest_border(base=3)"
+      },
+      {
         "task": "22168020.json",
         "program": "connect_aligned(self)"
       },
@@ -139,10 +143,6 @@
       {
         "task": "31aa019c.json",
         "program": "outline8(c=2)(color_stat(least_common_keep))"
-      },
-      {
-        "task": "3428a4f5.json",
-        "program": "panels[sep4]_xor(c=3)"
       }
     ],
     "failed_admitted_sample": [
@@ -199,11 +199,11 @@
   },
   "evaluation_400": {
     "n_tasks": 400,
-    "n_admitted": 61,
-    "n_heldout_solved": 56,
-    "solve_rate_pct": 14.0,
-    "precision_when_admitted_pct": 91.8,
-    "elapsed_sec": 52.13,
+    "n_admitted": 62,
+    "n_heldout_solved": 57,
+    "solve_rate_pct": 14.25,
+    "precision_when_admitted_pct": 91.94,
+    "elapsed_sec": 56.5,
     "top_families": {
       "panels": 13,
       "lattice_rect": 5,
@@ -219,7 +219,7 @@
       "sym_repair": 2,
       "dedup_grid": 2,
       "collapse_stripes_h": 1,
-      "summary": 1
+      "morph_shape_key": 1
     },
     "solved_sample": [
       {
@@ -253,6 +253,10 @@
       {
         "task": "281123b4.json",
         "program": "panels[sep3](overlay(2, 3, 0, 1))"
+      },
+      {
+        "task": "2a5f8217.json",
+        "program": "morph_shape_key(tgt=1,rigid)"
       },
       {
         "task": "3194b014.json",
@@ -337,10 +341,6 @@
       {
         "task": "8a371977.json",
         "program": "quotient_lift(sep=1)[topo_peel_recolor(border=True,diag=False)]"
-      },
-      {
-        "task": "903d1b4a.json",
-        "program": "sym_repair(hv,m=3)"
       }
     ],
     "failed_admitted_sample": [

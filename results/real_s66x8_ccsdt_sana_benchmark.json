@@ -1,0 +1,128 @@
+{
+  "dataset": "Real Published Hobza/Brauer S66x8 CCSD(T)/CBS (Rezac JCTC 2011; Brauer PCCP 2016, DOI: 10.1039/c6cp00688d)",
+  "n_train_dimers": 50,
+  "n_unseen_test_dimers": 16,
+  "unseen_dimers_sample": [
+    "Water-Peptide",
+    "MeOH-Water",
+    "MeNH2-Water",
+    "Peptide-Water",
+    "AcOH-AcOH",
+    "Benzene-Benzene_pi-pi",
+    "Benzene-Uracil_pi-pi",
+    "Uracil-Ethyne"
+  ],
+  "train_scales": [
+    0.95,
+    1.0,
+    1.05,
+    1.1,
+    1.25
+  ],
+  "ood_test_scales": [
+    0.9,
+    1.5,
+    2.0
+  ],
+  "sana_discovered_law": {
+    "target_chart": "neutral_multipole_gauge(s^3 * E / E_eq) -> id",
+    "n_seams": 6,
+    "seams": [
+      "x1",
+      "x5",
+      "x0*x5",
+      "r_shell(1,2)",
+      "(x0*x2*x4)",
+      "(x0*x2*x5)"
+    ],
+    "confirm_r2_interior": 0.9669
+  },
+  "ood_repulsive_wall_s0_90_on_16_unseen_dimers": {
+    "Classical_LennardJones_12_6": {
+      "r2": -0.23171,
+      "mae_kcal_mol": 3.2329,
+      "rmse_kcal_mol": 4.4456
+    },
+    "RandomForest": {
+      "r2": 0.94103,
+      "mae_kcal_mol": 0.7292,
+      "rmse_kcal_mol": 0.9727
+    },
+    "Neural_MLP": {
+      "r2": 0.9211,
+      "mae_kcal_mol": 1.0401,
+      "rmse_kcal_mol": 1.1252
+    },
+    "SANA_KAEL_Analytical": {
+      "r2": 0.99273,
+      "mae_kcal_mol": 0.2478,
+      "rmse_kcal_mol": 0.3414
+    }
+  },
+  "ood_dissociation_tail_s1_5_2_0_on_16_unseen_dimers": {
+    "Classical_LennardJones_12_6": {
+      "r2": 0.30312,
+      "mae_kcal_mol": 0.8458,
+      "rmse_kcal_mol": 1.4464
+    },
+    "RandomForest": {
+      "r2": -1.9249,
+      "mae_kcal_mol": 2.2326,
+      "rmse_kcal_mol": 2.9632
+    },
+    "Neural_MLP": {
+      "r2": -1.05734,
+      "mae_kcal_mol": 1.932,
+      "rmse_kcal_mol": 2.4852
+    },
+    "SANA_KAEL_Analytical": {
+      "r2": 0.9743,
+      "mae_kcal_mol": 0.2351,
+      "rmse_kcal_mol": 0.2777
+    }
+  },
+  "ood_combined_wall_and_tail_on_16_unseen_dimers": {
+    "Classical_LennardJones_12_6": {
+      "r2": 0.14231,
+      "mae_kcal_mol": 1.6415,
+      "rmse_kcal_mol": 2.8253
+    },
+    "RandomForest": {
+      "r2": 0.33716,
+      "mae_kcal_mol": 1.7315,
+      "rmse_kcal_mol": 2.4838
+    },
+    "Neural_MLP": {
+      "r2": 0.51226,
+      "mae_kcal_mol": 1.6347,
+      "rmse_kcal_mol": 2.1306
+    },
+    "SANA_KAEL_Analytical": {
+      "r2": 0.9903,
+      "mae_kcal_mol": 0.2394,
+      "rmse_kcal_mol": 0.3005
+    }
+  },
+  "full_8point_curves_128_real_ccsdt_points_unseen_dimers": {
+    "Classical_LennardJones_12_6": {
+      "r2": 0.75116,
+      "mae_kcal_mol": 0.9241,
+      "rmse_kcal_mol": 1.8836
+    },
+    "RandomForest": {
+      "r2": 0.83493,
+      "mae_kcal_mol": 0.742,
+      "rmse_kcal_mol": 1.5341
+    },
+    "Neural_MLP": {
+      "r2": 0.87839,
+      "mae_kcal_mol": 0.7188,
+      "rmse_kcal_mol": 1.3168
+    },
+    "SANA_KAEL_Analytical": {
+      "r2": 0.99726,
+      "mae_kcal_mol": 0.1297,
+      "rmse_kcal_mol": 0.1976
+    }
+  }
+}

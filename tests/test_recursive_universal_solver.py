@@ -241,4 +241,36 @@ def test_11_reversible_topological_peeler_concentric_shell_and_zero_fp():
     assert any(sp.kind == "topo_shell" for sp in rep.accepted_seams)
 
 
+def test_12_relational_object_graph_lock_and_key_docking():
+    """First-order typed relational object-graph morphism docks floating ligands into D_4-congruent cavities."""
+    from san.recursive_universal.relational_morphism import synthesize_relational_morphism
+
+    def make_dock_pair(rot_k: int):
+        # 8x8 grid with a solid receptor block (color 8) containing an L-shaped pocket cavity,
+        # and a floating ligand (color 2) rotated by rot_k outside the receptor!
+        inp = np.zeros((8, 8), dtype=int)
+        inp[0:5, 0:5] = 8
+        # Carve an L-shaped 3-cell pocket at (1,1), (2,1), (2,2)
+        inp[1, 1] = 0
+        inp[2, 1] = 0
+        inp[2, 2] = 0
+        lig = np.array([[2, 0], [2, 2]], dtype=int)
+        lig_r = np.rot90(lig, rot_k)
+        inp[6 : 6 + lig_r.shape[0], 5 : 5 + lig_r.shape[1]] = lig_r
+        out = np.zeros((8, 8), dtype=int)
+        out[0:5, 0:5] = 8
+        out[1, 1] = 2
+        out[2, 1] = 2
+        out[2, 2] = 2
+        return inp, out
+
+    prog = synthesize_relational_morphism([make_dock_pair(0), make_dock_pair(1)])
+    assert prog is not None
+    name, fn = prog
+    assert "morph_dock" in name
+    t_in, t_out = make_dock_pair(3)
+    assert np.array_equal(fn(t_in), t_out)
+
+
+
 

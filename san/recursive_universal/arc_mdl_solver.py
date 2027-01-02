@@ -44,6 +44,8 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 
+from .relational_morphism import synthesize_relational_morphism
+
 
 # =============================================================================
 # BASIC GRID & GAUGE UTILITIES
@@ -2630,6 +2632,12 @@ def _synthesize_core(
             fn_ca = lambda g, r=ca_rules: _apply_local_cross5_ca(g, r)
             if matches_all(fn_ca):
                 return f"local_cross5_ca(rules={len(ca_rules)})", fn_ca
+
+        # 2f. First-Order Typed Relational Object-Graph Morphisms (Lock-and-Key Docking,
+        #     Shape-Key Painting, Axial Marker Correspondence, Pharmacophore Stamping!)
+        rm_prog = synthesize_relational_morphism(train_pairs)
+        if rm_prog is not None:
+            return rm_prog
 
     # -------------------------------------------------------------------------
     # PASS 3: DUAL RECURSIVE SELF-ABSTRACTION (GRID-QUOTIENT + OBJECT-QUOTIENT!)
