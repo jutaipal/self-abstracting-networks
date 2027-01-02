@@ -17,7 +17,7 @@ jobs:
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.16.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
-      - name: Compile all 8 constructive Lean 4 modules (-DwarningAsError=true) & audit axioms (0 sorryAx, 0 Classical.choice)
+      - name: Compile all 11 constructive Lean 4 modules (-DwarningAsError=true) & audit axioms (0 sorryAx, 0 Classical.choice)
         run: |
           python3 - <<'PY'
           import pathlib, re, subprocess, tempfile
@@ -33,6 +33,7 @@ jobs:
               "adversarial_self_abstractor/proofs/GeneralTwoLanguagePhaseDiagramAndBraessTheory.lean",
               "adversarial_self_abstractor/proofs/F2CfiCohomologySeparationTheory.lean",
               "adversarial_self_abstractor/proofs/PutnamAndAlgebraicNumberTheoryProofs.lean",
+              "adversarial_self_abstractor/proofs/Erdos86And552F2RamseyTheory.lean",
           ]
           checked = 0
           for f in files:
