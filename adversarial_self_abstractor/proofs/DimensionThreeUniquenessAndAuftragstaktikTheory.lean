@@ -112,7 +112,9 @@ theorem ehrenfest_stable_orbits_iff_d_eq_3 (D : Nat) (L : Int) (hD : 3 ≤ D) (h
     without planar blocking) IF AND ONLY IF `D = 3`. -/
 theorem codimension_two_knot_uniqueness (D : Nat) :
     (1 ≤ D ∧ D - 1 = 2) ↔ D = 3 := by
-  omega
+  constructor
+  · intro ⟨h1, h2⟩; omega
+  · intro h; subst h; decide
 
 /-- The four physical predicates for a persistent two-language universe in `D` spatial dimensions. -/
 def embedsArbitraryGraphs (D : Nat) : Prop := 3 ≤ D

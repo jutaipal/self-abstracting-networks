@@ -150,7 +150,11 @@ def braessNewLatency2c (N : Nat) : Nat := 4 * N
 theorem braess_diamond_strict_degradation_iff (N c T : Nat) :
     braessOldLatency2c N c T < braessNewLatency2c N ↔ 2 * c * T < 3 * N := by
   unfold braessOldLatency2c braessNewLatency2c
-  omega
+  have h4 : 4 * N = N + 3 * N := by
+    have h := Nat.succ_mul 3 N
+    rw [h, Nat.add_comm]
+  rw [h4]
+  exact Nat.add_lt_add_iff_left
 
 /-- **Theorem 3b (`braess_exact_four_thirds_paradox`):**
     At the critical load `N = c * T` (for any `c > 0, T > 0`), adding the zero-cost
