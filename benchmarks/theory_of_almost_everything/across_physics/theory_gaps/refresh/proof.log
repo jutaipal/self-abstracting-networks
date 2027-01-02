@@ -1,0 +1,82 @@
+san/hasa/urhasa/__init__.py: OK
+san/hasa/urhasa/terms.py: OK
+san/hasa/urhasa/abstract.py: OK
+san/hasa/urhasa/writer.py: OK
+san/hasa/urhasa/discovery.py: OK
+san/hasa/urhasa/experiment.py: OK
+san/hasa/polynomial_codec.py: OK
+san/hasa/math_graph_projector.py: OK
+san/hasa/finitist_graph_mdl.py: OK
+san/hasa/frame_consolidator.py: OK
+../half_step/Simulation.lean: OK
+../attribution/Attribution.lean: OK
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+StepwiseTimeEvolutionTheory.lean: OK
+'StepwiseTimeEvolution.persistence_and_change_forces_apparent_randomness' does not depend on any axioms
+'StepwiseTimeEvolution.no_classical_deterministic_half_not' does not depend on any axioms
+'StepwiseTimeEvolution.no_real_or_markov_half_not' depends on axioms: [propext, Quot.sound]
+'StepwiseTimeEvolution.complex_half_not_exists_via_destructive_interference' does not depend on any axioms
+'StepwiseTimeEvolution.stepwise_half_step_plus_cnot_forces_entanglement' does not depend on any axioms
+'StepwiseTimeEvolution.hidden_state_escape_forces_apparent_randomness' depends on axioms: [propext]
+'StepwiseTimeEvolution.tunnelling_dichotomy_zero_lock_vs_two_step_barrier' depends on axioms: [propext]
+'HalfStep.closure' does not depend on any axioms
+'HalfStep.bijective' depends on axioms: [propext]
+'HalfStep.carry' depends on axioms: [propext]
+'HalfStep.transport' depends on axioms: [propext]
+'HalfStep.square_rule' does not depend on any axioms
+'HalfStep.reset_rule' does not depend on any axioms
+'HalfStep.adaptive' depends on axioms: [Quot.sound]
+'HalfStep.original_cycle' does not depend on any axioms
+'HalfStep.passive_and_refreshed' does not depend on any axioms
+'HalfStep.echo' does not depend on any axioms
+'Attribution.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepBoth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.interaction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.constant_iff' does not depend on any axioms
+'Attribution.residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.hidden_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Refresh.coordinate' depends on axioms: [propext]
+'Refresh.original_iff' depends on axioms: [propext, Quot.sound]
+'Refresh.reversible' does not depend on any axioms
+'Refresh.read_parity' depends on axioms: [propext]
+'Refresh.reconstruct' depends on axioms: [propext, Quot.sound]
+'Refresh.full_iff' depends on axioms: [propext, Quot.sound]
+'Refresh.adaptive_iff' depends on axioms: [propext, Quot.sound]
+'Refresh.invisible' does not depend on any axioms
+'Refresh.recover' depends on axioms: [propext, Quot.sound]
+'Refresh.unmix' depends on axioms: [propext, Quot.sound]
+'Refresh.invertible' depends on axioms: [propext, Quot.sound]
+'Refresh.missing_port' depends on axioms: [propext, Quot.sound]
+'Refresh.additive_iff' depends on axioms: [propext, Quot.sound]
+'Refresh.tag_contrast' depends on axioms: [propext, Quot.sound]
+'Refresh.deterministic_joint' does not depend on any axioms
+'Refresh.scan_iff' depends on axioms: [propext, Quot.sound]
+'Refresh.origin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Refresh.untrusted_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Refresh.commute' depends on axioms: [Quot.sound]
+'Refresh.matters_iff' depends on axioms: [propext, Quot.sound]
+'Refresh.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Refresh.Design.one_fails' does not depend on any axioms
+'Refresh.Design.two_work' does not depend on any axioms
+'Refresh.Design.stable' depends on axioms: [propext, Quot.sound]
+'Refresh.Design.robust' depends on axioms: [propext, Quot.sound]
+'Refresh.Design.touching' does not depend on any axioms
+'Refresh.fair' depends on axioms: [propext, Quot.sound]
+'Refresh.same_supply' depends on axioms: [propext, Quot.sound]
+'Refresh.hidden_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Refresh.innovation_needed' does not depend on any axioms
+'Refresh.alias' does not depend on any axioms
+'Refresh.new_arm' does not depend on any axioms
+'Refresh.separates_switch' depends on axioms: [propext, Quot.sound]
+3.12.16 2.3.5
+Selected [(('V', 'U'), ('---', '+-+')), (('V', 'U'), ('--+', '-+-')), (('U',), ('---', '+-+')), (('U',), ('--+', '-+-')), (('0132', 'U'), ('---', '+-+')), (('0132', 'U'), ('--+', '-+-'))]
+Ablations (unresolved label pairs) {'full': 0, 'original': 10, 'shallow': 36, 'tied': 9, 'no_G': 21, 'no_O': 21, 'no_I': 6, 'radius4': 60}
+Checked exact laws, contrast stress, held-out settings, permutations and copied routing.
+Additional comparisons [(('V', 'U'), ('---', '++-')), (('U',), ('---', '++-')), (('0132', 'U'), ('---', '++-'))]
+710317 {'old_null_right': 64, 'new_null_right': 64, 'permuted_right': 1024, 'copies_as_field': 192, 'old_positive_right': 768, 'new_positive_right': 768, 'old_selector_wrong': 192, 'new_selector_right': 192, 'old_selector_as_GO': 192}
+710333 {'old_null_right': 64, 'new_null_right': 64, 'permuted_right': 1024, 'copies_as_field': 192, 'old_positive_right': 768, 'new_positive_right': 768, 'old_selector_wrong': 192, 'new_selector_right': 192, 'old_selector_as_GO': 192}
+Both designs, arm counts, null controls, calls and summaries matched byte for byte.
