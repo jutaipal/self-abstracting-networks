@@ -1,0 +1,77 @@
+Development fits 768 work 19692 CPU 9.783912722
+Live fits 3025
+Frozen predictions 1944 stored programs 136
+48 abs screen confirm future oracle-match | bits big median-RMSE | work cpu | additional-seed successes, shifted successes
+joint 10 3 0 0 11842 23 23.182 15.25 0.0123 2 0
+  loaded/source/retained 6 6 0 nonexact 6 refit-identical 4
+  masks [('PM', '0', '0', '0'), ('O3', '0/4', '4', '0'), ('O3', '0/4', '4', '0'), ('PM', '0', '0', '0'), ('O3', '0/4', '4', '0'), ('O3', '0/4', '4', '0'), ('PM', '0', '0', '0'), ('O3', '0/4', '4', '0'), ('PM', '0', '0', '0'), ('O3', '0/4', '4', '0')]
+exact 10 7 4 0 12573 28 20.017 17.08 - 4 0
+raw 10 7 4 0 12698 27 20.408 9.58 0.0071 4 0
+fixed 10 3 0 0 11842 23 23.182 19.25 0.0162 2 0
+portfolio 10 6 3 0 12126 35 21.447 25.25 0.0302 4 0
+withdraw 10 7 4 0 12343 35 21.447 45.75 0.0326 4 0
+random 10 5 3 0 11048 88 27.207 41.92 0.0245 3 0
+oracle 11 4 2 11 12177 98 28.07 24.92 - 0 0
+ridge 12 9 4 0 0 51 24.534 - - 4 0
+48 105 screen confirm future oracle-match | bits big median-RMSE | work cpu | additional-seed successes, shifted successes
+joint 12 4 0 4 14169 35 27.892 28.0 0.0481 0 1
+  loaded/source/retained 22 9 1 nonexact 5 refit-identical 6
+  masks [('PM', '0/32/14', '32', '32'), ('O3', '0/4', '4', '0'), ('PM', '0/32/1', '0', '0'), ('O3', '0/4', '4', '0'), ('PM', '0/32/1', '0', '0'), ('O3', '0/4', '4', '0'), ('PM', '0/32/1', '1', '0'), ('O3', '0/4', '0', '0'), ('PM', '0/32/14', '14', '0'), ('O3', '0/4', '0', '0'), ('PM', '0/32/1', '0', '0'), ('O3', '0/4', '4', '0')]
+exact 12 4 0 0 14822 39 26.244 29.17 - 2 0
+raw 12 5 1 3 15177 36 25.728 10.33 0.0067 2 0
+fixed 12 4 0 4 14066 35 27.376 31.83 0.0311 0 1
+portfolio 12 5 1 0 14879 36 25.728 26.17 0.0279 2 0
+withdraw 12 5 1 0 14939 36 25.728 46.75 0.0331 2 0
+random 12 4 0 0 14458 35 27.062 44.33 0.0249 2 1
+oracle 12 4 0 12 13874 36 27.892 19.25 - 0 1
+ridge 8 5 1 0 0 42 37.309 - - 2 0
+48 95 screen confirm future oracle-match | bits big median-RMSE | work cpu | additional-seed successes, shifted successes
+joint 4 2 0 0 4949 23 35.941 36.58 0.0781 0 0
+  loaded/source/retained 12 12 5 nonexact 0 refit-identical 2
+  masks [('PM', '0/49', '49', '32'), ('O3', '0/13', '13', '5'), ('PM', '0/49', '49', '32'), ('PM', '0/49', '49', '32')]
+exact 4 2 0 0 4949 23 35.941 36.58 - 0 0
+raw 0 0 0 0 0 0 - 5.0 0.0069 0 0
+fixed 4 2 0 0 4949 23 35.941 31.25 0.078 0 0
+portfolio 1 0 0 0 1314 2 17.578 21.67 0.0315 0 0
+withdraw 0 0 0 0 0 0 - 41.33 0.0295 0 0
+random 0 0 0 0 0 0 - 39.0 0.0249 0 0
+oracle 6 2 0 6 7345 35 35.941 15.75 - 0 0
+ridge 4 2 0 0 0 21 32.254 - - 1 0
+128 abs screen confirm future oracle-match | bits big median-RMSE | work cpu | additional-seed successes, shifted successes
+joint 10 3 0 0 11842 23 23.182 15.25 0.0129 2 0
+  loaded/source/retained 6 6 0 nonexact 6 refit-identical 4
+  masks [('PM', '0', '0', '0'), ('O3', '0/4', '4', '0'), ('O3', '0/4', '4', '0'), ('PM', '0', '0', '0'), ('O3', '0/4', '4', '0'), ('O3', '0/4', '4', '0'), ('PM', '0', '0', '0'), ('O3', '0/4', '4', '0'), ('PM', '0', '0', '0'), ('O3', '0/4', '4', '0')]
+exact 10 7 4 0 12573 28 20.017 17.08 - 4 0
+raw 10 7 4 0 12698 27 20.408 9.58 0.0065 4 0
+fixed 10 3 0 0 11842 23 23.182 19.25 0.016 2 0
+portfolio 10 6 3 0 12126 35 21.447 25.25 0.0287 4 0
+withdraw 10 4 2 0 11279 84 26.26 124.67 0.1043 1 0
+random 10 5 3 0 11048 88 27.207 62.92 0.0977 2 0
+oracle 11 4 2 11 12177 98 28.07 24.92 - 0 0
+ridge 12 9 4 0 0 51 24.534 - - 4 0
+128 105 screen confirm future oracle-match | bits big median-RMSE | work cpu | additional-seed successes, shifted successes
+joint 12 4 0 4 14169 35 27.892 28.0 0.0501 0 1
+  loaded/source/retained 22 9 1 nonexact 5 refit-identical 6
+  masks [('PM', '0/32/14', '32', '32'), ('O3', '0/4', '4', '0'), ('PM', '0/32/1', '0', '0'), ('O3', '0/4', '4', '0'), ('PM', '0/32/1', '0', '0'), ('O3', '0/4', '4', '0'), ('PM', '0/32/1', '1', '0'), ('O3', '0/4', '0', '0'), ('PM', '0/32/14', '14', '0'), ('O3', '0/4', '0', '0'), ('PM', '0/32/1', '0', '0'), ('O3', '0/4', '4', '0')]
+exact 12 4 0 0 14822 39 26.244 29.17 - 2 0
+raw 12 5 1 3 15177 36 25.728 10.33 0.0071 2 0
+fixed 12 4 0 4 14066 35 27.376 31.83 0.0264 0 1
+portfolio 12 5 1 0 14879 36 25.728 26.17 0.0281 2 0
+withdraw 12 4 0 0 14392 33 25.958 126.67 0.1029 0 1
+random 12 4 0 0 14268 36 27.578 65.33 0.1032 1 1
+oracle 12 4 0 12 13874 36 27.892 19.25 - 0 1
+ridge 8 5 1 0 0 42 37.309 - - 2 0
+128 95 screen confirm future oracle-match | bits big median-RMSE | work cpu | additional-seed successes, shifted successes
+joint 4 2 0 1 4943 25 35.941 35.5 0.0821 0 0
+  loaded/source/retained 10 10 4 nonexact 0 refit-identical 2
+  masks [('PM', '0/49', '49', '32'), ('O3', '0/4', '4', '4'), ('PM', '0/49', '49', '32'), ('PM', '0/49', '49', '32')]
+exact 4 2 0 1 4943 25 35.941 35.5 - 0 0
+raw 0 0 0 0 0 0 - 5.0 0.0074 0 0
+fixed 4 2 0 0 4949 23 35.941 36.75 0.0782 0 0
+portfolio 1 0 0 0 1314 2 17.578 21.67 0.0294 0 0
+withdraw 0 0 0 0 0 0 - 121.17 0.1054 0 0
+random 4 1 0 0 4895 20 25.415 63.42 0.1051 0 0
+oracle 6 2 0 6 7345 35 35.941 15.75 - 0 0
+ridge 4 2 0 0 0 21 32.254 - - 1 0
+Joint shifted screen/confirmation/test across repeated settings 26 12 2
+Activity of the six optional families is reported per emitted program.
