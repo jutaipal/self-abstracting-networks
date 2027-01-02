@@ -79,6 +79,10 @@ class Mini6510Assembler:
         ("BNE", "rel"): (0xD0, 2), ("BEQ", "rel"): (0xF0, 2),
         ("BCS", "rel"): (0xB0, 2), ("BCC", "rel"): (0x90, 2),
         ("BPL", "rel"): (0x10, 2), ("BMI", "rel"): (0x30, 2),
+        # --- REAL MOS 6510 UNDOCUMENTED ("ILLEGAL") SILICON KINTSUGI OPCODES ---
+        ("LAX", "zp"):  (0xA7, 2),  # Simultaneous LDA zp + LDX zp (PLA crack!)
+        ("SAX", "zp"):  (0x87, 2),  # Store (A AND X) to zp without altering A or X
+        ("SBX", "imm"): (0xCB, 2),  # (A AND X) - #imm -> X (sets N,Z,C; A untouched!)
     }
 
     def assemble(self) -> Tuple[bytes, Dict[str, int]]:
@@ -179,11 +183,13 @@ def build_c64_prg() -> Tuple[bytes, bytes, Dict[str, int]]:
     a.ins("INX")
     a.ins("BNE", "rel", "PRINT_BANNER")
 
-    # Initialize Recursive Solver state (depth=0, seams=0)
+    # Initialize Recursive Solver state using SILICON KINTSUGI illegal opcodes!
+    #   LDA #$00 ; LDX #$00 -> SAX $FB (stores A&X = 0 to ZP_DEPTH via illegal $87!)
     a.label("START_SOLVER")
     a.ins("LDA", "imm", 0x00)
-    a.ins("STA", "zp", ZP_DEPTH)
-    a.ins("STA", "zp", ZP_SEAMS)
+    a.ins("LDX", "imm", 0x00)
+    a.ins("SAX", "zp", ZP_DEPTH)    # ILLEGAL $87: A & X -> $FB (ZP_DEPTH = 0)
+    a.ins("SAX", "zp", ZP_SEAMS)    # ILLEGAL $87: A & X -> $FE (ZP_SEAMS = 0)
 
     # Call the GENUINE RECURSIVE 6510 CLOSURE PEELER!
     a.ins("JSR", "abs", "RECURSE_PEEL")
@@ -265,15 +271,16 @@ def build_c64_prg() -> Tuple[bytes, bytes, Dict[str, int]]:
     a.ins("DEX")
     a.ins("BPL", "rel", "SUM_LOOP")
 
-    # Step 2: Base case — MDL Depth Elbow! If residual sum == 0, STOP!
-    a.ins("LDA", "zp", ZP_SUM)
+    # Step 2: Base case — MDL Depth Elbow!
+    # Use ILLEGAL $A7 (LAX zp) to load ZP_SUM into BOTH A & X simultaneously!
+    a.ins("LAX", "zp", ZP_SUM)      # ILLEGAL $A7: A = X = ZP_SUM in 3 cycles!
     a.ins("BEQ", "rel", "REC_DONE")
-    # Safety depth cap (max depth = 3)
-    a.ins("LDA", "zp", ZP_DEPTH)
-    a.ins("CMP", "imm", 0x03)
+    # Safety depth cap (max depth = 3) using ILLEGAL $A7 (LAX) + $CB (SBX #03)!
+    a.ins("LAX", "zp", ZP_DEPTH)    # ILLEGAL $A7: A = X = ZP_DEPTH
+    a.ins("SBX", "imm", 0x03)       # ILLEGAL $CB: (A & X) - 3 -> X, sets C if depth >= 3!
     a.ins("BCS", "rel", "REC_DONE")
 
-    # Save current depth on 6510 hardware stack ($0100-$01FF) before recursing!
+    # Save current depth (still untouched in A thanks to SBX!) on 6510 hardware stack!
     a.ins("PHA")
 
     # Dispatch by depth: Depth 0 = L2 Global Peel; Depth >= 1 = L1 Local Seam Peel
@@ -346,8 +353,8 @@ def build_c64_prg() -> Tuple[bytes, bytes, Dict[str, int]]:
         "************************************\n"
         "\n"
         "RECURSIVE SC-URHASA 6510 KERNEL\n"
+        "KINTSUGI OPS: $A7 LAX $87 SAX $CB SBX\n"
         "SIGNAL: [5,1,1,1,5,1,1,1]\n"
-        "PEELING L2 SYMMETRY + L1 SEAMS...\n"
     ))
     a.label("TXT_DEPTH")
     a.raw(petscii("\nMDL DEPTH ELBOW: "))
@@ -385,6 +392,7 @@ def verify_on_6510_emulator(prg: bytes) -> Tuple[str, Dict[str, int]]:
     screen_chars: List[str] = []
     max_stack_depth = 0
     instr_count = 0
+    illegal_ops_executed = 0
 
     def set_zn(v: int) -> int:
         nonlocal Z, N
@@ -457,6 +465,17 @@ def verify_on_6510_emulator(prg: bytes) -> Tuple[str, Dict[str, int]]:
             PC = ((hi << 8) | lo) + 1
         elif op == 0xEA:
             pass
+        # --- REAL MOS 6510 UNDOCUMENTED ("ILLEGAL") SILICON KINTSUGI OPCODES ---
+        elif op == 0xA7:  # LAX zp: A = X = mem[zp]
+            v = set_zn(mem[mem[PC]]); A = v; X = v; PC += 1; illegal_ops_executed += 1
+        elif op == 0x87:  # SAX zp: mem[zp] = A & X (no flags changed!)
+            mem[mem[PC]] = A & X; PC += 1; illegal_ops_executed += 1
+        elif op == 0xCB:  # SBX #imm: X = (A & X) - imm, sets N, Z, C; A untouched!
+            imm = mem[PC]; PC += 1
+            ax = A & X
+            C = 1 if ax >= imm else 0
+            X = set_zn(ax - imm)
+            illegal_ops_executed += 1
         elif op in (0xD0, 0xF0, 0xB0, 0x90, 0x10, 0x30):
             rel = mem[PC]; PC = (PC + 1) & 0xFFFF
             if rel >= 128: rel -= 256
@@ -474,6 +493,7 @@ def verify_on_6510_emulator(prg: bytes) -> Tuple[str, Dict[str, int]]:
     assert SP == 0xFF, f"Stack imbalance! SP=${SP:02X}"
     return "".join(screen_chars), {
         "instructions_executed": instr_count,
+        "illegal_kintsugi_ops_executed": illegal_ops_executed,
         "max_hw_stack_bytes_used": max_stack_depth,
         "vic_border_D020": mem[0xD020],
         "vic_bg_D021": mem[0xD021],
