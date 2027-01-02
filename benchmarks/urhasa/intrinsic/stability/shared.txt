@@ -1,0 +1,88 @@
+shift 0
+0.95 native {'T': 3, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 18, 'other_large': 18, 'meets_e': 3, 'other_meets_e': 3, 'missing': 9}
+0.95 individual {'T': 3, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 18, 'other_large': 18, 'meets_e': 3, 'other_meets_e': 3, 'missing': 9}
+0.95 prefix {'T': 3, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 18, 'other_large': 18, 'meets_e': 3, 'other_meets_e': 3, 'missing': 9}
+0.95 whole {'T': 3, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 18, 'other_large': 18, 'meets_e': 3, 'other_meets_e': 3, 'missing': 9}
+0.95 repeat {'T': 4, 'shared_gate': 1, 'shared_pass': 1, 'other_pass': 1, 'shared_large': 18, 'other_large': 18, 'meets_e': 4, 'other_meets_e': 4, 'missing': 8}
+0.95 nomute {'T': 4, 'shared_gate': 1, 'shared_pass': 1, 'other_pass': 1, 'shared_large': 18, 'other_large': 18, 'meets_e': 4, 'other_meets_e': 4, 'missing': 8}
+1.0 native {'T': 10, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 0, 'shared_large': 721, 'other_large': 717, 'meets_e': 7, 'other_meets_e': 8, 'L': 2}
+1.0 individual {'T': 10, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 2, 'shared_large': 721, 'other_large': 733, 'meets_e': 7, 'other_meets_e': 6, 'W': 2}
+1.0 prefix {'T': 10, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 0, 'shared_large': 721, 'other_large': 717, 'meets_e': 7, 'other_meets_e': 8, 'L': 2}
+1.0 whole {'T': 10, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 0, 'shared_large': 721, 'other_large': 717, 'meets_e': 7, 'other_meets_e': 8, 'L': 2}
+1.0 repeat {'T': 12, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 2, 'shared_large': 721, 'other_large': 721, 'meets_e': 7, 'other_meets_e': 7}
+1.0 nomute {'T': 11, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 2, 'shared_large': 721, 'other_large': 721, 'meets_e': 7, 'other_meets_e': 8, 'L': 1}
+1.05 native {'T': 11, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 1, 'shared_large': 726, 'other_large': 734, 'meets_e': 7, 'other_meets_e': 6, 'W': 1}
+1.05 individual {'T': 11, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 2, 'shared_large': 726, 'other_large': 734, 'meets_e': 7, 'other_meets_e': 6, 'W': 1}
+1.05 prefix {'T': 11, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 1, 'shared_large': 726, 'other_large': 726, 'meets_e': 7, 'other_meets_e': 7, 'L': 1}
+1.05 whole {'T': 11, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 1, 'shared_large': 726, 'other_large': 726, 'meets_e': 7, 'other_meets_e': 7, 'L': 1}
+1.05 repeat {'T': 12, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 2, 'shared_large': 726, 'other_large': 726, 'meets_e': 7, 'other_meets_e': 7}
+1.05 nomute {'T': 12, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 2, 'shared_large': 726, 'other_large': 726, 'meets_e': 7, 'other_meets_e': 7}
+1.2 native {'T': 11, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 1, 'shared_large': 726, 'other_large': 734, 'meets_e': 12, 'other_meets_e': 12, 'W': 1}
+1.2 individual {'T': 11, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 2, 'shared_large': 726, 'other_large': 735, 'meets_e': 12, 'other_meets_e': 12, 'W': 1}
+1.2 prefix {'T': 11, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 1, 'shared_large': 726, 'other_large': 734, 'meets_e': 12, 'other_meets_e': 12, 'W': 1}
+1.2 whole {'T': 11, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 1, 'shared_large': 726, 'other_large': 734, 'meets_e': 12, 'other_meets_e': 12, 'W': 1}
+1.2 repeat {'T': 12, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 2, 'shared_large': 726, 'other_large': 726, 'meets_e': 12, 'other_meets_e': 12}
+1.2 nomute {'T': 12, 'shared_gate': 1, 'shared_pass': 2, 'other_pass': 2, 'shared_large': 726, 'other_large': 726, 'meets_e': 12, 'other_meets_e': 12}
+CPU native 1.292613567000001
+CPU individual 0.8111152245000008
+CPU shared 0.8181706499999981
+shared searches with edits 9
+shift 1
+0.95 native {'missing': 4}
+0.95 individual {'missing': 4}
+0.95 prefix {'missing': 4}
+0.95 whole {'missing': 4}
+0.95 repeat {'missing': 4}
+0.95 nomute {'missing': 4}
+1.0 native {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 3, 'other_meets_e': 3}
+1.0 individual {'T': 3, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 348, 'meets_e': 3, 'other_meets_e': 3, 'L': 1}
+1.0 prefix {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 3, 'other_meets_e': 3}
+1.0 whole {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 3, 'other_meets_e': 3}
+1.0 repeat {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 3, 'other_meets_e': 3}
+1.0 nomute {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 3, 'other_meets_e': 3}
+1.05 native {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 3, 'other_meets_e': 3}
+1.05 individual {'T': 3, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 348, 'meets_e': 3, 'other_meets_e': 3, 'L': 1}
+1.05 prefix {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 3, 'other_meets_e': 3}
+1.05 whole {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 3, 'other_meets_e': 3}
+1.05 repeat {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 3, 'other_meets_e': 3}
+1.05 nomute {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 3, 'other_meets_e': 3}
+1.2 native {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 4, 'other_meets_e': 4}
+1.2 individual {'T': 3, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 348, 'meets_e': 4, 'other_meets_e': 4, 'L': 1}
+1.2 prefix {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 4, 'other_meets_e': 4}
+1.2 whole {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 4, 'other_meets_e': 4}
+1.2 repeat {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 4, 'other_meets_e': 4}
+1.2 nomute {'T': 4, 'shared_gate': 0, 'shared_pass': 0, 'other_pass': 0, 'shared_large': 347, 'other_large': 347, 'meets_e': 4, 'other_meets_e': 4}
+CPU native 0.7733312944999988
+CPU individual 0.524886897500001
+CPU shared 0.5248576905000002
+shared searches with edits 1
+Texas repeat exact
+alternative Texas partitions, same solver seed
+0.95 native {'W': 1, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2, 'L': 1, 'T': 1}
+0.95 individual {'W': 1, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2, 'L': 2}
+0.95 prefix {'W': 1, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2, 'L': 1, 'T': 1}
+0.95 whole {'W': 1, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2, 'L': 1, 'T': 1}
+0.95 repeat {'T': 3, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 1, 'shared_large': 3, 'other_large': 3, 'meets_e': 2, 'other_meets_e': 2}
+0.95 nomute {'L': 2, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 1, 'shared_large': 3, 'other_large': 3, 'meets_e': 2, 'other_meets_e': 2, 'T': 1}
+1.0 native {'L': 2, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2, 'T': 1}
+1.0 individual {'L': 3, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2}
+1.0 prefix {'L': 2, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2, 'T': 1}
+1.0 whole {'L': 2, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2, 'T': 1}
+1.0 repeat {'T': 3, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 1, 'shared_large': 3, 'other_large': 3, 'meets_e': 2, 'other_meets_e': 2}
+1.0 nomute {'L': 2, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 3, 'meets_e': 2, 'other_meets_e': 2, 'T': 1}
+1.05 native {'L': 2, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2, 'T': 1}
+1.05 individual {'L': 3, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2}
+1.05 prefix {'L': 2, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2, 'T': 1}
+1.05 whole {'L': 2, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2, 'T': 1}
+1.05 repeat {'T': 3, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 1, 'shared_large': 3, 'other_large': 3, 'meets_e': 2, 'other_meets_e': 2}
+1.05 nomute {'L': 2, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 3, 'meets_e': 2, 'other_meets_e': 2, 'T': 1}
+1.2 native {'L': 2, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2, 'T': 1}
+1.2 individual {'L': 3, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2}
+1.2 prefix {'L': 2, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2, 'T': 1}
+1.2 whole {'L': 2, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 0, 'meets_e': 2, 'other_meets_e': 2, 'T': 1}
+1.2 repeat {'T': 3, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 1, 'shared_large': 3, 'other_large': 3, 'meets_e': 2, 'other_meets_e': 2}
+1.2 nomute {'L': 2, 'shared_gate': 0, 'shared_pass': 1, 'other_pass': 2, 'shared_large': 3, 'other_large': 3, 'meets_e': 2, 'other_meets_e': 2, 'T': 1}
+CPU native 1.55771162
+CPU individual 0.8379187979999987
+CPU shared 0.8387846289999992
+shared searches with edits 3

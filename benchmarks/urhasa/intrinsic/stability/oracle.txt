@@ -1,0 +1,5 @@
+oracle 188 1111100001 10485.0 228.9101493708769 187.21604904351804
+bounded 1101101010 10550.0 228.94347227887982 205.64965899009516
+joint 0 {'accepted_native': 1, 'accepted_individual': 2, 'accepted_shared': 2, 'accepted_repeat': 2, 'native_tie': 11, 'individual_tie': 11, 'repeat_tie': 12, 'fallback_individual': 3, 'fallback_shared': 3, 'fallback_repeat': 3, 'native_win': 1, 'individual_win': 1}
+joint 1 {'accepted_native': 0, 'fallback_individual': 3, 'accepted_individual': 0, 'fallback_shared': 3, 'accepted_shared': 0, 'fallback_repeat': 3, 'accepted_repeat': 0, 'native_tie': 4, 'individual_tie': 3, 'repeat_tie': 4, 'individual_loss': 1}
+cities 0 {'accepted_native': 2, 'accepted_individual': 2, 'accepted_shared': 1, 'accepted_repeat': 1, 'native_loss': 2, 'individual_loss': 3, 'repeat_tie': 3, 'native_tie': 1}
