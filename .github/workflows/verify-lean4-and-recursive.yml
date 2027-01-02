@@ -31,6 +31,8 @@ jobs:
               "adversarial_self_abstractor/proofs/IncomparabilityOfGraphLanguagesTheory.lean",
               "adversarial_self_abstractor/proofs/UnifiedDiscreteWronskianAndChebyshevTuranTheory.lean",
               "adversarial_self_abstractor/proofs/GeneralTwoLanguagePhaseDiagramAndBraessTheory.lean",
+              "adversarial_self_abstractor/proofs/F2CfiCohomologySeparationTheory.lean",
+              "adversarial_self_abstractor/proofs/PutnamAndAlgebraicNumberTheoryProofs.lean",
           ]
           checked = 0
           for f in files:
