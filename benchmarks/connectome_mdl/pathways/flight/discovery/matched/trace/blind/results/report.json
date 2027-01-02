@@ -1,0 +1,687 @@
+{
+  "decoys": {
+    "DNa10": [
+      "DNa01",
+      "DNa02",
+      "DNa03",
+      "DNa06",
+      "DNa10",
+      "DNa11",
+      "DNb05",
+      "DNbe001",
+      "DNg100",
+      "DNg105",
+      "DNg108",
+      "DNg15",
+      "DNg16",
+      "DNg35",
+      "DNg75",
+      "DNg88",
+      "DNg97",
+      "DNg98",
+      "DNge037",
+      "DNge050",
+      "DNge053",
+      "DNge079",
+      "DNge104",
+      "DNge122",
+      "DNp04",
+      "DNp06",
+      "DNp103",
+      "DNp13",
+      "DNp18",
+      "DNp31",
+      "DNp35",
+      "DNp69",
+      "DNpe042",
+      "DNpe053",
+      "aSP22",
+      "pIP1",
+      "pIP10"
+    ],
+    "DNa15": [
+      "DNa15",
+      "DNa16",
+      "DNae002",
+      "DNae007",
+      "DNae009",
+      "DNb01",
+      "DNb09",
+      "DNbe004",
+      "DNde002",
+      "DNg29",
+      "DNg37",
+      "DNg70",
+      "DNg93",
+      "DNg96",
+      "DNge031",
+      "DNge035",
+      "DNge036",
+      "DNge049",
+      "DNge054",
+      "DNge059",
+      "DNge073",
+      "DNge129",
+      "DNp02",
+      "DNp10",
+      "DNp11",
+      "DNp12",
+      "DNp36",
+      "DNp42",
+      "DNp43",
+      "DNp55",
+      "DNp59",
+      "DNp70",
+      "DNpe017",
+      "DNpe025",
+      "DNpe045",
+      "DNpe056",
+      "pMP2"
+    ],
+    "DNb01": [
+      "DNa15",
+      "DNa16",
+      "DNae002",
+      "DNae007",
+      "DNae009",
+      "DNb01",
+      "DNb09",
+      "DNbe004",
+      "DNde002",
+      "DNg29",
+      "DNg37",
+      "DNg70",
+      "DNg93",
+      "DNg96",
+      "DNge031",
+      "DNge035",
+      "DNge036",
+      "DNge049",
+      "DNge054",
+      "DNge059",
+      "DNge073",
+      "DNge129",
+      "DNp02",
+      "DNp10",
+      "DNp11",
+      "DNp12",
+      "DNp36",
+      "DNp42",
+      "DNp43",
+      "DNp55",
+      "DNp59",
+      "DNp70",
+      "DNpe017",
+      "DNpe025",
+      "DNpe045",
+      "DNpe056",
+      "pMP2"
+    ],
+    "DNg02": [
+      "DNg02",
+      "DNg07",
+      "DNg08",
+      "DNg106",
+      "DNg12",
+      "DNpe008"
+    ],
+    "DNp03": [
+      "DNa04",
+      "DNae005",
+      "DNbe003",
+      "DNbe007",
+      "DNd03",
+      "DNg13",
+      "DNg40",
+      "DNg49",
+      "DNg84",
+      "DNg99",
+      "DNge023",
+      "DNge026",
+      "DNge027",
+      "DNge048",
+      "DNge107",
+      "DNge132",
+      "DNge142",
+      "DNge143",
+      "DNp03",
+      "DNp08",
+      "DNp09",
+      "DNp102",
+      "DNp19",
+      "DNp23",
+      "DNp26",
+      "DNp45",
+      "DNp48",
+      "DNp57",
+      "DNp66",
+      "DNp68",
+      "DNp71",
+      "DNp73",
+      "DNpe002",
+      "DNpe013",
+      "DNpe020",
+      "DNpe021",
+      "DNpe023"
+    ]
+  },
+  "edges": {
+    "descent": {
+      "base100": 0,
+      "count": 20,
+      "median": 4.5,
+      "top100": 19,
+      "top20": 16
+    },
+    "overall": {
+      "base100": 0,
+      "count": 38,
+      "median": 4.5,
+      "top100": 35,
+      "top20": 32
+    },
+    "removed": 41,
+    "turn": {
+      "base100": 0,
+      "count": 18,
+      "median": 4.5,
+      "top100": 16,
+      "top20": 16
+    }
+  },
+  "groups": {
+    "groups": {
+      "count": 3127,
+      "exact_descent_groups": [
+        1192
+      ],
+      "exact_triplets": 2,
+      "hashes": {
+        "keep": "dded608975453baf399d8aaa62ad764575c88d94566d3c5ca3c38c08ee04c949",
+        "partition": "dcf637ac1192351647cd4a729ffc0f6be649b7f851e55cc8331a17080cbfe0d0",
+        "rows": "022a520f1c3dacb537d85ac0101017bcdcb70d63c1dfa2fe7ceff4bf0a2cb1ba",
+        "top": "ef58475c489dca03d114e66b0f3d6510c0518f9f17c10d642214b29dbe0f0fd0"
+      },
+      "pair_types": 20,
+      "possible": 1140,
+      "pure_cells": 52,
+      "pure_groups": 7,
+      "retained": 242,
+      "six_groups": 39,
+      "wing_sinks": 67,
+      "wing_total": 67,
+      "within": {
+        "DNa01": [],
+        "DNa02": [],
+        "DNa04": [
+          42,
+          63
+        ],
+        "DNa05": [
+          85,
+          134
+        ],
+        "DNa10": [
+          4,
+          7
+        ],
+        "DNa15": [
+          43,
+          77
+        ],
+        "DNb01": [
+          138,
+          146
+        ],
+        "DNg02": [],
+        "DNp03": [
+          157
+        ],
+        "DNp20": [],
+        "DNp26": [
+          74,
+          76
+        ]
+      }
+    },
+    "groups_masked": {
+      "count": 3127,
+      "exact_descent_groups": [
+        1192
+      ],
+      "exact_triplets": 2,
+      "hashes": {
+        "keep": "dded608975453baf399d8aaa62ad764575c88d94566d3c5ca3c38c08ee04c949",
+        "partition": "dcf637ac1192351647cd4a729ffc0f6be649b7f851e55cc8331a17080cbfe0d0",
+        "rows": "022a520f1c3dacb537d85ac0101017bcdcb70d63c1dfa2fe7ceff4bf0a2cb1ba",
+        "top": "891fd5c1ec409872e194bc30ad313fa727dd811186ef86173fec258058cdba2e"
+      },
+      "pair_types": 20,
+      "possible": 1140,
+      "pure_cells": 52,
+      "pure_groups": 7,
+      "retained": 242,
+      "six_groups": 39,
+      "wing_sinks": 67,
+      "wing_total": 67,
+      "within": {
+        "DNa01": [],
+        "DNa02": [],
+        "DNa04": [
+          41,
+          62
+        ],
+        "DNa05": [
+          83,
+          133
+        ],
+        "DNa10": [
+          18,
+          43
+        ],
+        "DNa15": [
+          87,
+          138
+        ],
+        "DNb01": [],
+        "DNg02": [],
+        "DNp03": [],
+        "DNp20": [],
+        "DNp26": [
+          74,
+          75
+        ]
+      }
+    }
+  },
+  "primary": [
+    "DNa10",
+    "DNp03",
+    "DNa15",
+    "DNb01",
+    "DNg02"
+  ],
+  "results": {
+    "graph": {
+      "dn20": {
+        "all": 0,
+        "cells": 0,
+        "control_ge": 1.0,
+        "control_mean": 0.2927,
+        "half": 0,
+        "hist": [
+          7190,
+          2693,
+          117,
+          0,
+          0,
+          0
+        ]
+      },
+      "global100": {
+        "all": 0,
+        "cells": 0,
+        "control_ge": 1.0,
+        "control_mean": 0.5338,
+        "half": 0,
+        "hist": [
+          5440,
+          3825,
+          692,
+          43,
+          0,
+          0
+        ]
+      },
+      "proxy": {
+        "degree": 110,
+        "direct": 231,
+        "incoming": 110,
+        "learned": 295,
+        "outgoing": 198,
+        "pooled": 295
+      },
+      "term": [
+        "geo",
+        1,
+        4
+      ]
+    },
+    "graph_masked": {
+      "dn20": {
+        "all": 0,
+        "cells": 0,
+        "control_ge": 1.0,
+        "control_mean": 0.2927,
+        "half": 0,
+        "hist": [
+          7190,
+          2693,
+          117,
+          0,
+          0,
+          0
+        ]
+      },
+      "global100": {
+        "all": 0,
+        "cells": 0,
+        "control_ge": 1.0,
+        "control_mean": 0.5338,
+        "half": 0,
+        "hist": [
+          5440,
+          3825,
+          692,
+          43,
+          0,
+          0
+        ]
+      },
+      "proxy": {
+        "degree": 110,
+        "direct": 231,
+        "incoming": 110,
+        "learned": 294,
+        "outgoing": 199,
+        "pooled": 294
+      },
+      "term": [
+        "geo",
+        1,
+        4
+      ]
+    },
+    "graph_seed": {
+      "dn20": {
+        "all": 0,
+        "cells": 0,
+        "control_ge": 1.0,
+        "control_mean": 0.2927,
+        "half": 0,
+        "hist": [
+          7190,
+          2693,
+          117,
+          0,
+          0,
+          0
+        ]
+      },
+      "global100": {
+        "all": 0,
+        "cells": 0,
+        "control_ge": 1.0,
+        "control_mean": 0.5338,
+        "half": 0,
+        "hist": [
+          5440,
+          3825,
+          692,
+          43,
+          0,
+          0
+        ]
+      },
+      "proxy": {
+        "degree": 121,
+        "direct": 218,
+        "incoming": 106,
+        "learned": 297,
+        "outgoing": 194,
+        "pooled": 297
+      },
+      "term": [
+        "geo",
+        1,
+        4
+      ]
+    },
+    "graph_ten": {
+      "dn20": {
+        "all": 0,
+        "cells": 0,
+        "control_ge": 1.0,
+        "control_mean": 0.3232,
+        "half": 0,
+        "hist": [
+          6909,
+          2950,
+          141,
+          0,
+          0,
+          0
+        ]
+      },
+      "global100": {
+        "all": 0,
+        "cells": 0,
+        "control_ge": 1.0,
+        "control_mean": 0.6111,
+        "half": 0,
+        "hist": [
+          4880,
+          4195,
+          860,
+          64,
+          1,
+          0
+        ]
+      },
+      "proxy": {
+        "degree": 169,
+        "direct": 223,
+        "incoming": 146,
+        "learned": 279,
+        "outgoing": 187,
+        "pooled": 282
+      },
+      "term": [
+        "geo",
+        4,
+        [
+          "avg",
+          1,
+          5
+        ]
+      ]
+    },
+    "ports": {
+      "dn20": {
+        "all": 2,
+        "cells": 4,
+        "control_ge": 0.0291,
+        "control_mean": 0.3213,
+        "half": 2,
+        "hist": [
+          7088,
+          2621,
+          281,
+          10,
+          0,
+          0
+        ]
+      },
+      "global100": {
+        "all": 2,
+        "cells": 5,
+        "control_ge": 0.014,
+        "control_mean": 0.6679,
+        "half": 3,
+        "hist": [
+          4758,
+          3949,
+          1153,
+          136,
+          4,
+          0
+        ]
+      },
+      "proxy": {
+        "degree": 55,
+        "direct": 246,
+        "incoming": 130,
+        "learned": 340,
+        "outgoing": 178,
+        "pooled": 348
+      },
+      "term": [
+        "avg",
+        2,
+        [
+          "geo",
+          1,
+          4
+        ]
+      ]
+    },
+    "ports_masked": {
+      "dn20": {
+        "all": 2,
+        "cells": 4,
+        "control_ge": 0.0291,
+        "control_mean": 0.3213,
+        "half": 2,
+        "hist": [
+          7088,
+          2621,
+          281,
+          10,
+          0,
+          0
+        ]
+      },
+      "global100": {
+        "all": 2,
+        "cells": 5,
+        "control_ge": 0.014,
+        "control_mean": 0.6679,
+        "half": 3,
+        "hist": [
+          4758,
+          3949,
+          1153,
+          136,
+          4,
+          0
+        ]
+      },
+      "proxy": {
+        "degree": 55,
+        "direct": 246,
+        "incoming": 130,
+        "learned": 340,
+        "outgoing": 177,
+        "pooled": 347
+      },
+      "term": [
+        "avg",
+        2,
+        [
+          "geo",
+          1,
+          4
+        ]
+      ]
+    },
+    "ports_seed": {
+      "dn20": {
+        "all": 2,
+        "cells": 4,
+        "control_ge": 0.0291,
+        "control_mean": 0.3213,
+        "half": 2,
+        "hist": [
+          7088,
+          2621,
+          281,
+          10,
+          0,
+          0
+        ]
+      },
+      "global100": {
+        "all": 3,
+        "cells": 7,
+        "control_ge": 0.0016,
+        "control_mean": 0.8032,
+        "half": 4,
+        "hist": [
+          4044,
+          4144,
+          1564,
+          232,
+          16,
+          0
+        ]
+      },
+      "proxy": {
+        "degree": 65,
+        "direct": 225,
+        "incoming": 142,
+        "learned": 343,
+        "outgoing": 159,
+        "pooled": 341
+      },
+      "term": [
+        "geo",
+        1,
+        [
+          "low",
+          1,
+          4
+        ]
+      ]
+    },
+    "ports_ten": {
+      "dn20": {
+        "all": 2,
+        "cells": 4,
+        "control_ge": 0.0291,
+        "control_mean": 0.3213,
+        "half": 2,
+        "hist": [
+          7088,
+          2621,
+          281,
+          10,
+          0,
+          0
+        ]
+      },
+      "global100": {
+        "all": 4,
+        "cells": 8,
+        "control_ge": 0.0017,
+        "control_mean": 0.8265,
+        "half": 4,
+        "hist": [
+          3913,
+          4198,
+          1617,
+          255,
+          17,
+          0
+        ]
+      },
+      "proxy": {
+        "degree": 58,
+        "direct": 214,
+        "incoming": 138,
+        "learned": 340,
+        "outgoing": 162,
+        "pooled": 340
+      },
+      "term": [
+        "geo",
+        4,
+        [
+          "avg",
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "seed": 270705
+}
