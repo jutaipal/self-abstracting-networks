@@ -1,0 +1,772 @@
+{
+  "summary": {
+    "axiom_set_library_sizes": {
+      "1_rational_Q": 1769,
+      "2_geometric_pi": 5295,
+      "3_graph_spectra": 407,
+      "4_lie_groups": 630
+    },
+    "total_single_constant_formulas_searched": 8101,
+    "global_catalog_summary": {
+      "real_11_constants_mean_net_mdl_gain_bits": -2.77,
+      "null_50_fake_universes_mean_gain_bits": -3.3,
+      "null_50_fake_universes_max_gain_bits": -2.45,
+      "global_empirical_p": 0.098
+    },
+    "axiom_set_5_cross_constant_links": {
+      "electroweak_mW_mZ_vs_cos_thetaW": {
+        "observed_mW_over_mZ": 0.88147,
+        "tree_level_sqrt_1_minus_sin2W": 0.8768,
+        "rel_err": 0.0053,
+        "precision_bits": 7.56,
+        "note": "Exact tree-level SU(2)xU(1) link; remaining 0.53% is known 1-loop top/Higgs radiative correction (rho parameter)!"
+      },
+      "koide_lepton_invariant_Q_vs_2_over_3": {
+        "observed_Q": 0.6666605,
+        "exact_2_over_3": 0.6666667,
+        "abs_err": 6.163e-06,
+        "precision_bits": 17.31,
+        "formula_prior_bits_est": 12.0,
+        "net_mdl_gain_bits": 5.31,
+        "null_500_random_mass_triplets_p": 0.002
+      },
+      "higgs_top_Z_near_ratio": {
+        "mH_over_mZ": 1.3736,
+        "mt_over_mH": 1.379,
+        "rel_err": 0.00393,
+        "precision_bits": 7.99,
+        "note": "Within 0.39% (single coincidence -> weak MDL gain after search penalty)."
+      }
+    },
+    "per_constant_results": {
+      "inv_alpha": {
+        "observed": 137.035999177,
+        "best_axiom_set": "2_geometric_pi",
+        "best_match": {
+          "formula": "4*pi^3 + 1*pi^2 + 1*pi",
+          "pred": 137.03630378,
+          "rel_err": 2.223e-06,
+          "matched_rel_bits": 18.78,
+          "prior_bits": 17.5,
+          "net_mdl_gain_bits": 1.28
+        },
+        "null_80_random_constants_mean_gain": -4.33,
+        "null_80_random_constants_max_gain": -1.22,
+        "empirical_p_vs_random_numerology": 0.0123,
+        "beats_numerology_null": false
+      },
+      "mp_over_me": {
+        "observed": 1836.152673426,
+        "best_axiom_set": "2_geometric_pi",
+        "best_match": {
+          "formula": "(6/1)*pi^5",
+          "pred": 1836.11810871,
+          "rel_err": 1.882e-05,
+          "matched_rel_bits": 15.7,
+          "prior_bits": 17.5,
+          "net_mdl_gain_bits": -1.8
+        },
+        "null_80_random_constants_mean_gain": -4.5,
+        "null_80_random_constants_max_gain": -4.5,
+        "empirical_p_vs_random_numerology": 0.0123,
+        "beats_numerology_null": false
+      },
+      "mmu_over_me": {
+        "observed": 206.7682827,
+        "best_axiom_set": "1_rational_Q",
+        "best_match": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 0.9952,
+          "matched_rel_bits": 0.01,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -4.49
+        },
+        "null_80_random_constants_mean_gain": -4.27,
+        "null_80_random_constants_max_gain": -0.23,
+        "empirical_p_vs_random_numerology": 0.8889,
+        "beats_numerology_null": false
+      },
+      "mtau_over_me": {
+        "observed": 3477.228,
+        "best_axiom_set": "1_rational_Q",
+        "best_match": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 0.9997,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -4.5
+        },
+        "null_80_random_constants_mean_gain": -4.5,
+        "null_80_random_constants_max_gain": -4.5,
+        "empirical_p_vs_random_numerology": 1.0,
+        "beats_numerology_null": false
+      },
+      "mW_over_mZ": {
+        "observed": 0.88147,
+        "best_axiom_set": "1_rational_Q",
+        "best_match": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 0.1345,
+          "matched_rel_bits": 2.89,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -1.61
+        },
+        "null_80_random_constants_mean_gain": -1.51,
+        "null_80_random_constants_max_gain": 7.02,
+        "empirical_p_vs_random_numerology": 0.4321,
+        "beats_numerology_null": false
+      },
+      "mH_over_mZ": {
+        "observed": 1.3736,
+        "best_axiom_set": "1_rational_Q",
+        "best_match": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 0.272,
+          "matched_rel_bits": 1.88,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -2.62
+        },
+        "null_80_random_constants_mean_gain": -1.79,
+        "null_80_random_constants_max_gain": 2.43,
+        "empirical_p_vs_random_numerology": 0.7284,
+        "beats_numerology_null": false
+      },
+      "mt_over_mH": {
+        "observed": 1.379,
+        "best_axiom_set": "1_rational_Q",
+        "best_match": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 0.2748,
+          "matched_rel_bits": 1.86,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -2.64
+        },
+        "null_80_random_constants_mean_gain": -1.79,
+        "null_80_random_constants_max_gain": 3.93,
+        "empirical_p_vs_random_numerology": 0.5926,
+        "beats_numerology_null": false
+      },
+      "sin2_thetaW": {
+        "observed": 0.23122,
+        "best_axiom_set": "2_geometric_pi",
+        "best_match": {
+          "formula": "(1/3)*ln2^1",
+          "pred": 0.23104906,
+          "rel_err": 0.0007393,
+          "matched_rel_bits": 10.4,
+          "prior_bits": 12.5,
+          "net_mdl_gain_bits": -2.1
+        },
+        "null_80_random_constants_mean_gain": -2.63,
+        "null_80_random_constants_max_gain": 3.24,
+        "empirical_p_vs_random_numerology": 0.358,
+        "beats_numerology_null": false
+      },
+      "alpha_s_MZ": {
+        "observed": 0.118,
+        "best_axiom_set": "1_rational_Q",
+        "best_match": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 7.475,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -4.5
+        },
+        "null_80_random_constants_mean_gain": -3.97,
+        "null_80_random_constants_max_gain": -1.47,
+        "empirical_p_vs_random_numerology": 1.0,
+        "beats_numerology_null": false
+      },
+      "V_us": {
+        "observed": 0.2243,
+        "best_axiom_set": "1_rational_Q",
+        "best_match": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 3.458,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -4.5
+        },
+        "null_80_random_constants_mean_gain": -3.26,
+        "null_80_random_constants_max_gain": 1.63,
+        "empirical_p_vs_random_numerology": 1.0,
+        "beats_numerology_null": false
+      },
+      "sin2_theta12_PMNS": {
+        "observed": 0.307,
+        "best_axiom_set": "1_rational_Q",
+        "best_match": {
+          "formula": "1/3",
+          "pred": 0.33333333,
+          "rel_err": 0.08578,
+          "matched_rel_bits": 3.54,
+          "prior_bits": 6.5,
+          "net_mdl_gain_bits": -2.96
+        },
+        "null_80_random_constants_mean_gain": -3.57,
+        "null_80_random_constants_max_gain": -1.94,
+        "empirical_p_vs_random_numerology": 0.2099,
+        "beats_numerology_null": false
+      }
+    }
+  },
+  "full_per_constant": {
+    "inv_alpha": {
+      "observed": 137.035999177,
+      "best_axiom_set": "2_geometric_pi",
+      "best_match": {
+        "formula": "4*pi^3 + 1*pi^2 + 1*pi",
+        "pred": 137.03630378,
+        "rel_err": 2.223e-06,
+        "matched_rel_bits": 18.78,
+        "prior_bits": 17.5,
+        "net_mdl_gain_bits": 1.28
+      },
+      "null_80_random_constants_mean_gain": -4.33,
+      "null_80_random_constants_max_gain": -1.22,
+      "empirical_p_vs_random_numerology": 0.0123,
+      "beats_numerology_null": false,
+      "all_4_axiom_sets": {
+        "1_rational_Q": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 0.9927,
+          "matched_rel_bits": 0.01,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -4.49
+        },
+        "2_geometric_pi": {
+          "formula": "4*pi^3 + 1*pi^2 + 1*pi",
+          "pred": 137.03630378,
+          "rel_err": 2.223e-06,
+          "matched_rel_bits": 18.78,
+          "prior_bits": 17.5,
+          "net_mdl_gain_bits": 1.28
+        },
+        "3_graph_spectra": {
+          "formula": "lam(C_3,1)",
+          "pred": 3.0,
+          "rel_err": 0.9781,
+          "matched_rel_bits": 0.03,
+          "prior_bits": 9.5,
+          "net_mdl_gain_bits": -9.47
+        },
+        "4_lie_groups": {
+          "formula": "dim(SU2)",
+          "pred": 3.0,
+          "rel_err": 0.9781,
+          "matched_rel_bits": 0.03,
+          "prior_bits": 5.5,
+          "net_mdl_gain_bits": -5.47
+        }
+      }
+    },
+    "mp_over_me": {
+      "observed": 1836.152673426,
+      "best_axiom_set": "2_geometric_pi",
+      "best_match": {
+        "formula": "(6/1)*pi^5",
+        "pred": 1836.11810871,
+        "rel_err": 1.882e-05,
+        "matched_rel_bits": 15.7,
+        "prior_bits": 17.5,
+        "net_mdl_gain_bits": -1.8
+      },
+      "null_80_random_constants_mean_gain": -4.5,
+      "null_80_random_constants_max_gain": -4.5,
+      "empirical_p_vs_random_numerology": 0.0123,
+      "beats_numerology_null": false,
+      "all_4_axiom_sets": {
+        "1_rational_Q": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 0.9995,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -4.5
+        },
+        "2_geometric_pi": {
+          "formula": "(6/1)*pi^5",
+          "pred": 1836.11810871,
+          "rel_err": 1.882e-05,
+          "matched_rel_bits": 15.7,
+          "prior_bits": 17.5,
+          "net_mdl_gain_bits": -1.8
+        },
+        "3_graph_spectra": {
+          "formula": "lam(C_3,1)",
+          "pred": 3.0,
+          "rel_err": 0.9984,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 9.5,
+          "net_mdl_gain_bits": -9.5
+        },
+        "4_lie_groups": {
+          "formula": "dim(SU2)",
+          "pred": 3.0,
+          "rel_err": 0.9984,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 5.5,
+          "net_mdl_gain_bits": -5.5
+        }
+      }
+    },
+    "mmu_over_me": {
+      "observed": 206.7682827,
+      "best_axiom_set": "1_rational_Q",
+      "best_match": {
+        "formula": "1/1",
+        "pred": 1.0,
+        "rel_err": 0.9952,
+        "matched_rel_bits": 0.01,
+        "prior_bits": 4.5,
+        "net_mdl_gain_bits": -4.49
+      },
+      "null_80_random_constants_mean_gain": -4.27,
+      "null_80_random_constants_max_gain": -0.23,
+      "empirical_p_vs_random_numerology": 0.8889,
+      "beats_numerology_null": false,
+      "all_4_axiom_sets": {
+        "1_rational_Q": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 0.9952,
+          "matched_rel_bits": 0.01,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -4.49
+        },
+        "2_geometric_pi": {
+          "formula": "6*pi^3 + 2*pi^2 + 0*pi",
+          "pred": 205.77686888,
+          "rel_err": 0.004795,
+          "matched_rel_bits": 7.7,
+          "prior_bits": 15.5,
+          "net_mdl_gain_bits": -7.8
+        },
+        "3_graph_spectra": {
+          "formula": "lam(C_3,1)",
+          "pred": 3.0,
+          "rel_err": 0.9855,
+          "matched_rel_bits": 0.02,
+          "prior_bits": 9.5,
+          "net_mdl_gain_bits": -9.48
+        },
+        "4_lie_groups": {
+          "formula": "dim(SU2)",
+          "pred": 3.0,
+          "rel_err": 0.9855,
+          "matched_rel_bits": 0.02,
+          "prior_bits": 5.5,
+          "net_mdl_gain_bits": -5.48
+        }
+      }
+    },
+    "mtau_over_me": {
+      "observed": 3477.228,
+      "best_axiom_set": "1_rational_Q",
+      "best_match": {
+        "formula": "1/1",
+        "pred": 1.0,
+        "rel_err": 0.9997,
+        "matched_rel_bits": 0.0,
+        "prior_bits": 4.5,
+        "net_mdl_gain_bits": -4.5
+      },
+      "null_80_random_constants_mean_gain": -4.5,
+      "null_80_random_constants_max_gain": -4.5,
+      "empirical_p_vs_random_numerology": 1.0,
+      "beats_numerology_null": false,
+      "all_4_axiom_sets": {
+        "1_rational_Q": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 0.9997,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -4.5
+        },
+        "2_geometric_pi": {
+          "formula": "1*pi^3 + 0*pi^2 + 0*pi",
+          "pred": 31.00627668,
+          "rel_err": 0.9911,
+          "matched_rel_bits": 0.01,
+          "prior_bits": 9.5,
+          "net_mdl_gain_bits": -9.49
+        },
+        "3_graph_spectra": {
+          "formula": "lam(C_3,1)",
+          "pred": 3.0,
+          "rel_err": 0.9991,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 9.5,
+          "net_mdl_gain_bits": -9.5
+        },
+        "4_lie_groups": {
+          "formula": "dim(SU2)",
+          "pred": 3.0,
+          "rel_err": 0.9991,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 5.5,
+          "net_mdl_gain_bits": -5.5
+        }
+      }
+    },
+    "mW_over_mZ": {
+      "observed": 0.88147,
+      "best_axiom_set": "1_rational_Q",
+      "best_match": {
+        "formula": "1/1",
+        "pred": 1.0,
+        "rel_err": 0.1345,
+        "matched_rel_bits": 2.89,
+        "prior_bits": 4.5,
+        "net_mdl_gain_bits": -1.61
+      },
+      "null_80_random_constants_mean_gain": -1.51,
+      "null_80_random_constants_max_gain": 7.02,
+      "empirical_p_vs_random_numerology": 0.4321,
+      "beats_numerology_null": false,
+      "all_4_axiom_sets": {
+        "1_rational_Q": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 0.1345,
+          "matched_rel_bits": 2.89,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -1.61
+        },
+        "2_geometric_pi": {
+          "formula": "(1/1)*sqrt2^-1",
+          "pred": 0.70710678,
+          "rel_err": 0.1978,
+          "matched_rel_bits": 2.34,
+          "prior_bits": 9.5,
+          "net_mdl_gain_bits": -7.16
+        },
+        "3_graph_spectra": {
+          "formula": "lam(C_6,1)",
+          "pred": 1.0,
+          "rel_err": 0.1345,
+          "matched_rel_bits": 2.89,
+          "prior_bits": 11.5,
+          "net_mdl_gain_bits": -8.61
+        },
+        "4_lie_groups": {
+          "formula": "h(SU2)/dim(SU2)",
+          "pred": 0.66666667,
+          "rel_err": 0.2437,
+          "matched_rel_bits": 2.04,
+          "prior_bits": 6.5,
+          "net_mdl_gain_bits": -4.46
+        }
+      }
+    },
+    "mH_over_mZ": {
+      "observed": 1.3736,
+      "best_axiom_set": "1_rational_Q",
+      "best_match": {
+        "formula": "1/1",
+        "pred": 1.0,
+        "rel_err": 0.272,
+        "matched_rel_bits": 1.88,
+        "prior_bits": 4.5,
+        "net_mdl_gain_bits": -2.62
+      },
+      "null_80_random_constants_mean_gain": -1.79,
+      "null_80_random_constants_max_gain": 2.43,
+      "empirical_p_vs_random_numerology": 0.7284,
+      "beats_numerology_null": false,
+      "all_4_axiom_sets": {
+        "1_rational_Q": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 0.272,
+          "matched_rel_bits": 1.88,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -2.62
+        },
+        "2_geometric_pi": {
+          "formula": "(1/1)*sqrt2^1",
+          "pred": 1.41421356,
+          "rel_err": 0.02957,
+          "matched_rel_bits": 5.08,
+          "prior_bits": 9.5,
+          "net_mdl_gain_bits": -4.42
+        },
+        "3_graph_spectra": {
+          "formula": "lam(C_5,1)",
+          "pred": 1.38196601,
+          "rel_err": 0.006091,
+          "matched_rel_bits": 7.36,
+          "prior_bits": 11.5,
+          "net_mdl_gain_bits": -4.14
+        },
+        "4_lie_groups": {
+          "formula": "dim(SU2)",
+          "pred": 3.0,
+          "rel_err": 1.184,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 5.5,
+          "net_mdl_gain_bits": -5.5
+        }
+      }
+    },
+    "mt_over_mH": {
+      "observed": 1.379,
+      "best_axiom_set": "1_rational_Q",
+      "best_match": {
+        "formula": "1/1",
+        "pred": 1.0,
+        "rel_err": 0.2748,
+        "matched_rel_bits": 1.86,
+        "prior_bits": 4.5,
+        "net_mdl_gain_bits": -2.64
+      },
+      "null_80_random_constants_mean_gain": -1.79,
+      "null_80_random_constants_max_gain": 3.93,
+      "empirical_p_vs_random_numerology": 0.5926,
+      "beats_numerology_null": false,
+      "all_4_axiom_sets": {
+        "1_rational_Q": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 0.2748,
+          "matched_rel_bits": 1.86,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -2.64
+        },
+        "2_geometric_pi": {
+          "formula": "(1/1)*sqrt2^1",
+          "pred": 1.41421356,
+          "rel_err": 0.02554,
+          "matched_rel_bits": 5.29,
+          "prior_bits": 9.5,
+          "net_mdl_gain_bits": -4.21
+        },
+        "3_graph_spectra": {
+          "formula": "lam(C_5,1)",
+          "pred": 1.38196601,
+          "rel_err": 0.002151,
+          "matched_rel_bits": 8.43,
+          "prior_bits": 11.5,
+          "net_mdl_gain_bits": -3.07
+        },
+        "4_lie_groups": {
+          "formula": "dim(SU2)",
+          "pred": 3.0,
+          "rel_err": 1.175,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 5.5,
+          "net_mdl_gain_bits": -5.5
+        }
+      }
+    },
+    "sin2_thetaW": {
+      "observed": 0.23122,
+      "best_axiom_set": "2_geometric_pi",
+      "best_match": {
+        "formula": "(1/3)*ln2^1",
+        "pred": 0.23104906,
+        "rel_err": 0.0007393,
+        "matched_rel_bits": 10.4,
+        "prior_bits": 12.5,
+        "net_mdl_gain_bits": -2.1
+      },
+      "null_80_random_constants_mean_gain": -2.63,
+      "null_80_random_constants_max_gain": 3.24,
+      "empirical_p_vs_random_numerology": 0.358,
+      "beats_numerology_null": false,
+      "all_4_axiom_sets": {
+        "1_rational_Q": {
+          "formula": "3/13",
+          "pred": 0.23076923,
+          "rel_err": 0.00195,
+          "matched_rel_bits": 9.0,
+          "prior_bits": 12.5,
+          "net_mdl_gain_bits": -3.5
+        },
+        "2_geometric_pi": {
+          "formula": "(1/3)*ln2^1",
+          "pred": 0.23104906,
+          "rel_err": 0.0007393,
+          "matched_rel_bits": 10.4,
+          "prior_bits": 12.5,
+          "net_mdl_gain_bits": -2.1
+        },
+        "3_graph_spectra": {
+          "formula": "lam(C_13,1)",
+          "pred": 0.22908795,
+          "rel_err": 0.009221,
+          "matched_rel_bits": 6.76,
+          "prior_bits": 13.5,
+          "net_mdl_gain_bits": -6.74
+        },
+        "4_lie_groups": {
+          "formula": "r(SU3)/dim(SU3)",
+          "pred": 0.25,
+          "rel_err": 0.08122,
+          "matched_rel_bits": 3.62,
+          "prior_bits": 8.5,
+          "net_mdl_gain_bits": -4.88
+        }
+      }
+    },
+    "alpha_s_MZ": {
+      "observed": 0.118,
+      "best_axiom_set": "1_rational_Q",
+      "best_match": {
+        "formula": "1/1",
+        "pred": 1.0,
+        "rel_err": 7.475,
+        "matched_rel_bits": 0.0,
+        "prior_bits": 4.5,
+        "net_mdl_gain_bits": -4.5
+      },
+      "null_80_random_constants_mean_gain": -3.97,
+      "null_80_random_constants_max_gain": -1.47,
+      "empirical_p_vs_random_numerology": 1.0,
+      "beats_numerology_null": false,
+      "all_4_axiom_sets": {
+        "1_rational_Q": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 7.475,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -4.5
+        },
+        "2_geometric_pi": {
+          "formula": "(1/3)*sqrt2^-3",
+          "pred": 0.11785113,
+          "rel_err": 0.001262,
+          "matched_rel_bits": 7.03,
+          "prior_bits": 13.5,
+          "net_mdl_gain_bits": -6.47
+        },
+        "3_graph_spectra": {
+          "formula": "lam(C_9,1)/4",
+          "pred": 0.11697778,
+          "rel_err": 0.008663,
+          "matched_rel_bits": 6.85,
+          "prior_bits": 15.5,
+          "net_mdl_gain_bits": -8.65
+        },
+        "4_lie_groups": {
+          "formula": "dim(SU2)",
+          "pred": 3.0,
+          "rel_err": 24.42,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 5.5,
+          "net_mdl_gain_bits": -5.5
+        }
+      }
+    },
+    "V_us": {
+      "observed": 0.2243,
+      "best_axiom_set": "1_rational_Q",
+      "best_match": {
+        "formula": "1/1",
+        "pred": 1.0,
+        "rel_err": 3.458,
+        "matched_rel_bits": 0.0,
+        "prior_bits": 4.5,
+        "net_mdl_gain_bits": -4.5
+      },
+      "null_80_random_constants_mean_gain": -3.26,
+      "null_80_random_constants_max_gain": 1.63,
+      "empirical_p_vs_random_numerology": 1.0,
+      "beats_numerology_null": false,
+      "all_4_axiom_sets": {
+        "1_rational_Q": {
+          "formula": "1/1",
+          "pred": 1.0,
+          "rel_err": 3.458,
+          "matched_rel_bits": 0.0,
+          "prior_bits": 4.5,
+          "net_mdl_gain_bits": -4.5
+        },
+        "2_geometric_pi": {
+          "formula": "(1/3)*sqrt2^-1",
+          "pred": 0.23570226,
+          "rel_err": 0.05083,
+          "matched_rel_bits": 4.3,
+          "prior_bits": 11.5,
+          "net_mdl_gain_bits": -7.2
+        },
+        "3_graph_spectra": {
+          "formula": "lam(C_13,1)",
+          "pred": 0.22908795,
+          "rel_err": 0.02135,
+          "matched_rel_bits": 5.55,
+          "prior_bits": 13.5,
+          "net_mdl_gain_bits": -7.95
+        },
+        "4_lie_groups": {
+          "formula": "r(SO5)/dim(SO5)",
+          "pred": 0.2,
+          "rel_err": 0.1083,
+          "matched_rel_bits": 3.21,
+          "prior_bits": 8.5,
+          "net_mdl_gain_bits": -5.29
+        }
+      }
+    },
+    "sin2_theta12_PMNS": {
+      "observed": 0.307,
+      "best_axiom_set": "1_rational_Q",
+      "best_match": {
+        "formula": "1/3",
+        "pred": 0.33333333,
+        "rel_err": 0.08578,
+        "matched_rel_bits": 3.54,
+        "prior_bits": 6.5,
+        "net_mdl_gain_bits": -2.96
+      },
+      "null_80_random_constants_mean_gain": -3.57,
+      "null_80_random_constants_max_gain": -1.94,
+      "empirical_p_vs_random_numerology": 0.2099,
+      "beats_numerology_null": false,
+      "all_4_axiom_sets": {
+        "1_rational_Q": {
+          "formula": "1/3",
+          "pred": 0.33333333,
+          "rel_err": 0.08578,
+          "matched_rel_bits": 3.54,
+          "prior_bits": 6.5,
+          "net_mdl_gain_bits": -2.96
+        },
+        "2_geometric_pi": {
+          "formula": "(1/1)*pi^-1",
+          "pred": 0.31830989,
+          "rel_err": 0.03684,
+          "matched_rel_bits": 4.56,
+          "prior_bits": 9.5,
+          "net_mdl_gain_bits": -4.94
+        },
+        "3_graph_spectra": {
+          "formula": "1/lam(C_3,1)",
+          "pred": 0.33333333,
+          "rel_err": 0.08578,
+          "matched_rel_bits": 3.54,
+          "prior_bits": 10.5,
+          "net_mdl_gain_bits": -6.96
+        },
+        "4_lie_groups": {
+          "formula": "r(SU2)/dim(SU2)",
+          "pred": 0.33333333,
+          "rel_err": 0.08578,
+          "matched_rel_bits": 3.54,
+          "prior_bits": 6.5,
+          "net_mdl_gain_bits": -2.96
+        }
+      }
+    }
+  }
+}
