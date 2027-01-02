@@ -1,0 +1,8 @@
+'Transfer.noResolution' depends on axioms: [propext, Quot.sound]
+'Transfer.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.merge' depends on axioms: [propext]
+'Transfer.packing' depends on axioms: [propext, Quot.sound]
+'Transfer.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.noUniversalPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.pricedMinimum' depends on axioms: [propext, Quot.sound]
