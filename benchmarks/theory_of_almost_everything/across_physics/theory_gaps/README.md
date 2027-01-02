@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Can an observer distinguish the additive rival?](roles/README.md) gives the Lean criterion, minimum experiment designs and a six-line carbon discrepancy sensitive to duplicate assignments.
+
 [Can spacings identify a graph?](spacing/README.md) tests closure of observed atomic transitions, continuous rivals and the revised Gemini benchmarks.
 
 [Which input drives a refresh?](refresh/README.md) derives when an internal observer can recover dependence on a field, memory or interface and tests a five-setting design against a random selector and an exact detector copy.
