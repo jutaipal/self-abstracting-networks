@@ -1,0 +1,141 @@
+{
+  "graph": {
+    "source": [
+      "add",
+      0,
+      [
+        "mul",
+        1,
+        2
+      ]
+    ],
+    "transformed": [
+      "minus",
+      0,
+      [
+        "minus",
+        [
+          "delta",
+          0,
+          0
+        ],
+        [
+          "minus",
+          [
+            "square",
+            [
+              "mid",
+              1,
+              2
+            ]
+          ],
+          [
+            "square",
+            [
+              "delta",
+              1,
+              2
+            ]
+          ]
+        ]
+      ]
+    ],
+    "inverse": [
+      "sub",
+      0,
+      [
+        "sub",
+        [
+          "half",
+          [
+            "sub",
+            0,
+            0
+          ]
+        ],
+        [
+          "sub",
+          [
+            "mul",
+            [
+              "half",
+              [
+                "add",
+                1,
+                2
+              ]
+            ],
+            [
+              "half",
+              [
+                "add",
+                1,
+                2
+              ]
+            ]
+          ],
+          [
+            "mul",
+            [
+              "half",
+              [
+                "sub",
+                1,
+                2
+              ]
+            ],
+            [
+              "half",
+              [
+                "sub",
+                1,
+                2
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  "train": [
+    0,
+    3,
+    5
+  ],
+  "groups": [
+    [
+      1,
+      4
+    ],
+    [
+      2
+    ],
+    [
+      6
+    ]
+  ],
+  "0": {
+    "accepted": true,
+    "screen": true,
+    "champion": null,
+    "applied": false,
+    "reasons": [
+      "overfit_hard_block(variant_effect_suppression)"
+    ],
+    "fit_nuclei": 512,
+    "screen_nuclei": 256,
+    "confirm_nuclei": 256
+  },
+  "1": {
+    "accepted": true,
+    "screen": true,
+    "champion": null,
+    "applied": false,
+    "reasons": [
+      "overfit_hard_block(variant_effect_suppression)"
+    ],
+    "fit_nuclei": 512,
+    "screen_nuclei": 256,
+    "confirm_nuclei": 256
+  }
+}
