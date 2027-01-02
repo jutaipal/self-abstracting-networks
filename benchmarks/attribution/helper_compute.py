@@ -43,14 +43,14 @@ def adviser(arm):
     assert arm in ('old_fields','no_f45')
     return Ablation(arm=='old_fields')
 
-def timed_path(X,y,perm,seed,arm):
+def timed_path(X,y,perm,seed,arm,screen=train_screen):
     # The full trajectory is profiled once. Each deadline sees its completed prefix only.
     # Start the clock before any arm-specific data operation or adviser setup.
     ts=process_time_ns()
     ws=perf_counter_ns()
     budget=SessionBudget(max_rounds=ROUNDS,max_total_candidates=CAP,
                          adviser_budget=AdviserBudget(max_calls=2*ROUNDS+1,max_cost_usd=0.))
-    idx=perm[train_screen(X[:NTRAIN,perm],y[:NTRAIN])]
+    idx=perm[screen(X[:NTRAIN,perm],y[:NTRAIN])]
     xt=X[:NTRAIN,idx]
     xv=X[NTRAIN:STOP,idx]
     s=SANSession(xt,y[:NTRAIN],xv,y[NTRAIN:STOP],seed=seed,task='regression',adviser=adviser(arm),
@@ -152,9 +152,9 @@ def score(path,idx,interventions,batch):
                for iv in interventions]
     return dict(columns=idx.tolist(),available=available,trace=strategies,records=records,decisions=decisions)
 
-def one(batch,arm):
+def one(batch,arm,screen=train_screen):
     X,y,rare,perm,shift,meta=batch
-    path,idx,actions=timed_path(X[:STOP],y[:STOP],perm,meta['seed'],arm)
+    path,idx,actions=timed_path(X[:STOP],y[:STOP],perm,meta['seed'],arm,screen)
     return score(path,idx,actions,batch)
 
 def run(kind,seed,bank,arms):

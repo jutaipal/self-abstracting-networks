@@ -193,3 +193,14 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Location and reproducer** In test_rh01_screen_contract_and_confirmation_isolation compare all screen fields after changing only confirmation labels at fixed model state.
 - **Observed effect and cause** Two evaluations took 60 and 54 microseconds. Only eval_wall_seconds differed. Exact dictionary equality spuriously failed.
 - **Regression criteria** Keep all scientific metrics, audit decisions and actions in the comparison. Exclude only elapsed time. No engine change is required.
+
+## RH-03 · Aggregate saturation prevents recovery of masked interactions
+
+- **Date and revision** 2 January 2027, `san-attribution-audit` at `5e3fd7b3`.
+- **Severity and status** High in the synthetic masked regime. Open policy limitation, measured without changing defaults.
+- **Location** `san/advisers/reasoning_helper.py` in assess_maturity_policy and the F34/F41 widening condition. `san/session/engine.py` in _generate_autonomous_candidates.
+- **Reproducer** Run the masked condition in `benchmarks/attribution/helper_compute.py`, seed 949300, with native, helper, no_f45 and open. Compare the completed models.
+- **Observed effect** Both interactions lost in 32/32 masked fits with the helper. Mean rare-event large-error frequency reached 46.53% despite mean test R² of 0.9935.
+- **Mechanism** A single strong term can exceed the 0.96 screening R² ceiling with reducible error left over. Saturation inhibits advice to explore pairs. The engine’s automatic pairwise fallback only runs with no adviser. A diagnostic request from F45 does not by itself add hypotheses.
+- **Experimental control** Setting the optional helper ceiling to 1.0 restored the interactions here. A noise-free dataset may still reach this ceiling. This change has not been adopted as a new default.
+- **Regression criterion for a future revision** Compare mask strengths at fixed CPU with confirmed recovery, rare-event losses, true noise floors and correlated decoys. Preserve standalone API behaviour and do not use confirmation labels for ranking.
