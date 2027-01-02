@@ -150,6 +150,10 @@ def test_depth6_ego_shell_permutation_invariance():
     assert hierarchical_graph_signature(rook, depth=8, ir_budget=16) != hierarchical_graph_signature(
         shrik, depth=8, ir_budget=16
     )
+    # Depth 9 (F_2 Bridge-Cohomology Projection) permutation invariance
+    assert hierarchical_graph_signature(rook, depth=9, ir_budget=16) == hierarchical_graph_signature(
+        rook_p, depth=9, ir_budget=16
+    )
 
 
 def test_dual_target_gauge_coulomb_relgamma_and_positive_null():

@@ -18,6 +18,7 @@ from .graph_equiv import (
     build_rook_4x4,
     build_shrikhande,
     compress_graph_corpus,
+    f2_bridge_cohomology_signature,
     fwl2_structural_signature,
     hierarchical_graph_signature,
 )
@@ -61,6 +62,7 @@ __all__ = [
     "build_sana_graphlan",
     "build_shrikhande",
     "compress_graph_corpus",
+    "f2_bridge_cohomology_signature",
     "fwl2_structural_signature",
     "hierarchical_graph_signature",
     "project_to_interpretable",

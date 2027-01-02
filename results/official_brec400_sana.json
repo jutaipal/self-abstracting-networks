@@ -118,5 +118,21 @@
       "Distance_Regular": {"separated": 20, "total": 20},
       "Reliability": {"separated": 0, "total": 400}
     }
+  },
+  "depth_9": {
+    "total_400": 400,
+    "accuracy_pct": 100.0,
+    "reliability_fp_400": 0,
+    "elapsed_sec_400": 65.99,
+    "mechanism": "Depth 8 + F_2 Bridge-Cohomology Linear-Algebraic Projection (IFP+Rank over F_2)",
+    "parts": {
+      "Basic": {"separated": 60, "total": 60},
+      "Regular": {"separated": 100, "total": 100},
+      "Extension": {"separated": 100, "total": 100},
+      "CFI": {"separated": 100, "total": 100},
+      "4-Vertex_Condition": {"separated": 20, "total": 20},
+      "Distance_Regular": {"separated": 20, "total": 20},
+      "Reliability": {"separated": 0, "total": 400}
+    }
   }
 }

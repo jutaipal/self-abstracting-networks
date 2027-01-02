@@ -31,6 +31,7 @@ import numpy as np
 
 from san.recursive_universal.graph_equiv import (
     budgeted_ir_2fwl_signature,
+    f2_bridge_cohomology_signature,
     fwl2_structural_signature,
     hierarchical_graph_signature,
 )
@@ -55,10 +56,16 @@ def separated_up_to(A1: np.ndarray, A2: np.ndarray, depth: int, ir_budget: int =
         return True
     if depth == 7:
         return False
-    # Depth 8: iterative-deepening budgeted orbit splitting (strictly permutation-invariant!)
-    budgets = [b for b in (2, 4, 8, 16, 64) if b <= ir_budget]
-    if ir_budget not in budgets:
-        budgets.append(ir_budget)
+    if depth >= 9 and f2_bridge_cohomology_signature(A1) != f2_bridge_cohomology_signature(A2):
+        return True
+    # Depth 8+: iterative-deepening budgeted orbit splitting (strictly permutation-invariant!)
+    n = A1.shape[0]
+    b_cap = 256 if n <= 40 else (64 if n <= 64 else (0 if depth >= 9 else ir_budget))
+    if b_cap == 0:
+        return False
+    budgets = [b for b in (2, 4, 8, 16, 64, 256) if b <= b_cap]
+    if b_cap not in budgets:
+        budgets.append(b_cap)
     for b in budgets:
         if budgeted_ir_2fwl_signature(A1, budget=b) != budgeted_ir_2fwl_signature(A2, budget=b):
             return True
