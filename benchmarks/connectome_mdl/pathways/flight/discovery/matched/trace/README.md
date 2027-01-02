@@ -93,4 +93,6 @@ nohup python brief.py "$raw/brief.pdf"
 cmp Flight-circuits.pdf "$raw/brief.pdf"
 ```
 
-Two auxiliary drafts stopped and have been preserved for inspection in drafts/ with their original issues logged in BUGS.md. CONN-R05 expects a different custom adapter interface for a six-class adaptive panel. CONN-R06 has a hand-summed expected column of 129 instead of 125. Both await authorisation to edit. Neither failure affects the original SAN solver, the native binary panel, the hidden neural tests or the exhaustive continuous designs. No result from the halted adaptive adapter is used.
+### Update on 2 January 2027
+
+The approved CONN-R05 and CONN-R06 corrections are in design.py and check.py. Original drafts remain in drafts/. With the environment above, run `nohup python check.py "$raw" "$o"` on the original 23 files, then `nohup python design.py "$raw" "$o"`. All 23 original digests match. The four column totals are 203, 223, 125 and 127. All 13 populated cells agree with a fresh pivot of the source rows. The additional design exports repeat byte for byte. The primary six-family training panels require two or three fixed queries and two adaptive queries. An independent minimax enumeration and every within-panel path agree. Opposite-side transfer can fail and one wide-bin panel cannot distinguish all families. These are supplied anatomical classes, distinct from physical axes.

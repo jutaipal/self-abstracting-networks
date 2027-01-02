@@ -241,3 +241,7 @@ Integrated SI velocities and independently checked sums and agreement with posit
 - Root cause. A value of 8 from the next column was included instead of 4 when summing by hand. The underlying code and PDF use the original, correct counts.
 - Temporary workaround. Verified the results through a separate byte comparison of repeated analyses. No claim that the extra check passed.
 - Regression test. Check all four sums against independent dataframe grouping of the 14 original edges and retain total 237+15 across the two LPT49 columns.
+
+#### CONN-R05 and CONN-R06 resolved on 2 January 2027
+
+Authorised repair. The Finite adapter now supplies menus. Exhaustive policy costs and all conditional paths checked. Reconstructed direct_A from the raw restricted edge table and checked the entire pivot and column sums including 125. There are 13 populated entries (the earlier suggested regression count of 14 was also a manual error). All 23 original SHA-256 values reproduced. New design outputs reproduced byte for byte. Original drafts retained. No SAN engine changes.
