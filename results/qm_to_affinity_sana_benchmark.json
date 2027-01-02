@@ -1,0 +1,71 @@
+{
+  "scale0_qm_contact_discovery": {
+    "sana_contact_test_r2": 0.99619,
+    "sana_decoys_admitted": 0,
+    "sana_seams": [
+      "x4",
+      "x1",
+      "x2",
+      "sgn(x4)",
+      "x1*sgn(x4)",
+      "x3*sgn(x4)",
+      "x0*sgn(x1)",
+      "x0*sgn(x4)",
+      "x0*x2",
+      "sgn(x3)",
+      "sgn(x0)",
+      "(x1*sgn(x4)*x0)",
+      "(sgn(x4)*x1)",
+      "(x0*sgn(x4)*x3)",
+      "(sgn(x4)*sgn(x3))"
+    ],
+    "recovered_T_dS_rot_kcal_mol": 0.5935,
+    "true_T_dS_rot_kcal_mol": 0.58,
+    "fit_sec": 0.299,
+    "inference_ms_per_large_complex": 0.0824
+  },
+  "in_domain_small_complexes_M4_to_7": {
+    "Classical_FixedCharge_MM": {
+      "r2": 0.06208,
+      "mae_kcal_mol": 1.8956,
+      "rmse_kcal_mol": 2.3884
+    },
+    "RandomForest_GlobalDesc": {
+      "r2": 0.62129,
+      "mae_kcal_mol": 1.1899,
+      "rmse_kcal_mol": 1.5177
+    },
+    "NeuralMLP_GlobalDesc": {
+      "r2": 0.48834,
+      "mae_kcal_mol": 1.3627,
+      "rmse_kcal_mol": 1.7641
+    },
+    "SANA_KAEL_ScaleTransfer": {
+      "r2": 0.9965,
+      "mae_kcal_mol": 0.1163,
+      "rmse_kcal_mol": 0.1458
+    }
+  },
+  "ood_scale_transfer_3_5x_large_complexes_M18_to_28": {
+    "Classical_FixedCharge_MM": {
+      "r2": 0.20591,
+      "mae_kcal_mol": 4.0107,
+      "rmse_kcal_mol": 4.9569
+    },
+    "RandomForest_GlobalDesc": {
+      "r2": -0.10423,
+      "mae_kcal_mol": 4.6951,
+      "rmse_kcal_mol": 5.8453
+    },
+    "NeuralMLP_GlobalDesc": {
+      "r2": -3.19774,
+      "mae_kcal_mol": 10.1753,
+      "rmse_kcal_mol": 11.3969
+    },
+    "SANA_KAEL_ScaleTransfer": {
+      "r2": 0.99648,
+      "mae_kcal_mol": 0.2608,
+      "rmse_kcal_mol": 0.33
+    }
+  }
+}
