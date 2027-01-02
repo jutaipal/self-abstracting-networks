@@ -943,6 +943,210 @@ def _tile_mirror(g: np.ndarray, mode: str) -> np.ndarray:
     return g.copy()
 
 
+def _tile_ratio(g: np.ndarray, kr: int, kc: int, alt_mirror: bool = False) -> np.ndarray:
+    H, W = g.shape
+    if H * kr > 35 or W * kc > 35:
+        return g.copy()
+    if not alt_mirror:
+        return np.tile(g, (kr, kc))
+    rows = []
+    for r in range(kr):
+        row_blks = []
+        for c in range(kc):
+            blk = g
+            if r % 2 == 1:
+                blk = np.flipud(blk)
+            if c % 2 == 1:
+                blk = np.fliplr(blk)
+            row_blks.append(blk)
+        rows.append(np.hstack(row_blks))
+    return np.vstack(rows)
+
+
+def _extract_subregion(g: np.ndarray, region: str) -> np.ndarray:
+    H, W = g.shape
+    if region == "top_half" and H >= 2: return g[: H // 2, :].copy()
+    if region == "bottom_half" and H >= 2: return g[H - H // 2 :, :].copy()
+    if region == "left_half" and W >= 2: return g[:, : W // 2].copy()
+    if region == "right_half" and W >= 2: return g[:, W - W // 2 :].copy()
+    if region == "quad_tl" and H >= 2 and W >= 2: return g[: H // 2, : W // 2].copy()
+    if region == "quad_tr" and H >= 2 and W >= 2: return g[: H // 2, W - W // 2 :].copy()
+    if region == "quad_bl" and H >= 2 and W >= 2: return g[H - H // 2 :, : W // 2].copy()
+    if region == "quad_br" and H >= 2 and W >= 2: return g[H - H // 2 :, W - W // 2 :].copy()
+    return g.copy()
+
+
+# =============================================================================
+# DISCRETE TOPOLOGICAL ONION PEELER & TEMPLATE MATCH-AND-STAMP (□ ⋈ ○)
+# =============================================================================
+
+def _topological_peel_depth(g: np.ndarray, diag: bool = False) -> np.ndarray:
+    """
+    Iterative Discrete Topological Peeler:
+    Assigns every foreground cell its exact peeling layer depth `1, 2, 3, ...`
+    (distance to nearest background/border cell under 4- or 8-connectivity).
+    Layer 1 = outer boundary shell; Layer 2 = 2nd onion shell; etc.
+    """
+    H, W = g.shape
+    fg = g != 0
+    depth = np.zeros((H, W), dtype=int)
+    cur = fg.copy()
+    layer = 1
+    while np.any(cur):
+        # A cell in `cur` is peeled at this layer if any neighbor is NOT in `cur` (or it sits on grid border)
+        p = np.pad(cur, 1, mode="constant", constant_values=False)
+        if not diag:
+            interior = p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+        else:
+            interior = (
+                p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+                & p[:-2, :-2] & p[:-2, 2:] & p[2:, :-2] & p[2:, 2:]
+            )
+        shell = cur & (~interior)
+        if not np.any(shell):
+            depth[cur] = layer
+            break
+        depth[shell] = layer
+        cur = cur & (~shell)
+        layer += 1
+        if layer > max(H, W):
+            break
+    return depth
+
+
+def _peel_strip_or_shell(g: np.ndarray, mode: str, diag: bool = False, shell_col: Optional[int] = None) -> np.ndarray:
+    dmap = _topological_peel_depth(g, diag=diag)
+    if mode == "strip_outer1":
+        return np.where(dmap > 1, g, 0)
+    if mode == "keep_outer1":
+        return np.where(dmap == 1, g if shell_col is None else shell_col, 0)
+    if mode == "recolor_interior":
+        return np.where(dmap > 1, shell_col if shell_col is not None else 0, g)
+    if mode == "recolor_outer1":
+        return np.where(dmap == 1, shell_col if shell_col is not None else 0, g)
+    return g.copy()
+
+
+def _fit_peel_depth_recolor(
+    pairs: List[Tuple[np.ndarray, np.ndarray]], diag: bool = False, grid_border: bool = False
+) -> Optional[Dict[int, int]]:
+    """
+    Learn a strict topological-layer -> color map across >=2 training pairs!
+    Either object onion peeling (`grid_border=False`) or concentric grid-frame peeling (`grid_border=True`).
+    """
+    if len(pairs) < 2 or not all(i.shape == o.shape for i, o in pairs):
+        return None
+    lmap: Dict[int, int] = {}
+    for inp, out in pairs:
+        H, W = inp.shape
+        if grid_border:
+            rr = np.minimum(np.arange(H), H - 1 - np.arange(H))[:, None]
+            cc = np.minimum(np.arange(W), W - 1 - np.arange(W))[None, :]
+            dmap = np.minimum(rr, cc)
+            mask = np.ones((H, W), dtype=bool)
+        else:
+            if not np.array_equal(inp != 0, out != 0):
+                return None
+            dmap = _topological_peel_depth(inp, diag=diag)
+            mask = inp != 0
+        for r in range(H):
+            for c in range(W):
+                if not mask[r, c]:
+                    continue
+                lv = int(dmap[r, c])
+                ov = int(out[r, c])
+                if lv in lmap and lmap[lv] != ov:
+                    return None
+                lmap[lv] = ov
+    if len(lmap) < 2 or len(set(lmap.values())) < 2:
+        return None
+    return lmap
+
+
+def _apply_peel_depth_recolor(g: np.ndarray, lmap: Dict[int, int], diag: bool = False, grid_border: bool = False) -> np.ndarray:
+    H, W = g.shape
+    out = g.copy()
+    if grid_border:
+        rr = np.minimum(np.arange(H), H - 1 - np.arange(H))[:, None]
+        cc = np.minimum(np.arange(W), W - 1 - np.arange(W))[None, :]
+        dmap = np.minimum(rr, cc)
+        for lv, col in lmap.items():
+            out[dmap == lv] = col
+        return out
+    dmap = _topological_peel_depth(g, diag=diag)
+    for lv, col in lmap.items():
+        out[(g != 0) & (dmap == lv)] = col
+    return out
+
+
+def _template_stamp_multicolor(g: np.ndarray, d4_inv: bool = True) -> np.ndarray:
+    """
+    Find a unique multicolor 'key/template' component `T` on the grid, then locate every
+    other monochrome component whose shape matches `T` (or a single color-subset of `T`,
+    optionally up to D_4 rotation/reflection) and stamp the colored template `T` onto it!
+    """
+    H, W = g.shape
+    comps = _components(g, bg=0, diag=True, multicolor=True)
+    multi = []
+    mono = []
+    for _, pts in comps:
+        cols = {int(g[r, c]) for r, c in pts}
+        if len(cols) >= 2:
+            multi.append(pts)
+        else:
+            mono.append(pts)
+    if len(multi) != 1 or not mono:
+        return g.copy()
+    tpl = _extract_patch(g, multi[0], bg=0)
+    tpl_forms = [_apply_d4(tpl, k) for k in (range(8) if d4_inv else (0,))]
+    out = g.copy()
+    changed = False
+
+    # Mode A: exact whole-shape match (monochrome silhouette matches multicolor template up to D_4!)
+    for pts in mono:
+        rs = [p[0] for p in pts]
+        cs = [p[1] for p in pts]
+        r0, c0 = min(rs), min(cs)
+        sub = _extract_patch(g, pts, bg=0)
+        sub_bin = sub != 0
+        for tf in tpl_forms:
+            if tf.shape == sub.shape and np.array_equal(tf != 0, sub_bin):
+                for dr in range(tf.shape[0]):
+                    for dc in range(tf.shape[1]):
+                        if tf[dr, dc] != 0:
+                            out[r0 + dr, c0 + dc] = tf[dr, dc]
+                changed = True
+                break
+    if changed:
+        return out
+
+    # Mode B: anchor-color sub-shape match (monochrome object of color `ac` matches the `ac` pixels of `tpl`!)
+    for pts in mono:
+        rs = [p[0] for p in pts]
+        cs = [p[1] for p in pts]
+        r0, c0 = min(rs), min(cs)
+        ac = int(g[pts[0][0], pts[0][1]])
+        sub = _extract_patch(g, pts, bg=0)
+        sub_bin = sub != 0
+        for tf in tpl_forms:
+            ys, xs = np.where(tf == ac)
+            if len(ys) == 0:
+                continue
+            tr0, tr1, tc0, tc1 = int(ys.min()), int(ys.max()), int(xs.min()), int(xs.max())
+            anchor_sub = tf[tr0 : tr1 + 1, tc0 : tc1 + 1] == ac
+            if anchor_sub.shape == sub_bin.shape and np.array_equal(anchor_sub, sub_bin):
+                base_r = r0 - tr0
+                base_c = c0 - tc0
+                if 0 <= base_r and base_r + tf.shape[0] <= H and 0 <= base_c and base_c + tf.shape[1] <= W:
+                    for dr in range(tf.shape[0]):
+                        for dc in range(tf.shape[1]):
+                            if tf[dr, dc] != 0:
+                                out[base_r + dr, base_c + dc] = tf[dr, dc]
+                    changed = True
+                    break
+    return out if changed else g.copy()
+
+
 def _sym_repair(g: np.ndarray, mode: str, mask_col: int = 0, crop_patch: bool = False) -> np.ndarray:
     out = g.copy()
     mask = g == mask_col
@@ -2141,6 +2345,17 @@ def _synthesize_core(
             d1.append((f"mobj({mode})", lambda g, m=mode: _select_object(g, m, diag=False, multicolor=True)))
     for mode in ("h_mirror", "v_mirror", "h_mirror_l", "v_mirror_t", "quad_mirror", "quad_mirror_tl", "quad_rot", "h_tile2", "v_tile2", "quad_tile"):
         d1.append((f"tile({mode})", lambda g, m=mode: _tile_mirror(g, m)))
+    if not same_shape:
+        for reg in ("top_half", "bottom_half", "left_half", "right_half", "quad_tl", "quad_tr", "quad_bl", "quad_br"):
+            d1.append((f"subregion({reg})", lambda g, r=reg: _extract_subregion(g, r)))
+        if all(o.shape[0] % i.shape[0] == 0 and o.shape[1] % i.shape[1] == 0 for i, o in train_pairs):
+            krs = {o.shape[0] // i.shape[0] for i, o in train_pairs}
+            kcs = {o.shape[1] // i.shape[1] for i, o in train_pairs}
+            if len(krs) == 1 and len(kcs) == 1:
+                kr, kc = next(iter(krs)), next(iter(kcs))
+                if (kr > 1 or kc > 1) and kr <= 6 and kc <= 6:
+                    d1.append((f"tile_repeat({kr},{kc})", lambda g, a=kr, b=kc: _tile_ratio(g, a, b, False)))
+                    d1.append((f"tile_alt_mirror({kr},{kc})", lambda g, a=kr, b=kc: _tile_ratio(g, a, b, True)))
     for dr in ("down", "up", "left", "right"):
         d1.append((f"gravity({dr})", lambda g, d=dr: _gravity(g, d, None)))
         if same_shape:
@@ -2197,6 +2412,12 @@ def _synthesize_core(
         d1.append(("fill_holes(border)", lambda g: _fill_holes(g, 0, True)))
         d1.append(("hollow_interior4(0)", lambda g: _hollow_interior(g, 0, False)))
         d1.append(("hollow_interior8(0)", lambda g: _hollow_interior(g, 0, True)))
+        d1.append(("peel_strip_outer4", lambda g: _peel_strip_or_shell(g, "strip_outer1", False)))
+        d1.append(("peel_strip_outer8", lambda g: _peel_strip_or_shell(g, "strip_outer1", True)))
+        d1.append(("peel_keep_shell4", lambda g: _peel_strip_or_shell(g, "keep_outer1", False)))
+        d1.append(("peel_keep_shell8", lambda g: _peel_strip_or_shell(g, "keep_outer1", True)))
+        d1.append(("template_stamp_d4", lambda g: _template_stamp_multicolor(g, True)))
+        d1.append(("template_stamp_rigid", lambda g: _template_stamp_multicolor(g, False)))
         d1.append(("attract_dots_bars(drop)", lambda g: _attract_dots_to_same_color_bars(g, True)))
         d1.append(("attract_dots_bars(keep)", lambda g: _attract_dots_to_same_color_bars(g, False)))
         d1.append(("magnet_dots_to_rect", _magnet_dots_to_largest_rect))
@@ -2300,6 +2521,15 @@ def _synthesize_core(
                 fn_st = lambda g, s=sc, k=kern, e=ceq: _apply_marker_stamp(g, s, k, e)
                 if matches_all(fn_st):
                     return f"marker_stamp(r={rad},src={sc},eq={ceq})", fn_st
+
+        # 2b2. Discrete Topological Onion Peeler Depth-Recolor (object layers + concentric grid frames!)
+        for gb in (False, True):
+            for diag in ((False,) if gb else (False, True)):
+                lmap = _fit_peel_depth_recolor(train_pairs, diag=diag, grid_border=gb)
+                if lmap is not None:
+                    fn_pl = lambda g, m=lmap, dg=diag, gbf=gb: _apply_peel_depth_recolor(g, m, diag=dg, grid_border=gbf)
+                    if matches_all(fn_pl):
+                        return f"topo_peel_recolor(border={gb},diag={diag})", fn_pl
 
         # 2c. Strict MDL-Ordered Object-Attribute Recoloring!
         #     Tier 1: 1-bit binary topological invariants (LOWEST MDL, zero memorization!)
@@ -2440,17 +2670,24 @@ def _synthesize_core(
     # -------------------------------------------------------------------------
     stage1_prefixes = (
         "crop_", "remove_empty_lines", "extract_enclosed", "obj4(", "obj8(", "mobj(",
-        "panels[", "quotient(", "var_panel(", "rot", "flip", "trans", "antitrans",
-        "gravity(", "rigid_gravity(", "filter4(", "color_stat(", "dedup_", "min_period_tile",
+        "panels[", "quotient(", "var_panel(", "subregion(", "rot", "flip", "trans", "antitrans",
+        "gravity(", "rigid_gravity(", "filter4(", "filter8(", "color_stat(", "dedup_", "min_period_tile",
+        "fill_holes", "peel_", "connect_aligned",
     )
     stage2_prefixes = (
-        "rot", "flip", "trans", "antitrans", "tile(", "upscale(", "downscale_",
-        "crop_", "remove_empty_lines", "kronecker_", "gravity(", "fill_holes",
-        "hollow_", "outline", "connect_aligned", "periodic_extend", "sym_repair",
-        "lattice_", "pad_extend", "collapse_stripes", "broadcast_",
+        "rot", "flip", "trans", "antitrans", "tile(", "tile_repeat", "tile_alt_mirror", "upscale(", "downscale_",
+        "crop_", "remove_empty_lines", "subregion(", "kronecker_", "gravity(", "fill_holes",
+        "hollow_", "peel_", "outline", "connect_aligned", "periodic_extend", "sym_repair",
+        "lattice_", "pad_extend", "collapse_stripes", "broadcast_", "morph(",
     )
-    stage1 = [p for p in d1 if any(p[0].startswith(k) for k in stage1_prefixes)][:55]
-    stage2 = [p for p in d1 if any(p[0].startswith(k) for k in stage2_prefixes)][:60]
+    stage1 = [p for p in d1 if any(p[0].startswith(k) for k in stage1_prefixes)][:65]
+    stage2 = [p for p in d1 if any(p[0].startswith(k) for k in stage2_prefixes)][:70]
+
+    # Collect monotone-progress Depth-2 beam states for Pass 6 (Depth-3 Backward-Forward Beam!)
+    beam_d2: List[Tuple[float, str, Callable[[np.ndarray], np.ndarray], List[np.ndarray]]] = []
+    base_sim = float(np.mean([
+        float(np.mean(i == o)) if i.shape == o.shape else 0.0 for i, o in train_pairs
+    ]))
 
     for n1, f1 in stage1:
         try:
@@ -2468,7 +2705,9 @@ def _synthesize_core(
                 p0 = f2(inter[0])
             except Exception:
                 continue
-            if p0 is None or p0.shape != out0_shape:
+            if p0 is None or p0.size == 0:
+                continue
+            if p0.shape != out0_shape:
                 continue
             if np.array_equal(p0, train_pairs[0][1]):
                 ok = True
@@ -2490,10 +2729,54 @@ def _synthesize_core(
                     continue
                 if all(pr is not None and pr.shape == out.shape for pr, (_, out) in zip(preds, train_pairs)):
                     cmap = _fit_color_map([(pr, out) for pr, (_, out) in zip(preds, train_pairs)])
-                    if cmap is not None:
+                    if cmap is not None and not (out0_shape == (1, 1)):
                         cand = lambda g, a=f1, b=f2, cm=cmap: _apply_cmap(b(a(g)), cm)
                         if matches_all(cand):
                             return f"recolor({n2}({n1}))", cand
+                    # Score monotone pixel agreement for Depth-3 beam expansion!
+                    if depth == 0:
+                        sim = float(np.mean([float(np.mean(pr == out)) for pr, (_, out) in zip(preds, train_pairs)]))
+                        if sim > max(base_sim + 0.04, 0.72):
+                            beam_d2.append((sim, f"{n2}({n1})", (lambda g, a=f1, b=f2: b(a(g))), preds))
+
+    # -------------------------------------------------------------------------
+    # PASS 6: MONOTONE DEPTH-3 BACKWARD-FORWARD BEAM COMPOSER (STRICT MDL!)
+    # -------------------------------------------------------------------------
+    if depth == 0 and beam_d2:
+        beam_d2.sort(key=lambda x: x[0], reverse=True)
+        # Keep top-10 distinct monotone-progress Depth-2 states
+        seen_sigs = set()
+        top_beam = []
+        for sim, bname, bfn, bpreds in beam_d2:
+            sig = bpreds[0].tobytes()
+            if sig in seen_sigs:
+                continue
+            seen_sigs.add(sig)
+            top_beam.append((bname, bfn, bpreds))
+            if len(top_beam) >= 10:
+                break
+        stage3 = [p for p in stage2 if p[0].startswith(("rot", "flip", "trans", "fill_holes", "hollow_", "peel_", "outline", "connect_aligned", "gravity(", "sym_repair", "crop_", "tile("))][:35]
+        for bname, bfn, bpreds in top_beam:
+            for n3, f3 in stage3:
+                try:
+                    p0 = f3(bpreds[0])
+                except Exception:
+                    continue
+                if p0 is None or p0.shape != out0_shape:
+                    continue
+                if np.array_equal(p0, train_pairs[0][1]):
+                    ok = True
+                    for mid, (_, out) in zip(bpreds[1:], train_pairs[1:]):
+                        try:
+                            pr = f3(mid)
+                        except Exception:
+                            ok = False
+                            break
+                        if pr is None or pr.shape != out.shape or not np.array_equal(pr, out):
+                            ok = False
+                            break
+                    if ok:
+                        return f"{n3}({bname})", (lambda g, a=bfn, b=f3: b(a(g)))
 
     return None
 

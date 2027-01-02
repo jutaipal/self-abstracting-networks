@@ -187,11 +187,12 @@ class RecursiveSCurHASA:
     def __init__(
         self,
         max_depth: int = 4,
-        max_seams_per_depth: int = 6,
+        max_seams_per_depth: int = 8,
         kraft_margin_bits: float = 6.0,
         depth_syntax_bits: float = 4.0,
         ridge_alpha: float = 1e-2,
         enable_l2_tail: bool = False,
+        enable_topological_peeler: bool = True,
         seed: int = 42,
     ) -> None:
         self.max_depth = max_depth
@@ -200,6 +201,7 @@ class RecursiveSCurHASA:
         self.depth_syntax_bits = depth_syntax_bits
         self.ridge_alpha = ridge_alpha
         self.enable_l2_tail = enable_l2_tail
+        self.enable_topological_peeler = enable_topological_peeler
         self.seed = seed
 
         # Fitted state for current universe
@@ -280,6 +282,12 @@ class RecursiveSCurHASA:
             return np.cos(2.0 * math.pi * spec.param * Z_pool[:, spec.cols[0]])
         elif spec.kind == "dual_sin":
             return np.sin(2.0 * math.pi * spec.param * Z_pool[:, spec.cols[0]])
+        elif spec.kind == "topo_shell":
+            # Reversible Topological Peeler radial shell norm r_S = sqrt(sum_{j in S} z_j^2)
+            sq_sum = np.zeros(len(Z_pool), dtype=np.float64)
+            for c_idx in spec.cols:
+                sq_sum = sq_sum + Z_pool[:, c_idx] ** 2
+            return np.sqrt(sq_sum + 1e-12)
         raise ValueError(f"Unknown seam kind: {spec.kind}")
 
     def _build_design(self, X_raw: np.ndarray, seams: Sequence[SeamSpec], apply_glitch_guard: bool = True) -> np.ndarray:
@@ -588,8 +596,7 @@ class RecursiveSCurHASA:
                     if xmin > 1e-300 and xmax / xmin > 1.05:
                         med_j = float(np.median(xj))
                         candidates.append(SeamSpec("inv", (j,), depth=1, param=med_j, name=f"inv(x{j})"))
-                        if chart != "id":
-                            candidates.append(SeamSpec("log", (j,), depth=1, param=med_j, name=f"log(x{j})"))
+                        candidates.append(SeamSpec("log", (j,), depth=1, param=med_j, name=f"log(x{j})"))
                     # Universal unit-radian trig primitives on smooth raw axes (bounded range)
                     if xmax - xmin > 0.2 and xmax - xmin < 25.0:
                         candidates.append(SeamSpec("cos_raw", (j,), depth=1, name=f"cos(x{j})"))
@@ -686,6 +693,35 @@ class RecursiveSCurHASA:
                     for sp in dual_cands:
                         sp.depth = 2
                         candidates.append(sp)
+                # Reversible/Additive Topological Peeler (NEVER destructive!):
+                # Peels coupled concentric shells / rings from Ztr_pool[:, :d] via
+                # HolmManifoldPeeler + quadratic shell coupling (|corr(z_i^2, z_j^2)| > 4.5/sqrt(n)),
+                # proposing radial norms r_S = sqrt(sum z_j^2) under strict Kraft MDL!
+                if self.enable_topological_peeler and chart == "id" and res_var_ratio > 0.01 and d >= 3:
+                    seen_shells = set()
+                    try:
+                        from san.hasa.topology import HolmManifoldPeeler
+                        hp = HolmManifoldPeeler(alpha=0.05, audit_each_topology=False, gate="holm").fit(Ztr_pool[:, :d])
+                        for m_peel in hp.manifolds_[:3]:
+                            idxs = tuple(sorted(int(ix) for ix in m_peel.dims))
+                            if len(idxs) >= 2 and idxs not in seen_shells:
+                                seen_shells.add(idxs)
+                                candidates.append(SeamSpec("topo_shell", idxs, depth=2, name=f"r_shell{idxs}"))
+                    except Exception:
+                        pass
+                    # Pairwise quadratic shell coupling (catches concentric spheres/rings even with Gaussian marginals!)
+                    Zsq = Ztr_pool[:, : min(d, 16)] ** 2
+                    Zsq_c = Zsq - Zsq.mean(axis=0, keepdims=True)
+                    Zsq_n = np.linalg.norm(Zsq_c, axis=0, keepdims=True) + 1e-12
+                    C2 = np.abs((Zsq_c.T @ Zsq_c) / (Zsq_n.T @ Zsq_n))
+                    np.fill_diagonal(C2, 0.0)
+                    q_thr = 4.5 / math.sqrt(max(len(Ztr_pool), 10))
+                    k_lim = C2.shape[0]
+                    for ia in range(k_lim):
+                        for ib in range(ia + 1, k_lim):
+                            if C2[ia, ib] > q_thr and (ia, ib) not in seen_shells:
+                                seen_shells.add((ia, ib))
+                                candidates.append(SeamSpec("topo_shell", (ia, ib), depth=2, name=f"r_shell({ia},{ib})"))
             else:
                 def raw_ancestors(col_idx: int) -> set:
                     if col_idx < d:
@@ -723,46 +759,76 @@ class RecursiveSCurHASA:
             if not candidates:
                 break
 
-            res_tr_m = res_tr[mask_tr]
-            res_tr_c = res_tr_m - res_tr_m.mean()
-            res_norm = np.linalg.norm(res_tr_c) + 1e-12
-            scored_cands: List[Tuple[float, SeamSpec]] = []
+            # Precompute masked candidate columns once for fast Orthogonal Matching Pursuit (OMP)!
             already_names = {sp.name for sp in accepted}
+            cand_bank: List[Tuple[SeamSpec, np.ndarray, float]] = []
             for sp in candidates:
                 if sp.name in already_names:
                     continue
                 col_tr = self._eval_seam_column(Ztr_pool, sp, Xtr_clean)[mask_tr]
                 col_c = col_tr - col_tr.mean()
-                cn = np.linalg.norm(col_c)
+                cn = float(np.linalg.norm(col_c))
                 if cn < 1e-9:
                     continue
-                corr = abs(float(np.dot(col_c, res_tr_c) / (cn * res_norm)))
                 prior_boost = 1.05 if sp.structural_signature() in self.unified_invariants else 1.0
-                scored_cands.append((corr * prior_boost, sp))
-
-            scored_cands.sort(key=lambda t: t[0], reverse=True)
-            top_cands = [sp for _, sp in scored_cands[: max(self.max_seams_per_depth * 3, 12)]]
+                cand_bank.append((sp, col_c / cn, prior_boost))
 
             depth_accepted = 0
             trial_accepted = list(accepted)
             trial_mdl = best_mdl
             trial_pr_tr, trial_pr_cf_orig = cur_pred_tr, cur_pred_cf_orig
             trial_r2 = 1.0 - float(np.mean((ycf_orig - cur_pred_cf_orig) ** 2)) / max(float(np.var(ycf_orig)), 1e-12)
+            used_idx = set()
 
-            for sp in top_cands:
-                if depth_accepted >= self.max_seams_per_depth:
+            # Iterative Orthogonal Matching Pursuit under strict anytime Kraft MDL!
+            # At Depth 1 (Primitive 1b: Closed Linear Skeleton Peel), evaluate pure linear
+            # skeleton terms first when available; Braess LOO pruning (F51) automatically
+            # prunes any linear term later superseded by an exact nonlinear unary seam!
+            for _step in range(self.max_seams_per_depth):
+                cur_res_m = (ytr - trial_pr_tr)[mask_tr]
+                cur_res_c = cur_res_m - cur_res_m.mean()
+                cur_rn = float(np.linalg.norm(cur_res_c)) + 1e-12
+                scored = []
+                for ci, (sp, u_col, pboost) in enumerate(cand_bank):
+                    if ci in used_idx:
+                        continue
+                    sc = abs(float(np.dot(u_col, cur_res_c) / cur_rn)) * pboost
+                    scored.append((sc, ci, sp))
+                if not scored:
                     break
-                cand_list = trial_accepted + [sp]
-                cand_mdl, pr_tr, pr_cf_orig, r2 = eval_seams(cand_list, depth)
-                gain = trial_mdl - cand_mdl
-                if gain > self.kraft_margin_bits:
-                    sp.delta_mdl_bits = round(gain, 2)
-                    trial_accepted = cand_list
-                    trial_mdl = cand_mdl
-                    trial_pr_tr, trial_pr_cf_orig, trial_r2 = pr_tr, pr_cf_orig, r2
-                    depth_accepted += 1
-                    if sp.kind in ("dual_cos", "dual_sin"):
-                        dual_triggered = True
+                scored.sort(key=lambda t: t[0], reverse=True)
+                # At Depth 1 in 'id' chart, try linear candidates first if any has strong residual correlation
+                if depth == 1 and chart == "id":
+                    lin_scored = [t for t in scored if t[2].kind == "linear"]
+                    nonlin_scored = [t for t in scored if t[2].kind != "linear"]
+                    probe_batches = ([lin_scored[:12]] if lin_scored else []) + ([nonlin_scored[:12]] if nonlin_scored else [])
+                else:
+                    probe_batches = [scored[:12]]
+                best_step_gain = 0.0
+                best_step_pack = None
+                for batch in probe_batches:
+                    for _, ci, sp in batch:
+                        cand_list = trial_accepted + [sp]
+                        cand_mdl, pr_tr, pr_cf_orig, r2 = eval_seams(cand_list, depth)
+                        gain = trial_mdl - cand_mdl
+                        if gain > self.kraft_margin_bits and gain > best_step_gain:
+                            best_step_gain = gain
+                            best_step_pack = (ci, sp, cand_list, cand_mdl, pr_tr, pr_cf_orig, r2, gain)
+                    if best_step_pack is not None:
+                        break
+                if best_step_pack is None:
+                    break
+                ci, sp, cand_list, cand_mdl, pr_tr, pr_cf_orig, r2, raw_gain = best_step_pack
+                used_idx.add(ci)
+                sp.delta_mdl_bits = round(raw_gain, 2)
+                trial_accepted = cand_list
+                trial_mdl = cand_mdl
+                trial_pr_tr, trial_pr_cf_orig, trial_r2 = pr_tr, pr_cf_orig, r2
+                depth_accepted += 1
+                if sp.kind in ("dual_cos", "dual_sin"):
+                    dual_triggered = True
+                if 1.0 - trial_r2 < 1e-5:
+                    break
 
             if depth_accepted > 0 and trial_mdl < best_mdl:
                 for sp in trial_accepted[len(accepted) :]:

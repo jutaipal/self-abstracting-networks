@@ -1,11 +1,11 @@
 {
   "training_400": {
     "n_tasks": 400,
-    "n_admitted": 135,
-    "n_heldout_solved": 123,
-    "solve_rate_pct": 30.75,
-    "precision_when_admitted_pct": 91.11,
-    "elapsed_sec": 11.06,
+    "n_admitted": 139,
+    "n_heldout_solved": 127,
+    "solve_rate_pct": 31.75,
+    "precision_when_admitted_pct": 91.37,
+    "elapsed_sec": 16.79,
     "top_families": {
       "panels": 14,
       "tile": 12,
@@ -101,6 +101,10 @@
         "program": "connect_aligned_diag(self)"
       },
       {
+        "task": "2013d3e2.json",
+        "program": "subregion(quad_tl)(crop_nz)"
+      },
+      {
         "task": "22168020.json",
         "program": "connect_aligned(self)"
       },
@@ -139,10 +143,6 @@
       {
         "task": "3428a4f5.json",
         "program": "panels[sep4]_xor(c=3)"
-      },
-      {
-        "task": "3618c87e.json",
-        "program": "translate(2,0,wrap=False,c=1)"
       }
     ],
     "failed_admitted_sample": [
@@ -161,6 +161,10 @@
       {
         "task": "44f52bb0.json",
         "program": "local_bg_gauge[recolor(downscale_sample(3,3))]"
+      },
+      {
+        "task": "47c1f68c.json",
+        "program": "recolor(tile(quad_mirror)(subregion(quad_tl)))"
       },
       {
         "task": "5582e5ca.json",
@@ -183,10 +187,6 @@
         "program": "sym_repair(h,m=4)"
       },
       {
-        "task": "b9b7f026.json",
-        "program": "recolor(collapse_stripes_h(color_stat(most_common_keep)))"
-      },
-      {
         "task": "d9fac9be.json",
         "program": "summary(1x1,smallest_obj_col)"
       },
@@ -199,27 +199,27 @@
   },
   "evaluation_400": {
     "n_tasks": 400,
-    "n_admitted": 55,
-    "n_heldout_solved": 50,
-    "solve_rate_pct": 12.5,
-    "precision_when_admitted_pct": 90.91,
-    "elapsed_sec": 19.27,
+    "n_admitted": 61,
+    "n_heldout_solved": 56,
+    "solve_rate_pct": 14.0,
+    "precision_when_admitted_pct": 91.8,
+    "elapsed_sec": 27.62,
     "top_families": {
       "panels": 13,
       "lattice_rect": 5,
+      "tile_alt_mirror": 3,
       "sym_crop_patch": 3,
       "connect_aligned": 2,
       "recolor_by_holes": 2,
       "tile": 2,
-      "recolor": 2,
       "d4_moore3x3_ca": 2,
+      "subregion": 2,
       "bg_gauge": 2,
       "quotient_lift": 2,
       "sym_repair": 2,
       "dedup_grid": 2,
-      "summary": 1,
-      "kronecker_self": 1,
-      "rigid_gravity": 1
+      "collapse_stripes_h": 1,
+      "summary": 1
     },
     "solved_sample": [
       {
@@ -244,7 +244,7 @@
       },
       {
         "task": "1a2e2828.json",
-        "program": "recolor(collapse_stripes_h(color_stat(least_common_keep)))"
+        "program": "collapse_stripes_h(obj4(unique_color))"
       },
       {
         "task": "1d0a4b61.json",
@@ -273,6 +273,14 @@
       {
         "task": "506d28a5.json",
         "program": "panels[sep4]_or(c=3)"
+      },
+      {
+        "task": "516b51b7.json",
+        "program": "topo_peel_recolor(border=False,diag=False)"
+      },
+      {
+        "task": "59341089.json",
+        "program": "tile_alt_mirror(1,4)(fliplr)"
       },
       {
         "task": "5b6cbef5.json",
@@ -307,6 +315,10 @@
         "program": "downscale_nz_mode(2,2)"
       },
       {
+        "task": "73182012.json",
+        "program": "subregion(quad_tl)(crop_nz)"
+      },
+      {
         "task": "7c8af763.json",
         "program": "bg_gauge(5)[recolor_by_marker(base=5,keep)]"
       },
@@ -324,23 +336,11 @@
       },
       {
         "task": "8a371977.json",
-        "program": "quotient_lift(sep=1)[local_cross5_ca(rules=9)]"
+        "program": "quotient_lift(sep=1)[topo_peel_recolor(border=True,diag=False)]"
       },
       {
         "task": "903d1b4a.json",
         "program": "sym_repair(hv,m=3)"
-      },
-      {
-        "task": "9a4bb226.json",
-        "program": "mobj(most_colors)"
-      },
-      {
-        "task": "9c56f360.json",
-        "program": "gravity(left,wall=8)"
-      },
-      {
-        "task": "9ddd00f0.json",
-        "program": "sym_repair(d4_full,m=0)"
       }
     ],
     "failed_admitted_sample": [

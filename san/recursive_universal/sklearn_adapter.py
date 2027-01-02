@@ -196,6 +196,10 @@ class SANARegressor(RegressorMixin, BaseEstimator):
                 has_nonpoly = True
                 omega = 2.0 * math.pi * float(sp.param)
                 expr = f"sin(({omega:.10g}) * ({pool[sp.cols[0]]}))"
+            elif sp.kind == "topo_shell":
+                has_nonpoly = True
+                terms_sq = " + ".join(f"({pool[c]})**2" for c in sp.cols)
+                expr = f"sqrt({terms_sq} + 1e-12)"
             else:
                 raise ValueError(f"Unsupported seam kind for symbolic export: {sp.kind}")
             seam_exprs.append(expr)

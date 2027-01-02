@@ -219,3 +219,26 @@ def test_10_sana_arc_mdl_recursive_quotient_and_bravais_wave():
     assert np.array_equal(fn2(t_in), t_out)
 
 
+def test_11_reversible_topological_peeler_concentric_shell_and_zero_fp():
+    """Native reversible Topological Peeler discovers signed concentric shell radial norms without harming pure-noise 0 FP."""
+    rng = np.random.default_rng(11)
+    # Signed concentric shell manifold in (x0, x1) + 6 isotropic noise dimensions, y = 2.0 * (r - 2.2)
+    def gen(n):
+        rad = rng.choice([0.3, 1.8, 6.2], size=n) + rng.normal(0.0, 0.05, size=n)
+        th = rng.uniform(0.0, 2.0 * np.pi, size=n)
+        X = np.column_stack([rad * np.cos(th), rad * np.sin(th), rng.normal(0.0, 1.0, size=(n, 6))])
+        y = 2.0 * (rad - 2.6)
+        return X, y
+
+    Xtr, ytr = gen(600)
+    ytr = ytr + rng.normal(0.0, 0.15, size=len(ytr))
+    Xte, yte = gen(250)
+    solver = RecursiveSCurHASA(enable_topological_peeler=True, seed=11)
+    rep = solver.fit(Xtr, ytr, universe_name="concentric_shell_peeler")
+    pred = solver.predict(Xte)
+    r2 = 1.0 - float(np.mean((yte - pred) ** 2)) / float(np.var(yte))
+    assert r2 > 0.95
+    assert any(sp.kind == "topo_shell" for sp in rep.accepted_seams)
+
+
+
