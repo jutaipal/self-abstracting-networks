@@ -1,0 +1,53 @@
+{
+ "worlds": 65536,
+ "records": 4096,
+ "signature_counts": [
+  1728,
+  2880,
+  1344,
+  2240,
+  5184,
+  8640,
+  4032,
+  6720,
+  1728,
+  2880,
+  1344,
+  2240,
+  5184,
+  8640,
+  4032,
+  6720
+ ],
+ "gates_opposite": [
+  1024,
+  512,
+  1024,
+  1536
+ ],
+ "active": {
+  "min_readings_hist": [
+   0,
+   320,
+   1472,
+   1728,
+   576
+  ],
+  "per_property": [
+   3072,
+   1536,
+   2048,
+   4096
+  ],
+  "whole_correct": 65536,
+  "worst_readings": 4,
+  "readings_total_per_record_sum": 10752
+ },
+ "conditional_shuffle_nand": {
+  "seed": 270102,
+  "n": 10752,
+  "observed": 5346,
+  "shuffled_mean": 5374.84984984985,
+  "p_upper": 0.713
+ }
+}

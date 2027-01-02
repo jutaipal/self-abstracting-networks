@@ -1,0 +1,62 @@
+san/hasa/urhasa/__init__.py: OK
+san/hasa/urhasa/terms.py: OK
+san/hasa/urhasa/abstract.py: OK
+san/hasa/urhasa/writer.py: OK
+san/hasa/urhasa/discovery.py: OK
+san/hasa/urhasa/experiment.py: OK
+san/hasa/polynomial_codec.py: OK
+san/hasa/math_graph_projector.py: OK
+san/hasa/finitist_graph_mdl.py: OK
+san/hasa/frame_consolidator.py: OK
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'BudgetMDL.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetMDL.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetMDL.simultaneous' does not depend on any axioms
+'BudgetMDL.portable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetMDL.substitute' does not depend on any axioms
+'FiniteCodes.prefix_length' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.triangle' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.lower' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.lower_bits' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.nand_attained' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.nor_attained' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.actual_counts' does not depend on any axioms
+'FiniteCodes.local_three' does not depend on any axioms
+'FiniteCodes.common_bound' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.even_match' does not depend on any axioms
+'FiniteCodes.agreement' does not depend on any axioms
+'FiniteCodes.strict_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCodes.shared_implication' does not depend on any axioms
+'FiniteCodes.positive' depends on axioms: [propext]
+'FiniteCodes.negative' depends on axioms: [propext]
+'FiniteCodes.active' depends on axioms: [propext]
+'FiniteCodes.base' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.first' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.uniform_price' depends on axioms: [propext]
+'FiniteCodes.second' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.identical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCodes.active_optimum' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.low_rows' depends on axioms: [propext]
+'FiniteCodes.one_gate' depends on axioms: [propext]
+'FiniteCodes.short_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCodes.high_nand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCodes.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCodes.high_nor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCodes.flat_tie' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.active_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCodes.need_work' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteCodes.correct_effect' depends on axioms: [propext]
+'FiniteCodes.hidden' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.missing_cases' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.paired' depends on axioms: [propext, Quot.sound]
+'FiniteCodes.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+3.12.16 2.3.5
+nand work range 8 32 shared price 10 79
+nor work range 8 32 shared price 10 79
+flat work range 12 12 shared price 12 24
+393216 round trips
+records (30, 4096, 5) 163528 base64 characters
+plans (1, 4096, 4) 648 base64 characters
+{'worlds': 65536, 'records': 4096, 'signature_counts': [1728, 2880, 1344, 2240, 5184, 8640, 4032, 6720, 1728, 2880, 1344, 2240, 5184, 8640, 4032, 6720], 'gates_opposite': [1024, 512, 1024, 1536], 'active': {'min_readings_hist': [0, 320, 1472, 1728, 576], 'per_property': [3072, 1536, 2048, 4096], 'whole_correct': 65536, 'worst_readings': 4, 'readings_total_per_record_sum': 10752}, 'conditional_shuffle_nand': {'seed': 270102, 'n': 10752, 'observed': 5346, 'shuffled_mean': 5374.84984984985, 'p_upper': 0.713}}
+Catalogue, proof witnesses and all numeric outputs matched byte for byte.
