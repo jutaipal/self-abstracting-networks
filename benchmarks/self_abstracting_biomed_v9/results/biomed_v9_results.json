@@ -1,0 +1,1447 @@
+{
+  "benchmark": "self_abstracting_biomed_v9",
+  "device": "cuda",
+  "exp1_scale_and_multidialect": {
+    "dialect_library": {
+      "n_physchem": 24,
+      "n_celltox12": 24,
+      "n_antiviral": 4,
+      "n_combined_unique": 48,
+      "overlap_physchem_celltox": 3,
+      "overlap_celltox_antiviral": 1,
+      "top_celltox_macros": [
+        "SUM(MUL(x9, NBR_MEAN(x3)))",
+        "SUM(SUB(x3, x8))",
+        "SUM(SUB(x0, W_NBR_SUM(x1)))",
+        "SUM(MUL(x1, x5))",
+        "SUM(MUL(x6, x15))",
+        "MEAN(MUL(x6, x15))",
+        "SUM(SUB(x1, x5))",
+        "SUM(MUL(x8, x10))"
+      ],
+      "top_antiviral_macros": [
+        "MAX(W_NBR_SUM(x12))",
+        "DIV_SAFE(SUM(x12), SUM(x0)+1)",
+        "SUM(MUL(x9, NBR_MEAN(x3)))",
+        "SQ_NORM(MAX(x12))"
+      ],
+      "distill_wall_s": 14.76
+    },
+    "hiv_data_scaling": {
+      "n_total_hiv_molecules": 41073,
+      "pos_rate": 0.0349,
+      "n_scaffolds": 19070,
+      "scales": {
+        "N_500": {
+          "n_avail_mean": 500,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.525,
+              "auroc_std": 0.1375,
+              "auprc_mean": 0.0637,
+              "auprc_std": 0.0368,
+              "brier_mean": 0.036,
+              "wall_ms_mean": 855.9
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.5,
+              "auroc_std": 0.0,
+              "auprc_mean": 0.0346,
+              "auprc_std": 0.0022,
+              "brier_mean": 0.0344,
+              "wall_ms_mean": 16.7
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.5211,
+              "auroc_std": 0.0422,
+              "auprc_mean": 0.0454,
+              "auprc_std": 0.0219,
+              "brier_mean": 0.0344,
+              "wall_ms_mean": 14.3
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.5205,
+              "auroc_std": 0.041,
+              "auprc_mean": 0.0403,
+              "auprc_std": 0.0119,
+              "brier_mean": 0.0343,
+              "wall_ms_mean": 1195.1
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 5,
+            "Crystal_Plus_LogitRes": 0,
+            "Joint_Injected_MPNN": 0
+          },
+          "shuffled_null_fd_rate": 0.0
+        },
+        "N_2000": {
+          "n_avail_mean": 2000,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.612,
+              "auroc_std": 0.0404,
+              "auprc_mean": 0.114,
+              "auprc_std": 0.0451,
+              "brier_mean": 0.0329,
+              "wall_ms_mean": 1175.6
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.5509,
+              "auroc_std": 0.0625,
+              "auprc_mean": 0.0744,
+              "auprc_std": 0.0516,
+              "brier_mean": 0.0332,
+              "wall_ms_mean": 22.9
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.5597,
+              "auroc_std": 0.0519,
+              "auprc_mean": 0.0716,
+              "auprc_std": 0.0363,
+              "brier_mean": 0.0333,
+              "wall_ms_mean": 20.2
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.6241,
+              "auroc_std": 0.0351,
+              "auprc_mean": 0.1114,
+              "auprc_std": 0.0256,
+              "brier_mean": 0.0329,
+              "wall_ms_mean": 1935.7
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 3,
+            "Crystal_Plus_LogitRes": 0,
+            "Joint_Injected_MPNN": 2
+          },
+          "shuffled_null_fd_rate": 0.0
+        },
+        "N_8000": {
+          "n_avail_mean": 8000,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.666,
+              "auroc_std": 0.0223,
+              "auprc_mean": 0.1383,
+              "auprc_std": 0.0366,
+              "brier_mean": 0.0324,
+              "wall_ms_mean": 2627.2
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.5939,
+              "auroc_std": 0.0538,
+              "auprc_mean": 0.0928,
+              "auprc_std": 0.0396,
+              "brier_mean": 0.0326,
+              "wall_ms_mean": 89.0
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.5901,
+              "auroc_std": 0.0544,
+              "auprc_mean": 0.0957,
+              "auprc_std": 0.0413,
+              "brier_mean": 0.0325,
+              "wall_ms_mean": 78.6
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.6598,
+              "auroc_std": 0.0403,
+              "auprc_mean": 0.1436,
+              "auprc_std": 0.0408,
+              "brier_mean": 0.0321,
+              "wall_ms_mean": 5302.1
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 1,
+            "Crystal_Plus_LogitRes": 2,
+            "Joint_Injected_MPNN": 2
+          },
+          "shuffled_null_fd_rate": 0.0
+        },
+        "N_20000": {
+          "n_avail_mean": 20000,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.6952,
+              "auroc_std": 0.0236,
+              "auprc_mean": 0.1886,
+              "auprc_std": 0.0498,
+              "brier_mean": 0.031,
+              "wall_ms_mean": 3883.4
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.629,
+              "auroc_std": 0.0211,
+              "auprc_mean": 0.1405,
+              "auprc_std": 0.0245,
+              "brier_mean": 0.0317,
+              "wall_ms_mean": 245.5
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.6286,
+              "auroc_std": 0.0194,
+              "auprc_mean": 0.1282,
+              "auprc_std": 0.0292,
+              "brier_mean": 0.032,
+              "wall_ms_mean": 191.7
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.6824,
+              "auroc_std": 0.0326,
+              "auprc_mean": 0.1936,
+              "auprc_std": 0.0446,
+              "brier_mean": 0.0307,
+              "wall_ms_mean": 7791.3
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 1,
+            "Crystal_Plus_LogitRes": 2,
+            "Joint_Injected_MPNN": 2
+          },
+          "shuffled_null_fd_rate": 0.0
+        },
+        "N_FULL": {
+          "n_avail_mean": 32591,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.7053,
+              "auroc_std": 0.0218,
+              "auprc_mean": 0.2104,
+              "auprc_std": 0.0198,
+              "brier_mean": 0.0307,
+              "wall_ms_mean": 6211.8
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.6381,
+              "auroc_std": 0.0285,
+              "auprc_mean": 0.1552,
+              "auprc_std": 0.0285,
+              "brier_mean": 0.0314,
+              "wall_ms_mean": 455.3
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.6324,
+              "auroc_std": 0.026,
+              "auprc_mean": 0.1603,
+              "auprc_std": 0.04,
+              "brier_mean": 0.0312,
+              "wall_ms_mean": 418.0
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.7132,
+              "auroc_std": 0.0312,
+              "auprc_mean": 0.2187,
+              "auprc_std": 0.0354,
+              "brier_mean": 0.0304,
+              "wall_ms_mean": 13174.0
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 0,
+            "Crystal_Plus_LogitRes": 1,
+            "Joint_Injected_MPNN": 4
+          },
+          "shuffled_null_fd_rate": 0.0
+        }
+      },
+      "null_fds_by_scale": {
+        "N_500": 0.0,
+        "N_2000": 0.0,
+        "N_8000": 0.0,
+        "N_20000": 0.0,
+        "N_FULL": 0.0
+      }
+    },
+    "multidialect_clinical": {
+      "endpoints": {
+        "ClinTox_CT_TOX": {
+          "n_molecules": 1477,
+          "pos_rate": 0.0758,
+          "binary_entropy_bits": 0.387,
+          "n_physchem_macros": 24,
+          "n_multidialect_macros": 48,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.8912,
+              "auroc_std": 0.0631,
+              "auprc_mean": 0.4496,
+              "brier_mean": 0.0403,
+              "wall_ms_mean": 962.7
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.8068,
+              "auroc_std": 0.1579,
+              "auprc_mean": 0.3212,
+              "brier_mean": 0.0428,
+              "wall_ms_mean": 67.7
+            },
+            "ZeroShot_PhysChem_Only": {
+              "auroc_mean": 0.5634,
+              "auroc_std": 0.1036,
+              "auprc_mean": 0.155,
+              "brier_mean": 0.0511,
+              "wall_ms_mean": 16.0
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.535,
+              "auroc_std": 0.049,
+              "auprc_mean": 0.1236,
+              "brier_mean": 0.0514,
+              "wall_ms_mean": 28.2
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.8149,
+              "auroc_std": 0.1618,
+              "auprc_mean": 0.4329,
+              "brier_mean": 0.0417,
+              "wall_ms_mean": 2171.0
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 3,
+            "Crystal_Plus_LogitRes": 1,
+            "Joint_Injected_MPNN": 1
+          },
+          "shuffled_real_mol_null_fd_rate": 0.0,
+          "sample_seed42": {
+            "exprs": [
+              "MAX(x11)",
+              "MAX(x7)"
+            ],
+            "n_from_macro": 0,
+            "n_from_scratch": 2
+          }
+        },
+        "Tox21_SR-MMP": {
+          "n_molecules": 5803,
+          "pos_rate": 0.158,
+          "binary_entropy_bits": 0.63,
+          "n_physchem_macros": 24,
+          "n_multidialect_macros": 48,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.9036,
+              "auroc_std": 0.014,
+              "auprc_mean": 0.5736,
+              "brier_mean": 0.0653,
+              "wall_ms_mean": 4066.6
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.8575,
+              "auroc_std": 0.0336,
+              "auprc_mean": 0.4255,
+              "brier_mean": 0.0767,
+              "wall_ms_mean": 234.4
+            },
+            "ZeroShot_PhysChem_Only": {
+              "auroc_mean": 0.857,
+              "auroc_std": 0.0207,
+              "auprc_mean": 0.4413,
+              "brier_mean": 0.0766,
+              "wall_ms_mean": 268.2
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.8371,
+              "auroc_std": 0.025,
+              "auprc_mean": 0.4258,
+              "brier_mean": 0.0779,
+              "wall_ms_mean": 222.4
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.904,
+              "auroc_std": 0.015,
+              "auprc_mean": 0.5617,
+              "brier_mean": 0.0664,
+              "wall_ms_mean": 7340.5
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 0,
+            "Crystal_Plus_LogitRes": 3,
+            "Joint_Injected_MPNN": 2
+          },
+          "shuffled_real_mol_null_fd_rate": 0.0,
+          "sample_seed42": {
+            "exprs": [
+              "SUM(SUB(x3, x8))",
+              "MEAN(MUL(x1, x5))",
+              "SUM(SUB(x1, x5))",
+              "SUM(MUL(x9, NBR_MEAN(x3)))",
+              "LOG1P_ABS(SUM(MUL(x8, x9)))",
+              "MEAN(MUL(x7, NBR_MEAN(x4)))",
+              "SUM(MUL(x3, NBR_SUM(x7)))",
+              "LOG1P_ABS(SUM(x2))"
+            ],
+            "n_from_macro": 6,
+            "n_from_scratch": 2
+          }
+        },
+        "Tox21_NR-AhR": {
+          "n_molecules": 6539,
+          "pos_rate": 0.1173,
+          "binary_entropy_bits": 0.522,
+          "n_physchem_macros": 24,
+          "n_multidialect_macros": 48,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.8871,
+              "auroc_std": 0.0138,
+              "auprc_mean": 0.5107,
+              "brier_mean": 0.0621,
+              "wall_ms_mean": 4368.3
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.8563,
+              "auroc_std": 0.0209,
+              "auprc_mean": 0.4043,
+              "brier_mean": 0.069,
+              "wall_ms_mean": 94.9
+            },
+            "ZeroShot_PhysChem_Only": {
+              "auroc_mean": 0.8484,
+              "auroc_std": 0.017,
+              "auprc_mean": 0.3723,
+              "brier_mean": 0.0712,
+              "wall_ms_mean": 82.8
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.8574,
+              "auroc_std": 0.0207,
+              "auprc_mean": 0.4018,
+              "brier_mean": 0.07,
+              "wall_ms_mean": 111.0
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.8794,
+              "auroc_std": 0.0126,
+              "auprc_mean": 0.5123,
+              "brier_mean": 0.0615,
+              "wall_ms_mean": 6768.8
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 0,
+            "Crystal_Plus_LogitRes": 3,
+            "Joint_Injected_MPNN": 2
+          },
+          "shuffled_real_mol_null_fd_rate": 0.0,
+          "sample_seed42": {
+            "exprs": [
+              "MEAN(SUB(x3, x4))",
+              "MEAN(MUL(x1, x8))",
+              "LOG1P_ABS(SUM(x1))",
+              "SUM(MUL(x1, x5))"
+            ],
+            "n_from_macro": 4,
+            "n_from_scratch": 0
+          }
+        },
+        "Tox21_SR-ARE": {
+          "n_molecules": 5824,
+          "pos_rate": 0.1616,
+          "binary_entropy_bits": 0.638,
+          "n_physchem_macros": 24,
+          "n_multidialect_macros": 48,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.7741,
+              "auroc_std": 0.0139,
+              "auprc_mean": 0.4132,
+              "brier_mean": 0.1118,
+              "wall_ms_mean": 2884.5
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.6681,
+              "auroc_std": 0.0322,
+              "auprc_mean": 0.2665,
+              "brier_mean": 0.1243,
+              "wall_ms_mean": 64.8
+            },
+            "ZeroShot_PhysChem_Only": {
+              "auroc_mean": 0.6655,
+              "auroc_std": 0.0228,
+              "auprc_mean": 0.2638,
+              "brier_mean": 0.1248,
+              "wall_ms_mean": 69.6
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.6748,
+              "auroc_std": 0.0192,
+              "auprc_mean": 0.2776,
+              "brier_mean": 0.1241,
+              "wall_ms_mean": 88.3
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.7508,
+              "auroc_std": 0.053,
+              "auprc_mean": 0.3775,
+              "brier_mean": 0.1149,
+              "wall_ms_mean": 6733.2
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 1,
+            "Crystal_Plus_LogitRes": 2,
+            "Joint_Injected_MPNN": 2
+          },
+          "shuffled_real_mol_null_fd_rate": 0.0,
+          "sample_seed42": {
+            "exprs": [
+              "SUM(MUL(x3, NBR_SUM(x3)))",
+              "SUM(SUB(x0, NBR_SUM(x1)))",
+              "MEAN(SUB(x3, x4))"
+            ],
+            "n_from_macro": 3,
+            "n_from_scratch": 0
+          }
+        },
+        "Tox21_SR-p53": {
+          "n_molecules": 6764,
+          "pos_rate": 0.0624,
+          "binary_entropy_bits": 0.337,
+          "n_physchem_macros": 24,
+          "n_multidialect_macros": 48,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.8177,
+              "auroc_std": 0.0217,
+              "auprc_mean": 0.2038,
+              "brier_mean": 0.0444,
+              "wall_ms_mean": 4194.6
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.797,
+              "auroc_std": 0.0197,
+              "auprc_mean": 0.1653,
+              "brier_mean": 0.0453,
+              "wall_ms_mean": 145.2
+            },
+            "ZeroShot_PhysChem_Only": {
+              "auroc_mean": 0.7544,
+              "auroc_std": 0.0297,
+              "auprc_mean": 0.144,
+              "brier_mean": 0.0451,
+              "wall_ms_mean": 76.8
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.7782,
+              "auroc_std": 0.017,
+              "auprc_mean": 0.1434,
+              "brier_mean": 0.0455,
+              "wall_ms_mean": 102.3
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.8054,
+              "auroc_std": 0.0192,
+              "auprc_mean": 0.1802,
+              "brier_mean": 0.0444,
+              "wall_ms_mean": 7884.7
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 2,
+            "Crystal_Plus_LogitRes": 2,
+            "Joint_Injected_MPNN": 1
+          },
+          "shuffled_real_mol_null_fd_rate": 0.0,
+          "sample_seed42": {
+            "exprs": [
+              "SUM(W_NBR_SUM(x5))",
+              "SUM(MUL(x9, NBR_MEAN(x3)))"
+            ],
+            "n_from_macro": 2,
+            "n_from_scratch": 0
+          }
+        },
+        "SIDER_Hepatobiliary": {
+          "n_molecules": 1391,
+          "pos_rate": 0.527,
+          "binary_entropy_bits": 0.998,
+          "n_physchem_macros": 24,
+          "n_multidialect_macros": 48,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.6437,
+              "auroc_std": 0.0387,
+              "auprc_mean": 0.6217,
+              "brier_mean": 0.2401,
+              "wall_ms_mean": 855.0
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.601,
+              "auroc_std": 0.0648,
+              "auprc_mean": 0.5862,
+              "brier_mean": 0.2464,
+              "wall_ms_mean": 32.6
+            },
+            "ZeroShot_PhysChem_Only": {
+              "auroc_mean": 0.5727,
+              "auroc_std": 0.0613,
+              "auprc_mean": 0.553,
+              "brier_mean": 0.2458,
+              "wall_ms_mean": 15.8
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.615,
+              "auroc_std": 0.0607,
+              "auprc_mean": 0.5882,
+              "brier_mean": 0.244,
+              "wall_ms_mean": 24.1
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.5874,
+              "auroc_std": 0.0568,
+              "auprc_mean": 0.5694,
+              "brier_mean": 0.2483,
+              "wall_ms_mean": 1518.6
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 4,
+            "Crystal_Plus_LogitRes": 1,
+            "Joint_Injected_MPNN": 0
+          },
+          "shuffled_real_mol_null_fd_rate": 0.0,
+          "sample_seed42": {
+            "exprs": [
+              "SUM(SUB(x5, x6))",
+              "MEAN(W_NBR_SUM(x14))"
+            ],
+            "n_from_macro": 1,
+            "n_from_scratch": 1
+          }
+        },
+        "SIDER_Cardiac": {
+          "n_molecules": 1391,
+          "pos_rate": 0.6887,
+          "binary_entropy_bits": 0.895,
+          "n_physchem_macros": 24,
+          "n_multidialect_macros": 48,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.6065,
+              "auroc_std": 0.0203,
+              "auprc_mean": 0.7152,
+              "brier_mean": 0.2279,
+              "wall_ms_mean": 778.2
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.5638,
+              "auroc_std": 0.058,
+              "auprc_mean": 0.6869,
+              "brier_mean": 0.2232,
+              "wall_ms_mean": 32.2
+            },
+            "ZeroShot_PhysChem_Only": {
+              "auroc_mean": 0.5226,
+              "auroc_std": 0.0451,
+              "auprc_mean": 0.6671,
+              "brier_mean": 0.2283,
+              "wall_ms_mean": 8.4
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.5,
+              "auroc_std": 0.0,
+              "auprc_mean": 0.6525,
+              "brier_mean": 0.2298,
+              "wall_ms_mean": 9.0
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.5638,
+              "auroc_std": 0.058,
+              "auprc_mean": 0.6869,
+              "brier_mean": 0.2232,
+              "wall_ms_mean": 1598.1
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 5,
+            "Crystal_Plus_LogitRes": 0,
+            "Joint_Injected_MPNN": 0
+          },
+          "shuffled_real_mol_null_fd_rate": 0.0,
+          "sample_seed42": {
+            "exprs": [
+              "MAX(W_NBR_SUM(x7))"
+            ],
+            "n_from_macro": 0,
+            "n_from_scratch": 1
+          }
+        },
+        "SIDER_Renal": {
+          "n_molecules": 1391,
+          "pos_rate": 0.6377,
+          "binary_entropy_bits": 0.945,
+          "n_physchem_macros": 24,
+          "n_multidialect_macros": 48,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.6397,
+              "auroc_std": 0.033,
+              "auprc_mean": 0.7149,
+              "brier_mean": 0.2271,
+              "wall_ms_mean": 642.3
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.5438,
+              "auroc_std": 0.0308,
+              "auprc_mean": 0.6477,
+              "brier_mean": 0.2364,
+              "wall_ms_mean": 24.0
+            },
+            "ZeroShot_PhysChem_Only": {
+              "auroc_mean": 0.5492,
+              "auroc_std": 0.0431,
+              "auprc_mean": 0.6542,
+              "brier_mean": 0.2362,
+              "wall_ms_mean": 11.7
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.5241,
+              "auroc_std": 0.0482,
+              "auprc_mean": 0.6354,
+              "brier_mean": 0.236,
+              "wall_ms_mean": 16.7
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.5699,
+              "auroc_std": 0.0472,
+              "auprc_mean": 0.6624,
+              "brier_mean": 0.235,
+              "wall_ms_mean": 1557.1
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 5,
+            "Crystal_Plus_LogitRes": 0,
+            "Joint_Injected_MPNN": 0
+          },
+          "shuffled_real_mol_null_fd_rate": 0.0,
+          "sample_seed42": {
+            "exprs": [
+              "SUM(SUB(x6, NBR_SUM(x1)))",
+              "LOG1P_ABS(SUM(x13))"
+            ],
+            "n_from_macro": 2,
+            "n_from_scratch": 0
+          }
+        },
+        "SIDER_Vascular": {
+          "n_molecules": 1391,
+          "pos_rate": 0.7735,
+          "binary_entropy_bits": 0.772,
+          "n_physchem_macros": 24,
+          "n_multidialect_macros": 48,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.5365,
+              "auroc_std": 0.0462,
+              "auprc_mean": 0.7687,
+              "brier_mean": 0.2009,
+              "wall_ms_mean": 509.4
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.5,
+              "auroc_std": 0.0,
+              "auprc_mean": 0.7399,
+              "brier_mean": 0.195,
+              "wall_ms_mean": 3.7
+            },
+            "ZeroShot_PhysChem_Only": {
+              "auroc_mean": 0.5,
+              "auroc_std": 0.0,
+              "auprc_mean": 0.7399,
+              "brier_mean": 0.195,
+              "wall_ms_mean": 4.0
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.5,
+              "auroc_std": 0.0,
+              "auprc_mean": 0.7399,
+              "brier_mean": 0.195,
+              "wall_ms_mean": 4.9
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.5,
+              "auroc_std": 0.0,
+              "auprc_mean": 0.7399,
+              "brier_mean": 0.195,
+              "wall_ms_mean": 931.5
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 5,
+            "Crystal_Plus_LogitRes": 0,
+            "Joint_Injected_MPNN": 0
+          },
+          "shuffled_real_mol_null_fd_rate": 0.0,
+          "sample_seed42": {
+            "exprs": [],
+            "n_from_macro": 0,
+            "n_from_scratch": 0
+          }
+        },
+        "BBBP": {
+          "n_molecules": 2037,
+          "pos_rate": 0.7658,
+          "binary_entropy_bits": 0.785,
+          "n_physchem_macros": 24,
+          "n_multidialect_macros": 48,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.8257,
+              "auroc_std": 0.0338,
+              "auprc_mean": 0.9179,
+              "brier_mean": 0.1236,
+              "wall_ms_mean": 743.9
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.8356,
+              "auroc_std": 0.0374,
+              "auprc_mean": 0.9271,
+              "brier_mean": 0.119,
+              "wall_ms_mean": 47.6
+            },
+            "ZeroShot_PhysChem_Only": {
+              "auroc_mean": 0.8242,
+              "auroc_std": 0.0338,
+              "auprc_mean": 0.9217,
+              "brier_mean": 0.1209,
+              "wall_ms_mean": 40.4
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.8296,
+              "auroc_std": 0.0293,
+              "auprc_mean": 0.9231,
+              "brier_mean": 0.1198,
+              "wall_ms_mean": 57.8
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.8265,
+              "auroc_std": 0.0371,
+              "auprc_mean": 0.9219,
+              "brier_mean": 0.1167,
+              "wall_ms_mean": 1387.2
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 4,
+            "Crystal_Plus_LogitRes": 0,
+            "Joint_Injected_MPNN": 1
+          },
+          "shuffled_real_mol_null_fd_rate": 0.0,
+          "sample_seed42": {
+            "exprs": [
+              "LOG1P_ABS(SUM(x1))",
+              "MEAN(MUL(x0, x9))"
+            ],
+            "n_from_macro": 2,
+            "n_from_scratch": 0
+          }
+        },
+        "BACE": {
+          "n_molecules": 1513,
+          "pos_rate": 0.4567,
+          "binary_entropy_bits": 0.995,
+          "n_physchem_macros": 24,
+          "n_multidialect_macros": 48,
+          "summary": {
+            "Pure_SparseMPNN_12ch": {
+              "auroc_mean": 0.7358,
+              "auroc_std": 0.072,
+              "auprc_mean": 0.6338,
+              "brier_mean": 0.2019,
+              "wall_ms_mean": 637.2
+            },
+            "Scratch_Crystal_Only": {
+              "auroc_mean": 0.6462,
+              "auroc_std": 0.0467,
+              "auprc_mean": 0.545,
+              "brier_mean": 0.2286,
+              "wall_ms_mean": 45.2
+            },
+            "ZeroShot_PhysChem_Only": {
+              "auroc_mean": 0.6236,
+              "auroc_std": 0.0543,
+              "auprc_mean": 0.5411,
+              "brier_mean": 0.2349,
+              "wall_ms_mean": 32.9
+            },
+            "ZeroShot_MultiDialect_Macro": {
+              "auroc_mean": 0.6427,
+              "auroc_std": 0.0705,
+              "auprc_mean": 0.557,
+              "brier_mean": 0.2269,
+              "wall_ms_mean": 52.2
+            },
+            "BiomedLangV9_EntropyMDL_Hybrid": {
+              "auroc_mean": 0.6602,
+              "auroc_std": 0.0523,
+              "auprc_mean": 0.5722,
+              "brier_mean": 0.2235,
+              "wall_ms_mean": 1362.4
+            }
+          },
+          "mdl_mode_counts": {
+            "Crystal_Only": 5,
+            "Crystal_Plus_LogitRes": 0,
+            "Joint_Injected_MPNN": 0
+          },
+          "shuffled_real_mol_null_fd_rate": 0.0,
+          "sample_seed42": {
+            "exprs": [
+              "LOG1P_ABS(SUM(x13))",
+              "SUM(MUL(x1, x5))"
+            ],
+            "n_from_macro": 2,
+            "n_from_scratch": 0
+          }
+        }
+      }
+    },
+    "total_wall_s": 613.5
+  },
+  "exp2_tripartite_biomed_kg": {
+    "task2a_drugbank_tripartite": {
+      "graph_stats": {
+        "n_drugs": 1514,
+        "n_ddi_edges": 48514,
+        "n_proteins": 1203,
+        "n_dti_links_on_ddi_drugs": 7905,
+        "n_drugs_with_dti": 1205,
+        "n_diseases": 5491,
+        "n_disease_links_on_ddi_drugs": 344629,
+        "n_drugs_with_disease": 1001,
+        "n_drugs_3way_overlap": 892
+      },
+      "transductive_edge_split": {
+        "summary": {
+          "SingleScale_DDI_Only": {
+            "auroc_mean": 0.9069,
+            "auroc_std": 0.0027,
+            "auprc_mean": 0.8982,
+            "brier_mean": 0.1234,
+            "wall_ms_mean": 375.5
+          },
+          "CrossScale_DDI_Plus_DTI": {
+            "auroc_mean": 0.9231,
+            "auroc_std": 0.0022,
+            "auprc_mean": 0.9151,
+            "brier_mean": 0.1111,
+            "wall_ms_mean": 436.3
+          },
+          "CrossScale_Tripartite_Crystal": {
+            "auroc_mean": 0.9245,
+            "auroc_std": 0.0023,
+            "auprc_mean": 0.916,
+            "brier_mean": 0.11,
+            "wall_ms_mean": 524.4
+          },
+          "CrossScale_Tripartite_Hybrid": {
+            "auroc_mean": 0.9344,
+            "auroc_std": 0.0018,
+            "auprc_mean": 0.9257,
+            "brier_mean": 0.1006,
+            "wall_ms_mean": 961.1
+          }
+        },
+        "shuffled_null_fd_rate": 0.0,
+        "sample_seed42_exprs": [
+          "LOG1P_ABS(CN_DDI)",
+          "MAX(CROSS_PATH_MEAN_PROT_DDI)",
+          "LOG1P_ABS(MUL(DEG_DDI_u, DEG_DDI_v))",
+          "LOG1P_ABS(ADD(DEG_PROT_u, DEG_PROT_v))",
+          "ADD(CROSS_PATH_MEAN_DIS_DDI)",
+          "LOG1P_ABS(CROSS_PATH_SUM_PROT_DDI)",
+          "DIV_SAFE(CN_PROT, SQRT_DEG+1)",
+          "LOG1P_ABS(MUL(DEG_DIS_u, DEG_DIS_v))"
+        ]
+      },
+      "inductive_cold_start_drug": {
+        "summary": {
+          "SingleScale_DDI_Only": {
+            "auroc_mean": 0.5,
+            "auroc_std": 0.0,
+            "auprc_mean": 0.5,
+            "brier_mean": 0.25,
+            "wall_ms_mean": 10.6
+          },
+          "CrossScale_DDI_Plus_DTI": {
+            "auroc_mean": 0.7384,
+            "auroc_std": 0.0204,
+            "auprc_mean": 0.7398,
+            "brier_mean": 0.2087,
+            "wall_ms_mean": 152.3
+          },
+          "CrossScale_Tripartite_Crystal": {
+            "auroc_mean": 0.7341,
+            "auroc_std": 0.0212,
+            "auprc_mean": 0.738,
+            "brier_mean": 0.211,
+            "wall_ms_mean": 152.5
+          },
+          "CrossScale_Tripartite_Hybrid": {
+            "auroc_mean": 0.7341,
+            "auroc_std": 0.0212,
+            "auprc_mean": 0.738,
+            "brier_mean": 0.211,
+            "wall_ms_mean": 309.4
+          }
+        },
+        "shuffled_null_fd_rate": 0.0,
+        "sample_seed42_exprs": [
+          "ADD(CROSS_PATH_MEAN_PROT_DDI)",
+          "ADD(CROSS_PATH_MEAN_DIS_DDI)",
+          "LOG1P_ABS(W_CN_AA_PROT)",
+          "DIV_SAFE(CN_PROT, SQRT_DEG+1)"
+        ]
+      }
+    },
+    "task2b_decagon_x_human_ppi": {
+      "graph_stats": {
+        "n_drugs": 284,
+        "n_genes": 21868,
+        "n_ppi_edges": 338636,
+        "n_dt_edges": 18690,
+        "n_decagon_genes_total": 3648,
+        "n_decagon_genes_in_ppi": 3318,
+        "gene_overlap_pct": 91.0
+      },
+      "transductive_edge_split": {
+        "summary": {
+          "SingleScale_DTI_Bipartite_Only": {
+            "auroc_mean": 0.9724,
+            "auroc_std": 0.0018,
+            "auprc_mean": 0.9762,
+            "brier_mean": 0.0585,
+            "wall_ms_mean": 180.4
+          },
+          "CrossScale_DTI_Plus_HumanPPI_Crystal": {
+            "auroc_mean": 0.9814,
+            "auroc_std": 0.0013,
+            "auprc_mean": 0.9841,
+            "brier_mean": 0.05,
+            "wall_ms_mean": 451.4
+          },
+          "CrossScale_DTI_Plus_HumanPPI_Hybrid": {
+            "auroc_mean": 0.9875,
+            "auroc_std": 0.0003,
+            "auprc_mean": 0.9878,
+            "brier_mean": 0.0416,
+            "wall_ms_mean": 610.0
+          }
+        },
+        "shuffled_null_fd_rate": 0.0,
+        "sample_seed42_exprs": [
+          "LOG1P_ABS(DT_3PATH_NORM)",
+          "LOG1P_ABS(PPI_2HOP_PATHWAY_SYM)",
+          "LOG1P_ABS(MUL(DEG_DRUG_DT, DEG_GENE_DT))",
+          "MUL(LOG1P_ABS(PPI_1HOP_AA), LOG1P_ABS(PPI_2HOP_SYM))",
+          "LOG1P_ABS(DT_3PATH_AA)",
+          "LOG1P_ABS(PPI_DEG_GENE)",
+          "DIV_SAFE(PPI_1HOP_CNT, DEG_DRUG_DT+1)",
+          "LOG1P_ABS(DEG_GENE_DT)",
+          "DIV_SAFE(DT_3PATH_AA, DEG_G+1)",
+          "LOG1P_ABS(DEG_DRUG_DT)"
+        ]
+      },
+      "inductive_cold_start_gene": {
+        "summary": {
+          "SingleScale_DTI_Bipartite_Only": {
+            "auroc_mean": 0.5,
+            "auroc_std": 0.0,
+            "auprc_mean": 0.5,
+            "brier_mean": 0.25,
+            "wall_ms_mean": 12.5
+          },
+          "CrossScale_DTI_Plus_HumanPPI_Crystal": {
+            "auroc_mean": 0.836,
+            "auroc_std": 0.0092,
+            "auprc_mean": 0.8391,
+            "brier_mean": 0.1663,
+            "wall_ms_mean": 272.9
+          },
+          "CrossScale_DTI_Plus_HumanPPI_Hybrid": {
+            "auroc_mean": 0.8786,
+            "auroc_std": 0.0138,
+            "auprc_mean": 0.8812,
+            "brier_mean": 0.1429,
+            "wall_ms_mean": 432.0
+          }
+        },
+        "shuffled_null_fd_rate": 0.0,
+        "sample_seed42_exprs": [
+          "LOG1P_ABS(PPI_2HOP_PATHWAY_SYM)",
+          "LOG1P_ABS(PPI_DEG_GENE)",
+          "LOG1P_ABS(DEG_DRUG_DT)",
+          "MUL(LOG1P_ABS(PPI_1HOP_AA), LOG1P_ABS(PPI_2HOP_SYM))",
+          "DIV_SAFE(PPI_1HOP_CNT, DEG_DRUG_DT+1)"
+        ]
+      }
+    },
+    "total_wall_s": 33.0
+  },
+  "exp3_large_protein_oncology": {
+    "datasets": {
+      "DD": {
+        "memory_stats": {
+          "n_graphs": 1178,
+          "n_total_nodes": 334925,
+          "n_edges": 1686092,
+          "v_mean": 284.3,
+          "v_max": 5748,
+          "n_raw_node_labels": 82,
+          "dense_adj_mb": 148470.1,
+          "sparse_gpu_mb": 61.5,
+          "mem_reduction_x": 2414.1
+        },
+        "n_classes": 2,
+        "n_candidates": 420,
+        "mean_crystal_terms": 5.4,
+        "mean_fluid_temp_T": 0.97,
+        "summary": {
+          "BagOfNodes_Linear": {
+            "auroc_mean": 0.8284,
+            "auroc_std": 0.0074,
+            "acc_mean": 0.764,
+            "acc_std": 0.0187,
+            "wall_ms_mean": 9.2
+          },
+          "Pure_SparseGNN_Matched": {
+            "auroc_mean": 0.8445,
+            "auroc_std": 0.0115,
+            "acc_mean": 0.7844,
+            "acc_std": 0.0185,
+            "wall_ms_mean": 4835.8
+          },
+          "BiomedLangV9_BlockMDL_Crystal": {
+            "auroc_mean": 0.7808,
+            "auroc_std": 0.0421,
+            "acc_mean": 0.7215,
+            "acc_std": 0.0356,
+            "wall_ms_mean": 55.3
+          },
+          "BiomedLangV9_TempCal_Hybrid": {
+            "auroc_mean": 0.8264,
+            "auroc_std": 0.0368,
+            "acc_mean": 0.7615,
+            "acc_std": 0.0352,
+            "wall_ms_mean": 9510.7
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 1,
+          "Crystal_Plus_LogitRes": 3,
+          "Joint_Injected_GNN": 1
+        },
+        "shuffled_null_fd_rate": 0.0,
+        "sample_fold0_exprs": [
+          "MAX(NBR_SUM(x2))",
+          "MEAN(x16)",
+          "MAX(x13)",
+          "MAX(x16)",
+          "MEAN(MUL(x1, NBR_MEAN(x4)))",
+          "MEAN(NBR_SUM(x6))",
+          "MAX(NBR_SUM(x3))",
+          "MAX(x18)",
+          "SUM(x14)",
+          "LOG1P_ABS(SUM(x8))",
+          "MEAN(MUL(x5, NBR_MEAN(x4)))",
+          "MAX(x3)"
+        ]
+      },
+      "NCI1": {
+        "memory_stats": {
+          "n_graphs": 4110,
+          "n_total_nodes": 122747,
+          "n_edges": 265506,
+          "v_mean": 29.9,
+          "v_max": 111,
+          "n_raw_node_labels": 37,
+          "dense_adj_mb": 193.2,
+          "sparse_gpu_mb": 17.16,
+          "mem_reduction_x": 11.3
+        },
+        "n_classes": 2,
+        "n_candidates": 420,
+        "mean_crystal_terms": 5.6,
+        "mean_fluid_temp_T": 1.07,
+        "summary": {
+          "BagOfNodes_Linear": {
+            "auroc_mean": 0.7299,
+            "auroc_std": 0.0177,
+            "acc_mean": 0.673,
+            "acc_std": 0.0107,
+            "wall_ms_mean": 19.4
+          },
+          "Pure_SparseGNN_Matched": {
+            "auroc_mean": 0.7899,
+            "auroc_std": 0.0142,
+            "acc_mean": 0.7085,
+            "acc_std": 0.0096,
+            "wall_ms_mean": 1644.8
+          },
+          "BiomedLangV9_BlockMDL_Crystal": {
+            "auroc_mean": 0.7092,
+            "auroc_std": 0.0124,
+            "acc_mean": 0.6472,
+            "acc_std": 0.0082,
+            "wall_ms_mean": 144.6
+          },
+          "BiomedLangV9_TempCal_Hybrid": {
+            "auroc_mean": 0.8149,
+            "auroc_std": 0.0178,
+            "acc_mean": 0.7443,
+            "acc_std": 0.0076,
+            "wall_ms_mean": 3434.4
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 0,
+          "Crystal_Plus_LogitRes": 4,
+          "Joint_Injected_GNN": 1
+        },
+        "shuffled_null_fd_rate": 0.0,
+        "sample_fold0_exprs": [
+          "MEAN(NBR_MAX(x1))",
+          "LOG1P_ABS(SUM(x0))",
+          "MAX(x1)",
+          "MAX(NBR_SUM(x27))"
+        ]
+      },
+      "ENZYMES": {
+        "memory_stats": {
+          "n_graphs": 600,
+          "n_total_nodes": 19580,
+          "n_edges": 74564,
+          "v_mean": 32.6,
+          "v_max": 126,
+          "n_raw_node_labels": 3,
+          "dense_adj_mb": 36.3,
+          "sparse_gpu_mb": 2.18,
+          "mem_reduction_x": 16.6
+        },
+        "n_classes": 6,
+        "n_candidates": 373,
+        "mean_crystal_terms": 4.4,
+        "mean_fluid_temp_T": 1.73,
+        "summary": {
+          "BagOfNodes_Linear": {
+            "auroc_mean": 0.7043,
+            "auroc_std": 0.0226,
+            "acc_mean": 0.3567,
+            "acc_std": 0.0642,
+            "wall_ms_mean": 15.6
+          },
+          "Pure_SparseGNN_Matched": {
+            "auroc_mean": 0.6881,
+            "auroc_std": 0.0514,
+            "acc_mean": 0.3283,
+            "acc_std": 0.0542,
+            "wall_ms_mean": 287.4
+          },
+          "BiomedLangV9_BlockMDL_Crystal": {
+            "auroc_mean": 0.5777,
+            "auroc_std": 0.0958,
+            "acc_mean": 0.2433,
+            "acc_std": 0.1062,
+            "wall_ms_mean": 85.2
+          },
+          "BiomedLangV9_TempCal_Hybrid": {
+            "auroc_mean": 0.7392,
+            "auroc_std": 0.0733,
+            "acc_mean": 0.4283,
+            "acc_std": 0.0802,
+            "wall_ms_mean": 714.2
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 0,
+          "Crystal_Plus_LogitRes": 0,
+          "Joint_Injected_GNN": 5
+        },
+        "shuffled_null_fd_rate": 0.0,
+        "sample_fold0_exprs": [
+          "MAX(NBR_SUM(x0))",
+          "LOG1P_ABS(SUM(x4))",
+          "LOG1P_ABS(SUM(x6))",
+          "LOG1P_ABS(SUM(x9))"
+        ]
+      },
+      "PROTEINS": {
+        "memory_stats": {
+          "n_graphs": 1113,
+          "n_total_nodes": 43471,
+          "n_edges": 162088,
+          "v_mean": 39.1,
+          "v_max": 620,
+          "n_raw_node_labels": 3,
+          "dense_adj_mb": 1632.1,
+          "sparse_gpu_mb": 3.63,
+          "mem_reduction_x": 449.1
+        },
+        "n_classes": 2,
+        "n_candidates": 277,
+        "mean_crystal_terms": 5.6,
+        "mean_fluid_temp_T": 1.11,
+        "summary": {
+          "BagOfNodes_Linear": {
+            "auroc_mean": 0.8075,
+            "auroc_std": 0.0171,
+            "acc_mean": 0.7556,
+            "acc_std": 0.0217,
+            "wall_ms_mean": 6.7
+          },
+          "Pure_SparseGNN_Matched": {
+            "auroc_mean": 0.8023,
+            "auroc_std": 0.0236,
+            "acc_mean": 0.7421,
+            "acc_std": 0.0219,
+            "wall_ms_mean": 623.4
+          },
+          "BiomedLangV9_BlockMDL_Crystal": {
+            "auroc_mean": 0.7898,
+            "auroc_std": 0.026,
+            "acc_mean": 0.7278,
+            "acc_std": 0.0258,
+            "wall_ms_mean": 46.3
+          },
+          "BiomedLangV9_TempCal_Hybrid": {
+            "auroc_mean": 0.8215,
+            "auroc_std": 0.016,
+            "acc_mean": 0.7565,
+            "acc_std": 0.022,
+            "wall_ms_mean": 1307.0
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 2,
+          "Crystal_Plus_LogitRes": 3,
+          "Joint_Injected_GNN": 0
+        },
+        "shuffled_null_fd_rate": 0.0,
+        "sample_fold0_exprs": [
+          "MAX(x1)",
+          "MAX(NBR_SUM(x0))",
+          "MAX(x3)",
+          "DIV_SAFE(SUM(x5), N_nodes+1)",
+          "MEAN(MUL(x3, NBR_SUM(x3)))",
+          "MEAN(x5)",
+          "LOG1P_ABS(SUM(x0))",
+          "SUM(MUL(x0, NBR_SUM(x1)))",
+          "MEAN(NBR_MAX(x4))",
+          "SUM(MUL(x1, x3))",
+          "LOG1P_ABS(SUM(x1))",
+          "SUM(MUL(x1, NBR_MEAN(x1)))"
+        ]
+      }
+    },
+    "total_wall_s": 115.0
+  },
+  "cross_scale_operator_reuse_map": {
+    "Scale2_SmallMol_Clinical_Tox_ADR": {
+      "NBR_MEAN": 15,
+      "NBR_SUM": 27,
+      "W_NBR_SUM": 15,
+      "NBR_MAX": 0,
+      "MUL": 48,
+      "SUB": 33,
+      "ADD": 0,
+      "DIV_SAFE": 1,
+      "LOG1P_ABS": 19,
+      "SUM": 88,
+      "MEAN": 34,
+      "MAX": 18,
+      "CROSS_PATH": 0,
+      "PPI_1HOP": 0,
+      "PPI_2HOP": 0
+    },
+    "Scale3_3DProteins_DD_NCI1_ENZYMES": {
+      "NBR_MEAN": 11,
+      "NBR_SUM": 26,
+      "W_NBR_SUM": 0,
+      "NBR_MAX": 9,
+      "MUL": 15,
+      "SUB": 0,
+      "ADD": 0,
+      "DIV_SAFE": 5,
+      "LOG1P_ABS": 16,
+      "SUM": 59,
+      "MEAN": 28,
+      "MAX": 57,
+      "CROSS_PATH": 0,
+      "PPI_1HOP": 0,
+      "PPI_2HOP": 0
+    },
+    "Scale4_DrugBank_Tripartite_KG": {
+      "NBR_MEAN": 0,
+      "NBR_SUM": 0,
+      "W_NBR_SUM": 0,
+      "NBR_MAX": 0,
+      "MUL": 2,
+      "SUB": 0,
+      "ADD": 4,
+      "DIV_SAFE": 2,
+      "LOG1P_ABS": 6,
+      "SUM": 1,
+      "MEAN": 4,
+      "MAX": 1,
+      "CROSS_PATH": 5,
+      "PPI_1HOP": 0,
+      "PPI_2HOP": 0
+    },
+    "Scale5_Decagon_x_HumanPPI_Interactome": {
+      "NBR_MEAN": 0,
+      "NBR_SUM": 0,
+      "W_NBR_SUM": 0,
+      "NBR_MAX": 0,
+      "MUL": 3,
+      "SUB": 0,
+      "ADD": 0,
+      "DIV_SAFE": 3,
+      "LOG1P_ABS": 12,
+      "SUM": 0,
+      "MEAN": 0,
+      "MAX": 0,
+      "CROSS_PATH": 0,
+      "PPI_1HOP": 4,
+      "PPI_2HOP": 4
+    }
+  },
+  "global_null_fd_audit": {
+    "n_regimes": 24,
+    "n_zero_fd_regimes": 24,
+    "max_fd_rate": 0.0,
+    "per_regime": {
+      "HIV_N_500": 0.0,
+      "HIV_N_2000": 0.0,
+      "HIV_N_8000": 0.0,
+      "HIV_N_20000": 0.0,
+      "HIV_N_FULL": 0.0,
+      "ClinTox_CT_TOX": 0.0,
+      "Tox21_SR-MMP": 0.0,
+      "Tox21_NR-AhR": 0.0,
+      "Tox21_SR-ARE": 0.0,
+      "Tox21_SR-p53": 0.0,
+      "SIDER_Hepatobiliary": 0.0,
+      "SIDER_Cardiac": 0.0,
+      "SIDER_Renal": 0.0,
+      "SIDER_Vascular": 0.0,
+      "BBBP": 0.0,
+      "BACE": 0.0,
+      "DrugBank_Transductive_DDI": 0.0,
+      "DrugBank_ColdStart_UnseenDrug": 0.0,
+      "Decagon_PPI_Transductive_DTI": 0.0,
+      "Decagon_PPI_ColdStart_UnseenGene": 0.0,
+      "Scale3_DD": 0.0,
+      "Scale3_NCI1": 0.0,
+      "Scale3_ENZYMES": 0.0,
+      "Scale3_PROTEINS": 0.0
+    }
+  },
+  "orchestrator_wall_s": 0.0
+}

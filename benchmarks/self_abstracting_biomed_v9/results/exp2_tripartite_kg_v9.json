@@ -1,0 +1,180 @@
+{
+  "task2a_drugbank_tripartite": {
+    "graph_stats": {
+      "n_drugs": 1514,
+      "n_ddi_edges": 48514,
+      "n_proteins": 1203,
+      "n_dti_links_on_ddi_drugs": 7905,
+      "n_drugs_with_dti": 1205,
+      "n_diseases": 5491,
+      "n_disease_links_on_ddi_drugs": 344629,
+      "n_drugs_with_disease": 1001,
+      "n_drugs_3way_overlap": 892
+    },
+    "transductive_edge_split": {
+      "summary": {
+        "SingleScale_DDI_Only": {
+          "auroc_mean": 0.9069,
+          "auroc_std": 0.0027,
+          "auprc_mean": 0.8982,
+          "brier_mean": 0.1234,
+          "wall_ms_mean": 375.5
+        },
+        "CrossScale_DDI_Plus_DTI": {
+          "auroc_mean": 0.9231,
+          "auroc_std": 0.0022,
+          "auprc_mean": 0.9151,
+          "brier_mean": 0.1111,
+          "wall_ms_mean": 436.3
+        },
+        "CrossScale_Tripartite_Crystal": {
+          "auroc_mean": 0.9245,
+          "auroc_std": 0.0023,
+          "auprc_mean": 0.916,
+          "brier_mean": 0.11,
+          "wall_ms_mean": 524.4
+        },
+        "CrossScale_Tripartite_Hybrid": {
+          "auroc_mean": 0.9344,
+          "auroc_std": 0.0018,
+          "auprc_mean": 0.9257,
+          "brier_mean": 0.1006,
+          "wall_ms_mean": 961.1
+        }
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_seed42_exprs": [
+        "LOG1P_ABS(CN_DDI)",
+        "MAX(CROSS_PATH_MEAN_PROT_DDI)",
+        "LOG1P_ABS(MUL(DEG_DDI_u, DEG_DDI_v))",
+        "LOG1P_ABS(ADD(DEG_PROT_u, DEG_PROT_v))",
+        "ADD(CROSS_PATH_MEAN_DIS_DDI)",
+        "LOG1P_ABS(CROSS_PATH_SUM_PROT_DDI)",
+        "DIV_SAFE(CN_PROT, SQRT_DEG+1)",
+        "LOG1P_ABS(MUL(DEG_DIS_u, DEG_DIS_v))"
+      ]
+    },
+    "inductive_cold_start_drug": {
+      "summary": {
+        "SingleScale_DDI_Only": {
+          "auroc_mean": 0.5,
+          "auroc_std": 0.0,
+          "auprc_mean": 0.5,
+          "brier_mean": 0.25,
+          "wall_ms_mean": 10.6
+        },
+        "CrossScale_DDI_Plus_DTI": {
+          "auroc_mean": 0.7384,
+          "auroc_std": 0.0204,
+          "auprc_mean": 0.7398,
+          "brier_mean": 0.2087,
+          "wall_ms_mean": 152.3
+        },
+        "CrossScale_Tripartite_Crystal": {
+          "auroc_mean": 0.7341,
+          "auroc_std": 0.0212,
+          "auprc_mean": 0.738,
+          "brier_mean": 0.211,
+          "wall_ms_mean": 152.5
+        },
+        "CrossScale_Tripartite_Hybrid": {
+          "auroc_mean": 0.7341,
+          "auroc_std": 0.0212,
+          "auprc_mean": 0.738,
+          "brier_mean": 0.211,
+          "wall_ms_mean": 309.4
+        }
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_seed42_exprs": [
+        "ADD(CROSS_PATH_MEAN_PROT_DDI)",
+        "ADD(CROSS_PATH_MEAN_DIS_DDI)",
+        "LOG1P_ABS(W_CN_AA_PROT)",
+        "DIV_SAFE(CN_PROT, SQRT_DEG+1)"
+      ]
+    }
+  },
+  "task2b_decagon_x_human_ppi": {
+    "graph_stats": {
+      "n_drugs": 284,
+      "n_genes": 21868,
+      "n_ppi_edges": 338636,
+      "n_dt_edges": 18690,
+      "n_decagon_genes_total": 3648,
+      "n_decagon_genes_in_ppi": 3318,
+      "gene_overlap_pct": 91.0
+    },
+    "transductive_edge_split": {
+      "summary": {
+        "SingleScale_DTI_Bipartite_Only": {
+          "auroc_mean": 0.9724,
+          "auroc_std": 0.0018,
+          "auprc_mean": 0.9762,
+          "brier_mean": 0.0585,
+          "wall_ms_mean": 180.4
+        },
+        "CrossScale_DTI_Plus_HumanPPI_Crystal": {
+          "auroc_mean": 0.9814,
+          "auroc_std": 0.0013,
+          "auprc_mean": 0.9841,
+          "brier_mean": 0.05,
+          "wall_ms_mean": 451.4
+        },
+        "CrossScale_DTI_Plus_HumanPPI_Hybrid": {
+          "auroc_mean": 0.9875,
+          "auroc_std": 0.0003,
+          "auprc_mean": 0.9878,
+          "brier_mean": 0.0416,
+          "wall_ms_mean": 610.0
+        }
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_seed42_exprs": [
+        "LOG1P_ABS(DT_3PATH_NORM)",
+        "LOG1P_ABS(PPI_2HOP_PATHWAY_SYM)",
+        "LOG1P_ABS(MUL(DEG_DRUG_DT, DEG_GENE_DT))",
+        "MUL(LOG1P_ABS(PPI_1HOP_AA), LOG1P_ABS(PPI_2HOP_SYM))",
+        "LOG1P_ABS(DT_3PATH_AA)",
+        "LOG1P_ABS(PPI_DEG_GENE)",
+        "DIV_SAFE(PPI_1HOP_CNT, DEG_DRUG_DT+1)",
+        "LOG1P_ABS(DEG_GENE_DT)",
+        "DIV_SAFE(DT_3PATH_AA, DEG_G+1)",
+        "LOG1P_ABS(DEG_DRUG_DT)"
+      ]
+    },
+    "inductive_cold_start_gene": {
+      "summary": {
+        "SingleScale_DTI_Bipartite_Only": {
+          "auroc_mean": 0.5,
+          "auroc_std": 0.0,
+          "auprc_mean": 0.5,
+          "brier_mean": 0.25,
+          "wall_ms_mean": 12.5
+        },
+        "CrossScale_DTI_Plus_HumanPPI_Crystal": {
+          "auroc_mean": 0.836,
+          "auroc_std": 0.0092,
+          "auprc_mean": 0.8391,
+          "brier_mean": 0.1663,
+          "wall_ms_mean": 272.9
+        },
+        "CrossScale_DTI_Plus_HumanPPI_Hybrid": {
+          "auroc_mean": 0.8786,
+          "auroc_std": 0.0138,
+          "auprc_mean": 0.8812,
+          "brier_mean": 0.1429,
+          "wall_ms_mean": 432.0
+        }
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_seed42_exprs": [
+        "LOG1P_ABS(PPI_2HOP_PATHWAY_SYM)",
+        "LOG1P_ABS(PPI_DEG_GENE)",
+        "LOG1P_ABS(DEG_DRUG_DT)",
+        "MUL(LOG1P_ABS(PPI_1HOP_AA), LOG1P_ABS(PPI_2HOP_SYM))",
+        "DIV_SAFE(PPI_1HOP_CNT, DEG_DRUG_DT+1)"
+      ]
+    }
+  },
+  "total_wall_s": 33.0
+}

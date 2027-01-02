@@ -1,0 +1,364 @@
+{
+  "datasets": {
+    "DD": {
+      "memory_stats": {
+        "n_graphs": 1178,
+        "n_total_nodes": 334925,
+        "n_edges": 1686092,
+        "v_mean": 284.3,
+        "v_max": 5748,
+        "n_raw_node_labels": 82,
+        "dense_adj_mb": 148470.1,
+        "sparse_gpu_mb": 61.5,
+        "mem_reduction_x": 2414.1
+      },
+      "n_classes": 2,
+      "n_candidates": 420,
+      "mean_crystal_terms": 5.4,
+      "mean_fluid_temp_T": 0.97,
+      "summary": {
+        "BagOfNodes_Linear": {
+          "auroc_mean": 0.8284,
+          "auroc_std": 0.0074,
+          "acc_mean": 0.764,
+          "acc_std": 0.0187,
+          "wall_ms_mean": 9.2
+        },
+        "Pure_SparseGNN_Matched": {
+          "auroc_mean": 0.8445,
+          "auroc_std": 0.0115,
+          "acc_mean": 0.7844,
+          "acc_std": 0.0185,
+          "wall_ms_mean": 4835.8
+        },
+        "BiomedLangV9_BlockMDL_Crystal": {
+          "auroc_mean": 0.7808,
+          "auroc_std": 0.0421,
+          "acc_mean": 0.7215,
+          "acc_std": 0.0356,
+          "wall_ms_mean": 55.3
+        },
+        "BiomedLangV9_TempCal_Hybrid": {
+          "auroc_mean": 0.8264,
+          "auroc_std": 0.0368,
+          "acc_mean": 0.7615,
+          "acc_std": 0.0352,
+          "wall_ms_mean": 9510.7
+        }
+      },
+      "mdl_mode_counts": {
+        "Crystal_Only": 1,
+        "Crystal_Plus_LogitRes": 3,
+        "Joint_Injected_GNN": 1
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_fold0_exprs": [
+        "MAX(NBR_SUM(x2))",
+        "MEAN(x16)",
+        "MAX(x13)",
+        "MAX(x16)",
+        "MEAN(MUL(x1, NBR_MEAN(x4)))",
+        "MEAN(NBR_SUM(x6))",
+        "MAX(NBR_SUM(x3))",
+        "MAX(x18)",
+        "SUM(x14)",
+        "LOG1P_ABS(SUM(x8))",
+        "MEAN(MUL(x5, NBR_MEAN(x4)))",
+        "MAX(x3)"
+      ]
+    },
+    "NCI1": {
+      "memory_stats": {
+        "n_graphs": 4110,
+        "n_total_nodes": 122747,
+        "n_edges": 265506,
+        "v_mean": 29.9,
+        "v_max": 111,
+        "n_raw_node_labels": 37,
+        "dense_adj_mb": 193.2,
+        "sparse_gpu_mb": 17.16,
+        "mem_reduction_x": 11.3
+      },
+      "n_classes": 2,
+      "n_candidates": 420,
+      "mean_crystal_terms": 5.6,
+      "mean_fluid_temp_T": 1.07,
+      "summary": {
+        "BagOfNodes_Linear": {
+          "auroc_mean": 0.7299,
+          "auroc_std": 0.0177,
+          "acc_mean": 0.673,
+          "acc_std": 0.0107,
+          "wall_ms_mean": 19.4
+        },
+        "Pure_SparseGNN_Matched": {
+          "auroc_mean": 0.7899,
+          "auroc_std": 0.0142,
+          "acc_mean": 0.7085,
+          "acc_std": 0.0096,
+          "wall_ms_mean": 1644.8
+        },
+        "BiomedLangV9_BlockMDL_Crystal": {
+          "auroc_mean": 0.7092,
+          "auroc_std": 0.0124,
+          "acc_mean": 0.6472,
+          "acc_std": 0.0082,
+          "wall_ms_mean": 144.6
+        },
+        "BiomedLangV9_TempCal_Hybrid": {
+          "auroc_mean": 0.8149,
+          "auroc_std": 0.0178,
+          "acc_mean": 0.7443,
+          "acc_std": 0.0076,
+          "wall_ms_mean": 3434.4
+        }
+      },
+      "mdl_mode_counts": {
+        "Crystal_Only": 0,
+        "Crystal_Plus_LogitRes": 4,
+        "Joint_Injected_GNN": 1
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_fold0_exprs": [
+        "MEAN(NBR_MAX(x1))",
+        "LOG1P_ABS(SUM(x0))",
+        "MAX(x1)",
+        "MAX(NBR_SUM(x27))"
+      ]
+    },
+    "ENZYMES": {
+      "memory_stats": {
+        "n_graphs": 600,
+        "n_total_nodes": 19580,
+        "n_edges": 74564,
+        "v_mean": 32.6,
+        "v_max": 126,
+        "n_raw_node_labels": 3,
+        "dense_adj_mb": 36.3,
+        "sparse_gpu_mb": 2.18,
+        "mem_reduction_x": 16.6
+      },
+      "n_classes": 6,
+      "n_candidates": 373,
+      "mean_crystal_terms": 4.4,
+      "mean_fluid_temp_T": 1.73,
+      "summary": {
+        "BagOfNodes_Linear": {
+          "auroc_mean": 0.7043,
+          "auroc_std": 0.0226,
+          "acc_mean": 0.3567,
+          "acc_std": 0.0642,
+          "wall_ms_mean": 15.6
+        },
+        "Pure_SparseGNN_Matched": {
+          "auroc_mean": 0.6881,
+          "auroc_std": 0.0514,
+          "acc_mean": 0.3283,
+          "acc_std": 0.0542,
+          "wall_ms_mean": 287.4
+        },
+        "BiomedLangV9_BlockMDL_Crystal": {
+          "auroc_mean": 0.5777,
+          "auroc_std": 0.0958,
+          "acc_mean": 0.2433,
+          "acc_std": 0.1062,
+          "wall_ms_mean": 85.2
+        },
+        "BiomedLangV9_TempCal_Hybrid": {
+          "auroc_mean": 0.7392,
+          "auroc_std": 0.0733,
+          "acc_mean": 0.4283,
+          "acc_std": 0.0802,
+          "wall_ms_mean": 714.2
+        }
+      },
+      "mdl_mode_counts": {
+        "Crystal_Only": 0,
+        "Crystal_Plus_LogitRes": 0,
+        "Joint_Injected_GNN": 5
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_fold0_exprs": [
+        "MAX(NBR_SUM(x0))",
+        "LOG1P_ABS(SUM(x4))",
+        "LOG1P_ABS(SUM(x6))",
+        "LOG1P_ABS(SUM(x9))"
+      ]
+    },
+    "PROTEINS": {
+      "memory_stats": {
+        "n_graphs": 1113,
+        "n_total_nodes": 43471,
+        "n_edges": 162088,
+        "v_mean": 39.1,
+        "v_max": 620,
+        "n_raw_node_labels": 3,
+        "dense_adj_mb": 1632.1,
+        "sparse_gpu_mb": 3.63,
+        "mem_reduction_x": 449.1
+      },
+      "n_classes": 2,
+      "n_candidates": 277,
+      "mean_crystal_terms": 5.6,
+      "mean_fluid_temp_T": 1.11,
+      "summary": {
+        "BagOfNodes_Linear": {
+          "auroc_mean": 0.8075,
+          "auroc_std": 0.0171,
+          "acc_mean": 0.7556,
+          "acc_std": 0.0217,
+          "wall_ms_mean": 6.7
+        },
+        "Pure_SparseGNN_Matched": {
+          "auroc_mean": 0.8023,
+          "auroc_std": 0.0236,
+          "acc_mean": 0.7421,
+          "acc_std": 0.0219,
+          "wall_ms_mean": 623.4
+        },
+        "BiomedLangV9_BlockMDL_Crystal": {
+          "auroc_mean": 0.7898,
+          "auroc_std": 0.026,
+          "acc_mean": 0.7278,
+          "acc_std": 0.0258,
+          "wall_ms_mean": 46.3
+        },
+        "BiomedLangV9_TempCal_Hybrid": {
+          "auroc_mean": 0.8215,
+          "auroc_std": 0.016,
+          "acc_mean": 0.7565,
+          "acc_std": 0.022,
+          "wall_ms_mean": 1307.0
+        }
+      },
+      "mdl_mode_counts": {
+        "Crystal_Only": 2,
+        "Crystal_Plus_LogitRes": 3,
+        "Joint_Injected_GNN": 0
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_fold0_exprs": [
+        "MAX(x1)",
+        "MAX(NBR_SUM(x0))",
+        "MAX(x3)",
+        "DIV_SAFE(SUM(x5), N_nodes+1)",
+        "MEAN(MUL(x3, NBR_SUM(x3)))",
+        "MEAN(x5)",
+        "LOG1P_ABS(SUM(x0))",
+        "SUM(MUL(x0, NBR_SUM(x1)))",
+        "MEAN(NBR_MAX(x4))",
+        "SUM(MUL(x1, x3))",
+        "LOG1P_ABS(SUM(x1))",
+        "SUM(MUL(x1, NBR_MEAN(x1)))"
+      ]
+    }
+  },
+  "selected_expr_corpus": [
+    "MAX(NBR_SUM(x2))",
+    "MEAN(x16)",
+    "MAX(x13)",
+    "MAX(x16)",
+    "MEAN(MUL(x1, NBR_MEAN(x4)))",
+    "MEAN(NBR_SUM(x6))",
+    "MAX(NBR_SUM(x3))",
+    "MAX(x18)",
+    "SUM(x14)",
+    "LOG1P_ABS(SUM(x8))",
+    "MEAN(MUL(x5, NBR_MEAN(x4)))",
+    "MAX(x3)",
+    "MEAN(x16)",
+    "MAX(NBR_SUM(x2))",
+    "MAX(x18)",
+    "SUM(MUL(x4, NBR_SUM(x4)))",
+    "MEAN(x16)",
+    "MAX(x18)",
+    "MAX(NBR_SUM(x2))",
+    "MAX(x16)",
+    "MEAN(x16)",
+    "MAX(NBR_SUM(x3))",
+    "MAX(x16)",
+    "MAX(NBR_SUM(x2))",
+    "SUM(x14)",
+    "MEAN(MUL(x1, NBR_MEAN(x4)))",
+    "MAX(NBR_SUM(x2))",
+    "MEAN(NBR_MAX(x1))",
+    "LOG1P_ABS(SUM(x0))",
+    "MAX(x1)",
+    "MAX(NBR_SUM(x27))",
+    "MEAN(NBR_MAX(x1))",
+    "LOG1P_ABS(SUM(x0))",
+    "MAX(NBR_SUM(x27))",
+    "MAX(x1)",
+    "SUM(MUL(x4, x27))",
+    "MEAN(NBR_MEAN(x4))",
+    "SUM(MUL(x0, NBR_MEAN(x3)))",
+    "SUM(NBR_MAX(x1))",
+    "LOG1P_ABS(SUM(x0))",
+    "MEAN(NBR_MAX(x1))",
+    "MAX(NBR_SUM(x27))",
+    "SUM(MUL(x0, NBR_MEAN(x3)))",
+    "MAX(x1)",
+    "SUM(MUL(x4, x27))",
+    "MEAN(NBR_MAX(x1))",
+    "MAX(NBR_SUM(x27))",
+    "LOG1P_ABS(N_nodes)",
+    "SUM(MUL(x0, NBR_MEAN(x2)))",
+    "MAX(x1)",
+    "SUM(NBR_MEAN(x3))",
+    "MEAN(NBR_MAX(x1))",
+    "LOG1P_ABS(SUM(x0))",
+    "MAX(NBR_SUM(x27))",
+    "MAX(x1)",
+    "MAX(NBR_SUM(x0))",
+    "LOG1P_ABS(SUM(x4))",
+    "LOG1P_ABS(SUM(x6))",
+    "LOG1P_ABS(SUM(x9))",
+    "MAX(NBR_SUM(x1))",
+    "MAX(NBR_SUM(x0))",
+    "LOG1P_ABS(SUM(x6))",
+    "MAX(x3)",
+    "MAX(NBR_SUM(x1))",
+    "LOG1P_ABS(SUM(x4))",
+    "MAX(x6)",
+    "LOG1P_ABS(SUM(x9))",
+    "MAX(x4)",
+    "MAX(NBR_SUM(x0))",
+    "MAX(NBR_SUM(x6))",
+    "MAX(x9)",
+    "MAX(x10)",
+    "MAX(NBR_SUM(x10))",
+    "SUM(NBR_MEAN(x6))",
+    "MAX(x13)",
+    "MEAN(NBR_MAX(x1))",
+    "MEAN(NBR_SUM(x9))",
+    "MAX(x1)",
+    "MAX(NBR_SUM(x0))",
+    "MAX(x3)",
+    "DIV_SAFE(SUM(x5), N_nodes+1)",
+    "MEAN(MUL(x3, NBR_SUM(x3)))",
+    "MEAN(x5)",
+    "LOG1P_ABS(SUM(x0))",
+    "SUM(MUL(x0, NBR_SUM(x1)))",
+    "MEAN(NBR_MAX(x4))",
+    "SUM(MUL(x1, x3))",
+    "LOG1P_ABS(SUM(x1))",
+    "SUM(MUL(x1, NBR_MEAN(x1)))",
+    "MAX(x3)",
+    "DIV_SAFE(SUM(x5), N_nodes+1)",
+    "MAX(x3)",
+    "DIV_SAFE(SUM(x5), N_nodes+1)",
+    "MEAN(NBR_MAX(x3))",
+    "LOG1P_ABS(SUM(x1))",
+    "MAX(x3)",
+    "DIV_SAFE(SUM(x5), N_nodes+1)",
+    "MAX(x1)",
+    "MAX(x2)",
+    "LOG1P_ABS(SUM(x0))",
+    "SUM(MUL(x0, NBR_MEAN(x1)))",
+    "MAX(x3)",
+    "MAX(x1)",
+    "DIV_SAFE(SUM(x5), N_nodes+1)",
+    "MEAN(MUL(x3, NBR_SUM(x3)))"
+  ],
+  "total_wall_s": 115.0
+}
