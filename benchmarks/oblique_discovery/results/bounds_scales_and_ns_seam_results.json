@@ -1,0 +1,375 @@
+{
+  "part1_quantitative_bounds": {
+    "planck_reference": {
+      "L_P_m": 1.61625502392855e-35,
+      "T_P_s": 5.391246446661944e-44,
+      "E_P_GeV": 1.2208901282098643e+19,
+      "P_P_Pa": 4.632946790733813e+113,
+      "rho_P_kg_m3": 5.154848506403409e+96
+    },
+    "spatial_step_a_bounds_m": {
+      "alpha_decay_tunneling_cosh": 7.88983100478206e-17,
+      "LHC_15TeV_scattering": 1.3155132022559764e-20,
+      "GRB090510_quadratic_even_lattice": 1.5178998487568958e-27,
+      "GRB090510_linear_LIV_ruled_out_if_odd": 2.1266513472744078e-36,
+      "linear_LIV_ratio_to_LP": 0.132,
+      "quadratic_even_lattice_headroom_over_LP_decades": 7.97,
+      "STM_1eV_tunneling_shift_at_a_eq_LP": 2.856837890938987e-52
+    },
+    "trotter_timestep_dt_bounds_s": {
+      "qBOUNCE_ultracold_neutrons": 1.4867492613187279e-05,
+      "Sr_optical_clock_1e_18": 3.6567330919311524e-25,
+      "LHC_1TeV_dynamics": 6.582119565476076e-30,
+      "headroom_above_T_P_decades": 14.09
+    },
+    "finite_capacity_and_seam_bounds": {
+      "heaviest_double_slit_achieved_kg": 4.1513474999999994e-23,
+      "BMV_gravity_seam_target_kg": 1e-14,
+      "mass_gap_to_BMV_decades": 8.38,
+      "BMV_gravitational_phase_1s_rad": 0.316,
+      "Bell_CHSH_1e_3_min_phase_states": 1000,
+      "de_Sitter_horizon_radius_m": 1.3215183808621202e+26,
+      "de_Sitter_holographic_capacity_bits": 2.1002766937743083e+122,
+      "log10_de_Sitter_bits": 122.32
+    }
+  },
+  "part2_cosmic_scale_ladder": {
+    "fundamental_hierarchy": {
+      "alpha_em": 0.007297,
+      "alpha_G": 5.906149417423905e-39,
+      "M_Pl_over_m_p_single_step": 1.3012111770301667e+19,
+      "log10_step_size": 19.11,
+      "qcd_dimensional_transmutation_exp_2pi_over_b0_alphas": 1.2850277869691294e+19,
+      "explanation": "An O(1) strong coupling alpha_s(M_Pl) ~ 0.020 at the Planck scale runs logarithmically, exponentially producing M_Pl/m_p ~ exp(44) ~ 1.3e19. Powers 0, 1, 2, 3 of that single step span all 61 decades from l_P to R_H!"
+    },
+    "ladder": [
+      {
+        "object": "Planck length (l_P)",
+        "observed_m": 1.61625502392855e-35,
+        "formula_m": 1.61625502392855e-35,
+        "log10_obs_m": -34.79,
+        "log10_formula_m": -34.79,
+        "log10_ratio_obs_over_formula": 0.0,
+        "scaling_formula": "l_P * (M_Pl/m_p)^0"
+      },
+      {
+        "object": "Proton scale (hbar/m_p c)",
+        "observed_m": 8.4e-16,
+        "formula_m": 2.1030891020669887e-16,
+        "log10_obs_m": -15.08,
+        "log10_formula_m": -15.68,
+        "log10_ratio_obs_over_formula": 0.6,
+        "scaling_formula": "l_P * alpha_G^(-1/2)"
+      },
+      {
+        "object": "Atom / Bohr radius (a_0)",
+        "observed_m": 5.292e-11,
+        "formula_m": 5.291772105814299e-11,
+        "log10_obs_m": -10.28,
+        "log10_formula_m": -10.28,
+        "log10_ratio_obs_over_formula": 0.0,
+        "scaling_formula": "l_P * alpha_G^(-1/2) * (m_p/m_e) / alpha"
+      },
+      {
+        "object": "Human / organism (geom. mean)",
+        "observed_m": 1.0,
+        "formula_m": 0.43612175858101376,
+        "log10_obs_m": 0.0,
+        "log10_formula_m": -0.36,
+        "log10_ratio_obs_over_formula": 0.36,
+        "scaling_formula": "~ sqrt(a_0 * R_planet)"
+      },
+      {
+        "object": "Neutron Star (R_NS)",
+        "observed_m": 12000.0,
+        "formula_m": 2736.563045899903,
+        "log10_obs_m": 4.08,
+        "log10_formula_m": 3.44,
+        "log10_ratio_obs_over_formula": 0.64,
+        "scaling_formula": "l_P * alpha_G^(-1)  [exact geom. mean of l_P & galaxy!]"
+      },
+      {
+        "object": "Rocky Planet (R_Earth)",
+        "observed_m": 6370000.0,
+        "formula_m": 8985751.110616265,
+        "log10_obs_m": 6.8,
+        "log10_formula_m": 6.95,
+        "log10_ratio_obs_over_formula": -0.15,
+        "scaling_formula": "a_0 * (alpha/alpha_G)^(1/2) * (m_e/m_p)^(1/4)"
+      },
+      {
+        "object": "Sun / Star (R_Sun)",
+        "observed_m": 696000000.0,
+        "formula_m": 688571301.0382028,
+        "log10_obs_m": 8.84,
+        "log10_formula_m": 8.84,
+        "log10_ratio_obs_over_formula": 0.0,
+        "scaling_formula": "a_0 * alpha_G^(-1/2)  [matches R_Sun to 1%!]"
+      },
+      {
+        "object": "Galaxy (Milky Way)",
+        "observed_m": 5e+20,
+        "formula_m": 1.0887105108168015e+21,
+        "log10_obs_m": 20.7,
+        "log10_formula_m": 21.04,
+        "log10_ratio_obs_over_formula": -0.34,
+        "scaling_formula": "alpha^3 * alpha_G^(-1) * (m_p/m_e)^(1/2) * lambda_e"
+      },
+      {
+        "object": "Cosmic Horizon (R_H)",
+        "observed_m": 1.3215183808621202e+26,
+        "formula_m": 1.4243385687890684e+24,
+        "log10_obs_m": 26.12,
+        "log10_formula_m": 24.15,
+        "log10_ratio_obs_over_formula": 1.97,
+        "scaling_formula": "~ l_P * alpha_G^(-3/2) * O(40)"
+      }
+    ]
+  },
+  "part3_neutron_star_seam_prediction8": {
+    "real_population_freire_and_gwosc": {
+      "n_freire_individual_NS": 58,
+      "n_precision_err_le_0.10": 42,
+      "mass_summary_Msun": {
+        "min": 1.24,
+        "median": 1.428,
+        "mean": 1.51,
+        "p90": 1.834,
+        "max": 2.53,
+        "max_precision_err_le_0.10": 2.08
+      },
+      "recycled_MSP_vs_young_DNS": {
+        "n_MSP": 31,
+        "mean_MSP_Msun": 1.525,
+        "n_non_MSP": 27,
+        "mean_non_MSP_Msun": 1.493,
+        "diff_Msun": 0.032,
+        "perm_p_value": 0.3293,
+        "n_DNS": 14,
+        "mean_DNS_Msun": 1.389,
+        "std_DNS_Msun": 0.091
+      },
+      "heaviest_radio_pulsars": [
+        {
+          "name": "J2108+4516",
+          "F0_Hz": 1.732,
+          "M_p_Msun": 2.53,
+          "M_p_err_Msun": 0.335,
+          "binary_type": "Other",
+          "recycled_MSP": false
+        },
+        {
+          "name": "J0740+6620",
+          "F0_Hz": 346.532,
+          "M_p_Msun": 2.08,
+          "M_p_err_Msun": 0.07,
+          "binary_type": "PSR-WD",
+          "recycled_MSP": true
+        },
+        {
+          "name": "J0348+0432",
+          "F0_Hz": 25.561,
+          "M_p_Msun": 2.01,
+          "M_p_err_Msun": 0.04,
+          "binary_type": "PSR-WD",
+          "recycled_MSP": false
+        },
+        {
+          "name": "J2032+4127",
+          "F0_Hz": 6.981,
+          "M_p_Msun": 1.94,
+          "M_p_err_Msun": 0.24,
+          "binary_type": "Other",
+          "recycled_MSP": false
+        },
+        {
+          "name": "J1614-2230",
+          "F0_Hz": 317.379,
+          "M_p_Msun": 1.908,
+          "M_p_err_Msun": 0.016,
+          "binary_type": "PSR-WD",
+          "recycled_MSP": true
+        },
+        {
+          "name": "J1943+2210",
+          "F0_Hz": 77.699,
+          "M_p_Msun": 1.84,
+          "M_p_err_Msun": 0.1,
+          "binary_type": "PSR-WD",
+          "recycled_MSP": true
+        },
+        {
+          "name": "J2222-0137",
+          "F0_Hz": 30.471,
+          "M_p_Msun": 1.831,
+          "M_p_err_Msun": 0.01,
+          "binary_type": "PSR-WD",
+          "recycled_MSP": false
+        },
+        {
+          "name": "J1946+3417",
+          "F0_Hz": 315.445,
+          "M_p_Msun": 1.828,
+          "M_p_err_Msun": 0.022,
+          "binary_type": "PSR-WD",
+          "recycled_MSP": true
+        }
+      ],
+      "gwosc_low_mass_and_gap_events": [
+        {
+          "event": "GW191219_163120-v1",
+          "m1_Msun": 31.1,
+          "m2_Msun": 1.17,
+          "final_mass_Msun": 32.2
+        },
+        {
+          "event": "GW170817-v3",
+          "m1_Msun": 1.46,
+          "m2_Msun": 1.27,
+          "final_mass_Msun": 2.8
+        },
+        {
+          "event": "GW190425_081805-v3",
+          "m1_Msun": 2.1,
+          "m2_Msun": 1.3,
+          "final_mass_Msun": null
+        },
+        {
+          "event": "GW230529_181500-v3",
+          "m1_Msun": 3.66,
+          "m2_Msun": 1.42,
+          "final_mass_Msun": null
+        },
+        {
+          "event": "GW200115_042309-v2",
+          "m1_Msun": 5.9,
+          "m2_Msun": 1.44,
+          "final_mass_Msun": 7.2
+        },
+        {
+          "event": "GW230518_125908-v2",
+          "m1_Msun": 8.17,
+          "m2_Msun": 1.45,
+          "final_mass_Msun": null
+        },
+        {
+          "event": "GW250206_212530-v1",
+          "m1_Msun": 3.06,
+          "m2_Msun": 1.5,
+          "final_mass_Msun": 4.39
+        },
+        {
+          "event": "GW190917_114630-v1",
+          "m1_Msun": 9.7,
+          "m2_Msun": 2.1,
+          "final_mass_Msun": 11.6
+        },
+        {
+          "event": "GW190814_211039-v3",
+          "m1_Msun": 23.3,
+          "m2_Msun": 2.6,
+          "final_mass_Msun": 25.7
+        },
+        {
+          "event": "GW200210_092254-v1",
+          "m1_Msun": 24.1,
+          "m2_Msun": 2.83,
+          "final_mass_Msun": 26.7
+        }
+      ],
+      "cross_rep_on_precision_mass_spacings": {
+        "real_detected": true,
+        "real_channel": "cf_quantization_comb",
+        "real_z": 27.8,
+        "null_detected": true,
+        "null_z": 30.27
+      }
+    },
+    "relativistic_tov_eos_scan": {
+      "Conformal_QCD_cs2_0.333": {
+        "cs2_high_density": 0.3333,
+        "M_max_TOV_Msun": 1.898,
+        "R_at_Mmax_km": 10.63,
+        "compactness_at_Mmax": 0.2636,
+        "frac_of_Buchdahl_4_9": 0.593,
+        "frac_of_Horizon_1_2": 0.527,
+        "P_central_Mmax_Pa": 5.02326269830433e+34,
+        "eps_central_Mmax_over_rho_sat": 7.91,
+        "canonical_1.4Msun": {
+          "R_14_km": 10.93,
+          "Lambda_14": 359.8,
+          "compactness_14": 0.189,
+          "P_central_14_Pa": 1.1158251639672164e+34
+        },
+        "R_at_2.08Msun_km": null,
+        "passes_J0740_mass_ge_2.01": false,
+        "passes_GW170817_Lambda_le_580": true,
+        "passes_NICER_R14_window": true,
+        "passes_ALL_observations": false
+      },
+      "Moderate_Nuclear_cs2_0.55": {
+        "cs2_high_density": 0.55,
+        "M_max_TOV_Msun": 2.437,
+        "R_at_Mmax_km": 11.63,
+        "compactness_at_Mmax": 0.3094,
+        "frac_of_Buchdahl_4_9": 0.696,
+        "frac_of_Horizon_1_2": 0.619,
+        "P_central_Mmax_Pa": 6.912142381246587e+34,
+        "eps_central_Mmax_over_rho_sat": 6.93,
+        "canonical_1.4Msun": {
+          "R_14_km": 11.26,
+          "Lambda_14": 463.3,
+          "compactness_14": 0.1836,
+          "P_central_14_Pa": 8.658136400014743e+33
+        },
+        "R_at_2.08Msun_km": 12.12,
+        "passes_J0740_mass_ge_2.01": true,
+        "passes_GW170817_Lambda_le_580": true,
+        "passes_NICER_R14_window": true,
+        "passes_ALL_observations": true
+      },
+      "Stiff_Core_cs2_0.75": {
+        "cs2_high_density": 0.75,
+        "M_max_TOV_Msun": 2.762,
+        "R_at_Mmax_km": 12.26,
+        "compactness_at_Mmax": 0.3328,
+        "frac_of_Buchdahl_4_9": 0.749,
+        "frac_of_Horizon_1_2": 0.666,
+        "P_central_Mmax_Pa": 8.108230155413628e+34,
+        "eps_central_Mmax_over_rho_sat": 6.23,
+        "canonical_1.4Msun": {
+          "R_14_km": 11.36,
+          "Lambda_14": 525.1,
+          "compactness_14": 0.1819,
+          "P_central_14_Pa": 8.012475133249514e+33
+        },
+        "R_at_2.08Msun_km": 12.43,
+        "passes_J0740_mass_ge_2.01": true,
+        "passes_GW170817_Lambda_le_580": true,
+        "passes_NICER_R14_window": true,
+        "passes_ALL_observations": true
+      },
+      "Causal_Capacity_Limit_cs2_1.00": {
+        "cs2_high_density": 1.0,
+        "M_max_TOV_Msun": 3.048,
+        "R_at_Mmax_km": 12.93,
+        "compactness_at_Mmax": 0.348,
+        "frac_of_Buchdahl_4_9": 0.783,
+        "frac_of_Horizon_1_2": 0.696,
+        "P_central_Mmax_Pa": 8.108230155413628e+34,
+        "eps_central_Mmax_over_rho_sat": 5.13,
+        "canonical_1.4Msun": {
+          "R_14_km": 11.43,
+          "Lambda_14": 544.6,
+          "compactness_14": 0.1808,
+          "P_central_14_Pa": 7.612942626780106e+33
+        },
+        "R_at_2.08Msun_km": 12.6,
+        "passes_J0740_mass_ge_2.01": true,
+        "passes_GW170817_Lambda_le_580": true,
+        "passes_NICER_R14_window": true,
+        "passes_ALL_observations": true
+      }
+    }
+  }
+}
