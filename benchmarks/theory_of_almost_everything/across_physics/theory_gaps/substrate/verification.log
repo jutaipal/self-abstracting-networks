@@ -28,6 +28,11 @@ san/hasa/frame_consolidator.py: OK
 'Controller.bothScales' depends on axioms: [propext]
 'Controller.shamNull' depends on axioms: [propext]
 'Controller.residualBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nesting.swapFactor' depends on axioms: [propext]
+'Nesting.adjacent' depends on axioms: [propext]
+'Nesting.exactStep' does not depend on any axioms
+'Nesting.compose' depends on axioms: [propext]
+'Nesting.conservedButNotClosed' depends on axioms: [propext, Quot.sound]
 Delft A 0 0.06639598758060661 0.4811203937157689 1.0 0.45075 1.0
 Delft A 1 -0.04554079696394686 0.7065737302695078 1.0 0.69505 1.0
 Delft B 0 -0.0578210590383445 0.5776881252402956 1.0 0.56745 1.0
@@ -46,6 +51,7 @@ Vienna8 B 0 -2.719257346871066e-07 0.5279886676947166 1.0 None None
 Vienna8 B 1 -3.790181859056937e-07 0.5488718073955068 1.0 None None
 872013 max active p 6.407773162547687e-32 min sham p 0.09689057838944988
 872041 max active p 6.773449308010613e-30 min sham p 0.5779585051937922
+{'observed_gain': 15.929544371278771, 'flat_bits': 56, 'prior_bits': 40.07045562872123, 'dictionary_bits': 36, 'all_permutations': 120, 'at_least': 72, 'order_p': 0.6, 'exact_size_matched_ties': 24, 'count_matched_assignments': {'219172181114880000/3511678563811': 78}}
 Reproduced world-872013.csv
 Reproduced world-872041.csv
 Reproduced design.json
@@ -55,4 +61,5 @@ Reproduced force.json
 Reproduced controls.json
 Reproduced wave.json
 Reproduced visibility.json
+Reproduced order.json
 Reproduced independence.json

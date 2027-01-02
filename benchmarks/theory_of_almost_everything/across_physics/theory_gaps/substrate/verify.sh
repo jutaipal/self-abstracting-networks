@@ -12,24 +12,24 @@ python3 -c 'import sys,numpy,scipy;print(sys.version.split()[0],numpy.__version_
 (cd "$root" && sha256sum -c "$here/../finite_composition/INPUTS.sha256")
 (cd "$here/../sharing" && "$LEAN" -DwarningAsError=true -o "$tmp/Interface.olean" Interface.lean > "$tmp/dep.log")
 cd "$here"
-for src in World Minimum Controller
+for src in World Minimum Controller Nesting
 do
     "$LEAN" -DwarningAsError=true -o "$tmp/$src.olean" "$src.lean" >> "$tmp/log"
 done
-if grep -E 'sorryAx|^axiom |native_decide|\bsorry\b' "$tmp/dep.log" "$tmp/log" World.lean Minimum.lean Controller.lean
+if grep -E 'sorryAx|^axiom |native_decide|\bsorry\b' "$tmp/dep.log" "$tmp/log" World.lean Minimum.lean Controller.lean Nesting.lean
 then
     exit 1
 fi
-test "$(grep -c '^.\w*\.' "$tmp/log")" -eq 18
+test "$(grep -c '^.\w*\.' "$tmp/log")" -eq 23
 cat "$tmp/log"
 python3 design.py "$tmp/design.json"
 python3 simulate.py "$tmp"
 python3 marginal.py "$tmp"
-for study in force controls wave visibility
+for study in force controls wave visibility order
 do
     python3 "$study.py" "$tmp/$study.json"
 done
-for file in world-872013.csv world-872041.csv design.json simulation.json marginal.json force.json controls.json wave.json visibility.json
+for file in world-872013.csv world-872041.csv design.json simulation.json marginal.json force.json controls.json wave.json visibility.json order.json
 do
     cmp "$file" "$tmp/$file"
     echo "Reproduced $file"
