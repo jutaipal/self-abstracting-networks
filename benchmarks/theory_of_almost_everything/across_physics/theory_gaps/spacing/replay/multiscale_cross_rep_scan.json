@@ -1,0 +1,243 @@
+{
+  "detector_config": {
+    "n_mdl_generators": 37,
+    "generator_kraft_sum": 0.97168,
+    "total_indexed_teeth": 3598102,
+    "channels": [
+      "1_digit_comb (37 Kraft-MDL generators)",
+      "2_ordinal_dynamical_comb (PE4/PE5 + 8-mers)",
+      "3_dual_spectral_sparsity_comb (rank-FFT)",
+      "4_cf_quantization_comb (Khinchin/Gauss-Kuzmin)",
+      "5_graph_origin_comb (reverse lattice-hop & ultrametric)"
+    ]
+  },
+  "scales": {
+    "1_nuclear_AME2020_liquid_drop_peeled_residual": {
+      "n_measured_nuclides_total": 2509,
+      "n_scanned": 800,
+      "real": {
+        "detected": true,
+        "winning_channel": "ordinal_dynamical_comb",
+        "confidence_z": 48.66,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "fibonacci_word",
+          "matched_bits": 24,
+          "mdl_gain_bits": -2.58,
+          "detected": false
+        },
+        "ordinal_z": 48.66,
+        "spectral_z": 22.32,
+        "cf_khinchin": 2.6203,
+        "cf_z": 0.1,
+        "graph_lattice_z": -1.33,
+        "graph_ultra_z": 0.63,
+        "replicated_spacing": false,
+        "shape_only_original_gate": false,
+        "graph_identified": false
+      },
+      "shuffled_null": {
+        "detected": false,
+        "winning_channel": "none",
+        "confidence_z": 0.46,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "zeta2",
+          "matched_bits": 25,
+          "mdl_gain_bits": -3.58,
+          "detected": false
+        },
+        "ordinal_z": 0.46,
+        "spectral_z": -0.28,
+        "cf_khinchin": 2.662,
+        "cf_z": -0.04,
+        "graph_lattice_z": -1.02,
+        "graph_ultra_z": -1.01,
+        "replicated_spacing": false,
+        "shape_only_original_gate": false,
+        "graph_identified": false
+      }
+    },
+    "2a_atomic_NIST_HI_level_spacings": {
+      "n_levels": 106,
+      "n_spacings": 105,
+      "real": {
+        "detected": true,
+        "winning_channel": "ordinal_dynamical_comb",
+        "confidence_z": 19.82,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "phi",
+          "matched_bits": 24,
+          "mdl_gain_bits": -10.0,
+          "detected": false
+        },
+        "ordinal_z": 19.82,
+        "spectral_z": 6.97,
+        "cf_khinchin": 3.0485,
+        "cf_z": -0.03,
+        "graph_lattice_z": 19.77,
+        "graph_ultra_z": 18.36,
+        "replicated_spacing": false,
+        "shape_only_original_gate": true,
+        "graph_identified": false
+      },
+      "shuffled_null": {
+        "detected": false,
+        "winning_channel": "none",
+        "confidence_z": 16.45,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "cf_1_3",
+          "matched_bits": 25,
+          "mdl_gain_bits": -9.58,
+          "detected": false
+        },
+        "ordinal_z": 0.95,
+        "spectral_z": 0.83,
+        "cf_khinchin": 3.0485,
+        "cf_z": 0.0,
+        "graph_lattice_z": 16.45,
+        "graph_ultra_z": 13.01,
+        "replicated_spacing": false,
+        "shape_only_original_gate": true,
+        "graph_identified": false
+      }
+    },
+    "2b_atomic_NIST_FeI_level_spacings": {
+      "n_levels": 846,
+      "n_spacings_scanned": 800,
+      "real": {
+        "detected": true,
+        "winning_channel": "dual_spectral_sparsity_comb",
+        "confidence_z": 55.74,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "champernowne2",
+          "matched_bits": 25,
+          "mdl_gain_bits": -14.0,
+          "detected": false
+        },
+        "ordinal_z": 10.75,
+        "spectral_z": 55.74,
+        "cf_khinchin": 2.9035,
+        "cf_z": 0.04,
+        "graph_lattice_z": 21.73,
+        "graph_ultra_z": 9.54,
+        "replicated_spacing": false,
+        "shape_only_original_gate": true,
+        "graph_identified": false
+      },
+      "shuffled_null": {
+        "detected": false,
+        "winning_channel": "none",
+        "confidence_z": 19.9,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "phi",
+          "matched_bits": 25,
+          "mdl_gain_bits": -15.0,
+          "detected": false
+        },
+        "ordinal_z": 1.4,
+        "spectral_z": 0.98,
+        "cf_khinchin": 2.9513,
+        "cf_z": 0.39,
+        "graph_lattice_z": 19.9,
+        "graph_ultra_z": 8.63,
+        "replicated_spacing": false,
+        "shape_only_original_gate": true,
+        "graph_identified": false
+      }
+    },
+    "4_planetary_NASA_multiplanet_period_ratios": {
+      "n_adjacent_pairs": 1367,
+      "real": {
+        "detected": false,
+        "winning_channel": "none",
+        "confidence_z": 3.61,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "ln2",
+          "matched_bits": 24,
+          "mdl_gain_bits": -14.58,
+          "detected": false
+        },
+        "ordinal_z": 1.89,
+        "spectral_z": 1.41,
+        "cf_khinchin": 2.6305,
+        "cf_z": -0.01,
+        "graph_lattice_z": 3.61,
+        "graph_ultra_z": 2.6,
+        "replicated_spacing": false,
+        "shape_only_original_gate": false,
+        "graph_identified": false
+      },
+      "shuffled_null": {
+        "detected": false,
+        "winning_channel": "none",
+        "confidence_z": 4.12,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "sqrt14",
+          "matched_bits": 24,
+          "mdl_gain_bits": -14.58,
+          "detected": false
+        },
+        "ordinal_z": 0.94,
+        "spectral_z": 0.9,
+        "cf_khinchin": 2.6332,
+        "cf_z": 0.07,
+        "graph_lattice_z": 4.12,
+        "graph_ultra_z": 1.65,
+        "replicated_spacing": false,
+        "shape_only_original_gate": false,
+        "graph_identified": false
+      }
+    },
+    "5_gravity_GW150914_H1_postmerger_vs_offsource": {
+      "post_merger_256Hz": {
+        "detected": true,
+        "winning_channel": "dual_spectral_sparsity_comb",
+        "confidence_z": 10.57,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "sqrt2",
+          "matched_bits": 24,
+          "mdl_gain_bits": -8.0,
+          "detected": false
+        },
+        "ordinal_z": 10.05,
+        "spectral_z": 10.57,
+        "cf_khinchin": 2.7153,
+        "cf_z": -0.08,
+        "graph_lattice_z": 0.81,
+        "graph_ultra_z": -0.19,
+        "replicated_spacing": false,
+        "shape_only_original_gate": false,
+        "graph_identified": false
+      },
+      "off_source_256Hz_control": {
+        "detected": true,
+        "winning_channel": "ordinal_dynamical_comb",
+        "confidence_z": 12.12,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "sqrt2",
+          "matched_bits": 25,
+          "mdl_gain_bits": -6.0,
+          "detected": false
+        },
+        "ordinal_z": 12.12,
+        "spectral_z": 9.39,
+        "cf_khinchin": 2.6914,
+        "cf_z": 0.06,
+        "graph_lattice_z": -0.15,
+        "graph_ultra_z": 0.4,
+        "replicated_spacing": false,
+        "shape_only_original_gate": false,
+        "graph_identified": false
+      }
+    }
+  }
+}
