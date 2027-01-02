@@ -360,13 +360,37 @@ class RecursiveSCurHASA:
                 # Level 2: Minimal L1 seams — quadratic saturation, pairwise products, downward context sign-gates!
                 # Prioritize top active raw features (or all if d <= 10)
                 active_cols = list(range(min(d, 10)))
+                mu_tr, sd_tr, _, _ = self._whiten_params
+                res_tr_c0 = res_tr - res_tr.mean()
                 for i in active_cols:
                     candidates.append(SeamSpec("quad", (i,), depth=2, name=f"x{i}^2"))
+
+                def _best_sign_thresh(tgt: int, ctx: int) -> float:
+                    """Choose strictly on TRAIN between standardized 0 and raw-space 0 (if interior)."""
+                    z_ctx = Ztr_pool[:, ctx]
+                    z_tgt = Ztr_pool[:, tgt]
+                    z_raw0 = float(-mu_tr[ctx] / sd_tr[ctx])
+                    # Only consider raw-space zero if both sides have >= 15% of train samples
+                    cands_t = [0.0]
+                    if 0.15 < float(np.mean(z_ctx >= z_raw0)) < 0.85:
+                        cands_t.append(z_raw0)
+                    best_t, best_sc = 0.0, -1.0
+                    for t in cands_t:
+                        col = z_tgt * np.where(z_ctx >= t, 1.0, -1.0)
+                        col_c = col - col.mean()
+                        cn = float(np.linalg.norm(col_c))
+                        sc = abs(float(np.dot(col_c, res_tr_c0))) / (cn + 1e-12)
+                        if sc > best_sc:
+                            best_sc, best_t = sc, t
+                    return best_t
+
                 for idx_a, i in enumerate(active_cols):
                     for j in active_cols[idx_a + 1 :]:
                         candidates.append(SeamSpec("prod", (i, j), depth=2, name=f"x{i}*x{j}"))
-                        candidates.append(SeamSpec("sign_gate", (i, j), depth=2, param=0.0, name=f"x{i}*sgn(x{j})"))
-                        candidates.append(SeamSpec("sign_gate", (j, i), depth=2, param=0.0, name=f"x{j}*sgn(x{i})"))
+                        t_ij = _best_sign_thresh(i, j)
+                        t_ji = _best_sign_thresh(j, i)
+                        candidates.append(SeamSpec("sign_gate", (i, j), depth=2, param=t_ij, name=f"x{i}*sgn(x{j})"))
+                        candidates.append(SeamSpec("sign_gate", (j, i), depth=2, param=t_ji, name=f"x{j}*sgn(x{i})"))
                 # Also probe SC Dual-Kaleidoscope if residual still has structure!
                 if not dual_triggered and res_var_ratio > 0.15:
                     dual_cands = self._propose_dual_kaleidoscope_candidates(Ztr_pool, res_tr, Zcf_pool, res_cf, d, rng)
