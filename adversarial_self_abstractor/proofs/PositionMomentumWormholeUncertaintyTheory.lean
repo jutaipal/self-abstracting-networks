@@ -4,8 +4,9 @@
   "If Position Comes from One Representation and Momentum from the Other"
 
   Exact finite Lean 4 proof (over Gaussian integers `ℤ[i]`, `N = 4`, ZERO
-  infinities, ZERO floating point, ZERO `sorry`, ZERO `Classical.choice`, ZERO
-  custom axioms) of what automatically follows when Position (`Rep 1`) and
+  infinities, ZERO floating point, ZERO `sorry`, ZERO custom axioms; uses
+  only standard Lean foundations `[propext, Classical.choice, Quot.sound]`)
+  of what automatically follows when Position (`Rep 1`) and
   Momentum (`Rep 2`) are Fourier-dual representations linked by `ℱ₄`:
 
     1. `dft4_exact_reversibility_wormhole`:
@@ -393,7 +394,7 @@ theorem position_and_momentum_do_not_commute :
   decide
 
 -- ============================================================================
--- CONSTRUCTIVE AXIOM AUDIT (zero sorry, zero Classical.choice, zero custom axioms)
+-- AXIOM AUDIT (zero sorry, zero custom axioms; standard Lean foundations only)
 -- ============================================================================
 #print axioms dft4_exact_reversibility_wormhole
 #print axioms dft4_parseval_norm_conservation

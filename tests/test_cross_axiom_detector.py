@@ -93,7 +93,7 @@ class TestCrossRepresentationDetector(unittest.TestCase):
         quant = np.round(rng.uniform(-0.4, 0.4, size=300), 2)
         rep = self.detector.detect(quant, seed=14)
         self.assertTrue(rep.detected)
-        self.assertIn(rep.winning_channel, ("cf_quantization_comb", "graph_origin_comb"))
+        self.assertIn(rep.winning_channel, ("cf_quantization_comb", "replicated_lattice"))
 
     def test_reverse_graph_origin_detects_noisy_integer_hops_and_ultrametric_tree(self) -> None:
         rng = np.random.default_rng(31415)
@@ -152,6 +152,17 @@ class TestCrossRepresentationDetector(unittest.TestCase):
         r2_confirm = 1.0 - float(np.sum((y_confirm - pred_confirm) ** 2)) / float(np.sum((y_confirm - np.mean(y_confirm)) ** 2))
         self.assertGreater(r2_confirm, 0.85)
 
+
+    def test_ties_and_bit_diagnostics(self):
+        tied = self.detector.detect(np.ones(350),seed=21)
+        self.assertFalse(tied.dual_spectral["detected"])
+        self.assertFalse(tied.graph_origin["graph_identified"])
+        bits = "".join(map(str,np.random.default_rng(8721).integers(2,size=600)))
+        result = self.detector.detect(bits=bits)
+        for item in [result.ordinal_dynamical,result.dual_spectral,result.cf_quantization,result.graph_origin]:
+            self.assertIsNotNone(item)
+        self.assertTrue(result.graph_origin["imposed_byte_grid"])
+        self.assertFalse(result.graph_origin["detected"])
 
 if __name__ == "__main__":
     unittest.main()

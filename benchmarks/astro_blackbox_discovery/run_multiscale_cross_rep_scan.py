@@ -2,20 +2,9 @@
 """
 run_multiscale_cross_rep_scan.py
 ================================
-Multi-Scale Bidirectional Cross-Representation Scan on Real Public Physics Data
-using `san.hasa.CrossRepresentationDetector` (5 channels: 35-generator Kraft-MDL
-digit comb, ordinal dynamical comb, dual spectral sparsity comb, Mobius
-continued-fraction Khinchin comb, and reverse Graph-Origin small-scale comb).
-
-Spans 25+ orders of magnitude in physical scale — ALL real public datasets:
-  1. Subatomic / Nuclear:  IAEA AME2020 Atomic Mass Evaluation (~3,557 nuclides)
-                           (Bethe-Weizsacker smooth-drop peeled residual!)
-  2. Atomic / Quantum:     NIST ASD Hydrogen (H I) vs. Iron (Fe I) spectra
-  3. Quantum Randomness:   Live NIST Randomness Beacon 2.0 (10 pulses = 5,120 bits)
-  4. Planetary:            NASA Exoplanet Archive (6,488 planets):
-                           adjacent multi-planet period ratios P_{i+1}/P_i & Kepler resid
-  5. Strong-Field Gravity: GWOSC GWTC-1..6 (333 BH mergers) + GW150914 H1 strain
-                           (post-merger vs. off-source control)
+Pinned public datasets. All scalar diagnostics are descriptive.
+Use the same order and seeds as the reviewed scan. Show the original
+shape score separately. Graph origin needs a relational test.
 """
 
 from __future__ import annotations
@@ -41,9 +30,14 @@ if str(REPO_ROOT) not in sys.path:
 
 from san.hasa import CrossRepresentationDetector
 
+import os
+from run_astro_discovery import _load_gwosc_txt_gz
 DATA_DIR = Path(
-    "/home/agy/.gemini/antigravity-cli/brain/"
-    "5543c501-f96e-40fe-8ebb-74a6169f4217/scratch/astro_data"
+    os.environ.get(
+        "DATA_DIR",
+        "/home/agy/.gemini/antigravity-cli/brain/"
+        "5543c501-f96e-40fe-8ebb-74a6169f4217/scratch/astro_data",
+    )
 )
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 OUT_DIR = Path(__file__).resolve().parent / "results"
@@ -176,7 +170,7 @@ def load_exoplanet_period_ratios() -> np.ndarray:
         if P is None or float(P) <= 0 or not name:
             continue
         # Host star name = drop trailing planet letter (`Kepler-11 b` -> `Kepler-11`)
-        host = re.sub(r"\s+[a-zA-Z]$", "", name.strip())
+        host = r.get("hostname") or re.sub(r"\s+[a-zA-Z]$", "", name.strip())
         by_host[host].append(float(P))
     ratios: List[float] = []
     for host, periods in by_host.items():
@@ -195,12 +189,7 @@ def load_exoplanet_period_ratios() -> np.ndarray:
 def load_gw150914_256hz() -> Tuple[np.ndarray, np.ndarray]:
     fs = 4096.0
     merger_idx = int(round((1126259462.422 - 1126259447.0) * fs))
-    vals = []
-    with gzip.open(DATA_DIR / "H-H1_GWOSC_4KHZ_R1-1126259447-32.txt.gz", "rt") as f:
-        for line in f:
-            if line and line[0] != "#":
-                vals.append(float(line))
-    x = np.asarray(vals, dtype=float)
+    x = _load_gwosc_txt_gz(DATA_DIR / "H-H1_GWOSC_4KHZ_R1-1126259447-32.txt.gz")
     bg = x[: int(10.0 * fs)]
     f_psd, psd = signal.welch(bg, fs=fs, nperseg=int(fs * 2), window="hann")
     xf = np.fft.rfft(x * signal.windows.tukey(len(x), alpha=0.05))
@@ -210,7 +199,9 @@ def load_gw150914_256hz() -> Tuple[np.ndarray, np.ndarray]:
     sos = signal.butter(4, [35.0, 350.0], btype="bandpass", fs=fs, output="sos")
     w = signal.sosfiltfilt(sos, w)
     pm_start = merger_idx + int(0.020 * fs)
-    return w[pm_start : pm_start + 16 * 600 : 16], w[int(3.0 * fs) : int(3.0 * fs) + 16 * 600 : 16]
+    def take(start):
+        return signal.resample_poly(w[start-320:start+16*600+320],1,16)[20:-20]
+    return take(pm_start),take(int(3*fs))
 
 
 def compact_summary(rep: Any) -> Dict[str, Any]:
@@ -232,12 +223,14 @@ def compact_summary(rep: Any) -> Dict[str, Any]:
         "cf_z": d["cf_quantization"]["max_z"] if d["cf_quantization"] else None,
         "graph_lattice_z": d["graph_origin"]["z_lattice_comb"] if d["graph_origin"] else None,
         "graph_ultra_z": d["graph_origin"]["z_ultrametric_collapse"] if d["graph_origin"] else None,
-        "graph_detected": d["graph_origin"]["detected"] if d["graph_origin"] else None,
+        "replicated_spacing": d["graph_origin"]["detected"],
+        "shape_only_original_gate": d["graph_origin"]["pattern_candidate"],
+        "graph_identified": d["graph_origin"]["graph_identified"],
     }
 
 
 def main() -> None:
-    print("Initializing 5-channel Kraft-MDL CrossRepresentationDetector (35 generators)...", flush=True)
+    print("Initializing 5-channel Kraft-MDL CrossRepresentationDetector (37 generators)...", flush=True)
     det = CrossRepresentationDetector(bank_bits=8192, z_threshold=4.0)
     rng = np.random.default_rng(20270102)
 
@@ -247,7 +240,7 @@ def main() -> None:
             "generator_kraft_sum": round(det.generator_kraft_sum, 6),
             "total_indexed_teeth": det.total_teeth,
             "channels": [
-                "1_digit_comb (35 Kraft-MDL generators)",
+                "1_digit_comb (37 Kraft-MDL generators)",
                 "2_ordinal_dynamical_comb (PE4/PE5 + 8-mers)",
                 "3_dual_spectral_sparsity_comb (rank-FFT)",
                 "4_cf_quantization_comb (Khinchin/Gauss-Kuzmin)",
@@ -286,17 +279,8 @@ def main() -> None:
         "shuffled_null": compact_summary(det.detect(rng.permutation(fe_spacings), seed=204)),
     }
 
-    # 3. Quantum / Hardware Randomness: Live NIST Randomness Beacon 2.0
-    print("3/5 Scanning live NIST Randomness Beacon 2.0 pulses...", flush=True)
-    beacon_bits, n_pulses = load_nist_beacon_bits(10)
-    # Also interpret consecutive 16-bit chunks as normalized floats in [0, 1)
-    beacon_u = np.array([int(beacon_bits[i : i + 16], 2) / 65536.0 for i in range(0, len(beacon_bits) - 15, 16)])
-    results["scales"]["3_NIST_Randomness_Beacon_2_0_live"] = {
-        "n_pulses": n_pulses,
-        "n_bits": len(beacon_bits),
-        "real_bits_and_words": compact_summary(det.detect(beacon_u, bits=beacon_bits, seed=301)),
-    }
-
+    # An external live bit service supplies no observed physical origin.
+    # Keep the independent loader available. Only run pinned measurements.
     # 4. Planetary scale: NASA Exoplanet multi-planet adjacent period ratios
     print("4/5 Scanning NASA Exoplanet multi-planet orbital period ratios...", flush=True)
     exo_ratios = load_exoplanet_period_ratios()

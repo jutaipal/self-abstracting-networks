@@ -10,10 +10,10 @@ Three independent real public datasets (strict chronological/holdout confirm +
 matched shuffled / off-source time-slide null controls — ZERO target peeking):
 
   Track 1 — GWOSC GWTC Catalog (492 real LIGO/Virgo/KAGRA mergers, GWTC-1..6):
-    1a. Blind ReversibleTopologicalPeeler manifold discovery + 20-trial null.
+    1a. Blind ReversibleTopologicalPeeler manifold discovery + 10-trial null.
     1b. Blind SANSession + UniversalMathGraphProjector on relativistic radiated
-        energy fraction eps_rad = (M_tot - M_f) / M_tot (train GWTC-1..3,
-        confirm untouched GWTC-4..6!), THEN peel residual r_BB to test what
+        energy fraction eps_rad = (M_tot - M_f) / M_tot (60% earlier by GPS,
+        hold out 40% later), THEN peel residual r_BB to test what
         genuinely survives beyond mass-ratio & spin!
     1c. Blind spin-evolution / formation-channel hunt: predicting chi_eff from
         (m1, m2, q, z, dL, snr) with F50-F53 audit + shuffled null.
@@ -58,9 +58,17 @@ from san.advisers.reasoning_helper import ReasoningHelperAdviser
 from san.hasa import ReversibleTopologicalPeeler, UniversalMathGraphProjector
 from san.session import SANSession
 
+import os
+try:
+    import h5py  # optional fallback when .hdf5 strain is provided instead of .txt.gz
+except ImportError:
+    h5py = None
 DATA_DIR = Path(
-    "/home/agy/.gemini/antigravity-cli/brain/"
-    "5543c501-f96e-40fe-8ebb-74a6169f4217/scratch/astro_data"
+    os.environ.get(
+        "DATA_DIR",
+        "/home/agy/.gemini/antigravity-cli/brain/"
+        "5543c501-f96e-40fe-8ebb-74a6169f4217/scratch/astro_data",
+    )
 )
 OUT_DIR = Path(__file__).resolve().parent / "results"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -93,6 +101,7 @@ def run_umgp_and_session(
     y_val: np.ndarray,
     feature_names: List[str],
     seed: int = 42,
+    groups=None,
 ) -> Dict[str, Any]:
     """Run both UniversalMathGraphProjector + SANSession (with F50-F53 adviser)
     plus a matched shuffled-target null control."""
@@ -107,23 +116,30 @@ def run_umgp_and_session(
         ids_max_evals=160,
         enable_smooth_residual=True,
     )
-    umgp_formula = "N/A"
-    umgp_tier = "N/A"
-    umgp_r2_tr = float("nan")
-    umgp_r2_val = float("nan")
-    umgp_mdl_gain = float("nan")
-    try:
-        emp = umgp.fit_empirical(X_tr, y_tr, holdout_frac=0.25, min_mdl_gain_bits=2.0)
-        umgp_tier = str(emp.selected_tier)
-        umgp_formula = str(emp.math_expression)
-        umgp_r2_tr = float(emp.holdout_r2)
-        umgp_mdl_gain = float(emp.null_holdout_mdl_bits - emp.holdout_mdl_bits)
-        # Evaluate fitted FiniteMathGraph on untouched confirm set if available
-        if emp.graph is not None and hasattr(emp.graph, "evaluate"):
-            umgp_pred_val = np.asarray(emp.graph.evaluate(X_val), dtype=float)
-            umgp_r2_val = r2_score(y_val, umgp_pred_val)
-    except Exception as exc:
-        umgp_formula = f"ERR: {exc}"
+    emp = umgp.fit_empirical(X_tr, y_tr, holdout_frac=0.25, min_mdl_gain_bits=2.0)
+    umgp_tier,umgp_formula = str(emp.selected_tier),str(emp.math_expression)
+    umgp_r2_tr = float(emp.holdout_r2)
+    umgp_mdl_gain = float(emp.null_holdout_mdl_bits - emp.holdout_mdl_bits)
+    umgp_pred_val = np.asarray(emp.graph.eval_batch(X_val),dtype=float).ravel()
+    assert umgp_pred_val.shape == y_val.shape and np.isfinite(umgp_pred_val).all()
+    umgp_r2_val = r2_score(y_val, umgp_pred_val)
+
+    # A disjoint inner set for SAN selection. Never pass the outer test to SAN.
+    groups = np.arange(len(y_tr)) if groups is None else np.asarray(groups)
+    ids = list(dict.fromkeys(groups))
+    screen = np.isin(groups,ids[int(0.75*len(ids)):])
+    train = ~screen
+    assert not set(groups[train]).intersection(groups[screen])
+    def permute(mask):
+        # Exchange intact groups with equal multiplicity.
+        loc = {}
+        for j,g in enumerate(groups[mask]):
+            loc.setdefault(g,[]).append(j)
+        shuffled = y_tr[mask].copy()
+        for size in sorted({len(i) for i in loc.values()}):
+            ix = np.array([i for i in loc.values() if len(i)==size])
+            shuffled[ix] = shuffled[rng.permutation(ix)]
+        return shuffled
 
     # 2. SANSession with ReasoningHelperAdviser (F50-F53 probes enabled!)
     adviser = ReasoningHelperAdviser(
@@ -131,11 +147,8 @@ def run_umgp_and_session(
         enable_f50_f53_probes=True,
     )
     sess = SANSession(
-        X_tr,
-        y_tr,
-        X_val,
-        y_val,
-        adviser=adviser,
+        X_tr[train], y_tr[train], X_tr[screen], y_tr[screen],
+        adviser=adviser, val_groups=groups[screen],
         feature_names=feature_names,
         kraft_alpha=0.05,
         val_confirm_frac=0.40,
@@ -161,23 +174,23 @@ def run_umgp_and_session(
         for iv in (r.interventions or []):
             adviser_notes.append(str(iv)[:180])
 
-    # 3. Matched shuffled-target null control (same X, permuted y_tr & y_val)
-    y_tr_null = rng.permutation(y_tr)
-    y_val_null = rng.permutation(y_val)
+    # Same adviser, budgets, split and test outcomes for negative control.
     sess_null = SANSession(
-        X_tr,
-        y_tr_null,
-        X_val,
-        y_val_null,
+        X_tr[train], permute(train), X_tr[screen], permute(screen),
+        adviser=ReasoningHelperAdviser(only_on_trigger=False, enable_f50_f53_probes=True),
+        val_groups=groups[screen],
         feature_names=feature_names,
         kraft_alpha=0.05,
         val_confirm_frac=0.40,
-        seed=seed + 1000,
+        seed=seed,
     )
     null_reports = sess_null.run(max_rounds=4)
     null_accepted = sum(len(r.accepted_feature_ids) for r in null_reports)
-    null_r2_val = r2_score(y_val_null, np.asarray(sess_null.predict(X_val).mean, dtype=float))
+    null_r2_val = r2_score(y_val, np.asarray(sess_null.predict(X_val).mean, dtype=float))
 
+    np.savetxt(OUT_DIR / (name+".tsv"), np.column_stack(
+        (y_val,san_pred_val,umgp_pred_val,sess_null.predict(X_val).mean)),
+        delimiter="\t",header="observed\tsan\tprojector\tshuffle",fmt="%.10g")
     # 4. Peel residual r_BB on untouched validation set
     resid_val = y_val - san_pred_val
     resid_corrs = {
@@ -192,7 +205,8 @@ def run_umgp_and_session(
         "umgp_tier": umgp_tier,
         "umgp_formula": umgp_formula[:240],
         "umgp_holdout_mdl_gain_bits": round(umgp_mdl_gain, 2) if math.isfinite(umgp_mdl_gain) else None,
-        "umgp_r2_train": round(umgp_r2_tr, 5) if math.isfinite(umgp_r2_tr) else None,
+        "inner_train": int(train.sum()), "inner_selection": int(screen.sum()),
+        "umgp_r2_inner": round(umgp_r2_tr, 5) if math.isfinite(umgp_r2_tr) else None,
         "umgp_r2_val": round(umgp_r2_val, 5) if math.isfinite(umgp_r2_val) else None,
         "san_r2_train": round(san_r2_tr, 5),
         "san_r2_val": round(san_r2_val, 5),
@@ -356,6 +370,12 @@ def run_track1_gwtc() -> Dict[str, Any]:
 # TRACK 2: REAL LIGO H1 & L1 4096 Hz STRAIN (GW150914) — ECHO & DELTA_L_CROSS
 # ============================================================================
 def _load_gwosc_txt_gz(path: Path) -> np.ndarray:
+    if not path.exists():
+        with h5py.File(path.with_suffix("").with_suffix(".hdf5")) as f:
+            a = f["strain/Strain"]
+            assert a.attrs["Xstart"] == 1126259447 and a.attrs["Xspacing"] == 1/4096
+            assert a.shape == (131072,) and np.isfinite(a[:]).all()
+            return a[:]
     vals = []
     with gzip.open(path, "rt") as f:
         for line in f:
@@ -452,19 +472,25 @@ def run_track2_gw150914_strain() -> Dict[str, Any]:
         # Also apply an independent unphysical time-slide to L1 (> 0.5 s)
         slide = int(rng.integers(int(0.5 * fs), int(5.0 * fs)))
         seg_h = h1_w[i0 : i0 + win_echo_len]
-        seg_l = l1_aligned[(i0 + slide) % (len(l1_aligned) - win_echo_len) : (i0 + slide) % (len(l1_aligned) - win_echo_len) + win_echo_len]
+        start = (i0 + slide) % (len(l1_aligned)-win_echo_len)
+        while start < merger_idx+int(fs) and start+win_echo_len > merger_idx-int(fs):
+            slide = int(rng.integers(int(.5*fs),int(5*fs)))
+            start = (i0 + slide) % (len(l1_aligned)-win_echo_len)
+        seg_l = l1_aligned[start:start+win_echo_len]
         env_null = np.convolve(seg_h * seg_l, kernel, mode="same")
         z_null = (env_null - bg_mean) / (bg_std + 1e-12)
         null_max_zs.append(float(np.max(z_null)))
 
+    np.savetxt(OUT_DIR/"echo_null.tsv", null_max_zs, fmt="%.10g")
     echo_empirical_p = float((1 + sum(1 for v in null_max_zs if v >= echo_max_z)) / (len(null_max_zs) + 1))
 
     # 2c. Observable 5 on post-merger residual: sign-bit 8-mer diversity +
     #     Takens delay-embedding ReversibleTopologicalPeeler vs off-source!
-    # Downsample by 6x (~683 Hz, near Nyquist of 350 Hz bandpass so samples are
-    # roughly independent rather than oversampled bandpass correlations)
-    pm_h1_ds = h1_w[echo_start : echo_start + int(1.5 * fs) : 6]
-    bg_h1_ds = h1_w[int(4.0 * fs) : int(5.5 * fs) : 6]
+    # Anti-alias before decimation. Apply the same filter to both windows.
+    def window(start):
+        pad = 600
+        return signal.resample_poly(h1_w[start-pad:start+int(1.5*fs)+pad],1,6)[100:-100]
+    pm_h1_ds,bg_h1_ds = window(echo_start),window(int(4*fs))
     pm_bits = "".join("1" if v >= 0 else "0" for v in pm_h1_ds)
     bg_bits = "".join("1" if v >= 0 else "0" for v in bg_h1_ds)
     pm_8mers = len({pm_bits[i : i + 8] for i in range(len(pm_bits) - 7)})
@@ -503,8 +529,19 @@ def run_track2_gw150914_strain() -> Dict[str, Any]:
 # ============================================================================
 # TRACK 3: NASA EXOPLANET ARCHIVE (6,488 REAL PLANETS, CHRONOLOGICAL SPLIT)
 # ============================================================================
+def unseen_hosts(rows, raw):
+    host = {r["pl_name"]:r["hostname"] for r in raw}
+    rows = sorted(rows,key=lambda x:(x[0],x[1]))
+    test = [x for x in rows if x[0]>=2022]
+    later = {host[x[1]] for x in test}
+    train = [x for x in rows if x[0]<2022 and host[x[1]] not in later]
+    groups = [host[x[1]] for x in train]
+    assert not later.intersection(groups) and all(groups) and all(later)
+    return train,test,groups
+
 def run_track3_exoplanets() -> Dict[str, Any]:
     raw = json.loads((DATA_DIR / "nasa_exoplanets.json").read_text())
+    # Catalog-derived estimates of mass can be circular when radius predicts mass.
 
     # 3a. Orbital law discovery: log10(P) from log10(a), log10(M_star), e, st_teff, st_met
     orb_rows = []
@@ -516,8 +553,7 @@ def run_track3_exoplanets() -> Dict[str, Any]:
             if P > 0 and a > 0 and ms > 0 and teff > 0:
                 orb_rows.append((yr, r.get("pl_name", ""), math.log10(P), math.log10(a), math.log10(ms), ecc, teff / 5778.0, met))
 
-    tr_o = [x for x in orb_rows if x[0] < 2022]
-    va_o = [x for x in orb_rows if x[0] >= 2022]
+    tr_o,va_o,groups_o = unseen_hosts(orb_rows,raw)
     f_orb = ["log10_a", "log10_Mstar", "ecc", "Teff_sun", "FeH"]
     X_tr_o = np.array([x[3:] for x in tr_o], dtype=float)
     y_tr_o = np.array([x[2] for x in tr_o], dtype=float)
@@ -527,7 +563,7 @@ def run_track3_exoplanets() -> Dict[str, Any]:
     res_orb = run_umgp_and_session(
         "NASA_Exoplanet_Kepler_logP",
         X_tr_o, y_tr_o, X_va_o, y_va_o,
-        f_orb, seed=201,
+        f_orb, seed=201, groups=groups_o,
     )
     resid_o = res_orb.pop("_resid_val")
     res_orb.pop("_san_pred_val")
@@ -540,14 +576,15 @@ def run_track3_exoplanets() -> Dict[str, Any]:
     # 3b. Mass-Radius-Metallicity-Period black-box discovery (non-Keplerian physics!)
     mr_rows = []
     for r in raw:
+        if r.get("pl_bmassprov") not in ("Mass","Msini"):
+            continue
         vals = [r.get(k) for k in ("disc_year", "pl_bmasse", "pl_rade", "pl_orbper", "st_mass", "st_teff", "st_met")]
         if all(v is not None for v in vals):
             yr, mp, rp, P, ms, teff, met = [float(v) for v in vals]
             if mp > 0 and rp > 0 and P > 0 and ms > 0 and teff > 0:
                 mr_rows.append((yr, r.get("pl_name", ""), math.log10(mp), math.log10(rp), math.log10(P), math.log10(ms), teff / 5778.0, met))
 
-    tr_m = [x for x in mr_rows if x[0] < 2022]
-    va_m = [x for x in mr_rows if x[0] >= 2022]
+    tr_m,va_m,groups_m = unseen_hosts(mr_rows,raw)
     f_mr = ["log10_Rp", "log10_P", "log10_Mstar", "Teff_sun", "FeH"]
     X_tr_m = np.array([x[3:] for x in tr_m], dtype=float)
     y_tr_m = np.array([x[2] for x in tr_m], dtype=float)
@@ -557,7 +594,7 @@ def run_track3_exoplanets() -> Dict[str, Any]:
     res_mr = run_umgp_and_session(
         "NASA_Exoplanet_Mass_Radius_Metallicity",
         X_tr_m, y_tr_m, X_va_m, y_va_m,
-        f_mr, seed=202,
+        f_mr, seed=202, groups=groups_m,
     )
     resid_mr = res_mr.pop("_resid_val")
     res_mr.pop("_san_pred_val")
@@ -607,7 +644,7 @@ def main() -> None:
         "track3_nasa_exoplanets": t3,
     }
     out_file = OUT_DIR / "astro_blackbox_discovery_results.json"
-    out_file.write_text(json.dumps(summary, indent=2))
+    out_file.write_text(json.dumps(summary, indent=2, allow_nan=False))
     print(json.dumps(summary, indent=2))
 
 

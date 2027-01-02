@@ -7,7 +7,7 @@
   appearing in our world) and later resets/erases its memory, what strictly
   follows under exact finite information conservation (reversibility /
   injectivity), with ZERO infinities, ZERO QM assumptions, ZERO `sorry`,
-  ZERO `Classical.choice`, and ZERO custom axioms?
+  and ZERO custom axioms (standard Lean foundations `[propext, Classical.choice, Quot.sound]`)?
 
   Proved theorems (all purely constructive):
     1. `pigeonhole_fin`:
@@ -383,7 +383,7 @@ theorem finite_reversible_poincare_recurrence {N : Nat}
     exact stepN_cancel_inj F hInj t₂.val _ _ h1
 
 -- ============================================================================
--- CONSTRUCTIVE AXIOM AUDIT (zero sorry, zero Classical.choice, zero custom axioms)
+-- AXIOM AUDIT (zero sorry, zero custom axioms; standard Lean foundations only)
 -- ============================================================================
 #print axioms pigeonhole_fin
 #print axioms finite_capacity_no_unbounded_fresh_records

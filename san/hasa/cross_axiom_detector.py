@@ -9,11 +9,11 @@ rotations, warped deterministic maps, sparse dual/Fourier bases, or quantized
 continued-fraction ratios) — WITHOUT knowing the coordinate frame, scale, sign,
 stride, or starting offset.
 
-Four orthogonal, null-calibrated channels:
-  1. `digit_comb`: Kraft-weighted MDL-enumerated generator bank (35 exact
+Five diagnostic channels with different reference distributions:
+  1. `digit_comb`: Kraft-weighted MDL-enumerated generator bank (37
      integer-precision generators sorted by ascending program complexity:
      sqrt(2), pi, phi, e, ln(2), sqrt(3), Thue-Morse, Fibonacci Sturmian word,
-     Champernowne base-2, all non-square sqrt(n) for n <= 31, cbrt(2..5),
+     Champernowne base-2, all non-square sqrt(n) for n <= 24, cbrt(2..5),
      1/pi, 1/e, ln(3), zeta(2)=pi^2/6, periodic continued fractions [0;a,b],
      plus user-extensible `extra_constants`). Scored with exact prefix-free
      Elias-gamma MDL prior so:
@@ -236,7 +236,7 @@ class MDLGeneratorEntry:
 
 
 def build_mdl_constant_bank(n_bits: int = 8192) -> List[MDLGeneratorEntry]:
-    """Enumerate 35 canonical low-Kolmogorov mathematical constants & sequences
+    """Enumerate 37 canonical low-Kolmogorov mathematical constants & sequences
     ordered by ascending intrinsic MDL program complexity, with exact prefix-free
     Elias-gamma prior lengths `L(g) = elias_gamma_bits(rank)` (Kraft sum <= 1).
     """
@@ -343,12 +343,12 @@ class CrossRepresentationReport:
 
 
 # ============================================================================
-# GENERALIZED 4-CHANNEL CROSS-REPRESENTATION SIGNAL DETECTOR
+# GENERALIZED 5-CHANNEL CROSS-REPRESENTATION SIGNAL DETECTOR
 # ============================================================================
 class CrossRepresentationDetector:
     """Coordinate-frame-invariant detector of signal from another representation.
 
-    Channel 1 uses a Kraft-weighted MDL-enumerated generator bank (35 canonical
+    Channel 1 uses a Kraft-weighted MDL-enumerated generator bank (37 canonical
     constants/sequences + optional `extra_constants`) with exact prefix-free
     Elias-gamma priors over `(generator, stride, polarity, offset, query_pos)`,
     so simpler constants (`sqrt2`, `pi`, `phi`, `e`) and earlier offsets
@@ -557,9 +557,10 @@ class CrossRepresentationDetector:
     ) -> Dict[str, Any]:
         x = np.asarray(x, dtype=np.float64).ravel()
         n = len(x)
-        ranks = np.empty(n, dtype=np.float64)
-        ranks[np.argsort(x, kind="mergesort")] = (np.arange(n, dtype=np.float64) + 0.5) / max(1, n)
-        x_u = ranks - 0.5
+        # Midranks prevent ties encoding the position of each sample.
+        _, inverse, counts = np.unique(x, return_inverse=True, return_counts=True)
+        ranks = (counts.cumsum() - 0.5 * counts) / max(1,n)
+        x_u = ranks[inverse] - 0.5
 
         rng = np.random.default_rng(seed)
         real_flat, real_top3, top_freqs = self._spectral_metrics(x_u)
@@ -602,21 +603,18 @@ class CrossRepresentationDetector:
     def scan_graph_origin(
         self, x: np.ndarray, *, n_shuffles: int = 32, seed: int = 45
     ) -> Dict[str, Any]:
-        """Reverse detector (Graph -> Continuous small scale):
-        Tests whether continuous-looking data actually originates from a discrete
-        graph / integer-hop / tree-hierarchy structure via:
-          1. Pairwise-Spacing Lattice Comb (`|x_i - x_j|` periodic multiples of
-             a fundamental quantum step Delta_0, invariant to unknown shift!),
-          2. Quantized Step-Jump Dead-Zone (`|Delta x_t|` clustering on discrete
-             integer hop sizes with an empty gap vs. smooth Gaussian jitter),
-          3. Ultrametric Tree-Hierarchy Triangle Defect (`(d_max - d_mid)/d_max`
-             collapsing toward 0 on tree/hierarchical graphs vs. smooth continuum).
+        """Report spacing morphology separately from evidence for incidence.
+        Scalar spacings alone cannot identify a graph. Retain both original
+        diagnostics and require replication across populated lattice cells
+        before reporting a candidate lattice. No scalar graph attribution.
         """
         arr = np.asarray(x, dtype=np.float64).ravel()
         arr = arr[np.isfinite(arr)]
         n = len(arr)
         if n < 24:
-            return {"n_samples": int(n), "detected": False, "max_z": 0.0}
+            return {"n_samples": int(n), "detected": False, "max_z": 0.0,
+                    "graph_identified": False, "pattern_candidate": False,
+                    "z_lattice_comb": 0.0, "z_ultrametric_collapse": 0.0}
 
         rng = np.random.default_rng(seed)
 
@@ -625,7 +623,9 @@ class CrossRepresentationDetector:
         #    |mean(exp(2*pi*i*x / Delta_0))| spikes sharply near 1.0!
         sd = float(np.std(arr))
         if sd <= 1e-12:
-            return {"n_samples": int(n), "detected": False, "max_z": 0.0}
+            return {"n_samples": int(n), "detected": False, "max_z": 0.0,
+                    "graph_identified": False, "pattern_candidate": False,
+                    "z_lattice_comb": 0.0, "z_ultrametric_collapse": 0.0}
         xn = (arr - float(np.mean(arr))) / sd
 
         # Scan candidate normalized lattice frequencies f in [1.5, 12.0] cycles/sigma
@@ -637,7 +637,7 @@ class CrossRepresentationDetector:
 
         # Calibrate against matched-envelope smooth KDE null (Silverman bandwidth
         # blurs discrete lattice teeth while preserving skewed/heavy-tailed envelopes
-        # like exponential decay or power-law distributions — zero false alarms!)
+        # like exponential decay. The bandwidth floor can still flatten sharp peaks.)
         iqr_sd = float(np.percentile(xn, 75) - np.percentile(xn, 25)) / 1.349
         scale_est = min(1.0, iqr_sd) if iqr_sd > 1e-6 else 1.0
         bw = max(0.28, 1.06 * scale_est * (n ** (-0.2)))
@@ -683,7 +683,43 @@ class CrossRepresentationDetector:
             (z_lattice >= eff_thresh and beat_lattice and real_lattice_peak > 0.35)
             or (z_ultra >= eff_thresh and beat_ultra and real_ultra < 0.16)
         )
+        # A single dense peak can give a large characteristic function.
+        # Fit one phase/step on a split, then require coherence in four
+        # separately populated cells on unseen points. This is an effect
+        # filter, not a calibrated p-value or proof of discrete ontology.
+        a,b = np.array_split(np.random.default_rng(seed+501).permutation(arr),2)
+        center,scale = a.mean(),a.std()
+        supported = 0
+        if scale > 1e-12:
+            wave = np.exp(2j*math.pi*np.outer((a-center)/scale,f_grid)).mean(axis=0)
+            k = int(np.argmax(np.abs(wave)))
+            cycles = (b-center) / scale*f_grid[k] - np.angle(wave[k])/(2*math.pi)
+            bins, ix, counts = np.unique(np.rint(cycles),return_inverse=True,return_counts=True)
+            phase_mean = np.bincount(ix,weights=np.cos(2*math.pi*cycles))/counts
+            supported = int(np.sum((counts>=max(4,0.025*len(b))) & (phase_mean>=0.60)))
+        # Independent check for nonperiodic clustering. Learn a depth-two
+        # partition on a. At each split, require a persistent empty interval
+        # wider than both children's central 80% widths, with nontrivial mass.
+        def repeats(x,y,depth):
+            if min(len(x),len(y)) < max(5,0.04*len(a)):
+                return False
+            if not depth:
+                return True
+            xx = np.sort(x)
+            j = int(np.argmax(np.diff(xx)))
+            t = (xx[j]+xx[j+1])/2
+            left,right = y[y<=t],y[y>t]
+            if not len(left) or not len(right):
+                return False
+            width = max(np.ptp(np.quantile(band,[0.1,0.9])) for band in (left,right))
+            return bool(right.min()-left.max()>width and
+                        repeats(xx[:j+1],left,depth-1) and repeats(xx[j+1:],right,depth-1))
+        clustered = repeats(a,b,2)
         return {
+            "replicated_clusters": clustered,
+            "graph_identified": False,
+            "pattern_candidate": detected,
+            "replicated_cells": supported,
             "lattice_comb_peak": round(real_lattice_peak, 4),
             "lattice_comb_null_mean": round(float(np.mean(null_peaks)), 4),
             "lattice_best_step_sigma": round(1.0 / best_f, 4),
@@ -692,7 +728,7 @@ class CrossRepresentationDetector:
             "ultrametric_defect_null_mean": round(float(np.mean(null_ultra)), 4),
             "z_ultrametric_collapse": round(z_ultra, 2),
             "max_z": round(max_z, 2),
-            "detected": detected,
+            "detected": bool(detected and (supported >= 4 or clustered)),
         }
 
     # --- Channel 4: Mobius-Invariant Continued-Fraction / Quantization Comb ---
@@ -766,6 +802,13 @@ class CrossRepresentationDetector:
         seed: int = 42,
     ) -> CrossRepresentationReport:
         xa = np.asarray(x, dtype=np.float64).ravel() if x is not None else None
+        packed = bits is not None and xa is None
+        if packed:
+            if any(c not in "01" for c in bits):
+                raise ValueError("Expected a bit string")
+            # Retain the original digit stream. Use disjoint bytes for the
+            # other diagnostics. The byte grid is imposed by the reader.
+            xa = np.array([int(bits[k:k+8],2) for k in range(0,len(bits)-7,8)],dtype=float)
         if bits is None:
             if xa is None or len(xa) == 0:
                 return CrossRepresentationReport(
@@ -777,7 +820,7 @@ class CrossRepresentationDetector:
                     digit_comb=DigitCombHit(),
                 )
             med = float(np.median(xa))
-            bits = "".join("1" if v >= med else "0" for v in xa)
+            bits = "" if np.ptp(xa) == 0 else "".join("1" if v >= med else "0" for v in xa)
 
         c1 = self.scan_digits(bits)
         c2 = self.scan_ordinal_dynamical(xa, n_shuffles=n_shuffles, seed=seed) if xa is not None and len(xa) >= 32 else None
@@ -785,6 +828,14 @@ class CrossRepresentationDetector:
         c4 = self.scan_cf_quantization(xa, seed=seed + 2) if xa is not None and len(xa) >= 16 else None
         c5 = self.scan_graph_origin(xa, n_shuffles=n_shuffles, seed=seed + 3) if xa is not None and len(xa) >= 24 else None
 
+        if xa is not None and len(xa) and np.ptp(xa)==0 and c4 is not None:
+            c4["detected"] = False
+        if packed:
+            for item in (c4,c5):
+                if item is not None:
+                    item["imposed_byte_grid"] = True
+                    item["grid_flag"] = item["detected"]
+                    item["detected"] = False
         candidates: List[Tuple[str, float, float, bool]] = []
         if c1.detected:
             z1 = math.sqrt(max(0.0, -2.0 * math.log(max(c1.kraft_p_bound, 1e-300))))
@@ -796,7 +847,7 @@ class CrossRepresentationDetector:
         if c4 is not None and c4["detected"]:
             candidates.append(("cf_quantization_comb", float(c4["max_z"]), 1.0, True))
         if c5 is not None and c5["detected"]:
-            candidates.append(("graph_origin_comb", float(c5["max_z"]), 1.0, True))
+            candidates.append(("replicated_clusters" if c5.get("replicated_clusters") else "replicated_lattice", float(c5["max_z"]), 1.0, True))
 
         dom_freqs = list(c3["dominant_dual_freqs"]) if c3 is not None else []
 
@@ -808,7 +859,7 @@ class CrossRepresentationDetector:
                 winning_channel=win_ch,
                 confidence_z=win_z,
                 kraft_p_bound=win_p,
-                summary=f"Cross-representation signal detected via {win_ch} (z={win_z:.2f}, kraft_p={win_p:.2e}).",
+                summary=f"Pattern candidate via {win_ch} (z={win_z:.2f}, kraft_p={win_p:.2e}).",
                 digit_comb=c1,
                 ordinal_dynamical=c2,
                 dual_spectral=c3,
@@ -829,7 +880,7 @@ class CrossRepresentationDetector:
             winning_channel="none",
             confidence_z=best_z,
             kraft_p_bound=c1.kraft_p_bound,
-            summary=f"No statistically significant cross-representation signal (max_z={best_z:.2f} < {self.z_threshold:.1f}).",
+            summary=f"No channel passed its full gate (largest diagnostic score {best_z:.2f}).",
             digit_comb=c1,
             ordinal_dynamical=c2,
             dual_spectral=c3,
