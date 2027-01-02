@@ -1,0 +1,58 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+3.12.16 2.3.5 1.17.0
+san/hasa/urhasa/__init__.py: OK
+san/hasa/urhasa/terms.py: OK
+san/hasa/urhasa/abstract.py: OK
+san/hasa/urhasa/writer.py: OK
+san/hasa/urhasa/discovery.py: OK
+san/hasa/urhasa/experiment.py: OK
+san/hasa/polynomial_codec.py: OK
+san/hasa/math_graph_projector.py: OK
+san/hasa/finitist_graph_mdl.py: OK
+san/hasa/frame_consolidator.py: OK
+'Substrate.beforeArrival' depends on axioms: [propext, Quot.sound]
+'Substrate.marginal' depends on axioms: [propext, Quot.sound]
+'Substrate.selection' does not depend on any axioms
+'Substrate.commonClock' depends on axioms: [propext, Quot.sound]
+'Substrate.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Substrate.sameAdaptive' does not depend on any axioms
+'Substrate.relocate' depends on axioms: [Quot.sound]
+'Minimum.identify' depends on axioms: [propext, Quot.sound]
+'Minimum.incomplete' depends on axioms: [propext, Quot.sound]
+'Minimum.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum.single' depends on axioms: [propext, Quot.sound]
+'Minimum.pairBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum.pairOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Controller.identicalRecords' depends on axioms: [Quot.sound]
+'Controller.bothScales' depends on axioms: [propext]
+'Controller.shamNull' depends on axioms: [propext]
+'Controller.residualBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Delft A 0 0.06639598758060661 0.4811203937157689 1.0 0.45075 1.0
+Delft A 1 -0.04554079696394686 0.7065737302695078 1.0 0.69505 1.0
+Delft B 0 -0.0578210590383445 0.5776881252402956 1.0 0.56745 1.0
+Delft B 1 0.009183420203524417 1.0 1.0 1.0 1.0
+Vienna6 A 0 1.04812833813761e-06 0.14955042142473407 1.0 None None
+Vienna6 A 1 2.244714852701543e-06 0.06107615377960225 0.977218460473636 None None
+Vienna6 B 0 -4.682420969638916e-08 0.9500007708940407 1.0 None None
+Vienna6 B 1 -2.002869650556075e-06 0.06296430422801971 0.977218460473636 None None
+Vienna7 A 0 -1.9811331019648545e-08 0.9793052534546249 1.0 None None
+Vienna7 A 1 1.7734890663328399e-06 0.15063049599866618 1.0 None None
+Vienna7 B 0 -7.218660732248236e-07 0.3377414571054244 1.0 None None
+Vienna7 B 1 -1.5080059063431227e-06 0.17461115561505422 1.0 None None
+Vienna8 A 0 5.175610662380204e-07 0.2257106677130871 1.0 None None
+Vienna8 A 1 2.334789435053889e-07 0.7398262225021315 1.0 None None
+Vienna8 B 0 -2.719257346871066e-07 0.5279886676947166 1.0 None None
+Vienna8 B 1 -3.790181859056937e-07 0.5488718073955068 1.0 None None
+872013 max active p 6.407773162547687e-32 min sham p 0.09689057838944988
+872041 max active p 6.773449308010613e-30 min sham p 0.5779585051937922
+Reproduced world-872013.csv
+Reproduced world-872041.csv
+Reproduced design.json
+Reproduced simulation.json
+Reproduced marginal.json
+Reproduced force.json
+Reproduced controls.json
+Reproduced wave.json
+Reproduced visibility.json
+Reproduced independence.json

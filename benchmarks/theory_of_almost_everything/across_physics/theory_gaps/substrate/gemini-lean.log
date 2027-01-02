@@ -1,0 +1,77 @@
+'CompositionalPhysicsClosure.weyl_components_exact_values' does not depend on any axioms
+'CompositionalPhysicsClosure.has_weyl_gravity_iff_d_ge_3' depends on axioms: [propext, Quot.sound]
+'CompositionalPhysicsClosure.unique_spatial_dimension_is_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CompositionalPhysicsClosure.d3_is_huygens_wake_free' does not depend on any axioms
+'CompositionalPhysicsClosure.holographic_surface_vs_bulk_bottleneck_3d' depends on axioms: [propext, Quot.sound]
+'CompositionalPhysicsClosure.bmv_gravity_seam_mathematically_underdetermined' depends on axioms: [propext]
+'CompositionalPhysicsClosure.sorkin_born_i3_vanishes_identically' depends on axioms: [propext, Quot.sound]
+'CompositionalPhysicsClosure.cross_representation_kraft_rarity_and_horizon' depends on axioms: [propext, Quot.sound]
+'CompositionalPhysicsClosure.sturmian_circle_shift_collapses_kmer_complexity' does not depend on any axioms
+'DiscreteDiracLightConeTheory.dirac_coin_norm_conserved' depends on axioms: [propext, Quot.sound]
+'DiscreteDiracLightConeTheory.dirac_coin_reversible' depends on axioms: [propext, Quot.sound]
+'DiscreteDiracLightConeTheory.dirac_single_step_light_cone' depends on axioms: [propext, Quot.sound]
+'DiscreteDiracLightConeTheory.dirac_t_step_exact_causal_cone' depends on axioms: [propext, Quot.sound]
+'DiscreteDiracLightConeTheory.pauli_antisymmetric_zero_diagonal' depends on axioms: [propext]
+'DiscreteDiracLightConeTheory.pauli_antisymmetric_swap_sign' depends on axioms: [propext, Quot.sound]
+'HigherOrderScramblingEntropyTheory.scrambler_bijective' does not depend on any axioms
+'HigherOrderScramblingEntropyTheory.all_1body_marginals_blind' does not depend on any axioms
+'HigherOrderScramblingEntropyTheory.all_2body_marginals_blind' does not depend on any axioms
+'HigherOrderScramblingEntropyTheory.three_body_parity_recovers_secret' does not depend on any axioms
+'HigherOrderScramblingEntropyTheory.combinatorial_arrow_of_time_dominance' depends on axioms: [propext, Quot.sound]
+'InformationWindConservation.pigeonhole_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationWindConservation.finite_capacity_no_unbounded_fresh_records' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InformationWindConservation.decay_inflow_requires_environment_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InformationWindConservation.landauer_outflow_requires_sink_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InformationWindConservation.no_reset_with_zero_sink_capacity' depends on axioms: [propext, Quot.sound]
+'InformationWindConservation.sink_saturation_after_d_decay_bits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InformationWindConservation.finite_reversible_poincare_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LocalIdentityTransportGaugeTheory.plaquette_holonomy_gauge_invariant' depends on axioms: [propext, Quot.sound]
+'LocalIdentityTransportGaugeTheory.nonzero_holonomy_forbids_global_labeling' depends on axioms: [propext, Quot.sound]
+'LocalIdentityTransportGaugeTheory.flat_plaquette_admits_global_labeling' depends on axioms: [propext]
+'LocalIdentityTransportGaugeTheory.discrete_bianchi_no_monopole_3d_cube' depends on axioms: [propext, Quot.sound]
+'LocalIdentityTransportGaugeTheory.Perm3.nonabelian_plaquette_conjugacy' depends on axioms: [propext]
+'LocalIdentityTransportGaugeTheory.Perm3.nonabelian_wilson_trace_invariant' does not depend on any axioms
+'LocalIdentityTransportGaugeTheory.Perm3.nonabelian_nonzero_holonomy_forbids_global_labeling' depends on axioms: [propext]
+'NestedCompressionRenormalizationTheory.nested_compression_semigroup' depends on axioms: [propext, Quot.sound]
+'NestedCompressionRenormalizationTheory.conserved_charge_survives_all_nesting_depths' depends on axioms: [propext,
+ Quot.sound]
+'NestedCompressionRenormalizationTheory.irrelevant_dipole_annihilated_vs_monopole_preserved' depends on axioms: [propext,
+ Quot.sound]
+'NestedCompressionRenormalizationTheory.meta_dictionary_nested_mdl_win' depends on axioms: [propext, Quot.sound]
+'NestedCompressionRenormalizationTheory.fixed_point_scale_invariance' depends on axioms: [propext]
+'PositionMomentumWormhole.dft4_exact_reversibility_wormhole' depends on axioms: [propext, Quot.sound]
+'PositionMomentumWormhole.dft4_parseval_norm_conservation' depends on axioms: [propext, Quot.sound]
+'PositionMomentumWormhole.dft4_wave_particle_duality_and_interference' does not depend on any axioms
+'PositionMomentumWormhole.dft4_heisenberg_uncertainty_donoho_stark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PositionMomentumWormhole.position_and_momentum_do_not_commute' does not depend on any axioms
+'SharedIdentityPhysicalCostTheory.basis_agreement_exceeds_exp' depends on axioms: [propext, Quot.sound]
+'SharedIdentityPhysicalCostTheory.distinct_identity_energy_bill' depends on axioms: [propext, Quot.sound]
+'SharedIdentityPhysicalCostTheory.delta2_separable_zero' depends on axioms: [propext, Quot.sound]
+'SharedIdentityPhysicalCostTheory.single_apparatus_observational_alias' depends on axioms: [propext]
+'SharedIdentityPhysicalCostTheory.cube_triple_diff_identifies_substrate' depends on axioms: [propext, Quot.sound]
+'SharedIdentityPhysicalCostTheory.cube_triple_diff_kills_apparatus_crosstalk' depends on axioms: [propext, Quot.sound]
+'SharedIdentityPhysicalCostTheory.uniform_speedup_fakes_additive_delta2' depends on axioms: [propext, Quot.sound]
+'SharedIdentityPhysicalCostTheory.uniform_speedup_concrete_counterexample' does not depend on any axioms
+'SharedIdentityPhysicalCostTheory.mulCubeDefect3_kills_speedup_and_matched_apparatus' depends on axioms: [propext,
+ Quot.sound]
+'StepwiseTimeEvolution.persistence_and_change_forces_apparent_randomness' does not depend on any axioms
+'StepwiseTimeEvolution.no_classical_deterministic_half_not' does not depend on any axioms
+'StepwiseTimeEvolution.no_real_or_markov_half_not' depends on axioms: [propext, Quot.sound]
+'StepwiseTimeEvolution.complex_half_not_exists_via_destructive_interference' does not depend on any axioms
+'StepwiseTimeEvolution.stepwise_half_step_plus_cnot_forces_entanglement' does not depend on any axioms
+'StepwiseTimeEvolution.hidden_state_escape_forces_apparent_randomness' depends on axioms: [propext]
+'StepwiseTimeEvolution.tunnelling_dichotomy_zero_lock_vs_two_step_barrier' depends on axioms: [propext]
