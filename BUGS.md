@@ -222,3 +222,14 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Required regression test** Score a stopped run, resume, extend the set of completed panels and repeat. Check both arms, identical repeat output and rejection of a changed archive.
 
 **Resolution for BUG-SIFT-20270101-03, 2027-01-01.** Approved fix on `sift-science-loop`. Rebuild the derived score report at every survey close from the current verified panel archives. The offline regression test recovered 2 then 4 forecasts and rejected a replaced archive. On the archived instrument pilot, closing with STOP produced 0 forecasts and resuming produced 12, byte-identical to the uninterrupted M4 file (SHA-256 `a1038a70fe5625cb95629408c48ad1accc891922353e024dca6ecd20843c0e5e`). Both arms scored 3.784027982062317% mean sMAPE on these two series.
+
+## BUG-SIFT-20270102-01 • Event replay assertion
+
+- Date and branch: 2027-01-02, sift-science-loop, draft based on e0d4706.
+- Severity and status: test failure, pending approval. Original overnight SIFT unaffected.
+- Location: benchmarks/sift/events/events.py draft lines 194–195.
+- Minimal reproducer: run the draft on pinned NFL scores, substitute the home score for 2018_05_IND_NE and inspect the first selected feature row on each side.
+- Observed symptom and impact: AssertionError blocks CLI export. Separate study functions returned their exploratory outputs.
+- Root cause: the second iterator starts at 1999_05_NYG_ARI while the first selects 2018_05_IND_NE.
+- Temporary workaround: retain the separate numerical results as provisional. Do not treat them as a passed end-to-end check.
+- Required regression: compare the same ID before and after perturbation and verify that its score changed without affecting its prior predictors.
