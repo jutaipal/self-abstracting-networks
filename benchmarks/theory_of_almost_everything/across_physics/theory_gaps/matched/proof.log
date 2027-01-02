@@ -18,3 +18,10 @@
 'Minimum.capacity' depends on axioms: [propext, Quot.sound]
 'Minimum.adaptive_lower' depends on axioms: [propext, Quot.sound]
 'Minimum.upper' does not depend on any axioms
+'Bypass.confounded' depends on axioms: [propext]
+'Bypass.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bypass.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bypass.fixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bypass.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bypass.adaptive_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bypass.upper' does not depend on any axioms
