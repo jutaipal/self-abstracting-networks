@@ -14,7 +14,9 @@ three decisive empirical observables that separate:
   - Fork A (Quantum coherent composition) vs. Fork B (Classical hidden-state),
   - Quantum-coherent QM-Gravity seam vs. Classical/collapsed gravity seam,
   - Pairwise Born-rule composition vs. F56 3-way hypergraph terms,
-  - Radioactive-decay Landauer information wind vs. de Sitter horizon capacity.
+  - Radioactive-decay Landauer information wind vs. de Sitter horizon capacity,
+  - Cross-representation compression (Delta_L_cross) & Sturmian substring
+    collapse for shifted-pi / low-Kolmogorov geometric randomness tests.
 
 Run: python3 adversarial_self_abstractor/proofs/compositional_physics_observables.py
 """
@@ -176,12 +178,123 @@ def compute_sorkin_triple_slit_check() -> dict:
     }
 
 
+def _pi_binary_bits(n_bits: int) -> str:
+    """Exact binary fractional bits of pi via integer Machin-like arctan series."""
+    extra = 64
+    scale = 1 << (n_bits + extra)
+
+    def arccot(x: int) -> int:
+        x2 = x * x
+        term = scale // x
+        total = term
+        k = 1
+        while term > 0:
+            term //= x2
+            contrib = term // (2 * k + 1)
+            if k % 2 == 1:
+                total -= contrib
+            else:
+                total += contrib
+            k += 1
+        return total
+
+    pi_scaled = 4 * (4 * arccot(5) - arccot(239))
+    frac = pi_scaled - (3 << (n_bits + extra))
+    bits_int = frac >> extra
+    return format(bits_int, f"0{n_bits}b")
+
+
+def compute_cross_representation_pi_shift_observable() -> dict:
+    """
+    Observable 5: Cross-Representation Compression Gain (Delta_L_cross)
+    & Sturmian Irrational-Rotation Substring Collapse.
+
+    Tests Jussi's hypothesis: a bit stream that looks statistically random in
+    discrete base-2 coordinates (e.g., shifted binary digits of pi or a Weyl
+    irrational circle shift) collapses to O(1) + log2(offset) bits in the dual
+    geometric representation, yielding Delta_L_cross >> 40 bits (Kraft false-
+    positive probability <= 2^-40 on genuine quantum randomness).
+    """
+    # 1. Exact shifted-pi demonstration: extract a 1000-bit stream from unknown
+    #    secret offset k0 inside the first 20,000 binary digits of pi.
+    n_stream = 1000
+    secret_offset = 13729
+    pi_bits = _pi_binary_bits(20000)
+    observed_stream = pi_bits[secret_offset : secret_offset + n_stream]
+
+    # Discrete-coordinate appearance: frequency & 8-mer diversity
+    ones_frac = observed_stream.count("1") / n_stream
+    pi_8mers = len({observed_stream[i : i + 8] for i in range(n_stream - 7)})
+
+    # Cross-representation offset recovery using a 64-bit probe window
+    recovered_offset = pi_bits.find(observed_stream[:64])
+    exact_full_match = (
+        recovered_offset >= 0
+        and pi_bits[recovered_offset : recovered_offset + n_stream] == observed_stream
+    )
+
+    # Full-MDL ledger for Delta_L_cross (paying rule + unknown offset up to 10^12)
+    l_rule_bits = 64.0           # short Machin/BBP rule description
+    l_offset_bits = math.log2(1e12)  # ~39.86 bits to index any offset < 10^12
+    target_significance_bits = 50.0  # Kraft p <= 2^-50 (~8.9e-16)
+    min_bits_needed = math.ceil(l_rule_bits + l_offset_bits + target_significance_bits)
+    delta_l_cross_on_1000 = n_stream - (l_rule_bits + l_offset_bits)
+
+    # 2. Sturmian irrational circle shift: b_n = 1[{x0 + n * alpha} < alpha]
+    alpha = math.sqrt(2.0) - 1.0
+    x0 = 0.314159265
+    sturmian = "".join(
+        "1" if ((x0 + n * alpha) % 1.0) < alpha else "0" for n in range(n_stream)
+    )
+    sturmian_8mers = len({sturmian[i : i + 8] for i in range(n_stream - 7)})
+
+    # 3. Earth motion / spatial-stride physical scales (Jussi's motion catch!):
+    #    Planck 2018 Solar-System velocity relative to CMB rest frame: 369.82 km/s
+    v_cmb_m_s = 369820.0
+    v_earth_orbit_m_s = 29780.0
+    stride_per_1ms_m = v_cmb_m_s * 1.0e-3   # ~369.8 m between 1 ms Geiger clicks!
+    stride_per_1ns_m = v_cmb_m_s * 1.0e-9   # ~0.37 mm between 1 ns pulses
+    lag_for_1m_aligned_detectors_s = 1.0 / v_cmb_m_s  # ~2.70 us lag along v_CMB
+
+    return {
+        "observable_name": "Delta_L_cross (cross-representation MDL gain) & k-mer collapse",
+        "stream_length_bits": n_stream,
+        "shifted_pi_ones_fraction": ones_frac,
+        "shifted_pi_distinct_8mers_of_256": pi_8mers,
+        "shifted_pi_secret_offset": secret_offset,
+        "shifted_pi_recovered_offset": recovered_offset,
+        "shifted_pi_exact_1000bit_prediction": exact_full_match,
+        "assumed_rule_cost_bits": l_rule_bits,
+        "unknown_offset_cost_bits_up_to_1e12": l_offset_bits,
+        "min_stream_bits_for_p_le_2_minus_50": min_bits_needed,
+        "delta_L_cross_bits_on_1000bit_pi_stream": delta_l_cross_on_1000,
+        "kraft_false_positive_bound_at_50_bits": 2.0 ** (-50),
+        "sturmian_sqrt2_distinct_8mers_of_256": sturmian_8mers,
+        "sturmian_theoretical_exact_k_plus_1": 9,
+        "earth_cmb_velocity_m_s": v_cmb_m_s,
+        "earth_orbital_modulation_m_s": v_earth_orbit_m_s,
+        "spatial_displacement_per_1ms_m": stride_per_1ms_m,
+        "spatial_displacement_per_1ns_m": stride_per_1ns_m,
+        "coaligned_1m_detector_lag_s": lag_for_1m_aligned_detectors_s,
+        "experimental_confounders_and_remedies": [
+            "Ensemble mixing: a macroscopic radioactive lump (~10^22 atoms) mixes unrelated per-atom offsets; test worldline-indexed rules on ONE single trapped ion/qubit interrogated repeatedly along its own proper time.",
+            "Spatial stride from Earth motion (~370 km/s vs CMB): consecutive ticks 1 ms apart are ~370 m apart in CMB space, NOT adjacent digits! Test spatial-field rules via co-aligned two-detector time-lag cross-correlation C(dr, dt) at dr = v_CMB * dt (~2.70 us per meter) with annual +/-30 km/s sidereal modulation.",
+        ],
+        "honest_boundaries": [
+            "Positive Delta_L_cross >= 50 bits on held-out quantum data falsifies true randomness (p <= 2^-50).",
+            "Null result (Delta_L_cross <= 0) only bounds reachable (rule, offset, stride) tuples within search budget.",
+            "On spacelike-separated entangled pairs (CHSH > 2), independent local pi-tapes are ruled out by Bell's theorem.",
+        ],
+    }
+
+
 def main() -> None:
     report = {
         "1_bmv_gravity_seam": compute_bmv_observables(),
         "2_stepwise_leggett_garg": compute_stepwise_leggett_garg(),
         "3_radioactive_information_wind": compute_radioactive_information_wind(),
         "4_sorkin_triple_slit_f56": compute_sorkin_triple_slit_check(),
+        "5_cross_representation_pi_shift": compute_cross_representation_pi_shift_observable(),
     }
     print(json.dumps(report, indent=2))
 
