@@ -1,0 +1,283 @@
+{
+  "track1_gwtc_mergers": {
+    "n_complete_events": 333,
+    "train_split_events": 199,
+    "confirm_split_events": 134,
+    "train_catalogs": [
+      "GWTC-2.1-confident",
+      "GWTC-3-confident",
+      "GWTC-4.1",
+      "GWTC-5.0"
+    ],
+    "confirm_catalogs": [
+      "GWTC-5.0",
+      "GWTC-6.0"
+    ],
+    "topological_peeler_real_manifolds": 1,
+    "topological_peeler_null_mean": 7.0,
+    "topological_peeler_null_max": 8,
+    "topological_peeler_summaries": [
+      "PeeledManifold(manifold_id=1, seed_dim=0, dims=[0, 1, 2, 3, 4, 5, 6, 7], seed_p_value=0.0, beta_0=6, beta_1=3, topological_form='splintered_"
+    ],
+    "target_1b_radiated_energy": {
+      "task": "GWTC_radiated_energy_fraction",
+      "n_train": 199,
+      "n_val": 134,
+      "umgp_tier": "L2_bilinear_rational",
+      "umgp_formula": "((1/13)*(x2/(0.5+|x2|)) + (1/24)*x3)",
+      "umgp_holdout_mdl_gain_bits": 226.28,
+      "umgp_r2_train": 0.84496,
+      "umgp_r2_val": null,
+      "san_r2_train": 0.83661,
+      "san_r2_val": 0.72475,
+      "san_accepted_edits": [
+        {
+          "round": 1,
+          "accepted": [
+            "linear_2"
+          ],
+          "kraft_margin_bits": 6.32,
+          "val_confirm_mdl_bits": -294.78
+        },
+        {
+          "round": 2,
+          "accepted": [
+            "linear_3"
+          ],
+          "kraft_margin_bits": 7.91,
+          "val_confirm_mdl_bits": -300.1
+        },
+        {
+          "round": 3,
+          "accepted": [
+            "square_2"
+          ],
+          "kraft_margin_bits": 8.91,
+          "val_confirm_mdl_bits": -301.4
+        }
+      ],
+      "san_rounds": 4,
+      "adviser_notes": [],
+      "shuffled_null_accepted": 0,
+      "shuffled_null_r2_val": -0.00094,
+      "val_residual_std": 0.00326,
+      "val_residual_feature_corrs": {
+        "m1": -0.2284,
+        "m2": -0.2225,
+        "q": 0.0375,
+        "chi_eff": -0.1227,
+        "z": -0.1396,
+        "dL": -0.1317,
+        "snr": 0.0285
+      },
+      "val_resid_corr_with_eta": 0.0731,
+      "val_resid_corr_with_chi_eff": -0.1227,
+      "val_resid_m1_corr_high_snr_ge15": 0.0208,
+      "val_resid_m1_corr_low_snr_lt12": -0.1784,
+      "n_high_snr_ge15": 27,
+      "n_low_snr_lt12": 71,
+      "top_confirm_residual_outliers": [
+        {
+          "event": "GW240907_153833",
+          "catalog": "GWTC-5.0",
+          "eps_rad_true": 0.0597,
+          "residual": 0.0127,
+          "m1": 38.0,
+          "m2": 28.3,
+          "chi_eff": 0.04,
+          "snr": 10.5
+        },
+        {
+          "event": "GW250725_042050",
+          "catalog": "GWTC-6.0",
+          "eps_rad_true": 0.0189,
+          "residual": -0.0123,
+          "m1": 42.0,
+          "m2": 10.9,
+          "chi_eff": 0.23,
+          "snr": 9.7
+        },
+        {
+          "event": "GW241229_155844",
+          "catalog": "GWTC-5.0",
+          "eps_rad_true": 0.0353,
+          "residual": -0.0093,
+          "m1": 52.0,
+          "m2": 33.0,
+          "chi_eff": 0.05,
+          "snr": 8.7
+        },
+        {
+          "event": "GW250211_043543",
+          "catalog": "GWTC-6.0",
+          "eps_rad_true": 0.0541,
+          "residual": 0.0087,
+          "m1": 44.0,
+          "m2": 26.0,
+          "chi_eff": 0.12,
+          "snr": 9.5
+        },
+        {
+          "event": "GW241210_120900",
+          "catalog": "GWTC-5.0",
+          "eps_rad_true": 0.0312,
+          "residual": -0.0082,
+          "m1": 40.0,
+          "m2": 23.6,
+          "chi_eff": -0.07,
+          "snr": 9.0
+        }
+      ]
+    },
+    "target_1c_effective_spin": {
+      "task": "GWTC_effective_spin_chi_eff",
+      "n_train": 199,
+      "n_val": 134,
+      "umgp_tier": "L4_tier4_noise_rejected",
+      "umgp_formula": "(1/15)",
+      "umgp_holdout_mdl_gain_bits": 0.0,
+      "umgp_r2_train": -0.01499,
+      "umgp_r2_val": null,
+      "san_r2_train": 0.0,
+      "san_r2_val": -0.01538,
+      "san_accepted_edits": [],
+      "san_rounds": 4,
+      "adviser_notes": [
+        "InterventionRecord(round_idx=2, advice_id='adv_e29cd019f0', adviser_name='reasoning_helper_adviser', adviser_kind='custom', category='invent_representation', rationale='[F34] Stall",
+        "InterventionRecord(round_idx=3, advice_id='adv_c3b1d93d69', adviser_name='reasoning_helper_adviser', adviser_kind='custom', category='invent_representation', rationale='[F06] Corre",
+        "InterventionRecord(round_idx=4, advice_id='adv_be878e9508', adviser_name='reasoning_helper_adviser', adviser_kind='custom', category='invent_representation', rationale='[F06] Corre"
+      ],
+      "shuffled_null_accepted": 0,
+      "shuffled_null_r2_val": -0.01538,
+      "val_residual_std": 0.12349,
+      "val_residual_feature_corrs": {
+        "m1": 0.0542,
+        "m2": -0.0741,
+        "q": -0.2156,
+        "z": 0.0741,
+        "dL": 0.08,
+        "snr": -0.0357
+      }
+    }
+  },
+  "track2_gw150914_raw_strain": {
+    "event": "GW150914 (real 4096 Hz H1 & L1 strain)",
+    "detected_h1_l1_lag_ms": 7.324,
+    "detected_h1_l1_merger_corr": -0.689,
+    "merger_coherent_peak_z": 61.23,
+    "post_merger_search_window_ms": [
+      20.0,
+      500.0
+    ],
+    "post_merger_max_echo_z": 2.99,
+    "post_merger_max_echo_dt_ms": 70.07,
+    "offsource_200_timeslide_null_mean_max_z": 2.87,
+    "offsource_200_timeslide_null_95pct_z": 4.13,
+    "post_merger_echo_empirical_p": 0.3781,
+    "observable5_post_merger_8mers_of_256": 238,
+    "observable5_offsource_8mers_of_256": 240,
+    "observable5_post_merger_takens_manifolds": 1,
+    "observable5_offsource_takens_manifolds": 1
+  },
+  "track3_nasa_exoplanets": {
+    "total_archive_planets": 6488,
+    "orbital_law_track": {
+      "task": "NASA_Exoplanet_Kepler_logP",
+      "n_train": 4435,
+      "n_val": 987,
+      "umgp_tier": "L0_affine",
+      "umgp_formula": "((((60/23) + (3/2)*x0) + (-3/7)*x1) + (-1/21)*x3)",
+      "umgp_holdout_mdl_gain_bits": 20099.89,
+      "umgp_r2_train": 0.99818,
+      "umgp_r2_val": null,
+      "san_r2_train": 0.99863,
+      "san_r2_val": 0.99203,
+      "san_accepted_edits": [
+        {
+          "round": 1,
+          "accepted": [
+            "linear_0"
+          ],
+          "kraft_margin_bits": 6.32,
+          "val_confirm_mdl_bits": -177.54
+        },
+        {
+          "round": 2,
+          "accepted": [
+            "linear_1"
+          ],
+          "kraft_margin_bits": 7.91,
+          "val_confirm_mdl_bits": -292.65
+        }
+      ],
+      "san_rounds": 4,
+      "adviser_notes": [
+        "InterventionRecord(round_idx=4, advice_id='adv_f91502e66a', adviser_name='reasoning_helper_adviser', adviser_kind='custom', category='adjust_strategy', rationale='[F34] Stalled at "
+      ],
+      "shuffled_null_accepted": 0,
+      "shuffled_null_r2_val": -0.00572,
+      "val_residual_std": 0.09541,
+      "val_residual_feature_corrs": {
+        "log10_a": -0.0443,
+        "log10_Mstar": -0.0706,
+        "ecc": 0.0269,
+        "Teff_sun": -0.0651,
+        "FeH": 0.007
+      },
+      "exact_kepler_3rd_law_r2_val": 0.99206,
+      "san_minus_kepler_rms_dex": 0.09524,
+      "n_outliers_gt_0p1_dex": 13
+    },
+    "mass_radius_metallicity_track": {
+      "task": "NASA_Exoplanet_Mass_Radius_Metallicity",
+      "n_train": 4526,
+      "n_val": 1164,
+      "umgp_tier": "L2_bilinear_rational",
+      "umgp_formula": "(((((43/20)*x0 + (1/24)*(x1)^2) + (9/22)*(x1*x2)) + (13/24)*|x2|) + (-1/15)*sin(x1))",
+      "umgp_holdout_mdl_gain_bits": 6130.16,
+      "umgp_r2_train": 0.8544,
+      "umgp_r2_val": null,
+      "san_r2_train": 0.86816,
+      "san_r2_val": 0.85597,
+      "san_accepted_edits": [
+        {
+          "round": 1,
+          "accepted": [
+            "linear_0"
+          ],
+          "kraft_margin_bits": 6.32,
+          "val_confirm_mdl_bits": 460.17
+        },
+        {
+          "round": 2,
+          "accepted": [
+            "hinge_pos_1_1.7581"
+          ],
+          "kraft_margin_bits": 7.91,
+          "val_confirm_mdl_bits": 359.27
+        }
+      ],
+      "san_rounds": 4,
+      "adviser_notes": [
+        "InterventionRecord(round_idx=4, advice_id='adv_6252b56693', adviser_name='reasoning_helper_adviser', adviser_kind='custom', category='adjust_strategy', rationale='[F34] Stalled at "
+      ],
+      "shuffled_null_accepted": 0,
+      "shuffled_null_r2_val": -0.10636,
+      "val_residual_std": 0.39954,
+      "val_residual_feature_corrs": {
+        "log10_Rp": 0.0452,
+        "log10_P": 0.0815,
+        "log10_Mstar": 0.0546,
+        "Teff_sun": 0.0086,
+        "FeH": 0.0264
+      },
+      "peeled_residual_mean_by_regime_dex": {
+        "rocky_lt_1p8Re": 0.0798,
+        "subneptune_1p8_to_6Re": -0.0361,
+        "giant_ge_6Re": 0.0736
+      }
+    },
+    "unseen_2022_2026_peeler_real_manifolds": 1,
+    "unseen_2022_2026_peeler_null_manifolds": 5
+  }
+}
