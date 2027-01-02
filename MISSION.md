@@ -233,3 +233,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ### Pricing spatial alternatives · 2 January 2027
 
 [Eight-child selection](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/eight/README.md) on rsgl-replicated-graph-injection. Equal counts of block patterns and local exceptions permit every interior rank. Test selection stability under predeclared model prices and an independently measured exception density.
+
+### Exception density · 2 January 2027
+
+[Exact scale invariance](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/density/README.md) on rsgl-replicated-graph-injection leaves a free microscopic bias even under one fixed reversible transformation. Require an independent prediction of correlations and compare costs with a whole-record subset code.

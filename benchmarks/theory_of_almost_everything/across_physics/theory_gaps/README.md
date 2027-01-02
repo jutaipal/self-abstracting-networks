@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Does scale invariance set exception density?](substrate/density/README.md) gives a reversible counterexample preserving every finite-word probability at multiple densities.
+
 [Can two-language MDL select eight alternatives?](substrate/eight/README.md) derives a conditional threshold and gives equally balanced counterexamples selecting other ranks.
 
 [Spatial constraints from conserved information](substrate/dimension/README.md) derives a capacity bound and exact motion-prediction costs. Compatible reversible hierarchies exist in every lattice dimension.
