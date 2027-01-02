@@ -196,10 +196,10 @@ def seam2_horizon_echo_and_page_rescaling(det: CrossRepresentationDetector) -> D
 
 def seam3_vacuum_energy_holographic_rescaling() -> Dict[str, Any]:
     """Rescale box radius R across 61 orders of magnitude comparing:
-      - Naive QFT bulk vacuum energy (R^3 UV cutoff at l_P): rho_QFT ~ c^5 / (hbar G^2)
+      - Naive QFT bulk vacuum energy (R^3 UV cutoff at l_P): rho_QFT = c^7 / (hbar G^2) ~ 4.63e113 J/m^3
       - GR Cohen-Kaplan-Nelson no-black-hole horizon bound (R^2): rho_GR(R) = 3 c^4 / (8 pi G R^2)
     Shows exact disappearance of the 10^122 mismatch when R rescales to R_dS!"""
-    rho_qft_planck = (C_LIGHT ** 5) / (HBAR * (G_NEWTON ** 2))
+    rho_qft_planck = (C_LIGHT ** 7) / (HBAR * (G_NEWTON ** 2))
     scales = [
         ("Planck_length_lP", L_PLANCK),
         ("Proton_radius_1fm", 1.0e-15),
