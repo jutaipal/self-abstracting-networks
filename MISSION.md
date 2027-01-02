@@ -229,3 +229,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ### Spatial constraints · 2 January 2027
 
 [Capacity and dimension](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/dimension/README.md) on rsgl-replicated-graph-injection. Exact prediction for every later displacement costs kD bits given a coarse site after k doublings on an integer lattice with D axes. Conservation and recursion admit every rank. Seek independent bounds on the number of distinguishable fine positions per coarse site.
+
+### Pricing spatial alternatives · 2 January 2027
+
+[Eight-child selection](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/eight/README.md) on rsgl-replicated-graph-injection. Equal counts of block patterns and local exceptions permit every interior rank. Test selection stability under predeclared model prices and an independently measured exception density.
