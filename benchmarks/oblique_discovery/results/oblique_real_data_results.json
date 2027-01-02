@@ -1,0 +1,153 @@
+{
+  "trackA_pantheon_plus_supernovae": {
+    "n_unique_hubble_flow_SNe": 1466,
+    "split_cutoff_PKMJD": 56052.7,
+    "dev_fitted_flat_LCDM": {
+      "Omega_m": 0.3431,
+      "H0_implied_km_s_Mpc": 72.93,
+      "outer_LCDM_R2": 0.997547,
+      "outer_residual_rms_mag": 0.1451
+    },
+    "target_A1_blind_Tripp_from_raw_mB": {
+      "n_dev": 952,
+      "n_outer": 514,
+      "umgp_tier": "L0_affine",
+      "umgp_formula": "(((-269/14) + (13/5)*x1) + (-3/22)*x0)",
+      "umgp_dev_mdl_gain_bits": 718.27,
+      "umgp_outer_r2": 0.75283,
+      "san_outer_r2": 0.75211,
+      "san_accepted": [
+        {
+          "round": 1,
+          "features": [
+            "linear_1"
+          ]
+        },
+        {
+          "round": 2,
+          "features": [
+            "linear_0"
+          ]
+        }
+      ],
+      "san_shuffled_dev_accepted": 0,
+      "san_shuffled_dev_outer_r2": -0.03282
+    },
+    "target_A2_oblique_corrected_Hubble_residual": {
+      "n_dev": 952,
+      "n_outer": 514,
+      "umgp_tier": "L4_tier4_noise_rejected",
+      "umgp_formula": "0",
+      "umgp_dev_mdl_gain_bits": 0.0,
+      "umgp_outer_r2": -0.00255,
+      "san_outer_r2": -0.00903,
+      "san_accepted": [],
+      "san_shuffled_dev_accepted": 0,
+      "san_shuffled_dev_outer_r2": -0.00903
+    },
+    "oblique_directional_and_nuisance_probes": {
+      "CMB_dipole_all_z": {
+        "n": 1466,
+        "r": -0.0239,
+        "perm_p_two_sided": 0.3713
+      },
+      "CMB_dipole_low_z_lt_0p06": {
+        "n": 446,
+        "r": -0.0801,
+        "perm_p_two_sided": 0.0739
+      },
+      "CMB_dipole_deep_z_ge_0p10": {
+        "n": 960,
+        "r": 0.0036,
+        "perm_p_two_sided": 0.9082
+      },
+      "F53_selection_biasCor_m_b": {
+        "n": 1466,
+        "r": -0.0059,
+        "perm_p_two_sided": 0.8423
+      },
+      "outer_2way_hostmass_x_color_after_linear": {
+        "n": 514,
+        "r": 0.106,
+        "perm_p_two_sided": 0.016
+      },
+      "outer_F56_3way_hostmass_x_color_x_z": {
+        "n": 514,
+        "r": -0.0122,
+        "perm_p_two_sided": 0.7784
+      }
+    },
+    "cross_rep_5channel_outer_z_ordered": {
+      "real_detected": false,
+      "real_channel": "none",
+      "real_z": 0.93,
+      "null_detected": false,
+      "null_z": 1.3
+    }
+  },
+  "trackB_bmrb_ubiquitin_protein_nmr": {
+    "protein": "Human Ubiquitin (BMRB 17769, real experimental NMR shifts)",
+    "n_residues_with_CA": 76,
+    "n_residues_full_5_nuclei": 66,
+    "chain_secondary_shift_5channel_detector": {
+      "real_detected": true,
+      "real_winning_channel": "cf_quantization_comb",
+      "real_z": 7.24,
+      "real_ordinal_z": 0.82,
+      "real_spectral_z": 1.13,
+      "real_dominant_freqs_per_residue": [
+        0.026316,
+        0.039474,
+        0.105263
+      ],
+      "shuffled_null_detected": true,
+      "shuffled_null_z": 7.24
+    },
+    "cross_nucleus_backbone_C_strict_block_holdout": {
+      "n_dev": 43,
+      "n_outer": 23,
+      "umgp_tier": "L4_tier4_noise_rejected",
+      "umgp_formula": "(4062/23)",
+      "umgp_dev_mdl_gain_bits": 0.0,
+      "umgp_outer_r2": -0.17941,
+      "san_outer_r2": -0.21366,
+      "san_accepted": [],
+      "san_shuffled_dev_accepted": 0,
+      "san_shuffled_dev_outer_r2": -0.21366,
+      "top_3D_fold_outlier_residues": [
+        {
+          "residue": "SER65",
+          "C_obs_ppm": 172.16,
+          "peeled_residual_ppm": -4.45,
+          "dCA_minus_dCB": 1.48
+        },
+        {
+          "residue": "LEU56",
+          "C_obs_ppm": 180.81,
+          "peeled_residual_ppm": 4.2,
+          "dCA_minus_dCB": 5.64
+        },
+        {
+          "residue": "HIS68",
+          "C_obs_ppm": 173.15,
+          "peeled_residual_ppm": -3.46,
+          "dCA_minus_dCB": -1.53
+        },
+        {
+          "residue": "THR66",
+          "C_obs_ppm": 173.95,
+          "peeled_residual_ppm": -2.66,
+          "dCA_minus_dCB": 0.26
+        },
+        {
+          "residue": "VAL70",
+          "C_obs_ppm": 174.0,
+          "peeled_residual_ppm": -2.61,
+          "dCA_minus_dCB": -3.41
+        }
+      ]
+    },
+    "topological_peeler_5D_backbone_real_manifolds": 1,
+    "topological_peeler_5D_backbone_null_manifolds": 3
+  }
+}
