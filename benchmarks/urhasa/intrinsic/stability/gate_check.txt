@@ -1,0 +1,51 @@
+shift 0 median CPU 0.6562899905000001 0.3996892114999995
+0.95 native {'missing': 9, 'T': 3, 'accepted': 0, 'under_e': 3, 'cat': 46, 'gate': 0, 'muted': 0}
+0.95 prefix {'missing': 9, 'T': 3, 'accepted': 0, 'under_e': 3, 'cat': 46, 'gate': 0, 'muted': 0}
+0.95 free {'missing': 9, 'L': 3, 'accepted': 0, 'under_e': 3, 'cat': 49, 'gate': 2, 'muted': 1}
+0.95 mute {'missing': 9, 'T': 2, 'accepted': 0, 'under_e': 3, 'cat': 47, 'gate': 0, 'muted': 1, 'L': 1}
+0.95 paid {'missing': 9, 'T': 2, 'accepted': 0, 'under_e': 3, 'cat': 47, 'gate': 0, 'muted': 1, 'L': 1}
+1.0 native {'T': 12, 'accepted': 3, 'under_e': 3, 'cat': 1015, 'gate': 0, 'muted': 0}
+1.0 prefix {'T': 12, 'accepted': 3, 'under_e': 3, 'cat': 1015, 'gate': 0, 'muted': 0}
+1.0 free {'T': 4, 'accepted': 3, 'under_e': 3, 'cat': 1024, 'gate': 7, 'muted': 1, 'L': 4, 'W': 4}
+1.0 mute {'T': 10, 'accepted': 3, 'under_e': 3, 'cat': 1013, 'gate': 0, 'muted': 2, 'L': 2}
+1.0 paid {'T': 10, 'accepted': 3, 'under_e': 3, 'cat': 1013, 'gate': 0, 'muted': 2, 'L': 2}
+1.05 native {'T': 12, 'accepted': 3, 'under_e': 4, 'cat': 1023, 'gate': 0, 'muted': 0}
+1.05 prefix {'T': 12, 'accepted': 3, 'under_e': 4, 'cat': 1023, 'gate': 0, 'muted': 0}
+1.05 free {'T': 3, 'accepted': 3, 'under_e': 4, 'cat': 1033, 'gate': 8, 'muted': 1, 'L': 5, 'W': 4}
+1.05 mute {'T': 9, 'accepted': 3, 'under_e': 4, 'cat': 1021, 'gate': 0, 'muted': 3, 'L': 3}
+1.05 paid {'T': 9, 'accepted': 3, 'under_e': 4, 'cat': 1021, 'gate': 0, 'muted': 3, 'L': 3}
+1.2 native {'T': 12, 'accepted': 3, 'under_e': 6, 'cat': 1023, 'gate': 0, 'muted': 0}
+1.2 prefix {'T': 12, 'accepted': 3, 'under_e': 6, 'cat': 1023, 'gate': 0, 'muted': 0}
+1.2 free {'T': 3, 'accepted': 3, 'under_e': 6, 'cat': 1033, 'gate': 8, 'muted': 1, 'L': 5, 'W': 4}
+1.2 mute {'T': 9, 'accepted': 3, 'under_e': 6, 'cat': 1021, 'gate': 0, 'muted': 3, 'L': 3}
+1.2 paid {'T': 9, 'accepted': 3, 'under_e': 6, 'cat': 1021, 'gate': 0, 'muted': 3, 'L': 3}
+shift 1 median CPU 0.48986840850000024 0.3383923245
+0.95 native {'missing': 4}
+0.95 prefix {'missing': 4}
+0.95 free {'missing': 4}
+0.95 mute {'missing': 4}
+0.95 paid {'missing': 4}
+1.0 native {'T': 4, 'accepted': 0, 'under_e': 0, 'cat': 532, 'gate': 0, 'muted': 0}
+1.0 prefix {'T': 4, 'accepted': 0, 'under_e': 0, 'cat': 532, 'gate': 0, 'muted': 0}
+1.0 free {'T': 4, 'accepted': 0, 'under_e': 0, 'cat': 532, 'gate': 0, 'muted': 0}
+1.0 mute {'T': 4, 'accepted': 0, 'under_e': 0, 'cat': 532, 'gate': 0, 'muted': 0}
+1.0 paid {'T': 4, 'accepted': 0, 'under_e': 0, 'cat': 532, 'gate': 0, 'muted': 0}
+1.05 native {'T': 4, 'accepted': 0, 'under_e': 1, 'cat': 532, 'gate': 0, 'muted': 0}
+1.05 prefix {'T': 4, 'accepted': 0, 'under_e': 1, 'cat': 532, 'gate': 0, 'muted': 0}
+1.05 free {'T': 4, 'accepted': 0, 'under_e': 1, 'cat': 532, 'gate': 0, 'muted': 0}
+1.05 mute {'T': 4, 'accepted': 0, 'under_e': 1, 'cat': 532, 'gate': 0, 'muted': 0}
+1.05 paid {'T': 4, 'accepted': 0, 'under_e': 1, 'cat': 532, 'gate': 0, 'muted': 0}
+1.2 native {'T': 4, 'accepted': 0, 'under_e': 3, 'cat': 532, 'gate': 0, 'muted': 0}
+1.2 prefix {'T': 4, 'accepted': 0, 'under_e': 3, 'cat': 532, 'gate': 0, 'muted': 0}
+1.2 free {'T': 4, 'accepted': 0, 'under_e': 3, 'cat': 532, 'gate': 0, 'muted': 0}
+1.2 mute {'T': 4, 'accepted': 0, 'under_e': 3, 'cat': 532, 'gate': 0, 'muted': 0}
+1.2 paid {'T': 4, 'accepted': 0, 'under_e': 3, 'cat': 532, 'gate': 0, 'muted': 0}
+truth True 29009 native mixed 0 0.37223680951809746 True
+truth True 29009 paid iteration 0 0.3754805370499847 True
+truth False 29009 native raw 0 0.1500531430474959 True
+truth False 29009 paid raw 0 0.1500531430474959 True
+truth True 30307 native iteration 0 0.3469632455277574 True
+truth True 30307 paid iteration 0 0.3469632455277574 True
+truth False 30307 native mixed 0 0.15394508235653298 True
+truth False 30307 paid raw 0 0.15323043368041905 True
+Auto canonical repeat matched

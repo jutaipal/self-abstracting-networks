@@ -1,0 +1,16 @@
+0 native {'T': 12, 'accepted': 3, 'under_e': 3, 'cat': 1032, 'gate': 0, 'muted': 0}
+0 paid {'T': 11, 'accepted': 3, 'under_e': 3, 'cat': 1032, 'gate': 0, 'muted': 1, 'L': 1}
+0 free {'T': 9, 'accepted': 3, 'under_e': 2, 'cat': 1043, 'gate': 0, 'muted': 3, 'W': 1, 'L': 2}
+CPU 0.898221615 0.5315492974999994
+1 native {'T': 4, 'accepted': 0, 'under_e': 1, 'cat': 532, 'gate': 0, 'muted': 0}
+1 paid {'T': 4, 'accepted': 0, 'under_e': 1, 'cat': 532, 'gate': 0, 'muted': 0}
+1 free {'T': 4, 'accepted': 0, 'under_e': 1, 'cat': 532, 'gate': 0, 'muted': 0}
+CPU 0.5850062275000008 0.4224279440000003
+signal 35023 True 0 7 110001 True 0.39755072077465126 0.22759872305122042
+signal 35023 False 0 7 0 False 0.15103328112141937 0.15103328112141937
+signal 36007 True 3 1 110111 True 0.3543353805560997 0.2081330913453775
+signal 36007 False 3 1 0 False 0.14529136594860412 0.14529136594860412
+signal 37013 True 7 0 111111 True 0.4066399355377696 0.31411534253406886
+signal 37013 False 7 0 0 False 0.15054775523211986 0.15054775523211986
+signal 38011 True 4 3 111001 True 0.3971470781973673 0.2345852176350853
+signal 38011 False 4 3 0 False 0.1573756215623289 0.1573756215623289
