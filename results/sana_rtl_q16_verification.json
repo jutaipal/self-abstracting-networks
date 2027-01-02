@@ -1,0 +1,12 @@
+{
+  "rtl_module": "hardware/sana_graphlan_voter_core.v",
+  "microcode_instructions": 8,
+  "microcode_rom_bytes": 64,
+  "deterministic_latency_cycles": 10,
+  "latency_ns_at_100MHz": 100,
+  "q16_hardware_r2_vs_float64": 0.99823,
+  "clean_pass_rate": "200/200",
+  "sensor_glitch_veto_rate": "200/200",
+  "envelope_violation_veto_rate": "200/200",
+  "hallucination_vetoes": 188
+}
