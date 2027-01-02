@@ -1,0 +1,364 @@
+{
+  "universe_mdl_landscape": {
+    "u5_baseline_bits": 38.0,
+    "universes": [
+      {
+        "name": "U0: Null (|S|=1, trivial)",
+        "D": 0,
+        "weyl_components": 0,
+        "gauge_dof": 0,
+        "total_field_dof": 0,
+        "structural_mdl_bits": 4.0,
+        "viable_atoms": false,
+        "viable_orbits": false,
+        "viable_nuclei_stars": false,
+        "viable_observers": false,
+        "notes": "Zero distinctions; cannot represent a single bit.",
+        "delta_bits_from_ours": -34.0
+      },
+      {
+        "name": "U1: Minimal Reversible Oscillator (|S|=2, NOT)",
+        "D": 0,
+        "weyl_components": 0,
+        "gauge_dof": 0,
+        "total_field_dof": 0,
+        "structural_mdl_bits": 6.0,
+        "viable_atoms": false,
+        "viable_orbits": false,
+        "viable_nuclei_stars": false,
+        "viable_observers": false,
+        "notes": "1-bit reversible flip; continuous change, no space.",
+        "delta_bits_from_ours": -32.0
+      },
+      {
+        "name": "U2: 2D Flatland + U(1) + Dirac (No Gravity Waves)",
+        "D": 2,
+        "weyl_components": 0,
+        "gauge_dof": 1,
+        "total_field_dof": 1,
+        "structural_mdl_bits": 14.0,
+        "viable_atoms": false,
+        "viable_orbits": true,
+        "viable_nuclei_stars": false,
+        "viable_observers": false,
+        "notes": "Weyl(D=2)=0 (no propagating gravity); log(r) Coulomb confines.",
+        "delta_bits_from_ours": -24.0
+      },
+      {
+        "name": "U3: 3D Pure QED + Gravity (No Strong/Weak)",
+        "D": 3,
+        "weyl_components": 10,
+        "gauge_dof": 1,
+        "total_field_dof": 3,
+        "structural_mdl_bits": 18.0,
+        "viable_atoms": true,
+        "viable_orbits": true,
+        "viable_nuclei_stars": false,
+        "viable_observers": false,
+        "notes": "Hydrogen & chemistry exist, but no multi-element nuclei or fusion.",
+        "delta_bits_from_ours": -20.0
+      },
+      {
+        "name": "U4: Minimal Complex Universe [3D, SU(2)_c x U(1), Dirac]",
+        "D": 3,
+        "weyl_components": 10,
+        "gauge_dof": 4,
+        "total_field_dof": 6,
+        "structural_mdl_bits": 26.0,
+        "viable_atoms": true,
+        "viable_orbits": true,
+        "viable_nuclei_stars": true,
+        "viable_observers": true,
+        "notes": "Smallest non-Abelian confinement + long-range U(1) + Dirac + 3D gravity (diquark baryons are bosons!).",
+        "delta_bits_from_ours": -12.0
+      },
+      {
+        "name": "U5: OUR UNIVERSE [3D, SU(3) x SU(2) x U(1), Dirac, 1-gen core]",
+        "D": 3,
+        "weyl_components": 10,
+        "gauge_dof": 12,
+        "total_field_dof": 14,
+        "structural_mdl_bits": 38.0,
+        "viable_atoms": true,
+        "viable_orbits": true,
+        "viable_nuclei_stars": true,
+        "viable_observers": true,
+        "notes": "Minimal odd-color confinement (fermionic baryons!) + weak transmutation + U(1) + 3D gravity.",
+        "delta_bits_from_ours": 0.0
+      },
+      {
+        "name": "U6a: Next Minimal Neighbor (+Dark U(1)' / Mirror Photon)",
+        "D": 3,
+        "weyl_components": 10,
+        "gauge_dof": 13,
+        "total_field_dof": 15,
+        "structural_mdl_bits": 44.0,
+        "viable_atoms": true,
+        "viable_orbits": true,
+        "viable_nuclei_stars": true,
+        "viable_observers": true,
+        "notes": "Closest viable neighbor (+6\u20138 structural bits): adds 1 Abelian sector.",
+        "delta_bits_from_ours": 6.0
+      },
+      {
+        "name": "U6b: Next Non-Abelian Neighbor [3D, SU(5) / SU(4)xSU(2)xU(1)]",
+        "D": 3,
+        "weyl_components": 10,
+        "gauge_dof": 19,
+        "total_field_dof": 21,
+        "structural_mdl_bits": 45.0,
+        "viable_atoms": true,
+        "viable_orbits": true,
+        "viable_nuclei_stars": true,
+        "viable_observers": true,
+        "notes": "Even-N_c=4 makes 4-quark baryons BOSONS -> collapses neutron-star/nuclear Pauli shells!",
+        "delta_bits_from_ours": 7.0
+      },
+      {
+        "name": "U6c: Next Fermionic-Baryon Universe [3D, SU(5)_c x SU(2) x U(1)]",
+        "D": 3,
+        "weyl_components": 10,
+        "gauge_dof": 28,
+        "total_field_dof": 30,
+        "structural_mdl_bits": 46.0,
+        "viable_atoms": true,
+        "viable_orbits": true,
+        "viable_nuclei_stars": true,
+        "viable_observers": true,
+        "notes": "Next odd-color confining group (5-quark fermionic baryons): gauge DoF jumps 12 -> 28 (+16 gluons).",
+        "delta_bits_from_ours": 8.0
+      },
+      {
+        "name": "U7: 4D Space Neighbor [D=4, SU(3) x SU(2) x U(1), Dirac]",
+        "D": 4,
+        "weyl_components": 35,
+        "gauge_dof": 12,
+        "total_field_dof": 19,
+        "structural_mdl_bits": 40.0,
+        "viable_atoms": false,
+        "viable_orbits": false,
+        "viable_nuclei_stars": false,
+        "viable_observers": false,
+        "notes": "Only +2 bits to change D=3->4, YET Weyl jumps 10->35 (+25) and ALL Kepler orbits & atoms collapse!",
+        "delta_bits_from_ours": 2.0
+      },
+      {
+        "name": "U8: Full Standard Model + 3 Generations + Neutrino Masses",
+        "D": 3,
+        "weyl_components": 10,
+        "gauge_dof": 12,
+        "total_field_dof": 14,
+        "structural_mdl_bits": 64.0,
+        "viable_atoms": true,
+        "viable_orbits": true,
+        "viable_nuclei_stars": true,
+        "viable_observers": true,
+        "notes": "Adds 3 flavor generations + Yukawa/CKM/PMNS parameters (~26 continuous params).",
+        "delta_bits_from_ours": 26.0
+      }
+    ],
+    "key_finding": "The NEXT universe is paradoxically CLOSE in generator bits (+2 to +8 bits) yet SEPARATED BY SHARP STRUCTURAL CLIFFS: changing D=3->4 costs just +2 bits but jumps Weyl curvature 10->35 and destroys all stable atoms/orbits; changing SU(3)->SU(4) makes baryons bosonic (collapsing nuclear Pauli shells); the next genuinely distinct fermionic-baryon universe is SU(5)_c (+16 gluons, +8 bits) or an extra Abelian dark-photon sector (+7 bits)."
+  },
+  "prime_riemann_seam": {
+    "n_integers_tested": 50000,
+    "max_shared_primes_between_n_and_n_plus_1": 0,
+    "h_omega_bits": 1.8767,
+    "mi_omega_n_to_n_plus_1_bits": 0.11053,
+    "odd_prime_count_corr_r": -0.19102,
+    "odd_prime_count_corr_p": 0.0,
+    "euclid_escape_curve": [
+      {
+        "k_primitives": 1,
+        "primorial": 2,
+        "additive_escape_N": 3,
+        "new_prime_factors": [
+          3
+        ],
+        "all_outside_dictionary": true,
+        "log2_scale_bits": 1.58
+      },
+      {
+        "k_primitives": 2,
+        "primorial": 6,
+        "additive_escape_N": 7,
+        "new_prime_factors": [
+          7
+        ],
+        "all_outside_dictionary": true,
+        "log2_scale_bits": 2.81
+      },
+      {
+        "k_primitives": 3,
+        "primorial": 30,
+        "additive_escape_N": 31,
+        "new_prime_factors": [
+          31
+        ],
+        "all_outside_dictionary": true,
+        "log2_scale_bits": 4.95
+      },
+      {
+        "k_primitives": 4,
+        "primorial": 210,
+        "additive_escape_N": 211,
+        "new_prime_factors": [
+          211
+        ],
+        "all_outside_dictionary": true,
+        "log2_scale_bits": 7.72
+      },
+      {
+        "k_primitives": 5,
+        "primorial": 2310,
+        "additive_escape_N": 2311,
+        "new_prime_factors": [
+          2311
+        ],
+        "all_outside_dictionary": true,
+        "log2_scale_bits": 11.17
+      },
+      {
+        "k_primitives": 6,
+        "primorial": 30030,
+        "additive_escape_N": 30031,
+        "new_prime_factors": [
+          59,
+          509
+        ],
+        "all_outside_dictionary": true,
+        "log2_scale_bits": 14.87
+      },
+      {
+        "k_primitives": 7,
+        "primorial": 510510,
+        "additive_escape_N": 510511,
+        "new_prime_factors": [
+          19,
+          97,
+          277
+        ],
+        "all_outside_dictionary": true,
+        "log2_scale_bits": 18.96
+      },
+      {
+        "k_primitives": 8,
+        "primorial": 9699690,
+        "additive_escape_N": 9699691,
+        "new_prime_factors": [
+          347,
+          27953
+        ],
+        "all_outside_dictionary": true,
+        "log2_scale_bits": 23.21
+      },
+      {
+        "k_primitives": 9,
+        "primorial": 223092870,
+        "additive_escape_N": 223092871,
+        "new_prime_factors": [
+          317,
+          703763
+        ],
+        "all_outside_dictionary": true,
+        "log2_scale_bits": 27.73
+      },
+      {
+        "k_primitives": 10,
+        "primorial": 6469693230,
+        "additive_escape_N": 6469693231,
+        "new_prime_factors": [
+          331,
+          571,
+          34231
+        ],
+        "all_outside_dictionary": true,
+        "log2_scale_bits": 32.59
+      }
+    ],
+    "riemann_zeros_count": 150,
+    "first_5_zeros": [
+      14.134725,
+      21.02204,
+      25.010858,
+      30.424876,
+      32.935062
+    ],
+    "spacing_mean": 1.0,
+    "spacing_std": 0.35635,
+    "mdl_gue_over_poisson_bits": 130.63,
+    "ks_vs_poisson": {
+      "stat": 0.3522,
+      "p": 4.961967038800773e-17
+    },
+    "ks_vs_gue_wigner": {
+      "stat": 0.0708,
+      "p": 0.42416216929219597
+    },
+    "explicit_formula_prime_power_reconstruction": {
+      "mean_score_prime_powers": 0.1488,
+      "mean_score_composites": -0.033,
+      "auroc_prime_powers_from_150_zeros": 1.0,
+      "mann_whitney_p": 1.2644656091808455e-16
+    },
+    "cross_rep_detector_riemann_spacings": {
+      "winning_channel": "dual_spectral_sparsity_comb",
+      "confidence_z": 4.96,
+      "kraft_p_bound": 1.0,
+      "detected": true
+    },
+    "cross_rep_detector_prime_gaps": {
+      "winning_channel": "replicated_lattice",
+      "confidence_z": 41.53,
+      "kraft_p_bound": 1.0,
+      "detected": true
+    }
+  },
+  "astra_audit_closures": {
+    "peierls_double_slit_exact_unitary": {
+      "two_slits": {
+        "transmitted_phi0": 0.104627,
+        "center_phi0": 0.0007279190029207069,
+        "center_phi_pi": 1.824261090974477e-06,
+        "center_phi_2pi": 0.0007279190029207071,
+        "pi_over_0_ratio": 0.002506131978495959,
+        "2pi_gauge_return_err": 2.168404344971009e-19
+      },
+      "closed_wall": {
+        "transmitted_phi0": 0.004745,
+        "center_phi0": 7.717529985606761e-06,
+        "center_phi_pi": 1.795772797250464e-06,
+        "center_phi_2pi": 7.717529985606773e-06,
+        "pi_over_0_ratio": 0.23268750501774413,
+        "2pi_gauge_return_err": 1.1858461261560205e-20
+      },
+      "no_wall": {
+        "transmitted_phi0": 0.974669,
+        "center_phi0": 0.0015577463983180056,
+        "center_phi_pi": 4.969112275021757e-05,
+        "center_phi_2pi": 0.001557746398318009,
+        "pi_over_0_ratio": 0.03189936616375562,
+        "2pi_gauge_return_err": 3.469446951953614e-18
+      }
+    },
+    "dynamical_closure_shift_L8": {
+      "naive_pair_blocks_unclosed": {
+        "num_coarse_states": 81,
+        "colliding_groups": 65,
+        "conditional_entropy_leaked_bits": 1.9922,
+        "is_dynamically_closed": false
+      },
+      "total_charge_closed": {
+        "num_coarse_states": 9,
+        "colliding_groups": 0,
+        "conditional_entropy_leaked_bits": 0.0,
+        "is_dynamically_closed": true
+      },
+      "cyclic_necklace_closed": {
+        "num_coarse_states": 36,
+        "colliding_groups": 0,
+        "conditional_entropy_leaked_bits": 0.0,
+        "is_dynamically_closed": true
+      }
+    }
+  }
+}
