@@ -129,8 +129,9 @@ class SANARegressor(RegressorMixin, BaseEstimator):
         beta = self.solver_._beta
         seams: List[SeamSpec] = self.solver_._accepted_seams
         chart = getattr(self.solver_, "_target_chart", "id")
+        y_scale = float(getattr(self.solver_, "_y_scale", 1.0))
         if not seams:
-            c0 = float(self.solver_._inv_chart(np.array([float(beta[0])]), chart)[0])
+            c0 = y_scale * float(self.solver_._inv_chart(np.array([float(beta[0])]), chart)[0])
             return f"{c0:.10g}"
 
         assert self.solver_._whiten_params is not None
@@ -166,6 +167,12 @@ class SANARegressor(RegressorMixin, BaseEstimator):
             elif sp.kind == "sin_prod":
                 has_nonpoly = True
                 expr = f"sin(({names[sp.cols[0]]}) * ({names[sp.cols[1]]}))"
+            elif sp.kind == "cos_diff":
+                has_nonpoly = True
+                expr = f"cos(({names[sp.cols[0]]}) - ({names[sp.cols[1]]}))"
+            elif sp.kind == "sin_diff":
+                has_nonpoly = True
+                expr = f"sin(({names[sp.cols[0]]}) - ({names[sp.cols[1]]}))"
             elif sp.kind == "quad":
                 expr = f"(({pool[sp.cols[0]]})**2 - ({float(sp.param):.10g}))"
             elif sp.kind == "quad_raw":
@@ -202,13 +209,17 @@ class SANARegressor(RegressorMixin, BaseEstimator):
             terms.append(f"({w_f:.10g}) * ({s_expr})")
         raw_expr = " + ".join(terms)
         if chart == "log":
-            raw_expr = f"exp({raw_expr})"
+            raw_expr = f"({y_scale:.10g}) * exp({raw_expr})"
+        elif chart == "neg_log":
+            raw_expr = f"(-({y_scale:.10g})) * exp({raw_expr})"
         elif chart == "sq":
-            raw_expr = f"sqrt({raw_expr})"
+            raw_expr = f"({y_scale:.10g}) * sqrt({raw_expr})"
         elif chart == "inv":
-            raw_expr = f"(1.0 / ({raw_expr}))"
+            raw_expr = f"({y_scale:.10g}) / ({raw_expr})"
         elif chart == "inv_sq":
-            raw_expr = f"(1.0 / sqrt({raw_expr}))"
+            raw_expr = f"({y_scale:.10g}) / sqrt({raw_expr})"
+        elif abs(y_scale - 1.0) > 1e-12:
+            raw_expr = f"({y_scale:.10g}) * ({raw_expr})"
 
         # Optionally expand pure polynomial expressions via SymPy for crisp human readability
         if not has_nonpoly:

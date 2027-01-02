@@ -1,0 +1,72 @@
+{
+  "problem": "Erdos #86 ($100 open conjecture): ex(Q_n, C_4) via SANA F_2-cohomology odd-square gauge d_1(x) = 1",
+  "base_cochain": "x_0(v, i) = sum_{j < i} v_j (mod 2)",
+  "lean4_module": "adversarial_self_abstractor/proofs/Erdos86And552F2RamseyTheory.lean",
+  "lean4_commit": "88e2762b",
+  "dimensions": [
+    {
+      "n": 2,
+      "V": 4,
+      "E_tot": 4,
+      "f2_gauge_c4free_edges": 3,
+      "known_ex_Qn_C4": 3,
+      "exact_match": true,
+      "lean4_mask": 1
+    },
+    {
+      "n": 3,
+      "V": 8,
+      "E_tot": 12,
+      "f2_gauge_c4free_edges": 9,
+      "known_ex_Qn_C4": 9,
+      "exact_match": true,
+      "lean4_mask": 25
+    },
+    {
+      "n": 4,
+      "V": 16,
+      "E_tot": 32,
+      "f2_gauge_c4free_edges": 24,
+      "known_ex_Qn_C4": 24,
+      "exact_match": true,
+      "lean4_mask": 6484
+    },
+    {
+      "n": 5,
+      "V": 32,
+      "E_tot": 80,
+      "f2_gauge_c4free_edges": 56,
+      "known_ex_Qn_C4": 56,
+      "exact_match": true
+    },
+    {
+      "n": 6,
+      "V": 64,
+      "E_tot": 192,
+      "f2_gauge_c4free_edges": 132,
+      "known_ex_Qn_C4": 132,
+      "exact_match": true
+    },
+    {
+      "n": 7,
+      "V": 128,
+      "E_tot": 448,
+      "f2_gauge_c4free_edges": 303,
+      "known_ex_Qn_C4": 304,
+      "exact_match": false,
+      "gap_edges": 1
+    },
+    {
+      "n": 8,
+      "V": 256,
+      "E_tot": 1024,
+      "f2_gauge_c4free_edges": 680,
+      "known_ex_Qn_C4_window": [
+        682,
+        683
+      ],
+      "exact_match": false,
+      "gap_edges": 2
+    }
+  ]
+}

@@ -3,51 +3,45 @@
   "noise_levels": {
     "noise_0pct": {
       "n_equations": 94,
-      "r2_ge_099": 76,
-      "r2_ge_095": 85,
-      "r2_ge_090": 87,
-      "elapsed_sec": 10.73,
+      "r2_ge_099": 74,
+      "r2_ge_095": 84,
+      "r2_ge_090": 88,
+      "elapsed_sec": 6.33,
       "hardest_misses": [
         [
-          "I.29.16",
-          0.838,
-          "id",
-          "sqrt(x1**2+x2**2-2*x1*x2*cos(theta1-theta2))"
-        ],
-        [
           "I.30.3",
-          0.8964,
+          0.8261,
           "id",
           "Int_0*sin(n*theta/2)**2/sin(theta/2)**2"
         ],
         [
-          "I.40.1",
-          0.8197,
-          "id",
-          "n_0*exp(-m*g*x/(kb*T))"
-        ],
-        [
           "I.50.26",
-          0.5049,
+          0.3438,
           "id",
           "x1*(cos(omega*t)+alpha*cos(omega*t)**2)"
         ],
         [
           "II.6.15b",
-          0.8606,
+          0.7857,
           "id",
           "p_d/(4*pi*epsilon)*3*cos(theta)*sin(theta)/r**3"
         ],
         [
+          "II.11.17",
+          0.8649,
+          "id",
+          "n_0*(1+p_d*Ef*cos(theta)/(kb*T))"
+        ],
+        [
           "III.8.54",
-          -0.0005,
+          -0.0001,
           "id",
           "sin(E_n*t/(h/(2*pi)))**2"
         ],
         [
           "III.9.52",
-          0.7101,
-          "log",
+          0.818,
+          "id",
           "(p_d*Ef*t/(h/(2*pi)))*sin((omega-omega_0)*t/2)**2/((omega-omega_0)*t/2)**2"
         ]
       ],
@@ -55,266 +49,266 @@
         {
           "name": "I.6.2a",
           "formula": "exp(-theta**2/2)/sqrt(2*pi)",
-          "r2_test": 1.0,
+          "r2_test": 0.99998,
           "chart": "id",
-          "k": 7
+          "k": 4
         },
         {
           "name": "I.6.2",
           "formula": "exp(-(theta/sigma)**2/2)/(sqrt(2*pi)*sigma)",
-          "r2_test": 0.99853,
+          "r2_test": 0.99494,
           "chart": "id",
-          "k": 12
+          "k": 9
         },
         {
           "name": "I.6.2b",
           "formula": "exp(-((theta-theta1)/sigma)**2/2)/(sqrt(2*pi)*sigma)",
-          "r2_test": 0.96306,
-          "chart": "log",
-          "k": 9
+          "r2_test": 0.95534,
+          "chart": "inv",
+          "k": 6
         },
         {
           "name": "I.8.14",
           "formula": "sqrt((x2-x1)**2+(y2-y1)**2)",
-          "r2_test": 0.95839,
+          "r2_test": 0.96955,
           "chart": "id",
-          "k": 12
+          "k": 7
         },
         {
           "name": "I.9.18",
           "formula": "G*m1*m2/((x2-x1)**2+(y2-y1)**2+(z2-z1)**2)",
-          "r2_test": 0.9966,
+          "r2_test": 0.98773,
           "chart": "log",
-          "k": 22
+          "k": 9
         },
         {
           "name": "I.10.7",
           "formula": "m_0/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99994,
+          "r2_test": 0.99986,
           "chart": "id",
-          "k": 17
+          "k": 16
         },
         {
           "name": "I.11.19",
           "formula": "x1*y1+x2*y2+x3*y3",
-          "r2_test": 0.99983,
+          "r2_test": 0.99399,
           "chart": "id",
-          "k": 13
+          "k": 10
         },
         {
           "name": "I.12.1",
           "formula": "mu*Nn",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "I.12.2",
           "formula": "q1*q2*r/(4*pi*epsilon*r**3)",
           "r2_test": 1.0,
           "chart": "log",
-          "k": 7
+          "k": 5
         },
         {
           "name": "I.12.4",
           "formula": "q1*r/(4*pi*epsilon*r**3)",
           "r2_test": 1.0,
           "chart": "log",
-          "k": 4
+          "k": 6
         },
         {
           "name": "I.12.5",
           "formula": "q2*Ef",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "I.12.11",
           "formula": "q*(Ef+B*v*sin(theta))",
-          "r2_test": 0.99665,
+          "r2_test": 0.99637,
           "chart": "id",
-          "k": 11
+          "k": 10
         },
         {
           "name": "I.13.4",
           "formula": "1/2*m*(v**2+u**2+w**2)",
-          "r2_test": 0.99922,
+          "r2_test": 0.99092,
           "chart": "id",
-          "k": 13
+          "k": 12
         },
         {
           "name": "I.13.12",
           "formula": "G*m1*m2*(1/r2-1/r1)",
-          "r2_test": 0.92396,
+          "r2_test": 0.924,
           "chart": "id",
-          "k": 13
+          "k": 12
         },
         {
           "name": "I.14.3",
           "formula": "m*g*z",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 8
+          "k": 7
         },
         {
           "name": "I.14.4",
           "formula": "1/2*k_spring*x**2",
-          "r2_test": 1.0,
+          "r2_test": 0.99999,
           "chart": "id",
-          "k": 6
+          "k": 8
         },
         {
           "name": "I.15.3x",
           "formula": "(x-u*t)/sqrt(1-u**2/c**2)",
-          "r2_test": 0.99961,
+          "r2_test": 0.99909,
           "chart": "id",
-          "k": 15
+          "k": 10
         },
         {
           "name": "I.15.3t",
           "formula": "(t-u*x/c**2)/sqrt(1-u**2/c**2)",
-          "r2_test": 0.99929,
+          "r2_test": 0.99899,
           "chart": "id",
-          "k": 11
+          "k": 10
         },
         {
           "name": "I.15.1",
           "formula": "m_0*v/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99988,
-          "chart": "id",
-          "k": 16
+          "r2_test": 0.99996,
+          "chart": "log",
+          "k": 9
         },
         {
           "name": "I.16.6",
           "formula": "(u+v)/(1+u*v/c**2)",
-          "r2_test": 0.99624,
+          "r2_test": 0.99576,
           "chart": "log",
-          "k": 11
+          "k": 7
         },
         {
           "name": "I.18.4",
           "formula": "(m1*r1+m2*r2)/(m1+m2)",
-          "r2_test": 0.99731,
+          "r2_test": 0.9968,
           "chart": "id",
-          "k": 9
+          "k": 6
         },
         {
           "name": "I.24.6",
           "formula": "1/2*m*(omega**2+omega_0**2)*1/2*x**2",
-          "r2_test": 0.99953,
+          "r2_test": 0.99726,
           "chart": "log",
-          "k": 9
+          "k": 6
         },
         {
           "name": "I.25.13",
           "formula": "q/C",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 3
+          "k": 2
         },
         {
           "name": "I.26.2",
           "formula": "arcsin(n*sin(theta2))",
-          "r2_test": 0.99497,
+          "r2_test": 0.99752,
           "chart": "id",
-          "k": 4
+          "k": 5
         },
         {
           "name": "I.27.6",
           "formula": "1/(1/d1+n/d2)",
-          "r2_test": 0.99909,
+          "r2_test": 0.99757,
           "chart": "log",
-          "k": 11
+          "k": 9
         },
         {
           "name": "I.29.4",
           "formula": "omega/c",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 3
+          "k": 2
         },
         {
           "name": "I.29.16",
           "formula": "sqrt(x1**2+x2**2-2*x1*x2*cos(theta1-theta2))",
-          "r2_test": 0.83799,
+          "r2_test": 0.94202,
           "chart": "id",
-          "k": 13
+          "k": 7
         },
         {
           "name": "I.30.3",
           "formula": "Int_0*sin(n*theta/2)**2/sin(theta/2)**2",
-          "r2_test": 0.89645,
+          "r2_test": 0.82613,
           "chart": "id",
-          "k": 9
+          "k": 5
         },
         {
           "name": "I.30.5",
           "formula": "arcsin(lambd/(n*d))",
-          "r2_test": 0.9999,
+          "r2_test": 0.99985,
           "chart": "log",
-          "k": 14
+          "k": 11
         },
         {
           "name": "I.32.5",
           "formula": "q**2*a**2/(6*pi*epsilon*c**3)",
-          "r2_test": 0.99636,
+          "r2_test": 1.0,
           "chart": "log",
-          "k": 14
+          "k": 6
         },
         {
           "name": "I.32.17",
           "formula": "(1/2*epsilon*c*Ef**2)*(8*pi*r**2/3)*(omega**4/(omega**2-omega_0**2)**2)",
-          "r2_test": 0.99806,
+          "r2_test": 0.99678,
           "chart": "log",
-          "k": 11
+          "k": 13
         },
         {
           "name": "I.34.8",
           "formula": "q*v*B/p",
           "r2_test": 1.0,
           "chart": "log",
-          "k": 6
+          "k": 4
         },
         {
           "name": "I.34.1",
           "formula": "omega_0/(1-v/c)",
-          "r2_test": 0.99977,
+          "r2_test": 0.99985,
           "chart": "log",
-          "k": 12
+          "k": 11
         },
         {
           "name": "I.34.14",
           "formula": "(1+v/c)/sqrt(1-v**2/c**2)*omega_0",
-          "r2_test": 0.99972,
-          "chart": "id",
-          "k": 18
+          "r2_test": 1.0,
+          "chart": "inv",
+          "k": 6
         },
         {
           "name": "I.34.27",
           "formula": "(h/(2*pi))*omega",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "I.37.4",
           "formula": "I1+I2+2*sqrt(I1*I2)*cos(delta)",
-          "r2_test": 0.99631,
+          "r2_test": 0.99553,
           "chart": "id",
-          "k": 9
+          "k": 6
         },
         {
           "name": "I.39.1",
           "formula": "3/2*pr*V",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 5
+          "k": 3
         },
         {
           "name": "I.39.11",
           "formula": "1/(gamma-1)*pr*V",
-          "r2_test": 1.0,
+          "r2_test": 0.99999,
           "chart": "log",
           "k": 7
         },
@@ -323,112 +317,112 @@
           "formula": "n*kb*T/V",
           "r2_test": 1.0,
           "chart": "log",
-          "k": 7
+          "k": 4
         },
         {
           "name": "I.40.1",
           "formula": "n_0*exp(-m*g*x/(kb*T))",
-          "r2_test": 0.81968,
-          "chart": "id",
+          "r2_test": 0.92785,
+          "chart": "log",
           "k": 15
         },
         {
           "name": "I.41.16",
           "formula": "h/(2*pi)*omega**3/(pi**2*c**2*(exp((h/(2*pi))*omega/(kb*T))-1))",
-          "r2_test": 0.99961,
+          "r2_test": 0.99952,
           "chart": "log",
-          "k": 11
+          "k": 7
         },
         {
           "name": "I.43.16",
           "formula": "mu_drift*q*Volt/d",
           "r2_test": 1.0,
           "chart": "log",
-          "k": 5
+          "k": 4
         },
         {
           "name": "I.43.31",
           "formula": "mob*kb*T",
-          "r2_test": 0.99988,
+          "r2_test": 1.0,
           "chart": "id",
-          "k": 11
+          "k": 7
         },
         {
           "name": "I.43.43",
           "formula": "1/(gamma-1)*kb*v/A",
-          "r2_test": 1.0,
+          "r2_test": 0.99983,
           "chart": "log",
-          "k": 8
+          "k": 10
         },
         {
           "name": "I.44.4",
           "formula": "n*kb*T*ln(V2/V1)",
-          "r2_test": 0.98295,
+          "r2_test": 0.97125,
           "chart": "id",
-          "k": 18
+          "k": 15
         },
         {
           "name": "I.47.23",
           "formula": "sqrt(gamma*pr/rho)",
           "r2_test": 1.0,
           "chart": "log",
-          "k": 5
+          "k": 3
         },
         {
           "name": "I.48.2",
           "formula": "m*c**2/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99995,
-          "chart": "id",
-          "k": 9
-        },
-        {
-          "name": "I.50.26",
-          "formula": "x1*(cos(omega*t)+alpha*cos(omega*t)**2)",
-          "r2_test": 0.50487,
+          "r2_test": 0.99992,
           "chart": "id",
           "k": 7
         },
         {
+          "name": "I.50.26",
+          "formula": "x1*(cos(omega*t)+alpha*cos(omega*t)**2)",
+          "r2_test": 0.34385,
+          "chart": "id",
+          "k": 5
+        },
+        {
           "name": "II.2.42",
           "formula": "kappa*(T2-T1)*A/d",
-          "r2_test": 0.96494,
+          "r2_test": 0.96801,
           "chart": "id",
-          "k": 16
+          "k": 15
         },
         {
           "name": "II.3.24",
           "formula": "Pwr/(4*pi*r**2)",
-          "r2_test": 0.99998,
-          "chart": "id",
-          "k": 13
+          "r2_test": 1.0,
+          "chart": "log",
+          "k": 3
         },
         {
           "name": "II.4.23",
           "formula": "q/(4*pi*epsilon*r)",
           "r2_test": 1.0,
-          "chart": "id",
+          "chart": "log",
           "k": 5
         },
         {
           "name": "II.6.11",
           "formula": "1/(4*pi*epsilon)*p_d*cos(theta)/r**2",
-          "r2_test": 0.98615,
+          "r2_test": 0.93171,
           "chart": "id",
-          "k": 17
+          "k": 9
         },
         {
           "name": "II.6.15a",
           "formula": "p_d/(4*pi*epsilon)*3*z/r**5*sqrt(x**2+y**2)",
-          "r2_test": 0.99856,
+          "r2_test": 0.99302,
           "chart": "log",
-          "k": 18
+          "k": 12
         },
         {
           "name": "II.6.15b",
           "formula": "p_d/(4*pi*epsilon)*3*cos(theta)*sin(theta)/r**3",
-          "r2_test": 0.86055,
+          "r2_test": 0.78573,
           "chart": "id",
-          "k": 13
+          "k": 11
         },
         {
           "name": "II.8.7",
@@ -442,133 +436,133 @@
           "formula": "epsilon*Ef**2/2",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 6
+          "k": 5
         },
         {
           "name": "II.10.9",
           "formula": "sigma_den/epsilon*1/(1+chi)",
           "r2_test": 1.0,
           "chart": "log",
-          "k": 8
+          "k": 5
         },
         {
           "name": "II.11.3",
           "formula": "q*Ef/(m*(omega_0**2-omega**2))",
-          "r2_test": 0.99852,
+          "r2_test": 0.99627,
           "chart": "log",
-          "k": 12
+          "k": 10
         },
         {
           "name": "II.11.17",
           "formula": "n_0*(1+p_d*Ef*cos(theta)/(kb*T))",
-          "r2_test": 0.93211,
+          "r2_test": 0.86487,
           "chart": "id",
-          "k": 20
+          "k": 11
         },
         {
           "name": "II.11.20",
           "formula": "n_rho*p_d**2*Ef/(3*kb*T)",
-          "r2_test": 0.99986,
+          "r2_test": 0.97123,
           "chart": "log",
-          "k": 16
+          "k": 10
         },
         {
           "name": "II.11.27",
           "formula": "n*alpha/(1-(n*alpha/3))*epsilon*Ef",
-          "r2_test": 0.99998,
+          "r2_test": 0.99957,
           "chart": "log",
-          "k": 16
+          "k": 12
         },
         {
           "name": "II.11.28",
           "formula": "1+n*alpha/(1-(n*alpha/3))",
-          "r2_test": 0.99997,
-          "chart": "log",
-          "k": 9
+          "r2_test": 0.99996,
+          "chart": "id",
+          "k": 5
         },
         {
           "name": "II.13.17",
           "formula": "1/(4*pi*epsilon*c**2)*2*I/r",
           "r2_test": 1.0,
           "chart": "log",
-          "k": 5
+          "k": 4
         },
         {
           "name": "II.13.23",
           "formula": "rho_c_0/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99998,
+          "r2_test": 0.99993,
           "chart": "id",
-          "k": 20
+          "k": 13
         },
         {
           "name": "II.13.34",
           "formula": "rho_c_0*v/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99997,
+          "r2_test": 0.99986,
           "chart": "log",
-          "k": 11
+          "k": 10
         },
         {
           "name": "II.15.4",
           "formula": "-mom*B*cos(theta)",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 5
+          "k": 4
         },
         {
           "name": "II.15.5",
           "formula": "-p_d*Ef*cos(theta)",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 5
+          "k": 4
         },
         {
           "name": "II.21.32",
           "formula": "q/(4*pi*epsilon*r*(1-v/c))",
-          "r2_test": 0.99931,
+          "r2_test": 0.99949,
           "chart": "log",
-          "k": 12
+          "k": 15
         },
         {
           "name": "II.24.17",
           "formula": "sqrt(omega**2/c**2-pi**2/d**2)",
-          "r2_test": 0.99996,
+          "r2_test": 0.99987,
           "chart": "id",
-          "k": 14
+          "k": 11
         },
         {
           "name": "II.27.16",
           "formula": "epsilon*c*Ef**2",
-          "r2_test": 1.0,
-          "chart": "id",
-          "k": 12
+          "r2_test": 0.9997,
+          "chart": "log",
+          "k": 5
         },
         {
           "name": "II.27.18",
           "formula": "epsilon*Ef**2",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 6
+          "k": 5
         },
         {
           "name": "II.34.2a",
           "formula": "q*v/(2*pi*r)",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 5
+          "k": 4
         },
         {
           "name": "II.34.2",
           "formula": "q*v*r/2",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 8
+          "k": 7
         },
         {
           "name": "II.34.11",
           "formula": "g_*q*B/(2*m)",
           "r2_test": 1.0,
           "chart": "log",
-          "k": 6
+          "k": 5
         },
         {
           "name": "II.34.29a",
@@ -580,107 +574,107 @@
         {
           "name": "II.34.29b",
           "formula": "g_*mom*B*Jz/(h/(2*pi))",
-          "r2_test": 0.99961,
+          "r2_test": 1.0,
           "chart": "log",
-          "k": 10
+          "k": 5
         },
         {
           "name": "II.35.18",
           "formula": "n_0/(exp(mom*B/(kb*T))+exp(-mom*B/(kb*T)))",
-          "r2_test": 0.96978,
+          "r2_test": 0.96787,
           "chart": "id",
-          "k": 15
+          "k": 13
         },
         {
           "name": "II.35.21",
           "formula": "n_rho*mom*tanh(mom*B/(kb*T))",
-          "r2_test": 0.96844,
+          "r2_test": 0.954,
           "chart": "id",
-          "k": 14
+          "k": 10
         },
         {
           "name": "II.36.38",
           "formula": "mom*H/(kb*T)+(mom*alpha)/(epsilon*c**2*kb*T)*M",
-          "r2_test": 0.99435,
+          "r2_test": 0.97973,
           "chart": "log",
-          "k": 19
+          "k": 17
         },
         {
           "name": "II.38.3",
           "formula": "Y*A*x/d",
           "r2_test": 1.0,
           "chart": "log",
-          "k": 6
+          "k": 5
         },
         {
           "name": "II.38.14",
           "formula": "Y/(2*(1+sigma))",
-          "r2_test": 0.99996,
+          "r2_test": 0.99997,
           "chart": "id",
           "k": 8
         },
         {
           "name": "III.4.32",
           "formula": "1/(exp((h/(2*pi))*omega/(kb*T))-1)",
-          "r2_test": 0.99859,
+          "r2_test": 0.99699,
           "chart": "log",
-          "k": 16
+          "k": 10
         },
         {
           "name": "III.4.33",
           "formula": "(h/(2*pi))*omega/(exp((h/(2*pi))*omega/(kb*T))-1)",
-          "r2_test": 0.99887,
+          "r2_test": 0.99997,
           "chart": "id",
-          "k": 7
+          "k": 9
         },
         {
           "name": "III.7.38",
           "formula": "2*mom*B/(h/(2*pi))",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 5
+          "k": 4
         },
         {
           "name": "III.8.54",
           "formula": "sin(E_n*t/(h/(2*pi)))**2",
-          "r2_test": -0.0005,
+          "r2_test": -0.00012,
           "chart": "id",
-          "k": 1
+          "k": 0
         },
         {
           "name": "III.9.52",
           "formula": "(p_d*Ef*t/(h/(2*pi)))*sin((omega-omega_0)*t/2)**2/((omega-omega_0)*t/2)**2",
-          "r2_test": 0.71008,
-          "chart": "log",
-          "k": 12
+          "r2_test": 0.81804,
+          "chart": "id",
+          "k": 6
         },
         {
           "name": "III.12.43",
           "formula": "n*(h/(2*pi))",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "III.13.18",
           "formula": "2*E_n*d**2*k/(h/(2*pi))",
           "r2_test": 1.0,
           "chart": "log",
-          "k": 8
+          "k": 4
         },
         {
           "name": "III.14.14",
           "formula": "I_0*(exp(q*Volt/(kb*T))-1)",
-          "r2_test": 0.99852,
+          "r2_test": 0.98015,
           "chart": "log",
-          "k": 19
+          "k": 16
         },
         {
           "name": "III.15.12",
           "formula": "2*U*(1-cos(k*d))",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "III.15.14",
@@ -693,323 +687,293 @@
           "name": "III.15.27",
           "formula": "2*pi*alpha/(n*d)",
           "r2_test": 1.0,
-          "chart": "id",
-          "k": 5
+          "chart": "log",
+          "k": 3
         },
         {
           "name": "III.17.37",
           "formula": "beta*(1+alpha*cos(theta))",
-          "r2_test": 0.98971,
+          "r2_test": 1.0,
           "chart": "id",
-          "k": 6
+          "k": 5
         },
         {
           "name": "III.21.20",
           "formula": "-rho_c_0*q*A_vec/m",
-          "r2_test": 0.98627,
-          "chart": "id",
-          "k": 12
+          "r2_test": 1.0,
+          "chart": "neg_log",
+          "k": 6
         }
       ]
     },
     "noise_1pct": {
       "n_equations": 94,
-      "r2_ge_099": 69,
-      "r2_ge_095": 80,
-      "r2_ge_090": 84,
-      "elapsed_sec": 10.52,
+      "r2_ge_099": 74,
+      "r2_ge_095": 84,
+      "r2_ge_090": 89,
+      "elapsed_sec": 6.51,
       "hardest_misses": [
         [
-          "I.12.2",
-          0.8986,
+          "I.30.3",
+          0.8261,
           "id",
-          "q1*q2*r/(4*pi*epsilon*r**3)"
-        ],
-        [
-          "I.29.16",
-          0.838,
-          "id",
-          "sqrt(x1**2+x2**2-2*x1*x2*cos(theta1-theta2))"
-        ],
-        [
-          "I.32.5",
-          0.8876,
-          "id",
-          "q**2*a**2/(6*pi*epsilon*c**3)"
-        ],
-        [
-          "I.32.17",
-          0.8151,
-          "id",
-          "(1/2*epsilon*c*Ef**2)*(8*pi*r**2/3)*(omega**4/(omega**2-omega_0**2)**2)"
-        ],
-        [
-          "I.40.1",
-          0.8196,
-          "id",
-          "n_0*exp(-m*g*x/(kb*T))"
+          "Int_0*sin(n*theta/2)**2/sin(theta/2)**2"
         ],
         [
           "I.50.26",
-          0.5048,
+          0.3438,
           "id",
           "x1*(cos(omega*t)+alpha*cos(omega*t)**2)"
         ],
         [
-          "II.6.15a",
-          0.8416,
-          "id",
-          "p_d/(4*pi*epsilon)*3*z/r**5*sqrt(x**2+y**2)"
-        ],
-        [
           "II.6.15b",
-          0.8607,
+          0.7858,
           "id",
           "p_d/(4*pi*epsilon)*3*cos(theta)*sin(theta)/r**3"
         ],
         [
-          "III.8.54",
-          -0.0005,
+          "II.11.17",
+          0.8648,
           "id",
-          "sin(E_n*t/(h/(2*pi)))**2"
+          "n_0*(1+p_d*Ef*cos(theta)/(kb*T))"
         ],
         [
-          "III.9.52",
-          0.8138,
+          "III.8.54",
+          -0.0001,
           "id",
-          "(p_d*Ef*t/(h/(2*pi)))*sin((omega-omega_0)*t/2)**2/((omega-omega_0)*t/2)**2"
+          "sin(E_n*t/(h/(2*pi)))**2"
         ]
       ],
       "equations": [
         {
           "name": "I.6.2a",
           "formula": "exp(-theta**2/2)/sqrt(2*pi)",
-          "r2_test": 0.99999,
+          "r2_test": 0.99997,
           "chart": "id",
-          "k": 5
+          "k": 3
         },
         {
           "name": "I.6.2",
           "formula": "exp(-(theta/sigma)**2/2)/(sqrt(2*pi)*sigma)",
-          "r2_test": 0.99853,
+          "r2_test": 0.99493,
           "chart": "id",
-          "k": 12
+          "k": 9
         },
         {
           "name": "I.6.2b",
           "formula": "exp(-((theta-theta1)/sigma)**2/2)/(sqrt(2*pi)*sigma)",
-          "r2_test": 0.96319,
-          "chart": "log",
-          "k": 9
+          "r2_test": 0.95552,
+          "chart": "inv",
+          "k": 6
         },
         {
           "name": "I.8.14",
           "formula": "sqrt((x2-x1)**2+(y2-y1)**2)",
-          "r2_test": 0.95839,
+          "r2_test": 0.96955,
           "chart": "id",
-          "k": 12
+          "k": 7
         },
         {
           "name": "I.9.18",
           "formula": "G*m1*m2/((x2-x1)**2+(y2-y1)**2+(z2-z1)**2)",
-          "r2_test": 0.99683,
+          "r2_test": 0.98988,
           "chart": "log",
-          "k": 21
+          "k": 11
         },
         {
           "name": "I.10.7",
           "formula": "m_0/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99993,
-          "chart": "id",
-          "k": 17
+          "r2_test": 0.99998,
+          "chart": "log",
+          "k": 11
         },
         {
           "name": "I.11.19",
           "formula": "x1*y1+x2*y2+x3*y3",
-          "r2_test": 0.99983,
+          "r2_test": 0.99398,
           "chart": "id",
-          "k": 13
+          "k": 10
         },
         {
           "name": "I.12.1",
           "formula": "mu*Nn",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "I.12.2",
           "formula": "q1*q2*r/(4*pi*epsilon*r**3)",
-          "r2_test": 0.89864,
-          "chart": "id",
-          "k": 10
+          "r2_test": 0.99968,
+          "chart": "log",
+          "k": 7
         },
         {
           "name": "I.12.4",
           "formula": "q1*r/(4*pi*epsilon*r**3)",
-          "r2_test": 0.99999,
+          "r2_test": 0.99998,
           "chart": "log",
-          "k": 10
+          "k": 3
         },
         {
           "name": "I.12.5",
           "formula": "q2*Ef",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "I.12.11",
           "formula": "q*(Ef+B*v*sin(theta))",
-          "r2_test": 0.99664,
+          "r2_test": 0.99636,
           "chart": "id",
-          "k": 11
+          "k": 10
         },
         {
           "name": "I.13.4",
           "formula": "1/2*m*(v**2+u**2+w**2)",
-          "r2_test": 0.99727,
-          "chart": "log",
+          "r2_test": 0.99092,
+          "chart": "id",
           "k": 12
         },
         {
           "name": "I.13.12",
           "formula": "G*m1*m2*(1/r2-1/r1)",
-          "r2_test": 0.92388,
+          "r2_test": 0.92403,
           "chart": "id",
-          "k": 13
+          "k": 12
         },
         {
           "name": "I.14.3",
           "formula": "m*g*z",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 8
+          "k": 7
         },
         {
           "name": "I.14.4",
           "formula": "1/2*k_spring*x**2",
-          "r2_test": 1.0,
+          "r2_test": 0.99999,
           "chart": "id",
-          "k": 6
+          "k": 8
         },
         {
           "name": "I.15.3x",
           "formula": "(x-u*t)/sqrt(1-u**2/c**2)",
-          "r2_test": 0.99979,
+          "r2_test": 0.99909,
           "chart": "id",
-          "k": 19
+          "k": 10
         },
         {
           "name": "I.15.3t",
           "formula": "(t-u*x/c**2)/sqrt(1-u**2/c**2)",
-          "r2_test": 0.99931,
-          "chart": "id",
-          "k": 11
-        },
-        {
-          "name": "I.15.1",
-          "formula": "m_0*v/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99999,
-          "chart": "log",
-          "k": 11
-        },
-        {
-          "name": "I.16.6",
-          "formula": "(u+v)/(1+u*v/c**2)",
-          "r2_test": 0.99624,
-          "chart": "log",
-          "k": 11
-        },
-        {
-          "name": "I.18.4",
-          "formula": "(m1*r1+m2*r2)/(m1+m2)",
-          "r2_test": 0.9973,
+          "r2_test": 0.99886,
           "chart": "id",
           "k": 9
         },
         {
+          "name": "I.15.1",
+          "formula": "m_0*v/sqrt(1-v**2/c**2)",
+          "r2_test": 0.99997,
+          "chart": "log",
+          "k": 7
+        },
+        {
+          "name": "I.16.6",
+          "formula": "(u+v)/(1+u*v/c**2)",
+          "r2_test": 0.99581,
+          "chart": "log",
+          "k": 7
+        },
+        {
+          "name": "I.18.4",
+          "formula": "(m1*r1+m2*r2)/(m1+m2)",
+          "r2_test": 0.9968,
+          "chart": "id",
+          "k": 6
+        },
+        {
           "name": "I.24.6",
           "formula": "1/2*m*(omega**2+omega_0**2)*1/2*x**2",
-          "r2_test": 0.99959,
+          "r2_test": 0.99717,
           "chart": "log",
-          "k": 10
+          "k": 6
         },
         {
           "name": "I.25.13",
           "formula": "q/C",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 3
+          "k": 2
         },
         {
           "name": "I.26.2",
           "formula": "arcsin(n*sin(theta2))",
-          "r2_test": 0.99497,
+          "r2_test": 0.99751,
           "chart": "id",
-          "k": 4
+          "k": 5
         },
         {
           "name": "I.27.6",
           "formula": "1/(1/d1+n/d2)",
-          "r2_test": 0.99912,
+          "r2_test": 0.99754,
           "chart": "log",
-          "k": 11
+          "k": 9
         },
         {
           "name": "I.29.4",
           "formula": "omega/c",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 3
+          "k": 2
         },
         {
           "name": "I.29.16",
           "formula": "sqrt(x1**2+x2**2-2*x1*x2*cos(theta1-theta2))",
-          "r2_test": 0.83798,
+          "r2_test": 0.94205,
           "chart": "id",
-          "k": 13
+          "k": 7
         },
         {
           "name": "I.30.3",
           "formula": "Int_0*sin(n*theta/2)**2/sin(theta/2)**2",
-          "r2_test": 0.90257,
+          "r2_test": 0.8261,
           "chart": "id",
-          "k": 11
+          "k": 5
         },
         {
           "name": "I.30.5",
           "formula": "arcsin(lambd/(n*d))",
-          "r2_test": 0.99987,
+          "r2_test": 0.99985,
           "chart": "log",
-          "k": 13
+          "k": 10
         },
         {
           "name": "I.32.5",
           "formula": "q**2*a**2/(6*pi*epsilon*c**3)",
-          "r2_test": 0.88755,
-          "chart": "id",
-          "k": 14
+          "r2_test": 0.99999,
+          "chart": "log",
+          "k": 7
         },
         {
           "name": "I.32.17",
           "formula": "(1/2*epsilon*c*Ef**2)*(8*pi*r**2/3)*(omega**4/(omega**2-omega_0**2)**2)",
-          "r2_test": 0.81514,
-          "chart": "id",
-          "k": 16
+          "r2_test": 0.96112,
+          "chart": "log",
+          "k": 10
         },
         {
           "name": "I.34.8",
           "formula": "q*v*B/p",
-          "r2_test": 1.0,
+          "r2_test": 0.99998,
           "chart": "log",
           "k": 5
         },
         {
           "name": "I.34.1",
           "formula": "omega_0/(1-v/c)",
-          "r2_test": 0.99986,
-          "chart": "inv",
+          "r2_test": 0.99988,
+          "chart": "log",
           "k": 12
         },
         {
@@ -1024,315 +988,315 @@
           "formula": "(h/(2*pi))*omega",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "I.37.4",
           "formula": "I1+I2+2*sqrt(I1*I2)*cos(delta)",
-          "r2_test": 0.99624,
+          "r2_test": 0.99554,
           "chart": "id",
-          "k": 8
+          "k": 6
         },
         {
           "name": "I.39.1",
           "formula": "3/2*pr*V",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "I.39.11",
           "formula": "1/(gamma-1)*pr*V",
-          "r2_test": 1.0,
-          "chart": "log",
-          "k": 6
-        },
-        {
-          "name": "I.39.22",
-          "formula": "n*kb*T/V",
-          "r2_test": 0.99999,
-          "chart": "log",
-          "k": 6
-        },
-        {
-          "name": "I.40.1",
-          "formula": "n_0*exp(-m*g*x/(kb*T))",
-          "r2_test": 0.81961,
-          "chart": "id",
-          "k": 15
-        },
-        {
-          "name": "I.41.16",
-          "formula": "h/(2*pi)*omega**3/(pi**2*c**2*(exp((h/(2*pi))*omega/(kb*T))-1))",
-          "r2_test": 0.9373,
-          "chart": "id",
-          "k": 16
-        },
-        {
-          "name": "I.43.16",
-          "formula": "mu_drift*q*Volt/d",
           "r2_test": 0.99999,
           "chart": "log",
           "k": 7
         },
         {
-          "name": "I.43.31",
-          "formula": "mob*kb*T",
+          "name": "I.39.22",
+          "formula": "n*kb*T/V",
           "r2_test": 1.0,
           "chart": "log",
           "k": 4
         },
         {
+          "name": "I.40.1",
+          "formula": "n_0*exp(-m*g*x/(kb*T))",
+          "r2_test": 0.91183,
+          "chart": "log",
+          "k": 13
+        },
+        {
+          "name": "I.41.16",
+          "formula": "h/(2*pi)*omega**3/(pi**2*c**2*(exp((h/(2*pi))*omega/(kb*T))-1))",
+          "r2_test": 0.99964,
+          "chart": "log",
+          "k": 9
+        },
+        {
+          "name": "I.43.16",
+          "formula": "mu_drift*q*Volt/d",
+          "r2_test": 0.99998,
+          "chart": "log",
+          "k": 5
+        },
+        {
+          "name": "I.43.31",
+          "formula": "mob*kb*T",
+          "r2_test": 1.0,
+          "chart": "id",
+          "k": 7
+        },
+        {
           "name": "I.43.43",
           "formula": "1/(gamma-1)*kb*v/A",
-          "r2_test": 0.99999,
+          "r2_test": 0.99983,
           "chart": "log",
           "k": 9
         },
         {
           "name": "I.44.4",
           "formula": "n*kb*T*ln(V2/V1)",
-          "r2_test": 0.98298,
+          "r2_test": 0.97121,
           "chart": "id",
-          "k": 18
+          "k": 15
         },
         {
           "name": "I.47.23",
           "formula": "sqrt(gamma*pr/rho)",
           "r2_test": 1.0,
           "chart": "log",
-          "k": 4
+          "k": 3
         },
         {
           "name": "I.48.2",
           "formula": "m*c**2/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99993,
-          "chart": "id",
-          "k": 8
-        },
-        {
-          "name": "I.50.26",
-          "formula": "x1*(cos(omega*t)+alpha*cos(omega*t)**2)",
-          "r2_test": 0.50484,
+          "r2_test": 0.99992,
           "chart": "id",
           "k": 7
         },
         {
+          "name": "I.50.26",
+          "formula": "x1*(cos(omega*t)+alpha*cos(omega*t)**2)",
+          "r2_test": 0.34379,
+          "chart": "id",
+          "k": 5
+        },
+        {
           "name": "II.2.42",
           "formula": "kappa*(T2-T1)*A/d",
-          "r2_test": 0.96498,
+          "r2_test": 0.9681,
           "chart": "id",
-          "k": 16
+          "k": 15
         },
         {
           "name": "II.3.24",
           "formula": "Pwr/(4*pi*r**2)",
-          "r2_test": 0.99998,
-          "chart": "id",
-          "k": 13
+          "r2_test": 1.0,
+          "chart": "log",
+          "k": 2
         },
         {
           "name": "II.4.23",
           "formula": "q/(4*pi*epsilon*r)",
           "r2_test": 1.0,
-          "chart": "id",
-          "k": 5
+          "chart": "log",
+          "k": 3
         },
         {
           "name": "II.6.11",
           "formula": "1/(4*pi*epsilon)*p_d*cos(theta)/r**2",
-          "r2_test": 0.98613,
+          "r2_test": 0.93172,
           "chart": "id",
-          "k": 17
+          "k": 9
         },
         {
           "name": "II.6.15a",
           "formula": "p_d/(4*pi*epsilon)*3*z/r**5*sqrt(x**2+y**2)",
-          "r2_test": 0.84161,
-          "chart": "id",
-          "k": 12
+          "r2_test": 0.9906,
+          "chart": "log",
+          "k": 13
         },
         {
           "name": "II.6.15b",
           "formula": "p_d/(4*pi*epsilon)*3*cos(theta)*sin(theta)/r**3",
-          "r2_test": 0.86066,
+          "r2_test": 0.78578,
           "chart": "id",
-          "k": 13
+          "k": 11
         },
         {
           "name": "II.8.7",
           "formula": "3/5*q**2/(4*pi*epsilon*d)",
-          "r2_test": 0.99995,
+          "r2_test": 0.99998,
           "chart": "log",
-          "k": 7
+          "k": 3
         },
         {
           "name": "II.8.31",
           "formula": "epsilon*Ef**2/2",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 6
+          "k": 5
         },
         {
           "name": "II.10.9",
           "formula": "sigma_den/epsilon*1/(1+chi)",
-          "r2_test": 1.0,
+          "r2_test": 0.99999,
           "chart": "log",
-          "k": 7
+          "k": 5
         },
         {
           "name": "II.11.3",
           "formula": "q*Ef/(m*(omega_0**2-omega**2))",
-          "r2_test": 0.99788,
+          "r2_test": 0.99636,
           "chart": "log",
-          "k": 12
+          "k": 10
         },
         {
           "name": "II.11.17",
           "formula": "n_0*(1+p_d*Ef*cos(theta)/(kb*T))",
-          "r2_test": 0.93205,
+          "r2_test": 0.86483,
           "chart": "id",
-          "k": 20
+          "k": 11
         },
         {
           "name": "II.11.20",
           "formula": "n_rho*p_d**2*Ef/(3*kb*T)",
-          "r2_test": 0.99968,
+          "r2_test": 0.99605,
           "chart": "log",
-          "k": 13
+          "k": 16
         },
         {
           "name": "II.11.27",
           "formula": "n*alpha/(1-(n*alpha/3))*epsilon*Ef",
-          "r2_test": 0.99773,
-          "chart": "id",
-          "k": 24
+          "r2_test": 0.99908,
+          "chart": "log",
+          "k": 9
         },
         {
           "name": "II.11.28",
           "formula": "1+n*alpha/(1-(n*alpha/3))",
-          "r2_test": 0.99995,
-          "chart": "log",
-          "k": 6
+          "r2_test": 0.99996,
+          "chart": "id",
+          "k": 5
         },
         {
           "name": "II.13.17",
           "formula": "1/(4*pi*epsilon*c**2)*2*I/r",
-          "r2_test": 0.99932,
+          "r2_test": 0.99991,
           "chart": "log",
-          "k": 14
+          "k": 6
         },
         {
           "name": "II.13.23",
           "formula": "rho_c_0/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99998,
-          "chart": "id",
-          "k": 21
+          "r2_test": 0.99994,
+          "chart": "log",
+          "k": 7
         },
         {
           "name": "II.13.34",
           "formula": "rho_c_0*v/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99996,
+          "r2_test": 0.99987,
           "chart": "log",
-          "k": 11
+          "k": 12
         },
         {
           "name": "II.15.4",
           "formula": "-mom*B*cos(theta)",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 5
+          "k": 4
         },
         {
           "name": "II.15.5",
           "formula": "-p_d*Ef*cos(theta)",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 5
+          "k": 4
         },
         {
           "name": "II.21.32",
           "formula": "q/(4*pi*epsilon*r*(1-v/c))",
-          "r2_test": 0.9993,
+          "r2_test": 0.99939,
           "chart": "log",
-          "k": 14
+          "k": 15
         },
         {
           "name": "II.24.17",
           "formula": "sqrt(omega**2/c**2-pi**2/d**2)",
-          "r2_test": 0.99995,
+          "r2_test": 0.99988,
           "chart": "id",
           "k": 13
         },
         {
           "name": "II.27.16",
           "formula": "epsilon*c*Ef**2",
-          "r2_test": 1.0,
-          "chart": "id",
-          "k": 12
+          "r2_test": 0.99967,
+          "chart": "log",
+          "k": 8
         },
         {
           "name": "II.27.18",
           "formula": "epsilon*Ef**2",
-          "r2_test": 0.99999,
+          "r2_test": 1.0,
           "chart": "id",
-          "k": 9
+          "k": 5
         },
         {
           "name": "II.34.2a",
           "formula": "q*v/(2*pi*r)",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 5
+          "k": 4
         },
         {
           "name": "II.34.2",
           "formula": "q*v*r/2",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 8
+          "k": 7
         },
         {
           "name": "II.34.11",
           "formula": "g_*q*B/(2*m)",
-          "r2_test": 0.99998,
+          "r2_test": 1.0,
           "chart": "log",
-          "k": 7
+          "k": 5
         },
         {
           "name": "II.34.29a",
           "formula": "q*h/(4*pi*m)",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 5
+          "k": 4
         },
         {
           "name": "II.34.29b",
           "formula": "g_*mom*B*Jz/(h/(2*pi))",
-          "r2_test": 0.99989,
+          "r2_test": 0.99998,
           "chart": "log",
-          "k": 10
+          "k": 5
         },
         {
           "name": "II.35.18",
           "formula": "n_0/(exp(mom*B/(kb*T))+exp(-mom*B/(kb*T)))",
-          "r2_test": 0.97104,
+          "r2_test": 0.96789,
           "chart": "id",
-          "k": 16
+          "k": 13
         },
         {
           "name": "II.35.21",
           "formula": "n_rho*mom*tanh(mom*B/(kb*T))",
-          "r2_test": 0.96842,
+          "r2_test": 0.95403,
           "chart": "id",
-          "k": 14
+          "k": 10
         },
         {
           "name": "II.36.38",
           "formula": "mom*H/(kb*T)+(mom*alpha)/(epsilon*c**2*kb*T)*M",
-          "r2_test": 0.99431,
+          "r2_test": 0.97969,
           "chart": "log",
-          "k": 19
+          "k": 17
         },
         {
           "name": "II.38.3",
@@ -1346,857 +1310,803 @@
           "formula": "Y/(2*(1+sigma))",
           "r2_test": 0.99996,
           "chart": "id",
-          "k": 8
+          "k": 7
         },
         {
           "name": "III.4.32",
           "formula": "1/(exp((h/(2*pi))*omega/(kb*T))-1)",
-          "r2_test": 0.99833,
+          "r2_test": 0.99839,
           "chart": "log",
-          "k": 16
+          "k": 13
         },
         {
           "name": "III.4.33",
           "formula": "(h/(2*pi))*omega/(exp((h/(2*pi))*omega/(kb*T))-1)",
-          "r2_test": 0.99929,
+          "r2_test": 0.99995,
           "chart": "id",
-          "k": 7
+          "k": 6
         },
         {
           "name": "III.7.38",
           "formula": "2*mom*B/(h/(2*pi))",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 5
+          "k": 4
         },
         {
           "name": "III.8.54",
           "formula": "sin(E_n*t/(h/(2*pi)))**2",
-          "r2_test": -0.00053,
+          "r2_test": -0.00012,
           "chart": "id",
-          "k": 1
+          "k": 0
         },
         {
           "name": "III.9.52",
           "formula": "(p_d*Ef*t/(h/(2*pi)))*sin((omega-omega_0)*t/2)**2/((omega-omega_0)*t/2)**2",
-          "r2_test": 0.8138,
-          "chart": "id",
-          "k": 17
+          "r2_test": 0.94926,
+          "chart": "log",
+          "k": 9
         },
         {
           "name": "III.12.43",
           "formula": "n*(h/(2*pi))",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "III.13.18",
           "formula": "2*E_n*d**2*k/(h/(2*pi))",
-          "r2_test": 0.97282,
-          "chart": "id",
-          "k": 15
+          "r2_test": 0.99984,
+          "chart": "log",
+          "k": 6
         },
         {
           "name": "III.14.14",
           "formula": "I_0*(exp(q*Volt/(kb*T))-1)",
-          "r2_test": 0.99816,
+          "r2_test": 0.9783,
           "chart": "log",
-          "k": 19
+          "k": 15
         },
         {
           "name": "III.15.12",
           "formula": "2*U*(1-cos(k*d))",
           "r2_test": 1.0,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "III.15.14",
           "formula": "(h/(2*pi))**2/(2*E_n*d**2)",
-          "r2_test": 0.97776,
-          "chart": "id",
-          "k": 16
+          "r2_test": 0.99996,
+          "chart": "log",
+          "k": 5
         },
         {
           "name": "III.15.27",
           "formula": "2*pi*alpha/(n*d)",
           "r2_test": 1.0,
-          "chart": "id",
-          "k": 5
+          "chart": "log",
+          "k": 3
         },
         {
           "name": "III.17.37",
           "formula": "beta*(1+alpha*cos(theta))",
-          "r2_test": 0.98971,
+          "r2_test": 1.0,
           "chart": "id",
-          "k": 6
+          "k": 5
         },
         {
           "name": "III.21.20",
           "formula": "-rho_c_0*q*A_vec/m",
-          "r2_test": 0.98627,
-          "chart": "id",
-          "k": 12
+          "r2_test": 1.0,
+          "chart": "neg_log",
+          "k": 4
         }
       ]
     },
     "noise_10pct": {
       "n_equations": 94,
-      "r2_ge_099": 58,
-      "r2_ge_095": 76,
-      "r2_ge_090": 79,
-      "elapsed_sec": 6.15,
+      "r2_ge_099": 71,
+      "r2_ge_095": 83,
+      "r2_ge_090": 88,
+      "elapsed_sec": 6.52,
       "hardest_misses": [
         [
-          "I.12.2",
-          0.898,
-          "id",
-          "q1*q2*r/(4*pi*epsilon*r**3)"
-        ],
-        [
-          "I.29.16",
-          0.8583,
-          "id",
-          "sqrt(x1**2+x2**2-2*x1*x2*cos(theta1-theta2))"
-        ],
-        [
           "I.30.3",
-          0.8912,
+          0.8258,
           "id",
           "Int_0*sin(n*theta/2)**2/sin(theta/2)**2"
         ],
         [
-          "I.32.5",
-          0.8836,
-          "id",
-          "q**2*a**2/(6*pi*epsilon*c**3)"
-        ],
-        [
-          "I.32.17",
-          0.7503,
-          "id",
-          "(1/2*epsilon*c*Ef**2)*(8*pi*r**2/3)*(omega**4/(omega**2-omega_0**2)**2)"
-        ],
-        [
-          "I.40.1",
-          0.8212,
-          "id",
-          "n_0*exp(-m*g*x/(kb*T))"
-        ],
-        [
           "I.50.26",
-          0.5045,
-          "id",
+          0.4497,
+          "log",
           "x1*(cos(omega*t)+alpha*cos(omega*t)**2)"
         ],
         [
-          "II.6.15a",
-          0.8375,
-          "id",
-          "p_d/(4*pi*epsilon)*3*z/r**5*sqrt(x**2+y**2)"
-        ],
-        [
           "II.6.15b",
-          0.8759,
+          0.8468,
           "id",
           "p_d/(4*pi*epsilon)*3*cos(theta)*sin(theta)/r**3"
         ],
         [
-          "II.11.20",
-          0.8521,
-          "id",
-          "n_rho*p_d**2*Ef/(3*kb*T)"
-        ],
-        [
-          "II.13.17",
-          0.8273,
-          "id",
-          "1/(4*pi*epsilon*c**2)*2*I/r"
-        ],
-        [
-          "II.34.29b",
+          "II.11.17",
           0.8851,
           "id",
-          "g_*mom*B*Jz/(h/(2*pi))"
+          "n_0*(1+p_d*Ef*cos(theta)/(kb*T))"
         ],
         [
           "III.8.54",
-          -0.0009,
+          -0.0001,
           "id",
           "sin(E_n*t/(h/(2*pi)))**2"
         ],
         [
           "III.9.52",
-          0.8138,
+          0.8184,
           "id",
           "(p_d*Ef*t/(h/(2*pi)))*sin((omega-omega_0)*t/2)**2/((omega-omega_0)*t/2)**2"
-        ],
-        [
-          "III.14.14",
-          0.8831,
-          "id",
-          "I_0*(exp(q*Volt/(kb*T))-1)"
         ]
       ],
       "equations": [
         {
           "name": "I.6.2a",
           "formula": "exp(-theta**2/2)/sqrt(2*pi)",
-          "r2_test": 0.99693,
-          "chart": "id",
-          "k": 4
+          "r2_test": 0.99968,
+          "chart": "log",
+          "k": 2
         },
         {
           "name": "I.6.2",
           "formula": "exp(-(theta/sigma)**2/2)/(sqrt(2*pi)*sigma)",
-          "r2_test": 0.99793,
+          "r2_test": 0.99476,
           "chart": "id",
           "k": 9
         },
         {
           "name": "I.6.2b",
           "formula": "exp(-((theta-theta1)/sigma)**2/2)/(sqrt(2*pi)*sigma)",
-          "r2_test": 0.96418,
+          "r2_test": 0.9872,
           "chart": "log",
-          "k": 9
+          "k": 7
         },
         {
           "name": "I.8.14",
           "formula": "sqrt((x2-x1)**2+(y2-y1)**2)",
-          "r2_test": 0.95686,
+          "r2_test": 0.96953,
           "chart": "id",
-          "k": 11
+          "k": 7
         },
         {
           "name": "I.9.18",
           "formula": "G*m1*m2/((x2-x1)**2+(y2-y1)**2+(z2-z1)**2)",
-          "r2_test": 0.97845,
+          "r2_test": 0.98889,
           "chart": "log",
-          "k": 14
+          "k": 10
         },
         {
           "name": "I.10.7",
           "formula": "m_0/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99892,
-          "chart": "id",
-          "k": 8
+          "r2_test": 0.99973,
+          "chart": "log",
+          "k": 6
         },
         {
           "name": "I.11.19",
           "formula": "x1*y1+x2*y2+x3*y3",
-          "r2_test": 0.99956,
+          "r2_test": 0.98463,
           "chart": "id",
-          "k": 12
+          "k": 9
         },
         {
           "name": "I.12.1",
           "formula": "mu*Nn",
-          "r2_test": 0.99992,
-          "chart": "log",
+          "r2_test": 0.99997,
+          "chart": "id",
           "k": 3
         },
         {
           "name": "I.12.2",
           "formula": "q1*q2*r/(4*pi*epsilon*r**3)",
-          "r2_test": 0.89799,
-          "chart": "id",
-          "k": 10
+          "r2_test": 0.99989,
+          "chart": "log",
+          "k": 4
         },
         {
           "name": "I.12.4",
           "formula": "q1*r/(4*pi*epsilon*r**3)",
-          "r2_test": 0.98269,
-          "chart": "id",
-          "k": 10
+          "r2_test": 0.99993,
+          "chart": "log",
+          "k": 3
         },
         {
           "name": "I.12.5",
           "formula": "q2*Ef",
-          "r2_test": 0.99995,
+          "r2_test": 0.99997,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "I.12.11",
           "formula": "q*(Ef+B*v*sin(theta))",
-          "r2_test": 0.99635,
+          "r2_test": 0.99894,
           "chart": "id",
           "k": 11
         },
         {
           "name": "I.13.4",
           "formula": "1/2*m*(v**2+u**2+w**2)",
-          "r2_test": 0.99121,
-          "chart": "id",
-          "k": 12
+          "r2_test": 0.98898,
+          "chart": "log",
+          "k": 10
         },
         {
           "name": "I.13.12",
           "formula": "G*m1*m2*(1/r2-1/r1)",
-          "r2_test": 0.92286,
+          "r2_test": 0.924,
           "chart": "id",
-          "k": 13
+          "k": 12
         },
         {
           "name": "I.14.3",
           "formula": "m*g*z",
-          "r2_test": 0.99993,
+          "r2_test": 0.99992,
           "chart": "id",
-          "k": 8
+          "k": 7
         },
         {
           "name": "I.14.4",
           "formula": "1/2*k_spring*x**2",
-          "r2_test": 0.99978,
-          "chart": "id",
-          "k": 6
+          "r2_test": 0.99989,
+          "chart": "log",
+          "k": 2
         },
         {
           "name": "I.15.3x",
           "formula": "(x-u*t)/sqrt(1-u**2/c**2)",
-          "r2_test": 0.99702,
+          "r2_test": 0.9992,
           "chart": "id",
-          "k": 6
+          "k": 9
         },
         {
           "name": "I.15.3t",
           "formula": "(t-u*x/c**2)/sqrt(1-u**2/c**2)",
-          "r2_test": 0.99837,
+          "r2_test": 0.99806,
           "chart": "id",
-          "k": 6
+          "k": 5
         },
         {
           "name": "I.15.1",
           "formula": "m_0*v/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99956,
+          "r2_test": 0.99963,
           "chart": "log",
-          "k": 5
+          "k": 4
         },
         {
           "name": "I.16.6",
           "formula": "(u+v)/(1+u*v/c**2)",
-          "r2_test": 0.99429,
-          "chart": "log",
+          "r2_test": 0.99224,
+          "chart": "id",
           "k": 9
         },
         {
           "name": "I.18.4",
           "formula": "(m1*r1+m2*r2)/(m1+m2)",
-          "r2_test": 0.99626,
+          "r2_test": 0.99665,
           "chart": "id",
-          "k": 7
+          "k": 6
         },
         {
           "name": "I.24.6",
           "formula": "1/2*m*(omega**2+omega_0**2)*1/2*x**2",
-          "r2_test": 0.9978,
+          "r2_test": 0.99607,
           "chart": "log",
-          "k": 9
+          "k": 5
         },
         {
           "name": "I.25.13",
           "formula": "q/C",
           "r2_test": 0.99997,
           "chart": "id",
-          "k": 3
+          "k": 2
         },
         {
           "name": "I.26.2",
           "formula": "arcsin(n*sin(theta2))",
-          "r2_test": 0.99469,
+          "r2_test": 0.99405,
           "chart": "id",
           "k": 3
         },
         {
           "name": "I.27.6",
           "formula": "1/(1/d1+n/d2)",
-          "r2_test": 0.999,
+          "r2_test": 0.99681,
           "chart": "log",
-          "k": 9
+          "k": 8
         },
         {
           "name": "I.29.4",
           "formula": "omega/c",
-          "r2_test": 0.99994,
+          "r2_test": 0.99989,
           "chart": "id",
-          "k": 3
+          "k": 2
         },
         {
           "name": "I.29.16",
           "formula": "sqrt(x1**2+x2**2-2*x1*x2*cos(theta1-theta2))",
-          "r2_test": 0.85832,
+          "r2_test": 0.94228,
           "chart": "id",
-          "k": 15
+          "k": 7
         },
         {
           "name": "I.30.3",
           "formula": "Int_0*sin(n*theta/2)**2/sin(theta/2)**2",
-          "r2_test": 0.89119,
+          "r2_test": 0.82577,
           "chart": "id",
-          "k": 9
+          "k": 5
         },
         {
           "name": "I.30.5",
           "formula": "arcsin(lambd/(n*d))",
-          "r2_test": 0.99931,
+          "r2_test": 0.99758,
           "chart": "log",
-          "k": 5
+          "k": 3
         },
         {
           "name": "I.32.5",
           "formula": "q**2*a**2/(6*pi*epsilon*c**3)",
-          "r2_test": 0.88356,
-          "chart": "id",
-          "k": 15
-        },
-        {
-          "name": "I.32.17",
-          "formula": "(1/2*epsilon*c*Ef**2)*(8*pi*r**2/3)*(omega**4/(omega**2-omega_0**2)**2)",
-          "r2_test": 0.75027,
-          "chart": "id",
-          "k": 12
-        },
-        {
-          "name": "I.34.8",
-          "formula": "q*v*B/p",
-          "r2_test": 0.95172,
-          "chart": "id",
-          "k": 15
-        },
-        {
-          "name": "I.34.1",
-          "formula": "omega_0/(1-v/c)",
-          "r2_test": 0.99728,
+          "r2_test": 0.96936,
           "chart": "log",
           "k": 6
         },
         {
+          "name": "I.32.17",
+          "formula": "(1/2*epsilon*c*Ef**2)*(8*pi*r**2/3)*(omega**4/(omega**2-omega_0**2)**2)",
+          "r2_test": 0.98636,
+          "chart": "log",
+          "k": 8
+        },
+        {
+          "name": "I.34.8",
+          "formula": "q*v*B/p",
+          "r2_test": 0.99973,
+          "chart": "log",
+          "k": 6
+        },
+        {
+          "name": "I.34.1",
+          "formula": "omega_0/(1-v/c)",
+          "r2_test": 0.99796,
+          "chart": "log",
+          "k": 5
+        },
+        {
           "name": "I.34.14",
           "formula": "(1+v/c)/sqrt(1-v**2/c**2)*omega_0",
-          "r2_test": 0.99903,
+          "r2_test": 0.99969,
           "chart": "log",
           "k": 4
         },
         {
           "name": "I.34.27",
           "formula": "(h/(2*pi))*omega",
-          "r2_test": 0.99997,
+          "r2_test": 0.99999,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "I.37.4",
           "formula": "I1+I2+2*sqrt(I1*I2)*cos(delta)",
-          "r2_test": 0.99594,
+          "r2_test": 0.99564,
           "chart": "id",
-          "k": 8
+          "k": 6
         },
         {
           "name": "I.39.1",
           "formula": "3/2*pr*V",
-          "r2_test": 0.99997,
+          "r2_test": 0.99996,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "I.39.11",
           "formula": "1/(gamma-1)*pr*V",
-          "r2_test": 0.99825,
-          "chart": "id",
-          "k": 13
+          "r2_test": 0.9996,
+          "chart": "log",
+          "k": 6
         },
         {
           "name": "I.39.22",
           "formula": "n*kb*T/V",
-          "r2_test": 0.98982,
-          "chart": "id",
-          "k": 15
+          "r2_test": 0.99999,
+          "chart": "log",
+          "k": 4
         },
         {
           "name": "I.40.1",
           "formula": "n_0*exp(-m*g*x/(kb*T))",
-          "r2_test": 0.82122,
-          "chart": "id",
+          "r2_test": 0.92464,
+          "chart": "log",
           "k": 15
         },
         {
           "name": "I.41.16",
           "formula": "h/(2*pi)*omega**3/(pi**2*c**2*(exp((h/(2*pi))*omega/(kb*T))-1))",
-          "r2_test": 0.91929,
-          "chart": "id",
-          "k": 16
+          "r2_test": 0.99253,
+          "chart": "log",
+          "k": 7
         },
         {
           "name": "I.43.16",
           "formula": "mu_drift*q*Volt/d",
-          "r2_test": 0.99503,
-          "chart": "id",
-          "k": 11
-        },
-        {
-          "name": "I.43.31",
-          "formula": "mob*kb*T",
-          "r2_test": 0.9962,
-          "chart": "id",
-          "k": 11
-        },
-        {
-          "name": "I.43.43",
-          "formula": "1/(gamma-1)*kb*v/A",
-          "r2_test": 0.9916,
-          "chart": "id",
-          "k": 10
-        },
-        {
-          "name": "I.44.4",
-          "formula": "n*kb*T*ln(V2/V1)",
-          "r2_test": 0.9833,
-          "chart": "id",
-          "k": 18
-        },
-        {
-          "name": "I.47.23",
-          "formula": "sqrt(gamma*pr/rho)",
-          "r2_test": 0.99992,
+          "r2_test": 0.99995,
           "chart": "log",
           "k": 4
         },
         {
+          "name": "I.43.31",
+          "formula": "mob*kb*T",
+          "r2_test": 0.99989,
+          "chart": "id",
+          "k": 7
+        },
+        {
+          "name": "I.43.43",
+          "formula": "1/(gamma-1)*kb*v/A",
+          "r2_test": 0.99702,
+          "chart": "log",
+          "k": 8
+        },
+        {
+          "name": "I.44.4",
+          "formula": "n*kb*T*ln(V2/V1)",
+          "r2_test": 0.97068,
+          "chart": "id",
+          "k": 15
+        },
+        {
+          "name": "I.47.23",
+          "formula": "sqrt(gamma*pr/rho)",
+          "r2_test": 0.99995,
+          "chart": "log",
+          "k": 3
+        },
+        {
           "name": "I.48.2",
           "formula": "m*c**2/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99968,
-          "chart": "id",
-          "k": 6
+          "r2_test": 0.99964,
+          "chart": "log",
+          "k": 2
         },
         {
           "name": "I.50.26",
           "formula": "x1*(cos(omega*t)+alpha*cos(omega*t)**2)",
-          "r2_test": 0.50452,
-          "chart": "id",
+          "r2_test": 0.44973,
+          "chart": "log",
           "k": 7
         },
         {
           "name": "II.2.42",
           "formula": "kappa*(T2-T1)*A/d",
-          "r2_test": 0.9624,
+          "r2_test": 0.96884,
           "chart": "id",
           "k": 15
         },
         {
           "name": "II.3.24",
           "formula": "Pwr/(4*pi*r**2)",
-          "r2_test": 0.99958,
-          "chart": "id",
-          "k": 9
+          "r2_test": 0.99998,
+          "chart": "log",
+          "k": 2
         },
         {
           "name": "II.4.23",
           "formula": "q/(4*pi*epsilon*r)",
-          "r2_test": 0.99991,
-          "chart": "id",
-          "k": 5
+          "r2_test": 0.99995,
+          "chart": "log",
+          "k": 3
         },
         {
           "name": "II.6.11",
           "formula": "1/(4*pi*epsilon)*p_d*cos(theta)/r**2",
-          "r2_test": 0.9874,
+          "r2_test": 0.93175,
           "chart": "id",
-          "k": 19
+          "k": 9
         },
         {
           "name": "II.6.15a",
           "formula": "p_d/(4*pi*epsilon)*3*z/r**5*sqrt(x**2+y**2)",
-          "r2_test": 0.83746,
-          "chart": "id",
-          "k": 12
+          "r2_test": 0.94078,
+          "chart": "log",
+          "k": 7
         },
         {
           "name": "II.6.15b",
           "formula": "p_d/(4*pi*epsilon)*3*cos(theta)*sin(theta)/r**3",
-          "r2_test": 0.87587,
+          "r2_test": 0.84685,
           "chart": "id",
-          "k": 16
+          "k": 10
         },
         {
           "name": "II.8.7",
           "formula": "3/5*q**2/(4*pi*epsilon*d)",
-          "r2_test": 0.99336,
-          "chart": "id",
-          "k": 6
+          "r2_test": 0.99998,
+          "chart": "log",
+          "k": 3
         },
         {
           "name": "II.8.31",
           "formula": "epsilon*Ef**2/2",
-          "r2_test": 0.9997,
-          "chart": "id",
-          "k": 6
+          "r2_test": 0.99999,
+          "chart": "log",
+          "k": 2
         },
         {
           "name": "II.10.9",
           "formula": "sigma_den/epsilon*1/(1+chi)",
-          "r2_test": 0.99888,
+          "r2_test": 0.99848,
           "chart": "log",
-          "k": 6
+          "k": 4
         },
         {
           "name": "II.11.3",
           "formula": "q*Ef/(m*(omega_0**2-omega**2))",
-          "r2_test": 0.99771,
+          "r2_test": 0.99307,
           "chart": "log",
-          "k": 9
+          "k": 8
         },
         {
           "name": "II.11.17",
           "formula": "n_0*(1+p_d*Ef*cos(theta)/(kb*T))",
-          "r2_test": 0.91268,
+          "r2_test": 0.88508,
           "chart": "id",
-          "k": 15
+          "k": 11
         },
         {
           "name": "II.11.20",
           "formula": "n_rho*p_d**2*Ef/(3*kb*T)",
-          "r2_test": 0.85213,
-          "chart": "id",
-          "k": 15
+          "r2_test": 0.99726,
+          "chart": "log",
+          "k": 7
         },
         {
           "name": "II.11.27",
           "formula": "n*alpha/(1-(n*alpha/3))*epsilon*Ef",
-          "r2_test": 0.99668,
-          "chart": "id",
-          "k": 14
-        },
-        {
-          "name": "II.11.28",
-          "formula": "1+n*alpha/(1-(n*alpha/3))",
-          "r2_test": 0.99914,
+          "r2_test": 0.99767,
           "chart": "log",
           "k": 5
         },
         {
+          "name": "II.11.28",
+          "formula": "1+n*alpha/(1-(n*alpha/3))",
+          "r2_test": 0.99983,
+          "chart": "id",
+          "k": 4
+        },
+        {
           "name": "II.13.17",
           "formula": "1/(4*pi*epsilon*c**2)*2*I/r",
-          "r2_test": 0.82729,
-          "chart": "id",
-          "k": 13
+          "r2_test": 0.9995,
+          "chart": "log",
+          "k": 6
         },
         {
           "name": "II.13.23",
           "formula": "rho_c_0/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99897,
-          "chart": "log",
+          "r2_test": 0.99851,
+          "chart": "id",
           "k": 5
         },
         {
           "name": "II.13.34",
           "formula": "rho_c_0*v/sqrt(1-v**2/c**2)",
-          "r2_test": 0.99788,
-          "chart": "log",
-          "k": 5
+          "r2_test": 0.99804,
+          "chart": "id",
+          "k": 8
         },
         {
           "name": "II.15.4",
           "formula": "-mom*B*cos(theta)",
-          "r2_test": 0.99996,
+          "r2_test": 0.9999,
           "chart": "id",
-          "k": 5
+          "k": 4
         },
         {
           "name": "II.15.5",
           "formula": "-p_d*Ef*cos(theta)",
           "r2_test": 0.99996,
           "chart": "id",
-          "k": 5
+          "k": 4
         },
         {
           "name": "II.21.32",
           "formula": "q/(4*pi*epsilon*r*(1-v/c))",
-          "r2_test": 0.99004,
-          "chart": "id",
-          "k": 17
+          "r2_test": 0.99628,
+          "chart": "log",
+          "k": 9
         },
         {
           "name": "II.24.17",
           "formula": "sqrt(omega**2/c**2-pi**2/d**2)",
-          "r2_test": 0.99912,
+          "r2_test": 0.9991,
           "chart": "id",
-          "k": 5
+          "k": 3
         },
         {
           "name": "II.27.16",
           "formula": "epsilon*c*Ef**2",
-          "r2_test": 0.99972,
-          "chart": "id",
-          "k": 12
+          "r2_test": 0.99949,
+          "chart": "log",
+          "k": 4
         },
         {
           "name": "II.27.18",
           "formula": "epsilon*Ef**2",
-          "r2_test": 0.99981,
-          "chart": "id",
-          "k": 7
+          "r2_test": 0.99999,
+          "chart": "log",
+          "k": 2
         },
         {
           "name": "II.34.2a",
           "formula": "q*v/(2*pi*r)",
-          "r2_test": 0.99852,
+          "r2_test": 0.99996,
           "chart": "log",
-          "k": 5
+          "k": 3
         },
         {
           "name": "II.34.2",
           "formula": "q*v*r/2",
-          "r2_test": 0.99986,
+          "r2_test": 0.99987,
           "chart": "id",
-          "k": 8
+          "k": 7
         },
         {
           "name": "II.34.11",
           "formula": "g_*q*B/(2*m)",
-          "r2_test": 0.99272,
-          "chart": "id",
-          "k": 13
+          "r2_test": 0.9999,
+          "chart": "log",
+          "k": 4
         },
         {
           "name": "II.34.29a",
           "formula": "q*h/(4*pi*m)",
-          "r2_test": 0.99997,
+          "r2_test": 0.99988,
           "chart": "id",
-          "k": 5
+          "k": 4
         },
         {
           "name": "II.34.29b",
           "formula": "g_*mom*B*Jz/(h/(2*pi))",
-          "r2_test": 0.88509,
-          "chart": "id",
-          "k": 17
+          "r2_test": 0.99977,
+          "chart": "log",
+          "k": 6
         },
         {
           "name": "II.35.18",
           "formula": "n_0/(exp(mom*B/(kb*T))+exp(-mom*B/(kb*T)))",
-          "r2_test": 0.97143,
-          "chart": "id",
-          "k": 16
+          "r2_test": 0.97738,
+          "chart": "log",
+          "k": 8
         },
         {
           "name": "II.35.21",
           "formula": "n_rho*mom*tanh(mom*B/(kb*T))",
-          "r2_test": 0.97075,
-          "chart": "id",
-          "k": 13
+          "r2_test": 0.98329,
+          "chart": "log",
+          "k": 11
         },
         {
           "name": "II.36.38",
           "formula": "mom*H/(kb*T)+(mom*alpha)/(epsilon*c**2*kb*T)*M",
-          "r2_test": 0.98829,
+          "r2_test": 0.96692,
           "chart": "log",
-          "k": 18
+          "k": 14
         },
         {
           "name": "II.38.3",
           "formula": "Y*A*x/d",
-          "r2_test": 0.98925,
-          "chart": "id",
-          "k": 15
+          "r2_test": 0.99999,
+          "chart": "log",
+          "k": 4
         },
         {
           "name": "II.38.14",
           "formula": "Y/(2*(1+sigma))",
-          "r2_test": 0.99938,
+          "r2_test": 0.99985,
           "chart": "id",
           "k": 6
         },
         {
           "name": "III.4.32",
           "formula": "1/(exp((h/(2*pi))*omega/(kb*T))-1)",
-          "r2_test": 0.97498,
-          "chart": "id",
-          "k": 16
+          "r2_test": 0.9997,
+          "chart": "log",
+          "k": 4
         },
         {
           "name": "III.4.33",
           "formula": "(h/(2*pi))*omega/(exp((h/(2*pi))*omega/(kb*T))-1)",
-          "r2_test": 0.99913,
-          "chart": "id",
-          "k": 6
-        },
-        {
-          "name": "III.7.38",
-          "formula": "2*mom*B/(h/(2*pi))",
-          "r2_test": 0.99991,
+          "r2_test": 0.99896,
           "chart": "id",
           "k": 5
         },
         {
+          "name": "III.7.38",
+          "formula": "2*mom*B/(h/(2*pi))",
+          "r2_test": 0.99999,
+          "chart": "log",
+          "k": 3
+        },
+        {
           "name": "III.8.54",
           "formula": "sin(E_n*t/(h/(2*pi)))**2",
-          "r2_test": -0.00091,
+          "r2_test": -0.00012,
           "chart": "id",
-          "k": 1
+          "k": 0
         },
         {
           "name": "III.9.52",
           "formula": "(p_d*Ef*t/(h/(2*pi)))*sin((omega-omega_0)*t/2)**2/((omega-omega_0)*t/2)**2",
-          "r2_test": 0.81379,
+          "r2_test": 0.81836,
           "chart": "id",
-          "k": 17
+          "k": 6
         },
         {
           "name": "III.12.43",
           "formula": "n*(h/(2*pi))",
-          "r2_test": 0.99985,
-          "chart": "log",
+          "r2_test": 0.99988,
+          "chart": "id",
           "k": 3
         },
         {
           "name": "III.13.18",
           "formula": "2*E_n*d**2*k/(h/(2*pi))",
-          "r2_test": 0.97218,
-          "chart": "id",
-          "k": 13
+          "r2_test": 0.99992,
+          "chart": "log",
+          "k": 4
         },
         {
           "name": "III.14.14",
           "formula": "I_0*(exp(q*Volt/(kb*T))-1)",
-          "r2_test": 0.88306,
-          "chart": "id",
-          "k": 20
+          "r2_test": 0.99133,
+          "chart": "log",
+          "k": 12
         },
         {
           "name": "III.15.12",
           "formula": "2*U*(1-cos(k*d))",
-          "r2_test": 0.99997,
+          "r2_test": 0.99994,
           "chart": "id",
-          "k": 4
+          "k": 3
         },
         {
           "name": "III.15.14",
           "formula": "(h/(2*pi))**2/(2*E_n*d**2)",
-          "r2_test": 0.97701,
-          "chart": "id",
-          "k": 15
+          "r2_test": 0.99274,
+          "chart": "log",
+          "k": 6
         },
         {
           "name": "III.15.27",
           "formula": "2*pi*alpha/(n*d)",
-          "r2_test": 0.99998,
-          "chart": "id",
-          "k": 5
+          "r2_test": 0.99967,
+          "chart": "log",
+          "k": 4
         },
         {
           "name": "III.17.37",
           "formula": "beta*(1+alpha*cos(theta))",
-          "r2_test": 0.98974,
+          "r2_test": 0.99994,
           "chart": "id",
-          "k": 6
+          "k": 5
         },
         {
           "name": "III.21.20",
           "formula": "-rho_c_0*q*A_vec/m",
-          "r2_test": 0.98528,
-          "chart": "id",
-          "k": 13
+          "r2_test": 0.99996,
+          "chart": "neg_log",
+          "k": 4
         }
       ]
     }

@@ -102,18 +102,19 @@ def _robust_whiten_params(X: np.ndarray, mad_clip: float = 8.0) -> Tuple[np.ndar
     """
     Primitive 1 helper (F49): compute median, robust MAD scale, clip bounds
     (>8*MAD glitch guard), and standardized mean/std on training data only.
+    Scale-invariant down to IEEE-754 floor (1e-300) for realistic SI physics.
     """
     med = np.median(X, axis=0)
     mad = np.median(np.abs(X - med), axis=0) * 1.4826
     # Fallback to std if binary/sparse column has MAD == 0
     sd_raw = np.std(X, axis=0)
-    scale = np.where(mad > 1e-8, mad, np.where(sd_raw > 1e-8, sd_raw, 1.0))
+    scale = np.where(mad > 1e-300, mad, np.where(sd_raw > 1e-300, sd_raw, 1.0))
     lo = med - mad_clip * scale
     hi = med + mad_clip * scale
     Xc = np.clip(X, lo, hi)
     mu = np.mean(Xc, axis=0)
     sd = np.std(Xc, axis=0)
-    sd = np.where(sd > 1e-8, sd, 1.0)
+    sd = np.where(sd > 1e-300, sd, 1.0)
     return mu, sd, lo, hi
 
 
@@ -146,11 +147,13 @@ def _mdl_bits(y_true: np.ndarray, y_pred: np.ndarray, k_params: int, depth_penal
     Exact Gaussian prequential/BIC MDL in bits on held-out confirmation data:
       data_bits = (n / 2) * log2(2 * pi * e * mse)
       model_bits = (k_params / 2) * log2(n) + depth_penalty
+    Uses a scale-equivariant floor (1e-12 * Var(y)) so physical SI units
+    spanning 1e-34..1e+30 are scored identically to O(1) units.
     """
     n = len(y_true)
     mse = float(np.mean((y_true - y_pred) ** 2))
-    # Floor MSE cleanly for noiseless deterministic worlds
-    mse_safe = max(mse, 1e-12)
+    y_var = max(float(np.var(y_true)), 1e-300)
+    mse_safe = max(mse, 1e-12 * y_var)
     data_bits = 0.5 * n * math.log2(2.0 * math.pi * math.e * mse_safe)
     model_bits = 0.5 * k_params * math.log2(max(n, 2)) + depth_penalty
     return data_bits + model_bits
@@ -194,6 +197,7 @@ class RecursiveSCurHASA:
         self._sigma2_hat: float = 1.0
         self._n_raw_features: int = 0
         self._target_chart: str = "id"
+        self._y_scale: float = 1.0
 
         # Persistent cross-universe rule log & compressed invariant library (Primitive 5)
         self.rule_log: List[Tuple[str, SeamSpec]] = []
@@ -212,13 +216,13 @@ class RecursiveSCurHASA:
             return Z_pool[:, spec.cols[0]]
         elif spec.kind == "inv":
             assert X_clean is not None
-            scale = max(float(spec.param), 1e-6)
-            x_safe = np.maximum(X_clean[:, spec.cols[0]], 1e-6 * scale)
+            scale = max(float(spec.param), 1e-300)
+            x_safe = np.maximum(X_clean[:, spec.cols[0]], 1e-9 * scale)
             return scale / x_safe
         elif spec.kind == "log":
             assert X_clean is not None
-            scale = max(float(spec.param), 1e-6)
-            x_safe = np.maximum(X_clean[:, spec.cols[0]], 1e-6 * scale)
+            scale = max(float(spec.param), 1e-300)
+            x_safe = np.maximum(X_clean[:, spec.cols[0]], 1e-9 * scale)
             return np.log(x_safe / scale)
         elif spec.kind == "cos_raw":
             assert X_clean is not None
@@ -232,6 +236,12 @@ class RecursiveSCurHASA:
         elif spec.kind == "sin_prod":
             assert X_clean is not None
             return np.sin(X_clean[:, spec.cols[0]] * X_clean[:, spec.cols[1]])
+        elif spec.kind == "cos_diff":
+            assert X_clean is not None
+            return np.cos(X_clean[:, spec.cols[0]] - X_clean[:, spec.cols[1]])
+        elif spec.kind == "sin_diff":
+            assert X_clean is not None
+            return np.sin(X_clean[:, spec.cols[0]] - X_clean[:, spec.cols[1]])
         elif spec.kind == "quad":
             v = Z_pool[:, spec.cols[0]] ** 2
             return v - spec.param
@@ -353,6 +363,8 @@ class RecursiveSCurHASA:
             return y
         if chart == "log":
             return np.log(np.maximum(y, 1e-12))
+        if chart == "neg_log":
+            return np.log(np.maximum(-y, 1e-12))
         if chart == "inv":
             return 1.0 / np.maximum(y, 1e-12)
         if chart == "sq":
@@ -367,6 +379,8 @@ class RecursiveSCurHASA:
             return y_c
         if chart == "log":
             return np.exp(np.clip(y_c, -40.0, 40.0))
+        if chart == "neg_log":
+            return -np.exp(np.clip(y_c, -40.0, 40.0))
         if chart == "inv":
             return 1.0 / np.maximum(y_c, 1e-9)
         if chart == "sq":
@@ -374,6 +388,54 @@ class RecursiveSCurHASA:
         if chart == "inv_sq":
             return 1.0 / np.sqrt(np.maximum(y_c, 1e-9))
         raise ValueError(f"Unknown target chart: {chart}")
+
+    @staticmethod
+    def _refine_log_original_scale(
+        Dtr: np.ndarray,
+        ytr_orig: np.ndarray,
+        beta_init: np.ndarray,
+        sign: float = 1.0,
+        alpha: float = 1e-2,
+        n_iters: int = 4,
+    ) -> np.ndarray:
+        """
+        Damped Gauss-Newton refinement on the ORIGINAL additive scale for
+        `y ~ sign * exp(beta_0 + D @ beta_1:)`.
+        Eliminates Jensen bias and noise-tail distortion when additive Gaussian
+        noise pushes small heavy-tailed positive samples near or below zero!
+        """
+        n, p = Dtr.shape
+        Z = np.column_stack([np.ones(n), Dtr])
+        beta = beta_init.copy()
+        y_tgt = sign * ytr_orig
+        best_beta = beta.copy()
+        pred0 = np.exp(np.clip(Z @ beta, -30.0, 30.0))
+        best_loss = float(np.mean((y_tgt - pred0) ** 2))
+        reg = alpha * np.eye(p + 1)
+        reg[0, 0] = 0.0
+        lam = 1e-2
+        for _ in range(n_iters):
+            eta = np.clip(Z @ beta, -30.0, 30.0)
+            f = np.exp(eta)
+            r = y_tgt - f
+            J = Z * f[:, None]
+            H = J.T @ J + reg + lam * np.diag(np.maximum(np.diag(J.T @ J), 1e-6))
+            g = J.T @ r
+            try:
+                step = np.linalg.solve(H, g)
+            except np.linalg.LinAlgError:
+                break
+            cand = beta + step
+            pred_c = np.exp(np.clip(Z @ cand, -30.0, 30.0))
+            loss_c = float(np.mean((y_tgt - pred_c) ** 2))
+            if np.isfinite(loss_c) and loss_c < best_loss:
+                beta = cand
+                best_beta = cand.copy()
+                best_loss = loss_c
+                lam = max(lam * 0.5, 1e-4)
+            else:
+                lam *= 5.0
+        return best_beta
 
     def _discover_in_chart(
         self,
@@ -395,11 +457,45 @@ class RecursiveSCurHASA:
         Zcf_pool = (Xcf_clean - mu_tr) / sd_tr
         d = Xtr_raw.shape[1]
 
+        # Noise-tolerant positive/negative support mask for chart discovery:
+        # On clean positive targets, mask_tr is all True; under heavy additive noise
+        # where small tail samples dip <= 0, we fit initial chart coordinates on the
+        # clean positive support and refine back on ALL original-scale training samples!
+        if chart == "log":
+            if float(np.min(ytr_orig)) > 1e-6:
+                mask_tr = np.ones(len(ytr_orig), dtype=bool)
+            else:
+                pos_vals = ytr_orig[ytr_orig > 0]
+                thr = max(1e-6, 0.02 * float(np.median(pos_vals))) if len(pos_vals) > 0 else 1e-6
+                mask_tr = ytr_orig > thr
+                if int(np.sum(mask_tr)) < max(12, d + 4):
+                    mask_tr = ytr_orig > 1e-6
+        elif chart == "neg_log":
+            if float(np.max(ytr_orig)) < -1e-6:
+                mask_tr = np.ones(len(ytr_orig), dtype=bool)
+            else:
+                neg_vals = -ytr_orig[ytr_orig < 0]
+                thr = max(1e-6, 0.02 * float(np.median(neg_vals))) if len(neg_vals) > 0 else 1e-6
+                mask_tr = (-ytr_orig) > thr
+                if int(np.sum(mask_tr)) < max(12, d + 4):
+                    mask_tr = (-ytr_orig) > 1e-6
+        elif chart in ("inv", "inv_sq"):
+            if float(np.min(ytr_orig)) > 1e-6:
+                mask_tr = np.ones(len(ytr_orig), dtype=bool)
+            else:
+                pos_vals = ytr_orig[ytr_orig > 0]
+                thr = max(1e-6, 0.05 * float(np.median(pos_vals))) if len(pos_vals) > 0 else 1e-6
+                mask_tr = ytr_orig > thr
+                if int(np.sum(mask_tr)) < max(12, d + 4):
+                    mask_tr = ytr_orig > 1e-6
+        else:
+            mask_tr = np.ones(len(ytr_orig), dtype=bool)
+
         ytr = self._fwd_chart(ytr_orig, chart)
         ycf = self._fwd_chart(ycf_orig, chart)
         gauge_penalty = 0.0 if chart == "id" else 2.0
 
-        y_mean = float(np.mean(ytr))
+        y_mean = float(np.mean(ytr[mask_tr])) if np.any(mask_tr) else float(np.mean(ytr))
         null_pred_tr = np.full_like(ytr, y_mean)
         null_pred_cf_orig = self._inv_chart(np.full_like(ycf, y_mean), chart)
         best_mdl = null_mdl_orig if chart == "id" else _mdl_bits(ycf_orig, null_pred_cf_orig, 1, gauge_penalty)
@@ -414,11 +510,20 @@ class RecursiveSCurHASA:
                 pr_tr = null_pred_tr
                 pr_cf_orig = null_pred_cf_orig
                 mdl = _mdl_bits(ycf_orig, pr_cf_orig, 1, gauge_penalty)
-                r2 = 1.0 - float(np.mean((ycf_orig - pr_cf_orig) ** 2)) / max(float(np.var(ycf_orig)), 1e-12)
+                r2 = 1.0 - float(np.mean((ycf_orig - pr_cf_orig) ** 2)) / max(float(np.var(ycf_orig)), 1e-300)
                 return mdl, pr_tr, pr_cf_orig, r2
             Dtr = self._build_design(Xtr_raw, seams)
             Dcf = self._build_design(Xcf_raw, seams)
-            beta = _fit_ridge(Dtr, ytr, self.ridge_alpha)
+            if np.all(mask_tr):
+                beta = _fit_ridge(Dtr, ytr, self.ridge_alpha)
+            else:
+                beta = _fit_ridge(Dtr[mask_tr], ytr[mask_tr], self.ridge_alpha)
+            if chart in ("log", "neg_log") and not np.all(mask_tr):
+                beta = self._refine_log_original_scale(
+                    Dtr, ytr_orig, beta,
+                    sign=1.0 if chart == "log" else -1.0,
+                    alpha=self.ridge_alpha,
+                )
             pr_tr = _predict_ridge(Dtr, beta)
             pr_cf_c = _predict_ridge(Dcf, beta)
             if chart in ("inv", "inv_sq", "sq") and float(np.min(pr_cf_c)) <= 1e-6:
@@ -432,7 +537,7 @@ class RecursiveSCurHASA:
                 len(seams) + 1,
                 depth_penalty=self.depth_syntax_bits * depth_level + gauge_penalty,
             )
-            r2 = 1.0 - float(np.mean((ycf_orig - pr_cf_orig) ** 2)) / max(float(np.var(ycf_orig)), 1e-12)
+            r2 = 1.0 - float(np.mean((ycf_orig - pr_cf_orig) ** 2)) / max(float(np.var(ycf_orig)), 1e-300)
             return mdl, pr_tr, pr_cf_orig, r2
 
         cur_pred_tr = null_pred_tr
@@ -452,7 +557,7 @@ class RecursiveSCurHASA:
                     xj = Xtr_clean[:, j]
                     xmin = float(np.min(xj))
                     xmax = float(np.max(xj))
-                    if xmin > 1e-6 and xmax / xmin > 1.05:
+                    if xmin > 1e-300 and xmax / xmin > 1.05:
                         med_j = float(np.median(xj))
                         candidates.append(SeamSpec("inv", (j,), depth=1, param=med_j, name=f"inv(x{j})"))
                         if chart != "id":
@@ -535,13 +640,18 @@ class RecursiveSCurHASA:
                     for sj in unary_d1[idx_u + 1 :]:
                         candidates.append(SeamSpec("prod", (si, sj), depth=2, name=f"({n_i}*{accepted[sj - d].name})"))
 
-                # Recursive phase-product trig probes cos(x_i*x_j) / sin(x_i*x_j) when large residual persists
-                if chart == "id" and res_var_ratio > 0.20 and d <= 6:
+                # Recursive phase-product & phase-difference trig probes when large residual persists
+                if chart in ("id", "sq") and res_var_ratio > 0.15 and d <= 6:
                     for ia in range(len(active_cols)):
                         for ib in range(ia + 1, len(active_cols)):
                             ci, cj = active_cols[ia], active_cols[ib]
                             candidates.append(SeamSpec("cos_prod", (ci, cj), depth=2, name=f"cos(x{ci}*x{cj})"))
                             candidates.append(SeamSpec("sin_prod", (ci, cj), depth=2, name=f"sin(x{ci}*x{cj})"))
+                            r_i = float(np.ptp(Xtr_clean[:, ci]))
+                            r_j = float(np.ptp(Xtr_clean[:, cj]))
+                            if 0.2 < r_i < 25.0 and 0.2 < r_j < 25.0:
+                                candidates.append(SeamSpec("cos_diff", (ci, cj), depth=2, name=f"cos(x{ci}-x{cj})"))
+                                candidates.append(SeamSpec("sin_diff", (ci, cj), depth=2, name=f"sin(x{ci}-x{cj})"))
 
                 if chart == "id" and not dual_triggered and res_var_ratio > 0.15:
                     dual_cands = self._propose_dual_kaleidoscope_candidates(Ztr_pool, res_tr, Zcf_pool, ycf - self._fwd_chart(cur_pred_cf_orig, chart), d, rng)
@@ -585,14 +695,15 @@ class RecursiveSCurHASA:
             if not candidates:
                 break
 
-            res_tr_c = res_tr - res_tr.mean()
+            res_tr_m = res_tr[mask_tr]
+            res_tr_c = res_tr_m - res_tr_m.mean()
             res_norm = np.linalg.norm(res_tr_c) + 1e-12
             scored_cands: List[Tuple[float, SeamSpec]] = []
             already_names = {sp.name for sp in accepted}
             for sp in candidates:
                 if sp.name in already_names:
                     continue
-                col_tr = self._eval_seam_column(Ztr_pool, sp, Xtr_clean)
+                col_tr = self._eval_seam_column(Ztr_pool, sp, Xtr_clean)[mask_tr]
                 col_c = col_tr - col_tr.mean()
                 cn = np.linalg.norm(col_c)
                 if cn < 1e-9:
@@ -698,9 +809,14 @@ class RecursiveSCurHASA:
         universe_name: str = "unnamed_universe",
     ) -> SolveReport:
         X = np.asarray(X, dtype=np.float64)
-        y = np.asarray(y, dtype=np.float64).ravel()
+        y_raw = np.asarray(y, dtype=np.float64).ravel()
         n, d = X.shape
         self._n_raw_features = d
+        # Scale-equivariant target normalization (handles 1e-34..1e+30 SI units!)
+        y_med = float(np.median(np.abs(y_raw)))
+        y_sd = float(np.std(y_raw))
+        self._y_scale = max(y_med, y_sd, 1e-300)
+        y = y_raw / self._y_scale
         rng = np.random.default_rng(self.seed)
 
         # Strict untouched split: 60% train (discovery/fit) / 40% confirm (Kraft MDL gate!)
@@ -733,25 +849,34 @@ class RecursiveSCurHASA:
         ) = self._discover_in_chart(Xtr_raw, ytr, Xcf_raw, ycf, "id", null_mdl, rng)
         chosen_chart = "id"
 
-        # Universal Dual-Chart Target Gauge (log & inv_sq) — ONLY for strictly positive
-        # targets with non-trivial remaining additive residual (>0.2% variance), audited
-        # strictly on original-scale confirmation MDL (+2b gauge penalty + Kraft margin)!
-        id_res_ratio = float(np.var(ycf - cur_pred_cf)) / max(float(np.var(ycf)), 1e-12)
-        if float(np.min(ytr)) > 1e-6 and float(np.min(ycf)) > 1e-6 and id_res_ratio > 0.0002:
-            for alt_chart in ("log", "sq", "inv", "inv_sq"):
-                c_acc, c_dep, c_tr, c_br, c_du, c_mdl, c_ptr, c_pcf = self._discover_in_chart(
-                    Xtr_raw, ytr, Xcf_raw, ycf, alt_chart, null_mdl, rng
-                )
-                if c_acc and c_mdl < best_mdl - self.kraft_margin_bits:
-                    accepted = c_acc
-                    active_depth = c_dep
-                    depth_trace = c_tr
-                    braess_pruned = c_br
-                    dual_triggered = True
-                    best_mdl = c_mdl
-                    cur_pred_tr = c_ptr
-                    cur_pred_cf = c_pcf
-                    chosen_chart = alt_chart
+        # Universal Dual-Chart Target Gauge (log / neg_log / sq / inv / inv_sq) —
+        # Noise-tolerant positive/negative bulk detection (>=90% same sign), audited
+        # strictly on untouched original-scale confirmation MDL (+2b gauge penalty + Kraft margin)!
+        id_res_ratio = float(np.var(ycf - cur_pred_cf)) / max(float(np.var(ycf)), 1e-300)
+        pos_frac = float(np.mean(ytr > 0.0))
+        neg_frac = float(np.mean(ytr < 0.0))
+        ytr_max = float(np.max(ytr))
+        ytr_min = float(np.min(ytr))
+        heavy_pos_tail = pos_frac >= 0.55 and ytr_max > 4.0 * max(-ytr_min, 0.0) and float(np.percentile(ytr, 75)) > 1e-4
+        alt_charts: Tuple[str, ...] = ()
+        if (pos_frac >= 0.90 and float(np.median(ytr)) > 1e-4 and id_res_ratio > 0.0002) or (heavy_pos_tail and id_res_ratio > 0.005):
+            alt_charts = ("log", "sq", "inv", "inv_sq") if pos_frac >= 0.90 else ("log",)
+        elif neg_frac >= 0.90 and float(np.median(ytr)) < -1e-4 and id_res_ratio > 0.0002:
+            alt_charts = ("neg_log",)
+        for alt_chart in alt_charts:
+            c_acc, c_dep, c_tr, c_br, c_du, c_mdl, c_ptr, c_pcf = self._discover_in_chart(
+                Xtr_raw, ytr, Xcf_raw, ycf, alt_chart, null_mdl, rng
+            )
+            if c_acc and c_mdl < best_mdl - self.kraft_margin_bits:
+                accepted = c_acc
+                active_depth = c_dep
+                depth_trace = c_tr
+                braess_pruned = c_br
+                dual_triggered = True
+                best_mdl = c_mdl
+                cur_pred_tr = c_ptr
+                cur_pred_cf = c_pcf
+                chosen_chart = alt_chart
 
         self._target_chart = chosen_chart
 
@@ -809,7 +934,22 @@ class RecursiveSCurHASA:
         y_chart_full = self._fwd_chart(y, chosen_chart)
         if accepted:
             D_full = self._build_design(X, accepted)
-            self._beta = _fit_ridge(D_full, y_chart_full, self.ridge_alpha)
+            if chosen_chart == "log" and float(np.min(y)) <= 1e-6:
+                pos_v = y[y > 0]
+                m_full = y > max(1e-6, 0.02 * float(np.median(pos_v))) if len(pos_v) > 0 else (y > 1e-6)
+                b_init = _fit_ridge(D_full[m_full], y_chart_full[m_full], self.ridge_alpha)
+                self._beta = self._refine_log_original_scale(D_full, y, b_init, sign=1.0, alpha=self.ridge_alpha)
+            elif chosen_chart == "neg_log" and float(np.max(y)) >= -1e-6:
+                neg_v = -y[y < 0]
+                m_full = (-y) > max(1e-6, 0.02 * float(np.median(neg_v))) if len(neg_v) > 0 else ((-y) > 1e-6)
+                b_init = _fit_ridge(D_full[m_full], y_chart_full[m_full], self.ridge_alpha)
+                self._beta = self._refine_log_original_scale(D_full, y, b_init, sign=-1.0, alpha=self.ridge_alpha)
+            elif chosen_chart in ("inv", "inv_sq") and float(np.min(y)) <= 1e-6:
+                pos_v = y[y > 0]
+                m_full = y > max(1e-6, 0.05 * float(np.median(pos_v))) if len(pos_v) > 0 else (y > 1e-6)
+                self._beta = _fit_ridge(D_full[m_full], y_chart_full[m_full], self.ridge_alpha)
+            else:
+                self._beta = _fit_ridge(D_full, y_chart_full, self.ridge_alpha)
             if tail_active:
                 base_full = _predict_ridge(D_full, self._beta)
                 Z_full = _apply_whiten(X, *self._whiten_params)
@@ -855,7 +995,7 @@ class RecursiveSCurHASA:
         assert self._beta is not None
         X_arr = np.asarray(X, dtype=np.float64)
         if not self._accepted_seams:
-            return self._inv_chart(
+            return self._y_scale * self._inv_chart(
                 np.full(len(X_arr), float(self._beta[0]), dtype=np.float64),
                 self._target_chart,
             )
@@ -871,7 +1011,7 @@ class RecursiveSCurHASA:
                 for j in range(i + 1, k_c):
                     cols.append((Z[:, i] * Z[:, j])[:, None])
             pred = pred + _predict_ridge(np.hstack(cols), self._l2_tail_beta)
-        return self._inv_chart(pred, self._target_chart)
+        return self._y_scale * self._inv_chart(pred, self._target_chart)
 
     # -------------------------------------------------------------------------
     # Primitive 4: Oblique Active Interventional Director (urH-ASA / F48 + F47)

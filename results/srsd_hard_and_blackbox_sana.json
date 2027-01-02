@@ -1,0 +1,279 @@
+{
+  "srsd_hard": {
+    "0pct": {
+      "ge_099": 10,
+      "ge_095": 11,
+      "n": 12,
+      "details": [
+        {
+          "name": "SRSD_Gravitation_SI",
+          "r2_test": 0.73816,
+          "chart": "log",
+          "k": 6
+        },
+        {
+          "name": "SRSD_Coulomb_e_SI",
+          "r2_test": 1.0,
+          "chart": "log",
+          "k": 5
+        },
+        {
+          "name": "SRSD_Planck_Photon_SI",
+          "r2_test": 1.0,
+          "chart": "id",
+          "k": 1
+        },
+        {
+          "name": "SRSD_Kinetic_Rel_e_SI",
+          "r2_test": 1.0,
+          "chart": "id",
+          "k": 5
+        },
+        {
+          "name": "SRSD_Stefan_Boltzmann_SI",
+          "r2_test": 1.0,
+          "chart": "log",
+          "k": 3
+        },
+        {
+          "name": "SRSD_Ideal_Gas_kB_SI",
+          "r2_test": 0.95715,
+          "chart": "log",
+          "k": 10
+        },
+        {
+          "name": "SRSD_DeBroglie_SI",
+          "r2_test": 1.0,
+          "chart": "log",
+          "k": 3
+        },
+        {
+          "name": "SRSD_Lorentz_Force_SI",
+          "r2_test": 0.99711,
+          "chart": "id",
+          "k": 9
+        },
+        {
+          "name": "SRSD_Escape_Vel_SI",
+          "r2_test": 1.0,
+          "chart": "sq",
+          "k": 4
+        },
+        {
+          "name": "SRSD_Schwarzschild_SI",
+          "r2_test": 1.0,
+          "chart": "id",
+          "k": 1
+        },
+        {
+          "name": "SRSD_Larmor_Power_SI",
+          "r2_test": 1.0,
+          "chart": "id",
+          "k": 8
+        },
+        {
+          "name": "SRSD_Doppler_Rel_SI",
+          "r2_test": 1.0,
+          "chart": "id",
+          "k": 5
+        }
+      ]
+    },
+    "1pct": {
+      "ge_099": 10,
+      "ge_095": 11,
+      "n": 12,
+      "details": [
+        {
+          "name": "SRSD_Gravitation_SI",
+          "r2_test": -22.33101,
+          "chart": "id",
+          "k": 1
+        },
+        {
+          "name": "SRSD_Coulomb_e_SI",
+          "r2_test": 0.99981,
+          "chart": "log",
+          "k": 4
+        },
+        {
+          "name": "SRSD_Planck_Photon_SI",
+          "r2_test": 1.0,
+          "chart": "id",
+          "k": 1
+        },
+        {
+          "name": "SRSD_Kinetic_Rel_e_SI",
+          "r2_test": 1.0,
+          "chart": "id",
+          "k": 5
+        },
+        {
+          "name": "SRSD_Stefan_Boltzmann_SI",
+          "r2_test": 0.99959,
+          "chart": "id",
+          "k": 11
+        },
+        {
+          "name": "SRSD_Ideal_Gas_kB_SI",
+          "r2_test": 0.98285,
+          "chart": "log",
+          "k": 8
+        },
+        {
+          "name": "SRSD_DeBroglie_SI",
+          "r2_test": 1.0,
+          "chart": "log",
+          "k": 2
+        },
+        {
+          "name": "SRSD_Lorentz_Force_SI",
+          "r2_test": 0.9971,
+          "chart": "id",
+          "k": 9
+        },
+        {
+          "name": "SRSD_Escape_Vel_SI",
+          "r2_test": 1.0,
+          "chart": "log",
+          "k": 2
+        },
+        {
+          "name": "SRSD_Schwarzschild_SI",
+          "r2_test": 1.0,
+          "chart": "id",
+          "k": 1
+        },
+        {
+          "name": "SRSD_Larmor_Power_SI",
+          "r2_test": 1.0,
+          "chart": "id",
+          "k": 8
+        },
+        {
+          "name": "SRSD_Doppler_Rel_SI",
+          "r2_test": 1.0,
+          "chart": "id",
+          "k": 5
+        }
+      ]
+    },
+    "10pct": {
+      "ge_099": 10,
+      "ge_095": 10,
+      "n": 12,
+      "details": [
+        {
+          "name": "SRSD_Gravitation_SI",
+          "r2_test": -22.27769,
+          "chart": "id",
+          "k": 1
+        },
+        {
+          "name": "SRSD_Coulomb_e_SI",
+          "r2_test": 0.68257,
+          "chart": "log",
+          "k": 6
+        },
+        {
+          "name": "SRSD_Planck_Photon_SI",
+          "r2_test": 0.99998,
+          "chart": "id",
+          "k": 1
+        },
+        {
+          "name": "SRSD_Kinetic_Rel_e_SI",
+          "r2_test": 0.99954,
+          "chart": "log",
+          "k": 3
+        },
+        {
+          "name": "SRSD_Stefan_Boltzmann_SI",
+          "r2_test": 0.99983,
+          "chart": "log",
+          "k": 3
+        },
+        {
+          "name": "SRSD_Ideal_Gas_kB_SI",
+          "r2_test": 0.99745,
+          "chart": "log",
+          "k": 6
+        },
+        {
+          "name": "SRSD_DeBroglie_SI",
+          "r2_test": 0.99817,
+          "chart": "log",
+          "k": 6
+        },
+        {
+          "name": "SRSD_Lorentz_Force_SI",
+          "r2_test": 0.99429,
+          "chart": "log",
+          "k": 5
+        },
+        {
+          "name": "SRSD_Escape_Vel_SI",
+          "r2_test": 0.99985,
+          "chart": "log",
+          "k": 2
+        },
+        {
+          "name": "SRSD_Schwarzschild_SI",
+          "r2_test": 0.99998,
+          "chart": "id",
+          "k": 1
+        },
+        {
+          "name": "SRSD_Larmor_Power_SI",
+          "r2_test": 0.99996,
+          "chart": "log",
+          "k": 2
+        },
+        {
+          "name": "SRSD_Doppler_Rel_SI",
+          "r2_test": 0.99987,
+          "chart": "log",
+          "k": 2
+        }
+      ]
+    }
+  },
+  "blackbox": [
+    {
+      "name": "Diabetes_RealClinical",
+      "sana_r2": 0.5098,
+      "ridge_r2": 0.4918,
+      "rf_r2": 0.4633,
+      "sana_k": 2,
+      "chart": "id",
+      "l2_tail": false
+    },
+    {
+      "name": "Friedman1_10D_Noisy",
+      "sana_r2": 0.9132,
+      "ridge_r2": 0.7351,
+      "rf_r2": 0.8415,
+      "sana_k": 8,
+      "chart": "id",
+      "l2_tail": false
+    },
+    {
+      "name": "Friedman2_Impedance_Noisy",
+      "sana_r2": 0.997,
+      "ridge_r2": 0.8738,
+      "rf_r2": 0.9907,
+      "sana_k": 3,
+      "chart": "id",
+      "l2_tail": false
+    },
+    {
+      "name": "Friedman3_Phase_Noisy",
+      "sana_r2": 0.9485,
+      "ridge_r2": 0.5964,
+      "rf_r2": 0.9294,
+      "sana_k": 10,
+      "chart": "log",
+      "l2_tail": false
+    }
+  ]
+}
