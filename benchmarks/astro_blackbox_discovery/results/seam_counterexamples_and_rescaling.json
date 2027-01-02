@@ -1,0 +1,183 @@
+{
+  "seam1_bmv_quantum_vs_semiclassical_rescaling": {
+    "dimensionless_control_parameter": "Delta_phi = G * m^2 * tau / (hbar * d)",
+    "rescaling_invariance": "Scaling m -> k*m and d -> k^2*d keeps Delta_phi exact while crushing Casimir/Gravity by k^(-10)!",
+    "regimes": [
+      {
+        "regime": "tiny_atom_scale",
+        "mass_kg": 1e-22,
+        "radius_m": 2e-09,
+        "separation_m": 1e-06,
+        "flight_time_s": 1.0,
+        "delta_phi_quantum_grav_rad": 0.0,
+        "grav_to_casimir_energy_ratio": 6.692e-13,
+        "model_Q_CHSH": 2.0,
+        "model_C_semiclassical_CHSH_max": 2.0,
+        "model_C_self_gravity_phase_rad": 3.34e-12,
+        "disagreement_CHSH_gap": 0.0,
+        "clean_tabletop_window": false
+      },
+      {
+        "regime": "nanosphere_1e-16kg",
+        "mass_kg": 1e-16,
+        "radius_m": 1.89e-07,
+        "separation_m": 5e-05,
+        "flight_time_s": 5.0,
+        "delta_phi_quantum_grav_rad": 0.00063,
+        "grav_to_casimir_energy_ratio": 0.01046,
+        "model_Q_CHSH": 2.0,
+        "model_C_semiclassical_CHSH_max": 2.0,
+        "model_C_self_gravity_phase_rad": 0.167,
+        "disagreement_CHSH_gap": 0.0,
+        "clean_tabletop_window": false
+      },
+      {
+        "regime": "bmv_baseline_1e-14kg",
+        "mass_kg": 1e-14,
+        "radius_m": 8.79e-07,
+        "separation_m": 0.0002,
+        "flight_time_s": 2.5,
+        "delta_phi_quantum_grav_rad": 0.79111,
+        "grav_to_casimir_energy_ratio": 42.83,
+        "model_Q_CHSH": 2.1433,
+        "model_C_semiclassical_CHSH_max": 2.0,
+        "model_C_self_gravity_phase_rad": 179.9,
+        "disagreement_CHSH_gap": 0.1433,
+        "clean_tabletop_window": true
+      },
+      {
+        "regime": "rescaled_2x_mass_4x_sep",
+        "mass_kg": 2e-14,
+        "radius_m": 1.108e-06,
+        "separation_m": 0.0004,
+        "flight_time_s": 2.5,
+        "delta_phi_quantum_grav_rad": 1.58223,
+        "grav_to_casimir_energy_ratio": 2741.0,
+        "model_Q_CHSH": 2.4542,
+        "model_C_semiclassical_CHSH_max": 2.0,
+        "model_C_self_gravity_phase_rad": 571.2,
+        "disagreement_CHSH_gap": 0.4542,
+        "clean_tabletop_window": true
+      },
+      {
+        "regime": "rescaled_exact_CZ_pi",
+        "mass_kg": 1e-14,
+        "radius_m": 8.79e-07,
+        "separation_m": 0.0002,
+        "flight_time_s": 9.93,
+        "delta_phi_quantum_grav_rad": 3.14231,
+        "grav_to_casimir_energy_ratio": 42.83,
+        "model_Q_CHSH": 2.8284,
+        "model_C_semiclassical_CHSH_max": 2.0,
+        "model_C_self_gravity_phase_rad": 714.6,
+        "disagreement_CHSH_gap": 0.8284,
+        "clean_tabletop_window": true
+      },
+      {
+        "regime": "heavy_microsphere_1e-12kg",
+        "mass_kg": 1e-12,
+        "radius_m": 4.082e-06,
+        "separation_m": 0.001,
+        "flight_time_s": 0.5,
+        "delta_phi_quantum_grav_rad": 316.44597,
+        "grav_to_casimir_energy_ratio": 669200.0,
+        "model_Q_CHSH": 2.8284,
+        "model_C_semiclassical_CHSH_max": 2.0,
+        "model_C_self_gravity_phase_rad": 77520.0,
+        "disagreement_CHSH_gap": 0.8284,
+        "clean_tabletop_window": true
+      }
+    ]
+  },
+  "seam2_horizon_page_and_echo_rescaling": {
+    "page_curve_max_disagreement_fraction_of_S0": 1.0,
+    "post_ringdown_smooth_GR_detector": {
+      "detected": false,
+      "winning_channel": "none",
+      "confidence_z": 2.05
+    },
+    "post_ringdown_discrete_echo_seam_detector": {
+      "detected": false,
+      "winning_channel": "none",
+      "confidence_z": 1.61
+    },
+    "analog_rescaling_BH_to_tabletop_BEC": {
+      "bh_30Msun_Rs_m": 88600.2,
+      "bh_30Msun_ln_Rs_over_lP": 91.5,
+      "bh_30Msun_echo_delay_ms": 54.08,
+      "bec_1mm_Rsonic_m": 0.001,
+      "bec_1mm_ln_Rsonic_over_xi": 6.91,
+      "bec_1mm_echo_delay_s": 13.816,
+      "honest_caveat": "BEC rescaling tests the mathematics of discrete-cutoff horizon echoes, NOT whether Einstein spacetime itself has Planck atoms."
+    }
+  },
+  "seam3_vacuum_energy_holographic_rescaling": {
+    "observed_dark_energy_rho_Lambda_J_m3": 5.253e-10,
+    "exact_scaling_law": "Disagreement ratio rho_QFT / rho_GR(R) scales strictly as (R / l_P)^2 \u2014 matching our Lean 4 holographic R^2 vs R^3 bottleneck!",
+    "rescaling_ladder": [
+      {
+        "scale": "Planck_length_lP",
+        "R_m": 1.616e-35,
+        "log10_R_over_lP": 0.0,
+        "rho_QFT_Planck_J_m3": 5.155e+96,
+        "rho_GR_holographic_bound_J_m3": 5.53e+112,
+        "log10_QFT_vs_GR_disagreement": -16.03,
+        "rho_GR_over_observed_dark_energy": 1.053e+122
+      },
+      {
+        "scale": "Proton_radius_1fm",
+        "R_m": 1e-15,
+        "log10_R_over_lP": 19.79,
+        "rho_QFT_Planck_J_m3": 5.155e+96,
+        "rho_GR_holographic_bound_J_m3": 1.445e+73,
+        "log10_QFT_vs_GR_disagreement": 23.55,
+        "rho_GR_over_observed_dark_energy": 2.75e+82
+      },
+      {
+        "scale": "Atom_Bohr_radius",
+        "R_m": 5.29e-11,
+        "log10_R_over_lP": 24.51,
+        "rho_QFT_Planck_J_m3": 5.155e+96,
+        "rho_GR_holographic_bound_J_m3": 5.162e+63,
+        "log10_QFT_vs_GR_disagreement": 33.0,
+        "rho_GR_over_observed_dark_energy": 9.827e+72
+      },
+      {
+        "scale": "Tabletop_1m",
+        "R_m": 1.0,
+        "log10_R_over_lP": 34.79,
+        "rho_QFT_Planck_J_m3": 5.155e+96,
+        "rho_GR_holographic_bound_J_m3": 1.445e+43,
+        "log10_QFT_vs_GR_disagreement": 53.55,
+        "rho_GR_over_observed_dark_energy": 2.75e+52
+      },
+      {
+        "scale": "Solar_System_1AU",
+        "R_m": 149600000000.0,
+        "log10_R_over_lP": 45.97,
+        "rho_QFT_Planck_J_m3": 5.155e+96,
+        "rho_GR_holographic_bound_J_m3": 6.455e+20,
+        "log10_QFT_vs_GR_disagreement": 75.9,
+        "rho_GR_over_observed_dark_energy": 1.229e+30
+      },
+      {
+        "scale": "Milky_Way_15kpc",
+        "R_m": 4.6e+20,
+        "log10_R_over_lP": 55.45,
+        "rho_QFT_Planck_J_m3": 5.155e+96,
+        "rho_GR_holographic_bound_J_m3": 68.27,
+        "log10_QFT_vs_GR_disagreement": 94.88,
+        "rho_GR_over_observed_dark_energy": 130000000000.0
+      },
+      {
+        "scale": "Cosmic_deSitter_Horizon_R_dS",
+        "R_m": 1.658e+26,
+        "log10_R_over_lP": 61.01,
+        "rho_QFT_Planck_J_m3": 5.155e+96,
+        "rho_GR_holographic_bound_J_m3": 5.253e-10,
+        "log10_QFT_vs_GR_disagreement": 105.99,
+        "rho_GR_over_observed_dark_energy": 1.0
+      }
+    ]
+  }
+}
