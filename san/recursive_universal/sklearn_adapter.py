@@ -154,6 +154,18 @@ class SANARegressor(RegressorMixin, BaseEstimator):
             elif sp.kind == "log":
                 has_nonpoly = True
                 expr = f"log(({names[sp.cols[0]]}) / ({float(sp.param):.10g}))"
+            elif sp.kind == "cos_raw":
+                has_nonpoly = True
+                expr = f"cos({names[sp.cols[0]]})"
+            elif sp.kind == "sin_raw":
+                has_nonpoly = True
+                expr = f"sin({names[sp.cols[0]]})"
+            elif sp.kind == "cos_prod":
+                has_nonpoly = True
+                expr = f"cos(({names[sp.cols[0]]}) * ({names[sp.cols[1]]}))"
+            elif sp.kind == "sin_prod":
+                has_nonpoly = True
+                expr = f"sin(({names[sp.cols[0]]}) * ({names[sp.cols[1]]}))"
             elif sp.kind == "quad":
                 expr = f"(({pool[sp.cols[0]]})**2 - ({float(sp.param):.10g}))"
             elif sp.kind == "quad_raw":
@@ -191,6 +203,10 @@ class SANARegressor(RegressorMixin, BaseEstimator):
         raw_expr = " + ".join(terms)
         if chart == "log":
             raw_expr = f"exp({raw_expr})"
+        elif chart == "sq":
+            raw_expr = f"sqrt({raw_expr})"
+        elif chart == "inv":
+            raw_expr = f"(1.0 / ({raw_expr}))"
         elif chart == "inv_sq":
             raw_expr = f"(1.0 / sqrt({raw_expr}))"
 

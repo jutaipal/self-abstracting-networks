@@ -220,6 +220,18 @@ class RecursiveSCurHASA:
             scale = max(float(spec.param), 1e-6)
             x_safe = np.maximum(X_clean[:, spec.cols[0]], 1e-6 * scale)
             return np.log(x_safe / scale)
+        elif spec.kind == "cos_raw":
+            assert X_clean is not None
+            return np.cos(X_clean[:, spec.cols[0]])
+        elif spec.kind == "sin_raw":
+            assert X_clean is not None
+            return np.sin(X_clean[:, spec.cols[0]])
+        elif spec.kind == "cos_prod":
+            assert X_clean is not None
+            return np.cos(X_clean[:, spec.cols[0]] * X_clean[:, spec.cols[1]])
+        elif spec.kind == "sin_prod":
+            assert X_clean is not None
+            return np.sin(X_clean[:, spec.cols[0]] * X_clean[:, spec.cols[1]])
         elif spec.kind == "quad":
             v = Z_pool[:, spec.cols[0]] ** 2
             return v - spec.param
@@ -341,6 +353,10 @@ class RecursiveSCurHASA:
             return y
         if chart == "log":
             return np.log(np.maximum(y, 1e-12))
+        if chart == "inv":
+            return 1.0 / np.maximum(y, 1e-12)
+        if chart == "sq":
+            return y ** 2
         if chart == "inv_sq":
             return 1.0 / np.maximum(y ** 2, 1e-12)
         raise ValueError(f"Unknown target chart: {chart}")
@@ -351,6 +367,10 @@ class RecursiveSCurHASA:
             return y_c
         if chart == "log":
             return np.exp(np.clip(y_c, -40.0, 40.0))
+        if chart == "inv":
+            return 1.0 / np.maximum(y_c, 1e-9)
+        if chart == "sq":
+            return np.sqrt(np.maximum(y_c, 0.0))
         if chart == "inv_sq":
             return 1.0 / np.sqrt(np.maximum(y_c, 1e-9))
         raise ValueError(f"Unknown target chart: {chart}")
@@ -401,7 +421,7 @@ class RecursiveSCurHASA:
             beta = _fit_ridge(Dtr, ytr, self.ridge_alpha)
             pr_tr = _predict_ridge(Dtr, beta)
             pr_cf_c = _predict_ridge(Dcf, beta)
-            if chart == "inv_sq" and float(np.min(pr_cf_c)) <= 1e-6:
+            if chart in ("inv", "inv_sq", "sq") and float(np.min(pr_cf_c)) <= 1e-6:
                 return float("inf"), pr_tr, null_pred_cf_orig, -1.0
             pr_cf_orig = self._inv_chart(pr_cf_c, chart)
             if not np.all(np.isfinite(pr_cf_orig)):
@@ -428,16 +448,19 @@ class RecursiveSCurHASA:
             if depth == 1:
                 for j in range(d):
                     candidates.append(SeamSpec("linear", (j,), depth=1, name=f"x{j}"))
-                    # Universal positive-domain physical unary primitives (only in dual gauge
-                    # or strictly positive smooth features with non-trivial dynamic range!)
-                    if chart != "id":
-                        xj = Xtr_clean[:, j]
-                        xmin = float(np.min(xj))
-                        xmax = float(np.max(xj))
-                        if xmin > 1e-6 and xmax / xmin > 1.05:
-                            med_j = float(np.median(xj))
-                            candidates.append(SeamSpec("inv", (j,), depth=1, param=med_j, name=f"inv(x{j})"))
+                    # Universal positive-domain physical unary primitives (inv/log)
+                    xj = Xtr_clean[:, j]
+                    xmin = float(np.min(xj))
+                    xmax = float(np.max(xj))
+                    if xmin > 1e-6 and xmax / xmin > 1.05:
+                        med_j = float(np.median(xj))
+                        candidates.append(SeamSpec("inv", (j,), depth=1, param=med_j, name=f"inv(x{j})"))
+                        if chart != "id":
                             candidates.append(SeamSpec("log", (j,), depth=1, param=med_j, name=f"log(x{j})"))
+                    # Universal unit-radian trig primitives on smooth raw axes (bounded range)
+                    if xmax - xmin > 0.2 and xmax - xmin < 25.0:
+                        candidates.append(SeamSpec("cos_raw", (j,), depth=1, name=f"cos(x{j})"))
+                        candidates.append(SeamSpec("sin_raw", (j,), depth=1, name=f"sin(x{j})"))
                 lin_corrs = [abs(float(np.corrcoef(Ztr_pool[:, j], res_tr)[0, 1])) for j in range(d)]
                 if chart == "id" and max(lin_corrs, default=0.0) < 0.25:
                     dual_cands = self._propose_dual_kaleidoscope_candidates(Ztr_pool, res_tr, Zcf_pool, ycf - self._fwd_chart(cur_pred_cf_orig, chart), d, rng)
@@ -500,15 +523,25 @@ class RecursiveSCurHASA:
                         candidates.append(SeamSpec("sign_gate", (i, j), depth=2, param=t_ij, name=f"x{i}*sgn(x{j})"))
                         candidates.append(SeamSpec("sign_gate", (j, i), depth=2, param=t_ji, name=f"x{j}*sgn(x{i})"))
 
-                # Allow Depth-2 products involving accepted Depth-1 nonlinear unary seams (e.g. E * inv(kT)!)
-                unary_d1 = [d + k for k, sp in enumerate(accepted) if sp.depth == 1 and sp.kind in ("inv", "log")]
-                for si in unary_d1:
+                # Allow Depth-2 products involving accepted Depth-1 nonlinear unary seams (e.g. E * inv(kT), cos*sin!)
+                unary_d1 = [d + k for k, sp in enumerate(accepted) if sp.depth == 1 and sp.kind in ("inv", "log", "cos_raw", "sin_raw")]
+                for idx_u, si in enumerate(unary_d1):
                     src_col = accepted[si - d].cols[0]
                     n_i = accepted[si - d].name
                     for j in active_cols:
                         if j == src_col:
                             continue
                         candidates.append(SeamSpec("prod", (j, si), depth=2, name=f"(x{j}*{n_i})"))
+                    for sj in unary_d1[idx_u + 1 :]:
+                        candidates.append(SeamSpec("prod", (si, sj), depth=2, name=f"({n_i}*{accepted[sj - d].name})"))
+
+                # Recursive phase-product trig probes cos(x_i*x_j) / sin(x_i*x_j) when large residual persists
+                if chart == "id" and res_var_ratio > 0.20 and d <= 6:
+                    for ia in range(len(active_cols)):
+                        for ib in range(ia + 1, len(active_cols)):
+                            ci, cj = active_cols[ia], active_cols[ib]
+                            candidates.append(SeamSpec("cos_prod", (ci, cj), depth=2, name=f"cos(x{ci}*x{cj})"))
+                            candidates.append(SeamSpec("sin_prod", (ci, cj), depth=2, name=f"sin(x{ci}*x{cj})"))
 
                 if chart == "id" and not dual_triggered and res_var_ratio > 0.15:
                     dual_cands = self._propose_dual_kaleidoscope_candidates(Ztr_pool, res_tr, Zcf_pool, ycf - self._fwd_chart(cur_pred_cf_orig, chart), d, rng)
@@ -705,7 +738,7 @@ class RecursiveSCurHASA:
         # strictly on original-scale confirmation MDL (+2b gauge penalty + Kraft margin)!
         id_res_ratio = float(np.var(ycf - cur_pred_cf)) / max(float(np.var(ycf)), 1e-12)
         if float(np.min(ytr)) > 1e-6 and float(np.min(ycf)) > 1e-6 and id_res_ratio > 0.0002:
-            for alt_chart in ("log", "inv_sq"):
+            for alt_chart in ("log", "sq", "inv", "inv_sq"):
                 c_acc, c_dep, c_tr, c_br, c_du, c_mdl, c_ptr, c_pcf = self._discover_in_chart(
                     Xtr_raw, ytr, Xcf_raw, ycf, alt_chart, null_mdl, rng
                 )

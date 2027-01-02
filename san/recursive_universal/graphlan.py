@@ -169,6 +169,20 @@ def compile_seams_to_graphlan(
             nodes.append(GNode(nid, "R", mapped, param=sp.param))
         elif sp.kind == "log":
             nodes.append(GNode(nid, "L", mapped, param=sp.param))
+        elif sp.kind == "cos_raw":
+            nodes.append(GNode(nid, "C", mapped, param=1.0 / (2.0 * math.pi)))
+        elif sp.kind == "sin_raw":
+            nodes.append(GNode(nid, "N", mapped, param=1.0 / (2.0 * math.pi)))
+        elif sp.kind == "cos_prod":
+            m1 = len(nodes)
+            nodes.append(GNode(m1, "*", (mapped[0], mapped[1])))
+            nid = len(nodes)
+            nodes.append(GNode(nid, "C", (m1,), param=1.0 / (2.0 * math.pi)))
+        elif sp.kind == "sin_prod":
+            m1 = len(nodes)
+            nodes.append(GNode(m1, "*", (mapped[0], mapped[1])))
+            nid = len(nodes)
+            nodes.append(GNode(nid, "N", (m1,), param=1.0 / (2.0 * math.pi)))
         elif sp.kind in ("quad", "quad_raw"):
             nodes.append(GNode(nid, "Q", mapped))
         elif sp.kind in ("prod", "recursive_prod"):
@@ -363,6 +377,10 @@ def project_to_interpretable(graph: GraphProgram) -> Dict[str, str]:
         rhs = " ".join(terms)
         if graph.target_chart == "log":
             eq = f"y = exp({rhs})"
+        elif graph.target_chart == "sq":
+            eq = f"y = sqrt({rhs})"
+        elif graph.target_chart == "inv":
+            eq = f"y = 1 / ({rhs})"
         elif graph.target_chart == "inv_sq":
             eq = f"y = 1 / sqrt({rhs})"
         else:
