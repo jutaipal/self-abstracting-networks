@@ -1,8 +1,8 @@
 {
   "feynman_15_physics_suite": {
     "n_problems": 15,
-    "n_exact_r2_ge_099": 8,
-    "n_strong_r2_ge_095": 12,
+    "n_exact_r2_ge_099": 9,
+    "n_strong_r2_ge_095": 13,
     "n_zero_decoy_fp": 15,
     "problems": [
       {
@@ -52,13 +52,13 @@
       {
         "name": "Feynman_II.13.17_Lorentz",
         "true_formula": "q * E + q * v * B",
-        "test_r2": 0.50032,
-        "depth": 2,
-        "k_params": 2,
+        "test_r2": 0.99774,
+        "depth": 3,
+        "k_params": 3,
         "decoy_rejected": true,
-        "status": "MISS_BASIS",
-        "wire": "#G{0:I0;1:I1;2:*(0,1);3:O(2)}",
-        "equation": "y = +0.0423 +0.9743\u00b7(q * E)"
+        "status": "EXACT",
+        "wire": "#G{0:I0;1:I1;2:I2;3:I3;4:*(0,1);5:*(0,2);6:*(5,3);7:O(4,6)}",
+        "equation": "y = -0.0023 +1.0944\u00b7(q * E) +1.0795\u00b7((q * v) * B)"
       },
       {
         "name": "Feynman_II.27.18_EMEnergy",

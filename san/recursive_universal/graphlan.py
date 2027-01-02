@@ -168,6 +168,12 @@ def compile_seams_to_graphlan(
             nodes.append(GNode(nid, "Q", mapped))
         elif sp.kind in ("prod", "recursive_prod"):
             nodes.append(GNode(nid, "*", mapped))
+        elif sp.kind == "triple_prod":
+            m1 = len(nodes)
+            nodes.append(GNode(m1, "*", (mapped[0], mapped[1])))
+            m2 = len(nodes)
+            nodes.append(GNode(m2, "*", (m1, mapped[2])))
+            nid = m2
         elif sp.kind == "sign_gate":
             # Two primitive ops: G(ctx) = sgn(ctx), then *(target, G)
             g_nid = nid

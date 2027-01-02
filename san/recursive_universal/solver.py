@@ -201,6 +201,8 @@ class RecursiveSCurHASA:
             return v - np.mean(v)
         elif spec.kind in ("prod", "recursive_prod"):
             return Z_pool[:, spec.cols[0]] * Z_pool[:, spec.cols[1]]
+        elif spec.kind == "triple_prod":
+            return Z_pool[:, spec.cols[0]] * Z_pool[:, spec.cols[1]] * Z_pool[:, spec.cols[2]]
         elif spec.kind == "sign_gate":
             # Downward context sign-flip gate: x_i * sign(x_j - thresh)
             gate = np.where(Z_pool[:, spec.cols[1]] >= spec.param, 1.0, -1.0)
@@ -435,6 +437,13 @@ class RecursiveSCurHASA:
                         n_i = accepted[si - d].name
                         n_j = f"x{pj}" if pj < d else accepted[pj - d].name
                         candidates.append(SeamSpec("recursive_prod", pair, depth=depth, name=f"({n_i}*{n_j})"))
+                # Pure F56 3-way hyperedge probe (e.g. Lorentz q*v*B where 2-body marginals = 0!)
+                if depth == 3 and res_var_ratio > 0.05 and d <= 8:
+                    k_lim = min(d, 6)
+                    for ia in range(k_lim):
+                        for ib in range(ia + 1, k_lim):
+                            for ic in range(ib + 1, k_lim):
+                                candidates.append(SeamSpec("triple_prod", (ia, ib, ic), depth=3, name=f"(x{ia}*x{ib}*x{ic})"))
 
             if not candidates:
                 break
