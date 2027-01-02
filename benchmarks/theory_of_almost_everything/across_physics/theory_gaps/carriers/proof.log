@@ -1,0 +1,63 @@
+san/hasa/urhasa/__init__.py: OK
+san/hasa/urhasa/terms.py: OK
+san/hasa/urhasa/abstract.py: OK
+san/hasa/urhasa/writer.py: OK
+san/hasa/urhasa/discovery.py: OK
+san/hasa/urhasa/experiment.py: OK
+san/hasa/polynomial_codec.py: OK
+san/hasa/math_graph_projector.py: OK
+san/hasa/finitist_graph_mdl.py: OK
+san/hasa/frame_consolidator.py: OK
+../attribution/Attribution.lean: OK
+../finite_composition/optimal/Criterion.lean: OK
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'Attribution.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.keepBoth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.interaction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.constant_iff' does not depend on any axioms
+'Attribution.residual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Attribution.hidden_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetMDL.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetMDL.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetMDL.simultaneous' does not depend on any axioms
+'BudgetMDL.portable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetMDL.substitute' does not depend on any axioms
+'CarrierInfo.inject_bound' depends on axioms: [propext, Quot.sound]
+'CarrierInfo.unique_pack' depends on axioms: [propext, Quot.sound]
+'CarrierInfo.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrierInfo.exact_cut' depends on axioms: [propext, Quot.sound]
+'Carrier.tell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.mdl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.replicas' depends on axioms: [propext]
+'Carrier.trade' depends on axioms: [propext, Quot.sound]
+'Carrier.private_bill' does not depend on any axioms
+'Carrier.hidden_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.view' depends on axioms: [Quot.sound]
+'Carrier.one_fails' does not depend on any axioms
+'Carrier.phase_symmetry' does not depend on any axioms
+'Carrier.opposite' depends on axioms: [propext]
+'Carrier.adaptive' does not depend on any axioms
+'Carrier.behind' depends on axioms: [Quot.sound]
+'Carrier.warm_alias' depends on axioms: [propext, Quot.sound]
+'Carrier.backing' depends on axioms: [propext, Quot.sound]
+'Carrier.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.pair_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.triple_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.full_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.unit_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.mustGraph' depends on axioms: [propext, Quot.sound]
+'Carrier.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.pair_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.binary_lower' depends on axioms: [propext, Quot.sound]
+3.12.16 2.3.5
+primary [{'n': 2, 'gap': 7, 'batch': [{'sensor': 'G', 'word': 'GG', 'lo': [0, 0, 8, 4, 4, 0], 'hi': [0, 0, 8, 4, 4, 0]}, {'sensor': 'T', 'word': 'AA', 'lo': [7, 0, 7, 0, 7, 7], 'hi': [7, 0, 7, 0, 7, 7]}, {'sensor': 'T', 'word': 'BB', 'lo': [7, 0, 7, 7, 0, 7], 'hi': [7, 0, 7, 7, 0, 7]}]}, {'n': 3, 'gap': 6, 'batch': [{'sensor': 'T', 'word': 'AA', 'lo': [7, 0, 7, 0, 7, 7], 'hi': [7, 0, 7, 0, 7, 7]}, {'sensor': 'G', 'word': 'GGG', 'lo': [0, 0, 12, 6, 6, 0], 'hi': [0, 0, 12, 6, 6, 0]}]}]
+grid 36 successful pairs 36
+{'grid': 36, 'batches': 59, 'primary_windows': 900, 'ordinary_traces': 8160, 'phase_swap': 5440, 'packets': 2232, 'cut_cases': 284, 'blind': {'seed': 270103, 'blocks': 128, 'rows': 768, 'group_correct': 768, 'exact_singles': 512, 'null_seed': 270104, 'null_mean': 171.27227227227226, 'null_max': 209, 'p_upper': 0.001, 'private_false_unique': 640, 'private_all_possible': 768, 'exposed_naive': Counter({'PP': 384, 'PG': 256, 'none': 128}), 'exposed_expanded_size': Counter({6: 384, 2: 256, 1: 128})}}
+binary [{'reset': True, 'meter': 'G', 'threshold': 3, 'word': 'GG'}, {'reset': True, 'meter': 'T', 'threshold': 3, 'word': 'AA'}, {'reset': True, 'meter': 'T', 'threshold': 3, 'word': 'BB'}] records 46
+Designs, observations, cost archive, challenge and decisions matched byte for byte.
