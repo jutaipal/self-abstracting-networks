@@ -1,0 +1,41 @@
+[
+  {
+    "depth": 1,
+    "distinct": 1,
+    "gap": 0.0,
+    "word": [],
+    "origin_identifiable": false
+  },
+  {
+    "depth": 2,
+    "distinct": 4,
+    "gap": 4.0,
+    "word": [
+      1,
+      -2
+    ],
+    "origin_identifiable": false
+  },
+  {
+    "depth": 3,
+    "distinct": 7,
+    "gap": 4.0,
+    "word": [
+      1,
+      -2
+    ],
+    "origin_identifiable": false
+  },
+  {
+    "depth": 4,
+    "distinct": 9,
+    "gap": 8.0,
+    "word": [
+      1,
+      -2,
+      -3,
+      4
+    ],
+    "origin_identifiable": false
+  }
+]

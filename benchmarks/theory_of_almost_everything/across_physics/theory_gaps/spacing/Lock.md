@@ -1,0 +1,9 @@
+# Evaluation lock
+
+The first design returned shorter range-dependent probes. In the bounded 0–4 development grid the maximum observed difference between two edges sharing an endpoint is 4, versus 8 after arbitrary edge swaps. This cannot be transferred without a scale bound. We retained [the search](ranges.json) and repeated it using only the question of whether a signed sum always vanishes. No degree of freedom in its signs is chosen on the evaluation records. Search class = each edge used once at most, coefficients 0 or ±1.
+
+For the relation test use [the second search](design.json) unchanged. In each independent quartet, predict the fourth value. The primary score is whether the absolute error is strictly smaller than for both alternative opposite-corner assignments. The binomial reference is conditional on uniform independent assignments inside each fixed quartet. It is a model check. The null preserves all spacings and marginal moments. Use Bonferroni over the two real spectra at 0.005 each. Empty and underpowered tests will remain in the results.
+
+For a distinct sensitivity analysis, permute an entire catalogue using one common column assignment per shared reference group. Shared atoms or resolution are potential confounders. Do not interpret a row-wise calibration as independent evidence from many experiments.
+
+The detector originally flagged matched continuous data and assigned frequency to constant ties. The patch uses midranks, disjoint bytes for bit diagnostics, and an independent replication gate on occupied lattice cells. A lattice-only draft lost the original nested cluster positive. Keep a separate repeated-cluster check using the largest gap recursively with both children populated on the other half. Each is a morphology test. Neither can identify graph origin. The original review controls guided the repair. Evaluate additional seeds 731021 and 731063 without tuning, preserving paired nulls and miss counts.
