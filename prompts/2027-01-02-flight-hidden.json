@@ -1,0 +1,18 @@
+{
+  "date": "2027-01-02",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "base": "4355619d6e711218b3a005e54ef4b582dded3cad",
+  "branch": "urHASA-connectome-mdl",
+  "research_commits": [
+    "19dc4b7d2bd628e5a94e2f1e5aac02a593064477",
+    "c3676305809c15ffcc807186d2236e42e736f6b7",
+    "6f31957f701123b6c4a20f58eb21a95c5c9517d2",
+    "02169e372aada2c25d92236063f9e1397993043f",
+    "3d90a6bf04c24661f7090d892e63dc873a4fccd4",
+    "3efa3a8fb20e1e8b692a3c1bb8c3a9f5b0c7d72c"
+  ],
+  "prompts": [
+    "OK, fix both and rerun. Can urH-ASA identify the distributed flight circuits for all 6 DOF from the connectome itself, without supplying the candidate neurons? Hide known circuits and test whether it recovers them."
+  ]
+}
