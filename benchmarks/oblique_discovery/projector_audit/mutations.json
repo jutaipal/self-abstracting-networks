@@ -1,0 +1,182 @@
+{
+  "depth": 3,
+  "input_errors": {
+    "missing_output": "Missing output",
+    "nonfinite": "Expected a finite binary64 value",
+    "unknown_op": "Unknown or malformed GraphLan operation"
+  },
+  "rejected": {
+    "bad_index": "<stdin>:165:17: error: application type mismatch",
+    "dropped_tail": "<stdin>:165:17: error: application type mismatch",
+    "frequency": "<stdin>:165:17: error: application type mismatch",
+    "gate_threshold": "<stdin>:165:17: error: application type mismatch",
+    "intercept": "<stdin>:165:17: error: application type mismatch",
+    "missing_weight": "<stdin>:165:17: error: application type mismatch",
+    "old_four_decimal_weights": "<stdin>:165:17: error: application type mismatch",
+    "one_ulp_weight": "<stdin>:165:17: error: application type mismatch",
+    "opcode": "<stdin>:165:17: error: application type mismatch",
+    "output_order": "<stdin>:165:17: error: application type mismatch",
+    "preprocessing": "<stdin>:165:17: error: application type mismatch",
+    "recursive_edge": "<stdin>:165:17: error: application type mismatch",
+    "stale_after_refit": "<stdin>:165:17: error: application type mismatch",
+    "tail_weight": "<stdin>:165:17: error: application type mismatch"
+  },
+  "seams": [
+    {
+      "cols": [
+        0,
+        1
+      ],
+      "kind": "prod"
+    },
+    {
+      "cols": [
+        3,
+        2
+      ],
+      "kind": "sign_gate"
+    },
+    {
+      "cols": [
+        6,
+        7
+      ],
+      "kind": "recursive_prod"
+    },
+    {
+      "cols": [
+        0,
+        7
+      ],
+      "kind": "recursive_prod"
+    }
+  ],
+  "valid": {
+    "Constant": {
+      "kernel": [
+        "'learnedGraph' does not depend on any axioms",
+        "'samePrediction' depends on axioms: [propext, Classical.choice]"
+      ],
+      "lean": [
+        3.25,
+        3.25,
+        3.25,
+        3.25,
+        3.25,
+        3.25,
+        3.25,
+        3.25,
+        3.25
+      ],
+      "max_abs_error": 0.0,
+      "rows": 9,
+      "solver": [
+        3.25,
+        3.25,
+        3.25,
+        3.25,
+        3.25,
+        3.25,
+        3.25,
+        3.25,
+        3.25
+      ],
+      "wire": "#G{}"
+    },
+    "Hybrid": {
+      "kernel": [
+        "'learnedGraph' does not depend on any axioms",
+        "'samePrediction' depends on axioms: [propext, Classical.choice]"
+      ],
+      "lean": [
+        -0.10368101478660818,
+        -1.0845028075009049,
+        -0.2598067953037959,
+        -0.3776253488772837,
+        -0.5623074459339829,
+        1.459695508414934,
+        -0.6967684144082311,
+        -0.5392944342254723
+      ],
+      "max_abs_error": 3.3306690738754696e-16,
+      "rows": 8,
+      "solver": [
+        -0.10368101478660785,
+        -1.0845028075009049,
+        -0.259806795303796,
+        -0.37762534887728383,
+        -0.5623074459339832,
+        1.4596955084149341,
+        -0.696768414408231,
+        -0.5392944342254722
+      ],
+      "wire": "#G{0:I0;1:I1;2:O(0,1)}"
+    },
+    "Nested": {
+      "kernel": [
+        "'learnedGraph' does not depend on any axioms",
+        "'samePrediction' depends on axioms: [propext, Classical.choice]"
+      ],
+      "lean": [
+        -22.83026691014588,
+        -0.662134740542671,
+        1.63198253626042,
+        -0.32857017019326495,
+        -0.5502157216419479,
+        0.4469177047390786,
+        -3.270966911517915,
+        -0.6034870948890302,
+        -0.5871999164172856,
+        -1.473560728538665,
+        0.23330321384060745
+      ],
+      "max_abs_error": 3.3306690738754696e-16,
+      "rows": 11,
+      "solver": [
+        -22.83026691014588,
+        -0.6621347405426713,
+        1.6319825362604197,
+        -0.328570170193265,
+        -0.5502157216419479,
+        0.44691770473907866,
+        -3.270966911517915,
+        -0.6034870948890301,
+        -0.5871999164172857,
+        -1.473560728538665,
+        0.23330321384060745
+      ],
+      "wire": "#G{0:I0;1:I1;2:I2;3:I3;4:*(0,1);5:G(2);6:*(3,5);7:*(4,6);8:*(0,6);9:O(4,6,7,8)}"
+    },
+    "Wave": {
+      "kernel": [
+        "'learnedGraph' does not depend on any axioms",
+        "'samePrediction' depends on axioms: [propext, Classical.choice]"
+      ],
+      "lean": [
+        2.0135086937034576,
+        -1.969475944621467,
+        2.010138130410306,
+        1.9213220728122782,
+        -0.24686740358520554,
+        1.127931867886688,
+        -1.897744284783061,
+        1.5495829918943858,
+        1.6755448716677388
+      ],
+      "max_abs_error": 2.220446049250313e-16,
+      "rows": 9,
+      "solver": [
+        2.0135086937034576,
+        -1.969475944621467,
+        2.010138130410306,
+        1.9213220728122782,
+        -0.24686740358520548,
+        1.127931867886688,
+        -1.897744284783061,
+        1.5495829918943855,
+        1.6755448716677388
+      ],
+      "wire": "#G{0:I0;1:C(0@1.25);2:N(0@1.25);3:O(1,2)}"
+    }
+  }
+}

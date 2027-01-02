@@ -1,5 +1,7 @@
 # Does the projector certify the recursive solver?
 
+**Follow-up** — The [weighted graph certificate](../../../../../oblique_discovery/projector_audit/README.md) addresses this finding. The audit below describes the original pinned version.
+
 2 January 2027 · [Check](projector_check.py) · [Raw output and graph wires](projector.json)
 
 **The example runs with RecursiveSCurHASA. Its Lean statements do not establish equivalence with the learned model.** I replayed the [runner](https://github.com/jutaipal/self-abstracting-networks/blob/57261f3857d59139cbee078159e242fd2e4ee200/benchmarks/oblique_discovery/run_recursive_math_to_lean4.py) and [emitter](https://github.com/jutaipal/self-abstracting-networks/blob/57261f3857d59139cbee078159e242fd2e4ee200/san/recursive_universal/lean_projector.py) on recursive-sc-urhasa. [GraphLanVM](https://github.com/jutaipal/self-abstracting-networks/blob/57261f3857d59139cbee078159e242fd2e4ee200/san/recursive_universal/graphlan.py) invokes the [recursive engine](https://github.com/jutaipal/self-abstracting-networks/blob/57261f3857d59139cbee078159e242fd2e4ee200/san/recursive_universal/solver.py) on each task. The emitted source matched the [committed Lean file](https://github.com/jutaipal/self-abstracting-networks/blob/ffe730d9b6115bdb6a65a3190a09f7d4d142e787/adversarial_self_abstractor/proofs/GraphLanProjectedMathAndWeisfeilerLemanTheory.lean) on unified-self-abstractor-api byte for byte. The runner's absolute output path was redirected to a temporary directory along with its JSON output. No upstream code was edited.
