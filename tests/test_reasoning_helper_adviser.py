@@ -501,3 +501,83 @@ def test_f06_carved_pocket_specialist_and_orchestrator_end_to_end():
     assert "ZERO_TORCH_OK" in proc.stdout
 
 
+def test_hasa_orchestrator_auto_f46_precondition_inference_and_vault_parity():
+    """P0 regression test: when `auto_f46_precondition=True` activates on a high-dim background
+    shell, `HASAOrchestrator.predict()`, `predict_crystal()`, `predict_composite()`,
+    `predict_components()`, `evaluate_locked_vault()`, and unstarted `SymbolicASAWorker` MUST
+    apply the train-fitted preconditioner exactly once (zero train/test feature-space mismatch)."""
+    import inspect
+    from san.hasa import HASAOrchestrator, MissionSpec, SymbolicASAWorker
+    from san.session import SANSession, SessionBudget
+
+    # Public __init__ must not expose private _gpu_probe_override hook
+    sig_params = inspect.signature(HASAOrchestrator.__init__).parameters
+    assert "_gpu_probe_override" not in sig_params
+
+    rng = np.random.default_rng(2027)
+    d = 48
+    n_tr, n_sc, n_cf, n_te = 240, 120, 120, 160
+    N = n_tr + n_sc + n_cf + n_te
+    # Low-rank clean signal embedded in strong isotropic background shell (triggers F46!)
+    U_sig = np.zeros((2, d), dtype=np.float64)
+    U_sig[0, :6] = 1.0 / np.sqrt(6.0)
+    U_sig[1, 6:12] = 1.0 / np.sqrt(6.0)
+    Z_lat = rng.normal(0.0, 2.8, size=(N, 2))
+    X_clean = Z_lat @ U_sig
+    X_raw = X_clean + rng.normal(0.0, 1.0, size=(N, d))
+    y = 2.5 * Z_lat[:, 0] - 1.8 * Z_lat[:, 1] + 0.15 * rng.normal(size=N)
+
+    X_tr, y_tr = X_raw[:n_tr], y[:n_tr]
+    X_sc, y_sc = X_raw[n_tr:n_tr + n_sc], y[n_tr:n_tr + n_sc]
+    X_cf, y_cf = X_raw[n_tr + n_sc:n_tr + n_sc + n_cf], y[n_tr + n_sc:n_tr + n_sc + n_cf]
+    X_te, y_te = X_raw[n_tr + n_sc + n_cf:], y[n_tr + n_sc + n_cf:]
+
+    sess = SANSession(
+        X_tr, y_tr, X_sc, y_sc,
+        budget=SessionBudget(max_rounds=5),
+        seed=17,
+    )
+    orch = HASAOrchestrator(
+        MissionSpec(mission_name="f46_parity", objective="verify f46 inference parity", max_cycles=2, max_overfit_flags=None),
+        X_train=X_tr, y_train=y_tr,
+        X_screen=X_sc, y_screen=y_sc,
+        X_confirm=X_cf, y_confirm=y_cf,
+        asa_worker=SymbolicASAWorker(sess, rounds_per_dispatch=3),
+        auto_f46_precondition=True,
+        neural_residue_mode="off",
+    )
+    assert orch.f46_preconditioner is not None and orch.f46_preconditioner.is_active is True
+    # Unstarted inner SANSession must have been aligned to the exact preconditioned X_train
+    assert np.allclose(sess.X_train, orch.X_train, atol=1e-12)
+
+    rep = orch.run()
+    assert rep.champion_eval is not None and rep.champion_eval.confirm_r2 > 0.85
+
+    # 1. Confirm-raw inference via predict() & evaluate_locked_vault() must match confirm_r2 EXACTLY
+    cf_pred = orch.predict(X_cf).mean
+    cf_r2 = 1.0 - float(np.mean((y_cf - cf_pred) ** 2)) / float(np.var(y_cf))
+    assert abs(cf_r2 - float(rep.champion_eval.confirm_r2)) < 1e-10
+
+    cf_vault = orch.evaluate_locked_vault("confirm_raw_check", X_cf, y_cf)
+    assert abs(float(cf_vault["f45"]["r2"]) - float(rep.champion_eval.confirm_r2)) < 1e-10
+
+    # 2. Held-out test_raw predictions across all predict* methods must apply pre.transform ONCE
+    champ = orch.gatekeeper.champion_proposal
+    assert champ is not None and champ.predictor_fn is not None
+    expected_te = np.asarray(champ.predictor_fn(orch.f46_preconditioner.transform(X_te)), dtype=np.float64).ravel()
+    assert np.allclose(orch.predict(X_te).mean, expected_te, atol=1e-10)
+    assert np.allclose(orch.predict_crystal(X_te).mean, expected_te, atol=1e-10)
+    assert np.allclose(orch.predict_composite(X_te).mean, expected_te, atol=1e-10)
+    parts_te = orch.predict_components(X_te)
+    assert np.allclose(parts_te["y_total"], expected_te, atol=1e-10)
+    assert np.allclose(parts_te["y_crystal"], expected_te, atol=1e-10)
+
+    # Verify raw-unpreconditioned predictions would have differed (proving test actually exercises preconditioning!)
+    raw_wrong = np.asarray(champ.predictor_fn(X_te), dtype=np.float64).ravel()
+    assert float(np.max(np.abs(expected_te - raw_wrong))) > 0.25
+
+    te_vault = orch.evaluate_locked_vault("test_raw_vault", X_te, y_te)
+    assert float(te_vault["f45"]["r2"]) > 0.85
+
+
+

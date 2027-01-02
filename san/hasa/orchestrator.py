@@ -35,6 +35,7 @@ from .experimental_direction import (
     ExperimentalDirectionHead,
     ModelDiagnosticsForExperiment,
 )
+from .gpu_guard import GPUResourceStatus, assess_gpu_headroom
 from .gates import (
     Tier0Gatekeeper,
     check_parallel_eki_orthogonality,
@@ -1128,21 +1129,49 @@ class HASAOrchestrator:
         future_direction_head: Optional[ExperimentalDirectionHead] = None,
         future_budget_usd: Optional[float] = None,
         future_extra_diagnostics: Optional[Dict[str, float]] = None,
+        # Paired Crystal + Neural-Residue delivery & GPU headroom policy
+        delivery_mode: str = "both",
+        neural_residue_mode: str = "auto",
+        progressive_primitive_ladder: bool = True,
+        adaptive_fluid_width: bool = True,
+        adaptive_crystal_ridge: bool = False,
+        neural_residue_config: Optional[Dict[str, Any]] = None,
+        gpu_min_free_vram_mb: float = 512.0,
+        gpu_max_vram_used_frac: float = 0.85,
+        gpu_max_util_pct: float = 85.0,
     ) -> None:
+        dm = str(delivery_mode or "both").strip().lower()
+        if dm not in ("both", "crystal_only", "composite"):
+            raise ValueError(f"delivery_mode must be 'both', 'crystal_only', or 'composite', got {delivery_mode!r}")
+        nrm = str(neural_residue_mode or "auto").strip().lower()
+        if nrm not in ("auto", "always", "off"):
+            raise ValueError(f"neural_residue_mode must be 'auto', 'always', or 'off', got {neural_residue_mode!r}")
+
         self.mission = mission
-        X_tr_raw = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
-        X_sc_raw = np.atleast_2d(np.asarray(X_screen, dtype=np.float64))
-        X_cf_raw = np.atleast_2d(np.asarray(X_confirm, dtype=np.float64))
+        X_tr_orig = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
+        X_sc_orig = np.atleast_2d(np.asarray(X_screen, dtype=np.float64))
+        X_cf_orig = np.atleast_2d(np.asarray(X_confirm, dtype=np.float64))
+        X_tr_raw = X_tr_orig
+        X_sc_raw = X_sc_orig
+        X_cf_raw = X_cf_orig
         self.f46_preconditioner: Optional[Any] = None
         if auto_f46_precondition:
             from .specialists import F46RawBackgroundShellPreconditioner
 
-            pre = F46RawBackgroundShellPreconditioner(auto_gate=True).fit(X_tr_raw)
+            pre = F46RawBackgroundShellPreconditioner(auto_gate=True).fit(X_tr_orig)
             self.f46_preconditioner = pre
             if pre.is_active:
-                X_tr_raw = pre.transform(X_tr_raw)
-                X_sc_raw = pre.transform(X_sc_raw)
-                X_cf_raw = pre.transform(X_cf_raw)
+                X_tr_raw = pre.transform(X_tr_orig)
+                X_sc_raw = pre.transform(X_sc_orig)
+                X_cf_raw = pre.transform(X_cf_orig)
+                self._sync_unstarted_asa_session(
+                    asa_worker,
+                    pre,
+                    X_tr_orig=X_tr_orig,
+                    X_tr_pre=X_tr_raw,
+                    X_sc_orig=X_sc_orig,
+                    X_sc_pre=X_sc_raw,
+                )
         self.X_train = X_tr_raw
         self.y_train = np.asarray(y_train, dtype=np.float64).ravel()
         self.X_screen = X_sc_raw
@@ -1151,6 +1180,16 @@ class HASAOrchestrator:
         self.y_confirm = np.asarray(y_confirm, dtype=np.float64).ravel()
         self.groups_screen = None if groups_screen is None else np.asarray(groups_screen).ravel()
         self.f06_pocket_specialist = f06_pocket_specialist
+        self.delivery_mode = dm
+        self.neural_residue_mode = nrm
+        self.progressive_primitive_ladder = bool(progressive_primitive_ladder)
+        self.adaptive_fluid_width = bool(adaptive_fluid_width)
+        self.adaptive_crystal_ridge = bool(adaptive_crystal_ridge)
+        self.neural_residue_config = dict(neural_residue_config or {})
+        self.gpu_min_free_vram_mb = float(gpu_min_free_vram_mb)
+        self.gpu_max_vram_used_frac = float(gpu_max_vram_used_frac)
+        self.gpu_max_util_pct = float(gpu_max_util_pct)
+        self._gpu_probe_override: Optional[Dict[str, Any]] = None
 
         self.gatekeeper = Tier0Gatekeeper(
             mission,
@@ -1173,6 +1212,12 @@ class HASAOrchestrator:
 
         self._best_crystal: Optional[PillarProposal] = None
         self._best_fluid: Optional[PillarProposal] = None
+        self._crystal_eval: Optional[CandidateEvaluation] = None
+        self._composite_eval: Optional[CandidateEvaluation] = None
+        self._neural_residue_model: Optional[Any] = None
+        self._neural_residue_report: Optional[Dict[str, Any]] = None
+        self.gpu_status: Optional[GPUResourceStatus] = None
+        self._warnings: List[str] = []
         self._accepted_pillars: Dict[str, PillarProposal] = {}
         self._orth_audits: List[ParallelEKIOrthogonalityReport] = []
         self._directives: List[Tier1Directive] = []
@@ -1373,6 +1418,18 @@ class HASAOrchestrator:
                     latest_overfit_verdict = self.gatekeeper.champion_eval.overfit_verdict
                     latest_overfit_flags = list(self.gatekeeper.champion_eval.overfit_flags)
 
+        # Optional / GPU-default Paired Crystal + Bidirectional Neural Residue compression
+        self._run_paired_neural_residue_stage(cycle_idx=len(self._directives) + 1)
+
+        # Record separate Crystal vs. Composite confirm evaluations for paired delivery
+        for ev_h in self.gatekeeper.history:
+            if self._best_crystal is not None and ev_h.proposal_name == self._best_crystal.name:
+                self._crystal_eval = ev_h
+            if ev_h.accepted and ev_h.role in ("3_consolidate", "2B_parallel_eki_scout"):
+                self._composite_eval = ev_h
+        if self._composite_eval is None:
+            self._composite_eval = self.gatekeeper.champion_eval
+
         champ_ev = self.gatekeeper.champion_eval
         future_dir_payload: Optional[Dict[str, Any]] = None
         if self.future_direction_head is not None:
@@ -1427,7 +1484,218 @@ class HASAOrchestrator:
                 else self.gatekeeper.prior_independent_shadow_proposal.name
             ),
             active_doubt_events=list(self.gatekeeper.active_doubt_events),
+            delivery_mode=self.delivery_mode,
+            crystal_eval=self._crystal_eval,
+            composite_eval=self._composite_eval,
+            gpu_status=None if self.gpu_status is None else self.gpu_status.to_dict(),
+            warnings=list(self._warnings),
+            neural_residue_report=self._neural_residue_report,
         )
+
+    def _run_paired_neural_residue_stage(self, *, cycle_idx: int) -> None:
+        """Run paired Crystal + Bidirectional Neural Residue compression when enabled & GPU headroom allows.
+
+        Default policy (`neural_residue_mode='auto'`, `delivery_mode='both'`):
+          - Runs paired Crystal + Neural Residue automatically when a GPU with free VRAM and
+            headroom is available, using the staged progressive-primitive ladder + adaptive
+            GPU width shrinkage (Lean 4 IterativeNeuralResidueTheory Theorems 1-9).
+          - Emits a clear warning and falls back cleanly to Crystal-only when GPU utilization
+            or VRAM pressure is currently too high (or when PyTorch/GPU is unavailable).
+          - Skips automatically in `'auto'` mode on binary `{0, 1}` targets or strict
+            exact-antisymmetry/zero-self-bias protein state-potential missions.
+        """
+        self._warnings = []
+        eff_mode = "off" if self.delivery_mode == "crystal_only" else self.neural_residue_mode
+        if eff_mode == "off":
+            self.gpu_status = assess_gpu_headroom(
+                min_free_vram_mb=self.gpu_min_free_vram_mb,
+                max_vram_used_frac=self.gpu_max_vram_used_frac,
+                max_gpu_util_pct=self.gpu_max_util_pct,
+                neural_residue_mode="off",
+                emit_warning=False,
+                _probe_override=self._gpu_probe_override,
+            )
+            return
+
+        # Auto-guard: skip unstructured Gaussian neural residual when no ASA/Crystal worker is
+        # configured (e.g. explicit `ParallelEKI_Only_NoASA` ablation arms, BUG-021), on binary
+        # targets, or on strict antisymmetry / zero-self-bias protein state-potential missions.
+        uniq_y = np.unique(self.y_train[np.isfinite(self.y_train)])
+        is_binary = len(uniq_y) <= 2 and all(abs(u) <= 1e-12 or abs(u - 1.0) <= 1e-12 for u in uniq_y)
+        if eff_mode == "auto" and (
+            self.asa_worker is None
+            or is_binary
+            or self.mission.require_antisymmetry
+            or self.mission.require_zero_self_bias
+        ):
+            self.gpu_status = assess_gpu_headroom(
+                min_free_vram_mb=self.gpu_min_free_vram_mb,
+                max_vram_used_frac=self.gpu_max_vram_used_frac,
+                max_gpu_util_pct=self.gpu_max_util_pct,
+                neural_residue_mode="off",
+                emit_warning=False,
+                _probe_override=self._gpu_probe_override,
+            )
+            return
+
+        # Check GPU headroom & utilization (zero-torch probe!)
+        self.gpu_status = assess_gpu_headroom(
+            min_free_vram_mb=self.gpu_min_free_vram_mb,
+            max_vram_used_frac=self.gpu_max_vram_used_frac,
+            max_gpu_util_pct=self.gpu_max_util_pct,
+            neural_residue_mode=eff_mode,
+            emit_warning=True,
+            _probe_override=self._gpu_probe_override,
+        )
+        if self.gpu_status.warning_message:
+            self._warnings.append(self.gpu_status.warning_message)
+        if not self.gpu_status.should_enable_neural_residue:
+            return
+
+        # Skip redundant neural training if existing Crystal already hits noise floor ceiling
+        champ_ev = self.gatekeeper.champion_eval
+        if (
+            eff_mode == "auto"
+            and champ_ev is not None
+            and self._best_crystal is not None
+            and champ_ev.confirm_r2 >= float(self.mission.noise_floor_r2_ceiling)
+        ):
+            return
+
+        from .bidirectional_residual import BidirectionalConfig, BidirectionalResidualAbstractor
+
+        cfg_kw: Dict[str, Any] = {
+            "max_rounds": 4,
+            "fluid_epochs_per_round": 75,
+            "kraft_alpha": float(self.mission.kraft_alpha),
+            "cat_threshold": float(self.mission.catastrophic_threshold),
+            "progressive_primitive_ladder": bool(self.progressive_primitive_ladder),
+            "adaptive_fluid_width": bool(self.adaptive_fluid_width),
+            "adaptive_crystal_ridge": bool(self.adaptive_crystal_ridge),
+            "device": self.gpu_status.device,
+        }
+        cfg_kw.update(self.neural_residue_config)
+        # Enforce GPU guard device if caller did not explicitly pin device
+        if "device" not in self.neural_residue_config:
+            cfg_kw["device"] = self.gpu_status.device
+
+        feat_names = None
+        if self.asa_worker is not None and hasattr(self.asa_worker, "session"):
+            feat_names = getattr(self.asa_worker.session, "feature_names", None)
+
+        br = BidirectionalResidualAbstractor(
+            self.X_train,
+            self.y_train,
+            self.X_screen,
+            self.y_screen,
+            self.X_confirm,
+            self.y_confirm,
+            groups_screen=self.groups_screen,
+            feature_names=feat_names,
+            config=BidirectionalConfig(**cfg_kw),
+        )
+        br_rep = br.fit()
+        self._neural_residue_model = br
+        self._neural_residue_report = br_rep.to_dict()
+
+        # Register pure interpretable Crystal proposal AND Tier-3 Composite proposal through Tier-0 Gatekeeper!
+        c_sc = br.predict_crystal(self.X_screen)
+        c_cf = br.predict_crystal(self.X_confirm)
+        c_sig_val = max(float(np.std(self.y_screen - c_sc)), 1e-4)
+        c_prop = PillarProposal(
+            name=f"Crystal_StagedResidual_c{cycle_idx}",
+            role="2A_symbolic_asa",
+            pred_screen=c_sc,
+            pred_confirm=c_cf,
+            sigma_screen=np.full(len(c_sc), c_sig_val, dtype=np.float64),
+            sigma_confirm=np.full(len(c_cf), c_sig_val, dtype=np.float64),
+            n_params=max(1, len(br.active_features)),
+            struct_bits=float(sum(sp.struct_bits for sp in br.active_features)),
+            n_candidates_searched=max(1, br.cumulative_candidates_tested),
+            predictor_fn=br.predict_crystal,
+            sigma_fn=lambda X_in, s=c_sig_val: np.full(len(np.atleast_2d(X_in)), s, dtype=np.float64),
+            provenance={"source": "bidirectional_staged_crystal", "uses_eki": False},
+        )
+        ev_c = self.gatekeeper.evaluate_and_gate(c_prop, cycle_idx=cycle_idx)
+        self._crystal_eval = ev_c
+        if ev_c.accepted or self._best_crystal is None:
+            self._best_crystal = c_prop
+            if ev_c.accepted:
+                self._accepted_pillars[c_prop.name] = c_prop
+        else:
+            # Prefer whichever Crystal has lower val_screen MSE
+            cur_mse = float(np.mean((self.y_screen - np.asarray(self._best_crystal.pred_screen).ravel()) ** 2))
+            new_mse = float(np.mean((self.y_screen - c_sc) ** 2))
+            if new_mse < cur_mse - 1e-9:
+                self._best_crystal = c_prop
+
+        comp_prop = br.to_pillar_proposal(name="HASA_BidirectionalComposite", cycle_idx=cycle_idx)
+        # Mark as first-principles internal residual (not external EKI prior) so EKI tax doesn't double-charge
+        comp_prop.provenance["uses_eki"] = False
+        ev_comp = self.gatekeeper.evaluate_and_gate(comp_prop, cycle_idx=cycle_idx)
+        self._composite_eval = ev_comp
+        if ev_comp.accepted:
+            self._best_fluid = comp_prop
+            self._accepted_pillars[comp_prop.name] = comp_prop
+
+    @staticmethod
+    def _sync_unstarted_asa_session(
+        asa_worker: Optional[Any],
+        pre: Any,
+        *,
+        X_tr_orig: np.ndarray,
+        X_tr_pre: np.ndarray,
+        X_sc_orig: np.ndarray,
+        X_sc_pre: np.ndarray,
+    ) -> None:
+        """Align an unstarted `SymbolicASAWorker`'s inner `SANSession` when F46 preconditioning
+        activates so training, screening, confirmation, and inference share one feature space."""
+        sess = getattr(asa_worker, "session", None)
+        if sess is None or not isinstance(sess, SANSession):
+            return
+        if int(getattr(sess, "round_idx", 0)) != 0 or len(getattr(sess, "active_features", ())) > 0:
+            return
+        if sess.X_train.shape != X_tr_orig.shape or not np.allclose(sess.X_train, X_tr_orig, rtol=1e-7, atol=1e-9):
+            return
+
+        sess.X_train = X_tr_pre.copy()
+        if sess.X_val.shape == X_sc_orig.shape and np.allclose(sess.X_val, X_sc_orig, rtol=1e-7, atol=1e-9):
+            sess.X_val = X_sc_pre.copy()
+        else:
+            sess.X_val = pre.transform(sess.X_val)
+
+        sess._train_col_medians = (
+            np.median(sess.X_train, axis=0)
+            if len(sess.X_train)
+            else np.zeros(sess.n_features, dtype=np.float64)
+        )
+        sess._feature_scales.clear()
+        sess._col_cache_tr.clear()
+        sess._col_cache_va.clear()
+        sess._train_pos_floors = []
+        sess._train_is_continuous = []
+        sess._train_hinge_knots = []
+        for j in range(sess.n_features):
+            col_j = sess.X_train[:, j]
+            mn = float(np.min(col_j))
+            sd = float(np.std(col_j))
+            sess._train_is_continuous.append(int(len(np.unique(np.round(col_j, 6)))) > 12)
+            sess._train_pos_floors.append(max(1e-12, 0.01 * mn) if (mn > 0.0 and sd > 1e-8) else None)
+            if sd > 1e-8:
+                qs = np.quantile(col_j, [0.25, 0.50, 0.75])
+                sess._train_hinge_knots.append(tuple(sorted({round(float(q), 3) for q in qs})))
+            else:
+                sess._train_hinge_knots.append(())
+        sess._correlated_pairs_cache = sess._discover_train_correlated_pairs()
+        sess._refit_model()
+        sess.checkpoint("init")
+
+    def _precondition_X(self, X: Any) -> np.ndarray:
+        """Apply the train-fitted F46 background hypersphere preconditioner exactly once when active."""
+        X2 = np.atleast_2d(np.asarray(X, dtype=np.float64))
+        if self.f46_preconditioner is not None and self.f46_preconditioner.is_active:
+            return self.f46_preconditioner.transform(X2)
+        return X2
 
     def evaluate_locked_vault(
         self,
@@ -1439,33 +1707,135 @@ class HASAOrchestrator:
         familiarity_mask_test: Optional[np.ndarray] = None,
     ) -> Dict[str, Any]:
         """Delegate read-only untouched test evaluation to Tier 0 Gatekeeper."""
+        X_test_ready = self._precondition_X(X_test)
         return self.gatekeeper.evaluate_locked_vault(
             vault_name,
-            X_test,
+            X_test_ready,
             y_test,
             groups_test=groups_test,
             familiarity_mask_test=familiarity_mask_test,
         )
 
-    def predict(self, X: Any) -> "Prediction":
-        """Pure `san.core.Predictor` interface delegating to the Tier-0 accepted champion."""
+    def _predict_crystal_ready(self, X2: np.ndarray) -> "Prediction":
         from san.core.types import Prediction, UncertaintyEstimate
 
-        X2 = np.atleast_2d(np.asarray(X, dtype=np.float64))
-        champ = self.gatekeeper.champion_proposal
-        if champ is None or champ.predictor_fn is None:
+        if self._neural_residue_model is not None:
+            fc = self._neural_residue_model.predict_crystal(X2)
+            sig_val = max(float(getattr(self._neural_residue_model, "_crystal_resid_std", 1e-4)), 1e-4)
+            return Prediction(
+                mean=fc,
+                uncertainty=UncertaintyEstimate(total_std=np.full(len(X2), sig_val, dtype=np.float64)),
+                metadata={"model_variant": "crystal_only", "n_crystal_features": len(self._neural_residue_model.active_features)},
+            )
+        c_prop = self._best_crystal or self.gatekeeper.prior_independent_shadow_proposal or self.gatekeeper.champion_proposal
+        if c_prop is None or c_prop.predictor_fn is None:
             mean = np.full(len(X2), float(np.mean(self.y_train)), dtype=np.float64)
             sig = np.full(len(X2), max(float(np.std(self.y_train)), 1e-4), dtype=np.float64)
-            return Prediction(mean=mean, uncertainty=UncertaintyEstimate(total_std=sig))
+            return Prediction(mean=mean, uncertainty=UncertaintyEstimate(total_std=sig), metadata={"model_variant": "crystal_only"})
+        mean = _pred_mean(c_prop.predictor_fn(X2))
+        unc = None
+        if c_prop.sigma_fn is not None:
+            sig = np.maximum(np.asarray(c_prop.sigma_fn(X2), dtype=np.float64).ravel(), 1e-4)
+            unc = UncertaintyEstimate(total_std=sig)
+        return Prediction(
+            mean=mean,
+            uncertainty=unc,
+            metadata={"model_variant": "crystal_only", "crystal_name": c_prop.name},
+        )
+
+    def _predict_composite_ready(self, X2: np.ndarray) -> "Prediction":
+        from san.core.types import Prediction, UncertaintyEstimate
+
+        champ = self.gatekeeper.champion_proposal
+        if champ is None or champ.predictor_fn is None:
+            return self._predict_crystal_ready(X2)
         mean = _pred_mean(champ.predictor_fn(X2))
         unc = None
         if champ.sigma_fn is not None:
             sig = np.maximum(np.asarray(champ.sigma_fn(X2), dtype=np.float64).ravel(), 1e-4)
             unc = UncertaintyEstimate(total_std=sig)
-        return Prediction(mean=mean, uncertainty=unc, metadata={"champion_name": champ.name, "role": champ.role})
+        return Prediction(
+            mean=mean,
+            uncertainty=unc,
+            metadata={"model_variant": "composite", "champion_name": champ.name, "role": champ.role},
+        )
+
+    def _predict_components_ready(self, X2: np.ndarray) -> Dict[str, Any]:
+        if self._neural_residue_model is not None:
+            y_tot, y_c, y_f = self._neural_residue_model.predict_components(X2)
+            champ = self.gatekeeper.champion_proposal
+            # If Tier 0 kept pure Crystal (or rejected the composite), respect Tier-0's verdict!
+            if champ is None or champ.role == "2A_symbolic_asa":
+                y_c_ch = (
+                    _pred_mean(champ.predictor_fn(X2))
+                    if (champ is not None and champ.predictor_fn is not None)
+                    else y_c
+                )
+                return {
+                    "y_total": y_c_ch,
+                    "y_crystal": y_c_ch,
+                    "y_fluid": np.zeros_like(y_c_ch),
+                    "fluid_alpha": 0.0,
+                    "fluid_retained": False,
+                }
+            return {
+                "y_total": y_tot,
+                "y_crystal": y_c,
+                "y_fluid": y_f,
+                "fluid_alpha": float(self._neural_residue_model._fluid.alpha_active),
+                "fluid_retained": bool(self._neural_residue_model._fluid.retained),
+            }
+        pc = self._predict_crystal_ready(X2).mean
+        pt = self._predict_composite_ready(X2).mean
+        pf = pt - pc
+        has_fluid = bool(np.max(np.abs(pf)) > 1e-10) if len(pf) > 0 else False
+        return {
+            "y_total": pt,
+            "y_crystal": pc,
+            "y_fluid": pf,
+            "fluid_alpha": 1.0 if has_fluid else 0.0,
+            "fluid_retained": has_fluid,
+        }
+
+    def predict_crystal(self, X: Any) -> "Prediction":
+        """Predict using ONLY the interpretable symbolic Crystal model (zero neural black box)."""
+        return self._predict_crystal_ready(self._precondition_X(X))
+
+    def predict_composite(self, X: Any) -> "Prediction":
+        """Predict using the Tier-0 accepted Composite / Champion model (Crystal + alpha* Fluid)."""
+        return self._predict_composite_ready(self._precondition_X(X))
+
+    def predict_components(self, X: Any) -> Dict[str, Any]:
+        """Return exact paired `(y_total, y_crystal, y_fluid)` decomposition per input row."""
+        return self._predict_components_ready(self._precondition_X(X))
+
+    def predict(self, X: Any, *, mode: Optional[str] = None) -> "Prediction":
+        """Pure `san.core.Predictor` interface honoring `delivery_mode` (`both`|`crystal_only`|`composite`)."""
+        from san.core.types import Prediction
+
+        X2 = self._precondition_X(X)
+        eff = str(self.delivery_mode if mode is None else mode).strip().lower()
+        if eff == "crystal_only":
+            return self._predict_crystal_ready(X2)
+        if eff == "composite":
+            return self._predict_composite_ready(X2)
+        # Default "both": deliver Composite mean + exact Crystal & Fluid decomposition in metadata!
+        comp = self._predict_composite_ready(X2)
+        parts = self._predict_components_ready(X2)
+        meta = dict(comp.metadata or {})
+        meta.update({
+            "delivery_mode": "both",
+            "crystal_mean": parts["y_crystal"],
+            "fluid_residual": parts["y_fluid"],
+            "fluid_alpha": float(parts["fluid_alpha"]),
+            "fluid_retained": bool(parts["fluid_retained"]),
+        })
+        return Prediction(mean=comp.mean, uncertainty=comp.uncertainty, probs=comp.probs, metadata=meta)
 
     def get_rules(self) -> List[Any]:
-        """Return accepted symbolic rules from the inner ASA session when available (`san.core.HasRules`)."""
+        """Return accepted symbolic rules from the active Crystal representation (`san.core.HasRules`)."""
+        if self._neural_residue_model is not None and len(self._neural_residue_model.active_features) > 0:
+            return list(self._neural_residue_model.get_rules())
         sess = getattr(self.asa_worker, "session", None)
         if sess is not None and hasattr(sess, "get_rules"):
             return list(sess.get_rules())

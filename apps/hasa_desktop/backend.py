@@ -35,6 +35,7 @@ from san.hasa import (
     HASA_VERSION,
     MissionSpec,
     SymbolicASAWorker,
+    assess_gpu_headroom,
 )
 from san.session import MulticlassSAN, SANSession, SessionBudget
 from san.visionary import AdviceDeviationAdviser, VisionaryAdviser
@@ -231,6 +232,8 @@ class HASADesktopBackend:
         self.X_test: Optional[np.ndarray] = None
         self.y_test: Optional[np.ndarray] = None
         self.heavy_tail_info: Dict[str, Any] = {}
+        self.csv_warnings: List[str] = []
+        self.csv_columns: List[str] = []
 
         # Active model handles
         self.engine_mode: str = "san_session"  # "san_session" | "multiclass" | "hasa_orchestrator"
@@ -242,11 +245,13 @@ class HASADesktopBackend:
         self.last_config: Dict[str, Any] = {}
 
     def get_system_info(self) -> Dict[str, Any]:
+        gpu_st = assess_gpu_headroom(neural_residue_mode="auto", emit_warning=False)
         return {
             "san_version": san.__version__,
             "san_contract_version": san.SAN_CONTRACT_VERSION,
             "hasa_version": HASA_VERSION,
             "compute_node": _detect_compute_node(),
+            "gpu_headroom": gpu_st.to_dict(),
             "presets": BUILTIN_PRESETS,
             "has_dataset": self.X_train is not None,
             "dataset_name": self.dataset_name,
@@ -263,6 +268,8 @@ class HASADesktopBackend:
         dataset_name: str,
         task_type: str,
         seed: int = 42,
+        warnings: Optional[List[str]] = None,
+        csv_columns: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
         n = len(X)
         if n < 30:
@@ -283,6 +290,8 @@ class HASADesktopBackend:
         self.dataset_name = str(dataset_name)
         self.task_type = str(task_type)
         self.heavy_tail_info = detect_heavy_tails(np.nan_to_num(self.X_train, nan=0.0))
+        self.csv_warnings = list(warnings or [])
+        self.csv_columns = list(csv_columns) if csv_columns is not None else (list(feature_names) + [str(target_name)])
 
         # Reset active models
         self.session = None
@@ -308,6 +317,8 @@ class HASADesktopBackend:
             "n_test": int(len(self.X_test)) if self.X_test is not None else 0,
             "n_train_nans": n_nan,
             "heavy_tail": self.heavy_tail_info,
+            "warnings": self.csv_warnings,
+            "csv_columns": self.csv_columns,
         })
 
     def load_preset(self, preset_id: str, *, seed: int = 42) -> Dict[str, Any]:
@@ -370,36 +381,81 @@ class HASADesktopBackend:
         header = [c.strip() for c in rows[0]]
         if len(header) < 2:
             raise ValueError("CSV must have at least 1 feature column and 1 target column.")
-        t_idx = header.index(target_col) if (target_col and target_col in header) else (len(header) - 1)
+        if target_col is not None and str(target_col).strip() != "":
+            if target_col not in header:
+                raise ValueError(f"Requested target_col={target_col!r} not found in CSV header {header}")
+            t_idx = header.index(target_col)
+        else:
+            t_idx = len(header) - 1
         f_indices = [i for i in range(len(header)) if i != t_idx]
         f_names = [header[i] for i in f_indices]
         t_name = header[t_idx]
 
         X_rows: List[List[float]] = []
         y_raw: List[str] = []
+        dropped_malformed = 0
+        dropped_missing_target = 0
+        non_numeric_counts = [0] * len(f_indices)
+        missing_tokens = {"", "nan", "na", "null", "none"}
+
         for r in rows[1:]:
             if len(r) != len(header):
+                dropped_malformed += 1
+                continue
+            y_cell = r[t_idx].strip()
+            if y_cell.lower() in missing_tokens:
+                dropped_missing_target += 1
                 continue
             vals = []
-            for fi in f_indices:
+            for pos, fi in enumerate(f_indices):
                 cell = r[fi].strip()
-                if cell == "" or cell.lower() in ("nan", "na", "null", "none"):
+                if cell.lower() in missing_tokens:
                     vals.append(float("nan"))
                 else:
                     try:
                         vals.append(float(cell))
                     except ValueError:
+                        non_numeric_counts[pos] += 1
                         vals.append(float("nan"))
             X_rows.append(vals)
-            y_raw.append(r[t_idx].strip())
+            y_raw.append(y_cell)
+
+        if len(X_rows) < 30:
+            raise ValueError(
+                f"CSV has only {len(X_rows)} valid rows after dropping {dropped_malformed} malformed "
+                f"and {dropped_missing_target} missing-target rows (minimum 30 required)."
+            )
 
         X = np.asarray(X_rows, dtype=np.float64)
+        warnings_list: List[str] = []
+        if dropped_malformed > 0:
+            warnings_list.append(f"Dropped {dropped_malformed} malformed row(s) with mismatched column count.")
+        if dropped_missing_target > 0:
+            warnings_list.append(f"Dropped {dropped_missing_target} row(s) with missing target value.")
+        all_nan_cols = [f_names[i] for i in range(len(f_names)) if bool(np.all(np.isnan(X[:, i])))]
+        if all_nan_cols:
+            warnings_list.append(
+                f"Feature column(s) {all_nan_cols} contain only missing/non-numeric values (all NaN)."
+            )
+        partial_non_num = [
+            f_names[i]
+            for i, cnt in enumerate(non_numeric_counts)
+            if cnt > 0 and f_names[i] not in all_nan_cols
+        ]
+        if partial_non_num:
+            warnings_list.append(
+                f"Coerced non-numeric cell(s) to NaN in feature column(s): {partial_non_num}."
+            )
+
         # Auto-detect target type: binary {0,1}, multiclass strings/small ints, or continuous regression
         all_numeric = True
-        y_num = []
+        y_num: List[float] = []
         for s in y_raw:
             try:
-                y_num.append(float(s))
+                v = float(s)
+                if not math.isfinite(v):
+                    raise ValueError("non-finite")
+                y_num.append(v)
             except ValueError:
                 all_numeric = False
                 break
@@ -426,7 +482,15 @@ class HASADesktopBackend:
                 task_type = "regression"
 
         return self._split_and_store(
-            X, y, feature_names=f_names, target_name=t_name, dataset_name=dataset_name, task_type=task_type, seed=seed
+            X,
+            y,
+            feature_names=f_names,
+            target_name=t_name,
+            dataset_name=dataset_name,
+            task_type=task_type,
+            seed=seed,
+            warnings=warnings_list,
+            csv_columns=header,
         )
 
     def _build_adviser(self, cfg: Dict[str, Any]):
@@ -462,6 +526,7 @@ class HASADesktopBackend:
 
         seed = int(cfg.get("seed", 42))
         max_rounds = int(cfg.get("max_rounds", 10))
+        max_wall_seconds = float(np.clip(float(cfg.get("max_wall_seconds", 60.0)), 5.0, 3600.0))
         kraft_alpha = float(cfg.get("kraft_alpha", 0.05))
         strategy: Dict[str, Any] = {
             "interaction_order": int(cfg.get("interaction_order", 2)),
@@ -484,7 +549,7 @@ class HASADesktopBackend:
             self.multiclass_model = MulticlassSAN(
                 self.X_train, self.y_train, self.X_val, self.y_val,
                 strategy=strategy,
-                budget=SessionBudget(max_rounds=max_rounds, max_wall_seconds=30.0),
+                budget=SessionBudget(max_rounds=max_rounds, max_wall_seconds=max_wall_seconds),
                 feature_names=self.feature_names,
                 kraft_alpha=kraft_alpha,
                 seed=seed,
@@ -514,7 +579,7 @@ class HASADesktopBackend:
                 self.X_train, self.y_train, X_sc, y_sc,
                 adviser=self._build_adviser(cfg),
                 strategy=strategy,
-                budget=SessionBudget(max_rounds=max_rounds, max_wall_seconds=30.0),
+                budget=SessionBudget(max_rounds=max_rounds, max_wall_seconds=max_wall_seconds),
                 feature_names=self.feature_names,
                 kraft_alpha=kraft_alpha,
                 target_chart=target_chart,
@@ -522,6 +587,9 @@ class HASADesktopBackend:
             )
             self.session = inner_sess
             worker = SymbolicASAWorker(inner_sess, rounds_per_dispatch=max(2, max_rounds // 2))
+            delivery_mode = str(cfg.get("delivery_mode", "both")).strip().lower()
+            neural_residue_mode = str(cfg.get("neural_residue_mode", "auto")).strip().lower()
+            progressive_ladder = bool(cfg.get("progressive_primitive_ladder", True))
             self.orchestrator = HASAOrchestrator(
                 mission,
                 X_train=self.X_train, y_train=self.y_train,
@@ -529,6 +597,10 @@ class HASADesktopBackend:
                 X_confirm=X_cf, y_confirm=y_cf,
                 asa_worker=worker,
                 consolidator=CrystalFluidConsolidator(),
+                delivery_mode=delivery_mode,
+                neural_residue_mode=neural_residue_mode,
+                progressive_primitive_ladder=progressive_ladder,
+                adaptive_fluid_width=True,
             )
             rep = self.orchestrator.run()
             self.last_hasa_report = rep.to_dict() if hasattr(rep, "to_dict") else {
@@ -539,6 +611,9 @@ class HASADesktopBackend:
                 "hasa_version": rep.hasa_version,
                 "prior_independent_shadow_name": rep.prior_independent_shadow_name,
                 "n_active_doubt_events": len(rep.active_doubt_events),
+                "delivery_mode": rep.delivery_mode,
+                "gpu_status": rep.gpu_status,
+                "warnings": list(rep.warnings),
             }
 
         else:  # san_session
@@ -555,7 +630,7 @@ class HASADesktopBackend:
                     self.X_train, self.y_train, self.X_val, self.y_val,
                     adviser=self._build_adviser(cfg),
                     strategy=strategy,
-                    budget=SessionBudget(max_rounds=max_rounds, max_wall_seconds=30.0),
+                    budget=SessionBudget(max_rounds=max_rounds, max_wall_seconds=max_wall_seconds),
                     feature_names=self.feature_names,
                     kraft_alpha=kraft_alpha,
                     target_chart=target_chart,
@@ -611,11 +686,33 @@ class HASADesktopBackend:
         if self.engine_mode == "hasa_orchestrator" and self.orchestrator is not None:
             orch = self.orchestrator
             pred_te = orch.predict(self.X_test)
+            pred_c_te = orch.predict_crystal(self.X_test)
+            parts_te = orch.predict_components(self.X_test)
             test_m = evaluate_predictor_f45(orch, self.X_test, self.y_test, task=self.task_type)
+            crystal_m = evaluate_predictor_f45(
+                lambda X_in: orch.predict_crystal(X_in),
+                self.X_test,
+                self.y_test,
+                task=self.task_type,
+            )
             sess = self.session
+            nr_model = getattr(orch, "_neural_residue_model", None)
             rules_out = []
             eq_terms = []
-            if sess is not None:
+            if nr_model is not None and len(nr_model.active_features) > 0:
+                eq_terms.append(f"{float(nr_model._crystal_bias):+.4f}")
+                for sp, w in zip(nr_model.active_features, nr_model._crystal_weights):
+                    fm = _format_rule_formula(sp.kind, sp.indices, sp.params, self.feature_names)
+                    eq_terms.append(f"{float(w):+.4f}*std({fm})")
+                    rules_out.append({
+                        "rule_id": sp.feature_id,
+                        "kind": sp.kind,
+                        "formula": fm,
+                        "weight": round(float(w), 5),
+                        "struct_bits": round(float(sp.struct_bits), 2),
+                        "origin": sp.origin,
+                    })
+            elif sess is not None:
                 eq_terms.append(f"{sess.bias_:+.4f}")
                 for sp, w in zip(sess.active_features, sess.weights_):
                     fm = _format_rule_formula(sp.kind, sp.indices, sp.params, self.feature_names)
@@ -628,19 +725,54 @@ class HASADesktopBackend:
                         "struct_bits": round(float(sp.struct_bits), 2),
                         "origin": sp.origin,
                     })
+            fluid_alpha = float(parts_te.get("fluid_alpha", 0.0))
+            fluid_retained = bool(parts_te.get("fluid_retained", False))
+            eq_core = " ".join(eq_terms) if eq_terms else "H-ASA Champion"
+            if fluid_retained and orch.delivery_mode != "crystal_only":
+                eq_str = f"{self.target_name} = [Crystal: {eq_core}] + {fluid_alpha:.3f} * Fluid_NN(x, Phi_C)"
+            else:
+                eq_str = f"{self.target_name} = {eq_core}"
+            nr_rep = getattr(orch, "_neural_residue_report", None)
             svg = _build_svg_parity_plot(self.y_test, pred_te.mean, task=self.task_type)
             return _json_safe({
                 "has_model": True,
                 "engine_mode": "hasa_orchestrator",
+                "delivery_mode": orch.delivery_mode,
                 "task": self.task_type,
                 "wall_seconds": round(self.last_run_wall, 4),
                 "capabilities": capabilities_of(orch),
-                "equation": f"{self.target_name} = " + (" ".join(eq_terms) if eq_terms else "H-ASA Champion"),
+                "equation": eq_str,
                 "rules": rules_out,
                 "test_metrics": test_m,
+                "crystal_metrics": crystal_m,
+                "fluid_alpha": fluid_alpha,
+                "fluid_retained": fluid_retained,
+                "gpu_status": None if orch.gpu_status is None else orch.gpu_status.to_dict(),
+                "warnings": list(getattr(orch, "_warnings", [])),
+                "neural_residue_summary": (
+                    None
+                    if nr_rep is None
+                    else {
+                        "final_fluid_alpha": nr_rep.get("final_fluid_alpha"),
+                        "final_fluid_retained": nr_rep.get("final_fluid_retained"),
+                        "final_interpretable_coverage_var": nr_rep.get("final_interpretable_coverage_var"),
+                        "round_trace": [
+                            {
+                                "round": r.get("round_idx"),
+                                "stage": r.get("primitive_stage"),
+                                "hidden_dim": r.get("fluid_hidden_dim_used"),
+                                "crystal_r2": r.get("confirm_crystal_r2"),
+                                "joint_r2": r.get("confirm_joint_r2"),
+                                "alpha": r.get("fluid_alpha_active"),
+                                "gpu_mb": r.get("gpu_allocated_mb"),
+                            }
+                            for r in nr_rep.get("rounds", [])
+                        ],
+                    }
+                ),
                 "hasa_report": self.last_hasa_report,
                 "svg_plot": svg,
-                "checkpoints": sorted(sess._checkpoints.keys()) if sess is not None else [],
+                "checkpoints": sess.list_checkpoints() if sess is not None else [],
                 "interventions": [iv.to_dict() for iv in sess.intervention_log[-10:]] if sess is not None else [],
             })
 
@@ -684,7 +816,7 @@ class HASADesktopBackend:
                 },
                 "cumulative_candidates_tested": sess.cumulative_candidates_tested,
                 "svg_plot": svg,
-                "checkpoints": sorted(sess._checkpoints.keys()),
+                "checkpoints": sess.list_checkpoints(),
                 "interventions": [iv.to_dict() for iv in sess.intervention_log[-10:]],
             })
 
@@ -731,8 +863,18 @@ class HASADesktopBackend:
             return _json_safe({"labels": ps.mean, "probs": ps.probs, "classes": self.multiclass_model.classes_})
         if self.engine_mode == "hasa_orchestrator" and self.orchestrator is not None:
             p = self.orchestrator.predict(X_new)
+            parts = self.orchestrator.predict_components(X_new)
             std = p.uncertainty.resolved_std() if p.uncertainty is not None else None
-            return _json_safe({"mean": p.mean, "probs": p.probs, "std": std})
+            return _json_safe({
+                "mean": p.mean,
+                "crystal_mean": parts["y_crystal"],
+                "fluid_residual": parts["y_fluid"],
+                "fluid_alpha": parts["fluid_alpha"],
+                "fluid_retained": parts["fluid_retained"],
+                "delivery_mode": self.orchestrator.delivery_mode,
+                "probs": p.probs,
+                "std": std,
+            })
         if self.session is not None:
             p = self.session.predict(X_new)
             std = p.uncertainty.resolved_std() if p.uncertainty is not None else None
@@ -743,7 +885,7 @@ class HASADesktopBackend:
         if self.session is None:
             raise RuntimeError("Checkpoints require an active SANSession.")
         cid = self.session.checkpoint(label or None)
-        return {"checkpoint_id": cid, "checkpoints": sorted(self.session._checkpoints.keys())}
+        return {"checkpoint_id": cid, "checkpoints": self.session.list_checkpoints()}
 
     def rollback_checkpoint(self, checkpoint_id: str) -> Dict[str, Any]:
         if self.session is None:

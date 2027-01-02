@@ -1,0 +1,295 @@
+{
+  "device": "cpu",
+  "gpu_name": "NVIDIA GeForce RTX 3060",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "datasets": {
+    "SPARC_Galaxies_RAR": {
+      "ood_label": "LSB_Dwarfs_OOD",
+      "arms": {
+        "Crystal_Only": {
+          "id_rmse": 0.1395,
+          "id_r2": 0.8981,
+          "ood_rmse": 0.23,
+          "crystal_id_rmse": 0.1395,
+          "crystal_ood_rmse": 0.23,
+          "n_crystal": 2.3333,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 0.2578
+        },
+        "Flat_Bidirectional": {
+          "id_rmse": 0.1419,
+          "id_r2": 0.8937,
+          "ood_rmse": 0.2249,
+          "crystal_id_rmse": 0.1419,
+          "crystal_ood_rmse": 0.2249,
+          "n_crystal": 2.3333,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 1.4285
+        },
+        "Staged_Ladder": {
+          "id_rmse": 0.1362,
+          "id_r2": 0.9024,
+          "ood_rmse": 0.2373,
+          "crystal_id_rmse": 0.14,
+          "crystal_ood_rmse": 0.2181,
+          "n_crystal": 1.6667,
+          "fluid_alpha": 0.2875,
+          "final_width": 21.3333,
+          "wall_s": 1.3709
+        },
+        "Staged_Adaptive_Ridge": {
+          "id_rmse": 0.1367,
+          "id_r2": 0.9013,
+          "ood_rmse": 0.249,
+          "crystal_id_rmse": 0.1405,
+          "crystal_ood_rmse": 0.2298,
+          "n_crystal": 1.6667,
+          "fluid_alpha": 0.2875,
+          "final_width": 21.3333,
+          "wall_s": 0.9436
+        },
+        "Staged_Imbalanced_During": {
+          "id_rmse": 0.1486,
+          "id_r2": 0.8897,
+          "ood_rmse": 0.2365,
+          "crystal_id_rmse": 0.1487,
+          "crystal_ood_rmse": 0.2343,
+          "n_crystal": 1.3333,
+          "fluid_alpha": 0.2693,
+          "final_width": 21.3333,
+          "wall_s": 0.8966
+        },
+        "Staged_FinalReadout_Damped": {
+          "id_rmse": 0.1362,
+          "id_r2": 0.9024,
+          "ood_rmse": 0.2373,
+          "crystal_id_rmse": 0.14,
+          "crystal_ood_rmse": 0.2181,
+          "n_crystal": 1.6667,
+          "fluid_alpha": 0.2875,
+          "final_width": 21.3333,
+          "wall_s": 0.9575
+        }
+      }
+    },
+    "PantheonPlus_SNeIa": {
+      "ood_label": "High_z_OOD",
+      "arms": {
+        "Crystal_Only": {
+          "id_rmse": 0.1565,
+          "id_r2": 0.9974,
+          "ood_rmse": 0.2636,
+          "crystal_id_rmse": 0.1565,
+          "crystal_ood_rmse": 0.2636,
+          "n_crystal": 2.0,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 0.1086
+        },
+        "Flat_Bidirectional": {
+          "id_rmse": 0.1574,
+          "id_r2": 0.9974,
+          "ood_rmse": 0.1891,
+          "crystal_id_rmse": 0.1618,
+          "crystal_ood_rmse": 0.2471,
+          "n_crystal": 1.6667,
+          "fluid_alpha": 0.3079,
+          "final_width": 21.3333,
+          "wall_s": 0.8319
+        },
+        "Staged_Ladder": {
+          "id_rmse": 0.1565,
+          "id_r2": 0.9974,
+          "ood_rmse": 0.2636,
+          "crystal_id_rmse": 0.1565,
+          "crystal_ood_rmse": 0.2636,
+          "n_crystal": 2.0,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 0.7804
+        },
+        "Staged_Adaptive_Ridge": {
+          "id_rmse": 0.1565,
+          "id_r2": 0.9974,
+          "ood_rmse": 0.2636,
+          "crystal_id_rmse": 0.1565,
+          "crystal_ood_rmse": 0.2636,
+          "n_crystal": 2.0,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 0.732
+        },
+        "Staged_Imbalanced_During": {
+          "id_rmse": 0.1576,
+          "id_r2": 0.9974,
+          "ood_rmse": 0.4983,
+          "crystal_id_rmse": 0.2569,
+          "crystal_ood_rmse": 0.8983,
+          "n_crystal": 2.6667,
+          "fluid_alpha": 0.9705,
+          "final_width": 16.0,
+          "wall_s": 2.1666
+        },
+        "Staged_FinalReadout_Damped": {
+          "id_rmse": 0.1565,
+          "id_r2": 0.9974,
+          "ood_rmse": 0.2636,
+          "crystal_id_rmse": 0.1565,
+          "crystal_ood_rmse": 0.2636,
+          "n_crystal": 2.0,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 0.8736
+        }
+      }
+    },
+    "Delaney_ESOL_Chem": {
+      "ood_label": "Heavy_MW_OOD",
+      "arms": {
+        "Crystal_Only": {
+          "id_rmse": 1.034,
+          "id_r2": 0.6624,
+          "ood_rmse": 1.9312,
+          "crystal_id_rmse": 1.034,
+          "crystal_ood_rmse": 1.9312,
+          "n_crystal": 3.6667,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 0.1225
+        },
+        "Flat_Bidirectional": {
+          "id_rmse": 0.804,
+          "id_r2": 0.7935,
+          "ood_rmse": 1.9035,
+          "crystal_id_rmse": 1.1004,
+          "crystal_ood_rmse": 2.6048,
+          "n_crystal": 2.3333,
+          "fluid_alpha": 0.9579,
+          "final_width": 64.0,
+          "wall_s": 1.2932
+        },
+        "Staged_Ladder": {
+          "id_rmse": 0.7957,
+          "id_r2": 0.7979,
+          "ood_rmse": 1.47,
+          "crystal_id_rmse": 1.0453,
+          "crystal_ood_rmse": 1.7456,
+          "n_crystal": 3.6667,
+          "fluid_alpha": 0.9271,
+          "final_width": 34.6667,
+          "wall_s": 1.878
+        },
+        "Staged_Adaptive_Ridge": {
+          "id_rmse": 0.7957,
+          "id_r2": 0.7979,
+          "ood_rmse": 1.47,
+          "crystal_id_rmse": 1.0453,
+          "crystal_ood_rmse": 1.7456,
+          "n_crystal": 3.6667,
+          "fluid_alpha": 0.9271,
+          "final_width": 34.6667,
+          "wall_s": 3.1173
+        },
+        "Staged_Imbalanced_During": {
+          "id_rmse": 0.8015,
+          "id_r2": 0.7944,
+          "ood_rmse": 1.4258,
+          "crystal_id_rmse": 1.0425,
+          "crystal_ood_rmse": 1.5284,
+          "n_crystal": 4.0,
+          "fluid_alpha": 0.9474,
+          "final_width": 34.6667,
+          "wall_s": 2.3188
+        },
+        "Staged_FinalReadout_Damped": {
+          "id_rmse": 0.7957,
+          "id_r2": 0.7979,
+          "ood_rmse": 1.47,
+          "crystal_id_rmse": 1.0453,
+          "crystal_ood_rmse": 1.7456,
+          "n_crystal": 3.6667,
+          "fluid_alpha": 0.9271,
+          "final_width": 34.6667,
+          "wall_s": 2.7461
+        }
+      }
+    },
+    "MegaScale_Protein_ddG": {
+      "ood_label": "Rare_Stabilizing_Tail",
+      "arms": {
+        "Crystal_Only": {
+          "id_rmse": 0.8411,
+          "id_r2": 0.2494,
+          "ood_rmse": 1.3262,
+          "crystal_id_rmse": 0.8411,
+          "crystal_ood_rmse": 1.3262,
+          "n_crystal": 4.3333,
+          "fluid_alpha": 0.0,
+          "final_width": 0.0,
+          "wall_s": 0.3916
+        },
+        "Flat_Bidirectional": {
+          "id_rmse": 0.8259,
+          "id_r2": 0.2762,
+          "ood_rmse": 1.3624,
+          "crystal_id_rmse": 0.8556,
+          "crystal_ood_rmse": 1.3572,
+          "n_crystal": 1.6667,
+          "fluid_alpha": 0.7522,
+          "final_width": 64.0,
+          "wall_s": 3.5207
+        },
+        "Staged_Ladder": {
+          "id_rmse": 0.8352,
+          "id_r2": 0.2592,
+          "ood_rmse": 1.3269,
+          "crystal_id_rmse": 0.845,
+          "crystal_ood_rmse": 1.327,
+          "n_crystal": 4.0,
+          "fluid_alpha": 0.637,
+          "final_width": 53.3333,
+          "wall_s": 4.684
+        },
+        "Staged_Adaptive_Ridge": {
+          "id_rmse": 0.8352,
+          "id_r2": 0.2592,
+          "ood_rmse": 1.3269,
+          "crystal_id_rmse": 0.845,
+          "crystal_ood_rmse": 1.327,
+          "n_crystal": 4.0,
+          "fluid_alpha": 0.637,
+          "final_width": 53.3333,
+          "wall_s": 4.1433
+        },
+        "Staged_Imbalanced_During": {
+          "id_rmse": 0.8225,
+          "id_r2": 0.2824,
+          "ood_rmse": 1.3513,
+          "crystal_id_rmse": 0.8572,
+          "crystal_ood_rmse": 1.3357,
+          "n_crystal": 3.6667,
+          "fluid_alpha": 0.8223,
+          "final_width": 50.6667,
+          "wall_s": 4.2188
+        },
+        "Staged_FinalReadout_Damped": {
+          "id_rmse": 0.8352,
+          "id_r2": 0.2592,
+          "ood_rmse": 1.3269,
+          "crystal_id_rmse": 0.845,
+          "crystal_ood_rmse": 1.327,
+          "n_crystal": 4.0,
+          "fluid_alpha": 0.637,
+          "final_width": 53.3333,
+          "wall_s": 4.3349
+        }
+      }
+    }
+  }
+}

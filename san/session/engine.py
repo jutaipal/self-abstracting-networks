@@ -3322,6 +3322,10 @@ class SANSession:
         self._checkpoints[cid] = copy.deepcopy(self._state_dict())
         return cid
 
+    def list_checkpoints(self) -> List[str]:
+        """Return sorted IDs of all saved reversible checkpoints."""
+        return sorted(self._checkpoints.keys())
+
     def rollback(self, snapshot: Any) -> None:
         """Roll back session state to a named `checkpoint_id` (or raw state dict).
 
