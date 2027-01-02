@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# From the repository root, supply two absolute paths. Use a fresh work directory.
+set -euo pipefail
+p="$PWD/benchmarks/connectome_mdl"
+f="$p/pathways/flight"
+m="$f/discovery/matched"
+export PYTHONPATH="$PWD:$p:$p/tour:$p/responses:$p/pathways:$f:$f/discovery:$m"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+raw="${1:?pinned feather folder}"
+work="${2:?new work folder}"
+cd "$m/trace/blind"
+a="$work/anon"; s="$work/scores"; o="$work/out"
+mkdir -p "$work"
+mkdir "$s" "$o"
+nohup python prepare.py "$raw" "$a"
+nohup python withhold.py "$raw" "$a"
+nohup python rank.py "$a" "$s"
+nohup python neighbourhoods.py "$a/edges.npz" "$s/groups.npz"
+nohup python neighbourhoods.py "$a/masked.npz" "$s/groups_masked.npz"
+nohup python evaluate.py "$raw" "$a" "$s" "$o"
+nohup python recover.py "$a" "$s"
+nohup python expand.py "$a" "$s"
+nohup python paths.py "$raw" "$a" "$s" "$o"
+nohup python controls.py "$a" "$s" "$o"
+nohup python pack.py "$s" "$o"
