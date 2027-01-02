@@ -1,0 +1,81 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+san/hasa/urhasa/__init__.py: OK
+san/hasa/urhasa/terms.py: OK
+san/hasa/urhasa/abstract.py: OK
+san/hasa/urhasa/writer.py: OK
+san/hasa/urhasa/discovery.py: OK
+san/hasa/urhasa/experiment.py: OK
+san/hasa/polynomial_codec.py: OK
+san/hasa/math_graph_projector.py: OK
+san/hasa/finitist_graph_mdl.py: OK
+san/hasa/frame_consolidator.py: OK
+'ProductTest.separate' depends on axioms: [propext, Quot.sound]
+'ProductTest.no_orthogonal_residual' depends on axioms: [propext, Quot.sound]
+'ProductTest.product_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductTest.mixture_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteInterface.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteInterface.visible_iff' does not depend on any axioms
+'FiniteInterface.finite_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteInterface.exact_roundtrip' depends on axioms: [propext, Quot.sound]
+'FiniteInterface.unit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteInterface.ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiniteInterface.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift.isometry' does not depend on any axioms
+'Lift.exact_read' does not depend on any axioms
+'Lift.faithful' depends on axioms: [propext, Quot.sound]
+'Lift.same_run' depends on axioms: [propext, Quot.sound]
+'Lift.reversed' depends on axioms: [propext]
+'Counterworld.active_coupling' depends on axioms: [propext, Quot.sound]
+'Counterworld.additive' depends on axioms: [propext, Quot.sound]
+'Counterworld.no_cross' depends on axioms: [propext, Quot.sound]
+'Counterworld.unique_next' depends on axioms: [propext, Quot.sound]
+'Counterworld.unentangled' depends on axioms: [propext, Quot.sound]
+'Counterworld.together' depends on axioms: [propext, Quot.sound]
+'Counterworld.corners' does not depend on any axioms
+'Counterworld.bell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counterworld.positive_violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignTest.insensitive_iff' does not depend on any axioms
+'SignTest.intensity' depends on axioms: [propext]
+'SignTest.after_sum' depends on axioms: [propext, Quot.sound]
+'SignTest.additive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixture.one_setting' depends on axioms: [propext, Quot.sound]
+'Quantization.created' does not depend on any axioms
+'Quantization.erased' does not depend on any axioms
+'Quantization.one_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quantization.robust' depends on axioms: [propext, Quot.sound]
+'Quantization.change_of_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+AntiMonaLisaIndividualityAndWormholeTheory.lean: OK
+CompositionalAtlasCapstoneTheory.lean: OK
+TwoAxiomTraversalMDLTheory.lean: OK
+'AntiMonaLisaIndividualityAndWormholeTheory.anti_mona_lisa_individuality_irreducible' depends on axioms: [propext,
+ Quot.sound]
+'AntiMonaLisaIndividualityAndWormholeTheory.wormhole_projection_is_strictly_orthogonal' depends on axioms: [propext,
+ Quot.sound]
+'AntiMonaLisaIndividualityAndWormholeTheory.discrete_rewrite_chain_lower_bound' depends on axioms: [propext, Quot.sound]
+'AntiMonaLisaIndividualityAndWormholeTheory.wormhole_strictly_beats_discrete_graph_rewrites' depends on axioms: [propext,
+ Quot.sound]
+'TwoAxiomTraversalMDLTheory.local_move_prefers_single_axiom' depends on axioms: [propext, Quot.sound]
+'TwoAxiomTraversalMDLTheory.distant_jump_wormhole_beats_all_discrete_paths' depends on axioms: [propext, Quot.sound]
+'TwoAxiomTraversalMDLTheory.static_mdl_miscounts_and_misses_wormhole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TwoAxiomTraversalMDLTheory.bridge_toll_suppresses_chaotic_hopping' depends on axioms: [propext, Quot.sound]
+'TwoAxiomTraversalMDLTheory.geodesic_dual_traversal_mdl_dominates_both_extremes' depends on axioms: [propext]
+'TwoAxiomTraversalMDLTheory.wormhole_boundary_snap_catastrophic_amplification' depends on axioms: [propext, Quot.sound]
+'TwoAxiomTraversalMDLTheory.wormhole_plus_local_polish_dominates_pure_regimes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TwoAxiomTraversalMDLTheory.invariant_gate_prevents_boundary_catastrophe' depends on axioms: [propext, Quot.sound]
+'CompositionalAtlasCapstoneTheory.compositional_atlas_beats_any_single_global_axiom' depends on axioms: [propext,
+ Quot.sound]
+'CompositionalAtlasCapstoneTheory.erasing_kintsugi_seam_causes_strict_loss_jump' depends on axioms: [propext,
+ Quot.sound]
+'CompositionalAtlasCapstoneTheory.more_than_perfect_kintsugi_dominates_sterile_perfection' depends on axioms: [propext,
+ Quot.sound]
+3.12.16 2.3.5
+{'S': {'settings': ('closed', 'left', 'right', 'both'), 'coefficients': [1, -1, -1, 1], 'cost': 4, 'low': [0, 8], 'high': [0, 8], 'gap': 8, 'strict_error_limit': '1', 'all_plus': False}, 'T': {'settings': ('sham', 'launch'), 'coefficients': [1, -1], 'cost': 2, 'low': [0, -8], 'high': [0, -8], 'gap': 8, 'strict_error_limit': '2', 'all_plus': False}, 'R': {'settings': ('ordinary', 'restore'), 'coefficients': [1, -1], 'cost': 2, 'low': [16, 0], 'high': [16, 0], 'gap': 16, 'strict_error_limit': '4', 'all_plus': False}, 'E': {'settings': ('00', '01', '10', '11'), 'coefficients': [1, 1, 1, -1], 'cost': 4, 'low': [0, 80], 'high': [64, 80], 'gap': 16, 'strict_error_limit': '2', 'all_plus': False}}
+{'seed': 172019, 'permutation_seed': 172020, 'levels': (2, 3, 5, 11, 37), 'correct_by_resolution': [16, 16, 16, 16, 16], 'correct_joint': 80, 'correct_per_test': 80, 'same_positive_twin_checks': 160, 'null_mean': 4.915915915915916, 'null_max': 13, 'p': 0.001, 'checks': {'grid': [{'points': 2, 'adjacent_jumps': 1, 'hidden_ambiguity': False, 'shutter_cases': 32}, {'points': 4, 'adjacent_jumps': 1, 'hidden_ambiguity': True, 'shutter_cases': 64}, {'points': 6, 'adjacent_jumps': 1, 'hidden_ambiguity': True, 'shutter_cases': 96}, {'points': 8, 'adjacent_jumps': 1, 'hidden_ambiguity': True, 'shutter_cases': 128}, {'points': 12, 'adjacent_jumps': 1, 'hidden_ambiguity': True, 'shutter_cases': 192}, {'points': 24, 'adjacent_jumps': 1, 'hidden_ambiguity': True, 'shutter_cases': 384}, {'points': 76, 'adjacent_jumps': 1, 'hidden_ambiguity': True, 'shutter_cases': 1216}], 'residuals': 625, 'positive_probes': 16, 'nonzero_invisible': 0, 'mixture': [[5, 4], [4, 5]]}}
+2 {'total': 65536, 'true_products': 756, 'spurious_nonproduct': 220, 'hidden_nonproduct': 2024, 'certified_nonproduct': 54016, 'false_certificates': 0}
+3 {'total': 65536, 'true_products': 756, 'spurious_nonproduct': 184, 'hidden_nonproduct': 4010, 'certified_nonproduct': 42762, 'false_certificates': 0}
+4 {'total': 65536, 'true_products': 688, 'spurious_nonproduct': 124, 'hidden_nonproduct': 7628, 'certified_nonproduct': 31744, 'false_certificates': 0}
+Every output matched byte for byte.

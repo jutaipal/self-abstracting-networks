@@ -1,0 +1,83 @@
+{
+ "seed": 172019,
+ "permutation_seed": 172020,
+ "levels": [
+  2,
+  3,
+  5,
+  11,
+  37
+ ],
+ "correct_by_resolution": [
+  16,
+  16,
+  16,
+  16,
+  16
+ ],
+ "correct_joint": 80,
+ "correct_per_test": 80,
+ "same_positive_twin_checks": 160,
+ "null_mean": 4.915915915915916,
+ "null_max": 13,
+ "p": 0.001,
+ "checks": {
+  "grid": [
+   {
+    "points": 2,
+    "adjacent_jumps": 1,
+    "hidden_ambiguity": false,
+    "shutter_cases": 32
+   },
+   {
+    "points": 4,
+    "adjacent_jumps": 1,
+    "hidden_ambiguity": true,
+    "shutter_cases": 64
+   },
+   {
+    "points": 6,
+    "adjacent_jumps": 1,
+    "hidden_ambiguity": true,
+    "shutter_cases": 96
+   },
+   {
+    "points": 8,
+    "adjacent_jumps": 1,
+    "hidden_ambiguity": true,
+    "shutter_cases": 128
+   },
+   {
+    "points": 12,
+    "adjacent_jumps": 1,
+    "hidden_ambiguity": true,
+    "shutter_cases": 192
+   },
+   {
+    "points": 24,
+    "adjacent_jumps": 1,
+    "hidden_ambiguity": true,
+    "shutter_cases": 384
+   },
+   {
+    "points": 76,
+    "adjacent_jumps": 1,
+    "hidden_ambiguity": true,
+    "shutter_cases": 1216
+   }
+  ],
+  "residuals": 625,
+  "positive_probes": 16,
+  "nonzero_invisible": 0,
+  "mixture": [
+   [
+    5,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ]
+ }
+}

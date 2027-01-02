@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Finite composition and the four proposed quantum signatures](finite_composition/README.md) corrects the product-orthogonality interpretation, proves the threshold criterion and tests alternative mechanisms.
+
 [Measured radiation and paired sensors](decay/README.md) tests forecast transfer and the moving number line hypothesis.
 
 [Follow-up on source attribution](attribution/README.md) proves when repeat experiments can locate fresh variation and tests urH-ASA on hidden component and detector alternatives.

@@ -169,3 +169,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Native-language costs in the physics archive · 1 January 2027
 
 [Decoder audit and laboratory proposal](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/native_cost/physics/README.md) on `rsgl-replicated-graph-injection`. In 908 records the matched math and graph representations decode to the same programs. With 7,621 measured values, selecting among term codes gave two to four templates. The best shipped archive used four. urH-ASA found a rubidium phase comparison that cancels quadratic height bias under a stated measurement model. The predicted 97 mrad is prospective. No test separated equivalent encodings.
+
+## What does a finite interface force? · 2 January 2027
+
+[Finite composition, product correction and experiment search](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/finite_composition/README.md) on `rsgl-replicated-graph-injection`. A connected path between different readings must have a boundary. A threshold alone forces none of the four proposed quantum effects. Even positive product probes rule out a nonzero table orthogonal to every product. Integer rounding can create or hide a nonzero minor. The frozen urH-ASA contrasts recognized all 80 finite combinations, but every positive signature also had an observational twin. Require independent constraints on detectors, replay and locality before claiming an origin.
