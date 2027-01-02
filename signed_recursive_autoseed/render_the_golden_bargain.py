@@ -428,7 +428,7 @@ def compose_the_golden_bargain_score() -> SymbolicScore:
         (165.25, 2.8, 62, None, 0.70),
         (168.5, 2.8, 59, 61,   0.66),
         (171.75, 3.4, 64, 62,  0.64),
-        (176.0, 6.2, 50, None, 0.56),
+        (176.0, 6.2, 50, None, 0.34),
     ]:
         score.add(NoteEvent("cello", sb, db, mn, velocity=vel, bend_to=bto, vibrato_cents=18.0 if sb < 156 else 14.0, darkness=0.05))
 
@@ -449,11 +449,11 @@ def compose_the_golden_bargain_score() -> SymbolicScore:
     ]:
         score.add(NoteEvent("vocal", sb, db, mn, velocity=vel, bend_to=bto, lyric=lyr, vowel=vow, breath_after=br, vibrato_cents=15.0, meta={"choir_width": 0.35}))
 
-    # Final Dmaj9 arpeggio chord (Bar 44)
+    # Final Dmaj9 arpeggio chord (Bar 44 — tender whispered sigh matching Bar 43's serene coda!)
     for idx, mn in enumerate([50, 57, 62, 66, 73, 76, 81, 86]):
-        score.add(NoteEvent("harp", 176.0 + idx * 0.10, 6.4, mn, velocity=0.58 if idx < 5 else 0.44, pan=-0.28 + 0.08 * idx, articulation="harp"))
+        score.add(NoteEvent("harp", 176.0 + idx * 0.14, 6.4, mn, velocity=0.30 if idx < 5 else 0.22, pan=-0.28 + 0.08 * idx, articulation="harp"))
         if idx >= 4:
-            score.add(NoteEvent("bells", 176.0 + idx * 0.10, 6.4, mn, velocity=0.38, pan=0.22 - 0.06 * (idx - 4)))
+            score.add(NoteEvent("bells", 176.0 + idx * 0.14, 6.4, mn, velocity=0.20, pan=0.22 - 0.06 * (idx - 4)))
 
     return score
 
@@ -1053,8 +1053,9 @@ def render_score_to_wav(
         mix_L = 1.16 * hL + 1.04 * bL + 0.94 * oL + 0.80 * sL + 0.84 * pL + 1.24 * cL + 1.18 * vL + 0.82 * bsL + 0.72 * dL
         mix_R = 1.16 * hR + 1.04 * bR + 0.94 * oR + 0.80 * sR + 0.84 * pR + 1.24 * cR + 1.18 * vR + 0.82 * bsR + 0.72 * dR
 
-    mix_L = fft_filter(mix_L, hp_hz=24.0, lp_hz=18500.0, order=2)
-    mix_R = fft_filter(mix_R, hp_hz=24.0, lp_hz=18500.0, order=2)
+    # Gentle mastering cathedral air sheen (+1.6 dB above 3.2 kHz for bow rosin & vocal breath clarity)
+    mix_L = fft_filter(mix_L, hp_hz=24.0, lp_hz=18500.0, order=2) + 0.20 * fft_filter(mix_L, hp_hz=3200.0, lp_hz=13500.0, order=2)
+    mix_R = fft_filter(mix_R, hp_hz=24.0, lp_hz=18500.0, order=2) + 0.20 * fft_filter(mix_R, hp_hz=3200.0, lp_hz=13500.0, order=2)
     pk_pre = max(float(np.max(np.abs(mix_L))), float(np.max(np.abs(mix_R))), 1e-9)
     dr = 0.88 / pk_pre
     mix_L = np.tanh(1.10 * dr * mix_L) / math.tanh(1.10)
