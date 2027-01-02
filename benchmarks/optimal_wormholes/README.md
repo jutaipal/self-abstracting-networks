@@ -4,6 +4,10 @@
 
 [Protocol](PROTOCOL.md) · [General paths](OptimalWormhole.lean) · [Synthesis](Synthesis.lean) · [Timing and deployment](Deployment.lean) · [Necessity](Counterfactual.lean) · [Examples](Examples.lean) · [Price limit](PriceLimit.lean) · [Verification](results/verification.txt)
 
+## [When is lossy removal safe under shift?](SAFE_REMOVAL.md)
+
+For a fixed compute budget and a limit on how much each training block can be upweighted, the worst error is attained by concentrating on the hardest blocks. Four fresh time series show why the assumption matters. A paired check stopped two harmful removals and allowed two beneficial ones across three seeds, with five abstentions. Future changes in loss exceeded the paired bound for 9 of 44 candidate removals. [Lean proof](SafeRemoval.lean) · [Protocol](SHIFT_PROTOCOL.md) · [Held-out scores](shift_results/cases.tsv)
+
 ## [Which primitives to load and retain](DISCOVERY.md)
 
 Calibrate a three-fit policy on early observations from six Beijing sites. Test on six different stations in later years. The primary lossy rule reduced code size but failed the error criterion after confirmation in all twelve jobs. Exact compilation preserved four successes. [Frozen protocol](LOAD_PROTOCOL.md) · [Scores](load_results/evaluation.tsv) · [Limits under shift](TransferBarrier.lean)
