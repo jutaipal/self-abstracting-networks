@@ -26,6 +26,7 @@ from .graphlan import (
     build_recursive_solver_graphlan,
     project_to_interpretable,
 )
+from .sklearn_adapter import SANARegressor
 from .solver import (
     MetaSleepReport,
     ObliqueInterventionProposal,
@@ -48,6 +49,7 @@ __all__ = [
     "ObliqueInterventionProposal",
     "RecursiveSCurHASA",
     "SANA",
+    "SANARegressor",
     "SANAVM",
     "SeamSpec",
     "SolveReport",

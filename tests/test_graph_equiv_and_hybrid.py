@@ -105,3 +105,41 @@ def test_guarded_l1_plus_l2_hybrid_modes():
 
     assert r_hyb.l2_tail_active is True
     assert r2_hyb > r2_sparse + 0.10
+
+
+def test_sana_regressor_sklearn_and_sympy_parity():
+    from san.recursive_universal import SANARegressor
+
+    rng = np.random.default_rng(77)
+    X = rng.uniform(-2.0, 2.0, size=(600, 4))
+    # Exact Lorentz-style 3-way F56 hyperedge + linear + decoy x3
+    y = 1.5 * X[:, 0] + 2.0 * X[:, 0] * X[:, 1] * X[:, 2]
+
+    reg = SANARegressor(max_depth=3, random_state=77)
+    reg.fit(X, y)
+    preds = reg.predict(X[:20])
+    expr_str = reg.get_expression(["q", "v", "B", "decoy"])
+    assert "decoy" not in expr_str
+    assert reg.score(X, y) > 0.99
+
+    # Verify exact numerical parity of exported SymPy expression (when sympy available)
+    try:
+        import sympy as sp
+
+        syms = [sp.Symbol(n) for n in ("q", "v", "B", "decoy")]
+        parsed = sp.parse_expr(expr_str, local_dict={s.name: s for s in syms})
+        fn = sp.lambdify(syms, parsed, "numpy")
+        sym_preds = np.asarray(fn(X[:20, 0], X[:20, 1], X[:20, 2], X[:20, 3]), dtype=np.float64)
+        assert float(np.max(np.abs(sym_preds - preds))) < 1e-4
+    except ImportError:
+        pass
+
+
+def test_depth6_ego_shell_permutation_invariance():
+    rng = np.random.default_rng(2027)
+    rook = build_rook_4x4()
+    shrik = build_shrikhande()
+    perm = rng.permutation(16)
+    rook_p = rook[np.ix_(perm, perm)]
+    assert hierarchical_graph_signature(rook, depth=6) == hierarchical_graph_signature(rook_p, depth=6)
+    assert hierarchical_graph_signature(rook, depth=6) != hierarchical_graph_signature(shrik, depth=6)

@@ -1,0 +1,218 @@
+{
+  "depth_1": {
+    "total_400": 0,
+    "accuracy_pct": 0.0,
+    "reliability_fp_400": 0,
+    "elapsed_sec": 1.94,
+    "parts": {
+      "Basic": {
+        "separated": 0,
+        "total": 60
+      },
+      "Regular": {
+        "separated": 0,
+        "total": 100
+      },
+      "Extension": {
+        "separated": 0,
+        "total": 100
+      },
+      "CFI": {
+        "separated": 0,
+        "total": 100
+      },
+      "4-Vertex_Condition": {
+        "separated": 0,
+        "total": 20
+      },
+      "Distance_Regular": {
+        "separated": 0,
+        "total": 20
+      },
+      "Reliability": {
+        "separated": 0,
+        "total": 400
+      }
+    }
+  },
+  "depth_2": {
+    "total_400": 212,
+    "accuracy_pct": 53.0,
+    "reliability_fp_400": 0,
+    "elapsed_sec": 2.59,
+    "parts": {
+      "Basic": {
+        "separated": 60,
+        "total": 60
+      },
+      "Regular": {
+        "separated": 50,
+        "total": 100
+      },
+      "Extension": {
+        "separated": 99,
+        "total": 100
+      },
+      "CFI": {
+        "separated": 3,
+        "total": 100
+      },
+      "4-Vertex_Condition": {
+        "separated": 0,
+        "total": 20
+      },
+      "Distance_Regular": {
+        "separated": 0,
+        "total": 20
+      },
+      "Reliability": {
+        "separated": 0,
+        "total": 400
+      }
+    }
+  },
+  "depth_3": {
+    "total_400": 212,
+    "accuracy_pct": 53.0,
+    "reliability_fp_400": 0,
+    "elapsed_sec": 2.93,
+    "parts": {
+      "Basic": {
+        "separated": 60,
+        "total": 60
+      },
+      "Regular": {
+        "separated": 50,
+        "total": 100
+      },
+      "Extension": {
+        "separated": 99,
+        "total": 100
+      },
+      "CFI": {
+        "separated": 3,
+        "total": 100
+      },
+      "4-Vertex_Condition": {
+        "separated": 0,
+        "total": 20
+      },
+      "Distance_Regular": {
+        "separated": 0,
+        "total": 20
+      },
+      "Reliability": {
+        "separated": 0,
+        "total": 400
+      }
+    }
+  },
+  "depth_4": {
+    "total_400": 262,
+    "accuracy_pct": 65.5,
+    "reliability_fp_400": 0,
+    "elapsed_sec": 5.14,
+    "parts": {
+      "Basic": {
+        "separated": 60,
+        "total": 60
+      },
+      "Regular": {
+        "separated": 99,
+        "total": 100
+      },
+      "Extension": {
+        "separated": 100,
+        "total": 100
+      },
+      "CFI": {
+        "separated": 3,
+        "total": 100
+      },
+      "4-Vertex_Condition": {
+        "separated": 0,
+        "total": 20
+      },
+      "Distance_Regular": {
+        "separated": 0,
+        "total": 20
+      },
+      "Reliability": {
+        "separated": 0,
+        "total": 400
+      }
+    }
+  },
+  "depth_5": {
+    "total_400": 262,
+    "accuracy_pct": 65.5,
+    "reliability_fp_400": 0,
+    "elapsed_sec": 5.78,
+    "parts": {
+      "Basic": {
+        "separated": 60,
+        "total": 60
+      },
+      "Regular": {
+        "separated": 99,
+        "total": 100
+      },
+      "Extension": {
+        "separated": 100,
+        "total": 100
+      },
+      "CFI": {
+        "separated": 3,
+        "total": 100
+      },
+      "4-Vertex_Condition": {
+        "separated": 0,
+        "total": 20
+      },
+      "Distance_Regular": {
+        "separated": 0,
+        "total": 20
+      },
+      "Reliability": {
+        "separated": 0,
+        "total": 400
+      }
+    }
+  },
+  "depth_6": {
+    "total_400": 282,
+    "accuracy_pct": 70.5,
+    "reliability_fp_400": 0,
+    "elapsed_sec": 11.3,
+    "parts": {
+      "Basic": {
+        "separated": 60,
+        "total": 60
+      },
+      "Regular": {
+        "separated": 99,
+        "total": 100
+      },
+      "Extension": {
+        "separated": 100,
+        "total": 100
+      },
+      "CFI": {
+        "separated": 3,
+        "total": 100
+      },
+      "4-Vertex_Condition": {
+        "separated": 20,
+        "total": 20
+      },
+      "Distance_Regular": {
+        "separated": 0,
+        "total": 20
+      },
+      "Reliability": {
+        "separated": 0,
+        "total": 400
+      }
+    }
+  }
+}

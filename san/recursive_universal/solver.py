@@ -117,7 +117,10 @@ def _robust_whiten_params(X: np.ndarray, mad_clip: float = 8.0) -> Tuple[np.ndar
 
 
 def _apply_whiten(X: np.ndarray, mu: np.ndarray, sd: np.ndarray, lo: np.ndarray, hi: np.ndarray) -> np.ndarray:
-    return (np.clip(X, lo, hi) - mu) / sd
+    # Replace extreme >8*MAD sensor glitches cleanly with training mean (z=0),
+    # leaving all normal points within [lo, hi] strictly untouched (F49).
+    X_clean = np.where((X < lo) | (X > hi), mu, X)
+    return (X_clean - mu) / sd
 
 
 def _fit_ridge(Xtr: np.ndarray, ytr: np.ndarray, alpha: float = 1e-2) -> np.ndarray:
@@ -198,7 +201,7 @@ class RecursiveSCurHASA:
             return Z_pool[:, spec.cols[0]]
         elif spec.kind == "quad":
             v = Z_pool[:, spec.cols[0]] ** 2
-            return v - np.mean(v)
+            return v - spec.param
         elif spec.kind in ("prod", "recursive_prod"):
             return Z_pool[:, spec.cols[0]] * Z_pool[:, spec.cols[1]]
         elif spec.kind == "triple_prod":
@@ -372,7 +375,8 @@ class RecursiveSCurHASA:
                 mu_tr, sd_tr, _, _ = self._whiten_params
                 res_tr_c0 = res_tr - res_tr.mean()
                 for i in active_cols:
-                    candidates.append(SeamSpec("quad", (i,), depth=2, name=f"x{i}^2"))
+                    q_mean = float(np.mean(Ztr_pool[:, i] ** 2))
+                    candidates.append(SeamSpec("quad", (i,), depth=2, param=q_mean, name=f"x{i}^2"))
 
                 def _best_sign_thresh(tgt: int, ctx: int) -> float:
                     """Choose strictly on TRAIN between standardized 0 and raw-space 0 (if interior)."""
@@ -510,10 +514,11 @@ class RecursiveSCurHASA:
             else:
                 # Record over-nested trial penalty & stop at exact MDL Depth Elbow!
                 # Check if depth=1 was completely flat (e.g., pure Depth-2 XOR/sign-gate with zero 1-body signal!):
-                # Allow 1 lookahead step from depth 1 -> depth 2 so pure 2-body XOR/sign-gates aren't missed!
-                if depth == 1:
+                # Allow 1 lookahead step from depth 1 -> depth 2 (pure 2-body XOR/sign-gate)
+                # and from depth 2 -> depth 3 when large residual persists (pure F56 3-way hyperedge)!
+                if depth == 1 or (depth == 2 and res_var_ratio > 0.15):
                     depth_trace.append({
-                        "depth": 1,
+                        "depth": depth,
                         "k_params": len(accepted) + 1,
                         "confirm_mdl_bits": round(best_mdl + self.depth_syntax_bits, 2),
                         "confirm_r2": round(trial_r2, 4),
