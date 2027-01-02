@@ -209,3 +209,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## 2 January 2027 — information construction with identical downstream operations
 
 [Matched actuator experiment](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/matched/README.md) on `rsgl-replicated-graph-injection`. With an independent completion bit, a stable baseline of 8–15 spare units and an extra charge of two, the exact minima are seven fixed or three adaptive probes. With a matched bypass and an uncertain two-unit fee they become nine or four. Target-only records cannot distinguish the preparations. On fresh CPU deadlines 80/96 adaptive decisions were correct. An unmatched fee and full padding break attribution. Count prepayment and require any proposed physical test to establish an independent, observable resource effect.
+
+## 2 January 2027 — which abstractions predict the next state?
+
+[Finite observer experiments](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/README.md) on rsgl-replicated-graph-injection and [review of nested compression](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/Nesting.md) from unified-self-abstractor-api. Require independently bounded apparatus effects before attributing a remote response. Test prediction after coarse-graining on microstates that share coarse labels. All 78 label assignments with matched margins have the same code length. A later observable needs a rule transferable across scales.

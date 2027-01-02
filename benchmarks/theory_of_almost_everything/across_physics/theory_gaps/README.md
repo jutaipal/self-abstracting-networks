@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Finite observer experiments and review of Gemini’s universe](substrate/README.md) test apparatus controls, simulated physics and [nested abstraction](substrate/Nesting.md).
+
 [Identical actuator operations and the cost of preparation](matched/README.md) proves one-bit decision bounds and tests the minimum fixed and adaptive policies on a finite controller and live CPU deadlines.
 
 [Cost of maintaining shared identities](sharing/README.md) checks partner-specific spin-qubit errors, the eight-setting design and an ordinary timing confound with identical workload replays.
