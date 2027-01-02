@@ -82,6 +82,8 @@ class SolveReport:
     mdl_gain_bits: float
     condition_number: float
     is_degenerate_f54: bool
+    l2_tail_active: bool = False
+    l2_tail_eff_dof: float = 0.0
 
 
 @dataclass
@@ -162,6 +164,7 @@ class RecursiveSCurHASA:
         kraft_margin_bits: float = 6.0,
         depth_syntax_bits: float = 4.0,
         ridge_alpha: float = 1e-2,
+        enable_l2_tail: bool = False,
         seed: int = 42,
     ) -> None:
         self.max_depth = max_depth
@@ -169,12 +172,16 @@ class RecursiveSCurHASA:
         self.kraft_margin_bits = kraft_margin_bits
         self.depth_syntax_bits = depth_syntax_bits
         self.ridge_alpha = ridge_alpha
+        self.enable_l2_tail = enable_l2_tail
         self.seed = seed
 
         # Fitted state for current universe
         self._whiten_params: Optional[Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = None
         self._accepted_seams: List[SeamSpec] = []
         self._beta: Optional[np.ndarray] = None
+        self._l2_tail_beta: Optional[np.ndarray] = None
+        self._l2_tail_cols: int = 0
+        self._l2_tail_eff_dof: float = 0.0
         self._precision_matrix: Optional[np.ndarray] = None
         self._sigma2_hat: float = 1.0
         self._n_raw_features: int = 0
@@ -542,11 +549,65 @@ class RecursiveSCurHASA:
                     changed = True
                     break
 
+        # Optional MDL-Gated Continuous L2 Shrinkage Residual Tail (for high-N diffuse soup!)
+        # Prices its own exact Ridge effective degrees of freedom df_eff = Tr(G (G + aI)^-1)
+        # strictly on untouched confirmation data — fires ONLY when it beats sparse GraphLan!
+        self._l2_tail_beta = None
+        self._l2_tail_cols = 0
+        self._l2_tail_eff_dof = 0.0
+        tail_active = False
+
+        def _poly2_basis(Z: np.ndarray, k_c: int) -> np.ndarray:
+            cols = [Z[:, :k_c]]
+            for i in range(k_c):
+                cols.append((Z[:, i] ** 2)[:, None])
+            for i in range(k_c):
+                for j in range(i + 1, k_c):
+                    cols.append((Z[:, i] * Z[:, j])[:, None])
+            return np.hstack(cols)
+
+        if self.enable_l2_tail and len(accepted) > 0:
+            k_c = min(d, 12)
+            Phi_tr = _poly2_basis(Ztr_pool[:, :d], k_c)
+            Phi_cf = _poly2_basis(Zcf_pool[:, :d], k_c)
+            res_tr_tail = ytr - cur_pred_tr
+            G = Phi_tr.T @ Phi_tr
+            eigs_g = np.linalg.eigvalsh(G)
+            best_tail_mdl = best_mdl
+            best_tail_alpha = None
+            best_tail_df = 0.0
+            best_tail_cf = cur_pred_cf
+            for alpha_t in (10.0, 100.0, 1000.0):
+                b_t = _fit_ridge(Phi_tr, res_tr_tail, alpha_t)
+                pr_cf_t = cur_pred_cf + _predict_ridge(Phi_cf, b_t)
+                df_eff = float(np.sum(eigs_g / (eigs_g + alpha_t)))
+                mdl_t = _mdl_bits(
+                    ycf, pr_cf_t,
+                    k_params=int(math.ceil(len(accepted) + 1 + df_eff)),
+                    depth_penalty=self.depth_syntax_bits * active_depth,
+                )
+                if mdl_t < best_tail_mdl - self.kraft_margin_bits:
+                    best_tail_mdl = mdl_t
+                    best_tail_alpha = alpha_t
+                    best_tail_df = df_eff
+                    best_tail_cf = pr_cf_t
+            if best_tail_alpha is not None:
+                tail_active = True
+                best_mdl = best_tail_mdl
+                cur_pred_cf = best_tail_cf
+                self._l2_tail_cols = k_c
+                self._l2_tail_eff_dof = round(best_tail_df, 2)
+
         # Finalize weights & posterior precision matrix Lambda (for Primitive 4: urH-ASA / F48!)
         self._accepted_seams = accepted
         if accepted:
             D_full = self._build_design(X, accepted)
             self._beta = _fit_ridge(D_full, y, self.ridge_alpha)
+            if tail_active:
+                base_full = _predict_ridge(D_full, self._beta)
+                Z_full = _apply_whiten(X, *self._whiten_params)
+                Phi_full = _poly2_basis(Z_full, self._l2_tail_cols)
+                self._l2_tail_beta = _fit_ridge(Phi_full, y - base_full, best_tail_alpha)
             res_cf_final = ycf - cur_pred_cf
             self._sigma2_hat = max(float(np.mean(res_cf_final ** 2)), 1e-6)
         else:
@@ -578,14 +639,28 @@ class RecursiveSCurHASA:
             mdl_gain_bits=round(null_mdl - best_mdl, 2),
             condition_number=round(cond_num, 2),
             is_degenerate_f54=is_degen,
+            l2_tail_active=tail_active,
+            l2_tail_eff_dof=self._l2_tail_eff_dof,
         )
 
     def predict(self, X: np.ndarray) -> np.ndarray:
         assert self._beta is not None
+        X_arr = np.asarray(X, dtype=np.float64)
         if not self._accepted_seams:
-            return np.full(len(X), float(self._beta[0]), dtype=np.float64)
-        D = self._build_design(np.asarray(X, dtype=np.float64), self._accepted_seams)
-        return _predict_ridge(D, self._beta)
+            return np.full(len(X_arr), float(self._beta[0]), dtype=np.float64)
+        D = self._build_design(X_arr, self._accepted_seams)
+        pred = _predict_ridge(D, self._beta)
+        if self._l2_tail_beta is not None and self._l2_tail_cols > 0:
+            Z = _apply_whiten(X_arr, *self._whiten_params)
+            k_c = self._l2_tail_cols
+            cols = [Z[:, :k_c]]
+            for i in range(k_c):
+                cols.append((Z[:, i] ** 2)[:, None])
+            for i in range(k_c):
+                for j in range(i + 1, k_c):
+                    cols.append((Z[:, i] * Z[:, j])[:, None])
+            pred = pred + _predict_ridge(np.hstack(cols), self._l2_tail_beta)
+        return pred
 
     # -------------------------------------------------------------------------
     # Primitive 4: Oblique Active Interventional Director (urH-ASA / F48 + F47)
