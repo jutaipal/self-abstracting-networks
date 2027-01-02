@@ -1,0 +1,181 @@
+{
+ "summary": {
+  "pre": {
+   "raw": 0.2,
+   "search": 0.3,
+   "raw_tail": 0.9044289044289044,
+   "search_tail": 0.8088578088578089,
+   "null": [
+    0.5000000000000002,
+    0.5000000000000003
+   ],
+   "maps": 1287,
+   "terms": 39
+  },
+  "post": {
+   "raw": 0.625,
+   "search": 0.45,
+   "raw_tail": 0.3333333333333333,
+   "search_tail": 0.5804195804195804,
+   "null": [
+    0.4999999999999999,
+    0.4999999999999992
+   ],
+   "maps": 1287,
+   "terms": 39
+  }
+ },
+ "writer": {
+  "('abs', 2)": {
+   "code": "11100010010",
+   "bits": 11,
+   "definitions": [],
+   "before": 11,
+   "rules": [
+    [
+     "abs",
+     2
+    ]
+   ]
+  },
+  "('product', 4, 4)": {
+   "code": "111010101000100",
+   "bits": 15,
+   "definitions": [],
+   "before": 15,
+   "rules": [
+    [
+     "product",
+     4,
+     4
+    ]
+   ]
+  },
+  "('product', 2, 2)": {
+   "code": "111010100100010",
+   "bits": 15,
+   "definitions": [],
+   "before": 15,
+   "rules": [
+    [
+     "product",
+     2,
+     2
+    ]
+   ]
+  },
+  "('product', 3, 5)": {
+   "code": "111010100110101",
+   "bits": 15,
+   "definitions": [],
+   "before": 15,
+   "rules": [
+    [
+     "product",
+     3,
+     5
+    ]
+   ]
+  },
+  "('product', 0, 5)": {
+   "code": "111010100000101",
+   "bits": 15,
+   "definitions": [],
+   "before": 15,
+   "rules": [
+    [
+     "product",
+     0,
+     5
+    ]
+   ]
+  },
+  "('abs', 5)": {
+   "code": "11100010101",
+   "bits": 11,
+   "definitions": [],
+   "before": 11,
+   "rules": [
+    [
+     "abs",
+     5
+    ]
+   ]
+  },
+  "('tanh', 4)": {
+   "code": "11100100100",
+   "bits": 11,
+   "definitions": [],
+   "before": 11,
+   "rules": [
+    [
+     "tanh",
+     4
+    ]
+   ]
+  },
+  "('abs', 4)": {
+   "code": "11100010100",
+   "bits": 11,
+   "definitions": [],
+   "before": 11,
+   "rules": [
+    [
+     "abs",
+     4
+    ]
+   ]
+  },
+  "('product', 2, 5)": {
+   "code": "111010100100101",
+   "bits": 15,
+   "definitions": [],
+   "before": 15,
+   "rules": [
+    [
+     "product",
+     2,
+     5
+    ]
+   ]
+  },
+  "('abs', 1)": {
+   "code": "11100010001",
+   "bits": 11,
+   "definitions": [],
+   "before": 11,
+   "rules": [
+    [
+     "abs",
+     1
+    ]
+   ]
+  },
+  "('product', 4, 5)": {
+   "code": "111010101000101",
+   "bits": 15,
+   "definitions": [],
+   "before": 15,
+   "rules": [
+    [
+     "product",
+     4,
+     5
+    ]
+   ]
+  },
+  "('product', 1, 5)": {
+   "code": "111010100010101",
+   "bits": 15,
+   "definitions": [],
+   "before": 15,
+   "rules": [
+    [
+     "product",
+     1,
+     5
+    ]
+   ]
+  }
+ }
+}
