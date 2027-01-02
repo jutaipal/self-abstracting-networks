@@ -1,0 +1,7 @@
+# Support and panel checkpoint
+
+The old 32-state control closure has 144 pairs of indistinguishable change and no-change histories. The three-operation reader observed all four input combinations. urH-ASA wrote a four-gate expression for the joint effect. The candidate set includes all overlapping subsets of two, three or four distinct controls and all nonempty subsets of receivers.
+
+The unrestricted history search selected one of 64 minimum six-sensor supports. Both a parity reducer and its inverted binary operation survived. For current measurements the first minimum fixed panel found by cardinalities then mask indices uses controls 0,1,2 and reads sensors 0,1,3. The measured count is compared to the predicted count. The alternate single-bit count encoder uses all four controls and receivers. Score these choices on the raw four-operation banks without further selection. Include controls with corrupted pulses through width two, and through all widths. The wider historical stress test uses all legal-looking four-cell changes.
+
+The first draft of the scalar cost audit stopped on its size guard. Width two has at most 18 distinct scalar partitions, but observations 515965 and 532610 admit 22 partitions when three buttons can overlap. The generic sharing verifier explicitly accepts at most 20. This is a new benchmark caller limitation. No shared implementation failed. No scalar policy or held-out result was saved by that attempt.
