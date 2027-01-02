@@ -143,3 +143,47 @@ def test_depth6_ego_shell_permutation_invariance():
     rook_p = rook[np.ix_(perm, perm)]
     assert hierarchical_graph_signature(rook, depth=6) == hierarchical_graph_signature(rook_p, depth=6)
     assert hierarchical_graph_signature(rook, depth=6) != hierarchical_graph_signature(shrik, depth=6)
+
+
+def test_dual_target_gauge_coulomb_relgamma_and_positive_null():
+    from san.recursive_universal import SANARegressor
+
+    rng = np.random.default_rng(2027)
+    # 1. Strictly positive noise null MUST stay Depth 0 (0 FP across all target gauges!)
+    Xn = rng.uniform(0.5, 2.5, size=(600, 4))
+    yn = rng.uniform(0.5, 2.5, size=600)
+    r_null = SANARegressor(max_depth=3, random_state=7).fit(Xn, yn)
+    assert r_null.report_.detected_depth == 0
+    assert len(r_null.report_.accepted_seams) == 0
+
+    # 2. Coulomb q1*q2/r^2 + decoy -> exact log-gauge recovery (R2 > 0.9999, 0 decoy!)
+    Xc = rng.uniform(0.5, 2.5, size=(700, 4))
+    yc = Xc[:, 0] * Xc[:, 1] / (Xc[:, 2] ** 2)
+    rc = SANARegressor(max_depth=3, ridge_alpha=1e-4, random_state=42).fit(Xc, yc)
+    ec = rc.get_expression(["q1", "q2", "r", "decoy"])
+    assert "decoy" not in ec
+    assert rc.score(Xc, yc) > 0.9999
+
+    # 3. Relativistic gamma = 1/sqrt(1 - v^2) + decoy -> exact inv_sq recovery (R2 > 0.9999!)
+    Xr = np.column_stack([rng.uniform(0.0, 0.85, size=(700, 1)), rng.normal(0, 1, size=(700, 2))])
+    yr = 1.0 / np.sqrt(1.0 - Xr[:, 0] ** 2)
+    rr = SANARegressor(max_depth=3, ridge_alpha=1e-4, random_state=42).fit(Xr, yr)
+    er = rr.get_expression(["v", "decoy1", "decoy2"])
+    assert "decoy" not in er
+    assert rr.score(Xr, yr) > 0.9999
+
+    # Verify exact SymPy numerical parity for both dual gauges
+    try:
+        import sympy as sp
+
+        for reg_obj, X_mat, expr_s, names in (
+            (rc, Xc[:15], ec, ["q1", "q2", "r", "decoy"]),
+            (rr, Xr[:15], er, ["v", "decoy1", "decoy2"]),
+        ):
+            syms = [sp.Symbol(n) for n in names]
+            parsed = sp.parse_expr(expr_s, local_dict={s.name: s for s in syms})
+            fn = sp.lambdify(syms, parsed, "numpy")
+            sym_p = np.asarray(fn(*[X_mat[:, i] for i in range(X_mat.shape[1])]), dtype=np.float64)
+            assert float(np.max(np.abs(sym_p - reg_obj.predict(X_mat)))) < 1e-4
+    except ImportError:
+        pass

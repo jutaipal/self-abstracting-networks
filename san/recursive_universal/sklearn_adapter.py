@@ -128,8 +128,10 @@ class SANARegressor(RegressorMixin, BaseEstimator):
         )
         beta = self.solver_._beta
         seams: List[SeamSpec] = self.solver_._accepted_seams
+        chart = getattr(self.solver_, "_target_chart", "id")
         if not seams:
-            return f"{float(beta[0]):.10g}"
+            c0 = float(self.solver_._inv_chart(np.array([float(beta[0])]), chart)[0])
+            return f"{c0:.10g}"
 
         assert self.solver_._whiten_params is not None
         mu, sd, _, _ = self.solver_._whiten_params
@@ -142,16 +144,28 @@ class SANARegressor(RegressorMixin, BaseEstimator):
             pool.append(f"(({name} - ({m_i:.10g})) / ({s_i:.10g}))")
 
         seam_exprs: List[str] = []
-        has_nonpoly = False
+        has_nonpoly = chart != "id"
         for sp in seams:
             if sp.kind == "linear":
                 expr = pool[sp.cols[0]]
+            elif sp.kind == "inv":
+                has_nonpoly = True
+                expr = f"(({float(sp.param):.10g}) / ({names[sp.cols[0]]}))"
+            elif sp.kind == "log":
+                has_nonpoly = True
+                expr = f"log(({names[sp.cols[0]]}) / ({float(sp.param):.10g}))"
             elif sp.kind == "quad":
                 expr = f"(({pool[sp.cols[0]]})**2 - ({float(sp.param):.10g}))"
+            elif sp.kind == "quad_raw":
+                s_i = float(sd[sp.cols[0]])
+                expr = f"((({names[sp.cols[0]]}) / ({s_i:.10g}))**2 - ({float(sp.param):.10g}))"
             elif sp.kind in ("prod", "recursive_prod"):
                 expr = f"(({pool[sp.cols[0]]}) * ({pool[sp.cols[1]]}))"
             elif sp.kind == "triple_prod":
                 expr = f"(({pool[sp.cols[0]]}) * ({pool[sp.cols[1]]}) * ({pool[sp.cols[2]]}))"
+            elif sp.kind == "sign":
+                has_nonpoly = True
+                expr = f"sign(({pool[sp.cols[0]]}) - ({float(sp.param):.10g}))"
             elif sp.kind == "sign_gate":
                 has_nonpoly = True
                 expr = f"(({pool[sp.cols[0]]}) * sign(({pool[sp.cols[1]]}) - ({float(sp.param):.10g})))"
@@ -175,6 +189,10 @@ class SANARegressor(RegressorMixin, BaseEstimator):
                 continue
             terms.append(f"({w_f:.10g}) * ({s_expr})")
         raw_expr = " + ".join(terms)
+        if chart == "log":
+            raw_expr = f"exp({raw_expr})"
+        elif chart == "inv_sq":
+            raw_expr = f"(1.0 / sqrt({raw_expr}))"
 
         # Optionally expand pure polynomial expressions via SymPy for crisp human readability
         if not has_nonpoly:

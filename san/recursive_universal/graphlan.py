@@ -67,6 +67,7 @@ class GraphProgram:
     intercept: float = 0.0
     weights: Tuple[float, ...] = ()
     feature_names: Tuple[str, ...] = ()
+    target_chart: str = "id"
 
     def to_compact_wire(self) -> str:
         """Serialize into ultra-compact, unreadable GraphLan wire string."""
@@ -164,7 +165,11 @@ def compile_seams_to_graphlan(
             col_to_nid[d + s_idx] = mapped[0]
             seam_nids.append(mapped[0])
             continue
-        elif sp.kind == "quad":
+        elif sp.kind == "inv":
+            nodes.append(GNode(nid, "R", mapped, param=sp.param))
+        elif sp.kind == "log":
+            nodes.append(GNode(nid, "L", mapped, param=sp.param))
+        elif sp.kind in ("quad", "quad_raw"):
             nodes.append(GNode(nid, "Q", mapped))
         elif sp.kind in ("prod", "recursive_prod"):
             nodes.append(GNode(nid, "*", mapped))
@@ -174,6 +179,8 @@ def compile_seams_to_graphlan(
             m2 = len(nodes)
             nodes.append(GNode(m2, "*", (m1, mapped[2])))
             nid = m2
+        elif sp.kind == "sign":
+            nodes.append(GNode(nid, "G", mapped, param=sp.param))
         elif sp.kind == "sign_gate":
             # Two primitive ops: G(ctx) = sgn(ctx), then *(target, G)
             g_nid = nid
@@ -198,6 +205,7 @@ def compile_seams_to_graphlan(
         intercept=round(float(beta[0]), 4),
         weights=tuple(round(float(w), 4) for w in beta[1:]),
         feature_names=fnames,
+        target_chart=getattr(report, "target_chart", "id"),
     )
 
 
@@ -318,6 +326,12 @@ def project_to_interpretable(graph: GraphProgram) -> Dict[str, str]:
         if n.op == "I":
             idx = n.args[0]
             expr[n.nid] = fnames[idx] if idx < len(fnames) else f"x{idx}"
+        elif n.op == "R":
+            expr[n.nid] = f"({n.param:.2f}/{expr[n.args[0]]})"
+            mechanisms.append(f"inverse-scale law 1/{expr[n.args[0]]}")
+        elif n.op == "L":
+            expr[n.nid] = f"log({expr[n.args[0]]}/{n.param:.2f})"
+            mechanisms.append(f"logarithmic scaling log({expr[n.args[0]]})")
         elif n.op == "Q":
             expr[n.nid] = f"({expr[n.args[0]]})^2"
             mechanisms.append(f"nonlinear saturation of {expr[n.args[0]]}")
@@ -346,7 +360,13 @@ def project_to_interpretable(graph: GraphProgram) -> Dict[str, str]:
         terms = [f"{graph.intercept:+.4f}"]
         for nid, w in zip(out_args, graph.weights):
             terms.append(f"{w:+.4f}·{expr[nid]}")
-        eq = "y = " + " ".join(terms)
+        rhs = " ".join(terms)
+        if graph.target_chart == "log":
+            eq = f"y = exp({rhs})"
+        elif graph.target_chart == "inv_sq":
+            eq = f"y = 1 / sqrt({rhs})"
+        else:
+            eq = f"y = {rhs}"
         eng = (
             "Discovered mechanisms: " + "; ".join(mechanisms[:4]) + "."
             if mechanisms
