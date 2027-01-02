@@ -83,3 +83,5 @@ Test whether an outer writer can learn translations between supplied description
 [Open pair evidence](benchmarks/urhasa/grammar_one/exceptions/README.md) separates learning without a complete pair from certifying a rule. Distinguish a disputed type that never appears from a measured result outside the family.
 
 [Paired removal experiments](benchmarks/urhasa/grammar_one/paired/README.md) test when a second measurement context reveals an apparent change in a sharing rule and when its history is unidentifiable.
+
+[Finding a revealing intervention](benchmarks/urhasa/grammar_one/intervene/README.md) tests whether visible errors can guide experiments on hidden errors, including cases where no available intervention can work.

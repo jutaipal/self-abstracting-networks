@@ -135,3 +135,5 @@ urHASA-training-loop · [Incomplete three-operation evidence](grammar_one/incomp
 urHASA-training-loop · [Sharing and four-operation exceptions](grammar_one/exceptions/README.md) derives four implication templates with no fully observed pairs and tests the minimum direct experiments for missing and unexpected behaviours.
 
 urHASA-training-loop · [Paired removal tests](grammar_one/paired/README.md) recover hidden changes and missing predictions, with reset and mismatched-evidence controls.
+
+urHASA-training-loop · [Discovering interventions](grammar_one/intervene/README.md) synthesizes unnamed button sequences, prices calibration and certifies the cost of detecting hidden changes with and without a reference.
