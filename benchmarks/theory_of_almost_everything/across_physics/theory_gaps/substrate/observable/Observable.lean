@@ -182,6 +182,28 @@ theorem noFixedPhase {a : X → Y} (p : Perm f) (h : Intrinsic f a)
   obtain ⟨k,rfl⟩ := trans x y
   exact (constantAlongTime p h k x).symm
 
+-- For pairs on one orbit the time separation is complete. Changing the
+-- starting state changes neither the signature nor any intrinsic comparison.
+theorem lagMaximal (p : Perm f) (trans : ∀ x y, ∃ k, run f k x = y)
+    (a : X → X → Y) (h : ∀ g, Auto f g → ∀ x y, a (g x) (g y) = a x y)
+    (x y z w : X) (e : lag f x y = lag f z w) : a x y = a z w := by
+  obtain ⟨k,hk⟩ := trans x y
+  have hw : lag f z w k := by rw [← e]; exact hk
+  have inv : Intrinsic f (fun u => a u (run f k u)) := by
+    intro g hg u
+    exact (congrArg (a (g u)) (commute hg k u).symm).trans (h g hg u _)
+  have eq : a x (run f k x) = a z (run f k z) := noFixedPhase p inv trans x z
+  unfold lag at hw
+  rwa [hk,hw] at eq
+
+theorem lagSeparates (trans : ∀ x y, ∃ k, run f k x = y) (x y z : X)
+    (e : lag f x y = lag f x z) : y = z := by
+  obtain ⟨k,hk⟩ := trans x y
+  have hz : lag f x z k := by rw [← e]; exact hk
+  exact hk.symm.trans hz
+
+#print axioms lagMaximal
+#print axioms lagSeparates
 #print axioms plus
 #print axioms cancel
 #print axioms periodic

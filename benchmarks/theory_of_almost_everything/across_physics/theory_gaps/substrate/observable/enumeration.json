@@ -1,0 +1,1798 @@
+{
+  "cycle256": [
+    {
+      "alternatives": 4,
+      "classes": 64,
+      "detail_bits": 2,
+      "label_bits": 6
+    },
+    {
+      "alternatives": 8,
+      "classes": 32,
+      "detail_bits": 3,
+      "label_bits": 5
+    },
+    {
+      "alternatives": 16,
+      "classes": 16,
+      "detail_bits": 4,
+      "label_bits": 4
+    }
+  ],
+  "small": {
+    "1": {
+      "cycle": {
+        "closed": {
+          "1": [
+            0
+          ]
+        },
+        "irreducible": [],
+        "partitions": 1
+      },
+      "updates": [
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 1,
+          "point_periods": [
+            1
+          ],
+          "symmetries": 1,
+          "update": [
+            0
+          ]
+        }
+      ]
+    },
+    "2": {
+      "cycle": {
+        "closed": {
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            1
+          ]
+        },
+        "irreducible": [
+          [
+            1,
+            2
+          ]
+        ],
+        "partitions": 2
+      },
+      "updates": [
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 1,
+          "point_periods": [
+            1,
+            1
+          ],
+          "symmetries": 2,
+          "update": [
+            0,
+            1
+          ]
+        },
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 1,
+          "point_periods": [
+            2,
+            2
+          ],
+          "symmetries": 2,
+          "update": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "3": {
+      "cycle": {
+        "closed": {
+          "1": [
+            0,
+            0,
+            0
+          ],
+          "3": [
+            0,
+            1,
+            2
+          ]
+        },
+        "irreducible": [
+          [
+            1,
+            3
+          ]
+        ],
+        "partitions": 5
+      },
+      "updates": [
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 1,
+          "point_periods": [
+            1,
+            1,
+            1
+          ],
+          "symmetries": 6,
+          "update": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 3,
+          "point_periods": [
+            1,
+            2,
+            2
+          ],
+          "symmetries": 2,
+          "update": [
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 2,
+          "point_periods": [
+            3,
+            3,
+            3
+          ],
+          "symmetries": 3,
+          "update": [
+            1,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    "4": {
+      "cycle": {
+        "closed": {
+          "1": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "2": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "4": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "irreducible": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "partitions": 15
+      },
+      "updates": [
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 1,
+          "point_periods": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "symmetries": 24,
+          "update": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 6,
+          "point_periods": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "symmetries": 4,
+          "update": [
+            0,
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 8,
+          "point_periods": [
+            1,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 3,
+          "update": [
+            0,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 3,
+          "point_periods": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "symmetries": 8,
+          "update": [
+            1,
+            0,
+            3,
+            2
+          ]
+        },
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 6,
+          "point_periods": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "symmetries": 4,
+          "update": [
+            1,
+            2,
+            3,
+            0
+          ]
+        }
+      ]
+    },
+    "5": {
+      "cycle": {
+        "closed": {
+          "1": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "5": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "irreducible": [
+          [
+            1,
+            5
+          ]
+        ],
+        "partitions": 52
+      },
+      "updates": [
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 1,
+          "point_periods": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "symmetries": 120,
+          "update": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 10,
+          "point_periods": [
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "symmetries": 12,
+          "update": [
+            0,
+            1,
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 20,
+          "point_periods": [
+            1,
+            1,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 6,
+          "update": [
+            0,
+            1,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 15,
+          "point_periods": [
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "symmetries": 8,
+          "update": [
+            0,
+            2,
+            1,
+            4,
+            3
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 30,
+          "point_periods": [
+            1,
+            4,
+            4,
+            4,
+            4
+          ],
+          "symmetries": 4,
+          "update": [
+            0,
+            2,
+            3,
+            4,
+            1
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 20,
+          "point_periods": [
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 6,
+          "update": [
+            1,
+            0,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 24,
+          "point_periods": [
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "symmetries": 5,
+          "update": [
+            1,
+            2,
+            3,
+            4,
+            0
+          ]
+        }
+      ]
+    },
+    "6": {
+      "cycle": {
+        "closed": {
+          "1": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "2": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "3": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            2
+          ],
+          "6": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "irreducible": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "partitions": 203
+      },
+      "updates": [
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 1,
+          "point_periods": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "symmetries": 720,
+          "update": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 15,
+          "point_periods": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "symmetries": 48,
+          "update": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            4
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 40,
+          "point_periods": [
+            1,
+            1,
+            1,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 18,
+          "update": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            3
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 45,
+          "point_periods": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "symmetries": 16,
+          "update": [
+            0,
+            1,
+            3,
+            2,
+            5,
+            4
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 90,
+          "point_periods": [
+            1,
+            1,
+            4,
+            4,
+            4,
+            4
+          ],
+          "symmetries": 8,
+          "update": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            2
+          ]
+        },
+        {
+          "binary_labels": 8,
+          "fixed_classes": 3,
+          "multiplicity": 120,
+          "point_periods": [
+            1,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 6,
+          "update": [
+            0,
+            2,
+            1,
+            4,
+            5,
+            3
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 144,
+          "point_periods": [
+            1,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "symmetries": 5,
+          "update": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            1
+          ]
+        },
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 15,
+          "point_periods": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "symmetries": 48,
+          "update": [
+            1,
+            0,
+            3,
+            2,
+            5,
+            4
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 90,
+          "point_periods": [
+            2,
+            2,
+            4,
+            4,
+            4,
+            4
+          ],
+          "symmetries": 8,
+          "update": [
+            1,
+            0,
+            3,
+            4,
+            5,
+            2
+          ]
+        },
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 40,
+          "point_periods": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 18,
+          "update": [
+            1,
+            2,
+            0,
+            4,
+            5,
+            3
+          ]
+        },
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 120,
+          "point_periods": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "symmetries": 6,
+          "update": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            0
+          ]
+        }
+      ]
+    },
+    "7": {
+      "cycle": {
+        "closed": {
+          "1": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "7": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "irreducible": [
+          [
+            1,
+            7
+          ]
+        ],
+        "partitions": 877
+      },
+      "updates": [
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 1,
+          "point_periods": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "symmetries": 5040,
+          "update": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 21,
+          "point_periods": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "symmetries": 240,
+          "update": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            5
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 70,
+          "point_periods": [
+            1,
+            1,
+            1,
+            1,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 72,
+          "update": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            4
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 105,
+          "point_periods": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "symmetries": 48,
+          "update": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            6,
+            5
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 210,
+          "point_periods": [
+            1,
+            1,
+            1,
+            4,
+            4,
+            4,
+            4
+          ],
+          "symmetries": 24,
+          "update": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            3
+          ]
+        },
+        {
+          "binary_labels": 8,
+          "fixed_classes": 3,
+          "multiplicity": 420,
+          "point_periods": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 12,
+          "update": [
+            0,
+            1,
+            3,
+            2,
+            5,
+            6,
+            4
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 504,
+          "point_periods": [
+            1,
+            1,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "symmetries": 10,
+          "update": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            2
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 105,
+          "point_periods": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "symmetries": 48,
+          "update": [
+            0,
+            2,
+            1,
+            4,
+            3,
+            6,
+            5
+          ]
+        },
+        {
+          "binary_labels": 8,
+          "fixed_classes": 3,
+          "multiplicity": 630,
+          "point_periods": [
+            1,
+            2,
+            2,
+            4,
+            4,
+            4,
+            4
+          ],
+          "symmetries": 8,
+          "update": [
+            0,
+            2,
+            1,
+            4,
+            5,
+            6,
+            3
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 280,
+          "point_periods": [
+            1,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 18,
+          "update": [
+            0,
+            2,
+            3,
+            1,
+            5,
+            6,
+            4
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 840,
+          "point_periods": [
+            1,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "symmetries": 6,
+          "update": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            1
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 210,
+          "point_periods": [
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 24,
+          "update": [
+            1,
+            0,
+            3,
+            2,
+            5,
+            6,
+            4
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 504,
+          "point_periods": [
+            2,
+            2,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "symmetries": 10,
+          "update": [
+            1,
+            0,
+            3,
+            4,
+            5,
+            6,
+            2
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 420,
+          "point_periods": [
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4
+          ],
+          "symmetries": 12,
+          "update": [
+            1,
+            2,
+            0,
+            4,
+            5,
+            6,
+            3
+          ]
+        },
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 720,
+          "point_periods": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "symmetries": 7,
+          "update": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            0
+          ]
+        }
+      ]
+    },
+    "8": {
+      "cycle": {
+        "closed": {
+          "1": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "2": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "4": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          "8": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "irreducible": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        "partitions": 4140
+      },
+      "updates": [
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 1,
+          "point_periods": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "symmetries": 40320,
+          "update": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 28,
+          "point_periods": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "symmetries": 1440,
+          "update": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            6
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 112,
+          "point_periods": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 360,
+          "update": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            5
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 210,
+          "point_periods": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "symmetries": 192,
+          "update": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            4,
+            7,
+            6
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 420,
+          "point_periods": [
+            1,
+            1,
+            1,
+            1,
+            4,
+            4,
+            4,
+            4
+          ],
+          "symmetries": 96,
+          "update": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            4
+          ]
+        },
+        {
+          "binary_labels": 8,
+          "fixed_classes": 3,
+          "multiplicity": 1120,
+          "point_periods": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 36,
+          "update": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            6,
+            7,
+            5
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 1344,
+          "point_periods": [
+            1,
+            1,
+            1,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "symmetries": 30,
+          "update": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            3
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 420,
+          "point_periods": [
+            1,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "symmetries": 96,
+          "update": [
+            0,
+            1,
+            3,
+            2,
+            5,
+            4,
+            7,
+            6
+          ]
+        },
+        {
+          "binary_labels": 8,
+          "fixed_classes": 3,
+          "multiplicity": 2520,
+          "point_periods": [
+            1,
+            1,
+            2,
+            2,
+            4,
+            4,
+            4,
+            4
+          ],
+          "symmetries": 16,
+          "update": [
+            0,
+            1,
+            3,
+            2,
+            5,
+            6,
+            7,
+            4
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 1120,
+          "point_periods": [
+            1,
+            1,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 36,
+          "update": [
+            0,
+            1,
+            3,
+            4,
+            2,
+            6,
+            7,
+            5
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 3360,
+          "point_periods": [
+            1,
+            1,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "symmetries": 12,
+          "update": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            2
+          ]
+        },
+        {
+          "binary_labels": 8,
+          "fixed_classes": 3,
+          "multiplicity": 1680,
+          "point_periods": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 24,
+          "update": [
+            0,
+            2,
+            1,
+            4,
+            3,
+            6,
+            7,
+            5
+          ]
+        },
+        {
+          "binary_labels": 8,
+          "fixed_classes": 3,
+          "multiplicity": 4032,
+          "point_periods": [
+            1,
+            2,
+            2,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "symmetries": 10,
+          "update": [
+            0,
+            2,
+            1,
+            4,
+            5,
+            6,
+            7,
+            3
+          ]
+        },
+        {
+          "binary_labels": 8,
+          "fixed_classes": 3,
+          "multiplicity": 3360,
+          "point_periods": [
+            1,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4
+          ],
+          "symmetries": 12,
+          "update": [
+            0,
+            2,
+            3,
+            1,
+            5,
+            6,
+            7,
+            4
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 5760,
+          "point_periods": [
+            1,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "symmetries": 7,
+          "update": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            1
+          ]
+        },
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 105,
+          "point_periods": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "symmetries": 384,
+          "update": [
+            1,
+            0,
+            3,
+            2,
+            5,
+            4,
+            7,
+            6
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 1260,
+          "point_periods": [
+            2,
+            2,
+            2,
+            2,
+            4,
+            4,
+            4,
+            4
+          ],
+          "symmetries": 32,
+          "update": [
+            1,
+            0,
+            3,
+            2,
+            5,
+            6,
+            7,
+            4
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 1120,
+          "point_periods": [
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "symmetries": 36,
+          "update": [
+            1,
+            0,
+            3,
+            4,
+            2,
+            6,
+            7,
+            5
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 3360,
+          "point_periods": [
+            2,
+            2,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "symmetries": 12,
+          "update": [
+            1,
+            0,
+            3,
+            4,
+            5,
+            6,
+            7,
+            2
+          ]
+        },
+        {
+          "binary_labels": 4,
+          "fixed_classes": 2,
+          "multiplicity": 2688,
+          "point_periods": [
+            3,
+            3,
+            3,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "symmetries": 15,
+          "update": [
+            1,
+            2,
+            0,
+            4,
+            5,
+            6,
+            7,
+            3
+          ]
+        },
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 1260,
+          "point_periods": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "symmetries": 32,
+          "update": [
+            1,
+            2,
+            3,
+            0,
+            5,
+            6,
+            7,
+            4
+          ]
+        },
+        {
+          "binary_labels": 2,
+          "fixed_classes": 1,
+          "multiplicity": 5040,
+          "point_periods": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "symmetries": 8,
+          "update": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

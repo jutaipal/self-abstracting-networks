@@ -1,0 +1,14 @@
+'Phases.fibre' depends on axioms: [propext, Quot.sound]
+'Phases.indexBound' depends on axioms: [propext]
+'Phases.refines' depends on axioms: [propext]
+'Phases.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.eightSplits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.shift' does not depend on any axioms
+'Phases.repeatFrom' does not depend on any axioms
+'Phases.reduce' depends on axioms: [propext]
+'Phases.difference' depends on axioms: [propext, Quot.sound]
+'Phases.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.realize' depends on axioms: [propext]
+'Phases.sameWorld' depends on axioms: [propext]
+'Phases.recover' depends on axioms: [propext]

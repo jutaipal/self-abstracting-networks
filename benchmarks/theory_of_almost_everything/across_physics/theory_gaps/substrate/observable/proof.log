@@ -1,3 +1,5 @@
+'Observable.lagMaximal' does not depend on any axioms
+'Observable.lagSeparates' does not depend on any axioms
 'Observable.plus' depends on axioms: [propext]
 'Observable.cancel' does not depend on any axioms
 'Observable.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
