@@ -119,6 +119,26 @@ FAILURE_MODE_CATALOG: Dict[str, Dict[str, str]] = {
         "title": "Wasted feedback channel bandwidth (saturated p~0 or p~1 tests)",
         "rule_of_thumb": "Calibrate queries toward ~50/50 maximum Shannon entropy to maximize bits/query.",
     },
+    "F50": {
+        "layer": "both",
+        "title": "Feedback-loop, cycle, lag & exponential/hysteresis blindness",
+        "rule_of_thumb": "Ask whether the output feeds back into the input after a delay — linear acyclic DAGs miss cycles and compounding.",
+    },
+    "F51": {
+        "layer": "both",
+        "title": "Global constraint-satisfaction & Braess's Paradox blindness",
+        "rule_of_thumb": "A locally helpful shortcut or feature can worsen global equilibrium — test leave-one-out removal, not only greedy addition.",
+    },
+    "F52": {
+        "layer": "lower",
+        "title": "Structural isomorphism / SC blindness / functional fixedness",
+        "rule_of_thumb": "Strip surface labels and check bare relational structure — the solved mechanism in another domain may be the exact same graph.",
+    },
+    "F53": {
+        "layer": "both",
+        "title": "Recursive / adversarial depth truncation & Winner's Curse",
+        "rule_of_thumb": "Shrink top-ranked winners for K_eff selection bias and test one move ahead against reactive/adversarial shifts.",
+    },
 }
 
 
@@ -346,6 +366,7 @@ class ReasoningHelperAdviser:
         screen_confirm_gap_alert_bits: float = 4.0,
         max_active_queries: int = 4,
         only_on_trigger: bool = True,
+        enable_f50_f53_probes: bool = False,
         docs_path: Optional[str] = None,
     ) -> None:
         self.name = str(name)
@@ -355,6 +376,7 @@ class ReasoningHelperAdviser:
         self.screen_confirm_gap_alert_bits = float(screen_confirm_gap_alert_bits)
         self.max_active_queries = max(1, int(max_active_queries))
         self.only_on_trigger = bool(only_on_trigger)
+        self.enable_f50_f53_probes = bool(enable_f50_f53_probes)
         self.docs_path = docs_path
         self.capabilities = AdviserCapabilities(
             categories=(
@@ -510,9 +532,54 @@ class ReasoningHelperAdviser:
             wall_class = "reasoning_wall_or_noise_floor"
             _flag("F43", "Persistent stall with no local cues: trigger beyond-horizon visionary escape or defer cleanly with locked scoreboard.")
 
+        # 10. Opt-in F50-F53 Iterative & Graph-Blindspot Discovery Probes (`enable_f50_f53_probes=True`)
+        if self.enable_f50_f53_probes:
+            # F50: Detect cyclic / lagged feedback autocorrelation in ordered residuals
+            res_seq = context.get("residuals")
+            if res_seq is not None:
+                arr = np.asarray(res_seq, dtype=np.float64).ravel()
+                arr = arr[np.isfinite(arr)]
+                if len(arr) >= 16:
+                    ac = arr - float(np.mean(arr))
+                    denom = float(np.dot(ac, ac))
+                    if denom > 1e-12:
+                        max_lag_r = max(
+                            abs(float(np.dot(ac[:-lag], ac[lag:])) / denom)
+                            for lag in (1, 2)
+                            if lag < len(ac) // 2
+                        )
+                        if max_lag_r >= 0.35:
+                            _flag(
+                                "F50",
+                                f"Residual lag autocorrelation |r|={max_lag_r:.2f} >= 0.35: probe cyclic/lagged feedback & hysteresis terms beyond static DAGs.",
+                            )
+            # F51: Braess's Paradox leave-one-out pruning check
+            loo_gains = context.get("loo_removal_gains_bits")
+            if isinstance(loo_gains, dict):
+                bad_terms = [k for k, v in loo_gains.items() if float(v) > 0.5]
+                if bad_terms:
+                    _flag(
+                        "F51",
+                        f"Braess leave-one-out pruning: removing {bad_terms[:3]} improves held-out score (>0.5 bits); prune locally appealing but globally harmful shortcuts.",
+                    )
+            # F52: SC / Structural Isomorphism blindness when stalled with residual headroom
+            if stall >= 1 and policy.phase != "saturated_noise_floor":
+                _flag(
+                    "F52",
+                    "Stalled with explainable headroom: strip surface feature labels and probe cross-domain isomorphic templates via SemanticComposer (SC).",
+                )
+            # F53: Recursive / Adversarial shift & Winner's-Curse shrinkage check
+            k_eff = int(context.get("k_eff_candidates", 0) or 0)
+            adv_drop = float(context.get("worst_regime_drop_r2", 0.0) or 0.0)
+            if k_eff >= 25 or adv_drop >= 0.15:
+                _flag(
+                    "F53",
+                    f"Winner's-Curse / reactive-shift alert (K_eff={k_eff}, worst_regime_drop={adv_drop:.2f}): shrink top winner & audit one-move-ahead counter-response.",
+                )
+
         layer_priority = (
             "higher_avoid_fp"
-            if (policy.phase == "saturated_noise_floor" or any(c in triggered for c in ("F42", "F11", "F03", "F44", "F45", "F31")))
+            if (policy.phase == "saturated_noise_floor" or any(c in triggered for c in ("F42", "F11", "F03", "F44", "F45", "F31", "F51", "F53")))
             else "lower_avoid_fn"
         )
 
@@ -674,6 +741,27 @@ class ReasoningHelperAdviser:
                         )
                         category = "invent_representation"
                         break
+
+        # Priority 4b — Opt-in F50-F53 graph-blindspot discovery & Braess/adversarial diagnostics
+        if self.enable_f50_f53_probes and any(c in audit.triggered_failure_modes for c in ("F50", "F51", "F52", "F53")):
+            f50_checks: List[str] = []
+            if "F50" in audit.triggered_failure_modes:
+                f50_checks.append("f50_lag_cycle_and_feedback_probe")
+            if "F51" in audit.triggered_failure_modes:
+                f50_checks.append("f51_braess_leave_one_out_pruning")
+            if "F52" in audit.triggered_failure_modes:
+                f50_checks.append("f52_label_free_sc_isomorphism_transfer")
+            if "F53" in audit.triggered_failure_modes:
+                f50_checks.append("f53_winners_curse_shrinkage_and_adversarial_shift")
+            actions.append(
+                AdviceAction(
+                    action_type="request_diagnostic",
+                    params={"checks": f50_checks, "failure_modes": [c for c in audit.triggered_failure_modes if c in ("F50", "F51", "F52", "F53")]},
+                    description=f"Opt-in F50-F53 graph-blindspot probes: {', '.join(f50_checks)}",
+                )
+            )
+            if not actions or category == "request_evidence":
+                category = "request_evidence"
 
         # Priority 5 — F31/F43 fallback diagnostic if triggered without concrete action yet
         if not actions and audit.triggered_failure_modes:
