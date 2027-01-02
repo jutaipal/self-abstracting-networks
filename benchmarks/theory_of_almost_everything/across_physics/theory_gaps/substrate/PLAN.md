@@ -1,0 +1,16 @@
+# What observation would locate the cost of creating shared information?
+
+2 January 2027. Continue [the matched-operation audit](../matched/README.md) from 24971faea7d0d27410f2204e246128d7d0d5cd76 on rsgl-replicated-graph-injection. Derive the toy world and its tests before seeking measurements. Do not infer its laws from a familiar physical theory.
+
+## Finite construction
+
+Assume discrete causal steps, bounded local records, local transport, an observer that is part of the system, and no external stopwatch. Use two laboratories separated by a known minimum path length. Within one lab two modules receive a correspondence between names. Use a finite alphabet of orientations for paired addresses. All target operations have the same prescribed trace. Hold packet lengths fixed. Cross late versus prepaid installation F with symbolic versus predecoded route R. A fresh symbolic load can require extra entries even when a fixed target tape could be replayed. Require arbitrary later challenges to establish that the receiver actually learned the correspondence.
+
+The other lab counts its own work before a local reference reaches a specified state. In the local world a difference cannot affect this count before the earliest permitted path. Model a second possible world with a finite shared pool whose use during fresh symbolic loading changes the other lab's relative throughput. This is an additional physical postulate with a cost per entry and a timing condition. It is not implied by finite storage. Include local-only construction, arbitrary late apparatus effects, a common clock change, hidden connections, an apparatus with exactly the same public dynamics, and finite readout uncertainty.
+
+## Questions before data
+
+1. What exactly can be identified? Derive the obstruction for unrestricted apparatus, including adaptive intervention. Give a positive and a negative condition when the alternative is restricted to local paths, treating selection and common causes explicitly. Determine what remains of a shared cost under a common slowdown of both internal clocks.
+2. Have ExperimentalUrHASA design the minimum menu under different guarantees. Compare a perfectly isolated remote readout, an unknown additive response to either flag, readouts with hidden joint leakage, and local readouts alone. Count distinct settings separately from repetitions. Verify with explicit lower bounds and fresh seeds 872013 and 872041. Include an apparatus that can fool the search.
+3. Only after these predictions, seek real records with separated sites, settings chosen independently of the other site, timing and unselected remote outcomes. Test the necessary remote marginal prediction with raw measurements including null outcomes where available. Check whether an actual construction arm, matched reference and isolation exist. Preserve absence of design cells. Never equate an arbitrary setting change or a correlation between two outputs with a fresh shared-information treatment.
+4. Preserve checks, code, inputs or source hashes and limitations. A detectable failure of the local model would still require independent control of timing, settings, selection and hidden apparatus. No claim about the cost in nature based on simulations.
