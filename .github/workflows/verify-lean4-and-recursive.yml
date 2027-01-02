@@ -36,6 +36,7 @@ jobs:
               "adversarial_self_abstractor/proofs/Erdos86And552F2RamseyTheory.lean",
               "adversarial_self_abstractor/proofs/BiologicalAntiFogAndEpistasisTheory.lean",
               "adversarial_self_abstractor/proofs/DissimilarSafetyHarnessTheory.lean",
+              "adversarial_self_abstractor/proofs/ReversiblePeelerAndSymplecticTheory.lean",
           ]
           checked = 0
           for f in files:
