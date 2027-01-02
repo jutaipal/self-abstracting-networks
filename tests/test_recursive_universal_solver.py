@@ -174,3 +174,48 @@ def test_9_graphlan_homoiconic_execution_compression_and_projection():
     assert comp["compressed_corpus_bits"] <= comp["raw_corpus_bits"] + 150.0  # macro defined cleanly
     assert any("@0(" in w for w in comp["compressed_wires"])
 
+
+def test_10_sana_arc_mdl_recursive_quotient_and_bravais_wave():
+    """SANA v3 pure-MDL ARC engine solves diagonal Bravais waves & non-0 bg gauge transfer with zero NN."""
+    from san.recursive_universal.arc_mdl_solver import synthesize_sana_arc_program
+
+    # 1. Diagonal Bravais wave (r + c) % 3 with masked zeros
+    def make_diag_pair(H, W, mask_pts):
+        full = np.array([[[2, 3, 8][(r + c) % 3] for c in range(W)] for r in range(H)], dtype=int)
+        inp = full.copy()
+        for r, c in mask_pts:
+            inp[r, c] = 0
+        return inp, full
+
+    tr = [
+        make_diag_pair(6, 6, [(0, 0), (1, 1), (2, 2), (4, 5), (5, 4)]),
+        make_diag_pair(5, 5, [(0, 1), (2, 0), (3, 3), (4, 2)]),
+    ]
+    prog = synthesize_sana_arc_program(tr)
+    assert prog is not None
+    name, fn = prog
+    assert "diag_plus" in name or "lattice" in name
+    test_in, test_out = make_diag_pair(7, 7, [(0, 0), (3, 3), (6, 6), (2, 5)])
+    assert np.array_equal(fn(test_in), test_out)
+
+    # 2. Non-zero background gauge transfer (bg=8) + exact hole filling (distinct ring sizes + exterior dot)
+    def make_hole_pair(H, W, r0, r1, c0, c1, bg=8, border=2, hole=4):
+        inp = np.full((H, W), bg, dtype=int)
+        inp[r0 : r1 + 1, c0 : c1 + 1] = border
+        inp[r0 + 1 : r1, c0 + 1 : c1] = bg
+        inp[0, 0] = border  # exterior dot prevents rank/area shortcut
+        out = inp.copy()
+        out[r0 + 1 : r1, c0 + 1 : c1] = hole
+        return inp, out
+
+    prog2 = synthesize_sana_arc_program([
+        make_hole_pair(6, 6, 1, 4, 1, 4),
+        make_hole_pair(7, 7, 2, 5, 1, 5),
+    ])
+    assert prog2 is not None
+    name2, fn2 = prog2
+    assert "bg_gauge(8)" in name2 and "fill_holes" in name2
+    t_in, t_out = make_hole_pair(8, 8, 2, 6, 2, 6)
+    assert np.array_equal(fn2(t_in), t_out)
+
+

@@ -1,11 +1,28 @@
 {
   "training_400": {
     "n_tasks": 400,
-    "n_admitted": 86,
-    "n_heldout_solved": 74,
-    "solve_rate_pct": 18.5,
-    "precision_when_admitted_pct": 86.05,
-    "elapsed_sec": 11.43,
+    "n_admitted": 135,
+    "n_heldout_solved": 123,
+    "solve_rate_pct": 30.75,
+    "precision_when_admitted_pct": 91.11,
+    "elapsed_sec": 11.06,
+    "top_families": {
+      "panels": 14,
+      "tile": 12,
+      "recolor": 9,
+      "color_stat": 5,
+      "connect_aligned": 5,
+      "recolor_by_area_rank_desc": 3,
+      "lattice_rect": 3,
+      "crop_nz": 3,
+      "morph": 3,
+      "hollow_interior4": 3,
+      "sym_crop_patch": 3,
+      "bg_gauge": 3,
+      "marker_stamp": 3,
+      "kronecker_self": 2,
+      "fill_holes": 2
+    },
     "solved_sample": [
       {
         "task": "007bbfb7.json",
@@ -14,6 +31,30 @@
       {
         "task": "00d62c1b.json",
         "program": "fill_holes(c=4)"
+      },
+      {
+        "task": "017c7c7b.json",
+        "program": "recolor(periodic_extend(9,3))"
+      },
+      {
+        "task": "0520fde7.json",
+        "program": "panels[sep5]_and(c=2)"
+      },
+      {
+        "task": "05269061.json",
+        "program": "lattice_diag_plus(m=0)"
+      },
+      {
+        "task": "05f2a901.json",
+        "program": "attract(2->8)"
+      },
+      {
+        "task": "08ed6ac7.json",
+        "program": "recolor_by_area_rank_desc(diag=False)"
+      },
+      {
+        "task": "0a938d79.json",
+        "program": "periodic_stripes_seeds"
       },
       {
         "task": "0b148d64.json",
@@ -25,7 +66,19 @@
       },
       {
         "task": "0dfd9992.json",
-        "program": "periodic_repair(m=0)"
+        "program": "lattice_rect(m=0)"
+      },
+      {
+        "task": "137eaa0f.json",
+        "program": "superpose_anchor(c=5)"
+      },
+      {
+        "task": "1a07d186.json",
+        "program": "attract_dots_bars(drop)"
+      },
+      {
+        "task": "1b2d62fb.json",
+        "program": "panels[sep1]_nor(c=8)"
       },
       {
         "task": "1c786137.json",
@@ -44,12 +97,16 @@
         "program": "color_stat(least_common_crop)"
       },
       {
+        "task": "1f876c06.json",
+        "program": "connect_aligned_diag(self)"
+      },
+      {
         "task": "22168020.json",
         "program": "connect_aligned(self)"
       },
       {
         "task": "22eb0ac0.json",
-        "program": "connect_aligned(self)"
+        "program": "broadcast_row"
       },
       {
         "task": "23b5c85d.json",
@@ -60,95 +117,186 @@
         "program": "connect_aligned(c=3)"
       },
       {
+        "task": "25ff71a9.json",
+        "program": "translate(1,0,wrap=False,c=None)"
+      },
+      {
+        "task": "272f95fa.json",
+        "program": "quotient_lift(sep=8)[local_cross5_ca(rules=9)]"
+      },
+      {
         "task": "28bf18c6.json",
         "program": "tile(h_tile2)(crop_nz)"
       },
       {
         "task": "29ec7d0e.json",
-        "program": "periodic_repair(m=0)"
+        "program": "lattice_rect(m=0)"
       },
       {
-        "task": "3906de3d.json",
-        "program": "gravity(up)"
+        "task": "31aa019c.json",
+        "program": "outline8(c=2)(color_stat(least_common_keep))"
       },
       {
-        "task": "3af2c5a8.json",
-        "program": "tile(quad_mirror)"
+        "task": "3428a4f5.json",
+        "program": "panels[sep4]_xor(c=3)"
       },
       {
-        "task": "3c9b0459.json",
-        "program": "rot180"
+        "task": "3618c87e.json",
+        "program": "translate(2,0,wrap=False,c=1)"
+      }
+    ],
+    "failed_admitted_sample": [
+      {
+        "task": "1caeab9d.json",
+        "program": "align_row(anchor=1)"
       },
       {
-        "task": "40853293.json",
-        "program": "connect_aligned(self)"
+        "task": "25d8a9c8.json",
+        "program": "recolor(filter4(remove_small2))"
       },
       {
-        "task": "4258a5f9.json",
-        "program": "outline8(c=1)"
+        "task": "39a8645d.json",
+        "program": "obj8(smallest)"
       },
       {
-        "task": "42a50994.json",
-        "program": "filter8(remove_dots)"
+        "task": "44f52bb0.json",
+        "program": "local_bg_gauge[recolor(downscale_sample(3,3))]"
       },
       {
-        "task": "4347f46a.json",
-        "program": "hollow_interior(0)"
+        "task": "5582e5ca.json",
+        "program": "recolor(pad_extend_border_corners(color_stat(least_common_crop)))"
       },
       {
-        "task": "46442a0e.json",
-        "program": "tile(quad_rot)"
+        "task": "7e0986d6.json",
+        "program": "recolor(morph(erode_orth_lt2,maj,it=False))"
       },
       {
-        "task": "496994bd.json",
-        "program": "sym_repair(v,m=0)"
+        "task": "a699fb00.json",
+        "program": "morph(fill_opp_orth,c=2,it=False)"
       },
       {
-        "task": "4c4377d9.json",
-        "program": "tile(v_mirror_t)"
+        "task": "b230c067.json",
+        "program": "recolor_by_is_unique_shape(diag=False)"
+      },
+      {
+        "task": "b8825c91.json",
+        "program": "sym_repair(h,m=4)"
+      },
+      {
+        "task": "b9b7f026.json",
+        "program": "recolor(collapse_stripes_h(color_stat(most_common_keep)))"
+      },
+      {
+        "task": "d9fac9be.json",
+        "program": "summary(1x1,smallest_obj_col)"
+      },
+      {
+        "task": "de1cd16c.json",
+        "program": "recolor(obj4(smallest))"
       }
     ],
     "failed_admitted_count": 12
   },
   "evaluation_400": {
     "n_tasks": 400,
-    "n_admitted": 30,
-    "n_heldout_solved": 26,
-    "solve_rate_pct": 6.5,
-    "precision_when_admitted_pct": 86.67,
-    "elapsed_sec": 19.4,
+    "n_admitted": 55,
+    "n_heldout_solved": 50,
+    "solve_rate_pct": 12.5,
+    "precision_when_admitted_pct": 90.91,
+    "elapsed_sec": 19.27,
+    "top_families": {
+      "panels": 13,
+      "lattice_rect": 5,
+      "sym_crop_patch": 3,
+      "connect_aligned": 2,
+      "recolor_by_holes": 2,
+      "tile": 2,
+      "recolor": 2,
+      "d4_moore3x3_ca": 2,
+      "bg_gauge": 2,
+      "quotient_lift": 2,
+      "sym_repair": 2,
+      "dedup_grid": 2,
+      "summary": 1,
+      "kronecker_self": 1,
+      "rigid_gravity": 1
+    },
     "solved_sample": [
       {
         "task": "070dd51e.json",
         "program": "connect_aligned(self)"
       },
       {
+        "task": "0a2355a6.json",
+        "program": "recolor_by_holes(diag=False)"
+      },
+      {
         "task": "0c786b71.json",
-        "program": "tile(quad_mirror)(rot180)"
+        "program": "tile(quad_mirror_tl)"
+      },
+      {
+        "task": "0c9aba6e.json",
+        "program": "panels[sep7]_nor(c=8)"
+      },
+      {
+        "task": "195ba7dc.json",
+        "program": "panels[sep2]_or(c=1)"
+      },
+      {
+        "task": "1a2e2828.json",
+        "program": "recolor(collapse_stripes_h(color_stat(least_common_keep)))"
       },
       {
         "task": "1d0a4b61.json",
-        "program": "periodic_repair(m=0)"
+        "program": "lattice_rect(m=0)"
+      },
+      {
+        "task": "281123b4.json",
+        "program": "panels[sep3](overlay(2, 3, 0, 1))"
+      },
+      {
+        "task": "3194b014.json",
+        "program": "summary(3x3,largest_obj_col)"
       },
       {
         "task": "31d5ba1a.json",
-        "program": "split_v_xor(c=6)"
+        "program": "panels[half_v]_xor(c=6)"
       },
       {
         "task": "34b99a2b.json",
-        "program": "panels_xor(c=2)"
+        "program": "panels[sep4]_xor(c=2)"
+      },
+      {
+        "task": "37d3e8b2.json",
+        "program": "recolor_by_holes(diag=False)"
+      },
+      {
+        "task": "506d28a5.json",
+        "program": "panels[sep4]_or(c=3)"
       },
       {
         "task": "5b6cbef5.json",
         "program": "kronecker_self"
       },
       {
+        "task": "5d2a5c43.json",
+        "program": "panels[sep1]_or(c=8)"
+      },
+      {
+        "task": "5ffb2104.json",
+        "program": "rigid_gravity(right)"
+      },
+      {
         "task": "60c09cac.json",
         "program": "upscale(2,2)"
       },
       {
+        "task": "66e6c45b.json",
+        "program": "d4_moore3x3_ca(rules=3)"
+      },
+      {
         "task": "66f2d22f.json",
-        "program": "split_h_nor(c=5)"
+        "program": "panels[half_h]_nor(c=5)"
       },
       {
         "task": "67b4a34d.json",
@@ -159,8 +307,24 @@
         "program": "downscale_nz_mode(2,2)"
       },
       {
+        "task": "7c8af763.json",
+        "program": "bg_gauge(5)[recolor_by_marker(base=5,keep)]"
+      },
+      {
         "task": "833dafe3.json",
-        "program": "tile(quad_mirror)(rot180)"
+        "program": "tile(quad_mirror_tl)"
+      },
+      {
+        "task": "84db8fc4.json",
+        "program": "recolor(fill_holes(c=2))"
+      },
+      {
+        "task": "84f2aca1.json",
+        "program": "d4_moore3x3_ca(rules=12)"
+      },
+      {
+        "task": "8a371977.json",
+        "program": "quotient_lift(sep=1)[local_cross5_ca(rules=9)]"
       },
       {
         "task": "903d1b4a.json",
@@ -171,54 +335,36 @@
         "program": "mobj(most_colors)"
       },
       {
+        "task": "9c56f360.json",
+        "program": "gravity(left,wall=8)"
+      },
+      {
         "task": "9ddd00f0.json",
         "program": "sym_repair(d4_full,m=0)"
-      },
-      {
-        "task": "aa18de87.json",
-        "program": "connect_aligned(c=2)"
-      },
-      {
-        "task": "ae58858e.json",
-        "program": "recolor_by_area(diag=False)"
-      },
-      {
-        "task": "c663677b.json",
-        "program": "periodic_repair(m=0)"
-      },
-      {
-        "task": "ca8f78db.json",
-        "program": "periodic_repair(m=0)"
-      },
-      {
-        "task": "ce8d95cc.json",
-        "program": "dedup_grid"
-      },
-      {
-        "task": "d19f7514.json",
-        "program": "split_v_or(c=4)"
-      },
-      {
-        "task": "e1baa8a4.json",
-        "program": "dedup_grid"
-      },
-      {
-        "task": "e345f17b.json",
-        "program": "split_h_nor(c=4)"
-      },
-      {
-        "task": "e66aafb8.json",
-        "program": "sym_crop_patch(v,m=0)"
-      },
-      {
-        "task": "e95e3d8e.json",
-        "program": "periodic_repair(m=0)"
-      },
-      {
-        "task": "f4081712.json",
-        "program": "sym_crop_patch(v,m=3)"
       }
     ],
-    "failed_admitted_count": 4
+    "failed_admitted_sample": [
+      {
+        "task": "642d658d.json",
+        "program": "recolor(collapse_stripes_h)"
+      },
+      {
+        "task": "64a7c07e.json",
+        "program": "shift_by_size(right)"
+      },
+      {
+        "task": "929ab4e9.json",
+        "program": "sym_repair(hv,m=2)"
+      },
+      {
+        "task": "bf699163.json",
+        "program": "bg_gauge(5)[recolor(color_stat(least_common_crop))]"
+      },
+      {
+        "task": "e88171ec.json",
+        "program": "local_bg_gauge[d4_moore3x3_ca(rules=98)]"
+      }
+    ],
+    "failed_admitted_count": 5
   }
 }
