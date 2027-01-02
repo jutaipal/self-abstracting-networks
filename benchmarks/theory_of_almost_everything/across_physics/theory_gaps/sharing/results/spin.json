@@ -1,0 +1,120 @@
+{
+ "target1": {
+  "contrast": 2375,
+  "halfwidth": {
+   "1": 614.0,
+   "2": 1227.0,
+   "4": 2453.0
+  },
+  "excludes_zero": {
+   "1": true,
+   "2": true,
+   "4": false
+  },
+  "minus_single": [
+   -28,
+   2347
+  ]
+ },
+ "target2": {
+  "contrast": 3879,
+  "halfwidth": {
+   "1": 683.0,
+   "2": 1365.0,
+   "4": 2729.0
+  },
+  "excludes_zero": {
+   "1": true,
+   "2": true,
+   "4": true
+  },
+  "minus_single": [
+   290,
+   4169
+  ]
+ },
+ "target3": {
+  "contrast": 3542,
+  "halfwidth": {
+   "1": 323.0,
+   "2": 645.0,
+   "4": 1289.0
+  },
+  "excludes_zero": {
+   "1": true,
+   "2": true,
+   "4": true
+  },
+  "minus_single": [
+   -59,
+   3483
+  ]
+ },
+ "target4": {
+  "contrast": 1605,
+  "halfwidth": {
+   "1": 1669.0,
+   "2": 3337.0,
+   "4": 6673.0
+  },
+  "excludes_zero": {
+   "1": false,
+   "2": false,
+   "4": false
+  },
+  "minus_single": [
+   -137,
+   1468
+  ]
+ },
+ "targets1_2": {
+  "contrast": 1504,
+  "halfwidth": {
+   "1": 1297.0,
+   "2": 2592.0,
+   "4": 5182.0
+  },
+  "excludes_zero": {
+   "1": true,
+   "2": false,
+   "4": false
+  },
+  "observed": [
+   301,
+   2676,
+   3445,
+   7324
+  ],
+  "predicted": [
+   -1203,
+   4180,
+   4949,
+   5820
+  ]
+ },
+ "targets3_4": {
+  "contrast": -1937,
+  "halfwidth": {
+   "1": 1992.0,
+   "2": 3982.0,
+   "4": 7962.0
+  },
+  "excludes_zero": {
+   "1": false,
+   "2": false,
+   "4": false
+  },
+  "observed": [
+   249,
+   3791,
+   3087,
+   4692
+  ],
+  "predicted": [
+   2186,
+   1854,
+   1150,
+   6629
+  ]
+ }
+}
