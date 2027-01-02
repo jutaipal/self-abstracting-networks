@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Minimum information for nested prediction](substrate/retention/README.md) tests the 100 ms forecast on 45 measured pendulum runs. Exact finite training minima coexist with errors at unseen lengths.
+
 [Finite observer experiments and review of Gemini’s universe](substrate/README.md) test apparatus controls, simulated physics and [nested abstraction](substrate/Nesting.md).
 
 [Identical actuator operations and the cost of preparation](matched/README.md) proves one-bit decision bounds and tests the minimum fixed and adaptive policies on a finite controller and live CPU deadlines.

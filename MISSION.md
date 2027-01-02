@@ -213,3 +213,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## 2 January 2027 — which abstractions predict the next state?
 
 [Finite observer experiments](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/README.md) on rsgl-replicated-graph-injection and [review of nested compression](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/Nesting.md) from unified-self-abstractor-api. Require independently bounded apparatus effects before attributing a remote response. Test prediction after coarse-graining on microstates that share coarse labels. All 78 label assignments with matched margins have the same code length. A later observable needs a rule transferable across scales.
+
+### Nested prediction on measured trajectories · 2 January 2027
+
+[Predictive retention](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/retention/README.md) on rsgl-replicated-graph-injection certifies 8, 6 and 4 bits per two-angle training message given a shared decoder at 50, 100 and 200 mrad. All 18 new-length runs missed the finest tolerance at least once. Use new independent trajectories to test whether reserving a margin improves whole-run coverage at matched table and message costs.
