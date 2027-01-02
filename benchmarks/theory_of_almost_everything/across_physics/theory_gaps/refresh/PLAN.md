@@ -1,0 +1,14 @@
+# Origin of the refresh in the eight-state experiment
+
+2 January 2027. Baseline 09e8c0a631d4cfeabe127a85a333ab8347dc2061.
+Continue [the finite machine](../half_step/README.md). Nothing below presupposes a wave equation or a physical gravity coupling. No changes to upstream files or the general search engine.
+
+## Predictions to challenge
+
+1. U and V preserve a system of signed coordinates. Fresh signs can have equal individual laws but different correlation. Seek an all-word and adaptive impossibility proof and a reversible extra operation enabling recovery. Condition on the previous visible sign and use a fresh draw on each trial, without replaying the other hidden signs.
+2. Allow independent internal commands to bias a candidate field input G, the observer's own memory input O, and, only in an expanded apparatus, a separate interface input I. Each requested binary sign is delivered with probability 3/4. Derive what can be learned about an arbitrary finite response table from crossed measurements. Separate a joint function of G and O from a new input arriving at I. Look for exact causal counterfeits.
+3. Finite design task. A single unknown projection (first sign, second sign or parity) responds to G, O, I or the product GO, with unknown fixed polarity. Include a no-response control. The other sign is randomized so that the untargeted projections stay fair in expectation. In units of positive counts per 64, opposite commands change the target by 16 to 32 for a single input and 16 for the product. Compare paired settings with the same readout operation, cancelling any constant offset. Each arm has absolute error at most 3 in the bounded test. Check the touching case 4. Charge commands, settings and comparisons separately. Test the need for crossing, each control and access to the extra operation.
+4. Let the existing urH-ASA writer search finite action words and choose contrasts before observing any outcomes. Check its minimum independently, per projection and across unknown placement. Freeze choices in git before sampling. Distinguish limitations of this restricted menu from algebraic impossibility.
+5. Confirm using independent random input signs, pads and attenuation, starting from the actual reset. Use 128 and 1024 trials per setting, 64 replicates of each of 12 positive classes and the null, seeds 710231 and 710299 respectively for two independent panels at each size. Pair controls within panels. Record raw sufficient counts, exact calls, ambiguity, rejection and false calls. Include a shuffled-setting null preserving balanced blocks, an observationally identical misrouted source and out-of-class mixtures. Check the full rerun byte for byte. The deterministic error guarantee is conditional, not a sampling guarantee.
+
+Only a selective independently validated control has a named physical interpretation. An internal observer seeing the same conditional distributions cannot infer the ultimate producer of the tape.
