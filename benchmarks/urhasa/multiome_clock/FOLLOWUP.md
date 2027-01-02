@@ -1,0 +1,7 @@
+# Diagnostics after reading the neural baseline
+
+The paired clocks have weak within-visit correlation in the neural data. The full map beat one direction at all eight visits, but technical covariation could contribute. In addition to the fixed comparisons in PLAN.md:
+
+1. Examine the rank spectrum (1,2,4,8,16,32,64,128) at the original ridge under the original adjustment and a stricter regression removing both assays' log depths and detected-feature fractions, all squares and cross products. The latter is a conditional diagnostic with access to target library QC. It may remove real biology. No optimisation on the rank sweep. Use known rank-0, rank-1 and rank-8 simulations as checks.
+2. Stress-test the temporal lead by comparing endpoint progress after changing the cell-count threshold and by comparing endpoint projection with a different progress measure, distance to the starting state divided by the sum of distances to the two states.
+3. As a separate executable SAN example inside the neural cohort, hold out an entire visit. In each rotation use four other visits for training maps, one each for SC fitting, screening and gate confirmation. Use chronological order after dropping the test visit, assigning indices [0,2,4,6] to train, [1] to SC, [3] to screen and [5] to confirm. Use training-only feature selection. Reuse no fitted rule across rotations. This exercise is exploratory because these visits already informed our baseline report. It is distinct from transferring an independent study's rule.
