@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Kael’s Wigner example and past-only warnings](substrate/warning/README.md) tests the two-language cost argument and asks which additional observations can avert a forecast error.
+
 [Minimum extra bits including model cost](substrate/transfer/README.md) tests a training-only reserve on an independent smartphone pendulum experiment. The conditional prediction succeeded on six new trials at 20–30 s and failed the earlier-window stress test.
 
 [Minimum information for nested prediction](substrate/retention/README.md) tests the 100 ms forecast on 45 measured pendulum runs. Exact finite training minima coexist with errors at unseen lengths.

@@ -221,3 +221,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ### Paying for unseen trajectories · 2 January 2027
 
 [Model and message costs](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/transfer/README.md) on rsgl-replicated-graph-injection. Lean rules out a universal training-only price and certifies 11/9/6 bits conditional on a 337 mm/s² forecast bound. Six new smartphone pendulum trials passed at 20–30 s. At 5–15 s none of the 66 frozen models could satisfy all tolerances. Test causal detection of envelope failures on new releases, charging extra sensors, model storage and abstentions.
+
+### Warnings and observation costs · 2 January 2027
+
+[Two-language audit and past-only warnings](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/warning/README.md) on rsgl-replicated-graph-injection. At e = 3 wrist sensor counts a selective reading saved 13,894 bits versus always updating at the cost of 59 more misses. Even per-step hindsight cannot satisfy all cases with the offered forecasts. Test added predictability from a different measured axis on unseen people.
