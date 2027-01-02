@@ -1,24 +1,7 @@
-"""
-san/recursive_universal/lean_projector.py
-=========================================
-Automatic `GraphLan -> Lean 4` Theorem Projector & Specification-Fidelity Auditor.
+"""Use the fitted solver and its GraphProgram for certified projection.
 
-Closes the loop between:
-  1. Blind empirical discovery by `RecursiveSCurHASA` (`GraphLanVM`) from raw
-     numerical / graph data (zero symbolic hints!),
-  2. Exact rational/integer coefficient snapping of the discovered `#G{...}` wire,
-  3. Automatic emission of a constructive Lean 4.16.0 theorem + proof module
-     (zero `sorry`, zero `Classical.choice`, `-DwarningAsError=true`), AND
-  4. **Executable Specification-Fidelity Audit** (answering "does the Lean 4
-     theorem actually represent the original problem?"):
-       - Ground every Lean 4 theorem directly in transparent, computable finite
-         definitions (explicit `Nat` sums, explicit `Fin 6 -> Fin 6 -> Bool`
-         adjacency matrices, exact integer polynomial recurrences), NEVER opaque
-         stipulated axioms, AND
-       - Differential-test Lean 4 `#eval` outputs against the raw Python problem
-         oracle across 100% of sampled inputs before certifying fidelity!
+Coefficient-based examples are separate and never certify a learned graph.
 """
-
 from __future__ import annotations
 
 import math
@@ -29,12 +12,18 @@ from typing import Callable, Dict, List, Sequence, Tuple
 
 import numpy as np
 
+from .graph_certificate import CertificateRejected, emit_and_verify_graph
 from .graphlan import GraphLanVM, GraphProgram, build_recursive_solver_graphlan, project_to_interpretable
+
+
+# The public projection entry point now requires (engine, graph, X, out_path).
+# A compact display wire and a fitted polynomial cannot certify a model.
+emit_and_verify_lean4_projections = emit_and_verify_graph
 
 
 @dataclass
 class ProjectionAudit:
-    """Complete verification record of a GraphLan -> Lean 4 projection."""
+    """Audit of the independent mathematical examples only."""
     lean_file: str
     lean_exit_code: int
     axioms_clean: bool
@@ -47,7 +36,7 @@ class ProjectionAudit:
 
 def snap_integer_poly(X_raw: np.ndarray, y: np.ndarray, deg: int, tol: float = 1e-4) -> Tuple[List[int], float]:
     """
-    Given a blind GraphLan discovery of polynomial depth `deg`, solve exact
+    For a specified polynomial degree `deg`, solve
     least-squares on raw powers `[1, x, ..., x^deg]` and snap to exact integers
     iff max residual < tol (zero hand-coding of coefficients!).
     """
@@ -61,7 +50,7 @@ def snap_integer_poly(X_raw: np.ndarray, y: np.ndarray, deg: int, tol: float = 1
     return snapped, max_err
 
 
-def emit_and_verify_lean4_projections(
+def emit_and_verify_formula_examples(
     cheb2_coefs: Sequence[int],
     cheb3_coefs: Sequence[int],
     faulhaber3_coefs: Sequence[int],
@@ -69,23 +58,8 @@ def emit_and_verify_lean4_projections(
     discovered_wires: Dict[str, str],
 ) -> ProjectionAudit:
     """
-    Emit a standalone, 100% constructive Lean 4.16.0 module containing:
-      1. Chebyshev (St. Petersburg, 1854) exact T_2 & T_3 algebraic-trig wormhole
-         identities — using the EXACT integer coefficients discovered blindly by
-         `GraphLanVM` (`cheb2_coefs`, `cheb3_coefs`)!
-      2. Nicomachus-Faulhaber Depth-3 cubic-sum identity — using the EXACT
-         quartic polynomial discovered blindly by `GraphLanVM` (`faulhaber3_coefs`),
-         proved universally for ALL `n : Nat` by structural induction!
-      3. Weisfeiler-Leman (Moscow, 1968) 1-WL Graph Equivalence Compression &
-         Blindness Theorem on explicit `Fin 6 -> Fin 6 -> Bool` adjacency matrices
-         for Benzene (`C_6`) vs. Two Disjoint Triangles (`K_3 ⊔ K_3`):
-           - Proves by induction on `t : Nat` that 1-WL color refinement assigns
-             the EXACT SAME color to every vertex of `C_6` and `K_3 ⊔ K_3` at ALL
-             depths `t`, collapsing them into ONE equivalence class!
-           - Proves constructively that the Depth-3 local triangle seam (`A^3`
-             diagonal trace = directed 3-cycles) strictly separates them
-             (`0 ≠ 12`), breaking the 1-WL / GNN blindness barrier!
-      4. Executable `#eval` specification-fidelity probes checked against Python!
+    Verify only the supplied integer formulas and two fixed finite graphs.
+    Wires are provenance comments, never model certificates.
     """
     c2_0, c2_1, c2_2 = cheb2_coefs
     c3_0, c3_1, c3_2, c3_3 = cheb3_coefs
@@ -94,7 +68,7 @@ def emit_and_verify_lean4_projections(
     lean_src = f"""/-
   GraphLanProjectedMathAndWeisfeilerLemanTheory.lean
   ==============================================================================
-  AUTO-PROJECTED from blind `RecursiveSCurHASA` (`GraphLanVM`) discoveries!
+  Independent formula examples. See the separate graph certificates for model fidelity.
 
   Discovered GraphLan Wires:
     - Chebyshev T_2 (St. Petersburg 1854): {discovered_wires.get('cheb2', '')}
@@ -118,16 +92,16 @@ def chebRec (x : Int) : Nat → Int
   | 1 => x
   | n + 2 => 2 * x * chebRec x (n + 1) - chebRec x n
 
-/-- Blindly discovered GraphLan polynomial for `T_2(x)` (snapped coefficients `{list(cheb2_coefs)}`). -/
+/-- Independently fitted polynomial for `T_2(x)` (snapped coefficients `{list(cheb2_coefs)}`). -/
 def graphlanT2 (x : Int) : Int :=
   ({c2_0} : Int) + ({c2_1} : Int) * x + ({c2_2} : Int) * (x * x)
 
-/-- Blindly discovered GraphLan polynomial for `T_3(x)` (snapped coefficients `{list(cheb3_coefs)}`). -/
+/-- Independently fitted polynomial for `T_3(x)` (snapped coefficients `{list(cheb3_coefs)}`). -/
 def graphlanT3 (x : Int) : Int :=
   ({c3_0} : Int) + ({c3_1} : Int) * x + ({c3_2} : Int) * (x * x) + ({c3_3} : Int) * (x * x * x)
 
 /-- **Theorem 1a (`graphlan_recovers_chebyshev_T2`):**
-    For ALL integers `x`, the blind GraphLan formula `graphlanT2 x` equals the
+    For ALL integers `x`, the fitted formula `graphlanT2 x` equals the
     exact Chebyshev recurrence `chebRec x 2`! -/
 theorem graphlan_recovers_chebyshev_T2 (x : Int) :
     graphlanT2 x = chebRec x 2 := by
@@ -138,7 +112,7 @@ theorem graphlan_recovers_chebyshev_T2 (x : Int) :
   omega
 
 /-- **Theorem 1b (`graphlan_recovers_chebyshev_T3`):**
-    For ALL integers `x`, the blind GraphLan formula `graphlanT3 x` equals the
+    For ALL integers `x`, the fitted formula `graphlanT3 x` equals the
     exact Chebyshev recurrence `chebRec x 3`! -/
 theorem graphlan_recovers_chebyshev_T3 (x : Int) :
     graphlanT3 x = chebRec x 3 := by
@@ -167,13 +141,13 @@ def sumCubes : Nat → Nat
   | 0 => 0
   | n + 1 => sumCubes n + (n + 1) * (n + 1) * (n + 1)
 
-/-- Blindly discovered GraphLan quartic for `4 * S_3(n)` (snapped coefficients `{list(faulhaber3_coefs)}`). -/
+/-- Independently fitted quartic for `4 * S_3(n)` (snapped coefficients `{list(faulhaber3_coefs)}`). -/
 def graphlan4SumCubes (n : Nat) : Nat :=
   {f0} + {f1} * n + {f2} * (n * n) + {f3} * (n * n * n) + {f4} * (n * n * n * n)
 
 /-- **Theorem 2 (`graphlan_recovers_nicomachus_faulhaber_all_n`):**
     Proved universally for ALL `n : Nat` by induction: `4 * sumCubes n` equals
-    the exact Depth-3 quartic discovered blindly by `GraphLanVM` (which equals
+    the separately fitted quartic (which equals
     `n^2 * (n + 1)^2`, i.e., `(sum_{{k=0}}^n k)^2`)! -/
 theorem graphlan_recovers_nicomachus_faulhaber_all_n (n : Nat) :
     4 * sumCubes n = graphlan4SumCubes n := by

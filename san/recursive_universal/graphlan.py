@@ -67,6 +67,13 @@ class GraphProgram:
     intercept: float = 0.0
     weights: Tuple[float, ...] = ()
     feature_names: Tuple[str, ...] = ()
+    # Per raw column (mean, std, lower, upper). Compact wires are display-only.
+    whitening: Tuple[Tuple[float, float, float, float], ...] = ()
+
+    # Optional second readout over the first k standardized columns, their
+    # uncentered squares and cross products. Beta includes its own intercept.
+    tail_cols: int = 0
+    tail_beta: Tuple[float, ...] = ()
 
     def to_compact_wire(self) -> str:
         """Serialize into ultra-compact, unreadable GraphLan wire string."""
@@ -131,7 +138,10 @@ def compile_seams_to_graphlan(
     d = solver._n_raw_features
     seams = report.accepted_seams
     beta = solver._beta
-    assert beta is not None
+    if beta is None or solver._whiten_params is None:
+        raise ValueError("Fit the solver before compiling a graph")
+    if len(beta) != len(seams) + 1 or seams != solver._accepted_seams:
+        raise ValueError("Report does not describe the currently fitted seams")
 
     # Only emit raw input nodes ACTUALLY referenced by accepted seams (dead-node elimination!)
     raw_used = set()
@@ -179,6 +189,8 @@ def compile_seams_to_graphlan(
             nodes.append(GNode(nid, "C", mapped, param=sp.param))
         elif sp.kind == "dual_sin":
             nodes.append(GNode(nid, "N", mapped, param=sp.param))
+        else:
+            raise ValueError(f"Unsupported seam {sp.kind!r}")
         col_to_nid[d + s_idx] = nid
         seam_nids.append(nid)
 
@@ -189,8 +201,11 @@ def compile_seams_to_graphlan(
     return GraphProgram(
         name=report.universe_name,
         nodes=nodes,
-        intercept=round(float(beta[0]), 4),
-        weights=tuple(round(float(w), 4) for w in beta[1:]),
+        intercept=float(beta[0]),
+        weights=tuple(float(w) for w in beta[1:]),
+        whitening=tuple(tuple(map(float, col)) for col in zip(*solver._whiten_params)),
+        tail_cols=solver._l2_tail_cols,
+        tail_beta=(() if solver._l2_tail_beta is None else tuple(map(float, solver._l2_tail_beta))),
         feature_names=fnames,
     )
 
