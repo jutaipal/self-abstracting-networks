@@ -23,7 +23,8 @@ raise SystemExit(not unittest.TextTestRunner().run(suite).wasSuccessful())
 PY
 python3 -m benchmarks.urhasa.online.run "$out"
 python3 -m benchmarks.urhasa.online.quotas > "$out/quotas.tsv"
-for f in quotas.tsv budget.tsv worlds.tsv summary.tsv policies.json.gz; do
+python3 "$root/online/continuous.py" > "$out/continuous.tsv"
+for f in continuous.tsv quotas.tsv budget.tsv worlds.tsv summary.tsv policies.json.gz; do
     cmp "$root/online/results/$f" "$out/$f"
 done
 echo "Lean audit, focused tests and online policy records matched."

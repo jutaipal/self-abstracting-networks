@@ -212,6 +212,32 @@ Persistent faults can increase mean correct coverage while also making
 false certification much more frequent. Agreement alone is poor
 protection against this failure.
 
+### Continuous risk check · 2 January 2027
+
+The [follow-up audit](continuous.py) uses the four saved ten-unit
+policies without refitting. It covers every independent flip probability
+from zero through one half and all 32 hidden worlds. The joint event
+includes exclusion of truth at any prefix, an error count or rate above
+its reported upper bound, or any terminal translation exceeding e.
+
+- The worst joint risk has supremum **1.8683%** (rounded), below the
+  stated 10% risk budget.
+- The largest probability of any invalid terminal translation was
+  **7/512 = 1.3671875%** across both tolerances. For exact translation
+  alone the continuous maximum was about **1.212865%**, above the
+  five-point grid maximum of **1.171875%** for that same event.
+
+For each halted answer path, pad the unused positions with all binary
+suffixes. Conditional on exactly k flips among ten, all such strings
+are equally probable. The fractions entering the event at each k are
+the Bernstein coefficients of its probability polynomial. Split the
+interval at each rate cutoff, so the event is fixed within each piece.
+Rational subdivision then bounds each supremum to within 10⁻⁹, including
+one-sided limits. The [128 saved rows](results/continuous.tsv) report
+lower and upper endpoints as exact fractions. The check also reproduces
+all 640 independent-channel grid values for invalid translations.
+Shared, persistent faults remain outside this guarantee.
+
 ## Reproduction and limitations
 
 [Theory](https://github.com/jutaipal/self-abstracting-networks/commit/d53732c397476273bc03ef406fdff4a273f771a4)
