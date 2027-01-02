@@ -1,0 +1,7 @@
+'Retention.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.boxCriterion' depends on axioms: [propext, Quot.sound]
+'Retention.ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Retention.scalarMinimum' depends on axioms: [propext, Quot.sound]
+'Retention.unknownFuture' depends on axioms: [propext, Quot.sound]
