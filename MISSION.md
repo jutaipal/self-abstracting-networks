@@ -237,3 +237,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ### Exception density · 2 January 2027
 
 [Exact scale invariance](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/density/README.md) on rsgl-replicated-graph-injection leaves a free microscopic bias even under one fixed reversible transformation. Require an independent prediction of correlations and compare costs with a whole-record subset code.
+
+### Stationary bias · 2 January 2027
+
+[Time updates and observed bias](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/bias/README.md) on rsgl-replicated-graph-injection. Changing the count of ones forces fairness among full-support independent identically distributed invariant binary laws under reversible updates. With a fixed 12-symbol orbit two readouts select different spatial group sizes. Test independently justified readouts.

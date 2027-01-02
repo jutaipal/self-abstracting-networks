@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Deriving bias from microscopic time evolution](substrate/bias/README.md) identifies when stationarity forces fair bits and tests the sensitivity of spatial MDL to observation.
+
 [Does scale invariance set exception density?](substrate/density/README.md) gives a reversible counterexample preserving every finite-word probability at multiple densities.
 
 [Can two-language MDL select eight alternatives?](substrate/eight/README.md) derives a conditional threshold and gives equally balanced counterexamples selecting other ranks.
