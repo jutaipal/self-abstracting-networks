@@ -2,6 +2,8 @@
 
 [Illustrated research brief](Predicting_the_whole.pdf) · [Protocol](PROTOCOL.md) · [Prediction results](results/performance.json) · [Exact byte counts](results/costs.json) · [Independent replay and controls](results/audit.json)
 
+[2 January follow-up on the compositional theory](MARGIN_AUDIT.md) · Checking the quarter of cases with the closest predicted scores found 121 of 125 changed decisions in A and 109 of 109 in B. Most squared score error lay outside that group.
+
 1 January 2027 · SAN `math-graph-rank-splits` · J. Taipale and Codex (GPT-6) · CPU pilot on archived float32 classifiers. Baseline [010c79bc](https://github.com/jutaipal/self-abstracting-networks/commit/010c79bc827f408ed91588555f237597a4ca80ae) · [locked results](https://github.com/jutaipal/self-abstracting-networks/commit/0a1ee607991c758a70640e4d87de00f01d57dfb3). SHA-256 of `costs.json` is `3a284dec49b4deb4cffe927483225904a467fe15fea21ee5fcc6caa3b4dc3aea`.
 
 **Finding.** Given two sets of digit scores, two nonlinear features predicted the remaining error after a fixed correction better than a linear readout in all 16 trained recipients on the centre split. Their predictions alone changed 125 of 2,856 decisions in group A. Storing the uncertainty that remained recovered every original float32 score. This saved 5.45% against a direct compressed score stream when both sets of scores were already available. Linear coding saved more on this short stream. Sending the parts, or retaining a network to produce them, erased the saving.
