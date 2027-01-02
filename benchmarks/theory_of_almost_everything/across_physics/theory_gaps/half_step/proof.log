@@ -1,0 +1,102 @@
+san/hasa/urhasa/__init__.py: OK
+san/hasa/urhasa/terms.py: OK
+san/hasa/urhasa/abstract.py: OK
+san/hasa/urhasa/writer.py: OK
+san/hasa/urhasa/discovery.py: OK
+san/hasa/urhasa/experiment.py: OK
+san/hasa/polynomial_codec.py: OK
+san/hasa/math_graph_projector.py: OK
+san/hasa/finitist_graph_mdl.py: OK
+san/hasa/frame_consolidator.py: OK
+../carriers/Information.lean: OK
+CompositionalPhysicsClosureTheory.lean: OK
+InformationWindConservationTheory.lean: OK
+StepwiseTimeEvolutionTheory.lean: OK
+compositional_physics_observables.py: OK
+CompositionalPhysicsClosureTheory.lean: OK
+InformationWindConservationTheory.lean: OK
+StepwiseTimeEvolutionTheory.lean: OK
+compositional_physics_observables.py: OK
+Pechblende.csv: OK
+Radon.csv: OK
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+'StepwiseTimeEvolution.persistence_and_change_forces_apparent_randomness' does not depend on any axioms
+'StepwiseTimeEvolution.no_classical_deterministic_half_not' does not depend on any axioms
+'StepwiseTimeEvolution.no_real_or_markov_half_not' depends on axioms: [propext, Quot.sound]
+'StepwiseTimeEvolution.complex_half_not_exists_via_destructive_interference' does not depend on any axioms
+'StepwiseTimeEvolution.stepwise_half_step_plus_cnot_forces_entanglement' does not depend on any axioms
+'StepwiseTimeEvolution.hidden_state_escape_forces_apparent_randomness' depends on axioms: [propext]
+'StepwiseTimeEvolution.tunnelling_dichotomy_zero_lock_vs_two_step_barrier' depends on axioms: [propext]
+'InformationWindConservation.pigeonhole_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationWindConservation.finite_capacity_no_unbounded_fresh_records' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InformationWindConservation.decay_inflow_requires_environment_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InformationWindConservation.landauer_outflow_requires_sink_capacity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InformationWindConservation.no_reset_with_zero_sink_capacity' depends on axioms: [propext, Quot.sound]
+'InformationWindConservation.sink_saturation_after_d_decay_bits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InformationWindConservation.finite_reversible_poincare_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CompositionalPhysicsClosure.weyl_components_exact_values' does not depend on any axioms
+'CompositionalPhysicsClosure.has_weyl_gravity_iff_d_ge_3' depends on axioms: [propext, Quot.sound]
+'CompositionalPhysicsClosure.unique_spatial_dimension_is_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CompositionalPhysicsClosure.d3_is_huygens_wake_free' does not depend on any axioms
+'CompositionalPhysicsClosure.holographic_surface_vs_bulk_bottleneck_3d' depends on axioms: [propext, Quot.sound]
+'CompositionalPhysicsClosure.bmv_gravity_seam_mathematically_underdetermined' depends on axioms: [propext]
+'CompositionalPhysicsClosure.sorkin_born_i3_vanishes_identically' depends on axioms: [propext, Quot.sound]
+'CompositionalPhysicsClosure.weyl_components_exact_values' does not depend on any axioms
+'CompositionalPhysicsClosure.has_weyl_gravity_iff_d_ge_3' depends on axioms: [propext, Quot.sound]
+'CompositionalPhysicsClosure.unique_spatial_dimension_is_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CompositionalPhysicsClosure.d3_is_huygens_wake_free' does not depend on any axioms
+'CompositionalPhysicsClosure.holographic_surface_vs_bulk_bottleneck_3d' depends on axioms: [propext, Quot.sound]
+'CompositionalPhysicsClosure.bmv_gravity_seam_mathematically_underdetermined' depends on axioms: [propext]
+'CompositionalPhysicsClosure.sorkin_born_i3_vanishes_identically' depends on axioms: [propext, Quot.sound]
+'CompositionalPhysicsClosure.cross_representation_kraft_rarity_and_horizon' depends on axioms: [propext, Quot.sound]
+'CompositionalPhysicsClosure.sturmian_circle_shift_collapses_kmer_complexity' does not depend on any axioms
+'CarrierInfo.inject_bound' depends on axioms: [propext, Quot.sound]
+'CarrierInfo.unique_pack' depends on axioms: [propext, Quot.sound]
+'CarrierInfo.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CarrierInfo.exact_cut' depends on axioms: [propext, Quot.sound]
+'HalfStep.closure' does not depend on any axioms
+'HalfStep.bijective' depends on axioms: [propext]
+'HalfStep.carry' depends on axioms: [propext]
+'HalfStep.transport' depends on axioms: [propext]
+'HalfStep.square_rule' does not depend on any axioms
+'HalfStep.reset_rule' does not depend on any axioms
+'HalfStep.adaptive' depends on axioms: [Quot.sound]
+'HalfStep.original_cycle' does not depend on any axioms
+'HalfStep.passive_and_refreshed' does not depend on any axioms
+'HalfStep.echo' does not depend on any axioms
+'EchoBound.distinct' does not depend on any axioms
+'EchoBound.four' depends on axioms: [propext, Quot.sound]
+'EchoBound.stable' depends on axioms: [propext]
+'EchoBound.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EchoBound.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EchoBound.gain' depends on axioms: [propext, Quot.sound]
+'EchoBound.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EchoBound.record_cost' depends on axioms: [propext, Quot.sound]
+'Checks.false_triple' does not depend on any axioms
+'Checks.hidden_triple' depends on axioms: [propext, Quot.sound]
+'Checks.margin' depends on axioms: [propext, Quot.sound]
+'Checks.cancel' depends on axioms: [propext, Quot.sound]
+'CodeTest.rarity' depends on axioms: [propext, Quot.sound]
+'CodeTest.biased_example' does not depend on any axioms
+'CodeTest.period' depends on axioms: [propext, Quot.sound]
+'CodeTest.fifty' depends on axioms: [propext, Classical.choice, Quot.sound]
+3.12.16 2.3.5
+{'passive': {'depth': 3, 'gap': 32, 'words': ['UMU']}, 'disturbed_no_phase': None, 'disturbed': {'depth': 4, 'gap': 64, 'words': ['UVVU']}, 'joint': {'depth': 4, 'gap': 32, 'words': ['UMU', 'UVVU']}, 'all_origins': None, 'less_than_eight': {'word': 'UVVVVVVU', 'gap': 32, 'hi': [64.0, 32.0, 32.0, 32.0]}}
+{'words': 1092, 'policies': 96, 'four': {'states': 4, 'calibrated': 16, 'by_repeats': [[16, 0, 0], [4, 8, 4], [16, 0, 0], [4, 8, 4], [16, 0, 0], [4, 8, 4], [16, 0, 0]], 'full_return_witness': {1: {'start': (0, 1), 'U': [1, 2, 3, 0], 'V': [1, 0, 3, 2]}, 3: {'start': (0, 1), 'U': [1, 2, 3, 0], 'V': [1, 0, 3, 2]}, 5: {'start': (0, 1), 'U': [1, 2, 3, 0], 'V': [1, 0, 3, 2]}}}, 'six': {'states': 6, 'calibrated': 10368, 'by_repeats': [[10368, 0, 0], [2304, 5760, 2304], [5760, 4032, 576], [5760, 4032, 576], [5760, 4032, 576], [2304, 5760, 2304], [10368, 0, 0]], 'full_return_witness': {1: {'start': (0, 1), 'U': [1, 3, 0, 4, 2, 5], 'V': [0, 2, 1, 4, 3, 5]}, 2: {'start': (0, 1), 'U': [1, 3, 0, 4, 2, 5], 'V': [1, 2, 0, 5, 3, 4]}, 3: {'start': (0, 1), 'U': [1, 3, 0, 4, 2, 5], 'V': [0, 2, 1, 4, 3, 5]}, 4: {'start': (0, 1), 'U': [1, 3, 0, 4, 2, 5], 'V': [1, 2, 0, 4, 5, 3]}, 5: {'start': (0, 1), 'U': [1, 3, 0, 4, 2, 5], 'V': [0, 2, 1, 4, 3, 5]}}}, 'controls': {'seven': {'U': [2, 4, 5, 0, 6, 1, 3], 'V': [1, 2, 3, 0, 4, 5, 6], 'mid_baseline_echo': [(1, 0, 1), (0, 0, 0)]}, 'clock_returns_of_two': [0, 0, 2, 2, 0, 0, 2]}, 'sample': {'seed': 270105, 'blocks': 128, 'cases': 512, 'correct': 512, 'unknown': 0, 'wrong': 0, 'calls': {'either': 256, 'reset': 128, 'passive': 128}, 'permutation_seed': 270106, 'maximum': 227, 'mean': 191.43243243243242, 'p': 0.001}}
+{'seed': 270108, 'perm': 270109, 'candidates': 262248, 'controls': 68, 'planted_gain50': 24, 'fair_gain50': 0, 'data': {'Pechblende': {'events': 10228, 'bits': 3409, 'ties': 0, 'rule': 'pi', 'offset': 9055, 'stride': 1, 'invert': 1, 'fit_errors': 94, 'tied_heads': 3, 'tail_errors': 268, 'tail_ones': 251, 'majority_errors': 251, 'packet_bits': 536, 'gain': -24, 'count_code': 518, 'p_accuracy': 0.927, 'p_short': 0.674}, 'Radon': {'events': 2497, 'bits': 832, 'ties': 0, 'rule': 'pi', 'offset': 9297, 'stride': 1, 'invert': 0, 'fit_errors': 94, 'tied_heads': 3, 'tail_errors': 231, 'tail_ones': 257, 'majority_errors': 257, 'packet_bits': 533, 'gain': -21, 'count_code': 518, 'p_accuracy': 0.015, 'p_short': 0.035}}}
+{'Pechblende': [{'name': 'pi', 'offset': 9055, 'stride': 1, 'invert': 1, 'first256': 126, 'second256': 118, 'both': 244, 'extra32': 14}, {'name': 'root', 'offset': 13904, 'stride': 1, 'invert': 0, 'first256': 126, 'second256': 149, 'both': 275, 'extra32': 19}, {'name': 'root', 'offset': 12537, 'stride': 5, 'invert': 0, 'first256': 143, 'second256': 131, 'both': 274, 'extra32': 14}], 'Radon': [{'name': 'pi', 'offset': 9297, 'stride': 1, 'invert': 0, 'first256': 129, 'second256': 152, 'both': 281, 'extra32': 16}, {'name': 'pi', 'offset': 1816, 'stride': 2, 'invert': 1, 'first256': 141, 'second256': 123, 'both': 264, 'extra32': 15}, {'name': 'root', 'offset': 16146, 'stride': 5, 'invert': 0, 'first256': 131, 'second256': 131, 'both': 262, 'extra32': 22}], 'sensitivity': {'geometry': [{'distance_um': [220, 240, 200, 220], 'ratio': '1/66', 'phase': 0.011986589716506426}, {'distance_um': [300, 400, 200, 300], 'ratio': '1/6', 'phase': 0.13185248688157067}, {'distance_um': [400, 600, 200, 400], 'ratio': '1/3', 'phase': 0.26370497376314134}, {'distance_um': [1200, 2200, 200, 1200], 'ratio': '25/33', 'phase': 0.5993294858253213}], 'one_half_life_bins': '180825048000000000000.00', 'geometric_bits': 69.26461784620608, 'censored_bits': 34.63230892310304, 'exact_third': 0, 'half_not_K3': 1}}
+Designs, calculator outputs, observations, null controls and packets matched byte for byte.

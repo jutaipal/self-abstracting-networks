@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Reversible half-steps and apparent randomness](half_step/README.md) checks the Gemini proof series, derives a sharp eight-state memory bound, tests phase experiments and audits a shifted-digit prediction on radiation records.
+
 [Which architecture carries the rules?](carriers/README.md) bounds local and incoming information, separates visible resource costs from MDL and tests when private copies conceal the original placement.
 
 [Constrained MDL and withheld measurements](finite_composition/optimal/README.md) derives the exact role of compute, error and coding language, then tests every finite completion of 4,096 records.

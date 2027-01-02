@@ -1,0 +1,115 @@
+{
+ "Pechblende": [
+  {
+   "name": "pi",
+   "offset": 9055,
+   "stride": 1,
+   "invert": 1,
+   "first256": 126,
+   "second256": 118,
+   "both": 244,
+   "extra32": 14
+  },
+  {
+   "name": "root",
+   "offset": 13904,
+   "stride": 1,
+   "invert": 0,
+   "first256": 126,
+   "second256": 149,
+   "both": 275,
+   "extra32": 19
+  },
+  {
+   "name": "root",
+   "offset": 12537,
+   "stride": 5,
+   "invert": 0,
+   "first256": 143,
+   "second256": 131,
+   "both": 274,
+   "extra32": 14
+  }
+ ],
+ "Radon": [
+  {
+   "name": "pi",
+   "offset": 9297,
+   "stride": 1,
+   "invert": 0,
+   "first256": 129,
+   "second256": 152,
+   "both": 281,
+   "extra32": 16
+  },
+  {
+   "name": "pi",
+   "offset": 1816,
+   "stride": 2,
+   "invert": 1,
+   "first256": 141,
+   "second256": 123,
+   "both": 264,
+   "extra32": 15
+  },
+  {
+   "name": "root",
+   "offset": 16146,
+   "stride": 5,
+   "invert": 0,
+   "first256": 131,
+   "second256": 131,
+   "both": 262,
+   "extra32": 22
+  }
+ ],
+ "sensitivity": {
+  "geometry": [
+   {
+    "distance_um": [
+     220,
+     240,
+     200,
+     220
+    ],
+    "ratio": "1/66",
+    "phase": 0.011986589716506426
+   },
+   {
+    "distance_um": [
+     300,
+     400,
+     200,
+     300
+    ],
+    "ratio": "1/6",
+    "phase": 0.13185248688157067
+   },
+   {
+    "distance_um": [
+     400,
+     600,
+     200,
+     400
+    ],
+    "ratio": "1/3",
+    "phase": 0.26370497376314134
+   },
+   {
+    "distance_um": [
+     1200,
+     2200,
+     200,
+     1200
+    ],
+    "ratio": "25/33",
+    "phase": 0.5993294858253213
+   }
+  ],
+  "one_half_life_bins": "180825048000000000000.00",
+  "geometric_bits": 69.26461784620608,
+  "censored_bits": 34.63230892310304,
+  "exact_third": 0,
+  "half_not_K3": 1
+ }
+}

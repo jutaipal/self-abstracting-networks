@@ -181,3 +181,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Where are rules carried? · 2 January 2027
 
 [Finite carriers and resource accounting](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/carriers/README.md) on `rsgl-replicated-graph-injection`. A w-bit shift needs w bits of combined local and incoming capacity for exact recovery across all constants. Two resource comparisons separate five classes of six controlled implementations. All visible probes leave an external service tied with a protected internal processor. A warmed private cache caused 640 false attributions in 768 challenges when omitted from the model. Establish access to storage, transfer and reset independently before attributing a rule to a particular carrier.
+
+## Can hidden memory simulate reversible half-steps? · 2 January 2027
+
+[Audit of the Gemini proofs, a finite memory bound and a detector test](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/half_step/README.md) on `rsgl-replicated-graph-injection`. In the specified two-gate experiment eight hidden states between measurements are necessary and sufficient given a fixed, reversible, bit-preserving phase operation. A detector can refresh hidden signs and match the amplitude readout on every finite adaptive history. Establish a bound on information flowing into the experiment before inferring an origin. A frozen shifted-digit search made both detector records longer on held-out data.
