@@ -8,7 +8,12 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from san.recursive_universal import RecursiveSCurHASA
+from san.recursive_universal import (
+    GraphLanVM,
+    RecursiveSCurHASA,
+    build_recursive_solver_graphlan,
+    project_to_interpretable,
+)
 
 
 def test_1_pure_noise_universe_zero_fp():
@@ -131,3 +136,41 @@ def test_8_recursive_meta_sleep_collapses_solver_bloat():
     assert sleep_rep.bits_collapsed > 0.0
     assert sleep_rep.after_library_bits < sleep_rep.before_library_bits
     assert len(sleep_rep.unified_invariants) >= 1
+
+
+def test_9_graphlan_homoiconic_execution_compression_and_projection():
+    """Write RecursiveSCurHASA itself in GraphLan, execute on 3 worlds, compress macros, project to math!"""
+    vm = GraphLanVM(build_recursive_solver_graphlan(), seed=42)
+    rng = np.random.default_rng(42)
+
+    # World A: Biological context sign-flip
+    Xa = rng.normal(0, 1, size=(600, 4))
+    ya = 1.7 * Xa[:, 0] * np.where(Xa[:, 1] >= 0, 1.0, -1.0) + rng.normal(0, 0.25, 600)
+    ga, ra = vm.execute_solver_graph(Xa, ya, "bio_switch_A", feature_names=["ΔHydro", "Burial_8A", "Vol", "ProGly"])
+    assert ra.confirm_r2 > 0.85
+
+    # World B: Isomorphic context sign-flip on different features
+    Xb = rng.normal(0, 1, size=(600, 4))
+    yb = -1.5 * Xb[:, 2] * np.where(Xb[:, 3] >= 0, 1.0, -1.0) + rng.normal(0, 0.25, 600)
+    gb, rb = vm.execute_solver_graph(Xb, yb, "bio_switch_B", feature_names=["GC", "CpG", "ETS_occ", "Chromatin"])
+    assert rb.confirm_r2 > 0.85
+
+    # World C: Pure noise null
+    Xc = rng.normal(0, 1, size=(400, 4))
+    yc = rng.normal(0, 1, size=400)
+    gc, rc = vm.execute_solver_graph(Xc, yc, "noise_null_C")
+    assert rc.detected_depth == 0
+    assert gc.to_compact_wire() == "#G{}"
+
+    # Project unreadable GraphLan wire strings back to human-readable math + English!
+    proj_a = project_to_interpretable(ga)
+    assert "ΔHydro" in proj_a["equation"] and "sgn(Burial_8A)" in proj_a["equation"]
+    proj_solver = project_to_interpretable(vm.solver_graph)
+    assert "MetaSleep" in proj_solver["equation"]
+
+    # Homoiconic macro compression across emitted GraphLan models!
+    comp = vm.compress_graphlan_corpus()
+    assert "@0" in comp["macros_abstracted"]
+    assert comp["compressed_corpus_bits"] <= comp["raw_corpus_bits"] + 150.0  # macro defined cleanly
+    assert any("@0(" in w for w in comp["compressed_wires"])
+

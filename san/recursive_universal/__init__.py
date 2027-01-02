@@ -9,6 +9,13 @@ interventional direction) into one self-applying kernel with Recursive Meta-Slee
 Zero PyTorch at import; pure NumPy/SciPy.
 """
 
+from .graphlan import (
+    GNode,
+    GraphLanVM,
+    GraphProgram,
+    build_recursive_solver_graphlan,
+    project_to_interpretable,
+)
 from .solver import (
     MetaSleepReport,
     ObliqueInterventionProposal,
@@ -18,9 +25,14 @@ from .solver import (
 )
 
 __all__ = [
+    "GNode",
+    "GraphLanVM",
+    "GraphProgram",
     "MetaSleepReport",
     "ObliqueInterventionProposal",
     "RecursiveSCurHASA",
     "SeamSpec",
     "SolveReport",
+    "build_recursive_solver_graphlan",
+    "project_to_interpretable",
 ]
