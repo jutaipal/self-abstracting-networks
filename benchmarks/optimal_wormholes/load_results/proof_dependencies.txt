@@ -1,0 +1,4 @@
+'Discovery.retain_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Discovery.rule_legal' depends on axioms: [propext]
+'Discovery.run_safe' does not depend on any axioms
+'Discovery.exact_training' depends on axioms: [propext, Quot.sound]
