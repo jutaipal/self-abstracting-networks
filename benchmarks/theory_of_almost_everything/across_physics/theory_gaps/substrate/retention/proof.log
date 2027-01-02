@@ -5,3 +5,7 @@
 'Retention.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Retention.scalarMinimum' depends on axioms: [propext, Quot.sound]
 'Retention.unknownFuture' depends on axioms: [propext, Quot.sound]
+'Retention.separateFits' depends on axioms: [propext]
+'Retention.nestingPenalty' depends on axioms: [propext, Quot.sound]
+'Retention.nestedCriterion' depends on axioms: [propext, Quot.sound]
+'Retention.exactWidths' depends on axioms: [propext, Classical.choice, Quot.sound]

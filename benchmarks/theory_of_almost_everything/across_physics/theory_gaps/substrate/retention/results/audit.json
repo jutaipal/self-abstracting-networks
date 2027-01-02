@@ -1,0 +1,152 @@
+{
+  "train": {
+    "angle": {
+      "levels": [
+        {
+          "e": 50,
+          "miss": 0,
+          "no_symbol": 0,
+          "alternative_exists": 0
+        },
+        {
+          "e": 100,
+          "miss": 0,
+          "no_symbol": 0,
+          "alternative_exists": 0
+        },
+        {
+          "e": 200,
+          "miss": 0,
+          "no_symbol": 0,
+          "alternative_exists": 0
+        }
+      ],
+      "any_miss": 0,
+      "no_joint_path": 0
+    },
+    "delay": {
+      "levels": [
+        {
+          "e": 50,
+          "miss": 0,
+          "no_symbol": 0,
+          "alternative_exists": 0
+        },
+        {
+          "e": 100,
+          "miss": 0,
+          "no_symbol": 0,
+          "alternative_exists": 0
+        },
+        {
+          "e": 200,
+          "miss": 0,
+          "no_symbol": 0,
+          "alternative_exists": 0
+        }
+      ],
+      "any_miss": 0,
+      "no_joint_path": 0
+    }
+  },
+  "validation": {
+    "angle": {
+      "levels": [
+        {
+          "e": 50,
+          "miss": 206,
+          "no_symbol": 1,
+          "alternative_exists": 205
+        },
+        {
+          "e": 100,
+          "miss": 26,
+          "no_symbol": 0,
+          "alternative_exists": 26
+        },
+        {
+          "e": 200,
+          "miss": 1,
+          "no_symbol": 0,
+          "alternative_exists": 1
+        }
+      ],
+      "any_miss": 206,
+      "no_joint_path": 1
+    },
+    "delay": {
+      "levels": [
+        {
+          "e": 50,
+          "miss": 506,
+          "no_symbol": 77,
+          "alternative_exists": 429
+        },
+        {
+          "e": 100,
+          "miss": 219,
+          "no_symbol": 33,
+          "alternative_exists": 186
+        },
+        {
+          "e": 200,
+          "miss": 97,
+          "no_symbol": 24,
+          "alternative_exists": 73
+        }
+      ],
+      "any_miss": 524,
+      "no_joint_path": 95
+    }
+  },
+  "test": {
+    "angle": {
+      "levels": [
+        {
+          "e": 50,
+          "miss": 91,
+          "no_symbol": 0,
+          "alternative_exists": 91
+        },
+        {
+          "e": 100,
+          "miss": 2,
+          "no_symbol": 0,
+          "alternative_exists": 2
+        },
+        {
+          "e": 200,
+          "miss": 0,
+          "no_symbol": 0,
+          "alternative_exists": 0
+        }
+      ],
+      "any_miss": 91,
+      "no_joint_path": 0
+    },
+    "delay": {
+      "levels": [
+        {
+          "e": 50,
+          "miss": 670,
+          "no_symbol": 3,
+          "alternative_exists": 667
+        },
+        {
+          "e": 100,
+          "miss": 253,
+          "no_symbol": 0,
+          "alternative_exists": 253
+        },
+        {
+          "e": 200,
+          "miss": 89,
+          "no_symbol": 0,
+          "alternative_exists": 89
+        }
+      ],
+      "any_miss": 680,
+      "no_joint_path": 5
+    }
+  }
+}
