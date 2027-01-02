@@ -1,0 +1,311 @@
+{
+  "synthetic_depth_elbow": {
+    "exact_depth_recovery": "5/5",
+    "universes": [
+      {
+        "true_depth": 0,
+        "recovered_depth": 0,
+        "exact_match": true,
+        "best_test_r2": -0.0032,
+        "mdl_curve": [
+          {
+            "solver_depth": 0,
+            "k_params": 1,
+            "test_r2": -0.0032,
+            "total_mdl_bits": 38.51
+          },
+          {
+            "solver_depth": 1,
+            "k_params": 9,
+            "test_r2": -0.0147,
+            "total_mdl_bits": 92.0
+          },
+          {
+            "solver_depth": 2,
+            "k_params": 17,
+            "test_r2": -0.0148,
+            "total_mdl_bits": 138.99
+          },
+          {
+            "solver_depth": 3,
+            "k_params": 23,
+            "test_r2": -0.0176,
+            "total_mdl_bits": 177.24
+          },
+          {
+            "solver_depth": 4,
+            "k_params": 27,
+            "test_r2": -0.0211,
+            "total_mdl_bits": 205.69
+          },
+          {
+            "solver_depth": 5,
+            "k_params": 35,
+            "test_r2": -0.0378,
+            "total_mdl_bits": 261.99
+          }
+        ]
+      },
+      {
+        "true_depth": 1,
+        "recovered_depth": 1,
+        "exact_match": true,
+        "best_test_r2": 0.9639,
+        "mdl_curve": [
+          {
+            "solver_depth": 0,
+            "k_params": 1,
+            "test_r2": -0.0018,
+            "total_mdl_bits": 1996.03
+          },
+          {
+            "solver_depth": 1,
+            "k_params": 9,
+            "test_r2": 0.9639,
+            "total_mdl_bits": 125.76
+          },
+          {
+            "solver_depth": 2,
+            "k_params": 17,
+            "test_r2": 0.9637,
+            "total_mdl_bits": 174.75
+          },
+          {
+            "solver_depth": 3,
+            "k_params": 23,
+            "test_r2": 0.9636,
+            "total_mdl_bits": 212.78
+          },
+          {
+            "solver_depth": 4,
+            "k_params": 27,
+            "test_r2": 0.9633,
+            "total_mdl_bits": 244.03
+          },
+          {
+            "solver_depth": 5,
+            "k_params": 35,
+            "test_r2": 0.9632,
+            "total_mdl_bits": 292.89
+          }
+        ]
+      },
+      {
+        "true_depth": 2,
+        "recovered_depth": 2,
+        "exact_match": true,
+        "best_test_r2": 0.9759,
+        "mdl_curve": [
+          {
+            "solver_depth": 0,
+            "k_params": 1,
+            "test_r2": -0.0021,
+            "total_mdl_bits": 2161.08
+          },
+          {
+            "solver_depth": 1,
+            "k_params": 9,
+            "test_r2": -0.006,
+            "total_mdl_bits": 2210.21
+          },
+          {
+            "solver_depth": 2,
+            "k_params": 17,
+            "test_r2": 0.9759,
+            "total_mdl_bits": 102.88
+          },
+          {
+            "solver_depth": 3,
+            "k_params": 23,
+            "test_r2": 0.9759,
+            "total_mdl_bits": 140.99
+          },
+          {
+            "solver_depth": 4,
+            "k_params": 27,
+            "test_r2": 0.9759,
+            "total_mdl_bits": 167.37
+          },
+          {
+            "solver_depth": 5,
+            "k_params": 35,
+            "test_r2": 0.9757,
+            "total_mdl_bits": 218.28
+          }
+        ]
+      },
+      {
+        "true_depth": 3,
+        "recovered_depth": 3,
+        "exact_match": true,
+        "best_test_r2": 0.9688,
+        "mdl_curve": [
+          {
+            "solver_depth": 0,
+            "k_params": 1,
+            "test_r2": -0.0006,
+            "total_mdl_bits": 2067.33
+          },
+          {
+            "solver_depth": 1,
+            "k_params": 9,
+            "test_r2": -0.0283,
+            "total_mdl_bits": 2130.01
+          },
+          {
+            "solver_depth": 2,
+            "k_params": 17,
+            "test_r2": -0.0404,
+            "total_mdl_bits": 2183.67
+          },
+          {
+            "solver_depth": 3,
+            "k_params": 23,
+            "test_r2": 0.9688,
+            "total_mdl_bits": 196.09
+          },
+          {
+            "solver_depth": 4,
+            "k_params": 27,
+            "test_r2": 0.9688,
+            "total_mdl_bits": 222.84
+          },
+          {
+            "solver_depth": 5,
+            "k_params": 35,
+            "test_r2": 0.9684,
+            "total_mdl_bits": 276.47
+          }
+        ]
+      },
+      {
+        "true_depth": 4,
+        "recovered_depth": 4,
+        "exact_match": true,
+        "best_test_r2": 0.9687,
+        "mdl_curve": [
+          {
+            "solver_depth": 0,
+            "k_params": 1,
+            "test_r2": -0.0003,
+            "total_mdl_bits": 2054.01
+          },
+          {
+            "solver_depth": 1,
+            "k_params": 9,
+            "test_r2": -0.0079,
+            "total_mdl_bits": 2105.28
+          },
+          {
+            "solver_depth": 2,
+            "k_params": 17,
+            "test_r2": -0.0172,
+            "total_mdl_bits": 2157.5
+          },
+          {
+            "solver_depth": 3,
+            "k_params": 23,
+            "test_r2": -0.0266,
+            "total_mdl_bits": 2199.5
+          },
+          {
+            "solver_depth": 4,
+            "k_params": 27,
+            "test_r2": 0.9687,
+            "total_mdl_bits": 211.84
+          },
+          {
+            "solver_depth": 5,
+            "k_params": 35,
+            "test_r2": 0.9685,
+            "total_mdl_bits": 263.14
+          }
+        ]
+      }
+    ],
+    "meta_level_ceiling_vs_unlock": [
+      {
+        "m_recurring_sublaws": 1,
+        "flat_depth1_bits": 16,
+        "nested_depth2_bits": 22,
+        "delta_bits_saved": -6,
+        "higher_level_detectable": false
+      },
+      {
+        "m_recurring_sublaws": 2,
+        "flat_depth1_bits": 32,
+        "nested_depth2_bits": 26,
+        "delta_bits_saved": 6,
+        "higher_level_detectable": true
+      },
+      {
+        "m_recurring_sublaws": 4,
+        "flat_depth1_bits": 64,
+        "nested_depth2_bits": 34,
+        "delta_bits_saved": 30,
+        "higher_level_detectable": true
+      },
+      {
+        "m_recurring_sublaws": 8,
+        "flat_depth1_bits": 128,
+        "nested_depth2_bits": 50,
+        "delta_bits_saved": 78,
+        "higher_level_detectable": true
+      },
+      {
+        "m_recurring_sublaws": 16,
+        "flat_depth1_bits": 256,
+        "nested_depth2_bits": 82,
+        "delta_bits_saved": 174,
+        "higher_level_detectable": true
+      }
+    ]
+  },
+  "megascale_empirical_depth_elbow": {
+    "n_variants": 51545,
+    "n_domains": 51,
+    "optimal_empirical_depth": 3,
+    "depth_sweep": [
+      {
+        "depth": 0,
+        "label": "Depth 0: Global Mean (flat)",
+        "k_params": 1,
+        "unseen_domain_r2": -0.0042,
+        "unseen_domain_rmse": 0.9912,
+        "total_mdl_bits": 104867.6
+      },
+      {
+        "depth": 1,
+        "label": "Depth 1: Sequence Sub Identity (WT->MUT)",
+        "k_params": 361,
+        "unseen_domain_r2": 0.2429,
+        "unseen_domain_rmse": 0.8606,
+        "total_mdl_bits": 97183.2
+      },
+      {
+        "depth": 2,
+        "label": "Depth 2: + 1 Minimal 3D Seam (8A burial)",
+        "k_params": 367,
+        "unseen_domain_r2": 0.3415,
+        "unseen_domain_rmse": 0.8027,
+        "total_mdl_bits": 92043.9
+      },
+      {
+        "depth": 3,
+        "label": "Depth 3: + Fold/Shell Macro-Context (12A + steric vol + domain)",
+        "k_params": 377,
+        "unseen_domain_r2": 0.3581,
+        "unseen_domain_rmse": 0.7925,
+        "total_mdl_bits": 91171.0
+      },
+      {
+        "depth": 4,
+        "label": "Depth 4: Over-Nested High-Order Tensor Expansion (~130 terms)",
+        "k_params": 488,
+        "unseen_domain_r2": 0.3533,
+        "unseen_domain_rmse": 0.7954,
+        "total_mdl_bits": 92317.8
+      }
+    ]
+  }
+}
