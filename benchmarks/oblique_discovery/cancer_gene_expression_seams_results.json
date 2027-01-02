@@ -1,0 +1,479 @@
+{
+  "mpra_gene_expression": {
+    "depth_elbows_by_cell": {
+      "K562": {
+        "n_total": 196664,
+        "n_train": 157328,
+        "n_test_fold10": 19670,
+        "optimal_mdl_depth": 3,
+        "top_5_selected_seams": [
+          "ETV1*ETS2",
+          "ETV4*ETS2",
+          "ETS2*ELK1",
+          "ETV4*ELK1",
+          "ETV1*ELK1"
+        ],
+        "sweep": [
+          {
+            "depth": 0,
+            "label": "D0: Flat Mean",
+            "k_params": 1,
+            "test_r2": -0.0001,
+            "test_r": 0.0,
+            "test_rmse": 0.4854,
+            "total_mdl_bits": 19760.4
+          },
+          {
+            "depth": 1,
+            "label": "D1: 1-body + Dinuc (20p)",
+            "k_params": 21,
+            "test_r2": 0.0691,
+            "test_r": 0.2632,
+            "test_rmse": 0.4683,
+            "total_mdl_bits": 18885.5
+          },
+          {
+            "depth": 2,
+            "label": "D2: +160 TFin3D Core (L2)",
+            "k_params": 181,
+            "test_r2": 0.2624,
+            "test_r": 0.5123,
+            "test_rmse": 0.4168,
+            "total_mdl_bits": 16724.4
+          },
+          {
+            "depth": 3,
+            "label": "D3: +40 Sparse Seams (L2+L1)",
+            "k_params": 221,
+            "test_r2": 0.2995,
+            "test_r": 0.5473,
+            "test_rmse": 0.4062,
+            "total_mdl_bits": 16277.6
+          },
+          {
+            "depth": 4,
+            "label": "D4: Over-Nested Dense Tensor",
+            "k_params": 726,
+            "test_r2": 0.3269,
+            "test_r": 0.5718,
+            "test_rmse": 0.3982,
+            "total_mdl_bits": 19311.9
+          }
+        ]
+      },
+      "HepG2": {
+        "n_total": 122926,
+        "n_train": 98336,
+        "n_test_fold10": 12298,
+        "optimal_mdl_depth": 3,
+        "top_5_selected_seams": [
+          "ETV1*ETS2",
+          "ETV1^2",
+          "ETS2*ETV4",
+          "ETV1*ETV4",
+          "ETV4^2"
+        ],
+        "sweep": [
+          {
+            "depth": 0,
+            "label": "D0: Flat Mean",
+            "k_params": 1,
+            "test_r2": -0.0,
+            "test_r": 0.0,
+            "test_rmse": 0.7269,
+            "total_mdl_bits": 19523.6
+          },
+          {
+            "depth": 1,
+            "label": "D1: 1-body + Dinuc (20p)",
+            "k_params": 21,
+            "test_r2": 0.0843,
+            "test_r": 0.2905,
+            "test_rmse": 0.6956,
+            "total_mdl_bits": 18877.7
+          },
+          {
+            "depth": 2,
+            "label": "D2: +160 TFin3D Core (L2)",
+            "k_params": 181,
+            "test_r2": 0.293,
+            "test_r": 0.5413,
+            "test_rmse": 0.6112,
+            "total_mdl_bits": 17670.8
+          },
+          {
+            "depth": 3,
+            "label": "D3: +40 Sparse Seams (L2+L1)",
+            "k_params": 221,
+            "test_r2": 0.3336,
+            "test_r": 0.5776,
+            "test_rmse": 0.5934,
+            "total_mdl_bits": 17417.0
+          },
+          {
+            "depth": 4,
+            "label": "D4: Over-Nested Dense Tensor",
+            "k_params": 726,
+            "test_r2": 0.3493,
+            "test_r": 0.5912,
+            "test_rmse": 0.5864,
+            "total_mdl_bits": 20636.3
+          }
+        ]
+      },
+      "WTC11": {
+        "n_total": 46185,
+        "n_train": 36946,
+        "n_test_fold10": 4622,
+        "optimal_mdl_depth": 1,
+        "top_5_selected_seams": [
+          "ETV1*ETS2",
+          "ETV1^2",
+          "ETV1*ETV4",
+          "ETV4*ETS2",
+          "ETV1*EHF"
+        ],
+        "sweep": [
+          {
+            "depth": 0,
+            "label": "D0: Flat Mean",
+            "k_params": 1,
+            "test_r2": -0.0,
+            "test_r": 0.0,
+            "test_rmse": 1.0454,
+            "total_mdl_bits": 9763.7
+          },
+          {
+            "depth": 1,
+            "label": "D1: 1-body + Dinuc (20p)",
+            "k_params": 21,
+            "test_r2": 0.1001,
+            "test_r": 0.3175,
+            "test_rmse": 0.9917,
+            "total_mdl_bits": 9533.7
+          },
+          {
+            "depth": 2,
+            "label": "D2: +160 TFin3D Core (L2)",
+            "k_params": 181,
+            "test_r2": 0.2574,
+            "test_r": 0.5073,
+            "test_rmse": 0.9008,
+            "total_mdl_bits": 9867.0
+          },
+          {
+            "depth": 3,
+            "label": "D3: +40 Sparse Seams (L2+L1)",
+            "k_params": 221,
+            "test_r2": 0.3053,
+            "test_r": 0.5526,
+            "test_rmse": 0.8713,
+            "total_mdl_bits": 9888.0
+          },
+          {
+            "depth": 4,
+            "label": "D4: Over-Nested Dense Tensor",
+            "k_params": 726,
+            "test_r2": 0.3109,
+            "test_r": 0.5582,
+            "test_rmse": 0.8677,
+            "total_mdl_bits": 12935.1
+          }
+        ]
+      }
+    },
+    "downward_context_sign_flips_K562_vs_HepG2": {
+      "n_tfs_strong_in_both": 12,
+      "n_tfs_strict_sign_flip": 0,
+      "fraction_sign_flip": 0.0,
+      "top_sign_flip_tfs": [],
+      "top_divergent_cancer_tfs": [
+        {
+          "tf": "HNF1A",
+          "w_K562": -0.0001,
+          "w_HepG2": 0.1457,
+          "w_WTC11": 0.011,
+          "delta_K_minus_H": -0.1458
+        },
+        {
+          "tf": "CTCF",
+          "w_K562": 0.0051,
+          "w_HepG2": -0.0956,
+          "w_WTC11": 0.0477,
+          "delta_K_minus_H": 0.1007
+        },
+        {
+          "tf": "HNF4A",
+          "w_K562": -0.0009,
+          "w_HepG2": 0.0984,
+          "w_WTC11": -0.007,
+          "delta_K_minus_H": -0.0993
+        },
+        {
+          "tf": "FOXA1",
+          "w_K562": -0.0009,
+          "w_HepG2": 0.0904,
+          "w_WTC11": 0.0016,
+          "delta_K_minus_H": -0.0913
+        },
+        {
+          "tf": "SOX4",
+          "w_K562": -0.0085,
+          "w_HepG2": 0.0643,
+          "w_WTC11": 0.0357,
+          "delta_K_minus_H": -0.0728
+        },
+        {
+          "tf": "KLF4",
+          "w_K562": 0.1142,
+          "w_HepG2": 0.0652,
+          "w_WTC11": 0.2126,
+          "delta_K_minus_H": 0.0491
+        },
+        {
+          "tf": "FOXK1",
+          "w_K562": 0.0077,
+          "w_HepG2": -0.0405,
+          "w_WTC11": 0.0271,
+          "delta_K_minus_H": 0.0481
+        },
+        {
+          "tf": "ELK1",
+          "w_K562": 0.0242,
+          "w_HepG2": -0.0192,
+          "w_WTC11": 0.0066,
+          "delta_K_minus_H": 0.0434
+        }
+      ],
+      "heldout_shared_delta_K562_minus_HepG2": {
+        "n_shared_train": 9920,
+        "n_shared_test_fold10": 146,
+        "composition_only_r": 0.5818,
+        "tfin3d_160tf_context_gate_r": 0.6073,
+        "tfin3d_160tf_context_gate_r2": 0.365,
+        "p_value": 4.3984083281966055e-16
+      }
+    },
+    "f56_3way_cooperative_hyperedges": {
+      "K562": {
+        "top_3way_hyperedge": "KLF4*ALX4*PBX1",
+        "train_r": 0.0202,
+        "untouched_test_r": 0.001,
+        "sign_consistent": true,
+        "untouched_test_p": 0.8891096134155233,
+        "null_max_abs_r_100perms": 0.0194
+      },
+      "HepG2": {
+        "top_3way_hyperedge": "HNF1A*CTCF*KLF4",
+        "train_r": 0.0171,
+        "untouched_test_r": 0.0081,
+        "sign_consistent": true,
+        "untouched_test_p": 0.36661698468457027,
+        "null_max_abs_r_100perms": 0.0231
+      },
+      "WTC11": {
+        "top_3way_hyperedge": "ETV1*ATF2*NRF1",
+        "train_r": -0.024,
+        "untouched_test_r": -0.0279,
+        "sign_consistent": true,
+        "untouched_test_p": 0.05745764568514101,
+        "null_max_abs_r_100perms": 0.0478
+      }
+    },
+    "f57_helical_10p5bp_kaleidoscope": {
+      "K562": {
+        "active_top10_helical_snr": 0.9653,
+        "inactive_bot10_helical_snr": 0.967,
+        "base_shuffled_null_snr": 1.0495,
+        "active_vs_inactive_t": -0.09,
+        "active_vs_inactive_p": 0.9267296592184632,
+        "active_vs_shuffled_t": -4.68,
+        "active_vs_shuffled_p": 3.0401403293279195e-06
+      },
+      "HepG2": {
+        "active_top10_helical_snr": 0.8818,
+        "inactive_bot10_helical_snr": 0.9279,
+        "base_shuffled_null_snr": 1.0972,
+        "active_vs_inactive_t": -2.8,
+        "active_vs_inactive_p": 0.005148978988578598,
+        "active_vs_shuffled_t": -12.15,
+        "active_vs_shuffled_p": 3.665095255006186e-33
+      },
+      "WTC11": {
+        "active_top10_helical_snr": 0.9323,
+        "inactive_bot10_helical_snr": 0.9191,
+        "base_shuffled_null_snr": 1.0763,
+        "active_vs_inactive_t": 0.79,
+        "active_vs_inactive_p": 0.43246398509380624,
+        "active_vs_shuffled_t": -8.38,
+        "active_vs_shuffled_p": 8.069958242484362e-17
+      }
+    }
+  },
+  "cagi5_cancer_seams": {
+    "grch37_38_mirage_caught": {
+      "raw_rows_in_tsv": 89316,
+      "unique_grch38_rows": 44658,
+      "unique_grch38_snvs": 39170
+    },
+    "tert_4cell_promoter_analysis": {
+      "n_matched_snvs_across_4_cells": 777,
+      "shared_L2_core_pc1_variance_frac": 0.896,
+      "cell_specific_L1_seam_variance_frac": 0.104,
+      "pairwise_r_matrix": {
+        "TERT-GBM": {
+          "TERT-GBM": 1.0,
+          "TERT-HEK": 0.7527,
+          "TERT-GAa": 0.8756,
+          "TERT-GSc": 0.9159
+        },
+        "TERT-HEK": {
+          "TERT-GBM": 0.7527,
+          "TERT-HEK": 1.0,
+          "TERT-GAa": 0.6255,
+          "TERT-GSc": 0.7091
+        },
+        "TERT-GAa": {
+          "TERT-GBM": 0.8756,
+          "TERT-HEK": 0.6255,
+          "TERT-GAa": 1.0,
+          "TERT-GSc": 0.8826
+        },
+        "TERT-GSc": {
+          "TERT-GBM": 0.9159,
+          "TERT-HEK": 0.7091,
+          "TERT-GAa": 0.8826,
+          "TERT-GSc": 1.0
+        }
+      },
+      "n_strict_sign_flip_snvs": 2,
+      "top_sign_flip_snvs": [
+        {
+          "variant_GRCh38": "5:1295056:G>C",
+          "activating_in": {
+            "TERT-GBM": 0.434,
+            "TERT-GAa": 0.576,
+            "TERT-GSc": 0.847
+          },
+          "repressing_in": {
+            "TERT-HEK": -0.419
+          },
+          "max_swing": 1.266
+        },
+        {
+          "variant_GRCh38": "5:1295052:T>A",
+          "activating_in": {
+            "TERT-GBM": 0.449,
+            "TERT-GAa": 0.576,
+            "TERT-GSc": 0.698
+          },
+          "repressing_in": {
+            "TERT-HEK": -0.359
+          },
+          "max_swing": 1.057
+        }
+      ],
+      "top_tert_gbm_activating_seams": [
+        {
+          "variant_GRCh38": "5:1295113:G>A",
+          "coef_GBM": 2.856,
+          "z_robust_MAD": 11.8,
+          "pValue": 0.0,
+          "known_hotspot": "C228T (ETS/GABPA de-novo seam)"
+        },
+        {
+          "variant_GRCh38": "5:1295135:G>A",
+          "coef_GBM": 2.418,
+          "z_robust_MAD": 10.0,
+          "pValue": 0.0,
+          "known_hotspot": "C250T (ETS/GABPA de-novo seam)"
+        },
+        {
+          "variant_GRCh38": "5:1295113:G>T",
+          "coef_GBM": 1.819,
+          "z_robust_MAD": 7.5,
+          "pValue": 7.64906900766947e-240,
+          "known_hotspot": ""
+        },
+        {
+          "variant_GRCh38": "5:1295043:G>T",
+          "coef_GBM": 1.645,
+          "z_robust_MAD": 6.8,
+          "pValue": 2.60347825172819e-96,
+          "known_hotspot": ""
+        },
+        {
+          "variant_GRCh38": "5:1295046:T>G",
+          "coef_GBM": 1.138,
+          "z_robust_MAD": 4.8,
+          "pValue": 6.660971301469079e-42,
+          "known_hotspot": ""
+        },
+        {
+          "variant_GRCh38": "5:1295034:C>A",
+          "coef_GBM": 1.027,
+          "z_robust_MAD": 4.3,
+          "pValue": 6.448636101517011e-15,
+          "known_hotspot": ""
+        }
+      ]
+    },
+    "cancer_element_leaky_seam_sparsity": {
+      "TERT-GBM": {
+        "n_snvs_GRCh38": 777,
+        "neutral_bulk_mad": 0.2454,
+        "strong_seam_snvs_p1e5_abs0p5": 134,
+        "seam_fraction_pct": 17.25,
+        "excess_kurtosis": 5.29,
+        "max_abs_effect": 2.856
+      },
+      "MYCrs6983267": {
+        "n_snvs_GRCh38": 1792,
+        "neutral_bulk_mad": 0.0542,
+        "strong_seam_snvs_p1e5_abs0p5": 3,
+        "seam_fraction_pct": 0.17,
+        "excess_kurtosis": 15.9,
+        "max_abs_effect": 0.923
+      },
+      "MYCrs11986220": {
+        "n_snvs_GRCh38": 1389,
+        "neutral_bulk_mad": 0.0996,
+        "strong_seam_snvs_p1e5_abs0p5": 0,
+        "seam_fraction_pct": 0.0,
+        "excess_kurtosis": 33.44,
+        "max_abs_effect": 2.257
+      },
+      "LDLR": {
+        "n_snvs_GRCh38": 954,
+        "neutral_bulk_mad": 0.2382,
+        "strong_seam_snvs_p1e5_abs0p5": 197,
+        "seam_fraction_pct": 20.65,
+        "excess_kurtosis": 3.24,
+        "max_abs_effect": 2.869
+      },
+      "SORT1": {
+        "n_snvs_GRCh38": 1790,
+        "neutral_bulk_mad": 0.2448,
+        "strong_seam_snvs_p1e5_abs0p5": 349,
+        "seam_fraction_pct": 19.5,
+        "excess_kurtosis": 6.07,
+        "max_abs_effect": 3.17
+      },
+      "PKLR-48h": {
+        "n_snvs_GRCh38": 1407,
+        "neutral_bulk_mad": 0.2511,
+        "strong_seam_snvs_p1e5_abs0p5": 204,
+        "seam_fraction_pct": 14.5,
+        "excess_kurtosis": 6.52,
+        "max_abs_effect": 3.197
+      }
+    },
+    "orientation_and_time_closure_controls": {
+      "SORT1_vs_SORT1_flip_n": 1781,
+      "SORT1_orientation_symmetry_r": 0.9286,
+      "SORT1_orientation_breaking_polarity_seams": 18,
+      "PKLR_24h_vs_48h_n": 1407,
+      "PKLR_temporal_closure_r": 0.8592
+    }
+  }
+}
