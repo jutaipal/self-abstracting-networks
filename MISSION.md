@@ -185,3 +185,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Can hidden memory simulate reversible half-steps? · 2 January 2027
 
 [Audit of the Gemini proofs, a finite memory bound and a detector test](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/half_step/README.md) on `rsgl-replicated-graph-injection`. In the specified two-gate experiment eight hidden states between measurements are necessary and sufficient given a fixed, reversible, bit-preserving phase operation. A detector can refresh hidden signs and match the amplitude readout on every finite adaptive history. Establish a bound on information flowing into the experiment before inferring an origin. A frozen shifted-digit search made both detector records longer on held-out data.
+
+## Which input drives the refresh? · 2 January 2027
+
+[Crossed settings and hidden information](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/refresh/README.md) on `rsgl-replicated-graph-injection`. The original gates miss effects carried only by parity. With independently calibrated commands and one extra reversible operation the full response law is recoverable. urH-ASA found one extra setting per projection that separated XOR from random switching on fresh trials. Even perfect recovery cannot locate an exchangeable private bit or exclude a detector copying a control. Test control routing independently before interpreting responses as evidence about gravity.

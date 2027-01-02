@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Which input drives a refresh?](refresh/README.md) derives when an internal observer can recover dependence on a field, memory or interface and tests a five-setting design against a random selector and an exact detector copy.
+
 [Reversible half-steps and apparent randomness](half_step/README.md) checks the Gemini proof series, derives a sharp eight-state memory bound, tests phase experiments and audits a shifted-digit prediction on radiation records.
 
 [Which architecture carries the rules?](carriers/README.md) bounds local and incoming information, separates visible resource costs from MDL and tests when private copies conceal the original placement.
