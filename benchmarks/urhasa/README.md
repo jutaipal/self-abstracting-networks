@@ -137,3 +137,5 @@ urHASA-training-loop · [Sharing and four-operation exceptions](grammar_one/exce
 urHASA-training-loop · [Paired removal tests](grammar_one/paired/README.md) recover hidden changes and missing predictions, with reset and mismatched-evidence controls.
 
 urHASA-training-loop · [Discovering interventions](grammar_one/intervene/README.md) synthesizes unnamed button sequences, prices calibration and certifies the cost of detecting hidden changes with and without a reference.
+
+urHASA-training-loop · [Experimental insufficiency](grammar_one/boundary/README.md) tests all 165 simultaneous panels, prices receiver access and derives a minimal historical record.

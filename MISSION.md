@@ -85,3 +85,5 @@ Test whether an outer writer can learn translations between supplied description
 [Paired removal experiments](benchmarks/urhasa/grammar_one/paired/README.md) test when a second measurement context reveals an apparent change in a sharing rule and when its history is unidentifiable.
 
 [Finding a revealing intervention](benchmarks/urhasa/grammar_one/intervene/README.md) tests whether visible errors can guide experiments on hidden errors, including cases where no available intervention can work.
+
+[Experimental insufficiency](benchmarks/urhasa/grammar_one/boundary/README.md) checks for indistinguishable histories before selecting a new joint intervention. It separates conditional detection from the need for prior evidence.
