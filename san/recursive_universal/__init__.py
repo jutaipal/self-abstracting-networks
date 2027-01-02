@@ -1,5 +1,8 @@
 """
-Minimal 5-Primitive Universal Recursive Solver: `RecursiveSCurHASA`.
+SANA — SANA Abstracts Networks Adaptively (Finnish: "word").
+
+Minimal 5-Primitive Universal Recursive Solver (`SANA` / `RecursiveSCurHASA`)
+and homoiconic GraphLan VM (`SANAVM` / `GraphLanVM`).
 
 Unifies H-ASA (closure peeling + Kraft/Ville MDL), SC (dual-basis kaleidoscope
 exploration + label-free structural transfer), and urH-ASA (oblique active
@@ -31,15 +34,28 @@ from .solver import (
     SolveReport,
 )
 
+# Official recursive name aliases: SANA = SANA Abstracts Networks Adaptively
+SANA = RecursiveSCurHASA
+SANAVM = GraphLanVM
+build_sana_graphlan = build_recursive_solver_graphlan
+
 __all__ = [
     "GNode",
+    "GraphCorpusCompressionReport",
     "GraphLanVM",
     "GraphProgram",
     "MetaSleepReport",
     "ObliqueInterventionProposal",
     "RecursiveSCurHASA",
+    "SANA",
+    "SANAVM",
     "SeamSpec",
     "SolveReport",
     "build_recursive_solver_graphlan",
+    "build_rook_4x4",
+    "build_sana_graphlan",
+    "build_shrikhande",
+    "compress_graph_corpus",
+    "hierarchical_graph_signature",
     "project_to_interpretable",
 ]
