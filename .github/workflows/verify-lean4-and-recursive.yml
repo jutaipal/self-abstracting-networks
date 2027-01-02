@@ -17,26 +17,51 @@ jobs:
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.16.0
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
-      - name: Compile all constructive proof modules (-DwarningAsError=true) & check 0 sorry / 0 Classical.choice
+      - name: Compile all 8 constructive Lean 4 modules (-DwarningAsError=true) & audit axioms (0 sorryAx, 0 Classical.choice)
         run: |
-          for f in \
-            adversarial_self_abstractor/proofs/DimensionThreeUniquenessAndAuftragstaktikTheory.lean \
-            adversarial_self_abstractor/proofs/GraphLanProjectedMathAndWeisfeilerLemanTheory.lean \
-            adversarial_self_abstractor/proofs/ClassicalAndRussianArchiveMathTheory.lean \
-            adversarial_self_abstractor/proofs/StronglyRegularRookVsShrikhandeTheory.lean \
-            adversarial_self_abstractor/proofs/DiscreteSymplecticNoetherAndLaxInvariantTheory.lean \
-            adversarial_self_abstractor/proofs/IncomparabilityOfGraphLanguagesTheory.lean \
-            adversarial_self_abstractor/proofs/UnifiedDiscreteWronskianAndChebyshevTuranTheory.lean \
-            adversarial_self_abstractor/proofs/GeneralTwoLanguagePhaseDiagramAndBraessTheory.lean; do
-            if [ -f "$f" ]; then
-              echo "Verifying $f ..."
-              lean -DwarningAsError=true "$f"
-              ! grep -Eq '\bsorry\b|\badmit\b' "$f"
-            fi
-          done
+          python3 - <<'PY'
+          import pathlib, re, subprocess, tempfile
+
+          files = [
+              "adversarial_self_abstractor/proofs/DimensionThreeUniquenessAndAuftragstaktikTheory.lean",
+              "adversarial_self_abstractor/proofs/GraphLanProjectedMathAndWeisfeilerLemanTheory.lean",
+              "adversarial_self_abstractor/proofs/ClassicalAndRussianArchiveMathTheory.lean",
+              "adversarial_self_abstractor/proofs/StronglyRegularRookVsShrikhandeTheory.lean",
+              "adversarial_self_abstractor/proofs/DiscreteSymplecticNoetherAndLaxInvariantTheory.lean",
+              "adversarial_self_abstractor/proofs/IncomparabilityOfGraphLanguagesTheory.lean",
+              "adversarial_self_abstractor/proofs/UnifiedDiscreteWronskianAndChebyshevTuranTheory.lean",
+              "adversarial_self_abstractor/proofs/GeneralTwoLanguagePhaseDiagramAndBraessTheory.lean",
+          ]
+          checked = 0
+          for f in files:
+              p = pathlib.Path(f)
+              if not p.exists():
+                  continue
+              checked += 1
+              print(f"=== Verifying {f} ===")
+              r = subprocess.run(["lean", "-DwarningAsError=true", str(p)], capture_output=True, text=True)
+              if r.returncode != 0:
+                  print(r.stdout, r.stderr)
+                  raise SystemExit(r.returncode)
+              src = p.read_text()
+              ns_m = re.search(r"^namespace\s+(\w+)", src, re.M)
+              ns = ns_m.group(1) if ns_m else ""
+              thms = re.findall(r"^theorem\s+(\w+)", src, re.M)
+              prints = "\n".join(f"#print axioms {ns}.{t}" if ns else f"#print axioms {t}" for t in thms)
+              with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False) as tf:
+                  tf.write(src + "\n" + prints + "\n")
+                  tp = tf.name
+              pr = subprocess.run(["lean", "-DwarningAsError=true", tp], capture_output=True, text=True)
+              pathlib.Path(tp).unlink()
+              assert pr.returncode == 0, pr.stdout + pr.stderr
+              assert "sorryAx" not in pr.stdout, f"sorryAx found in {f}!\n{pr.stdout}"
+              assert "Classical.choice" not in pr.stdout, f"Classical.choice found in {f}!\n{pr.stdout}"
+              print(f"  OK: {len(thms)} theorems verified (0 sorryAx, 0 Classical.choice)")
+          print(f"ALL {checked} CONSTRUCTIVE LEAN 4 MODULES VERIFIED CLEANLY!")
+          PY
 
   verify-python-recursive:
-    name: RecursiveSCurHASA + GraphLanVM + GraphEquiv Pytest
+    name: SEAM / SANA (RecursiveSCurHASA + GraphLanVM + GraphEquiv) Pytest
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
