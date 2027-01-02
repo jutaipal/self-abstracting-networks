@@ -1,0 +1,9 @@
+{
+  "record": "Erickson et al. RoboFly, bilateral_force_traces native cycle means before stacking",
+  "script": "annieerickson/fly-altitude-circuit@3a7bf128ee1b736455a156fa9461cf32b241fc67/src/fly_altitude_circuit/datasets/robofly/analysis.py",
+  "axes": ["Fx","Fy","Fz","Mx","My","Mz"],
+  "normalization": ["mg","mg","mg","mgR","mgR","mgR"],
+  "n": [1212,1191],
+  "baseline": [0.4085560794017233,-0.02232042203350535,0.8988584484808099,0.39046707874133807,0.022566949449372955,-0.03527392433577629],
+  "stim": [0.4909166309639119,-0.019250650672756078,0.7682273127702274,0.31637276994017755,0.019404340951375887,-0.06620886890340061]
+}
