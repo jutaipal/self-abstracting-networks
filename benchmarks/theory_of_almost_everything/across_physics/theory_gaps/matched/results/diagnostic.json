@@ -1,0 +1,128 @@
+{
+ "protocols": {
+  "main": {
+   "fixed": {
+    "correct": 19,
+    "false_positive": 5,
+    "false_negative": 2,
+    "abstain": 6
+   },
+   "nearest": {
+    "correct": 24,
+    "false_positive": 6,
+    "false_negative": 2,
+    "abstain": 0
+   },
+   "adaptive": {
+    "correct": 28,
+    "false_positive": 3,
+    "false_negative": 1,
+    "abstain": 0
+   },
+   "adaptive_correct_fixed_other": 11,
+   "fixed_correct_adaptive_other": 2
+  },
+  "bypass": {
+   "fixed": {
+    "correct": 13,
+    "false_positive": 4,
+    "false_negative": 1,
+    "abstain": 14
+   },
+   "nearest": {
+    "correct": 23,
+    "false_positive": 6,
+    "false_negative": 3,
+    "abstain": 0
+   },
+   "adaptive": {
+    "correct": 28,
+    "false_positive": 3,
+    "false_negative": 1,
+    "abstain": 0
+   },
+   "adaptive_correct_fixed_other": 16,
+   "fixed_correct_adaptive_other": 1
+  },
+  "bypass0": {
+   "fixed": {
+    "correct": 15,
+    "false_positive": 0,
+    "false_negative": 3,
+    "abstain": 14
+   },
+   "nearest": {
+    "correct": 26,
+    "false_positive": 1,
+    "false_negative": 5,
+    "abstain": 0
+   },
+   "adaptive": {
+    "correct": 24,
+    "false_positive": 3,
+    "false_negative": 5,
+    "abstain": 0
+   },
+   "adaptive_correct_fixed_other": 11,
+   "fixed_correct_adaptive_other": 2
+  },
+  "unmatched": {
+   "fixed": {
+    "correct": 6,
+    "false_positive": 6,
+    "false_negative": 0,
+    "abstain": 20
+   },
+   "nearest": {
+    "correct": 22,
+    "false_positive": 10,
+    "false_negative": 0,
+    "abstain": 0
+   },
+   "adaptive": {
+    "correct": 22,
+    "false_positive": 9,
+    "false_negative": 1,
+    "abstain": 0
+   },
+   "adaptive_correct_fixed_other": 18,
+   "fixed_correct_adaptive_other": 2
+  }
+ },
+ "matched": {
+  "fixed": {
+   "correct": 47,
+   "false_positive": 9,
+   "false_negative": 6,
+   "abstain": 34
+  },
+  "nearest": {
+   "correct": 73,
+   "false_positive": 13,
+   "false_negative": 10,
+   "abstain": 0
+  },
+  "adaptive": {
+   "correct": 80,
+   "false_positive": 9,
+   "false_negative": 7,
+   "abstain": 0
+  },
+  "adaptive_correct_fixed_other": 38,
+  "fixed_correct_adaptive_other": 5
+ },
+ "bits": {
+  "adaptive": 333,
+  "fixed": 800
+ },
+ "violations": {
+  "adaptive": 72,
+  "fixed": 102
+ },
+ "paired_adaptive": {
+  "correct": 32,
+  "reversed": 0,
+  "same": 16,
+  "swap_reference": 4.656612873077393e-10
+ }
+}

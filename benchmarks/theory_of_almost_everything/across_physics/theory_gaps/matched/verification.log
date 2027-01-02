@@ -1,0 +1,40 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+3.12.16 2.3.5
+san/hasa/urhasa/__init__.py: OK
+san/hasa/urhasa/terms.py: OK
+san/hasa/urhasa/abstract.py: OK
+san/hasa/urhasa/writer.py: OK
+san/hasa/urhasa/discovery.py: OK
+san/hasa/urhasa/experiment.py: OK
+san/hasa/polynomial_codec.py: OK
+san/hasa/math_graph_projector.py: OK
+san/hasa/finitist_graph_mdl.py: OK
+san/hasa/frame_consolidator.py: OK
+../carriers/Information.lean: OK
+../sharing/Interface.lean: OK
+../sharing/design.py: OK
+measured/first_862013.csv: OK
+measured/first_862041.csv: OK
+measured/repeat_862013.csv: OK
+measured/repeat_862041.csv: OK
+live/audit_862103.csv: OK
+live/audit_862141.csv: OK
+calibrated 1 1
+main 7 3
+touch None None
+noisy 5 3
+narrow 1 1
+hidden None None
+padded None None
+drift None None
+fee None None
+bypass 9 4
+unmatched None None
+Verified fixed commands, post-load challenges, tree and fixed probes and deceptive controls.
+first_862013 [('online_ns', 133711.5, 20), ('target_ns', -13478.0, 12), ('local_bill_ns', 40971.0, 15)]
+repeat_862013 [('online_ns', 262842.5, 21), ('target_ns', 737360.0, 13), ('local_bill_ns', 934780.0, 14)]
+first_862041 [('online_ns', 150783.0, 22), ('target_ns', -39147.0, 11), ('local_bill_ns', 44098.0, 13)]
+repeat_862041 [('online_ns', 172632.5, 22), ('target_ns', 115641.0, 13), ('local_bill_ns', 168139.0, 13)]
+One-bit decisions verified for 128 paired cases.
+Hardware decisions and matched-label controls verified.
+27 new theorems checked, all results and one-bit policies reproduced.
