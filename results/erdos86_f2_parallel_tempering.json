@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "n": 5,
+      "V": 32,
+      "E_tot": 80,
+      "verified_f2_c4free_edges": 56,
+      "density": 0.7,
+      "elapsed_sec": 0.04
+    },
+    {
+      "n": 6,
+      "V": 64,
+      "E_tot": 192,
+      "verified_f2_c4free_edges": 132,
+      "density": 0.6875,
+      "elapsed_sec": 0.09
+    },
+    {
+      "n": 7,
+      "V": 128,
+      "E_tot": 448,
+      "verified_f2_c4free_edges": 304,
+      "density": 0.67857,
+      "elapsed_sec": 2.08
+    },
+    {
+      "n": 8,
+      "V": 256,
+      "E_tot": 1024,
+      "verified_f2_c4free_edges": 682,
+      "density": 0.66602,
+      "elapsed_sec": 1.3
+    },
+    {
+      "n": 9,
+      "V": 512,
+      "E_tot": 2304,
+      "verified_f2_c4free_edges": 1517,
+      "density": 0.65842,
+      "elapsed_sec": 6.76
+    }
+  ]
+}

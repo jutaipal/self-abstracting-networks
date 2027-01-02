@@ -1,0 +1,72 @@
+{
+  "noise_level": "1pct",
+  "systems": [
+    {
+      "system": "Kepler_2Body_Hamiltonian",
+      "sana_r2": 0.97228,
+      "sana_chart": "id",
+      "sana_seams": 8,
+      "sana_decoys": 0,
+      "sana_sec": 0.045,
+      "poly3_lasso_r2": 0.97313,
+      "poly3_lasso_terms": 35,
+      "rf_r2": 0.95836
+    },
+    {
+      "system": "Relativistic_Dispersion_E",
+      "sana_r2": 0.99987,
+      "sana_chart": "id",
+      "sana_seams": 8,
+      "sana_decoys": 0,
+      "sana_sec": 0.071,
+      "poly3_lasso_r2": 0.99669,
+      "poly3_lasso_terms": 8,
+      "rf_r2": 0.99752
+    },
+    {
+      "system": "Nonlinear_Pendulum_Hamiltonian",
+      "sana_r2": 0.99989,
+      "sana_chart": "id",
+      "sana_seams": 5,
+      "sana_decoys": 0,
+      "sana_sec": 0.02,
+      "poly3_lasso_r2": 0.9691,
+      "poly3_lasso_terms": 8,
+      "rf_r2": 0.98187
+    },
+    {
+      "system": "Toda_Lattice_Potential",
+      "sana_r2": 0.99968,
+      "sana_chart": "log",
+      "sana_seams": 3,
+      "sana_decoys": 0,
+      "sana_sec": 0.052,
+      "poly3_lasso_r2": 0.9933,
+      "poly3_lasso_terms": 17,
+      "rf_r2": 0.98582
+    },
+    {
+      "system": "Henon_Heiles_Galactic_Potential",
+      "sana_r2": 0.99755,
+      "sana_chart": "id",
+      "sana_seams": 5,
+      "sana_decoys": 0,
+      "sana_sec": 0.125,
+      "poly3_lasso_r2": 1.0,
+      "poly3_lasso_terms": 4,
+      "rf_r2": 0.9681
+    },
+    {
+      "system": "Higgs_Mexican_Hat_Potential",
+      "sana_r2": 0.99348,
+      "sana_chart": "id",
+      "sana_seams": 6,
+      "sana_decoys": 0,
+      "sana_sec": 0.018,
+      "poly3_lasso_r2": 0.72558,
+      "poly3_lasso_terms": 7,
+      "rf_r2": 0.95244
+    }
+  ],
+  "pure_chaos_null_seams": 0
+}
