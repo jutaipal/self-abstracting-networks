@@ -36,6 +36,9 @@ for cohort,prefix in [('EB','Day_'),('NE','MS')]:
     folds['ends']=np.flatnonzero((days==days.min())|(days==days.max()))
     if cohort=='EB':
         folds['san']=np.array([0,3,5])
+        if 'gate' in sys.argv[3:]:
+            for k in range(3):
+                folds['gate'+str(k)]=np.delete(np.array([0,3,5]),k)
     if cohort=='NE' and 'nested' in sys.argv[3:]:
         for k in range(8):
             folds['train'+str(k)]=np.delete(np.arange(8),k)[::2]
