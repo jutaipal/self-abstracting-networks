@@ -1,0 +1,164 @@
+{
+  "test_1_ml_grokking": {
+    "modulus_p": 23,
+    "n_train": 211,
+    "n_test": 318,
+    "pytorch_mlp": {
+      "params": 8983,
+      "runtime_sec": 2.369,
+      "learning_curve": {
+        "50": {
+          "train_acc": 1.0,
+          "test_acc": 0.0
+        },
+        "200": {
+          "train_acc": 1.0,
+          "test_acc": 0.0
+        },
+        "500": {
+          "train_acc": 1.0,
+          "test_acc": 0.0
+        },
+        "1000": {
+          "train_acc": 1.0,
+          "test_acc": 0.0
+        },
+        "2000": {
+          "train_acc": 1.0,
+          "test_acc": 0.0
+        },
+        "3000": {
+          "train_acc": 1.0,
+          "test_acc": 0.0
+        }
+      },
+      "final_test_acc": 0.0
+    },
+    "blind_graphlan_1pass": {
+      "params": 6,
+      "runtime_sec": 0.017,
+      "test_acc_standardized": 0.8522,
+      "test_acc_wire_exact_refit": 1.0,
+      "cos_wire": "#G{0:I0;1:I1;2:I2;3:I3;4:*(1,3);5:*(0,2);6:O(4,5)}",
+      "sin_wire": "#G{0:I0;1:I1;2:I2;3:I3;4:*(0,3);5:*(1,2);6:O(4,5)}",
+      "cos_equation": "y = +0.0033 -0.5049\u00b7(sin_a * sin_b) +0.4950\u00b7(cos_a * cos_b)",
+      "sin_equation": "y = -0.0018 +0.4752\u00b7(cos_a * sin_b) +0.4882\u00b7(sin_a * cos_b)",
+      "raw_cos_weights": [
+        -1.0,
+        1.0
+      ],
+      "raw_sin_weights": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "test_2_graph_equivalence_compression": {
+    "n_graphs": 600,
+    "families": [
+      "C6_Benzene",
+      "K3_plus_K3",
+      "Pentagonal_Prism_10",
+      "Mobius_Ladder_M10",
+      "Rook_4x4_srg16",
+      "Shrikhande_srg16"
+    ],
+    "depth_ladder": {
+      "depth_1": {
+        "n_classes_found": 3,
+        "true_classes": 6,
+        "purity": 0.5,
+        "compression_ratio": 31.831,
+        "raw_bits": 36000.0,
+        "quotient_mdl_bits": 1131.0,
+        "bits_saved": 34869.0
+      },
+      "depth_2": {
+        "n_classes_found": 5,
+        "true_classes": 6,
+        "purity": 0.8333,
+        "compression_ratio": 22.043,
+        "raw_bits": 36000.0,
+        "quotient_mdl_bits": 1633.2,
+        "bits_saved": 34366.8
+      },
+      "depth_3": {
+        "n_classes_found": 5,
+        "true_classes": 6,
+        "purity": 0.8333,
+        "compression_ratio": 22.043,
+        "raw_bits": 36000.0,
+        "quotient_mdl_bits": 1633.2,
+        "bits_saved": 34366.8
+      },
+      "depth_4": {
+        "n_classes_found": 6,
+        "true_classes": 6,
+        "purity": 1.0,
+        "compression_ratio": 18.839,
+        "raw_bits": 36000.0,
+        "quotient_mdl_bits": 1911.0,
+        "bits_saved": 34089.0
+      }
+    }
+  },
+  "test_3_real_tabular_and_hybrid_ml": {
+    "uci_breast_cancer_5fold": {
+      "n_samples": 569,
+      "logistic_auroc": 0.9868,
+      "random_forest_auroc": 0.9823,
+      "graphlan_sparse_auroc": 0.9829,
+      "graphlan_sparse_mean_k": 5.2,
+      "graphlan_hybrid_auroc": 0.9829,
+      "graphlan_hybrid_mean_eff_k": 5.2,
+      "graphlan_hybrid_tail_folds": 0,
+      "fold0_graphlan_discovery": "#G{0:I0;1:I1;2:I2;3:N(2@0.35);4:C(0@0.40);5:O(1,0,3,4)} -> y = +0.5900 -0.1252\u00b7worst perimeter -0.2235\u00b7worst concave points -0.1997\u00b7sin(2\u03c0\u00b70.35\u00b7worst radius) +0.1447\u00b7cos(2\u03c0\u00b70.40\u00b7worst concave points)",
+      "shuffled_null_wire": "#G{}"
+    },
+    "sklearn_diabetes_5fold": {
+      "n_samples": 442,
+      "ridge_r2": 0.4924,
+      "ridge_mdl": 3506.9,
+      "rf_r2": 0.4287,
+      "graphlan_sparse_r2": 0.4484,
+      "graphlan_sparse_mdl": 3498.3,
+      "graphlan_sparse_mean_k": 3.0,
+      "graphlan_hybrid_r2": 0.4484,
+      "graphlan_hybrid_mdl": 3498.3,
+      "graphlan_hybrid_tail_folds": 0
+    }
+  },
+  "test_4_ramanujan_and_toda_lax": {
+    "ramanujan_blind_sieve_hits": [
+      {
+        "mod": 5,
+        "rem": 4,
+        "n_checked": 30,
+        "rule": "p(5k+4) \u2261 0 (mod 5)"
+      },
+      {
+        "mod": 7,
+        "rem": 5,
+        "n_checked": 21,
+        "rule": "p(7k+5) \u2261 0 (mod 7)"
+      },
+      {
+        "mod": 11,
+        "rem": 6,
+        "n_checked": 14,
+        "rule": "p(11k+6) \u2261 0 (mod 11)"
+      }
+    ],
+    "toda_lattice_symplectic": {
+      "h": 0.02,
+      "n_steps": 4000,
+      "stormer_verlet_max_dTrL2": 2.579e-05,
+      "stormer_verlet_max_dTrL3": 1.759e-05,
+      "explicit_euler_max_dTrL2": 0.02644,
+      "drift_ratio_euler_over_sv": 1025.0,
+      "blind_graphlan_r2": 0.9989,
+      "blind_graphlan_wire": "#G{0:I0;1:I1;2:I2;3:I3;4:I4;5:Q(2);6:Q(1);7:Q(0);8:Q(4);9:Q(3);10:O(4,3,5,6,7,8,9)}",
+      "blind_graphlan_equation": "y = +6.3556 +1.3023\u00b7a2 +1.2609\u00b7a1 +1.0375\u00b7(b3)^2 +0.9452\u00b7(b2)^2 +0.8693\u00b7(b1)^2 +0.2948\u00b7(a2)^2 +0.2722\u00b7(a1)^2"
+    }
+  }
+}

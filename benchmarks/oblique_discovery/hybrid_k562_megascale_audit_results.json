@@ -1,0 +1,66 @@
+{
+  "k562": {
+    "dense_poly2_hack_91p": {
+      "n_test": 19670,
+      "k_params": 91,
+      "r2": 0.2291,
+      "pearson_r": 0.4788,
+      "rmse": 0.4261,
+      "total_mdl_bits": 16708.1
+    },
+    "graphlan_sparse_only": {
+      "n_test": 19670,
+      "k_params": 11,
+      "r2": 0.1831,
+      "pearson_r": 0.4281,
+      "rmse": 0.4387,
+      "total_mdl_bits": 16961.2
+    },
+    "graphlan_hybrid_L1_plus_L2": {
+      "n_test": 19670,
+      "k_params": 66,
+      "r2": 0.2312,
+      "pearson_r": 0.481,
+      "rmse": 0.4255,
+      "total_mdl_bits": 16490.9,
+      "sparse_seams": 10,
+      "l2_tail_active": true,
+      "l2_tail_eff_dof": 54.72,
+      "wire": "#G{0:I0;1:I1;2:I3;3:I4;4:I6;5:I7;6:I8;7:I9;8:I10;9:I11;10:*(1,4);11:O(0,1,2,3,5,9,6,8,7,10)}",
+      "equation": "y = -0.1342 +0.0586\u00b7ETS2 +0.0725\u00b7ETV1 +0.0932\u00b7KLF4 -0.0512\u00b7ETV4 +0.0403\u00b7EHF +0.0749\u00b7CpG +0.0214\u00b7EGR1 -0.0575\u00b7GC +0.0376\u00b7ZNF444 +0.0474\u00b7(ETV1 * ELF2)"
+    },
+    "shuffled_null": {
+      "wire": "#G{}",
+      "depth": 0,
+      "l2_tail_active": false
+    }
+  },
+  "megascale_mode_A": {
+    "dense_poly2_hack_28p": {
+      "n_test": 51545,
+      "k_params": 28,
+      "r2": 0.3237,
+      "pearson_r": 0.569,
+      "rmse": 0.8134,
+      "total_mdl_bits": 90381.8
+    },
+    "graphlan_sparse_only": {
+      "n_test": 51545,
+      "k_params": 16,
+      "r2": 0.3172,
+      "pearson_r": 0.5634,
+      "rmse": 0.8173,
+      "total_mdl_bits": 90640.4
+    },
+    "graphlan_hybrid_L1_plus_L2": {
+      "n_test": 51545,
+      "k_params": 21,
+      "r2": 0.3214,
+      "pearson_r": 0.5671,
+      "rmse": 0.8148,
+      "total_mdl_bits": 90450.6,
+      "tail_active_folds": 1
+    }
+  },
+  "runtime_sec": 37.55
+}

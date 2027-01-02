@@ -9,6 +9,13 @@ interventional direction) into one self-applying kernel with Recursive Meta-Slee
 Zero PyTorch at import; pure NumPy/SciPy.
 """
 
+from .graph_equiv import (
+    GraphCorpusCompressionReport,
+    build_rook_4x4,
+    build_shrikhande,
+    compress_graph_corpus,
+    hierarchical_graph_signature,
+)
 from .graphlan import (
     GNode,
     GraphLanVM,
