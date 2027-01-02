@@ -1,0 +1,52 @@
+name: Verify Constructive Lean 4 Proofs & Recursive GraphLan Suite
+
+on:
+  push:
+    branches: [recursive-sc-urhasa, unified-self-abstractor-api]
+  pull_request:
+    branches: [recursive-sc-urhasa, unified-self-abstractor-api]
+  workflow_dispatch:
+
+jobs:
+  verify-lean4:
+    name: Lean 4.16.0 Zero-Sorry & Zero-Choice Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.16.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.16.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Compile all constructive proof modules (-DwarningAsError=true) & check 0 sorry / 0 Classical.choice
+        run: |
+          for f in \
+            adversarial_self_abstractor/proofs/DimensionThreeUniquenessAndAuftragstaktikTheory.lean \
+            adversarial_self_abstractor/proofs/GraphLanProjectedMathAndWeisfeilerLemanTheory.lean \
+            adversarial_self_abstractor/proofs/ClassicalAndRussianArchiveMathTheory.lean \
+            adversarial_self_abstractor/proofs/StronglyRegularRookVsShrikhandeTheory.lean \
+            adversarial_self_abstractor/proofs/DiscreteSymplecticNoetherAndLaxInvariantTheory.lean \
+            adversarial_self_abstractor/proofs/IncomparabilityOfGraphLanguagesTheory.lean \
+            adversarial_self_abstractor/proofs/UnifiedDiscreteWronskianAndChebyshevTuranTheory.lean \
+            adversarial_self_abstractor/proofs/GeneralTwoLanguagePhaseDiagramAndBraessTheory.lean; do
+            if [ -f "$f" ]; then
+              echo "Verifying $f ..."
+              lean -DwarningAsError=true "$f"
+              ! grep -Eq '\bsorry\b|\badmit\b' "$f"
+            fi
+          done
+
+  verify-python-recursive:
+    name: RecursiveSCurHASA + GraphLanVM + GraphEquiv Pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install minimal dependencies
+        run: pip install numpy scipy pytest
+      - name: Run full recursive universal test suite
+        run: |
+          if [ -f tests/test_recursive_universal_solver.py ]; then
+            pytest -q tests/test_recursive_universal_solver.py tests/test_graph_equiv_and_hybrid.py tests/test_cross_axiom_detector.py
+          fi

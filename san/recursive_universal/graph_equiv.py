@@ -89,8 +89,17 @@ def k4_clique_seam_signature(adj: np.ndarray) -> Tuple[int, ...]:
     return tuple(sorted(counts))
 
 
-def hierarchical_graph_signature(adj: np.ndarray, depth: int = 4) -> Tuple:
-    """Nested permutation-invariant graph signature up to `depth` ∈ {1, 2, 3, 4}."""
+def c5_odd_cycle_seam_signature(adj: np.ndarray) -> Tuple[int, ...]:
+    """Depth-5 local odd-cycle / C_5 seam signature: sorted diag(A^5) (breaks Prism_5 vs M_10!)."""
+    A = (np.asarray(adj, dtype=np.int64) > 0).astype(np.int64)
+    A2 = A @ A
+    A4 = A2 @ A2
+    A5 = A4 @ A
+    return tuple(int(v) for v in sorted(np.diag(A5)))
+
+
+def hierarchical_graph_signature(adj: np.ndarray, depth: int = 5) -> Tuple:
+    """Nested permutation-invariant graph signature up to `depth` ∈ {1, 2, 3, 4, 5}."""
     sig: List[object] = [wl1_signature(adj)]
     if depth >= 2:
         sig.append(spectral_l2_signature(adj))
@@ -98,6 +107,8 @@ def hierarchical_graph_signature(adj: np.ndarray, depth: int = 4) -> Tuple:
         sig.append(triangle_seam_signature(adj))
     if depth >= 4:
         sig.append(k4_clique_seam_signature(adj))
+    if depth >= 5:
+        sig.append(c5_odd_cycle_seam_signature(adj))
     return tuple(sig)
 
 

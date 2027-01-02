@@ -1,0 +1,256 @@
+{
+  "feynman_15_physics_suite": {
+    "n_problems": 15,
+    "n_exact_r2_ge_099": 8,
+    "n_strong_r2_ge_095": 12,
+    "n_zero_decoy_fp": 15,
+    "problems": [
+      {
+        "name": "Feynman_I.13.4_Kinetic",
+        "true_formula": "0.5 * m * v^2",
+        "test_r2": 0.98211,
+        "depth": 3,
+        "k_params": 4,
+        "decoy_rejected": true,
+        "status": "APPROX",
+        "wire": "#G{0:I0;1:I1;2:C(1@0.15);3:*(0,2);4:O(0,2,3)}",
+        "equation": "y = +2.2768 +0.8306\u00b7m -2.3125\u00b7cos(2\u03c0\u00b70.15\u00b7v) -0.8412\u00b7(m * cos(2\u03c0\u00b70.15\u00b7v))"
+      },
+      {
+        "name": "Feynman_I.14.3_Hooke",
+        "true_formula": "0.5 * k * x^2",
+        "test_r2": 0.99939,
+        "depth": 3,
+        "k_params": 4,
+        "decoy_rejected": true,
+        "status": "EXACT",
+        "wire": "#G{0:I0;1:I1;2:Q(1);3:*(0,2);4:O(0,2,3)}",
+        "equation": "y = +0.8794 +0.3214\u00b7k +0.8805\u00b7(x)^2 +0.3223\u00b7(k * (x)^2)"
+      },
+      {
+        "name": "Feynman_I.14.3_GravPE",
+        "true_formula": "m * g * z",
+        "test_r2": 1.0,
+        "depth": 3,
+        "k_params": 8,
+        "decoy_rejected": true,
+        "status": "EXACT",
+        "wire": "#G{0:I0;1:I1;2:I2;3:*(0,1);4:*(1,2);5:*(0,2);6:*(2,3);7:O(0,2,1,3,4,5,6)}",
+        "equation": "y = +3.6036 +1.4019\u00b7m +1.3339\u00b7z +1.3310\u00b7g +0.5178\u00b7(m * g) +0.4927\u00b7(g * z) +0.5189\u00b7(m * z) +0.1917\u00b7(z * (m * g))"
+      },
+      {
+        "name": "Feynman_I.39.1_IdealGas",
+        "true_formula": "1.5 * P * V",
+        "test_r2": 1.0,
+        "depth": 2,
+        "k_params": 4,
+        "decoy_rejected": true,
+        "status": "EXACT",
+        "wire": "#G{0:I0;1:I1;2:*(0,1);3:O(0,1,2)}",
+        "equation": "y = +3.2789 +1.3139\u00b7P +1.2786\u00b7V +0.5123\u00b7(P * V)"
+      },
+      {
+        "name": "Feynman_II.13.17_Lorentz",
+        "true_formula": "q * E + q * v * B",
+        "test_r2": 0.50032,
+        "depth": 2,
+        "k_params": 2,
+        "decoy_rejected": true,
+        "status": "MISS_BASIS",
+        "wire": "#G{0:I0;1:I1;2:*(0,1);3:O(2)}",
+        "equation": "y = +0.0423 +0.9743\u00b7(q * E)"
+      },
+      {
+        "name": "Feynman_II.27.18_EMEnergy",
+        "true_formula": "0.5 * E^2 + 0.5 * B^2",
+        "test_r2": 0.99972,
+        "depth": 2,
+        "k_params": 4,
+        "decoy_rejected": true,
+        "status": "EXACT",
+        "wire": "#G{0:I0;1:I1;2:Q(1);3:Q(0);4:O(1,2,3)}",
+        "equation": "y = +1.0827 +0.0444\u00b7B +0.5289\u00b7(B)^2 +0.5436\u00b7(E)^2"
+      },
+      {
+        "name": "Feynman_I.18.12_Torque2D",
+        "true_formula": "x*Fy - y*Fx",
+        "test_r2": 0.99949,
+        "depth": 2,
+        "k_params": 3,
+        "decoy_rejected": true,
+        "status": "EXACT",
+        "wire": "#G{0:I0;1:I1;2:I2;3:I3;4:*(0,3);5:*(1,2);6:O(4,5)}",
+        "equation": "y = -0.0013 +1.0548\u00b7(x * Fy) -1.0437\u00b7(y * Fx)"
+      },
+      {
+        "name": "Feynman_II.11.3_Dipole",
+        "true_formula": "-p * E * cos_th",
+        "test_r2": 0.99999,
+        "depth": 3,
+        "k_params": 5,
+        "decoy_rejected": true,
+        "status": "EXACT",
+        "wire": "#G{0:I0;1:I1;2:I2;3:*(1,2);4:*(0,2);5:*(1,4);6:O(2,3,4,5)}",
+        "equation": "y = -0.0165 -2.3726\u00b7cos_th -0.9381\u00b7(E * cos_th) -0.9281\u00b7(p * cos_th) -0.3662\u00b7(E * (p * cos_th))"
+      },
+      {
+        "name": "Feynman_I.29.16_Wave",
+        "true_formula": "2 * cos(2pi*0.75*dx)",
+        "test_r2": 0.98572,
+        "depth": 2,
+        "k_params": 3,
+        "decoy_rejected": true,
+        "status": "APPROX",
+        "wire": "#G{0:I0;1:C(0@0.80);2:Q(0);3:O(1,2)}",
+        "equation": "y = +0.0467 +1.9519\u00b7cos(2\u03c0\u00b70.80\u00b7dx) +0.1217\u00b7(dx)^2"
+      },
+      {
+        "name": "Feynman_I.12.2_Friction",
+        "true_formula": "-muN * sgn(v)",
+        "test_r2": 0.9249,
+        "depth": 2,
+        "k_params": 4,
+        "decoy_rejected": true,
+        "status": "APPROX",
+        "wire": "#G{0:I0;1:I1;2:N(1@0.45);3:G(1);4:*(0,3);5:O(1,2,4)}",
+        "equation": "y = +0.0341 -1.4082\u00b7v -0.8491\u00b7sin(2\u03c0\u00b70.45\u00b7v) -0.5660\u00b7(muN * sgn(v))"
+      },
+      {
+        "name": "Feynman_II.27.16_Power",
+        "true_formula": "I^2*R + V*I",
+        "test_r2": 0.95399,
+        "depth": 3,
+        "k_params": 5,
+        "decoy_rejected": true,
+        "status": "APPROX",
+        "wire": "#G{0:I0;1:I1;2:I2;3:C(0@0.20);4:*(0,2);5:*(1,3);6:O(1,3,4,5)}",
+        "equation": "y = +2.5635 +0.9065\u00b7R -2.6956\u00b7cos(2\u03c0\u00b70.20\u00b7I) +0.9777\u00b7(I * V) -0.9514\u00b7(R * cos(2\u03c0\u00b70.20\u00b7I))"
+      },
+      {
+        "name": "Feynman_I.8.14_DistSq",
+        "true_formula": "(x2-x1)^2 + (y2-y1)^2",
+        "test_r2": 0.99641,
+        "depth": 2,
+        "k_params": 7,
+        "decoy_rejected": true,
+        "status": "EXACT",
+        "wire": "#G{0:I0;1:I1;2:I2;3:I3;4:C(2@0.20);5:*(0,1);6:*(2,3);7:Q(0);8:Q(1);9:Q(3);10:O(4,5,6,7,8,9)}",
+        "equation": "y = +4.9428 -1.8990\u00b7cos(2\u03c0\u00b70.20\u00b7y1) -2.1755\u00b7(x1 * x2) -2.0746\u00b7(y1 * y2) +1.0373\u00b7(x1)^2 +1.1239\u00b7(x2)^2 +1.0252\u00b7(y2)^2"
+      },
+      {
+        "name": "Feynman_I.12.1_CoulombDiv",
+        "true_formula": "q1 * q2 / r^2  [rational]",
+        "test_r2": 0.92581,
+        "depth": 3,
+        "k_params": 12,
+        "decoy_rejected": true,
+        "status": "APPROX",
+        "wire": "#G{0:I0;1:I1;2:I2;3:C(2@0.15);4:*(0,2);5:*(1,2);6:*(0,1);7:*(0,3);8:*(1,4);9:*(1,3);10:*(3,6);11:O(2,0,1,3,4,5,6,7,8,9,10)}",
+        "equation": "y = +3.5475 -1.6954\u00b7r +1.3690\u00b7q1 +1.4395\u00b7q2 -2.6664\u00b7cos(2\u03c0\u00b70.15\u00b7r) -0.6780\u00b7(q1 * r) -0.6692\u00b7(q2 * r) +0.5642\u00b7(q1 * q2) -1.0188\u00b7(q1 * cos(2\u03c0\u00b70.15\u00b7r)) -0.2801\u00b7(q2 * (q1 * r)) -1.1257\u00b7(q2 * cos(2\u03c0\u00b70.15\u00b7r)) -0.4261\u00b7(cos(2\u03c0\u00b70.15\u00b7r) * (q1 * q2))"
+      },
+      {
+        "name": "Feynman_I.15.3_RelGamma",
+        "true_formula": "1 / sqrt(1 - v^2)  [radical]",
+        "test_r2": 0.98949,
+        "depth": 2,
+        "k_params": 4,
+        "decoy_rejected": true,
+        "status": "APPROX",
+        "wire": "#G{0:I0;1:Q(0);2:N(0@0.40);3:O(0,1,2)}",
+        "equation": "y = +1.1865 +0.1993\u00b7v +0.1061\u00b7(v)^2 -0.0403\u00b7sin(2\u03c0\u00b70.40\u00b7v)"
+      },
+      {
+        "name": "Feynman_I.40.1_Boltzmann",
+        "true_formula": "exp(-E / kT)  [exp/ratio]",
+        "test_r2": 0.99828,
+        "depth": 3,
+        "k_params": 8,
+        "decoy_rejected": true,
+        "status": "EXACT",
+        "wire": "#G{0:I0;1:I1;2:Q(0);3:Q(1);4:G(0);5:*(1,4);6:*(0,3);7:*(1,2);8:O(1,0,2,3,5,6,7)}",
+        "equation": "y = +0.3740 +0.1360\u00b7kT -0.1343\u00b7E +0.0284\u00b7(E)^2 -0.0240\u00b7(kT)^2 -0.0046\u00b7(kT * sgn(E)) +0.0125\u00b7(E * (kT)^2) -0.0104\u00b7(kT * (E)^2)"
+      }
+    ]
+  },
+  "brec_10_hard_graph_pairs": {
+    "pairs": [
+      {
+        "pair": "P01_K14_vs_C4K1_n5",
+        "n_nodes": 5,
+        "wl1_blind": false,
+        "cospectral": true,
+        "min_separating_depth": 1
+      },
+      {
+        "pair": "P02_C6_vs_K3K3_n6",
+        "n_nodes": 6,
+        "wl1_blind": true,
+        "cospectral": false,
+        "min_separating_depth": 2
+      },
+      {
+        "pair": "P03_CubeQ3_vs_WagnerM8_n8",
+        "n_nodes": 8,
+        "wl1_blind": true,
+        "cospectral": false,
+        "min_separating_depth": 2
+      },
+      {
+        "pair": "P04_Schwenk_Cospectral_Trees_n8",
+        "n_nodes": 8,
+        "wl1_blind": false,
+        "cospectral": false,
+        "min_separating_depth": 1
+      },
+      {
+        "pair": "P05_Prism5_vs_MobiusM10_n10",
+        "n_nodes": 10,
+        "wl1_blind": true,
+        "cospectral": false,
+        "min_separating_depth": 2
+      },
+      {
+        "pair": "P06_Petersen_vs_Prism5_n10",
+        "n_nodes": 10,
+        "wl1_blind": true,
+        "cospectral": false,
+        "min_separating_depth": 2
+      },
+      {
+        "pair": "P07_Prism6_vs_MobiusM12_n12",
+        "n_nodes": 12,
+        "wl1_blind": true,
+        "cospectral": false,
+        "min_separating_depth": 2
+      },
+      {
+        "pair": "P08_Rook4x4_vs_Shrikhande_n16",
+        "n_nodes": 16,
+        "wl1_blind": true,
+        "cospectral": true,
+        "min_separating_depth": 4
+      },
+      {
+        "pair": "P09_Torus4x4_vs_2xK44_n16",
+        "n_nodes": 16,
+        "wl1_blind": true,
+        "cospectral": false,
+        "min_separating_depth": 2
+      },
+      {
+        "pair": "P10_Desargues_vs_Dodecahedron_n20",
+        "n_nodes": 20,
+        "wl1_blind": true,
+        "cospectral": false,
+        "min_separating_depth": 2
+      }
+    ],
+    "cumulative_by_depth": {
+      "1": 2,
+      "2": 9,
+      "3": 9,
+      "4": 10,
+      "5": 10
+    }
+  }
+}
