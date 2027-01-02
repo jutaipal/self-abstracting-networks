@@ -1,0 +1,21 @@
+{
+  "cheb2_r2": 0.9999,
+  "cheb3_r2": 1.0,
+  "faulhaber3_r2": 0.9906,
+  "wl_1968_r2": 1.0,
+  "discovered_wires": {
+    "cheb2": "#G{0:I0;1:Q(0);2:O(0,1)}",
+    "cheb3": "#G{0:I0;1:I1;2:*(0,1);3:O(0,1,2)}",
+    "faulhaber3": "#G{0:I0;1:I1;2:*(0,1);3:O(1,2)}",
+    "wl_seam": "#G{0:I2;1:O(0)}"
+  },
+  "snapped_formulas": {
+    "Chebyshev_T2": "T_2(x) = -1 + 0*x + 2*x^2",
+    "Chebyshev_T3": "T_3(x) = 0 + -3*x + 0*x^2 + 4*x^3",
+    "Nicomachus_Faulhaber_S3": "4*S_3(n) = 0 + 0*n + 1*n^2 + 2*n^3 + 1*n^4 = n^2*(n+1)^2",
+    "Weisfeiler_Leman_1968": "\u2200 t, 1-WL(C6, t) = 1-WL(K3\u2294K3, t); Tr(A^3): 0 vs 12"
+  },
+  "lean_file": "/home/agy/.gemini/antigravity-cli/scratch/san-unified-api-wt/adversarial_self_abstractor/proofs/GraphLanProjectedMathAndWeisfeilerLemanTheory.lean",
+  "axioms_clean": true,
+  "fidelity_checks": "3/3"
+}
