@@ -189,3 +189,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Which input drives the refresh? · 2 January 2027
 
 [Crossed settings and hidden information](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/refresh/README.md) on `rsgl-replicated-graph-injection`. The original gates miss effects carried only by parity. With independently calibrated commands and one extra reversible operation the full response law is recoverable. urH-ASA found one extra setting per projection that separated XOR from random switching on fresh trials. Even perfect recovery cannot locate an exchangeable private bit or exclude a detector copying a control. Test control routing independently before interpreting responses as evidence about gravity.
+
+## Can scalar spacings certify a graph? · 2 January 2027
+
+[Matched spacings and transition assignments](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/spacing/README.md) on `rsgl-replicated-graph-injection`. Preserve the exact edge multiset while changing only its incidence. A four-term identity learned on integer inputs won all 164 ranking comparisons on six further neutral species. On 134 comparable rectangles with uncertainty, 131 original assignments and zero nearby swaps fit all four intervals. The same identity holds on a continuous affine surface. Distinguish detection of a predictive relation from identification of a physical carrier. Use the pinned correction and independent holdouts before evaluating the older scalar detector or forecasting claims.

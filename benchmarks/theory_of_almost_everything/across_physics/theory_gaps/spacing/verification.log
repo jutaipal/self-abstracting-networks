@@ -1,0 +1,85 @@
+3.12.16 2.3.5 1.17.0 3.16.0
+ame2020_mass.txt: OK
+gwtc_catalog.json: OK
+nasa_exoplanets.json: OK
+nist_HI_levels.csv: OK
+nist_FeI_levels.csv: OK
+HI_lines.csv: OK
+FeI_lines.csv: OK
+H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5: OK
+L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5: OK
+MgI_lines.csv: OK
+CaI_lines.csv: OK
+TiI_lines.csv: OK
+CrI_lines.csv: OK
+CoI_lines.csv: OK
+NiI_lines.csv: OK
+san/hasa/urhasa/__init__.py: OK
+san/hasa/urhasa/terms.py: OK
+san/hasa/urhasa/abstract.py: OK
+san/hasa/urhasa/writer.py: OK
+san/hasa/urhasa/discovery.py: OK
+san/hasa/urhasa/experiment.py: OK
+san/hasa/polynomial_codec.py: OK
+san/hasa/math_graph_projector.py: OK
+san/hasa/finitist_graph_mdl.py: OK
+san/hasa/frame_consolidator.py: OK
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+[{'depth': 1, 'distinct': 1, 'gap': 0.0, 'word': [], 'origin_identifiable': False}, {'depth': 2, 'distinct': 1, 'gap': 0.0, 'word': [], 'origin_identifiable': False}, {'depth': 3, 'distinct': 1, 'gap': 0.0, 'word': [], 'origin_identifiable': False}, {'depth': 4, 'distinct': 2, 'gap': 1.0, 'word': [1, -2, -3, 4], 'origin_identifiable': False}]
+{"H": {"classified_observed": 97, "primary": {"n": 3, "wins": 2, "conditional_tail": 0.2592592592592592, "reject_exchangeability": false, "median_abs_error_cm_inv": [7.3e-05, 41129.788372, 0.082582]}, "no_duplicate_wavelength": {"n": 2, "wins": 2, "conditional_tail": 0.1111111111111111, "reject_exchangeability": false, "median_abs_error_cm_inv": [4.25e-05, 20564.9918875, 0.0772725]}, "by_reference": {"groups": 2, "sizes": [1, 2], "tail": 0.3333333333333333}, "shuffled_mean_wins": 0.9970703125, "shuffled_calls": 0, "alternative_wins": [2, 0, 1]}, "Fe": {"classified_observed": 9672, "primary": {"n": 123, "wins": 121, "conditional_tail": 6.236490151208712e-55, "reject_exchangeability": true, "median_abs_error_cm_inv": [0.006754, 1362.320765, 1127.608469]}, "no_duplicate_wavelength": {"n": 90, "wins": 90, "conditional_tail": 1.1457426376713141e-43, "reject_exchangeability": true, "median_abs_error_cm_inv": [0.0062575, 1740.8732635, 1423.578867]}, "by_reference": {"groups": 2, "sizes": [1, 122], "tail": 0.3333333333333333}, "shuffled_mean_wins": 40.0234375, "shuffled_calls": 2, "alternative_wins": [121, 0, 0]}}
+H ([2, 0, 1], 3, [3, 0, 1], 3, [0, 0, 0], 1, 1)
+Fe ([121, 0, 0], 123, [113, 0, 2], 123, [0, 0, 0], 61, 61)
+Mg ([10, 0, 0], 10, [0, 0, 0], 0, [0, 0, 0], 5, 5)
+Ca ([3, 0, 0], 3, [0, 0, 0], 0, [0, 0, 0], 1, 1)
+Ti ([77, 0, 0], 77, [75, 0, 0], 77, [0, 0, 0], 38, 38)
+Cr ([64, 0, 0], 64, [58, 0, 0], 59, [0, 0, 0], 32, 32)
+Co ([5, 0, 0], 5, [0, 0, 0], 0, [0, 0, 0], 2, 2)
+Ni ([5, 0, 0], 5, [0, 0, 0], 0, [0, 0, 0], 2, 2)
+element_rotation {'species': ['Mg', 'Ca', 'Ti', 'Cr', 'Co', 'Ni'], 'at_least': 1, 'alternatives': 729, 'mean': 1.0}
+same_scale_squared {'linear': {'exact': 4096, 'median_absolute_error': 0.0, 'wins': 4086}, 'nonlinear': {'exact': 72, 'median_absolute_error': 34.0, 'wins': 4086}}
+Lean, designer and matched quartets reproduced.
+benchmarks/astro_blackbox_discovery/run_astro_discovery.py: OK
+benchmarks/astro_blackbox_discovery/run_multiscale_cross_rep_scan.py: OK
+benchmarks/astro_blackbox_discovery/run_synthetic_qm_gravity_check.py: OK
+san/hasa/cross_axiom_detector.py: OK
+tests/test_cross_axiom_detector.py: OK
+test_custom_primitive_modes (test_cross_axiom_detector.TestCrossRepresentationDetector.test_custom_primitive_modes) ... ok
+test_detects_catalog_quantization_via_cf_comb (test_cross_axiom_detector.TestCrossRepresentationDetector.test_detects_catalog_quantization_via_cf_comb) ... ok
+test_detects_dual_basis_sparse_harmonic (test_cross_axiom_detector.TestCrossRepresentationDetector.test_detects_dual_basis_sparse_harmonic) ... ok
+test_detects_nonlinearly_warped_sturmian_rotation (test_cross_axiom_detector.TestCrossRepresentationDetector.test_detects_nonlinearly_warped_sturmian_rotation) ... ok
+test_detects_strided_inverted_pi_and_derived_mdl_constants (test_cross_axiom_detector.TestCrossRepresentationDetector.test_detects_strided_inverted_pi_and_derived_mdl_constants) ... ok
+test_detects_warped_logistic_chaos (test_cross_axiom_detector.TestCrossRepresentationDetector.test_detects_warped_logistic_chaos) ... ok
+test_early_digit_pays_strictly_fewer_prior_bits_than_deep_offset (test_cross_axiom_detector.TestCrossRepresentationDetector.test_early_digit_pays_strictly_fewer_prior_bits_than_deep_offset) ... ok
+test_mdl_bank_kraft_inequality_and_ordering (test_cross_axiom_detector.TestCrossRepresentationDetector.test_mdl_bank_kraft_inequality_and_ordering) ... ok
+test_pillar_abstains_on_noise_and_recovers_hidden_dual_phase (test_cross_axiom_detector.TestCrossRepresentationDetector.test_pillar_abstains_on_noise_and_recovers_hidden_dual_phase) ... ok
+test_reverse_graph_origin_detects_noisy_integer_hops_and_ultrametric_tree (test_cross_axiom_detector.TestCrossRepresentationDetector.test_reverse_graph_origin_detects_noisy_integer_hops_and_ultrametric_tree) ... ok
+test_ties_and_bit_diagnostics (test_cross_axiom_detector.TestCrossRepresentationDetector.test_ties_and_bit_diagnostics) ... ok
+test_zero_false_positives_on_30_gaussian_nulls (test_cross_axiom_detector.TestCrossRepresentationDetector.test_zero_false_positives_on_30_gaussian_nulls) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 18.302s
+
+OK
+729137 normal [0 0]
+729137 uniform [0 0]
+729137 lognormal [43  0]
+729137 skew [44  0]
+729137 lattice [44 44]
+729137 cluster [44 43]
+731021 normal [0 0]
+731021 uniform [0 0]
+731021 lognormal [42  0]
+731021 skew [44  0]
+731021 lattice [44 44]
+731021 cluster [44 44]
+731063 normal [0 0]
+731063 uniform [0 0]
+731063 lognormal [40  0]
+731063 skew [44  0]
+731063 lattice [44 44]
+731063 cluster [44 44]
+pi candidate 100
+pi candidate 100
+Review pi 95
+Three saved prediction vectors invariant to permuted outer labels.
+Patched results reproduced byte for byte after masking seven adviser UUIDs.

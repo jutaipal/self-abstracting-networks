@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Can spacings identify a graph?](spacing/README.md) tests closure of observed atomic transitions, continuous rivals and the revised Gemini benchmarks.
+
 [Which input drives a refresh?](refresh/README.md) derives when an internal observer can recover dependence on a field, memory or interface and tests a five-setting design against a random selector and an exact detector copy.
 
 [Reversible half-steps and apparent randomness](half_step/README.md) checks the Gemini proof series, derives a sharp eight-state memory bound, tests phase experiments and audits a shifted-digit prediction on radiation records.
