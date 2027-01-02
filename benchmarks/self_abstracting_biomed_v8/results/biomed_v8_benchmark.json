@@ -1,0 +1,578 @@
+{
+  "device": "cuda",
+  "total_wall_s": 210.48,
+  "exp_a_clinical_tox_transfer": {
+    "physchem_macro_library": {
+      "source_datasets": [
+        "ESOL",
+        "FreeSolv",
+        "Lipophilicity"
+      ],
+      "n_source_molecules": 5968,
+      "n_macros": 27,
+      "macros": [
+        "SUM(SUB(x0, NBR_SUM(x1)))",
+        "MAX(x1)",
+        "SUM(SUB(x7, x9))",
+        "LOG1P_ABS(SUM(x1))",
+        "MEAN(SUB(x6, NBR_SUM(x7)))",
+        "DIV_SAFE(SUM(MUL(x7, x9)), SUM(x0)+1)",
+        "MEAN(SUB(x1, x2))",
+        "LOG1P_ABS(SUM(x13))",
+        "LOG1P_ABS(SUM(MUL(x8, x9)))",
+        "MEAN(MUL(x7, NBR_MEAN(x4)))",
+        "SUM(SUB(x3, x8))",
+        "SUM(SUB(x1, x5))",
+        "SUM(SUB(x4, x8))",
+        "MEAN(MUL(x0, x9))",
+        "SUM(MUL(x9, x13))",
+        "MEAN(MUL(x1, x8))",
+        "MEAN(W_NBR_SUM(x12))",
+        "SUM(MUL(x3, NBR_SUM(x3)))",
+        "SUM(MUL(x0, NBR_SUM(x4)))",
+        "SUM(SUB(x6, NBR_SUM(x7)))",
+        "SUM(MUL(x6, NBR_MEAN(x4)))",
+        "SUM(MUL(x9, NBR_MEAN(x6)))",
+        "SUM(MUL(x1, NBR_MEAN(x6)))",
+        "SUM(SUB(x1, W_NBR_SUM(x7)))",
+        "SUM(SUB(x8, W_NBR_SUM(x7)))",
+        "MEAN(MUL(x7, NBR_MEAN(x6)))",
+        "DIV_SAFE(SUM(MUL(x1, x4)), SUM(x0)+1)"
+      ],
+      "macro_sources": {
+        "SUM(SUB(x0, NBR_SUM(x1)))": [
+          "ESOL",
+          "Lipophilicity"
+        ],
+        "MAX(x1)": [
+          "ESOL"
+        ],
+        "SUM(SUB(x7, x9))": [
+          "FreeSolv"
+        ],
+        "LOG1P_ABS(SUM(x1))": [
+          "FreeSolv"
+        ],
+        "MEAN(SUB(x6, NBR_SUM(x7)))": [
+          "FreeSolv"
+        ],
+        "DIV_SAFE(SUM(MUL(x7, x9)), SUM(x0)+1)": [
+          "Lipophilicity"
+        ],
+        "MEAN(SUB(x1, x2))": [
+          "Lipophilicity"
+        ],
+        "LOG1P_ABS(SUM(x13))": [
+          "ESOL"
+        ],
+        "LOG1P_ABS(SUM(MUL(x8, x9)))": [
+          "Lipophilicity"
+        ],
+        "MEAN(MUL(x7, NBR_MEAN(x4)))": [
+          "Lipophilicity"
+        ],
+        "SUM(SUB(x3, x8))": [
+          "Lipophilicity"
+        ],
+        "SUM(SUB(x1, x5))": [
+          "Lipophilicity"
+        ]
+      },
+      "distill_wall_s": 10.09
+    },
+    "endpoints": {
+      "BBBP": {
+        "n_molecules": 2034,
+        "pos_rate": 0.767,
+        "n_scaffolds": 1027,
+        "n_macros_matched": 27,
+        "summary": {
+          "Pure_MPNN_Cls_12ch_Matched": {
+            "auroc_mean": 0.8332,
+            "auroc_std": 0.0563,
+            "auprc_mean": 0.9232,
+            "brier_mean": 0.1134,
+            "wall_ms_mean": 1082.5
+          },
+          "Scratch_Crystal_Only": {
+            "auroc_mean": 0.8427,
+            "auroc_std": 0.0337,
+            "auprc_mean": 0.9351,
+            "brier_mean": 0.1198,
+            "wall_ms_mean": 61.0
+          },
+          "ZeroShot_PhysChem_Macro_Crystal": {
+            "auroc_mean": 0.8383,
+            "auroc_std": 0.0316,
+            "auprc_mean": 0.924,
+            "brier_mean": 0.1165,
+            "wall_ms_mean": 50.5
+          },
+          "BiomedLangV8_Integrated_Hybrid": {
+            "auroc_mean": 0.8304,
+            "auroc_std": 0.0385,
+            "auprc_mean": 0.9135,
+            "brier_mean": 0.1183,
+            "wall_ms_mean": 2019.2
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 5,
+          "Crystal_Plus_LogitRes": 0,
+          "Joint_Injected_MPNN": 0
+        },
+        "shuffled_real_mol_null_fd_rate": 0.0,
+        "sample_seed42": {
+          "exprs": [
+            "SUM(MUL(x9, x13))",
+            "LOG1P_ABS(SUM(MUL(x8, x9)))",
+            "SUM(SUB(x1, x4))"
+          ],
+          "n_from_macro": 2,
+          "n_from_scratch": 1
+        }
+      },
+      "BACE": {
+        "n_molecules": 1512,
+        "pos_rate": 0.4563,
+        "n_scaffolds": 671,
+        "n_macros_matched": 27,
+        "summary": {
+          "Pure_MPNN_Cls_12ch_Matched": {
+            "auroc_mean": 0.7536,
+            "auroc_std": 0.0173,
+            "auprc_mean": 0.6514,
+            "brier_mean": 0.2012,
+            "wall_ms_mean": 872.4
+          },
+          "Scratch_Crystal_Only": {
+            "auroc_mean": 0.6781,
+            "auroc_std": 0.0293,
+            "auprc_mean": 0.5652,
+            "brier_mean": 0.2205,
+            "wall_ms_mean": 57.9
+          },
+          "ZeroShot_PhysChem_Macro_Crystal": {
+            "auroc_mean": 0.6584,
+            "auroc_std": 0.0278,
+            "auprc_mean": 0.558,
+            "brier_mean": 0.2289,
+            "wall_ms_mean": 44.8
+          },
+          "BiomedLangV8_Integrated_Hybrid": {
+            "auroc_mean": 0.7636,
+            "auroc_std": 0.0593,
+            "auprc_mean": 0.6572,
+            "brier_mean": 0.1947,
+            "wall_ms_mean": 1726.2
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 2,
+          "Crystal_Plus_LogitRes": 2,
+          "Joint_Injected_MPNN": 1
+        },
+        "shuffled_real_mol_null_fd_rate": 0.0,
+        "sample_seed42": {
+          "exprs": [
+            "LOG1P_ABS(SUM(x13))",
+            "MEAN(MUL(x1, x8))",
+            "MEAN(W_NBR_SUM(x4))"
+          ],
+          "n_from_macro": 2,
+          "n_from_scratch": 1
+        }
+      },
+      "Tox21_SR-MMP": {
+        "n_molecules": 5789,
+        "pos_rate": 0.1582,
+        "n_scaffolds": 1671,
+        "n_macros_matched": 27,
+        "summary": {
+          "Pure_MPNN_Cls_12ch_Matched": {
+            "auroc_mean": 0.8998,
+            "auroc_std": 0.0179,
+            "auprc_mean": 0.5914,
+            "brier_mean": 0.0716,
+            "wall_ms_mean": 3783.2
+          },
+          "Scratch_Crystal_Only": {
+            "auroc_mean": 0.8001,
+            "auroc_std": 0.0923,
+            "auprc_mean": 0.4038,
+            "brier_mean": 0.0852,
+            "wall_ms_mean": 165.9
+          },
+          "ZeroShot_PhysChem_Macro_Crystal": {
+            "auroc_mean": 0.8511,
+            "auroc_std": 0.0149,
+            "auprc_mean": 0.4295,
+            "brier_mean": 0.0839,
+            "wall_ms_mean": 153.3
+          },
+          "BiomedLangV8_Integrated_Hybrid": {
+            "auroc_mean": 0.882,
+            "auroc_std": 0.0277,
+            "auprc_mean": 0.5088,
+            "brier_mean": 0.0772,
+            "wall_ms_mean": 7038.5
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 3,
+          "Crystal_Plus_LogitRes": 0,
+          "Joint_Injected_MPNN": 2
+        },
+        "shuffled_real_mol_null_fd_rate": 0.0,
+        "sample_seed42": {
+          "exprs": [
+            "SUM(SUB(x3, x8))",
+            "SUM(SUB(x0, NBR_SUM(x1)))",
+            "LOG1P_ABS(SUM(MUL(x8, x9)))",
+            "SUM(MUL(x1, NBR_MEAN(x6)))",
+            "MEAN(MUL(x9, NBR_MEAN(x3)))",
+            "SUM(MUL(x7, W_NBR_SUM(x8)))",
+            "DIV_SAFE(SUM(W_NBR_SUM(x1)), N_atoms+1)"
+          ],
+          "n_from_macro": 4,
+          "n_from_scratch": 3
+        }
+      },
+      "Tox21_NR-AhR": {
+        "n_molecules": 6524,
+        "pos_rate": 0.1176,
+        "n_scaffolds": 1925,
+        "n_macros_matched": 27,
+        "summary": {
+          "Pure_MPNN_Cls_12ch_Matched": {
+            "auroc_mean": 0.8846,
+            "auroc_std": 0.0227,
+            "auprc_mean": 0.4599,
+            "brier_mean": 0.0583,
+            "wall_ms_mean": 3796.3
+          },
+          "Scratch_Crystal_Only": {
+            "auroc_mean": 0.8518,
+            "auroc_std": 0.0247,
+            "auprc_mean": 0.384,
+            "brier_mean": 0.0637,
+            "wall_ms_mean": 92.2
+          },
+          "ZeroShot_PhysChem_Macro_Crystal": {
+            "auroc_mean": 0.8494,
+            "auroc_std": 0.0229,
+            "auprc_mean": 0.3646,
+            "brier_mean": 0.0645,
+            "wall_ms_mean": 104.8
+          },
+          "BiomedLangV8_Integrated_Hybrid": {
+            "auroc_mean": 0.8642,
+            "auroc_std": 0.0284,
+            "auprc_mean": 0.4317,
+            "brier_mean": 0.0612,
+            "wall_ms_mean": 6303.3
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 2,
+          "Crystal_Plus_LogitRes": 1,
+          "Joint_Injected_MPNN": 2
+        },
+        "shuffled_real_mol_null_fd_rate": 0.0,
+        "sample_seed42": {
+          "exprs": [
+            "SUM(SUB(x3, x8))",
+            "MEAN(SUB(x6, NBR_SUM(x7)))",
+            "MEAN(MUL(x1, x8))",
+            "MEAN(MUL(x9, NBR_MEAN(x3)))"
+          ],
+          "n_from_macro": 3,
+          "n_from_scratch": 1
+        }
+      },
+      "ClinTox_CT_TOX": {
+        "n_molecules": 1454,
+        "pos_rate": 0.0763,
+        "n_scaffolds": 776,
+        "n_macros_matched": 27,
+        "summary": {
+          "Pure_MPNN_Cls_12ch_Matched": {
+            "auroc_mean": 0.8724,
+            "auroc_std": 0.044,
+            "auprc_mean": 0.3927,
+            "brier_mean": 0.0512,
+            "wall_ms_mean": 944.4
+          },
+          "Scratch_Crystal_Only": {
+            "auroc_mean": 0.8696,
+            "auroc_std": 0.0207,
+            "auprc_mean": 0.4344,
+            "brier_mean": 0.0413,
+            "wall_ms_mean": 81.8
+          },
+          "ZeroShot_PhysChem_Macro_Crystal": {
+            "auroc_mean": 0.5615,
+            "auroc_std": 0.0321,
+            "auprc_mean": 0.1644,
+            "brier_mean": 0.0561,
+            "wall_ms_mean": 22.5
+          },
+          "BiomedLangV8_Integrated_Hybrid": {
+            "auroc_mean": 0.8696,
+            "auroc_std": 0.0207,
+            "auprc_mean": 0.4344,
+            "brier_mean": 0.0413,
+            "wall_ms_mean": 1787.3
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 5,
+          "Crystal_Plus_LogitRes": 0,
+          "Joint_Injected_MPNN": 0
+        },
+        "shuffled_real_mol_null_fd_rate": 0.0,
+        "sample_seed42": {
+          "exprs": [
+            "LOG1P_ABS(SUM(MUL(x8, x9)))",
+            "MEAN(NBR_SUM(x11))"
+          ],
+          "n_from_macro": 1,
+          "n_from_scratch": 1
+        }
+      },
+      "SIDER_Hepatobiliary": {
+        "n_molecules": 1363,
+        "pos_rate": 0.5282,
+        "n_scaffolds": 786,
+        "n_macros_matched": 27,
+        "summary": {
+          "Pure_MPNN_Cls_12ch_Matched": {
+            "auroc_mean": 0.6614,
+            "auroc_std": 0.0503,
+            "auprc_mean": 0.6598,
+            "brier_mean": 0.2304,
+            "wall_ms_mean": 825.2
+          },
+          "Scratch_Crystal_Only": {
+            "auroc_mean": 0.6019,
+            "auroc_std": 0.0593,
+            "auprc_mean": 0.6116,
+            "brier_mean": 0.2412,
+            "wall_ms_mean": 23.0
+          },
+          "ZeroShot_PhysChem_Macro_Crystal": {
+            "auroc_mean": 0.6236,
+            "auroc_std": 0.0657,
+            "auprc_mean": 0.6042,
+            "brier_mean": 0.2399,
+            "wall_ms_mean": 10.6
+          },
+          "BiomedLangV8_Integrated_Hybrid": {
+            "auroc_mean": 0.6378,
+            "auroc_std": 0.0364,
+            "auprc_mean": 0.6403,
+            "brier_mean": 0.2378,
+            "wall_ms_mean": 1722.4
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 5,
+          "Crystal_Plus_LogitRes": 0,
+          "Joint_Injected_MPNN": 0
+        },
+        "shuffled_real_mol_null_fd_rate": 0.0,
+        "sample_seed42": {
+          "exprs": [
+            "SUM(MUL(x3, NBR_SUM(x3)))"
+          ],
+          "n_from_macro": 1,
+          "n_from_scratch": 0
+        }
+      }
+    }
+  },
+  "exp_b1_3d_proteins": {
+    "PROTEINS": {
+      "n_graphs": 1113,
+      "n_classes": 2,
+      "n_total_nodes": 43471,
+      "summary": {
+        "BagOfSSE_Linear": {
+          "auroc_mean": 0.7955,
+          "auroc_std": 0.0192,
+          "acc_mean": 0.7385,
+          "wall_ms_mean": 4.8
+        },
+        "Pure_SparseGNN_Matched": {
+          "auroc_mean": 0.8057,
+          "auroc_std": 0.0084,
+          "acc_mean": 0.7448,
+          "wall_ms_mean": 847.7
+        },
+        "BiomedLangV8_Crystal_Only": {
+          "auroc_mean": 0.79,
+          "auroc_std": 0.0092,
+          "acc_mean": 0.7368,
+          "wall_ms_mean": 59.7
+        },
+        "BiomedLangV8_3Way_MDL_Hybrid": {
+          "auroc_mean": 0.79,
+          "auroc_std": 0.0092,
+          "acc_mean": 0.7368,
+          "wall_ms_mean": 1202.2
+        }
+      },
+      "mdl_mode_counts": {
+        "Crystal_Only": 5,
+        "Crystal_Plus_LogitRes": 0,
+        "Joint_Injected_GNN": 0
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_fold0_exprs": [
+        "LOG1P_ABS(SUM(x0))",
+        "MAX(x1)"
+      ]
+    },
+    "ENZYMES": {
+      "n_graphs": 600,
+      "n_classes": 6,
+      "n_total_nodes": 19580,
+      "summary": {
+        "BagOfSSE_Linear": {
+          "auroc_mean": 0.7006,
+          "auroc_std": 0.0182,
+          "acc_mean": 0.3533,
+          "wall_ms_mean": 15.0
+        },
+        "Pure_SparseGNN_Matched": {
+          "auroc_mean": 0.6803,
+          "auroc_std": 0.0699,
+          "acc_mean": 0.3333,
+          "wall_ms_mean": 287.6
+        },
+        "BiomedLangV8_Crystal_Only": {
+          "auroc_mean": 0.6007,
+          "auroc_std": 0.0411,
+          "acc_mean": 0.26,
+          "wall_ms_mean": 71.2
+        },
+        "BiomedLangV8_3Way_MDL_Hybrid": {
+          "auroc_mean": 0.6007,
+          "auroc_std": 0.0411,
+          "acc_mean": 0.26,
+          "wall_ms_mean": 669.3
+        }
+      },
+      "mdl_mode_counts": {
+        "Crystal_Only": 5,
+        "Crystal_Plus_LogitRes": 0,
+        "Joint_Injected_GNN": 0
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_fold0_exprs": [
+        "MEAN(SUB(x4, x5))"
+      ]
+    }
+  },
+  "exp_b2_human_ppi": {
+    "n_genes": 21538,
+    "n_edges": 338636,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "summary": {
+      "PrefAttach_DegreeProd": {
+        "auroc_mean": 0.9222,
+        "auprc_mean": 0.9248,
+        "brier_mean": 0.1109,
+        "wall_ms_mean": 15.7
+      },
+      "Pure_LinkMLP_Matched": {
+        "auroc_mean": 0.9471,
+        "auprc_mean": 0.9505,
+        "brier_mean": 0.0921,
+        "wall_ms_mean": 137.5
+      },
+      "BiomedLangV8_PPI_Crystal_Only": {
+        "auroc_mean": 0.946,
+        "auprc_mean": 0.9494,
+        "brier_mean": 0.0932,
+        "wall_ms_mean": 400.7
+      },
+      "BiomedLangV8_PPI_Hybrid": {
+        "auroc_mean": 0.9487,
+        "auprc_mean": 0.9522,
+        "brier_mean": 0.0908,
+        "wall_ms_mean": 492.5
+      }
+    },
+    "shuffled_null_fd_rate": 0.0,
+    "sample_seed42_exprs": [
+      "LOG1P_ABS(MUL(DEG_u, DEG_v))",
+      "LOG1P_ABS(W_CN_INVLOGDEG)",
+      "LOG1P_ABS(MUL(NBR_MEAN_DEG_u, NBR_MEAN_DEG_v))",
+      "MUL(LOG1P_ABS(CN_2HOP), LOG1P_ABS(MUL(DEG_u, DEG_v)))",
+      "LOG1P_ABS(ADD(DEG_u, DEG_v))",
+      "DIV_SAFE(MIN(DEG_u, DEG_v), MAX(DEG_u, DEG_v)+1)"
+    ]
+  },
+  "cross_scale_operator_reuse": {
+    "NBR_MEAN": {
+      "small_mol_clinical_tox": 3,
+      "protein_3d_folds": 1,
+      "human_ppi_interactome": 1
+    },
+    "NBR_SUM": {
+      "small_mol_clinical_tox": 7,
+      "protein_3d_folds": 2,
+      "human_ppi_interactome": 0
+    },
+    "W_NBR_SUM": {
+      "small_mol_clinical_tox": 3,
+      "protein_3d_folds": 0,
+      "human_ppi_interactome": 1
+    },
+    "NBR_MAX": {
+      "small_mol_clinical_tox": 0,
+      "protein_3d_folds": 3,
+      "human_ppi_interactome": 0
+    },
+    "MUL": {
+      "small_mol_clinical_tox": 11,
+      "protein_3d_folds": 3,
+      "human_ppi_interactome": 3
+    },
+    "SUB": {
+      "small_mol_clinical_tox": 5,
+      "protein_3d_folds": 5,
+      "human_ppi_interactome": 0
+    },
+    "LOG1P_ABS": {
+      "small_mol_clinical_tox": 4,
+      "protein_3d_folds": 5,
+      "human_ppi_interactome": 5
+    },
+    "DIV_SAFE": {
+      "small_mol_clinical_tox": 1,
+      "protein_3d_folds": 0,
+      "human_ppi_interactome": 1
+    },
+    "SUM": {
+      "small_mol_clinical_tox": 16,
+      "protein_3d_folds": 9,
+      "human_ppi_interactome": 0
+    },
+    "MEAN": {
+      "small_mol_clinical_tox": 8,
+      "protein_3d_folds": 9,
+      "human_ppi_interactome": 0
+    },
+    "MAX": {
+      "small_mol_clinical_tox": 0,
+      "protein_3d_folds": 6,
+      "human_ppi_interactome": 1
+    }
+  }
+}
