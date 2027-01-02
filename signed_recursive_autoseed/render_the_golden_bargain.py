@@ -836,12 +836,73 @@ class VelaHumanSingerAdapter:
         return L, R
 
 
+def improvise_vocal_phrasing(score: SymbolicScore) -> SymbolicScore:
+    """Album-Cut vocal phrasing improvisation: keeps the EXACT same lyrics and melodies,
+    but reshapes phrase timings the way a real human vocalist naturally sings over the band:
+      - Musical pickup anticipations (-0.25 to -0.50 beat) leaning into emotional downbeats,
+      - Natural phrase compression/breathing matching real human speech-singing cadence (no
+        awkward 1.5s gaps inside a phrase),
+      - Call-and-response spacing with Kael's solo cello so voice and cello trade phrases
+        instead of colliding or vanishing abruptly!"""
+    import copy
+    sc = copy.deepcopy(score)
+    # Phrase-level timing nudges (shift_beats, tempo_scale_inside_phrase) for the 13 phrases:
+    # 0: "Light in open air"   -> anticipate gently, tight natural flow
+    # 1: "Light in air"        -> float lazily after Kael's Act I cello phrase
+    # 2: "Shadow falls"        -> dark laid-back lean behind the beat (+0.35b)
+    # 3: "dark"                -> brooding suspension over A7 dominant
+    # 4: "Locked in stone"     -> deliberate heavy anticipation (-0.25b) over Eb Neapolitan
+    # 5: "dark"                -> soaring cry answering Kael's Eb4 peak
+    # 6: "Through the bargain" -> smooth pickup (-0.35b) lifting straight into Lydian Sunrise!
+    # 7: "light returns"       -> natural breathing link right after bar 26 turnaround
+    # 8: "bright now"          -> ecstatic rubato push into the climax
+    # 9: "Bound in gold"       -> strong pickup (-0.30b) riding the Act V Reconciliation crash!
+    # 10: "shared once more"   -> unhurried triumphant swell
+    # 11: "all free"           -> expansive liberating hold (+1.12x stretch on "free")
+    # 12: "home in light"      -> tender whispered ritardando coda
+    phrase_recipes = [
+        (-0.25, 0.86),  # 0: Light in open air
+        ( 0.65, 0.92),  # 1: Light in air
+        ( 0.35, 0.88),  # 2: Shadow falls
+        ( 0.25, 1.05),  # 3: dark
+        (-0.25, 0.90),  # 4: Locked in stone
+        ( 0.40, 1.08),  # 5: dark
+        (-0.35, 0.84),  # 6: Through the bargain
+        (-0.20, 0.88),  # 7: light returns
+        (-0.30, 0.96),  # 8: bright now
+        (-0.30, 0.88),  # 9: Bound in gold
+        (-0.20, 0.90),  # 10: shared once more
+        (-0.25, 1.08),  # 11: all free
+        ( 0.35, 1.06),  # 12: home in light
+    ]
+    v_evs = [e for e in sc.events if e.track == "vocal"]
+    phrases: List[List[NoteEvent]] = []
+    cur: List[NoteEvent] = []
+    for ev in v_evs:
+        cur.append(ev)
+        if ev.breath_after:
+            phrases.append(cur)
+            cur = []
+    if cur:
+        phrases.append(cur)
+
+    for pi, phr in enumerate(phrases):
+        shift_b, scale_t = phrase_recipes[pi] if pi < len(phrase_recipes) else (0.0, 0.92)
+        anchor = phr[0].start_beat
+        for ev in phr:
+            rel = ev.start_beat - anchor
+            ev.start_beat = max(0.25, anchor + shift_b + rel * scale_t)
+            ev.dur_beats = max(0.45, ev.dur_beats * scale_t)
+    return sc
+
+
 def render_score_to_wav(
     score: SymbolicScore,
     out_wav_path: str | Path,
     *,
     vocal_backend: str = "formant",
     practiced_band: bool = False,
+    improvise_vocals: bool = False,
     seed: int = 2027,
 ) -> Dict:
     """Pure Presentation Renderer: synthesizes ANY `SymbolicScore` to 44.1 kHz stereo PCM.
@@ -855,6 +916,8 @@ def render_score_to_wav(
       - `vocal_backend='sc_speech'`: Speech -> SC-Singing (word-level Piper + Praat TD-PSOLA + S2S Vector)
       - `vocal_backend='sc_phrase'`: Whole-Phrase Natural SC-Singing (unbroken neural VITS length_scale phrases + smooth legato spline melody + organic micro-pitch life + VocalSet f2 vibrato + F45 audit)
       - `vocal_backend='golden_bargain'`: Tri-Axiom MDL-Balanced Final Edition (Natural low-stretch Phrase-SC lead carrying 100% crisp English consonants + Vela urHASA real-human sung vowel halo blooming softly underneath on sustained vowel tails!)"""
+    if improvise_vocals:
+        score = improvise_vocal_phrasing(score)
     bs = score.beat_s
     total_s = score.total_s
     n_tot = int(round(total_s * SR))
@@ -1067,6 +1130,30 @@ def render_score_to_wav(
                     hR = fft_filter(hR, hp_hz=135.0, lp_hz=3300.0, order=2)
                     buses["vocal"].add_stereo(hL, hR, ev.start_beat * bs + 0.050, gain=1.08 if practiced_band else 0.92)
                     prev_hb = bool(ev.breath_after)
+                # Album-Cut improvised wordless Vela response echoes (real-human urHASA vowels!)
+                # gently bridging the long instrumental breathing rooms so Vela stays present with Kael!
+                if improvise_vocals:
+                    for ei, (eb, ed, em, ebto, evow, evel) in enumerate([
+                        (24.0, 3.2, 74, 73, "oo", 0.54),   # Act I tail sigh into Copyright
+                        (48.0, 3.6, 62, 61, "oh", 0.58),   # Act II dark brooding wordless echo
+                        (72.0, 3.6, 63, 62, "oo", 0.62),   # Act III deep Patent wordless response
+                        (116.0, 3.6, 78, 81, "ah", 0.68),  # Act IV Lydian sunrise wordless bloom
+                        (155.0, 4.0, 74, 73, "oo", 0.62),  # Act V radiant bridge into coda
+                        (169.0, 4.4, 74, None, "oo", 0.44),# Final tender vocal sigh fading with Kael
+                    ]):
+                        eL, eR = vela_human.synthesize_note(
+                            em, ed * bs, vowel=evow, vel=evel, choir_width=0.82,
+                            bend_to=ebto, vibrato_cents=18.0, breath_after=True,
+                            phrase_start=True, seed=seed + 2500 + ei * 17,
+                        )
+                        ns = min(int(0.22 * SR), len(eL) // 3)
+                        if ns > 1:
+                            sw = 0.5 - 0.5 * np.cos(np.pi * np.linspace(0.0, 1.0, ns))
+                            eL[:ns] *= sw
+                            eR[:ns] *= sw
+                        eL = fft_filter(eL, hp_hz=140.0, lp_hz=2800.0, order=2)
+                        eR = fft_filter(eR, hp_hz=140.0, lp_hz=2800.0, order=2)
+                        buses["vocal"].add_stereo(eL, eR, eb * bs, gain=0.96)
         else:
             word_groups = sc_speech.group_score_words(v_evs)
             prev_br = True
@@ -1213,6 +1300,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Render The Golden Bargain (SymbolicScore -> MIDI + Singer Manifest + WAV)")
     ap.add_argument("--vocal-backend", default="golden_bargain", choices=["formant", "hasa", "vela", "vela_human", "vela_urhasa", "vela_expressive", "sc_speech", "sc_phrase", "golden_bargain"])
     ap.add_argument("--practiced-band", action="store_true", help="Enable practiced-band performance (micro-rubato, legato cello, Sable rhythm swells, Drummer #7 fills, warmer hall blend)")
+    ap.add_argument("--improvise-vocals", action="store_true", help="Album Cut: natural improvised vocal phrasing/pickups + subtle wordless real-human Vela response echoes")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     res_dir = THIS_DIR / "results"
@@ -1220,7 +1308,10 @@ def main() -> None:
     mid_path = score.export_midi(res_dir / "the_golden_bargain.mid")
     manifest_path = score.export_singer_manifest(res_dir / "the_golden_bargain_singer_manifest.json")
     default_map = {
-        "golden_bargain": "the_golden_bargain_practiced_band.wav" if args.practiced_band else "the_golden_bargain_golden_final.wav",
+        "golden_bargain": (
+            "the_golden_bargain_album_cut.wav" if args.improvise_vocals
+            else ("the_golden_bargain_practiced_band.wav" if args.practiced_band else "the_golden_bargain_golden_final.wav")
+        ),
         "sc_phrase": "the_golden_bargain_natural_phrase.wav",
         "sc_speech": "the_golden_bargain_s2s_vector.wav",
         "vela_expressive": "the_golden_bargain_vela_expressive.wav",
@@ -1231,7 +1322,10 @@ def main() -> None:
         "formant": "the_golden_bargain_v2.wav",
     }
     out_wav = Path(args.out) if args.out else (res_dir / default_map[args.vocal_backend])
-    report = render_score_to_wav(score, out_wav, vocal_backend=args.vocal_backend, practiced_band=args.practiced_band)
+    report = render_score_to_wav(
+        score, out_wav, vocal_backend=args.vocal_backend,
+        practiced_band=args.practiced_band, improvise_vocals=args.improvise_vocals,
+    )
     report["midi_path"] = str(mid_path)
     report["singer_manifest_path"] = str(manifest_path)
     print(json.dumps(report, indent=2))
