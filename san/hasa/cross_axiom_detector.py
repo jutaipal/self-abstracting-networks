@@ -391,8 +391,8 @@ class CrossRepresentationDetector:
         self._entry_by_name: Dict[str, MDLGeneratorEntry] = {e.name: e for e in self.mdl_entries}
         self.generator_kraft_sum: float = sum(2.0 ** (-e.prior_bits) for e in self.mdl_entries)
 
-        self._index: Dict[int, List[Tuple[str, int, bool, int]]] = {}
-        self._sequences: Dict[Tuple[str, int, bool], str] = {}
+        self._index: Dict[int, List[Tuple[str, int, int, bool, int]]] = {}
+        self._sequences: Dict[Tuple[str, int, int, bool], str] = {}
         self.total_teeth = 0
         self._build_digit_index()
 
@@ -403,23 +403,24 @@ class CrossRepresentationDetector:
             cname = entry.name
             bits = entry.bits
             for s in self.strides:
-                strided = bits[::s]
-                if len(strided) < L + 8:
-                    continue
-                for inv in (False, True):
-                    seq = (
-                        strided.translate(str.maketrans("01", "10"))
-                        if inv
-                        else strided
-                    )
-                    self._sequences[(cname, s, inv)] = seq
-                    val = int(seq[:L], 2)
-                    self._index.setdefault(val, []).append((cname, s, inv, 0))
-                    n_pos = len(seq) - L + 1
-                    self.total_teeth += n_pos
-                    for pos in range(1, n_pos):
-                        val = ((val << 1) & mask) | (1 if seq[pos + L - 1] == "1" else 0)
-                        self._index.setdefault(val, []).append((cname, s, inv, pos))
+                for phase in range(s):
+                    strided = bits[phase::s]
+                    if len(strided) < L + 8:
+                        continue
+                    for inv in (False, True):
+                        seq = (
+                            strided.translate(str.maketrans("01", "10"))
+                            if inv
+                            else strided
+                        )
+                        self._sequences[(cname, s, phase, inv)] = seq
+                        val = int(seq[:L], 2)
+                        self._index.setdefault(val, []).append((cname, s, phase, inv, 0))
+                        n_pos = len(seq) - L + 1
+                        self.total_teeth += n_pos
+                        for pos in range(1, n_pos):
+                            val = ((val << 1) & mask) | (1 if seq[pos + L - 1] == "1" else 0)
+                            self._index.setdefault(val, []).append((cname, s, phase, inv, pos))
 
     # --- Channel 1: Kraft-Weighted MDL Multi-Constant & Stride Digit Comb ---
     def scan_digits(self, bits: str) -> DigitCombHit:
@@ -438,18 +439,20 @@ class CrossRepresentationDetector:
             if not hits:
                 continue
             l_q = elias_gamma_bits(q + 1)
-            for cname, s, inv, pos in hits:
-                seq = self._sequences[(cname, s, inv)]
+            for cname, s, phase, inv, pos in hits:
+                seq = self._sequences[(cname, s, phase, inv)]
                 max_ext = min(len(bits) - q, len(seq) - pos)
                 mlen = L
                 while mlen < max_ext and bits[q + mlen] == seq[pos + mlen]:
                     mlen += 1
                 entry = self._entry_by_name[cname]
-                # Exact prefix-free Kraft prior over (generator, stride, polarity, pos, q):
-                #   sum 2^(-prior_bits) <= 1 strictly!
+                # Exact prefix-free Kraft prior over (generator, stride, phase, polarity, pos, q):
+                #   phase in [0, s) costs log2(s) bits -> sum_{phase=0}^{s-1} 2^(-log2(s)) = 1!
+                #   => total Kraft sum over ALL hypotheses remains strictly <= 1!
                 prior_bits = float(
                     entry.prior_bits
                     + elias_gamma_bits(s)
+                    + math.log2(s)
                     + 1  # polarity bit
                     + elias_gamma_bits(pos + 1)
                     + l_q
@@ -465,10 +468,10 @@ class CrossRepresentationDetector:
                         mdl_rank=entry.mdl_rank,
                         stride=s,
                         inverted=inv,
-                        offset=pos * s,
+                        offset=phase + pos * s,
                         query_pos=q,
                         matched_bits=mlen,
-                        prior_bits=prior_bits,
+                        prior_bits=round(prior_bits, 2),
                         mdl_gain_bits=round(mdl_gain, 2),
                         kraft_p_bound=p_bound,
                         detected=(p_bound < self.kraft_p_threshold),
