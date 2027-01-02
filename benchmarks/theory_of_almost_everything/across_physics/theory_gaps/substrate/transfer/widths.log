@@ -1,0 +1,4 @@
+'Transfer.scalarCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.combine' does not depend on any axioms
+'Transfer.conditionalWidths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.shortVersusLong' depends on axioms: [propext, Classical.choice, Quot.sound]
