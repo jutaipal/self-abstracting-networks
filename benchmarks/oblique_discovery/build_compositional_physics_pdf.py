@@ -358,7 +358,7 @@ def build_pdf(data: dict) -> None:
         [[
             [Paragraph("60 Lean 4 proofs", st_kpi_num), Paragraph("9 constructive modules", st_kpi_lbl), Paragraph("0 sorry; div B=0, Dirac cone, F56, nested RG", st_kpi_sub)],
             [Paragraph("8-param M1 fits 4 scales", st_kpi_num), Paragraph("Cosmology, Atoms, Nuclei, NS", st_kpi_lbl), Paragraph("BIC winner in 3/4 domains; M4 nuclei 1.30 MeV", st_kpi_sub)],
-            [Paragraph("+15.9 bits nested MDL", st_kpi_num), Paragraph("4 decisive lab/astro tests", st_kpi_lbl), Paragraph("p=0.0002 meta-induction; 2 QPU tests TODAY", st_kpi_sub)],
+            [Paragraph("+15.9 bits shared MDL", st_kpi_num), Paragraph("4 decisive lab/astro tests", st_kpi_lbl), Paragraph("Order-invariant reuse (Astra); 2 QPU tests", st_kpi_sub)],
         ]],
         colWidths=[usable_w / 3.0] * 3,
     )
