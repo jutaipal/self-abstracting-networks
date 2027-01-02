@@ -1,0 +1,156 @@
+{
+  "astra_unified_lattice_zero_refit": {
+    "t_true": 1.0,
+    "t_hat_from_low_k_only": 0.996101,
+    "t_calibration_rel_err": 0.003899,
+    "tunneling_zero_refit": [
+      {
+        "V": 2.0,
+        "T_w2": 0.042777,
+        "T_w6": 5.573894549026903e-06,
+        "kappa_obs_exact": 1.11862,
+        "kappa_pred_lattice_zero_refit": 1.12368,
+        "kappa_pred_continuum_zero_refit": 1.18374,
+        "abs_err_lattice": 0.00506,
+        "abs_err_continuum": 0.06512
+      },
+      {
+        "V": 4.0,
+        "T_w2": 0.004403,
+        "T_w6": 8.235701898229308e-09,
+        "kappa_obs_exact": 1.64871,
+        "kappa_pred_lattice_zero_refit": 1.652,
+        "kappa_pred_continuum_zero_refit": 1.84637,
+        "abs_err_lattice": 0.00329,
+        "abs_err_continuum": 0.19766
+      },
+      {
+        "V": 6.0,
+        "T_w2": 0.001045,
+        "T_w6": 1.3609491311683541e-10,
+        "kappa_obs_exact": 1.98174,
+        "kappa_pred_lattice_zero_refit": 1.98507,
+        "kappa_pred_continuum_zero_refit": 2.32742,
+        "abs_err_lattice": 0.00333,
+        "abs_err_continuum": 0.34568
+      }
+    ],
+    "tunneling_mae_lattice": 0.00389,
+    "tunneling_mae_continuum": 0.20282,
+    "anisotropy_2d_k1p8_zero_refit": [
+      {
+        "angle_deg": 0.0,
+        "v_obs_exact_2d": 1.93422,
+        "v_pred_lattice_zero_refit": 1.9401,
+        "v_pred_isotropic_continuum": 3.58596,
+        "abs_err_lattice": 0.00589,
+        "abs_err_continuum": 1.65175
+      },
+      {
+        "angle_deg": 22.5,
+        "v_obs_exact_2d": 2.34632,
+        "v_pred_lattice_zero_refit": 2.35346,
+        "v_pred_isotropic_continuum": 3.58596,
+        "abs_err_lattice": 0.00714,
+        "abs_err_continuum": 1.23964
+      },
+      {
+        "angle_deg": 45.0,
+        "v_obs_exact_2d": 2.68505,
+        "v_pred_lattice_zero_refit": 2.69322,
+        "v_pred_isotropic_continuum": 3.58596,
+        "abs_err_lattice": 0.00817,
+        "abs_err_continuum": 0.90091
+      }
+    ],
+    "anisotropy_mae_lattice": 0.00707,
+    "anisotropy_mae_continuum": 1.2641
+  },
+  "megascale_f58_multilevel_closure": {
+    "n_domains_matched_with_pdb": 51,
+    "n_variants_evaluated": 51545,
+    "trypsin_vs_chymotrypsin_r": 0.6517,
+    "flat_level1_sub_pair_only": {
+      "r2_unseen_domain": 0.2429,
+      "pearson_r": 0.4933,
+      "rmse_kcal_mol": 0.8606,
+      "bits_saved_per_variant": 0.2007
+    },
+    "minimal_seam_plus_3d_burial_linear": {
+      "r2_unseen_domain": 0.3193,
+      "pearson_r": 0.5653,
+      "rmse_kcal_mol": 0.8161,
+      "bits_saved_per_variant": 0.2775
+    },
+    "minimal_seam_plus_3d_burial_gated": {
+      "r2_unseen_domain": 0.3415,
+      "pearson_r": 0.5846,
+      "rmse_kcal_mol": 0.8027,
+      "bits_saved_per_variant": 0.3014
+    },
+    "total_mdl_bits_saved_by_1_seam_var": 5190.6,
+    "downward_context_sign_flip_audit": {
+      "sub_types_with_ge_30_obs": 342,
+      "sub_types_flipping_sign_ge_0p5_and_le_m1p0": 211,
+      "fraction_sign_flipping": 0.617,
+      "mean_burial_when_stabilizing": 8.16,
+      "mean_burial_when_destabilizing": 9.47,
+      "paired_t_burial_diff": 13.456,
+      "paired_p_burial_diff": 3.57635570895742e-30,
+      "top_3_examples": [
+        {
+          "sub_pair": "L->P",
+          "n_total": 213,
+          "n_stab_ge_0p5": 5,
+          "n_destab_le_m1p0": 168,
+          "mean_burial_stab": 6.8,
+          "mean_burial_destab": 10.53
+        },
+        {
+          "sub_pair": "K->P",
+          "n_total": 266,
+          "n_stab_ge_0p5": 5,
+          "n_destab_le_m1p0": 167,
+          "mean_burial_stab": 6.6,
+          "mean_burial_destab": 8.57
+        },
+        {
+          "sub_pair": "L->E",
+          "n_total": 240,
+          "n_stab_ge_0p5": 3,
+          "n_destab_le_m1p0": 168,
+          "mean_burial_stab": 6.0,
+          "mean_burial_destab": 10.78
+        }
+      ]
+    }
+  },
+  "ecoli_f57_kaleidoscope_audit": {
+    "genome_length_bp": 4641652,
+    "native_1body_base_freqs": {
+      "A": 0.2462,
+      "C": 0.2542,
+      "G": 0.2537,
+      "T": 0.2459
+    },
+    "n_independent_10kb_windows": 200,
+    "period_3_codon_reflection": {
+      "real_mean_snr": 11.142,
+      "shuffled_null_mean_snr": 1.03,
+      "welch_t": 17.08,
+      "p_value": 5.782121628059507e-41
+    },
+    "helical_10p5bp_aatt_reflection": {
+      "real_mean_snr": 1.1036,
+      "shuffled_null_mean_snr": 1.0105,
+      "welch_t": 9.56,
+      "p_value": 1.4436295178838205e-19
+    },
+    "kaleidoscope_mirage_3x_echo_control": {
+      "true_66_windows_t": 7.41,
+      "mirrored_3x_naive_t": 12.89,
+      "inflation_ratio_vs_sqrt3": 1.7409,
+      "expected_sqrt3": 1.7321
+    }
+  }
+}
