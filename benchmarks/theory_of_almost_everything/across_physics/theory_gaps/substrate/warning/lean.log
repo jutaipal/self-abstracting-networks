@@ -1,0 +1,8 @@
+'Warning.exactAlarm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Warning.alarmBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Warning.unavoidable' depends on axioms: [propext, Quot.sound]
+'Warning.needExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Warning.failedReserve' depends on axioms: [propext, Quot.sound]
+'Warning.exampleRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Warning.priceThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Warning.optimal' does not depend on any axioms
