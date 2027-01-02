@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[What must an observer construct?](construction/README.md) tests matching, clocks, finite communication and whether observable costs separate the two descriptions. [Gemini review and proposed interventions](construction/REVIEW.md).
+
 [Can an observer distinguish the additive rival?](roles/README.md) gives the Lean criterion, minimum experiment designs and a six-line carbon discrepancy sensitive to duplicate assignments.
 
 [Can spacings identify a graph?](spacing/README.md) tests closure of observed atomic transitions, continuous rivals and the revised Gemini benchmarks.
