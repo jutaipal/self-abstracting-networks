@@ -1,0 +1,36 @@
+original_audit.lean:90:5: error: unknown tactic
+original_audit.lean:89:34: error: unsolved goals
+B e paid : Nat
+pool : List Form
+t : Form
+ht : t ∈ pool
+ha : allowed B e paid t
+hk : key paid t < penalty + paid
+hm : retain B e paid pool ∈ List.map some pool
+q : Form
+low : (if allowed B e paid q then key paid q else penalty + paid) ≤ key paid t
+hq : q ∈ pool
+he : some q = retain B e paid pool
+⊢ allowed B e paid q
+original_audit.lean:78:66: error: unsolved goals
+case intro.intro.intro.inr.intro.intro
+B e paid : Nat
+pool : List Form
+t : Form
+ht : t ∈ pool
+ha : allowed B e paid t
+hk : key paid t < penalty + paid
+hm : retain B e paid pool ∈ List.map some pool
+q : Form
+low : (if allowed B e paid q then key paid q else penalty + paid) ≤ key paid t
+hq : q ∈ pool
+he : some q = retain B e paid pool
+ok : allowed B e paid q
+⊢ ∃ q,
+    q ∈ pool ∧
+      retain B e paid pool = some q ∧
+        allowed B e paid q ∧ ∀ (t : Form), t ∈ pool → allowed B e paid t → key paid q ≤ key paid t
+'Discovery.retain_min' depends on axioms: [propext, Quot.sound]
+'Discovery.rule_optimal' depends on axioms: [propext, Quot.sound]
+'Discovery.run_safe' does not depend on any axioms
+'Discovery.exact_training' depends on axioms: [propext, Quot.sound]
