@@ -1,0 +1,485 @@
+{
+  "H": {
+    "edges": 97,
+    "ambiguous_keys": 0,
+    "primary": {
+      "n": 3,
+      "wins": 2,
+      "conditional_tail": 0.2592592592592592,
+      "reject_exchangeability": false,
+      "median_abs_error_cm_inv": [
+        7.3e-05,
+        41129.788372,
+        0.082582
+      ]
+    },
+    "group": {
+      "groups": 2,
+      "sizes": [
+        1,
+        2
+      ],
+      "tail": 0.3333333333333333
+    },
+    "wins": [
+      2,
+      0,
+      1
+    ],
+    "tabulated": 3,
+    "cover": [
+      3,
+      0,
+      1
+    ],
+    "paired_tabulated": 2,
+    "paired_cover": [
+      2,
+      0,
+      0
+    ],
+    "swapped_cover": [
+      0,
+      0,
+      0
+    ],
+    "pairs": 1,
+    "pair_wins": 1,
+    "swapped": {
+      "n": 2,
+      "wins": 1,
+      "conditional_tail": 0.5555555555555556,
+      "reject_exchangeability": false,
+      "median_abs_error_cm_inv": [
+        0.0934475,
+        20564.8984825,
+        0.0880955
+      ]
+    }
+  },
+  "Fe": {
+    "edges": 9672,
+    "ambiguous_keys": 0,
+    "primary": {
+      "n": 123,
+      "wins": 121,
+      "conditional_tail": 6.236490151208712e-55,
+      "reject_exchangeability": true,
+      "median_abs_error_cm_inv": [
+        0.006754,
+        1362.320765,
+        1127.608469
+      ]
+    },
+    "group": {
+      "groups": 2,
+      "sizes": [
+        1,
+        122
+      ],
+      "tail": 0.3333333333333333
+    },
+    "wins": [
+      121,
+      0,
+      0
+    ],
+    "tabulated": 123,
+    "cover": [
+      113,
+      0,
+      2
+    ],
+    "paired_tabulated": 122,
+    "paired_cover": [
+      112,
+      0,
+      2
+    ],
+    "swapped_cover": [
+      0,
+      0,
+      0
+    ],
+    "pairs": 61,
+    "pair_wins": 61,
+    "swapped": {
+      "n": 122,
+      "wins": 101,
+      "conditional_tail": 2.9618712849104726e-29,
+      "reject_exchangeability": true,
+      "median_abs_error_cm_inv": [
+        143.723621,
+        1851.8562845,
+        1498.072787
+      ]
+    }
+  },
+  "Mg": {
+    "edges": 496,
+    "ambiguous_keys": 2,
+    "primary": {
+      "n": 10,
+      "wins": 10,
+      "conditional_tail": 1.693508780843028e-05,
+      "reject_exchangeability": true,
+      "median_abs_error_cm_inv": [
+        0.0111185,
+        11412.7920875,
+        3461.7173395
+      ]
+    },
+    "group": {
+      "groups": 1,
+      "sizes": [
+        10
+      ],
+      "tail": 0.3333333333333333
+    },
+    "wins": [
+      10,
+      0,
+      0
+    ],
+    "tabulated": 0,
+    "cover": [
+      0,
+      0,
+      0
+    ],
+    "paired_tabulated": 0,
+    "paired_cover": [
+      0,
+      0,
+      0
+    ],
+    "swapped_cover": [
+      0,
+      0,
+      0
+    ],
+    "pairs": 5,
+    "pair_wins": 5,
+    "swapped": {
+      "n": 10,
+      "wins": 7,
+      "conditional_tail": 0.019661636945587566,
+      "reject_exchangeability": false,
+      "median_abs_error_cm_inv": [
+        2023.3143845,
+        11752.000421,
+        4199.3340205
+      ]
+    }
+  },
+  "Ca": {
+    "edges": 107,
+    "ambiguous_keys": 0,
+    "primary": {
+      "n": 3,
+      "wins": 3,
+      "conditional_tail": 0.03703703703703703,
+      "reject_exchangeability": false,
+      "median_abs_error_cm_inv": [
+        0.130718,
+        104.257778,
+        9894.888747
+      ]
+    },
+    "group": {
+      "groups": 1,
+      "sizes": [
+        3
+      ],
+      "tail": 0.3333333333333333
+    },
+    "wins": [
+      3,
+      0,
+      0
+    ],
+    "tabulated": 0,
+    "cover": [
+      0,
+      0,
+      0
+    ],
+    "paired_tabulated": 0,
+    "paired_cover": [
+      0,
+      0,
+      0
+    ],
+    "swapped_cover": [
+      0,
+      0,
+      0
+    ],
+    "pairs": 1,
+    "pair_wins": 1,
+    "swapped": {
+      "n": 2,
+      "wins": 1,
+      "conditional_tail": 0.5555555555555556,
+      "reject_exchangeability": false,
+      "median_abs_error_cm_inv": [
+        5411.6933825,
+        5449.8588115,
+        17841.4582385
+      ]
+    }
+  },
+  "Ti": {
+    "edges": 4023,
+    "ambiguous_keys": 0,
+    "primary": {
+      "n": 77,
+      "wins": 77,
+      "conditional_tail": 1.826683839320044e-37,
+      "reject_exchangeability": true,
+      "median_abs_error_cm_inv": [
+        0.009297,
+        365.743216,
+        1353.373805
+      ]
+    },
+    "group": {
+      "groups": 1,
+      "sizes": [
+        77
+      ],
+      "tail": 0.3333333333333333
+    },
+    "wins": [
+      77,
+      0,
+      0
+    ],
+    "tabulated": 77,
+    "cover": [
+      75,
+      0,
+      0
+    ],
+    "paired_tabulated": 76,
+    "paired_cover": [
+      74,
+      0,
+      0
+    ],
+    "swapped_cover": [
+      0,
+      0,
+      0
+    ],
+    "pairs": 38,
+    "pair_wins": 38,
+    "swapped": {
+      "n": 76,
+      "wins": 49,
+      "conditional_tail": 2.8477721258845727e-08,
+      "reject_exchangeability": true,
+      "median_abs_error_cm_inv": [
+        186.006174,
+        982.5050365,
+        1348.344824
+      ]
+    }
+  },
+  "Cr": {
+    "edges": 4091,
+    "ambiguous_keys": 0,
+    "primary": {
+      "n": 64,
+      "wins": 64,
+      "conditional_tail": 2.9123240587562523e-31,
+      "reject_exchangeability": true,
+      "median_abs_error_cm_inv": [
+        0.1252795,
+        396.117272,
+        5021.5634485
+      ]
+    },
+    "group": {
+      "groups": 1,
+      "sizes": [
+        64
+      ],
+      "tail": 0.3333333333333333
+    },
+    "wins": [
+      64,
+      0,
+      0
+    ],
+    "tabulated": 59,
+    "cover": [
+      58,
+      0,
+      0
+    ],
+    "paired_tabulated": 58,
+    "paired_cover": [
+      57,
+      0,
+      0
+    ],
+    "swapped_cover": [
+      0,
+      0,
+      0
+    ],
+    "pairs": 32,
+    "pair_wins": 32,
+    "swapped": {
+      "n": 64,
+      "wins": 39,
+      "conditional_tail": 5.633053033437097e-06,
+      "reject_exchangeability": true,
+      "median_abs_error_cm_inv": [
+        227.356096,
+        2794.956433,
+        6103.4568225
+      ]
+    }
+  },
+  "Co": {
+    "edges": 112,
+    "ambiguous_keys": 3,
+    "primary": {
+      "n": 5,
+      "wins": 5,
+      "conditional_tail": 0.004115226337448558,
+      "reject_exchangeability": true,
+      "median_abs_error_cm_inv": [
+        0.055777,
+        18050.870507,
+        4176.708911
+      ]
+    },
+    "group": {
+      "groups": 1,
+      "sizes": [
+        5
+      ],
+      "tail": 0.3333333333333333
+    },
+    "wins": [
+      5,
+      0,
+      0
+    ],
+    "tabulated": 0,
+    "cover": [
+      0,
+      0,
+      0
+    ],
+    "paired_tabulated": 0,
+    "paired_cover": [
+      0,
+      0,
+      0
+    ],
+    "swapped_cover": [
+      0,
+      0,
+      0
+    ],
+    "pairs": 2,
+    "pair_wins": 2,
+    "swapped": {
+      "n": 4,
+      "wins": 4,
+      "conditional_tail": 0.012345679012345677,
+      "reject_exchangeability": false,
+      "median_abs_error_cm_inv": [
+        398.0289535,
+        18371.5817715,
+        4261.560048
+      ]
+    }
+  },
+  "Ni": {
+    "edges": 190,
+    "ambiguous_keys": 0,
+    "primary": {
+      "n": 5,
+      "wins": 5,
+      "conditional_tail": 0.004115226337448558,
+      "reject_exchangeability": true,
+      "median_abs_error_cm_inv": [
+        0.059066,
+        5060.286474,
+        3649.20478
+      ]
+    },
+    "group": {
+      "groups": 1,
+      "sizes": [
+        5
+      ],
+      "tail": 0.3333333333333333
+    },
+    "wins": [
+      5,
+      0,
+      0
+    ],
+    "tabulated": 0,
+    "cover": [
+      0,
+      0,
+      0
+    ],
+    "paired_tabulated": 0,
+    "paired_cover": [
+      0,
+      0,
+      0
+    ],
+    "swapped_cover": [
+      0,
+      0,
+      0
+    ],
+    "pairs": 2,
+    "pair_wins": 2,
+    "swapped": {
+      "n": 4,
+      "wins": 2,
+      "conditional_tail": 0.40740740740740744,
+      "reject_exchangeability": false,
+      "median_abs_error_cm_inv": [
+        2560.4982455,
+        17788.880734,
+        3870.0652755
+      ]
+    }
+  },
+  "element_rotation": {
+    "species": [
+      "Mg",
+      "Ca",
+      "Ti",
+      "Cr",
+      "Co",
+      "Ni"
+    ],
+    "at_least": 1,
+    "alternatives": 729,
+    "mean": 1.0
+  },
+  "same_scale_squared": {
+    "linear": {
+      "exact": 4096,
+      "median_absolute_error": 0.0,
+      "wins": 4086
+    },
+    "nonlinear": {
+      "exact": 72,
+      "median_absolute_error": 34.0,
+      "wins": 4086
+    }
+  }
+}
