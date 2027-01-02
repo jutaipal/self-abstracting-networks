@@ -178,6 +178,9 @@ class SANARegressor(RegressorMixin, BaseEstimator):
             elif sp.kind == "quad_raw":
                 s_i = float(sd[sp.cols[0]])
                 expr = f"((({names[sp.cols[0]]}) / ({s_i:.10g}))**2 - ({float(sp.param):.10g}))"
+            elif sp.kind == "sq_diff":
+                s_ij = max(0.5 * (float(sd[sp.cols[0]]) + float(sd[sp.cols[1]])), 1e-300)
+                expr = f"(((({names[sp.cols[0]]}) - ({names[sp.cols[1]]})) / ({s_ij:.10g}))**2 - ({float(sp.param):.10g}))"
             elif sp.kind in ("prod", "recursive_prod"):
                 expr = f"(({pool[sp.cols[0]]}) * ({pool[sp.cols[1]]}))"
             elif sp.kind == "triple_prod":

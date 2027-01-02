@@ -1,11 +1,11 @@
 {
   "training_400": {
     "n_tasks": 400,
-    "n_admitted": 139,
-    "n_heldout_solved": 127,
-    "solve_rate_pct": 31.75,
-    "precision_when_admitted_pct": 91.37,
-    "elapsed_sec": 16.79,
+    "n_admitted": 140,
+    "n_heldout_solved": 128,
+    "solve_rate_pct": 32.0,
+    "precision_when_admitted_pct": 91.43,
+    "elapsed_sec": 26.73,
     "top_families": {
       "panels": 14,
       "tile": 12,
@@ -203,7 +203,7 @@
     "n_heldout_solved": 56,
     "solve_rate_pct": 14.0,
     "precision_when_admitted_pct": 91.8,
-    "elapsed_sec": 27.62,
+    "elapsed_sec": 52.13,
     "top_families": {
       "panels": 13,
       "lattice_rect": 5,

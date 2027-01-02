@@ -268,6 +268,12 @@ class RecursiveSCurHASA:
             _, sd_tr, _, _ = self._whiten_params
             v = (X_clean[:, spec.cols[0]] / sd_tr[spec.cols[0]]) ** 2
             return v - spec.param
+        elif spec.kind == "sq_diff":
+            # Dimensional-analysis-safe Euclidean squared coordinate difference ((x_i - x_j)/s)^2
+            assert X_clean is not None and self._whiten_params is not None
+            _, sd_tr, _, _ = self._whiten_params
+            s = max(0.5 * (float(sd_tr[spec.cols[0]]) + float(sd_tr[spec.cols[1]])), 1e-300)
+            return ((X_clean[:, spec.cols[0]] - X_clean[:, spec.cols[1]]) / s) ** 2 - spec.param
         elif spec.kind in ("prod", "recursive_prod"):
             return Z_pool[:, spec.cols[0]] * Z_pool[:, spec.cols[1]]
         elif spec.kind == "triple_prod":
@@ -658,6 +664,12 @@ class RecursiveSCurHASA:
                 for idx_a, i in enumerate(active_cols):
                     for j in active_cols[idx_a + 1 :]:
                         candidates.append(SeamSpec("prod", (i, j), depth=2, name=f"x{i}*x{j}"))
+                        # Dimensional-analysis-safe Euclidean metric (x_i - x_j)^2 for same-scale coordinate pairs
+                        ratio_sd = float(sd_tr[i]) / max(float(sd_tr[j]), 1e-300)
+                        if res_var_ratio > 0.02 and 0.1 < ratio_sd < 10.0:
+                            s_ij = max(0.5 * (float(sd_tr[i]) + float(sd_tr[j])), 1e-300)
+                            sd_mean = float(np.mean(((Xtr_clean[:, i] - Xtr_clean[:, j]) / s_ij) ** 2))
+                            candidates.append(SeamSpec("sq_diff", (i, j), depth=2, param=sd_mean, name=f"(x{i}-x{j})^2"))
                         t_ij = _best_sign_thresh(i, j)
                         t_ji = _best_sign_thresh(j, i)
                         candidates.append(SeamSpec("sign_gate", (i, j), depth=2, param=t_ij, name=f"x{i}*sgn(x{j})"))

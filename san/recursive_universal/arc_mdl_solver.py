@@ -2072,6 +2072,64 @@ def _apply_equiv_moore3x3_ca(g: np.ndarray, rules: Dict[int, int], d4_inv: bool 
     return out
 
 
+def _apply_panel_map(g: np.ndarray, c_sep: int, local_fn: Callable[[np.ndarray], np.ndarray]) -> np.ndarray:
+    """Apply a recursively synthesized SANA operator independently to every panel of a separator grid."""
+    res = _extract_separator_grid_by_color(g, c_sep, require_equal_shape=False)
+    if res is None:
+        return g.copy()
+    r_segs, c_segs, grid_panels = res
+    out = g.copy()
+    for ri, (r0, r1) in enumerate(r_segs):
+        for ci, (c0, c1) in enumerate(c_segs):
+            p_in = grid_panels[ri][ci]
+            p_out = local_fn(p_in)
+            if p_out is None or p_out.shape != p_in.shape:
+                return g.copy()
+            out[r0:r1, c0:c1] = p_out
+    return out
+
+
+def _apply_color_layer_map(
+    g: np.ndarray, local_fn: Callable[[np.ndarray], np.ndarray], target_col: Optional[int] = None
+) -> np.ndarray:
+    """
+    Recursive Color-Layer Decomposition:
+      - If target_col is set: apply `local_fn` ONLY to layer `g == target_col` while keeping
+        all other colors fixed as obstacles/canvas!
+      - If target_col is None: decompose every non-zero color into its own binary layer,
+        apply `local_fn` to each layer independently, and overlay cleanly!
+    """
+    if target_col is not None:
+        layer = np.where(g == target_col, target_col, 0)
+        res = local_fn(layer)
+        if res is None or res.shape != g.shape:
+            return g.copy()
+        other = np.where(g == target_col, 0, g)
+        return np.where(other != 0, other, res)
+    cols = sorted({int(v) for v in np.unique(g) if v != 0})
+    if len(cols) < 2:
+        return g.copy()
+    out = np.zeros_like(g)
+    for c in cols:
+        layer = np.where(g == c, c, 0)
+        res = local_fn(layer)
+        if res is None or res.shape != g.shape:
+            return g.copy()
+        out = np.where(res != 0, res, out)
+    return out
+
+
+def _apply_fixpoint(g: np.ndarray, fn: Callable[[np.ndarray], np.ndarray], max_iters: int = 12) -> np.ndarray:
+    """Iterate a minimal local operator until exact fixed point f(g*) = g*!"""
+    cur = g.copy()
+    for _ in range(max_iters):
+        nxt = fn(cur)
+        if nxt is None or nxt.shape != cur.shape or np.array_equal(nxt, cur):
+            break
+        cur = nxt
+    return cur
+
+
 def _apply_object_local_map(
     g: np.ndarray, local_fn: Callable[[np.ndarray], np.ndarray], diag: bool = False, multicolor: bool = False
 ) -> np.ndarray:
@@ -2603,6 +2661,82 @@ def _synthesize_core(
                         return g.copy() if q is None else _lift_quotient_to_grid(g, cs, sf(q))
                     if matches_all(lift_fn):
                         return f"quotient_lift(sep={c_sep})[{sub_name}]", lift_fn
+
+        # 3a2. Panel-Map Recursion (apply same SANA operator independently to every separator-grid panel!)
+        for c_sep in common_inp_nz:
+            p_pairs: List[Tuple[np.ndarray, np.ndarray]] = []
+            ok_pm = True
+            for inp, out in train_pairs:
+                if not np.array_equal(inp == c_sep, out == c_sep):
+                    ok_pm = False
+                    break
+                r_in = _extract_separator_grid_by_color(inp, c_sep, require_equal_shape=False)
+                r_out = _extract_separator_grid_by_color(out, c_sep, require_equal_shape=False)
+                if r_in is None or r_out is None or r_in[0] != r_out[0] or r_in[1] != r_out[1]:
+                    ok_pm = False
+                    break
+                for row_i, row_o in zip(r_in[2], r_out[2]):
+                    for pi, po in zip(row_i, row_o):
+                        if pi.size >= 4:
+                            p_pairs.append((pi, po))
+            if ok_pm and len(p_pairs) >= 3 and any(not np.array_equal(a, b) for a, b in p_pairs):
+                sub_prog = _synthesize_core(p_pairs[:16], depth=1)
+                if sub_prog is not None:
+                    sub_name, sub_fn = sub_prog
+                    pm_fn = lambda g, cs=c_sep, sf=sub_fn: _apply_panel_map(g, cs, sf)
+                    if matches_all(pm_fn):
+                        return f"panel_map(sep={c_sep})[{sub_name}]", pm_fn
+
+        # 3a3. Recursive Color-Layer Decomposition (single active color moving/transforming on static canvas,
+        #      OR every non-zero color layer transformed independently by the same minimal operator!)
+        for tc in common_inp_nz[:4]:
+            # Check if ALL other colors are strictly preserved unchanged between inp and out!
+            if all(np.array_equal(np.where(i == tc, 0, i), np.where(o == tc, 0, o)) for i, o in train_pairs):
+                layer_pairs = [(np.where(i == tc, tc, 0), np.where(o == tc, tc, 0)) for i, o in train_pairs]
+                if any(not np.array_equal(a, b) for a, b in layer_pairs):
+                    sub_prog = _synthesize_core(layer_pairs, depth=1)
+                    if sub_prog is not None:
+                        sub_name, sub_fn = sub_prog
+                        cl_fn = lambda g, c=tc, sf=sub_fn: _apply_color_layer_map(g, sf, c)
+                        if matches_all(cl_fn):
+                            return f"color_layer(c={tc})[{sub_name}]", cl_fn
+
+        # Multi-color simultaneous independent layer recursion (each color transformed identically!)
+        if all(len({int(v) for v in np.unique(i) if v != 0}) >= 2 for i, _ in train_pairs):
+            all_layer_pairs: List[Tuple[np.ndarray, np.ndarray]] = []
+            ok_ml = True
+            for inp, out in train_pairs:
+                ci_set = {int(v) for v in np.unique(inp) if v != 0}
+                co_set = {int(v) for v in np.unique(out) if v != 0}
+                if ci_set != co_set or len(ci_set) > 5:
+                    ok_ml = False
+                    break
+                for c in sorted(ci_set):
+                    all_layer_pairs.append((np.where(inp == c, c, 0), np.where(out == c, c, 0)))
+            if ok_ml and len(all_layer_pairs) >= 4 and any(not np.array_equal(a, b) for a, b in all_layer_pairs):
+                sub_prog = _synthesize_core(all_layer_pairs[:12], depth=1)
+                if sub_prog is not None:
+                    sub_name, sub_fn = sub_prog
+                    ml_fn = lambda g, sf=sub_fn: _apply_color_layer_map(g, sf, None)
+                    if matches_all(ml_fn):
+                        return f"all_color_layers[{sub_name}]", ml_fn
+
+        # 3a4. Fixed-Point Recursive Iteration of key local operators (f(f(...f(g)...)) = g*!)
+        fp_ops = [
+            p for p in d1
+            if any(p[0].startswith(k) for k in ("connect_aligned", "fill_holes", "bbox_fill", "attract_dots", "pair_rays", "sym_repair", "axis_mirror", "recolor_by_marker"))
+        ][:28]
+        for fname, ffn in fp_ops:
+            fp_fn = lambda g, f=ffn: _apply_fixpoint(g, f, max_iters=10)
+            if matches_all(fp_fn):
+                return f"fixpoint({fname})", fp_fn
+
+        # 3a5. Residual Overlay Synthesis for only_add tasks: out = where(inp != 0, inp, f(inp))
+        if all(np.all((i == 0) | (i == o)) for i, o in train_pairs):
+            for rname, rfn, _ in pass1_p0_cache[:60]:
+                ov_fn = lambda g, f=rfn: np.where(g != 0, g, f(g))
+                if matches_all(ov_fn):
+                    return f"overlay_add({rname})", ov_fn
 
         # 3b. Fine Object-Quotient Recursion (map local SANA operator over each component's bbox!)
         for diag, mc in ((False, False), (False, True), (True, True)):
