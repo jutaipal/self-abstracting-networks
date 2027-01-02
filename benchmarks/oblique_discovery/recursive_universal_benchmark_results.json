@@ -1,0 +1,145 @@
+{
+  "universes": [
+    {
+      "name": "U1_physics_depth3_nested",
+      "detected_depth": 3,
+      "confirm_r2": 0.9776,
+      "mdl_gain_bits": 1285.09,
+      "dual_basis_triggered": false,
+      "braess_pruned_count": 0,
+      "accepted_seams": [
+        "x1*sgn(x0)",
+        "x2*sgn(x3)",
+        "(x1*sgn(x0)*x2*sgn(x3))",
+        "(x1*sgn(x0)*x3)"
+      ]
+    },
+    {
+      "name": "U2_dual_kaleidoscope_wave",
+      "detected_depth": 2,
+      "confirm_r2": 0.9479,
+      "mdl_gain_bits": 665.51,
+      "dual_basis_triggered": true,
+      "braess_pruned_count": 0,
+      "accepted_seams": [
+        "x1",
+        "cos(2pi*1.20*x0)"
+      ]
+    },
+    {
+      "name": "U3_bio_context_sign_flip",
+      "detected_depth": 2,
+      "confirm_r2": 0.974,
+      "mdl_gain_bits": 829.99,
+      "dual_basis_triggered": false,
+      "braess_pruned_count": 0,
+      "accepted_seams": [
+        "x2*sgn(x0)"
+      ]
+    },
+    {
+      "name": "U4_real_megascale_proteins",
+      "detected_depth": 3,
+      "confirm_r2": 0.4341,
+      "mdl_gain_bits": 1230.68,
+      "dual_basis_triggered": false,
+      "braess_pruned_count": 2,
+      "accepted_seams": [
+        "x4",
+        "x1",
+        "x3",
+        "x5",
+        "x1*sgn(x4)",
+        "x1^2",
+        "x4^2",
+        "x1*x3",
+        "x2*x3",
+        "(x1*sgn(x4)*x0)",
+        "(x4^2*x5)",
+        "(x4^2*x2)",
+        "(x1*x3*x0)"
+      ]
+    },
+    {
+      "name": "U5_real_megascale_shuffled_null",
+      "detected_depth": 0,
+      "confirm_r2": -0.0014,
+      "mdl_gain_bits": 0.0,
+      "dual_basis_triggered": false,
+      "braess_pruned_count": 0,
+      "accepted_seams": []
+    }
+  ],
+  "meta_sleep": {
+    "passes_run": 2,
+    "before_library_bits": 240.0,
+    "after_library_bits": 139.0,
+    "bits_collapsed": 101.0,
+    "unified_invariants": [
+      {
+        "signature": {
+          "kind": "sign_gate",
+          "arity": 2,
+          "depth": 2
+        },
+        "instances_pooled": 4,
+        "universes": [
+          "U1_physics_depth3_nested",
+          "U3_bio_context_sign_flip",
+          "U4_real_megascale_proteins"
+        ],
+        "bits_saved": 22.0
+      },
+      {
+        "signature": {
+          "kind": "recursive_prod",
+          "arity": 2,
+          "depth": 3
+        },
+        "instances_pooled": 6,
+        "universes": [
+          "U1_physics_depth3_nested",
+          "U4_real_megascale_proteins"
+        ],
+        "bits_saved": 40.0
+      },
+      {
+        "signature": {
+          "kind": "linear",
+          "arity": 1,
+          "depth": 1
+        },
+        "instances_pooled": 5,
+        "universes": [
+          "U2_dual_kaleidoscope_wave",
+          "U4_real_megascale_proteins"
+        ],
+        "bits_saved": 31.0
+      },
+      {
+        "signature": {
+          "kind": "quad",
+          "arity": 1,
+          "depth": 2
+        },
+        "instances_pooled": 2,
+        "universes": [
+          "U4_real_megascale_proteins"
+        ],
+        "bits_saved": 4.0
+      },
+      {
+        "signature": {
+          "kind": "prod",
+          "arity": 2,
+          "depth": 2
+        },
+        "instances_pooled": 2,
+        "universes": [
+          "U4_real_megascale_proteins"
+        ],
+        "bits_saved": 4.0
+      }
+    ]
+  }
+}
