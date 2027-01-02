@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Spatial constraints from conserved information](substrate/dimension/README.md) derives a capacity bound and exact motion-prediction costs. Compatible reversible hierarchies exist in every lattice dimension.
+
 [Kael’s Wigner example and past-only warnings](substrate/warning/README.md) tests the two-language cost argument and asks which additional observations can avert a forecast error.
 
 [Minimum extra bits including model cost](substrate/transfer/README.md) tests a training-only reserve on an independent smartphone pendulum experiment. The conditional prediction succeeded on six new trials at 20–30 s and failed the earlier-window stress test.

@@ -225,3 +225,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ### Warnings and observation costs · 2 January 2027
 
 [Two-language audit and past-only warnings](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/warning/README.md) on rsgl-replicated-graph-injection. At e = 3 wrist sensor counts a selective reading saved 13,894 bits versus always updating at the cost of 59 more misses. Even per-step hindsight cannot satisfy all cases with the offered forecasts. Test added predictability from a different measured axis on unseen people.
+
+### Spatial constraints · 2 January 2027
+
+[Capacity and dimension](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/dimension/README.md) on rsgl-replicated-graph-injection. Exact prediction for every later displacement costs kD bits given a coarse site after k doublings on an integer lattice with D axes. Conservation and recursion admit every rank. Seek independent bounds on the number of distinguishable fine positions per coarse site.
