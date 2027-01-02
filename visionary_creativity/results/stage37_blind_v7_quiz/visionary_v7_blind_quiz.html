@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blind Visionary Quiz V7 (R01–R16) — High-R Visionary + Masterpiece + Kintsugi</title>
+<style>
+  :root {
+    --bg: #111310; --panel: #1b1f1a; --card: #161915; --border: #343b31;
+    --brass: #d4b46a; --ink: #ece5d5; --dim: #9a9484;
+    --vis: #4ade80; --bud: #f59e0b; --stock: #ef4444; --cyan: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 14px 12px 48px; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  h1 { margin: 0; font-size: 19px; color: var(--brass); letter-spacing: 0.04em; }
+  .sub { font-size: 12px; color: var(--dim); margin-top: 4px; max-width: 760px; line-height: 1.45; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 1040px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 580px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .card {
+    min-width: 0; background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 9px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: center; }
+  .qid { font-weight: 900; font-size: 14px; color: var(--brass); }
+  .pct { font-weight: 900; font-size: 14px; color: var(--cyan); }
+  .img-box { width: 100%; aspect-ratio: 1/1; background: #0c0e0b; border-radius: 5px; overflow: hidden; cursor: zoom-in; }
+  .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  input[type="range"] { width: 100%; min-width: 0; accent-color: var(--brass); cursor: pointer; }
+  .btn-row { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tag-btn {
+    flex: 1 1 0; min-width: 0; padding: 5px 4px; font-size: 11px; font-weight: 800;
+    background: #232821; color: var(--ink); border: 1px solid #3d453a; border-radius: 4px; cursor: pointer;
+  }
+  .tag-btn.active-stock { background: #7f1d1d; border-color: var(--stock); color: #fff; }
+  .tag-btn.active-bud { background: #78350f; border-color: var(--bud); color: #fff; }
+  .tag-btn.active-vis { background: #14532d; border-color: var(--vis); color: #fff; }
+  .feel-row { display: flex; gap: 3px; flex-wrap: wrap; }
+  .feel-btn {
+    flex: 1 1 0; min-width: 0; padding: 3px 2px; font-size: 9.5px; font-weight: 700;
+    background: #1a1e18; color: var(--dim); border: 1px solid #2e342c; border-radius: 3px; cursor: pointer;
+  }
+  .feel-btn.active { background: #1e3a5f; border-color: var(--cyan); color: #fff; }
+  .export-bar {
+    position: sticky; bottom: 10px; margin-top: 18px; background: #181c17;
+    border: 2px solid var(--brass); border-radius: 10px; padding: 12px 14px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.85); display: flex; flex-direction: column; gap: 8px;
+  }
+  .export-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .copy-btn {
+    background: var(--brass); color: #14120c; border: none; border-radius: 6px;
+    padding: 8px 14px; font-weight: 900; font-size: 13px; cursor: pointer;
+  }
+  #outStr {
+    width: 100%; background: #0e100d; color: #dbeafe; border: 1px solid #353c32;
+    border-radius: 5px; padding: 8px; font-family: monospace; font-size: 11.5px;
+  }
+  #lightbox {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+    z-index: 9999; justify-content: center; align-items: center; padding: 16px; cursor: zoom-out;
+  }
+  #lightbox img { max-width: 94vw; max-height: 92vh; border: 2px solid var(--brass); border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>BLIND VISIONARY QUIZ V7 (R01–R16)</h1>
+      <div class="sub">
+        Redesigned after V6 diagnosis: strong beyond-horizon visionary push (<code>R = 3.6–4.0</code>) + aggressive Stock &amp; Camera-Photo repulsion + strong <strong>Masterpiece Vector</strong> (<code>v_mp - v_ord</code>) + strong <strong>Kintsugi Tectonic Vector</strong> (<code>b_crack + &lambda;&middot;&Pi;&perp;</code>) + <strong>Wormhole Orthogonal Jump</strong> vs. 4 <strong>Stock</strong> controls. Zero post-hoc overlays. Click any card to zoom, rate 0–100%, copy &amp; paste back for blind scoring!
+      </div>
+    </div>
+    <div id="progTxt" style="font-weight:900;color:var(--brass);font-size:13px;">0 / 16 rated</div>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="export-bar">
+    <div class="export-top">
+      <strong style="color:var(--brass);font-size:13px;">Paste this line back into chat to unlock the secret key &amp; V7 scorecard:</strong>
+      <button class="copy-btn" id="btnCopy">COPY RATINGS</button>
+    </div>
+    <textarea id="outStr" rows="2" readonly></textarea>
+  </div>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lbImg" alt="Zoomed card" /></div>
+
+<script>
+(() => {
+  const RIDS = ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "R11", "R12", "R13", "R14", "R15", "R16"];
+  const CDN = "https://cdn.jsdelivr.net/gh/jutaipal/self-abstracting-networks@ffd10ee2/visionary_creativity/results/stage37_blind_v7_quiz/images";
+  const ratings = {};
+  RIDS.forEach(r => { ratings[r] = { pct: 50, tag: "", feel: "", touched: false }; });
+
+  const grid = document.getElementById("grid");
+  RIDS.forEach(r => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-top"><span class="qid">${r}</span><span class="pct" id="pct_${r}">50%</span></div>
+      <div class="img-box"><img src="${CDN}/${r}.png" alt="${r}" loading="lazy" /></div>
+      <input type="range" min="0" max="100" step="5" value="50" id="sld_${r}" />
+      <div class="btn-row">
+        <button class="tag-btn" data-r="${r}" data-tag="STOCK" data-pct="15">STOCK</button>
+        <button class="tag-btn" data-r="${r}" data-tag="BUD" data-pct="50">BUD</button>
+        <button class="tag-btn" data-r="${r}" data-tag="VIS" data-pct="80">VIS</button>
+      </div>
+      <div class="feel-row" title="Optional guess of which vector created this card">
+        <button class="feel-btn" data-r="${r}" data-feel="MP">MP</button>
+        <button class="feel-btn" data-r="${r}" data-feel="KIN">KIN</button>
+        <button class="feel-btn" data-r="${r}" data-feel="MK">MP+K</button>
+        <button class="feel-btn" data-r="${r}" data-feel="WH">WH</button>
+      </div>`;
+    grid.appendChild(card);
+
+    card.querySelector(".img-box").addEventListener("click", () => {
+      document.getElementById("lbImg").src = `${CDN}/${r}.png`;
+      document.getElementById("lightbox").style.display = "flex";
+    });
+
+    const sld = document.getElementById(`sld_${r}`);
+    sld.addEventListener("input", () => {
+      ratings[r].pct = parseInt(sld.value, 10);
+      ratings[r].touched = true;
+      document.getElementById(`pct_${r}`).textContent = `${ratings[r].pct}%`;
+      updateExport();
+    });
+
+    card.querySelectorAll(".tag-btn").forEach(b => b.addEventListener("click", () => {
+      const tag = b.dataset.tag, pct = parseInt(b.dataset.pct, 10);
+      ratings[r].tag = (ratings[r].tag === tag) ? "" : tag;
+      if (ratings[r].tag) { ratings[r].pct = pct; sld.value = pct; document.getElementById(`pct_${r}`).textContent = `${pct}%`; }
+      ratings[r].touched = true;
+      card.querySelectorAll(".tag-btn").forEach(x => {
+        x.classList.remove("active-stock", "active-bud", "active-vis");
+        if (x.dataset.tag === ratings[r].tag) x.classList.add("active-" + tag.toLowerCase());
+      });
+      updateExport();
+    }));
+
+    card.querySelectorAll(".feel-btn").forEach(b => b.addEventListener("click", () => {
+      const fl = b.dataset.feel;
+      ratings[r].feel = (ratings[r].feel === fl) ? "" : fl;
+      ratings[r].touched = true;
+      card.querySelectorAll(".feel-btn").forEach(x => x.classList.toggle("active", x.dataset.feel === ratings[r].feel));
+      updateExport();
+    }));
+  });
+
+  function updateExport() {
+    const nTouched = RIDS.filter(r => ratings[r].touched).length;
+    document.getElementById("progTxt").textContent = `${nTouched} / 16 rated`;
+    const parts = RIDS.map(r => {
+      const x = ratings[r];
+      const t = x.tag ? `[${x.tag}]` : "";
+      const f = x.feel ? `(${x.feel})` : "";
+      return `${r}:${x.pct}%${t}${f}`;
+    });
+    document.getElementById("outStr").value = "VISIONARY_V7_RATINGS: " + parts.join(" ");
+  }
+  updateExport();
+
+  document.getElementById("btnCopy").addEventListener("click", () => {
+    const el = document.getElementById("outStr");
+    el.select();
+    navigator.clipboard?.writeText(el.value).catch(() => document.execCommand("copy"));
+    const b = document.getElementById("btnCopy");
+    b.textContent = "COPIED!";
+    setTimeout(() => { b.textContent = "COPY RATINGS"; }, 1400);
+  });
+})();
+</script>
+</body>
+</html>
