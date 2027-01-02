@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Identical actuator operations and the cost of preparation](matched/README.md) proves one-bit decision bounds and tests the minimum fixed and adaptive policies on a finite controller and live CPU deadlines.
+
 [Cost of maintaining shared identities](sharing/README.md) checks partner-specific spin-qubit errors, the eight-setting design and an ordinary timing confound with identical workload replays.
 
 [What must an observer construct?](construction/README.md) tests matching, clocks, finite communication and whether observable costs separate the two descriptions. [Gemini review and proposed interventions](construction/REVIEW.md).
