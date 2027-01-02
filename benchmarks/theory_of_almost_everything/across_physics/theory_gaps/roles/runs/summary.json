@@ -1,0 +1,50 @@
+{
+  "unrestricted": {
+    "cheaper_certified": 64
+  },
+  "separate_roles": {
+    "cheaper_certified": 16
+  },
+  "triangle": {
+    "cheaper_certified": 7,
+    "correct": 1536
+  },
+  "touch": {
+    "cheaper_certified": 8
+  },
+  "extend_rectangle": {
+    "cheaper_certified": 1,
+    "correct": 1536
+  },
+  "extend_both_sites": {
+    "cheaper_certified": 3,
+    "correct": 4608
+  },
+  "uniform": {
+    "cheaper_certified": 22,
+    "correct": 1536
+  },
+  "uniform_offset": {
+    "cheaper_certified": 64
+  },
+  "missing_shortcuts": {
+    "cheaper_certified": 15,
+    "correct": 1536
+  },
+  "unknown_site": {
+    "cheaper_certified": 42,
+    "correct": 2560
+  },
+  "unknown_site_offset": {
+    "cheaper_certified": 42,
+    "correct": 2560
+  },
+  "mixed_sites": {
+    "cheaper_certified": 57,
+    "correct": 4608
+  },
+  "mixed_sites_offset": {
+    "cheaper_certified": 64
+  },
+  "omitted_offset_calls": 512
+}

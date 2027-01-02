@@ -1,0 +1,572 @@
+{
+ "triangle": {
+  "n": 9,
+  "complete": 5,
+  "source_components": 4,
+  "median_error": 0.002927,
+  "no_duplicate": 7,
+  "pairs": 3,
+  "pair_wins": 3,
+  "pair_ties": 0,
+  "paired_mae": [
+   0.0253045,
+   736.7358211666667
+  ],
+  "sensitivity": {
+   "1": {
+    "compatible": 5,
+    "gaps": {
+     "10000": {
+      "both": 1,
+      "shared_only": 4,
+      "resolved_design": 4
+     },
+     "100000": {
+      "both": 1,
+      "shared_only": 4,
+      "resolved_design": 4
+     },
+     "1000000": {
+      "both": 1,
+      "shared_only": 4,
+      "resolved_design": 4
+     },
+     "10000000": {
+      "shared_only": 5,
+      "resolved_design": 5
+     }
+    },
+    "median_strict_threshold": 0.000362
+   },
+   "2": {
+    "compatible": 5,
+    "gaps": {
+     "10000": {
+      "both": 1,
+      "shared_only": 4,
+      "resolved_design": 4
+     },
+     "100000": {
+      "both": 1,
+      "shared_only": 4,
+      "resolved_design": 4
+     },
+     "1000000": {
+      "both": 1,
+      "shared_only": 4,
+      "resolved_design": 4
+     },
+     "10000000": {
+      "shared_only": 5,
+      "resolved_design": 4
+     }
+    },
+    "median_strict_threshold": 0.000758
+   },
+   "4": {
+    "compatible": 5,
+    "gaps": {
+     "10000": {
+      "both": 1,
+      "shared_only": 4,
+      "resolved_design": 4
+     },
+     "100000": {
+      "both": 1,
+      "shared_only": 4,
+      "resolved_design": 4
+     },
+     "1000000": {
+      "both": 1,
+      "shared_only": 4,
+      "resolved_design": 4
+     },
+     "10000000": {
+      "both": 1,
+      "shared_only": 4,
+      "resolved_design": 4
+     }
+    },
+    "median_strict_threshold": 0.00185
+   }
+  },
+  "unique_wavelengths": {
+   "n": 7,
+   "complete": 4,
+   "source_components": 4,
+   "median_error": 0.000395,
+   "no_duplicate": 7,
+   "pairs": 3,
+   "pair_wins": 3,
+   "pair_ties": 0,
+   "paired_mae": [
+    0.10474183333333334,
+    7728.886797166667
+   ],
+   "sensitivity": {
+    "1": {
+     "compatible": 4,
+     "gaps": {
+      "10000": {
+       "shared_only": 4,
+       "resolved_design": 4
+      },
+      "100000": {
+       "shared_only": 4,
+       "resolved_design": 4
+      },
+      "1000000": {
+       "shared_only": 4,
+       "resolved_design": 4
+      },
+      "10000000": {
+       "shared_only": 4,
+       "resolved_design": 4
+      }
+     },
+     "median_strict_threshold": 0.000311
+    },
+    "2": {
+     "compatible": 4,
+     "gaps": {
+      "10000": {
+       "shared_only": 4,
+       "resolved_design": 4
+      },
+      "100000": {
+       "shared_only": 4,
+       "resolved_design": 4
+      },
+      "1000000": {
+       "shared_only": 4,
+       "resolved_design": 4
+      },
+      "10000000": {
+       "shared_only": 4,
+       "resolved_design": 4
+      }
+     },
+     "median_strict_threshold": 0.000637
+    },
+    "4": {
+     "compatible": 4,
+     "gaps": {
+      "10000": {
+       "shared_only": 4,
+       "resolved_design": 4
+      },
+      "100000": {
+       "shared_only": 4,
+       "resolved_design": 4
+      },
+      "1000000": {
+       "shared_only": 4,
+       "resolved_design": 4
+      },
+      "10000000": {
+       "shared_only": 4,
+       "resolved_design": 4
+      }
+     },
+     "median_strict_threshold": 0.00144
+    }
+   }
+  }
+ },
+ "chain": {
+  "n": 147,
+  "complete": 136,
+  "source_components": 6,
+  "median_error": 0.018451,
+  "no_duplicate": 112,
+  "pairs": 73,
+  "pair_wins": 72,
+  "pair_ties": 1,
+  "paired_mae": [
+   0.051935123287671234,
+   2120.5404021917807
+  ],
+  "sensitivity": {
+   "1": {
+    "compatible": 120,
+    "gaps": {
+     "10000": {
+      "different_only": 15,
+      "neither": 1,
+      "both": 120,
+      "resolved_design": 1
+     },
+     "100000": {
+      "different_only": 14,
+      "neither": 2,
+      "shared_only": 81,
+      "both": 39,
+      "resolved_design": 71
+     },
+     "1000000": {
+      "different_only": 1,
+      "neither": 15,
+      "shared_only": 116,
+      "both": 4,
+      "resolved_design": 130
+     },
+     "10000000": {
+      "neither": 16,
+      "shared_only": 120,
+      "resolved_design": 136
+     }
+    },
+    "median_strict_threshold": 0.095979
+   },
+   "2": {
+    "compatible": 134,
+    "gaps": {
+     "10000": {
+      "both": 133,
+      "shared_only": 1,
+      "different_only": 2,
+      "resolved_design": 1
+     },
+     "100000": {
+      "both": 82,
+      "shared_only": 52,
+      "different_only": 2,
+      "resolved_design": 23
+     },
+     "1000000": {
+      "both": 10,
+      "shared_only": 124,
+      "neither": 2,
+      "resolved_design": 125
+     },
+     "10000000": {
+      "shared_only": 134,
+      "neither": 2,
+      "resolved_design": 136
+     }
+    },
+    "median_strict_threshold": 0.191955
+   },
+   "4": {
+    "compatible": 136,
+    "gaps": {
+     "10000": {
+      "both": 135,
+      "shared_only": 1,
+      "resolved_design": 1
+     },
+     "100000": {
+      "both": 115,
+      "shared_only": 21,
+      "resolved_design": 4
+     },
+     "1000000": {
+      "both": 12,
+      "shared_only": 124,
+      "resolved_design": 121
+     },
+     "10000000": {
+      "shared_only": 136,
+      "resolved_design": 135
+     }
+    },
+    "median_strict_threshold": 0.383903
+   }
+  },
+  "unique_wavelengths": {
+   "n": 112,
+   "complete": 106,
+   "source_components": 5,
+   "median_error": 0.012989,
+   "no_duplicate": 112,
+   "pairs": 54,
+   "pair_wins": 54,
+   "pair_ties": 0,
+   "paired_mae": [
+    0.03538256481481482,
+    1129.741332435185
+   ],
+   "sensitivity": {
+    "1": {
+     "compatible": 96,
+     "gaps": {
+      "10000": {
+       "neither": 1,
+       "both": 96,
+       "different_only": 9,
+       "resolved_design": 1
+      },
+      "100000": {
+       "neither": 2,
+       "shared_only": 67,
+       "both": 29,
+       "different_only": 8,
+       "resolved_design": 61
+      },
+      "1000000": {
+       "neither": 10,
+       "shared_only": 93,
+       "both": 3,
+       "resolved_design": 103
+      },
+      "10000000": {
+       "neither": 10,
+       "shared_only": 96,
+       "resolved_design": 106
+      }
+     },
+     "median_strict_threshold": 0.094043
+    },
+    "2": {
+     "compatible": 105,
+     "gaps": {
+      "10000": {
+       "shared_only": 1,
+       "both": 104,
+       "different_only": 1,
+       "resolved_design": 1
+      },
+      "100000": {
+       "shared_only": 45,
+       "both": 60,
+       "different_only": 1,
+       "resolved_design": 23
+      },
+      "1000000": {
+       "shared_only": 101,
+       "neither": 1,
+       "both": 4,
+       "resolved_design": 101
+      },
+      "10000000": {
+       "shared_only": 105,
+       "neither": 1,
+       "resolved_design": 106
+      }
+     },
+     "median_strict_threshold": 0.188079
+    },
+    "4": {
+     "compatible": 106,
+     "gaps": {
+      "10000": {
+       "shared_only": 1,
+       "both": 105,
+       "resolved_design": 1
+      },
+      "100000": {
+       "shared_only": 21,
+       "both": 85,
+       "resolved_design": 4
+      },
+      "1000000": {
+       "shared_only": 100,
+       "both": 6,
+       "resolved_design": 97
+      },
+      "10000000": {
+       "shared_only": 106,
+       "resolved_design": 105
+      }
+     },
+     "median_strict_threshold": 0.376153
+    }
+   }
+  }
+ },
+ "diamond": {
+  "n": 237,
+  "complete": 217,
+  "source_components": 8,
+  "median_error": 0.011462,
+  "no_duplicate": 185,
+  "pairs": 117,
+  "pair_wins": 117,
+  "pair_ties": 0,
+  "paired_mae": [
+   0.034210790598290595,
+   535.1039081153846
+  ],
+  "sensitivity": {
+   "1": {
+    "compatible": 199,
+    "gaps": {
+     "10000": {
+      "different_only": 18,
+      "shared_only": 3,
+      "both": 196,
+      "resolved_design": 3
+     },
+     "100000": {
+      "different_only": 13,
+      "shared_only": 158,
+      "neither": 5,
+      "both": 41,
+      "resolved_design": 143
+     },
+     "1000000": {
+      "neither": 18,
+      "shared_only": 198,
+      "both": 1,
+      "resolved_design": 208
+     },
+     "10000000": {
+      "neither": 18,
+      "shared_only": 199,
+      "resolved_design": 217
+     }
+    },
+    "median_strict_threshold": 0.088228
+   },
+   "2": {
+    "compatible": 216,
+    "gaps": {
+     "10000": {
+      "both": 213,
+      "shared_only": 3,
+      "different_only": 1,
+      "resolved_design": 3
+     },
+     "100000": {
+      "both": 103,
+      "shared_only": 113,
+      "different_only": 1,
+      "resolved_design": 46
+     },
+     "1000000": {
+      "shared_only": 206,
+      "neither": 1,
+      "both": 10,
+      "resolved_design": 197
+     },
+     "10000000": {
+      "shared_only": 216,
+      "neither": 1,
+      "resolved_design": 217
+     }
+    },
+    "median_strict_threshold": 0.17645
+   },
+   "4": {
+    "compatible": 217,
+    "gaps": {
+     "10000": {
+      "both": 214,
+      "shared_only": 3,
+      "resolved_design": 3
+     },
+     "100000": {
+      "both": 176,
+      "shared_only": 41,
+      "resolved_design": 19
+     },
+     "1000000": {
+      "shared_only": 195,
+      "both": 22,
+      "resolved_design": 187
+     },
+     "10000000": {
+      "shared_only": 217,
+      "resolved_design": 217
+     }
+    },
+    "median_strict_threshold": 0.352894
+   }
+  },
+  "unique_wavelengths": {
+   "n": 185,
+   "complete": 171,
+   "source_components": 7,
+   "median_error": 0.010463,
+   "no_duplicate": 185,
+   "pairs": 91,
+   "pair_wins": 91,
+   "pair_ties": 0,
+   "paired_mae": [
+    0.025690835164835165,
+    610.7571417032967
+   ],
+   "sensitivity": {
+    "1": {
+     "compatible": 160,
+     "gaps": {
+      "10000": {
+       "shared_only": 3,
+       "both": 157,
+       "different_only": 11,
+       "resolved_design": 3
+      },
+      "100000": {
+       "shared_only": 128,
+       "neither": 3,
+       "both": 32,
+       "different_only": 8,
+       "resolved_design": 115
+      },
+      "1000000": {
+       "shared_only": 160,
+       "neither": 11,
+       "resolved_design": 166
+      },
+      "10000000": {
+       "shared_only": 160,
+       "neither": 11,
+       "resolved_design": 171
+      }
+     },
+     "median_strict_threshold": 0.087366
+    },
+    "2": {
+     "compatible": 171,
+     "gaps": {
+      "10000": {
+       "shared_only": 3,
+       "both": 168,
+       "resolved_design": 3
+      },
+      "100000": {
+       "shared_only": 92,
+       "both": 79,
+       "resolved_design": 45
+      },
+      "1000000": {
+       "shared_only": 165,
+       "both": 6,
+       "resolved_design": 156
+      },
+      "10000000": {
+       "shared_only": 171,
+       "resolved_design": 171
+      }
+     },
+     "median_strict_threshold": 0.174732
+    },
+    "4": {
+     "compatible": 171,
+     "gaps": {
+      "10000": {
+       "shared_only": 3,
+       "both": 168,
+       "resolved_design": 3
+      },
+      "100000": {
+       "shared_only": 40,
+       "both": 131,
+       "resolved_design": 19
+      },
+      "1000000": {
+       "shared_only": 155,
+       "both": 16,
+       "resolved_design": 150
+      },
+      "10000000": {
+       "shared_only": 171,
+       "resolved_design": 171
+      }
+     },
+     "median_strict_threshold": 0.349458
+    }
+   }
+  }
+ }
+}

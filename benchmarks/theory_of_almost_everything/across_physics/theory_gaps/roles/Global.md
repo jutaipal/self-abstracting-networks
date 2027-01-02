@@ -1,0 +1,7 @@
+# Additional check after the local tests
+
+The prospective comparisons were vertex-disjoint within each template. Compatibility of separate loops need not imply global compatibility. Use all unique categorical pairs with observed wavelength and positive reported uncertainty in each element. No numerical levels or calculated wavelengths. Ask at k=1,2,4 whether any integer potential at the declared resolution fits every interval. Repeat with distinct copies of initial and final states. Exclude duplicate observed wavelengths in a sensitivity analysis and report where this changes the decision.
+
+Report both compatible, only separate roles compatible, or neither compatible. A graph-only outcome here is impossible since the separate-role class includes the shared one. A negative walk is a falsification conditional on the interval model. Archive a witness or the fitted values. This is a post-pilot consistency check, with no independence assumption or significance claim and no insistence that quoted uncertainties are hard bounds.
+
+Also give concrete prospective repeat examples from the fresh spectra. Among panels with fourfold envelopes and no duplicate wavelength, show the most precise existing test of each kind, based only on resolution. Report the line identities, measured inputs, held-out prediction and interval separately. This ranking is retrospective. It is not an independent selection test or evidence that the corresponding apparatus is available.
