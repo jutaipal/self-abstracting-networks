@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 import h5py
+from eb_ids import verify
 import numpy as np
 import pandas as pd
 from scipy import sparse as sp
@@ -56,7 +57,7 @@ def embryoid():
     for p in sorted(w.glob('Day_*.h5')):
         with h5py.File(p) as f:
             name=p.stem
-            assert f.attrs['library_ids'][0].decode()=='Mouse_'+name
+            verify(name, f.attrs['library_ids'])
             m=f['matrix']
             ft=m['features']
             names=ft['name'].asstr()[:]
