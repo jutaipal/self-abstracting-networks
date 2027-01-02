@@ -35,6 +35,7 @@ jobs:
               "adversarial_self_abstractor/proofs/PutnamAndAlgebraicNumberTheoryProofs.lean",
               "adversarial_self_abstractor/proofs/Erdos86And552F2RamseyTheory.lean",
               "adversarial_self_abstractor/proofs/BiologicalAntiFogAndEpistasisTheory.lean",
+              "adversarial_self_abstractor/proofs/DissimilarSafetyHarnessTheory.lean",
           ]
           checked = 0
           for f in files:
