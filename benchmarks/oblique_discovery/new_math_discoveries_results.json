@@ -1,0 +1,181 @@
+{
+  "frontier_1_graph_incomparability": {
+    "pair_A_K14_vs_C4K1_Fin5": {
+      "wl1_equal": false,
+      "spectral_equal": true,
+      "all_traces_k1_to_12_identical": true,
+      "trace_sample": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          32
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          128
+        ]
+      ],
+      "verdict": "L1 (1-WL) strictly beats L2 (ALL spectral moments Tr(A^k) identical!)"
+    },
+    "pair_D_Prism5_vs_MobiusM10_Fin10": {
+      "wl1_equal": true,
+      "triangles_equal": true,
+      "k4_equal": true,
+      "directed_C4_Prism5": 40,
+      "directed_C4_M10": 40,
+      "Tr_A4_Prism5": 190,
+      "Tr_A4_M10": 190,
+      "directed_C5_Prism5": 20,
+      "directed_C5_M10": 0,
+      "Tr_A5_Prism5": 20,
+      "Tr_A5_M10": 0,
+      "verdict": "1-WL, Tr(A^3), K4, AND C4/Tr(A^4) ALL BLIND -> separated ONLY at Depth-5 C5 (20 vs 0)!"
+    },
+    "pair_C_Rook_vs_Shrikhande_Fin16": {
+      "wl1_equal": true,
+      "all_traces_k1_to_8_identical": true,
+      "k4_Rook": 8,
+      "k4_Shrikhande": 0
+    }
+  },
+  "frontier_2_unified_wronskian": {
+    "families_verified": [
+      {
+        "family": "Fibonacci",
+        "a": 1,
+        "b": 1,
+        "W0": -1,
+        "exact_all_n": true
+      },
+      {
+        "family": "Lucas",
+        "a": 1,
+        "b": 1,
+        "W0": 5,
+        "exact_all_n": true
+      },
+      {
+        "family": "Pell",
+        "a": 2,
+        "b": 1,
+        "W0": -1,
+        "exact_all_n": true
+      },
+      {
+        "family": "Jacobsthal",
+        "a": 1,
+        "b": 2,
+        "W0": -1,
+        "exact_all_n": true
+      },
+      {
+        "family": "Chebyshev_T_x3",
+        "a": 6,
+        "b": -1,
+        "W0": 8,
+        "exact_all_n": true
+      },
+      {
+        "family": "Chebyshev_T_x5",
+        "a": 10,
+        "b": -1,
+        "W0": 24,
+        "exact_all_n": true
+      }
+    ],
+    "blind_chebyshev_turan_r2": 0.9999,
+    "blind_chebyshev_turan_wire": "#G{0:I0;1:C(0@0.15);2:Q(0);3:O(1,0,2)}",
+    "blind_chebyshev_turan_eq": "y = +0.3948 -0.0247\u00b7cos(2\u03c0\u00b70.15\u00b7x) +0.0686\u00b7x +1.3662\u00b7(x)^2"
+  },
+  "frontier_3_phase_diagram_braess_pisano": {
+    "general_phase_diagram_checks": [
+      {
+        "N": 256,
+        "cB": 2,
+        "cE": 1,
+        "gamma": 1,
+        "window_E_plus_gamma": [
+          32,
+          64
+        ],
+        "exact_0_mismatches": true
+      },
+      {
+        "N": 256,
+        "cB": 3,
+        "cE": 1,
+        "gamma": 2,
+        "window_E_plus_gamma": [
+          48,
+          96
+        ],
+        "exact_0_mismatches": true
+      },
+      {
+        "N": 256,
+        "cB": 4,
+        "cE": 2,
+        "gamma": 1,
+        "window_E_plus_gamma": [
+          64,
+          128
+        ],
+        "exact_0_mismatches": true
+      },
+      {
+        "N": 512,
+        "cB": 2,
+        "cE": 1,
+        "gamma": 1,
+        "window_E_plus_gamma": [
+          64,
+          128
+        ],
+        "exact_0_mismatches": true
+      },
+      {
+        "N": 512,
+        "cB": 3,
+        "cE": 1,
+        "gamma": 2,
+        "window_E_plus_gamma": [
+          96,
+          192
+        ],
+        "exact_0_mismatches": true
+      },
+      {
+        "N": 512,
+        "cB": 4,
+        "cE": 2,
+        "gamma": 1,
+        "window_E_plus_gamma": [
+          128,
+          256
+        ],
+        "exact_0_mismatches": true
+      }
+    ],
+    "pisano_mod5_reciprocity": {
+      "n_primes_lt_1000": 168,
+      "p_pm1_mod5_exact": "78/78",
+      "p_pm2_mod5_exact": "88/88"
+    },
+    "braess_exact_worst_ratio": 1.333333
+  }
+}
