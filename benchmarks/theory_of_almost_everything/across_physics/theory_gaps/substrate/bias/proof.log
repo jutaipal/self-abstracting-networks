@@ -1,0 +1,13 @@
+'Dynamics.cyclicInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamics.cyclicStationary' depends on axioms: [propext, Quot.sound]
+'Dynamics.cycleCount' depends on axioms: [propext, Quot.sound]
+'Dynamics.powerStrict' depends on axioms: [propext, Quot.sound]
+'Dynamics.distinctWeights' depends on axioms: [propext, Quot.sound]
+'Dynamics.dichotomy' depends on axioms: [propext, Quot.sound]
+'Dynamics.pairCorrelated' does not depend on any axioms
+'Dynamics.pairInvertible' does not depend on any axioms
+'Dynamics.pairOnlyFair' depends on axioms: [propext, Quot.sound]
+'Dynamics.swapEveryBias' depends on axioms: [propext]
+'Dynamics.fairPaths' does not depend on any axioms
+'Dynamics.fairLinks' depends on axioms: [propext]
+'Dynamics.fairRejectsEight' does not depend on any axioms
