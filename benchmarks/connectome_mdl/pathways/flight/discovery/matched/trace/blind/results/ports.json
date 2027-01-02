@@ -1,0 +1,48 @@
+{
+  "active": 180076,
+  "arcs": 6300931,
+  "digest": {
+    "degree": "139ea55e4cd674213c5aa275446cf5e9bae923d999e65c9b8570be2049738607",
+    "direct": "988bf179f66eccc1c2712ac4d0414403b1baa57831883aa45344a2e2378d6a90",
+    "incoming": "f9caaeb1f4f3779a9ad59b7a8bcfa6b0ede59cb83e92e88f532ca675122b5a47",
+    "learned": "fb8618a36e6759233eef5b9bac8c51f471cf79428e139919dff58460eecfa3e5",
+    "outgoing": "b510f79398c9376a59c03b4bb409e76eadb628afa9515e277414ea03eb0be501",
+    "pooled": "565e1846065e5ab89275812d4fade2b3b1f2e922ddb48fe46e517827b13ac606",
+    "sin": "b86be7029f416aaf4f160718f3c98a9db2a56ac08568833af39cae4d1c3381eb",
+    "sout": "59d5e3eab8199c43ff113aa3cf219b66df1fbc7d2aaf85ddb53f83c2c7252352",
+    "train": "ae8e3b4a86df8933f0ddb9e5b0b78d8be2fb6c9da4deb160da988e1b4adece21"
+  },
+  "folds": [
+    3151746,
+    1575661,
+    1573524
+  ],
+  "inputs": 14959,
+  "key": "ports",
+  "n": 211743,
+  "outputs": 67,
+  "port_mask": true,
+  "proxy_k": 500,
+  "seed": 270703,
+  "term": [
+    "avg",
+    2,
+    [
+      "geo",
+      1,
+      4
+    ]
+  ],
+  "terms": 675,
+  "test_hits": {
+    "degree": 55,
+    "direct": 246,
+    "incoming": 130,
+    "learned": 340,
+    "outgoing": 178,
+    "pooled": 348
+  },
+  "threshold": 5,
+  "validation_hits": 329,
+  "writer": "1110100010100100010100"
+}

@@ -1,0 +1,44 @@
+{
+  "active": 180076,
+  "arcs": 6300931,
+  "digest": {
+    "degree": "139ea55e4cd674213c5aa275446cf5e9bae923d999e65c9b8570be2049738607",
+    "direct": "2f2ff3697a5b009fd810763e29a3f819fa5bf3c2e649ef1ddc4b76c9c6a13af0",
+    "incoming": "1fb8a00278206837725632c383b9f97c545588633113744018fca955b907f6b9",
+    "learned": "0b9cea85d422cbd5b766012eab2675bdc31165207ff28e467ef24adf62a0bb2f",
+    "outgoing": "dba894bb0ef25d3f8b79558420c25729107e59bfb031d195c516cd958694ddd1",
+    "pooled": "0b9cea85d422cbd5b766012eab2675bdc31165207ff28e467ef24adf62a0bb2f",
+    "sin": "b86be7029f416aaf4f160718f3c98a9db2a56ac08568833af39cae4d1c3381eb",
+    "sout": "59d5e3eab8199c43ff113aa3cf219b66df1fbc7d2aaf85ddb53f83c2c7252352",
+    "train": "2d28c31807c5d94ea235dc8b03b98d6e8c14a772ce08a74a23b4f8e3592d7d3f"
+  },
+  "folds": [
+    3151978,
+    1573819,
+    1575134
+  ],
+  "inputs": 9054,
+  "key": "graph_seed",
+  "n": 211743,
+  "outputs": 5825,
+  "port_mask": false,
+  "proxy_k": 500,
+  "seed": 270704,
+  "term": [
+    "geo",
+    1,
+    4
+  ],
+  "terms": 675,
+  "test_hits": {
+    "degree": 121,
+    "direct": 218,
+    "incoming": 106,
+    "learned": 297,
+    "outgoing": 194,
+    "pooled": 297
+  },
+  "threshold": 5,
+  "validation_hits": 290,
+  "writer": "11100100010100"
+}
