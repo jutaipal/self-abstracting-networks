@@ -1,0 +1,334 @@
+{
+  "track1_real_ibm_qpu_387qubits": {
+    "chips": {
+      "sherbrooke": {
+        "backend": "ibm_sherbrooke",
+        "architecture": "Eagle_fixed_freq_ECR",
+        "n_qubits": 127,
+        "n_valid_2q_couplers": 135,
+        "medians": {
+          "T1_us": 278.42,
+          "T2_us": 170.01,
+          "T2_over_T1": 0.647,
+          "readout_error": 0.01978,
+          "sx_1q_error": 0.000236,
+          "twoq_gate_error": 0.0075,
+          "twoq_gate_length_ns": 533.3
+        },
+        "degree_K_effects": {
+          "deg_vs_T2_over_T1": {
+            "n": 127,
+            "rho": 0.098,
+            "perm_p_two_sided": 0.26437
+          },
+          "deg_vs_log10_sx_err": {
+            "n": 127,
+            "rho": -0.1177,
+            "perm_p_two_sided": 0.17941
+          },
+          "deg_vs_readout_err": {
+            "n": 127,
+            "rho": -0.0605,
+            "perm_p_two_sided": 0.50725
+          },
+          "deg3_vs_deg12_T2_over_T1": {
+            "n1": 36,
+            "n0": 91,
+            "mean1": 0.74612,
+            "mean0": 0.66116,
+            "diff": 0.08496,
+            "perm_p_two_sided": 0.35482
+          }
+        },
+        "frequency_crowding_M_effects": {
+          "median_neighbor_df_MHz": 75.97,
+          "min_df_nbr_vs_T2_over_T1": {
+            "n": 127,
+            "rho": -0.0695,
+            "perm_p_two_sided": 0.44278
+          },
+          "min_df_nbr_vs_log10_sx_err": {
+            "n": 127,
+            "rho": 0.0738,
+            "perm_p_two_sided": 0.41729
+          },
+          "chip_crowd_25MHz_vs_T2_over_T1": {
+            "n": 127,
+            "rho": 0.1435,
+            "perm_p_two_sided": 0.10195
+          },
+          "edge_df_MHz_vs_2q_error": {
+            "n": 135,
+            "rho": 0.0905,
+            "perm_p_two_sided": 0.29235
+          },
+          "edge_anh_collision_dist_vs_2q_error": {
+            "n": 135,
+            "rho": -0.1239,
+            "perm_p_two_sided": 0.15542
+          },
+          "edge_deg_sum_vs_2q_error": {
+            "n": 135,
+            "rho": -0.0149,
+            "perm_p_two_sided": 0.87556
+          },
+          "real_hardware_2x2_crowding_x_degree_log10_sx": {
+            "cell_counts": [
+              48,
+              14,
+              43,
+              22
+            ],
+            "delta2": -0.03445,
+            "perm_p_two_sided": 0.81709
+          },
+          "real_hardware_2x2_crowding_x_degree_T2_over_T1": {
+            "cell_counts": [
+              48,
+              14,
+              43,
+              22
+            ],
+            "delta2": -0.08203,
+            "perm_p_two_sided": 0.66067
+          }
+        }
+      },
+      "brisbane": {
+        "backend": "ibm_brisbane",
+        "architecture": "Eagle_fixed_freq_ECR",
+        "n_qubits": 127,
+        "n_valid_2q_couplers": 143,
+        "medians": {
+          "T1_us": 231.95,
+          "T2_us": 150.04,
+          "T2_over_T1": 0.691,
+          "readout_error": 0.02002,
+          "sx_1q_error": 0.000243,
+          "twoq_gate_error": 0.00768,
+          "twoq_gate_length_ns": 660.0
+        },
+        "degree_K_effects": {
+          "deg_vs_T2_over_T1": {
+            "n": 127,
+            "rho": -0.0648,
+            "perm_p_two_sided": 0.47826
+          },
+          "deg_vs_log10_sx_err": {
+            "n": 127,
+            "rho": 0.0176,
+            "perm_p_two_sided": 0.83458
+          },
+          "deg_vs_readout_err": {
+            "n": 127,
+            "rho": 0.1267,
+            "perm_p_two_sided": 0.16092
+          },
+          "deg3_vs_deg12_T2_over_T1": {
+            "n1": 36,
+            "n0": 91,
+            "mean1": 0.71506,
+            "mean0": 0.87995,
+            "diff": -0.16489,
+            "perm_p_two_sided": 0.5907
+          }
+        },
+        "frequency_crowding_M_effects": {
+          "median_neighbor_df_MHz": 84.26,
+          "min_df_nbr_vs_T2_over_T1": {
+            "n": 127,
+            "rho": 0.0299,
+            "perm_p_two_sided": 0.74863
+          },
+          "min_df_nbr_vs_log10_sx_err": {
+            "n": 127,
+            "rho": -0.1552,
+            "perm_p_two_sided": 0.08146
+          },
+          "chip_crowd_25MHz_vs_T2_over_T1": {
+            "n": 127,
+            "rho": 0.0876,
+            "perm_p_two_sided": 0.30735
+          },
+          "edge_df_MHz_vs_2q_error": {
+            "n": 143,
+            "rho": 0.038,
+            "perm_p_two_sided": 0.66217
+          },
+          "edge_anh_collision_dist_vs_2q_error": {
+            "n": 143,
+            "rho": -0.0295,
+            "perm_p_two_sided": 0.72064
+          },
+          "edge_deg_sum_vs_2q_error": {
+            "n": 143,
+            "rho": 0.1016,
+            "perm_p_two_sided": 0.22989
+          },
+          "real_hardware_2x2_crowding_x_degree_log10_sx": {
+            "cell_counts": [
+              48,
+              15,
+              43,
+              21
+            ],
+            "delta2": -0.08776,
+            "perm_p_two_sided": 0.58871
+          },
+          "real_hardware_2x2_crowding_x_degree_T2_over_T1": {
+            "cell_counts": [
+              48,
+              15,
+              43,
+              21
+            ],
+            "delta2": -0.4272,
+            "perm_p_two_sided": 0.44128
+          }
+        }
+      },
+      "torino": {
+        "backend": "ibm_torino",
+        "architecture": "Heron_tunable_coupler_CZ",
+        "n_qubits": 133,
+        "n_valid_2q_couplers": 139,
+        "medians": {
+          "T1_us": 184.99,
+          "T2_us": 140.94,
+          "T2_over_T1": 0.867,
+          "readout_error": 0.02295,
+          "sx_1q_error": 0.000271,
+          "twoq_gate_error": 0.00408,
+          "twoq_gate_length_ns": 68.0
+        },
+        "degree_K_effects": {
+          "deg_vs_T2_over_T1": {
+            "n": 133,
+            "rho": 0.1105,
+            "perm_p_two_sided": 0.21489
+          },
+          "deg_vs_log10_sx_err": {
+            "n": 133,
+            "rho": 0.0934,
+            "perm_p_two_sided": 0.28886
+          },
+          "deg_vs_readout_err": {
+            "n": 133,
+            "rho": 0.442,
+            "perm_p_two_sided": 0.0005
+          },
+          "deg3_vs_deg12_T2_over_T1": {
+            "n1": 39,
+            "n0": 94,
+            "mean1": 1.52221,
+            "mean0": 0.86711,
+            "diff": 0.6551,
+            "perm_p_two_sided": 0.01099
+          }
+        }
+      }
+    },
+    "summary_comparison": {
+      "eagle_sherbrooke_2q_err": 0.0075,
+      "eagle_brisbane_2q_err": 0.00768,
+      "heron_torino_2q_err": 0.00408,
+      "eagle_sherbrooke_2q_ns": 533.3,
+      "heron_torino_2q_ns": 68.0
+    }
+  },
+  "track2_chime_frb_catalog2": {
+    "n_clean_bursts": 3755,
+    "n_dev_earliest": 2440,
+    "n_outer_untouched": 1315,
+    "split_mjd_cutoff": 59543.418,
+    "n_unique_repeaters": 81,
+    "n_repeater_bursts_outer": 423,
+    "strict_outer_bandwidth_prediction": {
+      "umgp_tier": "L0_affine",
+      "umgp_formula": "((((45/19) + (1/6)*x2) + (1/16)*x0) + (-2/17)*x5)",
+      "umgp_dev_mdl_gain_bits": 449.7,
+      "umgp_outer_r2": 0.31312,
+      "san_outer_r2": -0.07898,
+      "san_accepted_features": [],
+      "san_shuffled_null_accepted": 0,
+      "san_shuffled_null_outer_r2": -0.07898
+    },
+    "prospective_outer_repeater_vs_oneoff": {
+      "bw_mhz": {
+        "n1": 423,
+        "n0": 892,
+        "mean1": 147.42475,
+        "mean0": 268.58666,
+        "diff": -121.16191,
+        "perm_p_two_sided": 0.0005
+      },
+      "log_width_ms": {
+        "n1": 423,
+        "n0": 892,
+        "mean1": 0.44442,
+        "mean0": -0.22479,
+        "diff": 0.66921,
+        "perm_p_two_sided": 0.0005
+      },
+      "sp_run": {
+        "n1": 423,
+        "n0": 892,
+        "mean1": -159.61441,
+        "mean0": -45.39165,
+        "diff": -114.22276,
+        "perm_p_two_sided": 0.0005
+      },
+      "log_dm_exc": {
+        "n1": 423,
+        "n0": 892,
+        "mean1": 2.12037,
+        "mean0": 2.68105,
+        "diff": -0.56068,
+        "perm_p_two_sided": 0.0005
+      },
+      "peak_freq": {
+        "n1": 423,
+        "n0": 892,
+        "mean1": 512.64761,
+        "mean0": 489.75868,
+        "diff": 22.88893,
+        "perm_p_two_sided": 0.0005
+      },
+      "log_fluence": {
+        "n1": 423,
+        "n0": 892,
+        "mean1": 0.55178,
+        "mean0": 0.55823,
+        "diff": -0.00644,
+        "perm_p_two_sided": 0.77611
+      }
+    },
+    "prospective_outer_repeater_AUROC": 0.9649,
+    "cross_rep_5channel_scans": {
+      "top_prolific_repeater": {
+        "name": "FRB20220912A",
+        "n_bursts": 296,
+        "n_waits_all": 295,
+        "raw_all_waits_detected": true,
+        "raw_all_waits_channel": "dual_spectral_sparsity_comb",
+        "raw_all_waits_z": 6.4,
+        "n_inter_transit_ge72min": 128,
+        "median_inter_transit_days": 0.997,
+        "n_intra_transit_lt72min": 167,
+        "median_intra_transit_sec": 142.16,
+        "deconfounded_intra_transit_detected": false,
+        "deconfounded_intra_transit_z": 2.14,
+        "deconfounded_intra_null_z": 2.17
+      },
+      "outer_time_ordered_DM_exc": {
+        "raw_with_repeaters_n": 1315,
+        "raw_detected": true,
+        "raw_z": 31.01,
+        "deconfounded_oneoffs_only_n": 2942,
+        "deconfounded_oneoffs_detected": false,
+        "deconfounded_oneoffs_z": 3.36,
+        "deconfounded_oneoffs_null_z": 0.81
+      }
+    }
+  }
+}

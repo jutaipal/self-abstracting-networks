@@ -6,8 +6,8 @@ Oblique Real-Data Discovery & Reasoning-Helper Blindspot Audit on TWO live
 public datasets sitting directly across incompatible representations:
 
   Track A — Pantheon+SH0ES (1,701 real Type Ia Supernovae — Cosmology / Hubble Tension):
-    - Strict chronological outer holdout by peak date PKMJD (pre-2013 train,
-      untouched 2013+ outer test — ZERO outer leakage!).
+    - Strict chronological outer holdout by peak date PKMJD (65% earliest dev,
+      untouched 35% latest outer test — ZERO outer leakage!).
     - Fit flat LCDM distance modulus mu_LCDM(z_HD) strictly on pre-2013 data.
     - Peel mu_LCDM from BOTH:
         (1) Raw uncorrected peak magnitude mB (watch UMGP/SAN blindly rediscover
@@ -309,10 +309,10 @@ def run_trackA_pantheon_plus(det: CrossRepresentationDetector) -> Dict[str, Any]
     hi_z = all_z >= 0.10
 
     # F56 3-way interaction probe on ALREADY-CORRECTED Hubble residual:
-    # Check if centered (hmass * c * z) or (hmass * c) predicts Delta_mu beyond linear!
-    hm_c = (all_hm - np.mean(all_hm)) / (np.std(all_hm) + 1e-12)
-    col_c = (all_c - np.mean(all_c)) / (np.std(all_c) + 1e-12)
-    z_c = (all_z - np.mean(all_z)) / (np.std(all_z) + 1e-12)
+    # Center and scale strictly using DEV statistics (zero pooled leakage to outer!).
+    hm_c = (all_hm - np.mean(all_hm[:n_dev])) / (np.std(all_hm[:n_dev]) + 1e-12)
+    col_c = (all_c - np.mean(all_c[:n_dev])) / (np.std(all_c[:n_dev]) + 1e-12)
+    z_c = (all_z - np.mean(all_z[:n_dev])) / (np.std(all_z[:n_dev]) + 1e-12)
     # Orthogonalize 3-way product against linear terms strictly on dev, test on outer!
     lin_dev = np.column_stack([np.ones(n_dev), hm_c[:n_dev], col_c[:n_dev], z_c[:n_dev]])
     lin_out = np.column_stack([np.ones(n_tot - n_dev), hm_c[n_dev:], col_c[n_dev:], z_c[n_dev:]])
