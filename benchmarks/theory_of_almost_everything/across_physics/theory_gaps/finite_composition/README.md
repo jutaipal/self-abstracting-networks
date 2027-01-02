@@ -4,6 +4,8 @@
 
 **None of the four follows from composition alone.** A graded calculation coupled to a discrete readout can have a sharp boundary while remaining deterministic, path-additive, confined by a lock and locally explainable. Even the graded part can be continuous. One such example refutes necessity. It does not rule out stronger composition laws that predict quantum phenomena.
 
+[Follow-up on constrained MDL](optimal/README.md) proves when the shortest programs agree, checks native language effects and derives the minimum extra measurements on finite controllers.
+
 ## Correction to the archived interpretation
 
 The [original discussion](https://github.com/jutaipal/self-abstracting-networks/blob/bf377c0b217ee9a63774a9b4a8338e9e41236b05/docs/FULL_CHAT_ARCHIVE_2026_12_27_to_2027_01_02.md#L18524) relates four phenomena to the same interface. I replayed the three cited source files at that revision with warnings as errors. The following corrections apply to the interpretation. The archived dialogue and the original valid theorems remain intact.
