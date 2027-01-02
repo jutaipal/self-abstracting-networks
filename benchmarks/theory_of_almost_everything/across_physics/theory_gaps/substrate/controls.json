@@ -1,0 +1,750 @@
+{
+  "ring": [
+    {
+      "cut": false,
+      "phase_pi": 0,
+      "probabilities": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "cut": false,
+      "phase_pi": 0.5,
+      "probabilities": [
+        0.4434331134679162,
+        0.4434331134679156,
+        0.44343311346791514,
+        0.44343311346791514
+      ]
+    },
+    {
+      "cut": false,
+      "phase_pi": 1,
+      "probabilities": [
+        1.1510440683251839e-32,
+        1.2714146898493862e-32,
+        2.792598419361492e-32,
+        1.2951878876004164e-32
+      ]
+    },
+    {
+      "cut": false,
+      "phase_pi": 1.5,
+      "probabilities": [
+        0.443433113467915,
+        0.44343311346791514,
+        0.4434331134679154,
+        0.44343311346791514
+      ]
+    },
+    {
+      "cut": false,
+      "phase_pi": 2,
+      "probabilities": [
+        1.0000000000000009,
+        1.0000000000000009,
+        1.0000000000000009,
+        1.0000000000000009
+      ]
+    },
+    {
+      "cut": true,
+      "phase_pi": 0,
+      "probabilities": [
+        0.3864064847626457,
+        0.3864064847626457,
+        0.3864064847626457,
+        0.3864064847626457
+      ]
+    },
+    {
+      "cut": true,
+      "phase_pi": 0.5,
+      "probabilities": [
+        0.38640648476264583,
+        0.3864064847626457,
+        0.3864064847626457,
+        0.3864064847626457
+      ]
+    },
+    {
+      "cut": true,
+      "phase_pi": 1,
+      "probabilities": [
+        0.3864064847626457,
+        0.3864064847626457,
+        0.3864064847626457,
+        0.3864064847626457
+      ]
+    },
+    {
+      "cut": true,
+      "phase_pi": 1.5,
+      "probabilities": [
+        0.386406484762645,
+        0.3864064847626457,
+        0.3864064847626457,
+        0.3864064847626457
+      ]
+    },
+    {
+      "cut": true,
+      "phase_pi": 2,
+      "probabilities": [
+        0.3864064847626457,
+        0.3864064847626457,
+        0.3864064847626457,
+        0.3864064847626457
+      ]
+    }
+  ],
+  "controller": {
+    "872013": [
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": false,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": 10.126258911750217,
+        "stat": 62.767042124578225,
+        "p": 1.5250420787935142e-81
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": false,
+        "name": "latency",
+        "scale": "log",
+        "estimate": 0.09656550927547905,
+        "stat": 60.53219819177231,
+        "p": 5.044954694529805e-80
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": false,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": 3.1262589117502175,
+        "stat": 19.377938734952664,
+        "p": 1.8312892381144527e-35
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": false,
+        "name": "energy",
+        "scale": "log",
+        "estimate": 0.06077644941771716,
+        "stat": 18.971311045561908,
+        "p": 9.616503610282784e-35
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": true,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": 0.26513362493542203,
+        "stat": 1.672813655030465,
+        "p": 0.09752135425587374
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": true,
+        "name": "latency",
+        "scale": "log",
+        "estimate": 0.002654017157648596,
+        "stat": 1.6744213858642536,
+        "p": 0.09720424036846873
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": true,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": 0.2651336249354206,
+        "stat": 1.6728136550304564,
+        "p": 0.09752135425587545
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": true,
+        "name": "energy",
+        "scale": "log",
+        "estimate": 0.0053135880412264495,
+        "stat": 1.676015809115214,
+        "p": 0.09689057838944988
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": false,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": 10.004131904088846,
+        "stat": 61.449075150314826,
+        "p": 1.1832801124034891e-80
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": false,
+        "name": "latency",
+        "scale": "log",
+        "estimate": 0.09534489360606331,
+        "stat": 59.04178542161102,
+        "p": 5.573380294386164e-79
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": false,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": 3.004131904088847,
+        "stat": 18.45248832238656,
+        "p": 8.221689983515818e-34
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": false,
+        "name": "energy",
+        "scale": "log",
+        "estimate": 0.05834654796748464,
+        "stat": 17.999962620993475,
+        "p": 5.49264710058078e-33
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": true,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": 0.08285557798873029,
+        "stat": 0.5824861693160478,
+        "p": 0.5615635614674908
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": true,
+        "name": "latency",
+        "scale": "log",
+        "estimate": 0.0008251777120807446,
+        "stat": 0.5798735876825137,
+        "p": 0.563317250402842
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": true,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": 0.08285557798873228,
+        "stat": 0.5824861693160616,
+        "p": 0.5615635614674814
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": true,
+        "name": "energy",
+        "scale": "log",
+        "estimate": 0.001643774836581997,
+        "stat": 0.5772940688879693,
+        "p": 0.5650513719996988
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": false,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": 9.880347485976777,
+        "stat": 61.25509677489471,
+        "p": 1.6053776776711847e-80
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": false,
+        "name": "latency",
+        "scale": "log",
+        "estimate": 0.09405624413544743,
+        "stat": 58.947136823150075,
+        "p": 6.504434738232683e-79
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": false,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": 2.8803474859767793,
+        "stat": 17.857263041532562,
+        "p": 1.0050932266004733e-32
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": false,
+        "name": "energy",
+        "scale": "log",
+        "estimate": 0.05580873728071893,
+        "stat": 17.423534035441385,
+        "p": 6.407773162547687e-32
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": true,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": -0.04490289243877271,
+        "stat": -0.2597269596721819,
+        "p": 0.7956137577612398
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": true,
+        "name": "latency",
+        "scale": "log",
+        "estimate": -0.0004458600156846071,
+        "stat": -0.2579200077022661,
+        "p": 0.7970040348249023
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": true,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": -0.04490289243877086,
+        "stat": -0.25972695967217135,
+        "p": 0.7956137577612479
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": true,
+        "name": "energy",
+        "scale": "log",
+        "estimate": -0.0008855354510990843,
+        "stat": -0.25614572697003757,
+        "p": 0.7983698110753803
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": false,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": 10.086868581413361,
+        "stat": 63.84104996489606,
+        "p": 2.9595716673291667e-82
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": false,
+        "name": "latency",
+        "scale": "log",
+        "estimate": 0.09609544240423905,
+        "stat": 61.47336961144207,
+        "p": 1.1389958205404576e-80
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": false,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": 3.0868685814133614,
+        "stat": 19.537176453771636,
+        "p": 9.618555058472708e-36
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": false,
+        "name": "energy",
+        "scale": "log",
+        "estimate": 0.05991541044007647,
+        "stat": 19.088236710898165,
+        "p": 5.956580579558053e-35
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": true,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": -0.1654175963347504,
+        "stat": -1.0816437344306145,
+        "p": 0.28203856865981153
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": true,
+        "name": "latency",
+        "scale": "log",
+        "estimate": -0.0016612623156741612,
+        "stat": -1.086320931591644,
+        "p": 0.2799750069054999
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": true,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": -0.16541759633475317,
+        "stat": -1.0816437344306342,
+        "p": 0.2820385686598028
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": true,
+        "name": "energy",
+        "scale": "log",
+        "estimate": -0.0033368121104630833,
+        "stat": -1.090988826441527,
+        "p": 0.2779259576421014
+      }
+    ],
+    "872041": [
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": false,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": 9.84945115910031,
+        "stat": 61.13751351136919,
+        "p": 1.9323333510799556e-80
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": false,
+        "name": "latency",
+        "scale": "log",
+        "estimate": 0.09383483712461686,
+        "stat": 58.531223834409865,
+        "p": 1.2859905106737962e-78
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": false,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": 2.84945115910031,
+        "stat": 17.68711331478847,
+        "p": 2.0728787933902818e-32
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": false,
+        "name": "energy",
+        "scale": "log",
+        "estimate": 0.05529716758192448,
+        "stat": 17.20736618500361,
+        "p": 1.62755447394026e-31
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": true,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": 0.0783857364450752,
+        "stat": 0.5548900995667454,
+        "p": 0.5802213786460899
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": true,
+        "name": "latency",
+        "scale": "log",
+        "estimate": 0.0007864860310904565,
+        "stat": 0.5565535264077303,
+        "p": 0.5790884195618042
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": true,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": 0.07838573644507442,
+        "stat": 0.5548900995667395,
+        "p": 0.580221378646094
+      },
+      {
+        "swap": false,
+        "distance": 5,
+        "sham": true,
+        "name": "energy",
+        "scale": "log",
+        "estimate": 0.0015783025024511898,
+        "stat": 0.5582140288235925,
+        "p": 0.5779585051937922
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": false,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": 9.731156739225856,
+        "stat": 68.61723583167077,
+        "p": 2.736360991194642e-85
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": false,
+        "name": "latency",
+        "scale": "log",
+        "estimate": 0.09264401420769229,
+        "stat": 66.1310802657643,
+        "p": 9.78037316580509e-84
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": false,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": 2.731156739225852,
+        "stat": 19.25818595782129,
+        "p": 2.9782007973967607e-35
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": false,
+        "name": "energy",
+        "scale": "log",
+        "estimate": 0.052924787914347654,
+        "stat": 18.806078661015576,
+        "p": 1.8977376338147936e-34
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": true,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": 0.038816390422619806,
+        "stat": 0.23560948990095032,
+        "p": 0.8142224166784638
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": true,
+        "name": "latency",
+        "scale": "log",
+        "estimate": 0.00039333043995165795,
+        "stat": 0.23869485050345676,
+        "p": 0.8118356131306999
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": true,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": 0.0388163904226186,
+        "stat": 0.23560948990094327,
+        "p": 0.8142224166784694
+      },
+      {
+        "swap": false,
+        "distance": 25,
+        "sham": true,
+        "name": "energy",
+        "scale": "log",
+        "estimate": 0.000796944951367049,
+        "stat": 0.24175249406318938,
+        "p": 0.8094720011677006
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": false,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": 9.940266826759935,
+        "stat": 56.34016005961662,
+        "p": 5.038167402024626e-77
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": false,
+        "name": "latency",
+        "scale": "log",
+        "estimate": 0.0947829887778715,
+        "stat": 54.50237633555242,
+        "p": 1.2134795357407927e-75
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": false,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": 2.9402668267599346,
+        "stat": 16.66505603166305,
+        "p": 1.7317889177923775e-30
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": false,
+        "name": "energy",
+        "scale": "log",
+        "estimate": 0.05716385270258119,
+        "stat": 16.356099095559802,
+        "p": 6.773449308010613e-30
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": true,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": -0.03916451111289888,
+        "stat": -0.22459691962280673,
+        "p": 0.8227557663863747
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": true,
+        "name": "latency",
+        "scale": "log",
+        "estimate": -0.00039091829327704276,
+        "stat": -0.2242302397346989,
+        "p": 0.8230402694578154
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": true,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": -0.039164511112900084,
+        "stat": -0.22459691962281325,
+        "p": 0.8227557663863696
+      },
+      {
+        "swap": true,
+        "distance": 5,
+        "sham": true,
+        "name": "energy",
+        "scale": "log",
+        "estimate": -0.0007803883561546687,
+        "stat": -0.22385456108833926,
+        "p": 0.8233317790647214
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": false,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": 9.876277156536817,
+        "stat": 66.30736439379511,
+        "p": 7.557858984735976e-84
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": false,
+        "name": "latency",
+        "scale": "log",
+        "estimate": 0.0940101396446033,
+        "stat": 63.91398535540022,
+        "p": 2.650259141701608e-82
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": false,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": 2.8762771565368155,
+        "stat": 19.310753889668298,
+        "p": 2.4051948355725808e-35
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": false,
+        "name": "energy",
+        "scale": "log",
+        "estimate": 0.05571345799231439,
+        "stat": 18.849834594963262,
+        "p": 1.5845805413213188e-34
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": true,
+        "name": "latency",
+        "scale": "additive",
+        "estimate": 0.0034171764768667857,
+        "stat": 0.020271897483654454,
+        "p": 0.9838672749179271
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": true,
+        "name": "latency",
+        "scale": "log",
+        "estimate": 3.266076430138653e-05,
+        "stat": 0.019375899879383422,
+        "p": 0.9845802330267548
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": true,
+        "name": "energy",
+        "scale": "additive",
+        "estimate": 0.00341717647686842,
+        "stat": 0.020271897483664134,
+        "p": 0.9838672749179195
+      },
+      {
+        "swap": true,
+        "distance": 25,
+        "sham": true,
+        "name": "energy",
+        "scale": "log",
+        "estimate": 6.230080572982465e-05,
+        "stat": 0.018479406599600366,
+        "p": 0.985293598064528
+      }
+    ]
+  }
+}
