@@ -365,6 +365,9 @@ class RecursiveSCurHASA:
             return np.log(np.maximum(y, 1e-12))
         if chart == "neg_log":
             return np.log(np.maximum(-y, 1e-12))
+        if chart == "logit":
+            p = np.clip(y, 1e-6, 1.0 - 1e-6)
+            return np.log(p / (1.0 - p))
         if chart == "inv":
             return 1.0 / np.maximum(y, 1e-12)
         if chart == "sq":
@@ -381,6 +384,9 @@ class RecursiveSCurHASA:
             return np.exp(np.clip(y_c, -40.0, 40.0))
         if chart == "neg_log":
             return -np.exp(np.clip(y_c, -40.0, 40.0))
+        if chart == "logit":
+            z = np.clip(y_c, -30.0, 30.0)
+            return 1.0 / (1.0 + np.exp(-z))
         if chart == "inv":
             return 1.0 / np.maximum(y_c, 1e-9)
         if chart == "sq":
@@ -488,6 +494,12 @@ class RecursiveSCurHASA:
                 mask_tr = ytr_orig > thr
                 if int(np.sum(mask_tr)) < max(12, d + 4):
                     mask_tr = ytr_orig > 1e-6
+        elif chart == "logit":
+            # Fit thermodynamic Hill/Boltzmann logit chart on interior non-saturated points
+            # (strictly audited on ALL confirmation points on original scale!)
+            mask_tr = (ytr_orig > 0.005) & (ytr_orig < 0.995)
+            if int(np.sum(mask_tr)) < max(12, d + 4):
+                mask_tr = (ytr_orig > 1e-5) & (ytr_orig < 1.0 - 1e-5)
         else:
             mask_tr = np.ones(len(ytr_orig), dtype=bool)
 
@@ -849,25 +861,43 @@ class RecursiveSCurHASA:
         ) = self._discover_in_chart(Xtr_raw, ytr, Xcf_raw, ycf, "id", null_mdl, rng)
         chosen_chart = "id"
 
-        # Universal Dual-Chart Target Gauge (log / neg_log / sq / inv / inv_sq) —
-        # Noise-tolerant positive/negative bulk detection (>=90% same sign), audited
-        # strictly on untouched original-scale confirmation MDL (+2b gauge penalty + Kraft margin)!
+        # Universal Dual-Chart Target Gauge (log / neg_log / logit / sq / inv / inv_sq) —
+        # Noise-tolerant positive/negative/bounded bulk detection, audited strictly on
+        # untouched original-scale confirmation MDL (+2b gauge penalty + Kraft margin)!
         id_res_ratio = float(np.var(ycf - cur_pred_cf)) / max(float(np.var(ycf)), 1e-300)
         pos_frac = float(np.mean(ytr > 0.0))
         neg_frac = float(np.mean(ytr < 0.0))
         ytr_max = float(np.max(ytr))
         ytr_min = float(np.min(ytr))
         heavy_pos_tail = pos_frac >= 0.55 and ytr_max > 4.0 * max(-ytr_min, 0.0) and float(np.percentile(ytr, 75)) > 1e-4
-        alt_charts: Tuple[str, ...] = ()
+        # Check whether original y_raw lies inside the unit thermodynamic occupancy interval (0, 1)
+        is_unit_occupancy = (
+            float(np.mean((y_raw > -0.05) & (y_raw < 1.05))) >= 0.98
+            and float(np.percentile(y_raw, 95)) <= 1.02
+            and float(np.percentile(y_raw, 5)) >= -0.02
+            and float(np.max(y_raw) - np.min(y_raw)) > 0.15
+        )
+        alt_charts_list: List[str] = []
         if (pos_frac >= 0.90 and float(np.median(ytr)) > 1e-4 and id_res_ratio > 0.0002) or (heavy_pos_tail and id_res_ratio > 0.005):
-            alt_charts = ("log", "sq", "inv", "inv_sq") if pos_frac >= 0.90 else ("log",)
+            alt_charts_list.extend(["log", "sq", "inv", "inv_sq"] if pos_frac >= 0.90 else ["log"])
         elif neg_frac >= 0.90 and float(np.median(ytr)) < -1e-4 and id_res_ratio > 0.0002:
-            alt_charts = ("neg_log",)
-        for alt_chart in alt_charts:
-            c_acc, c_dep, c_tr, c_br, c_du, c_mdl, c_ptr, c_pcf = self._discover_in_chart(
-                Xtr_raw, ytr, Xcf_raw, ycf, alt_chart, null_mdl, rng
+            alt_charts_list.append("neg_log")
+        if is_unit_occupancy and id_res_ratio > 0.0002:
+            # For unit occupancy y_raw in (0, 1), evaluate logit directly on raw scale (y_scale = 1.0)
+            ytr_occ, ycf_occ = y_raw[tr_idx], y_raw[cf_idx]
+            null_occ = _mdl_bits(ycf_occ, np.full_like(ycf_occ, float(np.mean(ytr_occ))), 1, 0.0)
+            id_mdl_occ = _mdl_bits(
+                ycf_occ, cur_pred_cf * self._y_scale, len(accepted) + 1, self.depth_syntax_bits * active_depth
             )
-            if c_acc and c_mdl < best_mdl - self.kraft_margin_bits:
+            c_acc, c_dep, c_tr, c_br, c_du, c_mdl, c_ptr, c_pcf = self._discover_in_chart(
+                Xtr_raw, ytr_occ, Xcf_raw, ycf_occ, "logit", null_occ, rng
+            )
+            if c_acc and c_mdl < id_mdl_occ - self.kraft_margin_bits:
+                # Switch to exact unit-scale logit thermodynamic chart!
+                self._y_scale = 1.0
+                y = y_raw.copy()
+                ytr, ycf = ytr_occ, ycf_occ
+                null_mdl = null_occ
                 accepted = c_acc
                 active_depth = c_dep
                 depth_trace = c_tr
@@ -876,7 +906,22 @@ class RecursiveSCurHASA:
                 best_mdl = c_mdl
                 cur_pred_tr = c_ptr
                 cur_pred_cf = c_pcf
-                chosen_chart = alt_chart
+                chosen_chart = "logit"
+        if chosen_chart != "logit":
+            for alt_chart in alt_charts_list:
+                c_acc, c_dep, c_tr, c_br, c_du, c_mdl, c_ptr, c_pcf = self._discover_in_chart(
+                    Xtr_raw, ytr, Xcf_raw, ycf, alt_chart, null_mdl, rng
+                )
+                if c_acc and c_mdl < best_mdl - self.kraft_margin_bits:
+                    accepted = c_acc
+                    active_depth = c_dep
+                    depth_trace = c_tr
+                    braess_pruned = c_br
+                    dual_triggered = True
+                    best_mdl = c_mdl
+                    cur_pred_tr = c_ptr
+                    cur_pred_cf = c_pcf
+                    chosen_chart = alt_chart
 
         self._target_chart = chosen_chart
 
@@ -944,6 +989,11 @@ class RecursiveSCurHASA:
                 m_full = (-y) > max(1e-6, 0.02 * float(np.median(neg_v))) if len(neg_v) > 0 else ((-y) > 1e-6)
                 b_init = _fit_ridge(D_full[m_full], y_chart_full[m_full], self.ridge_alpha)
                 self._beta = self._refine_log_original_scale(D_full, y, b_init, sign=-1.0, alpha=self.ridge_alpha)
+            elif chosen_chart == "logit":
+                m_full = (y > 0.005) & (y < 0.995)
+                if int(np.sum(m_full)) < max(12, d + 4):
+                    m_full = (y > 1e-5) & (y < 1.0 - 1e-5)
+                self._beta = _fit_ridge(D_full[m_full], y_chart_full[m_full], self.ridge_alpha)
             elif chosen_chart in ("inv", "inv_sq") and float(np.min(y)) <= 1e-6:
                 pos_v = y[y > 0]
                 m_full = y > max(1e-6, 0.05 * float(np.median(pos_v))) if len(pos_v) > 0 else (y > 1e-6)

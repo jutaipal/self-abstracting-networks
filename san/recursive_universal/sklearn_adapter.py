@@ -212,6 +212,8 @@ class SANARegressor(RegressorMixin, BaseEstimator):
             raw_expr = f"({y_scale:.10g}) * exp({raw_expr})"
         elif chart == "neg_log":
             raw_expr = f"(-({y_scale:.10g})) * exp({raw_expr})"
+        elif chart == "logit":
+            raw_expr = f"(1.0 / (1.0 + exp(-({raw_expr}))))"
         elif chart == "sq":
             raw_expr = f"({y_scale:.10g}) * sqrt({raw_expr})"
         elif chart == "inv":

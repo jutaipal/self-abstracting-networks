@@ -1,0 +1,46 @@
+{
+  "test1_additive_boltzmann_zero_epistasis": {
+    "sana_chart": "logit",
+    "sana_r2_clean": 0.99885,
+    "sana_seams": [
+      "x0",
+      "x1"
+    ],
+    "sana_fake_epistasis_count": 0,
+    "sana_decoy_count": 0,
+    "poly_lasso_r2_clean": 0.91857,
+    "poly_lasso_fake_epistasis_terms": [],
+    "rf_r2_clean": 0.99539
+  },
+  "test2_true_cooperative_boltzmann": {
+    "sana_chart": "logit",
+    "sana_r2_clean": 0.99331,
+    "sana_seams": [
+      "x0",
+      "x1",
+      "x0*x1",
+      "x0*x2"
+    ],
+    "true_tf1_tf2_recovered": true,
+    "sana_decoy_count": 1,
+    "poly_lasso_r2_clean": 0.8582,
+    "rf_r2_clean": 0.99616
+  },
+  "test3_cancer_confounder_oblique_resolution": {
+    "wave0_corr_driver_passenger": 0.99837,
+    "wave0_condition_number": 1227.73,
+    "wave0_is_degenerate_f54": true,
+    "urhasa_oblique_probe_vector": [
+      -0.7061,
+      0.7081,
+      0.0009
+    ],
+    "urhasa_expected_info_gain_bits": 0.63,
+    "passive_ridge_interventional_r2": 0.9822,
+    "sana_after_20_oblique_probes_r2": 0.99997,
+    "sana_wave1_seams": [
+      "x0"
+    ],
+    "wave1_condition_number": 22.51
+  }
+}
