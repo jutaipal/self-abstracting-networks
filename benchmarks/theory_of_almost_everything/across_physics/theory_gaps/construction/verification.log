@@ -1,0 +1,41 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+3.12.16 2.3.5 1.17.0 3.16.0
+san/hasa/urhasa/__init__.py: OK
+san/hasa/urhasa/terms.py: OK
+san/hasa/urhasa/abstract.py: OK
+san/hasa/urhasa/writer.py: OK
+san/hasa/urhasa/discovery.py: OK
+san/hasa/urhasa/experiment.py: OK
+san/hasa/polynomial_codec.py: OK
+san/hasa/math_graph_projector.py: OK
+san/hasa/finitist_graph_mdl.py: OK
+san/hasa/frame_consolidator.py: OK
+../carriers/Information.lean: OK
+../roles/spectra/Ar_diamond.jsonl: OK
+../roles/spectra/C_diamond.jsonl: OK
+../roles/spectra/Co_diamond.jsonl: OK
+../roles/spectra/Cr_diamond.jsonl: OK
+../roles/spectra/Fe_diamond.jsonl: OK
+../roles/spectra/H_diamond.jsonl: OK
+../roles/spectra/He_diamond.jsonl: OK
+../roles/spectra/K_diamond.jsonl: OK
+../roles/spectra/Mg_diamond.jsonl: OK
+../roles/spectra/N_diamond.jsonl: OK
+../roles/spectra/Na_diamond.jsonl: OK
+../roles/spectra/Ne_diamond.jsonl: OK
+../roles/spectra/Ni_diamond.jsonl: OK
+../roles/spectra/O_diamond.jsonl: OK
+../roles/spectra/Ti_diamond.jsonl: OK
+H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5: OK
+L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5: OK
+Signed instruction (1, -1, 1) panels 66
+1000 1585 103
+10000 1223 103
+100000 931 103
+1000000 687 101
+Meter boundary and paired interventions checked.
+Clock scan rank 24 24 with disjoint raw supports
+Clock scan rank 23 24 with disjoint raw supports
+primary empirical sign CMI 0.0 inclusive rank 24 24
+dc empirical sign CMI 0.0125598890108393 inclusive rank 7 24
+21 new theorems checked. All reference, communication and timing results reproduced.
