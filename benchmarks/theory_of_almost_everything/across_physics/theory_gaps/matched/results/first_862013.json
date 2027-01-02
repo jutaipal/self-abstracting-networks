@@ -1,0 +1,776 @@
+{
+ "pre_entries": {
+  "ordinary_small": {
+   "median": -4096.0,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -4096.0,
+    -4096.0,
+    -4096.0,
+    -4096.0
+   ]
+  },
+  "ordinary_large": {
+   "median": -131072.0,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -131072.0,
+    -131072.0,
+    -131072.0,
+    -131072.0
+   ]
+  },
+  "ordinary_slope": {
+   "median": -126976.0,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -126976.0,
+    -126976.0,
+    -126976.0,
+    -126976.0
+   ]
+  },
+  "redundant_small": {
+   "median": -4096.0,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -4096.0,
+    -4096.0,
+    -4096.0,
+    -4096.0
+   ]
+  },
+  "redundant_large": {
+   "median": -131072.0,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -131072.0,
+    -131072.0,
+    -131072.0,
+    -131072.0
+   ]
+  },
+  "redundant_slope": {
+   "median": -126976.0,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -126976.0,
+    -126976.0,
+    -126976.0,
+    -126976.0
+   ]
+  },
+  "adjusted": {
+   "median": 0.0,
+   "positive": 0,
+   "negative": 0,
+   "ties": 24,
+   "six_block_medians": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "online_entries": {
+  "ordinary_small": {
+   "median": 4096.0,
+   "positive": 24,
+   "negative": 0,
+   "ties": 0,
+   "six_block_medians": [
+    4096.0,
+    4096.0,
+    4096.0,
+    4096.0
+   ]
+  },
+  "ordinary_large": {
+   "median": 131072.0,
+   "positive": 24,
+   "negative": 0,
+   "ties": 0,
+   "six_block_medians": [
+    131072.0,
+    131072.0,
+    131072.0,
+    131072.0
+   ]
+  },
+  "ordinary_slope": {
+   "median": 126976.0,
+   "positive": 24,
+   "negative": 0,
+   "ties": 0,
+   "six_block_medians": [
+    126976.0,
+    126976.0,
+    126976.0,
+    126976.0
+   ]
+  },
+  "redundant_small": {
+   "median": 0.0,
+   "positive": 0,
+   "negative": 0,
+   "ties": 24,
+   "six_block_medians": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "redundant_large": {
+   "median": 0.0,
+   "positive": 0,
+   "negative": 0,
+   "ties": 24,
+   "six_block_medians": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "redundant_slope": {
+   "median": 0.0,
+   "positive": 0,
+   "negative": 0,
+   "ties": 24,
+   "six_block_medians": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "adjusted": {
+   "median": 126976.0,
+   "positive": 24,
+   "negative": 0,
+   "ties": 0,
+   "six_block_medians": [
+    126976.0,
+    126976.0,
+    126976.0,
+    126976.0
+   ]
+  }
+ },
+ "total_entries": {
+  "ordinary_small": {
+   "median": 0.0,
+   "positive": 0,
+   "negative": 0,
+   "ties": 24,
+   "six_block_medians": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ordinary_large": {
+   "median": 0.0,
+   "positive": 0,
+   "negative": 0,
+   "ties": 24,
+   "six_block_medians": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ordinary_slope": {
+   "median": 0.0,
+   "positive": 0,
+   "negative": 0,
+   "ties": 24,
+   "six_block_medians": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "redundant_small": {
+   "median": -4096.0,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -4096.0,
+    -4096.0,
+    -4096.0,
+    -4096.0
+   ]
+  },
+  "redundant_large": {
+   "median": -131072.0,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -131072.0,
+    -131072.0,
+    -131072.0,
+    -131072.0
+   ]
+  },
+  "redundant_slope": {
+   "median": -126976.0,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -126976.0,
+    -126976.0,
+    -126976.0,
+    -126976.0
+   ]
+  },
+  "adjusted": {
+   "median": 126976.0,
+   "positive": 24,
+   "negative": 0,
+   "ties": 0,
+   "six_block_medians": [
+    126976.0,
+    126976.0,
+    126976.0,
+    126976.0
+   ]
+  }
+ },
+ "pre_ns": {
+  "ordinary_small": {
+   "median": -4527.5,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -4508.0,
+    -4528.0,
+    -4531.0,
+    -4536.5
+   ]
+  },
+  "ordinary_large": {
+   "median": -144268.5,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -144233.0,
+    -144191.5,
+    -144303.0,
+    -144364.5
+   ]
+  },
+  "ordinary_slope": {
+   "median": -139717.0,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -139683.0,
+    -139645.5,
+    -139795.0,
+    -139846.5
+   ]
+  },
+  "redundant_small": {
+   "median": -4528.0,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -4541.0,
+    -4553.0,
+    -4516.5,
+    -4510.0
+   ]
+  },
+  "redundant_large": {
+   "median": -144655.5,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -174595.0,
+    -144562.5,
+    -175669.0,
+    -144222.0
+   ]
+  },
+  "redundant_slope": {
+   "median": -140138.0,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -170055.5,
+    -140028.0,
+    -171166.0,
+    -139702.5
+   ]
+  },
+  "adjusted": {
+   "median": 12211.0,
+   "positive": 19,
+   "negative": 5,
+   "ties": 0,
+   "six_block_medians": [
+    29760.5,
+    619.0,
+    24240.0,
+    16498.0
+   ]
+  }
+ },
+ "online_ns": {
+  "ordinary_small": {
+   "median": 4565.5,
+   "positive": 23,
+   "negative": 1,
+   "ties": 0,
+   "six_block_medians": [
+    4597.0,
+    4567.0,
+    4600.5,
+    4529.5
+   ]
+  },
+  "ordinary_large": {
+   "median": 144315.5,
+   "positive": 24,
+   "negative": 0,
+   "ties": 0,
+   "six_block_medians": [
+    174217.0,
+    179888.5,
+    144245.0,
+    144286.0
+   ]
+  },
+  "ordinary_slope": {
+   "median": 139768.5,
+   "positive": 24,
+   "negative": 0,
+   "ties": 0,
+   "six_block_medians": [
+    169583.5,
+    168115.5,
+    139672.0,
+    139696.5
+   ]
+  },
+  "redundant_small": {
+   "median": -15.0,
+   "positive": 11,
+   "negative": 13,
+   "ties": 0,
+   "six_block_medians": [
+    -183.0,
+    -34.0,
+    229.5,
+    11.0
+   ]
+  },
+  "redundant_large": {
+   "median": 14175.5,
+   "positive": 16,
+   "negative": 8,
+   "ties": 0,
+   "six_block_medians": [
+    92953.0,
+    34420.0,
+    56617.0,
+    -174.0
+   ]
+  },
+  "redundant_slope": {
+   "median": 20997.5,
+   "positive": 14,
+   "negative": 10,
+   "ties": 0,
+   "six_block_medians": [
+    92942.5,
+    34468.5,
+    63198.5,
+    -185.0
+   ]
+  },
+  "adjusted": {
+   "median": 133711.5,
+   "positive": 20,
+   "negative": 4,
+   "ties": 0,
+   "six_block_medians": [
+    101957.5,
+    139857.5,
+    82823.0,
+    139826.5
+   ]
+  }
+ },
+ "decode_ns": {
+  "ordinary_small": {
+   "median": -10111.0,
+   "positive": 11,
+   "negative": 13,
+   "ties": 0,
+   "six_block_medians": [
+    -260188.0,
+    50478.5,
+    -67026.5,
+    32104.5
+   ]
+  },
+  "ordinary_large": {
+   "median": -15636.0,
+   "positive": 12,
+   "negative": 12,
+   "ties": 0,
+   "six_block_medians": [
+    -84482.5,
+    -265442.5,
+    1780.0,
+    66865.0
+   ]
+  },
+  "ordinary_slope": {
+   "median": 14569.0,
+   "positive": 13,
+   "negative": 11,
+   "ties": 0,
+   "six_block_medians": [
+    234163.5,
+    -375865.5,
+    124355.5,
+    14569.0
+   ]
+  },
+  "redundant_small": {
+   "median": 1787.5,
+   "positive": 13,
+   "negative": 11,
+   "ties": 0,
+   "six_block_medians": [
+    -42304.5,
+    -15047.5,
+    9726.5,
+    41968.0
+   ]
+  },
+  "redundant_large": {
+   "median": 63490.0,
+   "positive": 17,
+   "negative": 7,
+   "ties": 0,
+   "six_block_medians": [
+    48771.0,
+    74314.0,
+    61350.5,
+    31952.5
+   ]
+  },
+  "redundant_slope": {
+   "median": 57724.5,
+   "positive": 14,
+   "negative": 10,
+   "ties": 0,
+   "six_block_medians": [
+    212817.5,
+    7928.0,
+    88253.0,
+    -131323.5
+   ]
+  },
+  "adjusted": {
+   "median": -20564.0,
+   "positive": 12,
+   "negative": 12,
+   "ties": 0,
+   "six_block_medians": [
+    -34456.0,
+    -476130.0,
+    31574.5,
+    90830.5
+   ]
+  }
+ },
+ "target_ns": {
+  "ordinary_small": {
+   "median": -99291.0,
+   "positive": 10,
+   "negative": 14,
+   "ties": 0,
+   "six_block_medians": [
+    -197131.5,
+    80389.5,
+    -14879.0,
+    -154617.5
+   ]
+  },
+  "ordinary_large": {
+   "median": -40523.5,
+   "positive": 6,
+   "negative": 18,
+   "ties": 0,
+   "six_block_medians": [
+    -65528.5,
+    -173517.5,
+    -32406.0,
+    -15294.0
+   ]
+  },
+  "ordinary_slope": {
+   "median": 64889.0,
+   "positive": 15,
+   "negative": 9,
+   "ties": 0,
+   "six_block_medians": [
+    134740.0,
+    -211918.5,
+    -7827.0,
+    141511.5
+   ]
+  },
+  "redundant_small": {
+   "median": 26686.0,
+   "positive": 13,
+   "negative": 11,
+   "ties": 0,
+   "six_block_medians": [
+    112888.5,
+    122362.0,
+    -82058.0,
+    -52940.0
+   ]
+  },
+  "redundant_large": {
+   "median": 2554.0,
+   "positive": 12,
+   "negative": 12,
+   "ties": 0,
+   "six_block_medians": [
+    -77355.5,
+    120769.5,
+    60778.0,
+    -68185.0
+   ]
+  },
+  "redundant_slope": {
+   "median": 24656.0,
+   "positive": 13,
+   "negative": 11,
+   "ties": 0,
+   "six_block_medians": [
+    -416107.0,
+    -15141.5,
+    123448.0,
+    7340.0
+   ]
+  },
+  "adjusted": {
+   "median": -13478.0,
+   "positive": 12,
+   "negative": 12,
+   "ties": 0,
+   "six_block_medians": [
+    667755.0,
+    -184375.0,
+    -75235.0,
+    180759.5
+   ]
+  }
+ },
+ "setup_ns": {
+  "ordinary_small": {
+   "median": 11.0,
+   "positive": 14,
+   "negative": 10,
+   "ties": 0,
+   "six_block_medians": [
+    101.0,
+    46.5,
+    35.0,
+    -7.0
+   ]
+  },
+  "ordinary_large": {
+   "median": -22.5,
+   "positive": 12,
+   "negative": 12,
+   "ties": 0,
+   "six_block_medians": [
+    30026.0,
+    2302.5,
+    -55.0,
+    -115.5
+   ]
+  },
+  "ordinary_slope": {
+   "median": -87.0,
+   "positive": 11,
+   "negative": 13,
+   "ties": 0,
+   "six_block_medians": [
+    30244.0,
+    314.0,
+    -90.0,
+    -194.0
+   ]
+  },
+  "redundant_small": {
+   "median": -4569.5,
+   "positive": 0,
+   "negative": 24,
+   "ties": 0,
+   "six_block_medians": [
+    -4698.0,
+    -4592.0,
+    -4273.5,
+    -4498.5
+   ]
+  },
+  "redundant_large": {
+   "median": -144152.0,
+   "positive": 2,
+   "negative": 22,
+   "ties": 0,
+   "six_block_medians": [
+    -129898.5,
+    -115753.5,
+    -138914.0,
+    -170454.0
+   ]
+  },
+  "redundant_slope": {
+   "median": -139728.5,
+   "positive": 2,
+   "negative": 22,
+   "ties": 0,
+   "six_block_medians": [
+    -125609.0,
+    -111242.0,
+    -134440.0,
+    -164228.5
+   ]
+  },
+  "adjusted": {
+   "median": 167117.5,
+   "positive": 19,
+   "negative": 5,
+   "ties": 0,
+   "six_block_medians": [
+    195025.0,
+    137479.5,
+    134350.0,
+    190567.0
+   ]
+  }
+ },
+ "local_bill_ns": {
+  "ordinary_small": {
+   "median": -72148.0,
+   "positive": 8,
+   "negative": 16,
+   "ties": 0,
+   "six_block_medians": [
+    -540916.5,
+    52715.0,
+    -53061.5,
+    -122709.0
+   ]
+  },
+  "ordinary_large": {
+   "median": -100631.0,
+   "positive": 9,
+   "negative": 15,
+   "ties": 0,
+   "six_block_medians": [
+    -10230.5,
+    -285536.0,
+    -43067.5,
+    8762.0
+   ]
+  },
+  "ordinary_slope": {
+   "median": 39854.0,
+   "positive": 13,
+   "negative": 11,
+   "ties": 0,
+   "six_block_medians": [
+    561187.5,
+    -333172.0,
+    108818.5,
+    101124.5
+   ]
+  },
+  "redundant_small": {
+   "median": 58118.0,
+   "positive": 15,
+   "negative": 9,
+   "ties": 0,
+   "six_block_medians": [
+    152490.0,
+    102717.5,
+    -64069.0,
+    18956.5
+   ]
+  },
+  "redundant_large": {
+   "median": -55299.5,
+   "positive": 10,
+   "negative": 14,
+   "ties": 0,
+   "six_block_medians": [
+    -173085.5,
+    10205.5,
+    13428.5,
+    -221556.0
+   ]
+  },
+  "redundant_slope": {
+   "median": -101414.0,
+   "positive": 9,
+   "negative": 15,
+   "ties": 0,
+   "six_block_medians": [
+    -170789.0,
+    -370960.0,
+    21401.5,
+    -302492.0
+   ]
+  },
+  "adjusted": {
+   "median": 40971.0,
+   "positive": 15,
+   "negative": 9,
+   "ties": 0,
+   "six_block_medians": [
+    501289.5,
+    -685630.0,
+    14732.0,
+    358426.0
+   ]
+  }
+ }
+}
