@@ -214,11 +214,97 @@ theorem cube_triple_diff_kills_apparatus_crosstalk
   dsimp only
   omega
 
+-- ============================================================================
+-- 4. ADDITIVE-VS-MULTIPLICATIVE SCALE TRAP (Astra's Uniform-Speedup Theorem)
+-- ============================================================================
+
+/-- Multiplicative 2x2 cross-ratio defect:
+    `mulDefect(f) = f(true, true) * f(false, false) - f(true, false) * f(false, true)`.
+    Zero iff `f(1,1)/f(1,0) = f(0,1)/f(0,0)` (exact multiplicative separability). -/
+def mulDefect2 (f : Bool → Bool → Int) : Int :=
+  f true true * f false false - f true false * f false true
+
+/-- Exact integer-product form of the 2x2x2 multiplicative cube contrast:
+    compares the cross-ratio on the real arm (`r = true`) against the matched
+    folded/dummy control arm (`r = false`). Zero iff the real and control arms
+    have the exact same multiplicative cross-ratio! -/
+def mulCubeDefect3 (f : Bool → Bool → Bool → Int) : Int :=
+  (f true true true * f false false true) * (f true false false * f false true false)
+  - (f true false true * f false true true) * (f true true false * f false false false)
+
+/-- Theorem 8 (Uniform Fractional Speedup Fakes an Additive Interaction):
+    If measured time is purely multiplicative, `f(m, k) = base(m) * speed(k)`,
+    then:
+      (a) the multiplicative cross-ratio defect is IDENTICALLY ZERO, YET
+      (b) the additive 2x2 interaction equals `(base true - base false) * (speed true - speed false)`,
+          which is STRICTLY NONZERO whenever address count changes baseline time
+          (`base true ≠ base false`) and parallelism changes speed (`speed true ≠ speed false`)!
+    Therefore any physical 2x2 / 2x2x2 test MUST pass BOTH additive (`delta3`)
+    and multiplicative (`mulCubeDefect3` / log-ratio) contrasts! -/
+theorem uniform_speedup_fakes_additive_delta2
+    (base speed : Bool → Int) :
+    let f : Bool → Bool → Int := fun m k => base m * speed k
+    mulDefect2 f = 0 ∧
+    delta2 f = (base true - base false) * (speed true - speed false) := by
+  constructor
+  · unfold mulDefect2
+    dsimp only
+    have h1 :
+        base true * speed true * (base false * speed false) =
+        base true * speed false * (base false * speed true) := by ac_rfl
+    rw [h1, Int.sub_self]
+  · unfold delta2
+    dsimp only
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
+
+/-- Explicit finite counterexample witnessing Theorem 8 (matching Astra's timing.c):
+    baseline `base(false) = 10`, `base(true) = 20`; uniform 2x speedup `speed(false) = 2`,
+    `speed(true) = 1`. Multiplicative defect = `0`, additive `delta2 = -10 ≠ 0`! -/
+theorem uniform_speedup_concrete_counterexample :
+    let f : Bool → Bool → Int := fun m k =>
+      (if m then 20 else 10) * (if k then 1 else 2)
+    mulDefect2 f = 0 ∧ delta2 f = -10 := by
+  decide
+
+/-- Theorem 9 (Multiplicative 2x2x2 Cube Invariance):
+    Under ANY arm-specific separable multiplicative model `c0(r) * g(m, r) * h(k, r)`
+    multiplied by ANY arbitrary matched apparatus interaction factor `app(m, k)`,
+    the multiplicative cube contrast `mulCubeDefect3` is IDENTICALLY ZERO!
+    (This cancels BOTH arbitrary uniform speedups AND arbitrary matched
+    multiplicative apparatus crosstalk!) -/
+theorem mulCubeDefect3_kills_speedup_and_matched_apparatus
+    (c0 : Bool → Int)
+    (g h : Bool → Bool → Int)
+    (app : Bool → Bool → Int) :
+    let obs : Bool → Bool → Bool → Int := fun m k r =>
+      c0 r * g m r * h k r * app m k
+    mulCubeDefect3 obs = 0 := by
+  unfold mulCubeDefect3
+  dsimp only
+  -- Reorder factors in both products to identical canonical order:
+  -- c0 true * c0 true * c0 false * c0 false
+  -- * g true true * g false true * g true false * g false false
+  -- * h true true * h false true * h true false * h false false
+  -- * app true true * app false false * app true false * app false true
+  have hL :
+      (c0 true * g true true * h true true * app true true *
+        (c0 true * g false true * h false true * app false false)) *
+      (c0 false * g true false * h false false * app true false *
+        (c0 false * g false false * h true false * app false true)) =
+      (c0 true * g true true * h false true * app true false *
+        (c0 true * g false true * h true true * app false true)) *
+      (c0 false * g true false * h true false * app true true *
+        (c0 false * g false false * h false false * app false false)) := by ac_rfl
+  rw [hL, Int.sub_self]
+
 #print axioms basis_agreement_exceeds_exp
 #print axioms distinct_identity_energy_bill
 #print axioms delta2_separable_zero
 #print axioms single_apparatus_observational_alias
 #print axioms cube_triple_diff_identifies_substrate
 #print axioms cube_triple_diff_kills_apparatus_crosstalk
+#print axioms uniform_speedup_fakes_additive_delta2
+#print axioms uniform_speedup_concrete_counterexample
+#print axioms mulCubeDefect3_kills_speedup_and_matched_apparatus
 
 end SharedIdentityPhysicalCostTheory

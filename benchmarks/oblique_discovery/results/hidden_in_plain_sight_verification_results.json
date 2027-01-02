@@ -1,0 +1,140 @@
+{
+  "experiment1_reversible_scrambling_f56": {
+    "n_bits": 10,
+    "n_microstates": 1024,
+    "global_reversible_MI_conserved": 1.0,
+    "first_step_all_1body_and_2body_blind_F56": 2,
+    "max_correlation_order_reached": 9,
+    "exact_finite_Poincare_recurrence_period": 51,
+    "trajectory_steps_0_to_10": [
+      {
+        "t": 0,
+        "k_min_order_required": 1,
+        "max_1body_MI_bits": 1.0,
+        "max_2body_MI_bits": 1.0,
+        "exact_kbody_parity_MI_bits": 1.0
+      },
+      {
+        "t": 1,
+        "k_min_order_required": 2,
+        "max_1body_MI_bits": 0.0,
+        "max_2body_MI_bits": 1.0,
+        "exact_kbody_parity_MI_bits": 1.0
+      },
+      {
+        "t": 2,
+        "k_min_order_required": 3,
+        "max_1body_MI_bits": 0.0,
+        "max_2body_MI_bits": 0.0,
+        "exact_kbody_parity_MI_bits": 1.0
+      },
+      {
+        "t": 3,
+        "k_min_order_required": 5,
+        "max_1body_MI_bits": 0.0,
+        "max_2body_MI_bits": 0.0,
+        "exact_kbody_parity_MI_bits": 1.0
+      },
+      {
+        "t": 4,
+        "k_min_order_required": 4,
+        "max_1body_MI_bits": 0.0,
+        "max_2body_MI_bits": 0.0,
+        "exact_kbody_parity_MI_bits": 1.0
+      },
+      {
+        "t": 5,
+        "k_min_order_required": 7,
+        "max_1body_MI_bits": 0.0,
+        "max_2body_MI_bits": 0.0,
+        "exact_kbody_parity_MI_bits": 1.0
+      },
+      {
+        "t": 6,
+        "k_min_order_required": 5,
+        "max_1body_MI_bits": 0.0,
+        "max_2body_MI_bits": 0.0,
+        "exact_kbody_parity_MI_bits": 1.0
+      },
+      {
+        "t": 7,
+        "k_min_order_required": 4,
+        "max_1body_MI_bits": 0.0,
+        "max_2body_MI_bits": 0.0,
+        "exact_kbody_parity_MI_bits": 1.0
+      },
+      {
+        "t": 8,
+        "k_min_order_required": 5,
+        "max_1body_MI_bits": 0.0,
+        "max_2body_MI_bits": 0.0,
+        "exact_kbody_parity_MI_bits": 1.0
+      },
+      {
+        "t": 9,
+        "k_min_order_required": 9,
+        "max_1body_MI_bits": 0.0,
+        "max_2body_MI_bits": 0.0,
+        "exact_kbody_parity_MI_bits": 1.0
+      },
+      {
+        "t": 10,
+        "k_min_order_required": 4,
+        "max_1body_MI_bits": 0.0,
+        "max_2body_MI_bits": 0.0,
+        "exact_kbody_parity_MI_bits": 1.0
+      }
+    ]
+  },
+  "experiment2_lattice_identity_gauge_holonomy": {
+    "lattice_size": "12x12 (144 sites)",
+    "n_random_local_gauge_relabelings": 50,
+    "max_eigenvalue_gauge_drift": 1.4210854715202004e-14,
+    "exact_gauge_invariant_lt_1e13": true,
+    "ground_state_energy_vs_holonomy_flux": [
+      {
+        "phi_over_pi": 0.0,
+        "E0": -4.0,
+        "Delta_E0_seam_energy_cost": 0.0
+      },
+      {
+        "phi_over_pi": 0.25,
+        "E0": -3.997997,
+        "Delta_E0_seam_energy_cost": 0.002003
+      },
+      {
+        "phi_over_pi": 0.5,
+        "E0": -3.993519,
+        "Delta_E0_seam_energy_cost": 0.006481
+      },
+      {
+        "phi_over_pi": 0.75,
+        "E0": -3.989502,
+        "Delta_E0_seam_energy_cost": 0.010498
+      },
+      {
+        "phi_over_pi": 1.0,
+        "E0": -3.987961,
+        "Delta_E0_seam_energy_cost": 0.012039
+      }
+    ]
+  },
+  "experiment3_real_data_f56_synergy_audit": {
+    "bmrb17769_ubiquitin_NMR_C_shift": {
+      "n_dev": 43,
+      "n_outer": 23,
+      "n_triples_tested": 4,
+      "best_3way_triple": "CA*CB*H",
+      "best_outer_r_after_2way": 0.1885,
+      "look_elsewhere_corrected_perm_p": 0.86207
+    },
+    "chime_frb_cat2_bandwidth": {
+      "n_dev": 2440,
+      "n_outer": 1315,
+      "n_triples_tested": 10,
+      "best_3way_triple": "log_dm*log_width*peak_freq",
+      "best_outer_r_after_2way": -0.0882,
+      "look_elsewhere_corrected_perm_p": 0.01499
+    }
+  }
+}

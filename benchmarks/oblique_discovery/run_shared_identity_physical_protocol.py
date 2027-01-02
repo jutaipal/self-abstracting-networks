@@ -115,14 +115,14 @@ def run_world(
     sub_mxk: Tuple[float, float, float],     # true substrate shared-identity contention
     asym_leak: Tuple[float, float, float] = (0.0, 0.0, 0.0),  # unmodelled asymmetric apparatus leak on real arm
     sham_both_folded: bool = False,
+    multiplicative_speedup: float = 1.0,     # if < 1.0, uniform fractional parallel speedup on real arm!
 ) -> Dict[str, Any]:
     """
     Simulate `n_blocks` randomized complete blocks of the 8-cell 2x2x2 cube:
       (M_hi in {0,1}, K_hi in {0,1}, is_real in {0,1})
     holding total work = 64 operations per cell constant.
-    Every block has realistic thermal/1f drift + arbitrary main effects g(M), h(K),
-    arm offset c0(r), plus matched apparatus crosstalk app(M, K) and (optionally)
-    true substrate contention sub(M, K, r).
+    Evaluates BOTH additive Delta3 AND multiplicative log-ratio Delta3_log
+    (catching Astra's uniform-fractional-speedup scale trap!).
     """
     # Base noise scales: (latency_ns, error_pct, energy_fJ)
     noise_sd = np.array([6.0, 0.18, 0.12], dtype=float)
@@ -137,58 +137,72 @@ def run_world(
     sub_vec = np.array(sub_mxk, dtype=float)
     asym_vec = np.array(asym_leak, dtype=float)
 
-    # Store per-block Delta2_real, Delta2_ctrl, and Delta3 = Delta2_real - Delta2_ctrl
+    # Store per-block Delta2_real, Delta3 (additive), and Delta3_log (multiplicative log-ratio!)
     d2_real_blocks = np.zeros((n_blocks, 3), dtype=float)
-    d2_ctrl_blocks = np.zeros((n_blocks, 3), dtype=float)
     d3_blocks = np.zeros((n_blocks, 3), dtype=float)
+    d3_log_blocks = np.zeros((n_blocks, 3), dtype=float)
 
     for b in range(n_blocks):
-        # Slow thermal / calibration drift per block (shared across all 8 randomized cells in block!)
         block_drift = rng.normal(0.0, [18.0, 0.35, 1.2])
-        # Cell lookup: cells[(m, k, r)]
         cells: Dict[Tuple[int, int, int], np.ndarray] = {}
         order = [(m, k, r) for m in (0, 1) for k in (0, 1) for r in (0, 1)]
         rng.shuffle(order)
         for step_idx, (m, k, r) in enumerate(order):
-            # Tiny within-block linear time drift (randomized out by block order!)
             step_drift = (step_idx - 3.5) * np.array([0.8, 0.01, 0.05])
-            y = (
-                base_offset
-                + block_drift
-                + step_drift
-                + m * main_M
-                + k * main_K
-                + r * arm_offset
-                + (m * k) * app_vec
-                + rng.normal(0.0, noise_sd)
-            )
-            if r == 1 and not sham_both_folded:
-                y = y + (m * k) * (sub_vec + asym_vec)
-            elif r == 1 and sham_both_folded:
-                # In blinded sham (both arms folded), substrate is OFF,
-                # so ONLY asymmetric apparatus wiring leak survives!
-                y = y + (m * k) * asym_vec
-            cells[(m, k, r)] = y
+            if multiplicative_speedup < 1.0:
+                # Pure multiplicative uniform-speedup world on latency:
+                # Real arm has larger wide-address serial baseline (1600 vs 1200 ns),
+                # folded arm stays flat (1200 vs 1200 ns), BOTH get exact uniform speedup!
+                lat_base = 1200.0 + (400.0 if (r == 1 and m == 1) else 0.0)
+                lat_val = lat_base * (multiplicative_speedup if k == 1 else 1.0) + block_drift[0] + step_drift[0] + rng.normal(0.0, noise_sd[0])
+                y = (
+                    base_offset
+                    + block_drift
+                    + step_drift
+                    + m * main_M
+                    + k * main_K
+                    + r * arm_offset
+                    + rng.normal(0.0, noise_sd)
+                )
+                y[0] = lat_val
+            else:
+                y = (
+                    base_offset
+                    + block_drift
+                    + step_drift
+                    + m * main_M
+                    + k * main_K
+                    + r * arm_offset
+                    + (m * k) * app_vec
+                    + rng.normal(0.0, noise_sd)
+                )
+                if r == 1 and not sham_both_folded:
+                    y = y + (m * k) * (sub_vec + asym_vec)
+                elif r == 1 and sham_both_folded:
+                    y = y + (m * k) * asym_vec
+            cells[(m, k, r)] = np.maximum(y, 1e-3)
 
         d2_r = (cells[(1, 1, 1)] - cells[(1, 0, 1)]) - (cells[(0, 1, 1)] - cells[(0, 0, 1)])
         d2_c = (cells[(1, 1, 0)] - cells[(1, 0, 0)]) - (cells[(0, 1, 0)] - cells[(0, 0, 0)])
         d2_real_blocks[b] = d2_r
-        d2_ctrl_blocks[b] = d2_c
         d3_blocks[b] = d2_r - d2_c
+
+        lr_r = (np.log(cells[(1, 1, 1)]) - np.log(cells[(1, 0, 1)])) - (np.log(cells[(0, 1, 1)]) - np.log(cells[(0, 0, 1)]))
+        lr_c = (np.log(cells[(1, 1, 0)]) - np.log(cells[(1, 0, 0)])) - (np.log(cells[(0, 1, 0)]) - np.log(cells[(0, 0, 0)]))
+        d3_log_blocks[b] = lr_r - lr_c
 
     def summarize_metric(arr: np.ndarray, true_val: float, n_perm: int = 2000) -> Dict[str, Any]:
         est = float(np.mean(arr))
         se = float(np.std(arr, ddof=1) / math.sqrt(len(arr)))
-        # Exact paired block sign-flip permutation test (two-sided!)
         signs = rng.choice([-1.0, 1.0], size=(n_perm, len(arr)))
         null_means = np.mean(signs * arr[None, :], axis=1)
         p_val = (1 + int(np.sum(np.abs(null_means) >= abs(est)))) / (n_perm + 1)
         return {
-            "estimate": round(est, 4),
-            "se": round(se, 4),
+            "estimate": round(est, 5),
+            "se": round(se, 5),
             "z_stat": round(est / (se + 1e-12), 2),
             "perm_p_two_sided": round(float(p_val), 5),
-            "true_injected": round(true_val, 4),
+            "true_injected": round(true_val, 5),
         }
 
     metric_names = ["latency_ns", "error_pct", "energy_fJ"]
@@ -196,13 +210,18 @@ def run_world(
         "world": name,
         "n_blocks": n_blocks,
         "naive_2x2_delta2_real": {},
-        "cube_2x2x2_delta3": {},
+        "cube_2x2x2_delta3_additive": {},
+        "cube_2x2x2_delta3_logratio": {},
     }
     for j, mname in enumerate(metric_names):
         true_d2 = app_vec[j] + (0.0 if sham_both_folded else sub_vec[j]) + asym_vec[j]
         true_d3 = (0.0 if sham_both_folded else sub_vec[j]) + asym_vec[j]
+        if multiplicative_speedup < 1.0 and j == 0:
+            true_d2 = 400.0 * (multiplicative_speedup - 1.0)
+            true_d3 = 400.0 * (multiplicative_speedup - 1.0)
         out["naive_2x2_delta2_real"][mname] = summarize_metric(d2_real_blocks[:, j], true_d2)
-        out["cube_2x2x2_delta3"][mname] = summarize_metric(d3_blocks[:, j], true_d3)
+        out["cube_2x2x2_delta3_additive"][mname] = summarize_metric(d3_blocks[:, j], true_d3)
+        out["cube_2x2x2_delta3_logratio"][mname] = summarize_metric(d3_log_blocks[:, j], 0.0)
     return out
 
 
@@ -258,20 +277,29 @@ def main() -> None:
             asym_leak=(5.5, 0.22, 0.15),
             sham_both_folded=True,
         ),
+        run_world(
+            "World5_UniformFractionalSpeedup_AdditiveTrap_LogRatioClean",
+            rng, n_blocks,
+            app_mxk=(0.0, 0.0, 0.0),
+            sub_mxk=(0.0, 0.0, 0.0),
+            multiplicative_speedup=0.55,
+        ),
     ]
 
     print("\n[Part B] Randomized Complete-Block 2x2x2 Protocol Results (80 blocks, 64 ops/cell):")
     for w in worlds:
         d2_l = w["naive_2x2_delta2_real"]["latency_ns"]
-        d3_l = w["cube_2x2x2_delta3"]["latency_ns"]
-        d3_e = w["cube_2x2x2_delta3"]["error_pct"]
-        d3_j = w["cube_2x2x2_delta3"]["energy_fJ"]
+        d3_l = w["cube_2x2x2_delta3_additive"]["latency_ns"]
+        d3_log = w["cube_2x2x2_delta3_logratio"]["latency_ns"]
+        d3_e = w["cube_2x2x2_delta3_additive"]["error_pct"]
+        d3_j = w["cube_2x2x2_delta3_additive"]["energy_fJ"]
         print(
-            f"  {w['world']:50s}\n"
-            f"    Naive 2x2 Delta2 (lat): {d2_l['estimate']:+6.2f} +/- {d2_l['se']:.2f} ns (p={d2_l['perm_p_two_sided']:.4f})\n"
-            f"    Cube 2x2x2 Delta3:      lat={d3_l['estimate']:+6.2f}ns (p={d3_l['perm_p_two_sided']:.4f}) | "
+            f"  {w['world']:56s}\n"
+            f"    Naive 2x2 Delta2 (lat): {d2_l['estimate']:+7.2f} +/- {d2_l['se']:.2f} ns (p={d2_l['perm_p_two_sided']:.4f})\n"
+            f"    Cube 2x2x2 Delta3 add : lat={d3_l['estimate']:+7.2f}ns (p={d3_l['perm_p_two_sided']:.4f}) | "
             f"err={d3_e['estimate']:+5.2f}% (p={d3_e['perm_p_two_sided']:.4f}) | "
-            f"E={d3_j['estimate']:+5.2f}fJ (p={d3_j['perm_p_two_sided']:.4f})"
+            f"E={d3_j['estimate']:+5.2f}fJ (p={d3_j['perm_p_two_sided']:.4f})\n"
+            f"    Cube 2x2x2 Delta3 log : lat_logratio={d3_log['estimate']:+.5f} (p={d3_log['perm_p_two_sided']:.4f})"
         )
 
     out = {
