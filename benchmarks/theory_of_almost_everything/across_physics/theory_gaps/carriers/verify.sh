@@ -36,5 +36,6 @@ python3 -B "$here/planner.py"
 diff -r "$here/design" "$tmp/design"
 python3 -B "$here/audit.py"
 python3 -B "$here/binary.py"
+python3 -B "$here/controls.py"
 diff -r "$here/out" "$tmp/out"
 echo 'Designs, observations, cost archive, challenge and decisions matched byte for byte.'

@@ -177,3 +177,7 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ## Does compression force quantum signatures? · 2 January 2027
 
 [Finite constrained MDL, proofs and active controls](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/finite_composition/optimal/README.md) on `rsgl-replicated-graph-injection`. A shortest responsive controller can have none of the four signatures. At the same budget and zero error on a different record, NAND forces all four, NOR forces none and sharing a literal table ties those two possibilities. Against all 65,536 finite completions, decisions made by price alone were at chance under equal weighting. The urH-ASA measurements resolved every operational signature. Require independent constraints on physical primitives, readout and locality before inferring a mechanism.
+
+## Where are rules carried? · 2 January 2027
+
+[Finite carriers and resource accounting](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/carriers/README.md) on `rsgl-replicated-graph-injection`. A w-bit shift needs w bits of combined local and incoming capacity for exact recovery across all constants. Two resource comparisons separate five classes of six controlled implementations. All visible probes leave an external service tied with a protected internal processor. A warmed private cache caused 640 false attributions in 768 challenges when omitted from the model. Establish access to storage, transfer and reset independently before attributing a rule to a particular carrier.

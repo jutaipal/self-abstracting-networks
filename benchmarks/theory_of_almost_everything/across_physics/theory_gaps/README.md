@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Which architecture carries the rules?](carriers/README.md) bounds local and incoming information, separates visible resource costs from MDL and tests when private copies conceal the original placement.
+
 [Constrained MDL and withheld measurements](finite_composition/optimal/README.md) derives the exact role of compute, error and coding language, then tests every finite completion of 4,096 records.
 
 [Finite composition and the four proposed quantum signatures](finite_composition/README.md) corrects the product-orthogonality interpretation, proves the threshold criterion and tests alternative mechanisms.
