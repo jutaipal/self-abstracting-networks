@@ -1,0 +1,269 @@
+{
+  "harness_config": {
+    "constants": [
+      "pi",
+      "sqrt2",
+      "phi",
+      "e",
+      "ln2",
+      "sqrt3"
+    ],
+    "bank_bits_per_constant": 32768,
+    "strides": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    "polarities": 2,
+    "total_indexed_teeth": 944772,
+    "probe_len_bits": 32,
+    "kraft_p_threshold": 0.0001
+  },
+  "calibration": {
+    "planted_strided_inverted_pi": {
+      "label": "PLANTED_strided_inverted_pi",
+      "comb1_digit_hit": {
+        "constant": "pi",
+        "stride": 3,
+        "inverted": true,
+        "offset": 17388,
+        "matched_bits": 500,
+        "kraft_p_bound": 7.388718945321596e-143,
+        "detected": true
+      },
+      "comb2_phase_order": null,
+      "comb3_cf_khinchin": null
+    },
+    "planted_warped_sturmian_sqrt2": {
+      "label": "PLANTED_warped_sturmian_sqrt2",
+      "comb1_digit_hit": {
+        "constant": "none",
+        "stride": 1,
+        "inverted": false,
+        "offset": -1,
+        "matched_bits": 0,
+        "kraft_p_bound": 1.0,
+        "detected": false
+      },
+      "comb2_phase_order": {
+        "n_samples": 600,
+        "distinct_8mers_real": 16,
+        "distinct_8mers_null_mean": 232.18,
+        "z_8mer_collapse": 48.59,
+        "perm_entropy_m4_real": 0.41297,
+        "perm_entropy_m4_null_mean": 0.99487,
+        "z_pe4_collapse": 342.88,
+        "perm_entropy_m5_real": 0.33297,
+        "perm_entropy_m5_null_mean": 0.97985,
+        "z_pe5_collapse": 204.96,
+        "detected_structure": true
+      },
+      "comb3_cf_khinchin": {
+        "n_ratios_tested": 500,
+        "khinchin_gmean": 2.9815,
+        "khinchin_random_K0": 2.6855,
+        "frac_pq_le_2": 0.5505,
+        "gauss_kuzmin_random_le_2": 0.585
+      }
+    },
+    "planted_warped_logistic_chaos": {
+      "label": "PLANTED_warped_logistic_chaos",
+      "comb1_digit_hit": {
+        "constant": "none",
+        "stride": 1,
+        "inverted": false,
+        "offset": -1,
+        "matched_bits": 0,
+        "kraft_p_bound": 1.0,
+        "detected": false
+      },
+      "comb2_phase_order": {
+        "n_samples": 600,
+        "distinct_8mers_real": 221,
+        "distinct_8mers_null_mean": 231.12,
+        "z_8mer_collapse": 2.15,
+        "perm_entropy_m4_real": 0.72552,
+        "perm_entropy_m4_null_mean": 0.99411,
+        "z_pe4_collapse": 114.77,
+        "perm_entropy_m5_real": 0.67006,
+        "perm_entropy_m5_null_mean": 0.97881,
+        "z_pe5_collapse": 79.33,
+        "detected_structure": true
+      },
+      "comb3_cf_khinchin": {
+        "n_ratios_tested": 500,
+        "khinchin_gmean": 2.8273,
+        "khinchin_random_K0": 2.6855,
+        "frac_pq_le_2": 0.5667,
+        "gauss_kuzmin_random_le_2": 0.585
+      }
+    },
+    "null_50_gaussian_trials_digit_FPs": 0,
+    "null_50_gaussian_trials_phase_FPs": 0
+  },
+  "real_astrophysics_scan": {
+    "gw150914_postmerger": {
+      "label": "REAL_GW150914_H1_postmerger_256Hz",
+      "comb1_digit_hit": {
+        "constant": "none",
+        "stride": 1,
+        "inverted": false,
+        "offset": -1,
+        "matched_bits": 0,
+        "kraft_p_bound": 1.0,
+        "detected": false
+      },
+      "comb2_phase_order": {
+        "n_samples": 600,
+        "distinct_8mers_real": 235,
+        "distinct_8mers_null_mean": 231.72,
+        "z_8mer_collapse": -0.63,
+        "perm_entropy_m4_real": 0.99594,
+        "perm_entropy_m4_null_mean": 0.99489,
+        "z_pe4_collapse": -0.66,
+        "perm_entropy_m5_real": 0.97777,
+        "perm_entropy_m5_null_mean": 0.9797,
+        "z_pe5_collapse": 0.78,
+        "detected_structure": false
+      },
+      "comb3_cf_khinchin": {
+        "n_ratios_tested": 500,
+        "khinchin_gmean": 2.6556,
+        "khinchin_random_K0": 2.6855,
+        "frac_pq_le_2": 0.592,
+        "gauss_kuzmin_random_le_2": 0.585
+      }
+    },
+    "gw150914_offsource_control": {
+      "label": "REAL_GW150914_H1_offsource_256Hz",
+      "comb1_digit_hit": {
+        "constant": "none",
+        "stride": 1,
+        "inverted": false,
+        "offset": -1,
+        "matched_bits": 0,
+        "kraft_p_bound": 1.0,
+        "detected": false
+      },
+      "comb2_phase_order": {
+        "n_samples": 600,
+        "distinct_8mers_real": 239,
+        "distinct_8mers_null_mean": 230.32,
+        "z_8mer_collapse": -1.71,
+        "perm_entropy_m4_real": 0.99673,
+        "perm_entropy_m4_null_mean": 0.9949,
+        "z_pe4_collapse": -0.9,
+        "perm_entropy_m5_real": 0.97674,
+        "perm_entropy_m5_null_mean": 0.97934,
+        "z_pe5_collapse": 0.81,
+        "detected_structure": false
+      },
+      "comb3_cf_khinchin": {
+        "n_ratios_tested": 500,
+        "khinchin_gmean": 2.6781,
+        "khinchin_random_K0": 2.6855,
+        "frac_pq_le_2": 0.5873,
+        "gauss_kuzmin_random_le_2": 0.585
+      }
+    },
+    "gwtc_333_gr_peeled_residual": {
+      "label": "REAL_GWTC_333_GR_peeled_eps_residual",
+      "comb1_digit_hit": {
+        "constant": "none",
+        "stride": 1,
+        "inverted": false,
+        "offset": -1,
+        "matched_bits": 0,
+        "kraft_p_bound": 1.0,
+        "detected": false
+      },
+      "comb2_phase_order": {
+        "n_samples": 333,
+        "distinct_8mers_real": 178,
+        "distinct_8mers_null_mean": 184.22,
+        "z_8mer_collapse": 0.72,
+        "perm_entropy_m4_real": 0.99548,
+        "perm_entropy_m4_null_mean": 0.98991,
+        "z_pe4_collapse": -1.59,
+        "perm_entropy_m5_real": 0.96693,
+        "perm_entropy_m5_null_mean": 0.95903,
+        "z_pe5_collapse": -1.45,
+        "detected_structure": false
+      },
+      "comb3_cf_khinchin": {
+        "n_ratios_tested": 332,
+        "khinchin_gmean": 2.7627,
+        "khinchin_random_K0": 2.6855,
+        "frac_pq_le_2": 0.5794,
+        "gauss_kuzmin_random_le_2": 0.585
+      }
+    },
+    "gwtc_333_chi_eff": {
+      "label": "REAL_GWTC_333_chi_eff_chronological",
+      "comb1_digit_hit": {
+        "constant": "none",
+        "stride": 1,
+        "inverted": false,
+        "offset": -1,
+        "matched_bits": 0,
+        "kraft_p_bound": 1.0,
+        "detected": false
+      },
+      "comb2_phase_order": {
+        "n_samples": 333,
+        "distinct_8mers_real": 168,
+        "distinct_8mers_null_mean": 182.0,
+        "z_8mer_collapse": 1.84,
+        "perm_entropy_m4_real": 0.99376,
+        "perm_entropy_m4_null_mean": 0.99012,
+        "z_pe4_collapse": -0.8,
+        "perm_entropy_m5_real": 0.95591,
+        "perm_entropy_m5_null_mean": 0.95863,
+        "z_pe5_collapse": 0.42,
+        "detected_structure": false
+      },
+      "comb3_cf_khinchin": {
+        "n_ratios_tested": 87,
+        "khinchin_gmean": 1.0686,
+        "khinchin_random_K0": 2.6855,
+        "frac_pq_le_2": 1.0,
+        "gauss_kuzmin_random_le_2": 0.585
+      }
+    },
+    "nasa_exoplanet_kepler_residual": {
+      "label": "REAL_NASA_Exoplanets_800_Kepler_residual",
+      "comb1_digit_hit": {
+        "constant": "none",
+        "stride": 1,
+        "inverted": false,
+        "offset": -1,
+        "matched_bits": 0,
+        "kraft_p_bound": 1.0,
+        "detected": false
+      },
+      "comb2_phase_order": {
+        "n_samples": 800,
+        "distinct_8mers_real": 245,
+        "distinct_8mers_null_mean": 243.6,
+        "z_8mer_collapse": -0.36,
+        "perm_entropy_m4_real": 0.99528,
+        "perm_entropy_m4_null_mean": 0.99578,
+        "z_pe4_collapse": 0.32,
+        "perm_entropy_m5_real": 0.98562,
+        "perm_entropy_m5_null_mean": 0.98413,
+        "z_pe5_collapse": -0.56,
+        "detected_structure": false
+      },
+      "comb3_cf_khinchin": {
+        "n_ratios_tested": 494,
+        "khinchin_gmean": 2.7537,
+        "khinchin_random_K0": 2.6855,
+        "frac_pq_le_2": 0.5792,
+        "gauss_kuzmin_random_le_2": 0.585
+      }
+    }
+  }
+}

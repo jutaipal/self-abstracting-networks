@@ -16,6 +16,14 @@ from .adaptive_acquisition import (
     AdaptiveExplorationController,
     SourceAcquisitionRecord,
 )
+from .cross_axiom_detector import (
+    CrossRepresentationDetector,
+    CrossRepresentationReport,
+    DigitCombHit,
+    build_cross_representation_pillar,
+    build_default_constant_bank,
+    cross_representation_primitive,
+)
 from .cross_modal import (
     CrossModalBridgeReport,
     CrossModalReconciler,
@@ -274,8 +282,11 @@ __all__ = [
     "CrossModalBridgeReport",
     "CrossModalReconciler",
     "CrossModalReconciliationWorker",
+    "CrossRepresentationDetector",
+    "CrossRepresentationReport",
     "CrystalFluidConsolidator",
     "CyclicMathObject",
+    "DigitCombHit",
     "DEFAULT_ACTION_COSTS",
     "DIRECTOR_ACTION_SPACE",
     "DIRECTOR_FEATURE_NAMES",
@@ -327,8 +338,11 @@ __all__ = [
     "EmpiricalProjectionResult",
     "analyze_two_part_graph_mdl",
     "build_cross_modal_pillar",
+    "build_cross_representation_pillar",
+    "build_default_constant_bank",
     "build_long_tail_pwm_pillar",
     "build_topological_peeler_pillar",
+    "cross_representation_primitive",
     "certify_finite_horizon_expanding_shadowing",
     "certify_finite_horizon_nonlinear_shadowing",
     "compile_bounded_degree_universal",
