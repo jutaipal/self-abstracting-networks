@@ -1,0 +1,226 @@
+{
+  "731021": {
+    "edges_5": {
+      "panels": 128,
+      "hits": 128,
+      "wins": 4019
+    },
+    "continuous_additive_5": {
+      "panels": 128,
+      "hits": 128,
+      "wins": 4019
+    },
+    "exchangeable_5": {
+      "panels": 128,
+      "hits": 1,
+      "wins": 1338
+    },
+    "half_scrambled_5": {
+      "panels": 128,
+      "hits": 115,
+      "wins": 2691
+    },
+    "edges_100": {
+      "panels": 128,
+      "hits": 126,
+      "wins": 3014
+    },
+    "continuous_additive_100": {
+      "panels": 128,
+      "hits": 126,
+      "wins": 3014
+    },
+    "exchangeable_100": {
+      "panels": 128,
+      "hits": 1,
+      "wins": 1341
+    },
+    "half_scrambled_100": {
+      "panels": 128,
+      "hits": 56,
+      "wins": 2185
+    },
+    "edges_500": {
+      "panels": 128,
+      "hits": 3,
+      "wins": 1620
+    },
+    "continuous_additive_500": {
+      "panels": 128,
+      "hits": 3,
+      "wins": 1620
+    },
+    "exchangeable_500": {
+      "panels": 128,
+      "hits": 0,
+      "wins": 1318
+    },
+    "half_scrambled_500": {
+      "panels": 128,
+      "hits": 1,
+      "wins": 1444
+    },
+    "squared_edge": {
+      "panels": 128,
+      "hits": 128,
+      "wins": 4089
+    },
+    "independent_continuous": {
+      "panels": 128,
+      "hits": 0,
+      "wins": 1360
+    }
+  },
+  "731063": {
+    "edges_5": {
+      "panels": 128,
+      "hits": 128,
+      "wins": 4017
+    },
+    "continuous_additive_5": {
+      "panels": 128,
+      "hits": 128,
+      "wins": 4017
+    },
+    "exchangeable_5": {
+      "panels": 128,
+      "hits": 0,
+      "wins": 1391
+    },
+    "half_scrambled_5": {
+      "panels": 128,
+      "hits": 114,
+      "wins": 2704
+    },
+    "edges_100": {
+      "panels": 128,
+      "hits": 124,
+      "wins": 3033
+    },
+    "continuous_additive_100": {
+      "panels": 128,
+      "hits": 124,
+      "wins": 3033
+    },
+    "exchangeable_100": {
+      "panels": 128,
+      "hits": 1,
+      "wins": 1394
+    },
+    "half_scrambled_100": {
+      "panels": 128,
+      "hits": 52,
+      "wins": 2171
+    },
+    "edges_500": {
+      "panels": 128,
+      "hits": 9,
+      "wins": 1676
+    },
+    "continuous_additive_500": {
+      "panels": 128,
+      "hits": 9,
+      "wins": 1676
+    },
+    "exchangeable_500": {
+      "panels": 128,
+      "hits": 1,
+      "wins": 1341
+    },
+    "half_scrambled_500": {
+      "panels": 128,
+      "hits": 4,
+      "wins": 1532
+    },
+    "squared_edge": {
+      "panels": 128,
+      "hits": 128,
+      "wins": 4086
+    },
+    "independent_continuous": {
+      "panels": 128,
+      "hits": 1,
+      "wins": 1342
+    }
+  },
+  "H": {
+    "classified_observed": 97,
+    "primary": {
+      "n": 3,
+      "wins": 2,
+      "conditional_tail": 0.2592592592592592,
+      "reject_exchangeability": false,
+      "median_abs_error_cm_inv": [
+        7.3e-05,
+        41129.788372,
+        0.082582
+      ]
+    },
+    "no_duplicate_wavelength": {
+      "n": 2,
+      "wins": 2,
+      "conditional_tail": 0.1111111111111111,
+      "reject_exchangeability": false,
+      "median_abs_error_cm_inv": [
+        4.25e-05,
+        20564.9918875,
+        0.0772725
+      ]
+    },
+    "by_reference": {
+      "groups": 2,
+      "sizes": [
+        1,
+        2
+      ],
+      "tail": 0.3333333333333333
+    },
+    "shuffled_mean_wins": 0.9970703125,
+    "shuffled_calls": 0,
+    "alternative_wins": [
+      2,
+      0,
+      1
+    ]
+  },
+  "Fe": {
+    "classified_observed": 9672,
+    "primary": {
+      "n": 123,
+      "wins": 121,
+      "conditional_tail": 6.236490151208712e-55,
+      "reject_exchangeability": true,
+      "median_abs_error_cm_inv": [
+        0.006754,
+        1362.320765,
+        1127.608469
+      ]
+    },
+    "no_duplicate_wavelength": {
+      "n": 90,
+      "wins": 90,
+      "conditional_tail": 1.1457426376713141e-43,
+      "reject_exchangeability": true,
+      "median_abs_error_cm_inv": [
+        0.0062575,
+        1740.8732635,
+        1423.578867
+      ]
+    },
+    "by_reference": {
+      "groups": 2,
+      "sizes": [
+        1,
+        122
+      ],
+      "tail": 0.3333333333333333
+    },
+    "shuffled_mean_wins": 40.0234375,
+    "shuffled_calls": 2,
+    "alternative_wins": [
+      121,
+      0,
+      0
+    ]
+  }
+}

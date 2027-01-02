@@ -1,0 +1,11 @@
+{
+  "ame2020_mass.txt": "https://www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt",
+  "gwtc_catalog.json": "https://gwosc.org/eventapi/json/GWTC/",
+  "nasa_exoplanets.json": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name,hostname,disc_year,pl_orbper,pl_orbsmax,pl_orbeccen,st_mass,st_teff,st_met,pl_bmasse,pl_rade,pl_bmassprov+from+pscomppars&format=json",
+  "nist_HI_levels.csv": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?de=0&spectrum=H+I&submit=Retrieve+Data&units=0&format=2&output=0&page_size=15&multiplet_ordered=0&level_out=on&temp=&unc_out=1&biblio=on",
+  "nist_FeI_levels.csv": "https://physics.nist.gov/cgi-bin/ASD/energy1.pl?de=0&spectrum=Fe+I&submit=Retrieve+Data&units=0&format=2&output=0&page_size=15&multiplet_ordered=0&level_out=on&temp=&unc_out=1&biblio=on",
+  "HI_lines.csv": "https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&limits_type=0&low_w=&upp_w=&unit=1&submit=Retrieve+Data&de=0&format=2&line_out=0&remove_js=on&no_spaces=on&page_size=15&show_obs_wl=1&show_calc_wl=1&unc_out=1&order_out=0&max_low_enrg=&show_av=3&max_upp_enrg=&tsb_value=0&min_str=&A_out=0&intens_out=on&allowed_out=1&forbid_out=1&conf_out=on&term_out=on&enrg_out=on&J_out=on&bibrefs=1",
+  "FeI_lines.csv": "https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=Fe+I&limits_type=0&low_w=&upp_w=&unit=1&submit=Retrieve+Data&de=0&format=2&line_out=0&remove_js=on&no_spaces=on&page_size=15&show_obs_wl=1&show_calc_wl=1&unc_out=1&order_out=0&max_low_enrg=&show_av=3&max_upp_enrg=&tsb_value=0&min_str=&A_out=0&intens_out=on&allowed_out=1&forbid_out=1&conf_out=on&term_out=on&enrg_out=on&J_out=on&bibrefs=1",
+  "H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5",
+  "L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5"
+}
