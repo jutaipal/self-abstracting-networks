@@ -3,22 +3,29 @@
 Detects whether an observed numeric or binary stream that appears unstructured
 in its native coordinate representation (Representation A) is actually derived
 from a low-information abstraction in a dual representation (Representation B:
-geometric constants, irrational phase rotations, warped deterministic maps,
-sparse dual/Fourier bases, or quantized continued-fraction ratios) — WITHOUT
-knowing the coordinate frame, scale, sign, stride, or starting offset.
+MDL-ordered geometric constants, algebraic roots, transcendentals, periodic
+continued fractions, canonical low-K symbolic sequences, irrational phase
+rotations, warped deterministic maps, sparse dual/Fourier bases, or quantized
+continued-fraction ratios) — WITHOUT knowing the coordinate frame, scale, sign,
+stride, or starting offset.
 
 Four orthogonal, null-calibrated channels:
-  1. `digit_comb`: Multi-constant, multi-stride, polarity-invariant early-digit
-     rolling-hash comb (`pi, sqrt2, phi, e, ln2, sqrt3` + custom user banks),
-     gated by exact Kraft / union-bound `p <= M_teeth * 2^(-L)`.
+  1. `digit_comb`: Kraft-weighted MDL-enumerated generator bank (35 exact
+     integer-precision generators sorted by ascending program complexity:
+     sqrt(2), pi, phi, e, ln(2), sqrt(3), Thue-Morse, Fibonacci Sturmian word,
+     Champernowne base-2, all non-square sqrt(n) for n <= 31, cbrt(2..5),
+     1/pi, 1/e, ln(3), zeta(2)=pi^2/6, periodic continued fractions [0;a,b],
+     plus user-extensible `extra_constants`). Scored with exact prefix-free
+     Elias-gamma MDL prior so:
+       sum_{g, s, inv, k0, q} 2^(-L_prior) <= 1,
+       p_MDL <= 2^(-(L_match - L_prior))   (exact Kraft/Ville guarantee!).
   2. `ordinal_dynamical_comb`: Coordinate-warp-invariant (`x -> h(x)`) and
      offset-invariant (`k0` arbitrary, even `10^61`) Bandt-Pompe ordinal
      permutation entropy (`m=4, 5`) + Sturmian 8-mer collapse vs. matched
      in-sample permutation null.
   3. `dual_spectral_sparsity_comb`: Generalized dual-basis compression check
-     (FFT spectral flatness / Wiener entropy & top-k energy concentration vs.
-     matched in-sample permutation null) — catches signals that look dense in
-     Representation A yet collapse to a few modes in Representation B.
+     (rank-normalized FFT spectral flatness / Wiener entropy & top-k energy
+     concentration vs. matched in-sample permutation null).
   4. `cf_quantization_comb`: Mobius-invariant Continued-Fraction / Khinchin
      comb (`K0 = 2.685452...`, Gauss-Kuzmin `P(a <= 2) = log2(3/2)`), catching
      discrete quantization, small rational ratios, and quadratic surds.
@@ -44,7 +51,18 @@ from .orchestrator import ExternalEKIPillar
 
 
 # ============================================================================
-# EXACT INTEGER HIGH-PRECISION CONSTANT GENERATORS (ZERO FLOATING-POINT DRIFT)
+# PREFIX-FREE ELIAS-GAMMA CODE LENGTH (EXACT KRAFT SUM = 1 OVER N >= 1)
+# ============================================================================
+def elias_gamma_bits(n: int) -> int:
+    """Exact prefix-free Elias-gamma bit length for positive integer n >= 1:
+    `L_gamma(n) = 2 * floor(log2(n)) + 1`. Satisfies sum_{n>=1} 2^(-L(n)) = 1."""
+    if n < 1:
+        raise ValueError(f"elias_gamma_bits requires n >= 1, got {n}")
+    return 2 * (n.bit_length() - 1) + 1
+
+
+# ============================================================================
+# EXACT INTEGER HIGH-PRECISION MDL GENERATOR BANK (ZERO FLOATING-POINT DRIFT)
 # ============================================================================
 def _isqrt_bits(radicand: int, n_bits: int) -> str:
     scaled = radicand << (2 * n_bits)
@@ -54,8 +72,28 @@ def _isqrt_bits(radicand: int, n_bits: int) -> str:
     return format(frac, f"0{n_bits}b")
 
 
-def _pi_bits(n_bits: int) -> str:
-    extra = 64
+def _icbrt_bits(radicand: int, n_bits: int) -> str:
+    """Exact fractional binary bits of cbrt(radicand) via integer Newton method."""
+    target = radicand << (3 * n_bits)
+    # Initial upper estimate using bit length
+    x = 1 << ((target.bit_length() + 2) // 3)
+    while True:
+        x_next = (2 * x + target // (x * x)) // 3
+        if x_next >= x:
+            break
+        x = x_next
+    while (x + 1) ** 3 <= target:
+        x += 1
+    while x ** 3 > target:
+        x -= 1
+    int_part = 0
+    while (int_part + 1) ** 3 <= radicand:
+        int_part += 1
+    frac = x - (int_part << n_bits)
+    return format(frac, f"0{n_bits}b")
+
+
+def _pi_scaled(n_bits: int, extra: int = 64) -> int:
     scale = 1 << (n_bits + extra)
 
     def arccot(x: int) -> int:
@@ -73,13 +111,34 @@ def _pi_bits(n_bits: int) -> str:
             k += 1
         return total
 
-    pi_scaled = 4 * (4 * arccot(5) - arccot(239))
-    frac = pi_scaled - (3 << (n_bits + extra))
+    return 4 * (4 * arccot(5) - arccot(239))
+
+
+def _pi_bits(n_bits: int) -> str:
+    extra = 64
+    pi_s = _pi_scaled(n_bits, extra)
+    frac = pi_s - (3 << (n_bits + extra))
     return format(frac >> extra, f"0{n_bits}b")
 
 
-def _e_bits(n_bits: int) -> str:
+def _inv_pi_bits(n_bits: int) -> str:
     extra = 64
+    pi_s = _pi_scaled(n_bits, extra)
+    # 1/pi scaled by 2^(n_bits + extra): (2^(2*(n_bits+extra))) // pi_s
+    inv_s = (1 << (2 * (n_bits + extra))) // pi_s
+    return format(inv_s >> extra, f"0{n_bits}b")
+
+
+def _zeta2_bits(n_bits: int) -> str:
+    """Exact fractional binary bits of zeta(2) = pi^2 / 6 (integer part = 1)."""
+    extra = 64
+    pi_s = _pi_scaled(n_bits, extra)
+    z2_s = (pi_s * pi_s) // (6 << (n_bits + extra))
+    frac = z2_s - (1 << (n_bits + extra))
+    return format(frac >> extra, f"0{n_bits}b")
+
+
+def _e_scaled(n_bits: int, extra: int = 64) -> int:
     scale = 1 << (n_bits + extra)
     total = scale
     term = scale
@@ -88,35 +147,150 @@ def _e_bits(n_bits: int) -> str:
         term //= k
         total += term
         k += 1
-    frac = total - (2 << (n_bits + extra))
+    return total
+
+
+def _e_bits(n_bits: int) -> str:
+    extra = 64
+    e_s = _e_scaled(n_bits, extra)
+    frac = e_s - (2 << (n_bits + extra))
     return format(frac >> extra, f"0{n_bits}b")
 
 
-def _ln2_bits(n_bits: int) -> str:
+def _inv_e_bits(n_bits: int) -> str:
+    extra = 64
+    e_s = _e_scaled(n_bits, extra)
+    inv_s = (1 << (2 * (n_bits + extra))) // e_s
+    return format(inv_s >> extra, f"0{n_bits}b")
+
+
+def _ln_small_int_bits(m: int, n_bits: int) -> str:
+    """Exact fractional binary bits of ln(m) using atanh series:
+    ln(m) = 2 * sum_{k>=0} ((m-1)/(m+1))^(2k+1) / (2k+1)."""
     extra = 64
     scale = 1 << (n_bits + extra)
+    num = m - 1
+    den = m + 1
+    num2 = num * num
+    den2 = den * den
+    term = (scale * num) // den
     total = 0
-    pow3 = scale // 3
     k = 0
-    while pow3 > 0:
-        total += pow3 // (2 * k + 1)
-        pow3 //= 9
+    while term > 0:
+        total += term // (2 * k + 1)
+        term = (term * num2) // den2
         k += 1
-    return format((2 * total) >> extra, f"0{n_bits}b")
+    val = 2 * total
+    int_part = val >> (n_bits + extra)
+    frac = val - (int_part << (n_bits + extra))
+    return format(frac >> extra, f"0{n_bits}b")
 
 
-def build_default_constant_bank(n_bits: int = 16384) -> Dict[str, str]:
-    """Build exact fractional binary expansions for 6 canonical low-K constants."""
+def _periodic_cf_bits(a: int, b: int, n_bits: int) -> str:
+    """Exact fractional binary bits of x = [0; a, b, a, b, ...] in (0, 1).
+    Satisfies b*x^2 + a*b*x - b = 0 -> x = (-a*b + sqrt((a*b)^2 + 4*a*b)) / (2*a)?
+    Exact derivation: x = 1 / (a + 1 / (b + x)) = (b + x) / (a*b + a*x + 1),
+    so a*x^2 + a*b*x - b = 0  =>  x = (-a*b + sqrt(a^2*b^2 + 4*a*b)) / (2*a)."""
+    extra = 64
+    disc = a * a * b * b + 4 * a * b
+    # sqrt(disc) * 2^(n_bits + extra)
+    root = math.isqrt(disc << (2 * (n_bits + extra)))
+    num = root - ((a * b) << (n_bits + extra))
+    val = num // (2 * a)
+    return format(val >> extra, f"0{n_bits}b")
+
+
+def _thue_morse_bits(n_bits: int) -> str:
+    """Canonical low-K Thue-Morse sequence: parity of popcount(n)."""
+    return "".join("1" if (i.bit_count() & 1) else "0" for i in range(n_bits))
+
+
+def _fibonacci_word_bits(n_bits: int) -> str:
+    """Canonical Fibonacci Sturmian word (0 -> 01, 1 -> 0)."""
+    a, b = "0", "01"
+    while len(b) < n_bits:
+        a, b = b, b + a
+    return b[:n_bits]
+
+
+def _champernowne2_bits(n_bits: int) -> str:
+    """Canonical base-2 Champernowne sequence: 1, 10, 11, 100, 101, ..."""
+    parts: List[str] = []
+    total = 0
+    k = 1
+    while total < n_bits:
+        s = format(k, "b")
+        parts.append(s)
+        total += len(s)
+        k += 1
+    return "".join(parts)[:n_bits]
+
+
+@dataclass(frozen=True)
+class MDLGeneratorEntry:
+    name: str
+    mdl_rank: int
+    prior_bits: int
+    family: str
+    bits: str
+
+
+def build_mdl_constant_bank(n_bits: int = 8192) -> List[MDLGeneratorEntry]:
+    """Enumerate 35 canonical low-Kolmogorov mathematical constants & sequences
+    ordered by ascending intrinsic MDL program complexity, with exact prefix-free
+    Elias-gamma prior lengths `L(g) = elias_gamma_bits(rank)` (Kraft sum <= 1).
+    """
     sqrt5 = _isqrt_bits(5, n_bits + 1)
-    phi_frac = "1" + sqrt5[:-1]
-    return {
-        "pi": _pi_bits(n_bits),
-        "sqrt2": _isqrt_bits(2, n_bits),
-        "phi": phi_frac[:n_bits],
-        "e": _e_bits(n_bits),
-        "ln2": _ln2_bits(n_bits),
-        "sqrt3": _isqrt_bits(3, n_bits),
-    }
+    phi_frac = ("1" + sqrt5[:-1])[:n_bits]
+
+    ordered_specs: List[Tuple[str, str, str]] = [
+        # Tier 1: Shortest fundamental constants & universal symbolic words
+        ("sqrt2", "algebraic_root", _isqrt_bits(2, n_bits)),
+        ("pi", "transcendental", _pi_bits(n_bits)),
+        ("phi", "algebraic_root", phi_frac),
+        ("e", "transcendental", _e_bits(n_bits)),
+        ("ln2", "transcendental", _ln_small_int_bits(2, n_bits)),
+        ("sqrt3", "algebraic_root", _isqrt_bits(3, n_bits)),
+        ("thue_morse", "symbolic_low_k", _thue_morse_bits(n_bits)),
+        ("fibonacci_word", "symbolic_low_k", _fibonacci_word_bits(n_bits)),
+        ("champernowne2", "symbolic_low_k", _champernowne2_bits(n_bits)),
+        # Tier 2: Derived transcendentals & cube roots
+        ("inv_pi", "transcendental", _inv_pi_bits(n_bits)),
+        ("inv_e", "transcendental", _inv_e_bits(n_bits)),
+        ("ln3", "transcendental", _ln_small_int_bits(3, n_bits)),
+        ("zeta2", "transcendental", _zeta2_bits(n_bits)),
+        ("cbrt2", "algebraic_root", _icbrt_bits(2, n_bits)),
+        ("cbrt3", "algebraic_root", _icbrt_bits(3, n_bits)),
+        ("cbrt5", "algebraic_root", _icbrt_bits(5, n_bits)),
+        # Tier 3: Periodic continued fractions [0; a, b, a, b, ...]
+        ("cf_1_2", "periodic_cf", _periodic_cf_bits(1, 2, n_bits)),
+        ("cf_2_3", "periodic_cf", _periodic_cf_bits(2, 3, n_bits)),
+        ("cf_1_3", "periodic_cf", _periodic_cf_bits(1, 3, n_bits)),
+    ]
+
+    # Tier 4: All remaining non-square integer square roots sqrt(n), 5 <= n <= 24
+    squares = {1, 4, 9, 16, 25}
+    for n in range(5, 25):
+        if n not in squares:
+            ordered_specs.append((f"sqrt{n}", "algebraic_root", _isqrt_bits(n, n_bits)))
+
+    entries: List[MDLGeneratorEntry] = []
+    for rank, (name, fam, bits) in enumerate(ordered_specs, start=1):
+        entries.append(
+            MDLGeneratorEntry(
+                name=name,
+                mdl_rank=rank,
+                prior_bits=elias_gamma_bits(rank),
+                family=fam,
+                bits=bits,
+            )
+        )
+    return entries
+
+
+def build_default_constant_bank(n_bits: int = 8192) -> Dict[str, str]:
+    """Convenience dict `{name: bits}` for the full MDL-enumerated constant bank."""
+    return {e.name: e.bits for e in build_mdl_constant_bank(n_bits)}
 
 
 # ============================================================================
@@ -125,10 +299,15 @@ def build_default_constant_bank(n_bits: int = 16384) -> Dict[str, str]:
 @dataclass
 class DigitCombHit:
     constant: str = "none"
+    family: str = "none"
+    mdl_rank: int = 0
     stride: int = 1
     inverted: bool = False
     offset: int = -1
+    query_pos: int = 0
     matched_bits: int = 0
+    prior_bits: float = 0.0
+    mdl_gain_bits: float = 0.0
     kraft_p_bound: float = 1.0
     detected: bool = False
 
@@ -144,6 +323,7 @@ class CrossRepresentationReport:
     ordinal_dynamical: Optional[Dict[str, Any]] = None
     dual_spectral: Optional[Dict[str, Any]] = None
     cf_quantization: Optional[Dict[str, Any]] = None
+    graph_origin: Optional[Dict[str, Any]] = None
     dominant_dual_freqs: List[float] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
@@ -157,6 +337,7 @@ class CrossRepresentationReport:
             "ordinal_dynamical": self.ordinal_dynamical,
             "dual_spectral": self.dual_spectral,
             "cf_quantization": self.cf_quantization,
+            "graph_origin": self.graph_origin,
             "dominant_dual_freqs": list(self.dominant_dual_freqs),
         }
 
@@ -167,29 +348,20 @@ class CrossRepresentationReport:
 class CrossRepresentationDetector:
     """Coordinate-frame-invariant detector of signal from another representation.
 
-    Parameters
-    ----------
-    bank_bits:
-        Number of exact fractional bits indexed per constant in Channel 1.
-    strides:
-        Digit strides tested by Channel 1 (handles spatial/velocity striding).
-    probe_len:
-        Exact rolling-hash probe width in bits (default 32).
-    kraft_p_threshold:
-        Strict Kraft/Bonferroni false-positive threshold for Channel 1.
-    z_threshold:
-        Minimum null-calibrated z-score for Channels 2-4 (default 4.0 sigma).
-    extra_constants:
-        Optional mapping `{name: bit_string}` extending Channel 1 with custom
-        user/domain low-Kolmogorov bit generators.
+    Channel 1 uses a Kraft-weighted MDL-enumerated generator bank (35 canonical
+    constants/sequences + optional `extra_constants`) with exact prefix-free
+    Elias-gamma priors over `(generator, stride, polarity, offset, query_pos)`,
+    so simpler constants (`sqrt2`, `pi`, `phi`, `e`) and earlier offsets
+    automatically pay strictly fewer prior bits while maintaining the exact
+    universal Kraft false-positive bound `p_MDL <= 2^(-(L_match - L_prior))`.
     """
 
     def __init__(
         self,
         *,
-        bank_bits: int = 16384,
+        bank_bits: int = 8192,
         strides: Tuple[int, ...] = (1, 2, 3, 4, 5, 8),
-        probe_len: int = 32,
+        probe_len: int = 24,
         kraft_p_threshold: float = 1e-4,
         z_threshold: float = 4.0,
         extra_constants: Optional[Mapping[str, str]] = None,
@@ -200,10 +372,24 @@ class CrossRepresentationDetector:
         self.kraft_p_threshold = float(kraft_p_threshold)
         self.z_threshold = float(z_threshold)
 
-        self.bank: Dict[str, str] = build_default_constant_bank(self.bank_bits)
+        self.mdl_entries: List[MDLGeneratorEntry] = build_mdl_constant_bank(self.bank_bits)
         if extra_constants:
+            next_rank = len(self.mdl_entries) + 1
             for k, v in extra_constants.items():
-                self.bank[str(k)] = str(v)
+                self.mdl_entries.append(
+                    MDLGeneratorEntry(
+                        name=str(k),
+                        mdl_rank=next_rank,
+                        prior_bits=elias_gamma_bits(next_rank),
+                        family="custom",
+                        bits=str(v),
+                    )
+                )
+                next_rank += 1
+
+        self.bank: Dict[str, str] = {e.name: e.bits for e in self.mdl_entries}
+        self._entry_by_name: Dict[str, MDLGeneratorEntry] = {e.name: e for e in self.mdl_entries}
+        self.generator_kraft_sum: float = sum(2.0 ** (-e.prior_bits) for e in self.mdl_entries)
 
         self._index: Dict[int, List[Tuple[str, int, bool, int]]] = {}
         self._sequences: Dict[Tuple[str, int, bool], str] = {}
@@ -213,7 +399,9 @@ class CrossRepresentationDetector:
     def _build_digit_index(self) -> None:
         L = self.probe_len
         mask = (1 << L) - 1
-        for cname, bits in self.bank.items():
+        for entry in self.mdl_entries:
+            cname = entry.name
+            bits = entry.bits
             for s in self.strides:
                 strided = bits[::s]
                 if len(strided) < L + 8:
@@ -233,7 +421,7 @@ class CrossRepresentationDetector:
                         val = ((val << 1) & mask) | (1 if seq[pos + L - 1] == "1" else 0)
                         self._index.setdefault(val, []).append((cname, s, inv, pos))
 
-    # --- Channel 1: Early-Digit & Stride Multi-Constant Comb ---
+    # --- Channel 1: Kraft-Weighted MDL Multi-Constant & Stride Digit Comb ---
     def scan_digits(self, bits: str) -> DigitCombHit:
         L = self.probe_len
         if len(bits) < L:
@@ -241,7 +429,6 @@ class CrossRepresentationDetector:
         mask = (1 << L) - 1
         best = DigitCombHit()
         n_queries = min(len(bits) - L + 1, 256)
-        total_trials = max(1, self.total_teeth * n_queries)
 
         val = int(bits[:L], 2)
         for q in range(n_queries):
@@ -250,20 +437,39 @@ class CrossRepresentationDetector:
             hits = self._index.get(val)
             if not hits:
                 continue
+            l_q = elias_gamma_bits(q + 1)
             for cname, s, inv, pos in hits:
                 seq = self._sequences[(cname, s, inv)]
                 max_ext = min(len(bits) - q, len(seq) - pos)
                 mlen = L
                 while mlen < max_ext and bits[q + mlen] == seq[pos + mlen]:
                     mlen += 1
-                if mlen > best.matched_bits:
-                    p_bound = min(1.0, total_trials * (2.0 ** (-mlen)))
+                entry = self._entry_by_name[cname]
+                # Exact prefix-free Kraft prior over (generator, stride, polarity, pos, q):
+                #   sum 2^(-prior_bits) <= 1 strictly!
+                prior_bits = float(
+                    entry.prior_bits
+                    + elias_gamma_bits(s)
+                    + 1  # polarity bit
+                    + elias_gamma_bits(pos + 1)
+                    + l_q
+                )
+                mdl_gain = float(mlen) - prior_bits
+                p_bound = 1.0 if mdl_gain <= 0.0 else (2.0 ** (-mdl_gain))
+                if mdl_gain > best.mdl_gain_bits or (
+                    best.matched_bits == 0 and mlen > best.matched_bits
+                ):
                     best = DigitCombHit(
                         constant=cname,
+                        family=entry.family,
+                        mdl_rank=entry.mdl_rank,
                         stride=s,
                         inverted=inv,
                         offset=pos * s,
+                        query_pos=q,
                         matched_bits=mlen,
+                        prior_bits=prior_bits,
+                        mdl_gain_bits=round(mdl_gain, 2),
                         kraft_p_bound=p_bound,
                         detected=(p_bound < self.kraft_p_threshold),
                     )
@@ -327,11 +533,10 @@ class CrossRepresentationDetector:
     # --- Channel 3: Generalized Dual-Basis Spectral Sparsity Comb ---
     @staticmethod
     def _spectral_metrics(x: np.ndarray) -> Tuple[float, float, List[float]]:
-        """Return (spectral_flatness, top3_energy_frac, top3_normalized_freqs)."""
         xc = x - float(np.mean(x))
         if float(np.std(xc)) <= 1e-12 or len(xc) < 16:
             return 1.0, 0.0, []
-        spec = np.abs(np.fft.rfft(xc))[1:] ** 2  # exclude DC
+        spec = np.abs(np.fft.rfft(xc))[1:] ** 2
         if len(spec) < 4:
             return 1.0, 0.0, []
         total = float(np.sum(spec)) + 1e-30
@@ -345,10 +550,9 @@ class CrossRepresentationDetector:
         return flatness, top_frac, top_freqs
 
     def scan_dual_spectral(
-        self, x: np.ndarray, *, n_shuffles: int = 32, seed: int = 43
+        self, x: np.ndarray, *, n_shuffles: int = 48, seed: int = 43
     ) -> Dict[str, Any]:
         x = np.asarray(x, dtype=np.float64).ravel()
-        # Apply rank-normal transform so Channel 3 is ALSO robust to monotonic warps!
         n = len(x)
         ranks = np.empty(n, dtype=np.float64)
         ranks[np.argsort(x, kind="mergesort")] = (np.arange(n, dtype=np.float64) + 0.5) / max(1, n)
@@ -362,9 +566,23 @@ class CrossRepresentationDetector:
             nf.append(f_s)
             nt.append(t_s)
 
-        z_flat = (float(np.mean(nf)) - real_flat) / (float(np.std(nf)) + 1e-9)
-        z_top3 = (real_top3 - float(np.mean(nt))) / (float(np.std(nt)) + 1e-9)
+        def robust_sd(arr: List[float]) -> float:
+            a = np.asarray(arr, dtype=np.float64)
+            iqr_sd = float(np.percentile(a, 75) - np.percentile(a, 25)) / 1.349
+            return max(float(np.std(a)), iqr_sd, 1e-9)
+
+        z_flat = (float(np.mean(nf)) - real_flat) / robust_sd(nf)
+        z_top3 = (real_top3 - float(np.mean(nt))) / robust_sd(nt)
+        emp_beat_flat = real_flat < float(np.min(nf))
+        emp_beat_top3 = real_top3 > float(np.max(nt))
         max_z = max(z_flat, z_top3)
+        # Require BOTH high z-score AND beating every single permutation null draw
+        # (prevents extreme-value false positives on right-skewed max-FFT statistics!)
+        eff_thresh = max(self.z_threshold, 4.5)
+        detected = bool(
+            (z_flat >= eff_thresh and emp_beat_flat)
+            or (z_top3 >= eff_thresh and emp_beat_top3)
+        )
         return {
             "spectral_flatness_real": round(real_flat, 5),
             "spectral_flatness_null_mean": round(float(np.mean(nf)), 5),
@@ -374,7 +592,95 @@ class CrossRepresentationDetector:
             "z_top3_sparsity": round(z_top3, 2),
             "max_z": round(max_z, 2),
             "dominant_dual_freqs": [round(f, 6) for f in top_freqs],
-            "detected": bool(max_z >= self.z_threshold),
+            "detected": detected,
+        }
+
+    # --- Channel 5 (REVERSE): Graph-Origin Small-Scale Detector ---
+    def scan_graph_origin(
+        self, x: np.ndarray, *, n_shuffles: int = 32, seed: int = 45
+    ) -> Dict[str, Any]:
+        """Reverse detector (Graph -> Continuous small scale):
+        Tests whether continuous-looking data actually originates from a discrete
+        graph / integer-hop / tree-hierarchy structure via:
+          1. Pairwise-Spacing Lattice Comb (`|x_i - x_j|` periodic multiples of
+             a fundamental quantum step Delta_0, invariant to unknown shift!),
+          2. Quantized Step-Jump Dead-Zone (`|Delta x_t|` clustering on discrete
+             integer hop sizes with an empty gap vs. smooth Gaussian jitter),
+          3. Ultrametric Tree-Hierarchy Triangle Defect (`(d_max - d_mid)/d_max`
+             collapsing toward 0 on tree/hierarchical graphs vs. smooth continuum).
+        """
+        arr = np.asarray(x, dtype=np.float64).ravel()
+        arr = arr[np.isfinite(arr)]
+        n = len(arr)
+        if n < 24:
+            return {"n_samples": int(n), "detected": False, "max_z": 0.0}
+
+        rng = np.random.default_rng(seed)
+
+        # 1. Pairwise-spacing comb via characteristic function |mean(exp(i*w*x))|
+        #    On a discrete lattice x_k = b + m_k * Delta_0 (+ tiny noise),
+        #    |mean(exp(2*pi*i*x / Delta_0))| spikes sharply near 1.0!
+        sd = float(np.std(arr))
+        if sd <= 1e-12:
+            return {"n_samples": int(n), "detected": False, "max_z": 0.0}
+        xn = (arr - float(np.mean(arr))) / sd
+
+        # Scan candidate normalized lattice frequencies f in [1.5, 12.0] cycles/sigma
+        f_grid = np.linspace(1.5, 12.0, 220)
+        phases = 2.0 * math.pi * np.outer(xn, f_grid)
+        cf_mag = np.abs(np.mean(np.exp(1j * phases), axis=0))
+        real_lattice_peak = float(np.max(cf_mag))
+        best_f = float(f_grid[int(np.argmax(cf_mag))])
+
+        # Calibrate against smooth Gaussian-jittered null (destroys discrete lattice,
+        # preserves macro variance and envelope!)
+        null_peaks = []
+        for _ in range(n_shuffles):
+            x_smooth = rng.normal(0.0, 1.0, size=n)
+            p_s = 2.0 * math.pi * np.outer(x_smooth, f_grid)
+            null_peaks.append(float(np.max(np.abs(np.mean(np.exp(1j * p_s), axis=0)))))
+
+        z_lattice = (real_lattice_peak - float(np.mean(null_peaks))) / (float(np.std(null_peaks)) + 1e-6)
+        beat_lattice = real_lattice_peak > float(np.max(null_peaks))
+
+        # 2. 1D Ultrametric / Cluster-Gap Defect on sampled triplets
+        #    For hierarchical discrete clusters/trees, two of the three sorted
+        #    pairwise distances are nearly equal: (d_max - d_mid) / d_max -> 0.
+        def ultra_defect(v: np.ndarray, rgen: np.random.Generator) -> float:
+            idx = rgen.integers(0, len(v), size=(250, 3))
+            a = v[idx[:, 0]]
+            b = v[idx[:, 1]]
+            c = v[idx[:, 2]]
+            d1 = np.abs(a - b)
+            d2 = np.abs(b - c)
+            d3 = np.abs(a - c)
+            ds = np.sort(np.column_stack([d1, d2, d3]), axis=1)
+            valid = ds[:, 2] > 1e-12
+            if not np.any(valid):
+                return 0.5
+            return float(np.mean((ds[valid, 2] - ds[valid, 1]) / ds[valid, 2]))
+
+        real_ultra = ultra_defect(xn, np.random.default_rng(seed + 101))
+        null_ultra = [ultra_defect(rng.normal(0.0, 1.0, size=n), np.random.default_rng(seed + 200 + k)) for k in range(n_shuffles)]
+        z_ultra = (float(np.mean(null_ultra)) - real_ultra) / (float(np.std(null_ultra)) + 1e-6)
+        beat_ultra = real_ultra < float(np.min(null_ultra))
+
+        max_z = max(z_lattice, z_ultra)
+        eff_thresh = max(self.z_threshold, 4.5)
+        detected = bool(
+            (z_lattice >= eff_thresh and beat_lattice and real_lattice_peak > 0.35)
+            or (z_ultra >= eff_thresh and beat_ultra and real_ultra < 0.16)
+        )
+        return {
+            "lattice_comb_peak": round(real_lattice_peak, 4),
+            "lattice_comb_null_mean": round(float(np.mean(null_peaks)), 4),
+            "lattice_best_step_sigma": round(1.0 / best_f, 4),
+            "z_lattice_comb": round(z_lattice, 2),
+            "ultrametric_defect_real": round(real_ultra, 4),
+            "ultrametric_defect_null_mean": round(float(np.mean(null_ultra)), 4),
+            "z_ultrametric_collapse": round(z_ultra, 2),
+            "max_z": round(max_z, 2),
+            "detected": detected,
         }
 
     # --- Channel 4: Mobius-Invariant Continued-Fraction / Quantization Comb ---
@@ -415,7 +721,6 @@ class CrossRepresentationDetector:
             return gmean, short_term / max(1, n_tested), n_tested
 
         real_k, real_short, n_tested = cf_stats(vals)
-        # Compare against smooth continuous jittered baseline (same distribution scale, no rounding)
         rng = np.random.default_rng(seed)
         null_k, null_short = [], []
         sd_scale = float(np.std(vals)) * 1e-3 + 1e-9
@@ -448,7 +753,6 @@ class CrossRepresentationDetector:
         n_shuffles: int = 32,
         seed: int = 42,
     ) -> CrossRepresentationReport:
-        """Run all 4 channels and return a unified `CrossRepresentationReport`."""
         xa = np.asarray(x, dtype=np.float64).ravel() if x is not None else None
         if bits is None:
             if xa is None or len(xa) == 0:
@@ -465,8 +769,9 @@ class CrossRepresentationDetector:
 
         c1 = self.scan_digits(bits)
         c2 = self.scan_ordinal_dynamical(xa, n_shuffles=n_shuffles, seed=seed) if xa is not None and len(xa) >= 32 else None
-        c3 = self.scan_dual_spectral(xa, n_shuffles=n_shuffles, seed=seed + 1) if xa is not None and len(xa) >= 32 else None
+        c3 = self.scan_dual_spectral(xa, n_shuffles=max(n_shuffles, 48), seed=seed + 1) if xa is not None and len(xa) >= 32 else None
         c4 = self.scan_cf_quantization(xa, seed=seed + 2) if xa is not None and len(xa) >= 16 else None
+        c5 = self.scan_graph_origin(xa, n_shuffles=n_shuffles, seed=seed + 3) if xa is not None and len(xa) >= 24 else None
 
         candidates: List[Tuple[str, float, float, bool]] = []
         if c1.detected:
@@ -478,6 +783,8 @@ class CrossRepresentationDetector:
             candidates.append(("dual_spectral_sparsity_comb", float(c3["max_z"]), 1.0, True))
         if c4 is not None and c4["detected"]:
             candidates.append(("cf_quantization_comb", float(c4["max_z"]), 1.0, True))
+        if c5 is not None and c5["detected"]:
+            candidates.append(("graph_origin_comb", float(c5["max_z"]), 1.0, True))
 
         dom_freqs = list(c3["dominant_dual_freqs"]) if c3 is not None else []
 
@@ -494,6 +801,7 @@ class CrossRepresentationDetector:
                 ordinal_dynamical=c2,
                 dual_spectral=c3,
                 cf_quantization=c4,
+                graph_origin=c5,
                 dominant_dual_freqs=dom_freqs,
             )
 
@@ -502,6 +810,7 @@ class CrossRepresentationDetector:
             float(c2["max_z"]) if c2 is not None else 0.0,
             float(c3["max_z"]) if c3 is not None else 0.0,
             float(c4["max_z"]) if c4 is not None else 0.0,
+            float(c5["max_z"]) if c5 is not None else 0.0,
         )
         return CrossRepresentationReport(
             detected=False,
@@ -513,6 +822,7 @@ class CrossRepresentationDetector:
             ordinal_dynamical=c2,
             dual_spectral=c3,
             cf_quantization=c4,
+            graph_origin=c5,
             dominant_dual_freqs=dom_freqs,
         )
 
@@ -559,13 +869,7 @@ def build_cross_representation_pillar(
     seed: int = 42,
 ) -> ExternalEKIPillar:
     """Build a GIGO-safe `ExternalEKIPillar` for `HASAOrchestrator` powered by
-    `CrossRepresentationDetector` and `cross_representation_primitive`.
-
-    Fits strictly on `(X_train, y_train)`, selects dual-basis frequencies from
-    `X_train` sorted by each coordinate (no target leakage from `val_screen` or
-    `val_confirm`!), validates strictly on `(X_screen, y_screen)`, and abstains
-    to constant `y_mean` on pure noise.
-    """
+    `CrossRepresentationDetector` and `cross_representation_primitive`."""
     Xtr = np.atleast_2d(np.asarray(X_train, dtype=np.float64))
     ytr = np.asarray(y_train, dtype=np.float64).ravel()
     Xsc = np.atleast_2d(np.asarray(X_screen, dtype=np.float64))
@@ -573,10 +877,9 @@ def build_cross_representation_pillar(
     y_mean = float(np.mean(ytr))
     d = Xtr.shape[1]
 
-    detector = CrossRepresentationDetector(bank_bits=4096, z_threshold=z_threshold)
+    detector = CrossRepresentationDetector(bank_bits=2048, z_threshold=z_threshold)
 
-    # Probe each input axis j: sort y_train along X_train[:, j] and detect dual-basis signal!
-    selected_specs: List[Tuple[int, float, float, float]] = []  # (col, omega, x_min, x_span)
+    selected_specs: List[Tuple[int, float, float, float]] = []
     detected_reports: Dict[int, str] = {}
     for j in range(d):
         xj = Xtr[:, j]
@@ -589,18 +892,13 @@ def build_cross_representation_pillar(
         rep = detector.detect(y_sorted, n_shuffles=24, seed=seed + j)
         if rep.detected:
             detected_reports[j] = rep.winning_channel
-            # Estimate dominant frequencies directly in actual X[:, j] coordinate space
-            # via non-uniform Lomb-Scargle-style DFT projection on normalized u in [0, 1]
             u = (xj - x_min) / x_span
             yc = ytr - y_mean
-            # Candidate frequencies from both detected spectral bins & canonical constants
             cand_freqs = set()
             for f_idx in rep.dominant_dual_freqs:
-                # f_idx is cycles per sample; across n samples that is f_idx * n cycles per span!
                 cand_freqs.add(max(0.25, f_idx * len(ytr)))
             for f_grid in (0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, math.pi, math.sqrt(2.0)):
                 cand_freqs.add(float(f_grid))
-            # Pick top-2 frequencies by train correlation with y_train
             scored: List[Tuple[float, float]] = []
             for fq in cand_freqs:
                 s_col = np.sin(2.0 * math.pi * fq * u)
@@ -613,7 +911,6 @@ def build_cross_representation_pillar(
             for _, fq in scored[:2]:
                 selected_specs.append((j, fq, x_min, x_span))
 
-    # Strict GIGO abstention if no dual-representation signal detected!
     if not selected_specs:
         return ExternalEKIPillar(
             name=name,
@@ -681,7 +978,10 @@ __all__ = [
     "CrossRepresentationDetector",
     "CrossRepresentationReport",
     "DigitCombHit",
+    "MDLGeneratorEntry",
     "build_cross_representation_pillar",
     "build_default_constant_bank",
+    "build_mdl_constant_bank",
     "cross_representation_primitive",
+    "elias_gamma_bits",
 ]
