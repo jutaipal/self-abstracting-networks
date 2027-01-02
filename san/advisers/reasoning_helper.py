@@ -381,6 +381,11 @@ class ReasoningHelperAdviser:
         val_r2 = context.get("val_r2")
         if val_r2 is None and isinstance(context.get("metrics"), dict):
             val_r2 = context["metrics"].get("val_r2")
+        # RH-01: SANSession.inspect exposes only screening data via val_metrics.
+        # Preserve explicit adviser fields, including zero, for other callers.
+        screen = context.get("val_metrics")
+        if val_r2 is None and isinstance(screen, dict):
+            val_r2 = screen.get("r2")
         headroom_bits = context.get("residual_headroom_bits")
         slop_rate = float(context.get("adviser_slop_rate", 0.0))
 
@@ -417,6 +422,8 @@ class ReasoningHelperAdviser:
 
         # 3. F45: 1D scalar metric blindness (good aggregate R^2 hiding catastrophic/rare failures)
         cat_rate = context.get("catastrophic_rate")
+        if cat_rate is None and isinstance(screen, dict):
+            cat_rate = screen.get("cat_rate")
         rare_r2 = context.get("rare_stratum_r2")
         if val_r2 is not None and float(val_r2) >= 0.70:
             if (cat_rate is not None and float(cat_rate) > 0.05) or (rare_r2 is not None and float(rare_r2) < 0.30):

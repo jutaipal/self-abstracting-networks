@@ -173,3 +173,23 @@ The patch preserves input order when a DAG is already lowered and favours regene
 - **Root cause** The session supplies `val_metrics.r2` and `val_metrics.cat_rate`. The adviser reads `val_r2` or `metrics.val_r2` and `catastrophic_rate`. Direct tests pass hand-constructed adviser fields.
 - **Temporary workaround** None in this experiment. Review the screen table separately. Keep confirmation and test labels private.
 - **Required regression test** Exercise an actual session through inspection and advice on both sides of the two thresholds. Verify F45 and the saturation decision, preserving direct-field callers and excluding confirmation metrics. Check a high-fit low-error negative control.
+
+**2 January 2027 · RH-01 resolved.** The adviser accepts the existing screen-only fields as fallbacks for fit and catastrophic rate. Direct inputs retain precedence, including explicit zeros. Replaying the 565 archived screens now flags all 80 eligible cases. The live 600-session rerun with the original budget produced 60 eligible calls and flagged all 60. Predictions were unchanged. The reduced count led to RH-02 below.
+
+## RH-02 · Duplicate adviser call and time charges
+
+- **Date and revision** 2 January 2027, `san-attribution-audit` at `b67f3106`, also observed after RH-01.
+- **Severity and status** Medium, open at discovery. This affects the number of consultations permitted by a local budget.
+- **Location** `san/advisers/reasoning_helper.py` end of advise, `san/session/engine.py` in step and `san/advisers/builtin.py` in CompositeAdviser.
+- **Reproducer** Run the linear task, seed 712300, helper arm of helper_trials under RH-01. Three nonempty replies consume a six-call allowance.
+- **Observed effect** The new F45 reply consumes two calls. The final consultation can be skipped before the six-call allowance is actually spent. The local helper uses no external service.
+- **Cause** The helper records spend directly on the passed budget. The session and composite also record returned advice, including its elapsed time.
+- **Scope and workaround** Use measured process CPU for the fixed-compute comparison and allow ample free local calls so this ceiling cannot bind.
+- **Regression criteria** One charge per nonempty reply, including time. Standalone charging, zero spend for no advice, composite capacity and session ceilings must hold.
+
+## RH-T1 · Timing in new isolation test
+
+- **Date and status** 2 January 2027, low severity, draft regression test for RH-01.
+- **Location and reproducer** In test_rh01_screen_contract_and_confirmation_isolation compare all screen fields after changing only confirmation labels at fixed model state.
+- **Observed effect and cause** Two evaluations took 60 and 54 microseconds. Only eval_wall_seconds differed. Exact dictionary equality spuriously failed.
+- **Regression criteria** Keep all scientific metrics, audit decisions and actions in the comparison. Exclude only elapsed time. No engine change is required.
