@@ -245,3 +245,11 @@ Integrated SI velocities and independently checked sums and agreement with posit
 #### CONN-R05 and CONN-R06 resolved on 2 January 2027
 
 Authorised repair. The Finite adapter now supplies menus. Exhaustive policy costs and all conditional paths checked. Reconstructed direct_A from the raw restricted edge table and checked the entire pivot and column sums including 125. There are 13 populated entries (the earlier suggested regression count of 14 was also a manual error). All 23 original SHA-256 values reproduced. New design outputs reproduced byte for byte. Original drafts retained. No SAN engine changes.
+
+### CONN-R07 through R09 • 2 January 2027 • urHASA-connectome-mdl after 22beb134
+
+All three concern new optional benchmark drafts under matched/trace/blind/flight, severity P2, reported to the user for authorisation. No shared engine changes. The independent trajectory and terminal decoding tests completed.
+
+* CONN-R07 — transfer.py line 28. Run python transfer.py results. KeyError on future_Roll, future_Pitch and future_Yaw because the NWB source names are title case while the prepared header is lower case. Stopped before modelling. No score. Verify the target headers against the extraction and every predicted rotation for held-out drivers before reporting.
+* CONN-R08 — stages.py line 54. Run python stages.py with the trace output directory and results. Assertion on two allowed exposure values. In addition to 407 zero and 401 full exposures there are 180 code-50 records in the empty-vector arm only. No two-code analysis was emitted. Never aggregate code 50 into sham. Visual scores were exported before the check. Verify exposure support in every date and construct separate matched and unmatched counts.
+* CONN-R09 — replay_loads.py line 29. Run python replay_loads.py with the pinned robot archive and code folder and results. ValueError at stacking two 1,212-sample baseline and two 1,191-sample stimulated wingbeats. No held-out prediction. Native published reductions are available separately. Check both side lengths within each state and the means before and after any phase alignment. Never count phase samples as independent trials.

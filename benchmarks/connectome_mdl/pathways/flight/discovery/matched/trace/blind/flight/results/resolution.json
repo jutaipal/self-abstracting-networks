@@ -1,0 +1,342 @@
+{
+ "single_active": {
+  "minimum": 3,
+  "panels": [
+   [
+    "DNp03 L",
+    "LPT49 L",
+    "i2 MN L"
+   ],
+   [
+    "DNp03 L",
+    "DNa10 L",
+    "i2 MN L"
+   ],
+   [
+    "LPT49 L",
+    "DNa15 L",
+    "i2 MN L"
+   ],
+   [
+    "DNa10 L",
+    "DNa15 L",
+    "i2 MN L"
+   ]
+  ]
+ },
+ "mixtures": {
+  "minimum": 5,
+  "panels": [
+   [
+    "DNp03 L",
+    "LPT49 L",
+    "b3 MN L",
+    "i2 MN L",
+    "LPT49 L AND i2 MN L"
+   ],
+   [
+    "DNp03 L",
+    "LPT49 L",
+    "b3 MN L",
+    "i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "DNp03 L",
+    "LPT49 L",
+    "b3 MN L",
+    "LPT49 L AND i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "DNp03 L",
+    "LPT49 L",
+    "i1 MN L",
+    "i2 MN L",
+    "LPT49 L AND i2 MN L"
+   ],
+   [
+    "DNp03 L",
+    "LPT49 L",
+    "i1 MN L",
+    "i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "DNp03 L",
+    "LPT49 L",
+    "i1 MN L",
+    "LPT49 L AND i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "DNp03 L",
+    "DNa10 L",
+    "b3 MN L",
+    "i2 MN L",
+    "LPT49 L AND i2 MN L"
+   ],
+   [
+    "DNp03 L",
+    "DNa10 L",
+    "b3 MN L",
+    "i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "DNp03 L",
+    "DNa10 L",
+    "b3 MN L",
+    "LPT49 L AND i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "DNp03 L",
+    "DNa10 L",
+    "i1 MN L",
+    "i2 MN L",
+    "LPT49 L AND i2 MN L"
+   ],
+   [
+    "DNp03 L",
+    "DNa10 L",
+    "i1 MN L",
+    "i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "DNp03 L",
+    "DNa10 L",
+    "i1 MN L",
+    "LPT49 L AND i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "LPT49 L",
+    "DNa15 L",
+    "b3 MN L",
+    "i2 MN L",
+    "LPT49 L AND i2 MN L"
+   ],
+   [
+    "LPT49 L",
+    "DNa15 L",
+    "b3 MN L",
+    "i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "LPT49 L",
+    "DNa15 L",
+    "b3 MN L",
+    "LPT49 L AND i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "LPT49 L",
+    "DNa15 L",
+    "i1 MN L",
+    "i2 MN L",
+    "LPT49 L AND i2 MN L"
+   ],
+   [
+    "LPT49 L",
+    "DNa15 L",
+    "i1 MN L",
+    "i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "LPT49 L",
+    "DNa15 L",
+    "i1 MN L",
+    "LPT49 L AND i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "LPT49 L",
+    "b3 MN L",
+    "i1 MN L",
+    "i2 MN L",
+    "LPT49 L AND i2 MN L"
+   ],
+   [
+    "LPT49 L",
+    "b3 MN L",
+    "i1 MN L",
+    "i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "LPT49 L",
+    "b3 MN L",
+    "i1 MN L",
+    "LPT49 L AND i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "DNa10 L",
+    "DNa15 L",
+    "b3 MN L",
+    "i2 MN L",
+    "LPT49 L AND i2 MN L"
+   ],
+   [
+    "DNa10 L",
+    "DNa15 L",
+    "b3 MN L",
+    "i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "DNa10 L",
+    "DNa15 L",
+    "b3 MN L",
+    "LPT49 L AND i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "DNa10 L",
+    "DNa15 L",
+    "i1 MN L",
+    "i2 MN L",
+    "LPT49 L AND i2 MN L"
+   ],
+   [
+    "DNa10 L",
+    "DNa15 L",
+    "i1 MN L",
+    "i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "DNa10 L",
+    "DNa15 L",
+    "i1 MN L",
+    "LPT49 L AND i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "DNa10 L",
+    "b3 MN L",
+    "i1 MN L",
+    "i2 MN L",
+    "LPT49 L AND i2 MN L"
+   ],
+   [
+    "DNa10 L",
+    "b3 MN L",
+    "i1 MN L",
+    "i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ],
+   [
+    "DNa10 L",
+    "b3 MN L",
+    "i1 MN L",
+    "LPT49 L AND i2 MN L",
+    "DNa10 L AND i2 MN L"
+   ]
+  ]
+ },
+ "rank_singles": 7,
+ "ambiguity": [
+  0,
+  0,
+  -1,
+  1,
+  0,
+  0,
+  1,
+  -1
+ ],
+ "recovery_error": 8.881784197001252e-16,
+ "seed": 270723,
+ "conditional": {
+  "b3": {
+   "identified": true,
+   "minimum": 1,
+   "panels": [
+    [
+     "DNp03 L"
+    ],
+    [
+     "DNa15 L"
+    ],
+    [
+     "b3 MN L"
+    ]
+   ],
+   "max_separated": [
+    2
+   ],
+   "adaptive": 1,
+   "tree": {
+    "DNp03 L": {
+     "0": null,
+     "1": null
+    }
+   }
+  },
+  "i1": {
+   "identified": true,
+   "minimum": 1,
+   "panels": [
+    [
+     "DNp03 L"
+    ],
+    [
+     "DNa15 L"
+    ],
+    [
+     "i1 MN L"
+    ]
+   ],
+   "max_separated": [
+    2
+   ],
+   "adaptive": 1,
+   "tree": {
+    "DNp03 L": {
+     "0": null,
+     "1": null
+    }
+   }
+  },
+  "i2": {
+   "identified": true,
+   "minimum": 2,
+   "panels": [
+    [
+     "LPT49 L",
+     "i2 MN L"
+    ],
+    [
+     "DNa10 L",
+     "i2 MN L"
+    ]
+   ],
+   "max_separated": [
+    2,
+    4
+   ],
+   "adaptive": 2,
+   "tree": {
+    "LPT49 L": {
+     "0": {
+      "i2 MN L": {
+       "0": null,
+       "1": null
+      }
+     },
+     "1": {
+      "i2 MN L": {
+       "0": null,
+       "1": null
+      }
+     }
+    }
+   }
+  }
+ }
+}
