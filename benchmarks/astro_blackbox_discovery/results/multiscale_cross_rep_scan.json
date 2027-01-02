@@ -1,0 +1,246 @@
+{
+  "detector_config": {
+    "n_mdl_generators": 37,
+    "generator_kraft_sum": 0.97168,
+    "total_indexed_teeth": 1449808,
+    "channels": [
+      "1_digit_comb (35 Kraft-MDL generators)",
+      "2_ordinal_dynamical_comb (PE4/PE5 + 8-mers)",
+      "3_dual_spectral_sparsity_comb (rank-FFT)",
+      "4_cf_quantization_comb (Khinchin/Gauss-Kuzmin)",
+      "5_graph_origin_comb (reverse lattice-hop & ultrametric)"
+    ]
+  },
+  "scales": {
+    "1_nuclear_AME2020_liquid_drop_peeled_residual": {
+      "n_measured_nuclides_total": 2509,
+      "n_scanned": 800,
+      "real": {
+        "detected": true,
+        "winning_channel": "ordinal_dynamical_comb",
+        "confidence_z": 48.66,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "fibonacci_word",
+          "matched_bits": 25,
+          "mdl_gain_bits": -8.0,
+          "detected": false
+        },
+        "ordinal_z": 48.66,
+        "spectral_z": 22.32,
+        "cf_khinchin": 2.6173,
+        "cf_z": 0.1,
+        "graph_lattice_z": -1.23,
+        "graph_ultra_z": 0.97,
+        "graph_detected": false
+      },
+      "shuffled_null": {
+        "detected": false,
+        "winning_channel": "none",
+        "confidence_z": 0.46,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "sqrt7",
+          "matched_bits": 25,
+          "mdl_gain_bits": -16.0,
+          "detected": false
+        },
+        "ordinal_z": 0.46,
+        "spectral_z": -0.28,
+        "cf_khinchin": 2.6622,
+        "cf_z": -0.04,
+        "graph_lattice_z": -1.35,
+        "graph_ultra_z": 0.06,
+        "graph_detected": false
+      }
+    },
+    "2a_atomic_NIST_HI_level_spacings": {
+      "n_levels": 106,
+      "n_spacings": 105,
+      "real": {
+        "detected": true,
+        "winning_channel": "graph_origin_comb",
+        "confidence_z": 25.06,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "e",
+          "matched_bits": 26,
+          "mdl_gain_bits": -17.0,
+          "detected": false
+        },
+        "ordinal_z": 19.82,
+        "spectral_z": 6.97,
+        "cf_khinchin": 3.0485,
+        "cf_z": -0.03,
+        "graph_lattice_z": 25.06,
+        "graph_ultra_z": 18.23,
+        "graph_detected": true
+      },
+      "shuffled_null": {
+        "detected": true,
+        "winning_channel": "graph_origin_comb",
+        "confidence_z": 23.82,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "sqrt21",
+          "matched_bits": 25,
+          "mdl_gain_bits": -10.0,
+          "detected": false
+        },
+        "ordinal_z": 0.95,
+        "spectral_z": 0.83,
+        "cf_khinchin": 3.0485,
+        "cf_z": 0.0,
+        "graph_lattice_z": 23.82,
+        "graph_ultra_z": 23.52,
+        "graph_detected": true
+      }
+    },
+    "2b_atomic_NIST_FeI_level_spacings": {
+      "n_levels": 846,
+      "n_spacings_scanned": 800,
+      "real": {
+        "detected": true,
+        "winning_channel": "graph_origin_comb",
+        "confidence_z": 71.75,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "sqrt6",
+          "matched_bits": 25,
+          "mdl_gain_bits": -18.0,
+          "detected": false
+        },
+        "ordinal_z": 10.75,
+        "spectral_z": 55.74,
+        "cf_khinchin": 2.9035,
+        "cf_z": 0.04,
+        "graph_lattice_z": 71.75,
+        "graph_ultra_z": 10.6,
+        "graph_detected": true
+      },
+      "shuffled_null": {
+        "detected": true,
+        "winning_channel": "graph_origin_comb",
+        "confidence_z": 59.27,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "ln2",
+          "matched_bits": 26,
+          "mdl_gain_bits": -17.0,
+          "detected": false
+        },
+        "ordinal_z": 1.4,
+        "spectral_z": 0.97,
+        "cf_khinchin": 2.9513,
+        "cf_z": 0.39,
+        "graph_lattice_z": 59.27,
+        "graph_ultra_z": 8.83,
+        "graph_detected": true
+      }
+    },
+    "3_NIST_Randomness_Beacon_2_0_live": {
+      "n_pulses": 10,
+      "n_bits": 5120,
+      "real_bits_and_words": {
+        "detected": false,
+        "winning_channel": "none",
+        "confidence_z": 2.19,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "inv_e",
+          "matched_bits": 24,
+          "mdl_gain_bits": -11.0,
+          "detected": false
+        },
+        "ordinal_z": 0.79,
+        "spectral_z": 0.03,
+        "cf_khinchin": 2.5453,
+        "cf_z": 0.58,
+        "graph_lattice_z": -0.19,
+        "graph_ultra_z": 2.19,
+        "graph_detected": false
+      }
+    },
+    "4_planetary_NASA_multiplanet_period_ratios": {
+      "n_adjacent_pairs": 1333,
+      "real": {
+        "detected": false,
+        "winning_channel": "none",
+        "confidence_z": 3.69,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "ln2",
+          "matched_bits": 24,
+          "mdl_gain_bits": -13.0,
+          "detected": false
+        },
+        "ordinal_z": 2.0,
+        "spectral_z": 0.73,
+        "cf_khinchin": 2.5682,
+        "cf_z": 0.46,
+        "graph_lattice_z": 2.88,
+        "graph_ultra_z": 3.69,
+        "graph_detected": false
+      },
+      "shuffled_null": {
+        "detected": false,
+        "winning_channel": "none",
+        "confidence_z": 2.82,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "cbrt3",
+          "matched_bits": 24,
+          "mdl_gain_bits": -15.0,
+          "detected": false
+        },
+        "ordinal_z": 0.57,
+        "spectral_z": -0.23,
+        "cf_khinchin": 2.6067,
+        "cf_z": 0.04,
+        "graph_lattice_z": 2.82,
+        "graph_ultra_z": 2.18,
+        "graph_detected": false
+      }
+    },
+    "5_gravity_GW150914_H1_postmerger_vs_offsource": {
+      "post_merger_256Hz": {
+        "detected": false,
+        "winning_channel": "none",
+        "confidence_z": 1.88,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "sqrt23",
+          "matched_bits": 26,
+          "mdl_gain_bits": -9.0,
+          "detected": false
+        },
+        "ordinal_z": 0.19,
+        "spectral_z": 1.88,
+        "cf_khinchin": 2.6513,
+        "cf_z": 0.31,
+        "graph_lattice_z": 0.01,
+        "graph_ultra_z": 1.37,
+        "graph_detected": false
+      },
+      "off_source_256Hz_control": {
+        "detected": false,
+        "winning_channel": "none",
+        "confidence_z": 1.19,
+        "kraft_p_bound": 1.0,
+        "digit_comb": {
+          "constant": "inv_e",
+          "matched_bits": 25,
+          "mdl_gain_bits": -8.0,
+          "detected": false
+        },
+        "ordinal_z": 0.31,
+        "spectral_z": 1.19,
+        "cf_khinchin": 2.6704,
+        "cf_z": 0.12,
+        "graph_lattice_z": -0.12,
+        "graph_ultra_z": -1.08,
+        "graph_detected": false
+      }
+    }
+  }
+}
