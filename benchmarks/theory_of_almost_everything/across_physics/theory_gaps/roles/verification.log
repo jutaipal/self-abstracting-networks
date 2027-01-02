@@ -1,0 +1,61 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+3.12.16 2.3.5
+san/hasa/urhasa/__init__.py: OK
+san/hasa/urhasa/terms.py: OK
+san/hasa/urhasa/abstract.py: OK
+san/hasa/urhasa/writer.py: OK
+san/hasa/urhasa/discovery.py: OK
+san/hasa/urhasa/experiment.py: OK
+san/hasa/polynomial_codec.py: OK
+san/hasa/math_graph_projector.py: OK
+san/hasa/finitist_graph_mdl.py: OK
+san/hasa/frame_consolidator.py: OK
+HI_lines.csv: OK
+FeI_lines.csv: OK
+MgI_lines.csv: OK
+CaI_lines.csv: OK
+TiI_lines.csv: OK
+CrI_lines.csv: OK
+CoI_lines.csv: OK
+NiI_lines.csv: OK
+HeI_lines.csv: OK
+CI_lines.csv: OK
+NI_lines.csv: OK
+OI_lines.csv: OK
+NeI_lines.csv: OK
+NaI_lines.csv: OK
+ArI_lines.csv: OK
+KI_lines.csv: OK
+unrestricted None
+separate_roles None
+triangle (3, [('+01', '-02', '+12')])
+touch None
+extend_rectangle (1, [('+01', '-02', '+12')])
+extend_both_sites (2, [('+01', '-02', '+12'), ('+02', '-03', '+23')])
+uniform (3, [('+01', '-02', '+12')])
+uniform_offset None
+missing_shortcuts (4, [('+01', '-03', '+12', '+23')])
+unknown_site (4, [('+01', '-02', '+13', '-23')])
+unknown_site_offset (4, [('+01', '-02', '+13', '-23')])
+mixed_sites (5, [('+01', '-02', '+12'), ('+02', '-03', '+23')])
+mixed_sites_offset None
+{'unrestricted': {'cheaper_certified': 64}, 'separate_roles': {'cheaper_certified': 16}, 'triangle': {'cheaper_certified': 7, 'correct': 1536}, 'touch': {'cheaper_certified': 8}, 'extend_rectangle': {'cheaper_certified': 1, 'correct': 1536}, 'extend_both_sites': {'cheaper_certified': 3, 'correct': 4608}, 'uniform': {'cheaper_certified': 22, 'correct': 1536}, 'uniform_offset': {'cheaper_certified': 64}, 'missing_shortcuts': {'cheaper_certified': 15, 'correct': 1536}, 'unknown_site': {'cheaper_certified': 42, 'correct': 2560}, 'unknown_site_offset': {'cheaper_certified': 42, 'correct': 2560}, 'mixed_sites': {'cheaper_certified': 57, 'correct': 4608}, 'mixed_sites_offset': {'cheaper_certified': 64}, 'omitted_offset_calls': 512}
+He 6 0 [(0, 0), (1, 0), (3, 0)]
+C 22 1 [(2, 2), (16, 16), (18, 18)]
+N 7 0 [(0, 0), (3, 0), (4, 0)]
+O 6 0 [(0, 0), (3, 0), (6, 0)]
+Ne 25 0 [(1, 1), (18, 18), (24, 24)]
+Na 6 0 [(1, 1), (2, 2), (4, 4)]
+Ar 7 0 [(0, 0), (1, 0), (4, 0)]
+K 3 1 [(1, 0), (2, 0), (3, 0)]
+H 3 3 [(5, 5), (2, 2), (4, 4)]
+Fe 123 0 [(0, 0), (71, 71), (104, 104)]
+Mg 10 0 [(3, 0), (10, 0), (11, 0)]
+Ca 3 0 [(0, 0), (0, 0), (0, 0)]
+Ti 77 0 [(0, 0), (48, 48), (71, 71)]
+Cr 64 0 [(0, 0), (16, 15), (41, 38)]
+Co 5 0 [(0, 0), (0, 0), (2, 0)]
+Ni 5 0 [(1, 0), (0, 0), (4, 0)]
+All potential and cycle certificates verified.
+C I shortest contradiction and omitted wavelength bounds verified.
+22 Lean theorems checked. All design, simulation, spectral and global outputs reproduced.
