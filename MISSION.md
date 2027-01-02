@@ -241,3 +241,5 @@ On `rsgl-replicated-graph-injection`, [total length and continuous physical cons
 ### Stationary bias · 2 January 2027
 
 [Time updates and observed bias](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/bias/README.md) on rsgl-replicated-graph-injection. Changing the count of ones forces fairness among full-support independent identically distributed invariant binary laws under reversible updates. With a fixed 12-symbol orbit two readouts select different spatial group sizes. Test independently justified readouts.
+
+[Observables from dynamics](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/observable/README.md) on rsgl-replicated-graph-injection. Return times characterize intrinsic fixed labels for finite reversible dynamics. On a single cycle relative lag distinguishes endpoints and every exact eight-way refinement factors. Look for internally stored references. The [recursive projector audit](benchmarks/theory_of_almost_everything/across_physics/theory_gaps/substrate/observable/Projector.md) found identical Lean proof bodies after removing learned graph wires.

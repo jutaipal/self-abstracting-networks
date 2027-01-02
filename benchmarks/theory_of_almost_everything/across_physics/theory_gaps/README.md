@@ -1,5 +1,7 @@
 # Can an observer detect a hidden composition?
 
+[Observables from dynamics](substrate/observable/README.md) derives the maximal fixed-label invariant and classifies exact cyclic partitions. Every eight-way refinement admits smaller steps. [Recursive Lean projector audit](substrate/observable/Projector.md) checks which inputs the emitted proofs actually use.
+
 [Deriving bias from microscopic time evolution](substrate/bias/README.md) identifies when stationarity forces fair bits and tests the sensitivity of spatial MDL to observation.
 
 [Does scale invariance set exception density?](substrate/density/README.md) gives a reversible counterexample preserving every finite-word probability at multiple densities.
