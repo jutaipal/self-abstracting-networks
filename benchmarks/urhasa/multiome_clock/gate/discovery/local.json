@@ -1,0 +1,108 @@
+{
+  "formula": [
+    "mul",
+    0,
+    1
+  ],
+  "writer_bits": 10,
+  "attempts": 10,
+  "calibration": [
+    {
+      "day": 0.0,
+      "direction": "RNA_to_ATAC",
+      "z": 16.027282890527726,
+      "null_peak": 3.506543181263057
+    },
+    {
+      "day": 0.0,
+      "direction": "ATAC_to_RNA",
+      "z": 17.204583715090475,
+      "null_peak": 3.0526407629680166
+    },
+    {
+      "day": 0.3333333333333333,
+      "direction": "RNA_to_ATAC",
+      "z": 20.421868576703705,
+      "null_peak": 3.767845804185101
+    },
+    {
+      "day": 0.3333333333333333,
+      "direction": "ATAC_to_RNA",
+      "z": 18.450958971140704,
+      "null_peak": 3.209346932559658
+    },
+    {
+      "day": 1.0,
+      "direction": "RNA_to_ATAC",
+      "z": 22.653020129326492,
+      "null_peak": 3.2260353688572225
+    },
+    {
+      "day": 1.0,
+      "direction": "ATAC_to_RNA",
+      "z": 23.49949387614718,
+      "null_peak": 3.5058287679410425
+    },
+    {
+      "day": 2.0,
+      "direction": "RNA_to_ATAC",
+      "z": 19.17388236580721,
+      "null_peak": 3.0444941821229436
+    },
+    {
+      "day": 2.0,
+      "direction": "ATAC_to_RNA",
+      "z": 17.52781987572496,
+      "null_peak": 3.5727937126499336
+    },
+    {
+      "day": 3.0,
+      "direction": "RNA_to_ATAC",
+      "z": 24.3184245334169,
+      "null_peak": 3.627061134719121
+    },
+    {
+      "day": 3.0,
+      "direction": "ATAC_to_RNA",
+      "z": 23.283975571290824,
+      "null_peak": 3.492115670983236
+    },
+    {
+      "day": 4.0,
+      "direction": "RNA_to_ATAC",
+      "z": 26.263897161290334,
+      "null_peak": 2.9848884138250322
+    },
+    {
+      "day": 4.0,
+      "direction": "ATAC_to_RNA",
+      "z": 27.444772638859376,
+      "null_peak": 4.081564978226739
+    },
+    {
+      "day": 7.0,
+      "direction": "RNA_to_ATAC",
+      "z": 25.36651049916795,
+      "null_peak": 3.3296906456707434
+    },
+    {
+      "day": 7.0,
+      "direction": "ATAC_to_RNA",
+      "z": 29.724444025035456,
+      "null_peak": 3.972486187738177
+    },
+    {
+      "day": 10.0,
+      "direction": "RNA_to_ATAC",
+      "z": 23.387461291049195,
+      "null_peak": 3.4720125005366764
+    },
+    {
+      "day": 10.0,
+      "direction": "ATAC_to_RNA",
+      "z": 25.84209854252123,
+      "null_peak": 4.1011592847218195
+    }
+  ],
+  "cutoff": 4.1011592847218195
+}

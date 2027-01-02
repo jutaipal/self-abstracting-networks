@@ -1,0 +1,247 @@
+{
+  "gain": {
+    "formula": [
+      "mul",
+      1,
+      [
+        "add",
+        0,
+        [
+          "sub",
+          0,
+          1
+        ]
+      ]
+    ],
+    "attempts": 655,
+    "writer_bits": 22
+  },
+  "translator": {
+    "source": [
+      "add",
+      0,
+      [
+        "mul",
+        1,
+        2
+      ]
+    ],
+    "transformed": [
+      "minus",
+      0,
+      [
+        "minus",
+        [
+          "delta",
+          0,
+          0
+        ],
+        [
+          "minus",
+          [
+            "square",
+            [
+              "mid",
+              1,
+              2
+            ]
+          ],
+          [
+            "square",
+            [
+              "delta",
+              1,
+              2
+            ]
+          ]
+        ]
+      ]
+    ],
+    "inverse": [
+      "sub",
+      0,
+      [
+        "sub",
+        [
+          "half",
+          [
+            "sub",
+            0,
+            0
+          ]
+        ],
+        [
+          "sub",
+          [
+            "mul",
+            [
+              "half",
+              [
+                "add",
+                1,
+                2
+              ]
+            ],
+            [
+              "half",
+              [
+                "add",
+                1,
+                2
+              ]
+            ]
+          ],
+          [
+            "mul",
+            [
+              "half",
+              [
+                "sub",
+                1,
+                2
+              ]
+            ],
+            [
+              "half",
+              [
+                "sub",
+                1,
+                2
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  },
+  "grid": [
+    0,
+    0.00025,
+    0.0005,
+    0.001,
+    0.002,
+    0.004,
+    0.008,
+    0.016,
+    0.032
+  ],
+  "calibration": [
+    {
+      "day": 0.0,
+      "direction": "RNA_to_ATAC",
+      "gain": 0.0033472098810000918,
+      "null995": 0.0012507826501382
+    },
+    {
+      "day": 0.0,
+      "direction": "ATAC_to_RNA",
+      "gain": 0.001773351331400789,
+      "null995": -0.00024522973151591026
+    },
+    {
+      "day": 0.3333333333333333,
+      "direction": "RNA_to_ATAC",
+      "gain": 0.005619858733458823,
+      "null995": 0.002802677222267386
+    },
+    {
+      "day": 0.3333333333333333,
+      "direction": "ATAC_to_RNA",
+      "gain": 0.002546635724578938,
+      "null995": 0.0005930575960878453
+    },
+    {
+      "day": 1.0,
+      "direction": "RNA_to_ATAC",
+      "gain": 0.0065880217494634135,
+      "null995": 0.0032458405453775507
+    },
+    {
+      "day": 1.0,
+      "direction": "ATAC_to_RNA",
+      "gain": 0.0036409152156659562,
+      "null995": 0.0007443936238601417
+    },
+    {
+      "day": 2.0,
+      "direction": "RNA_to_ATAC",
+      "gain": 0.011685586044294498,
+      "null995": 0.0059472017302421255
+    },
+    {
+      "day": 2.0,
+      "direction": "ATAC_to_RNA",
+      "gain": 0.0080722857036753,
+      "null995": 0.0037150524551154687
+    },
+    {
+      "day": 3.0,
+      "direction": "RNA_to_ATAC",
+      "gain": 0.008769723525820464,
+      "null995": 0.002499023452970874
+    },
+    {
+      "day": 3.0,
+      "direction": "ATAC_to_RNA",
+      "gain": 0.0073314536985995835,
+      "null995": 0.0009462922487227144
+    },
+    {
+      "day": 4.0,
+      "direction": "RNA_to_ATAC",
+      "gain": 0.016366445581187154,
+      "null995": 0.007314022284353342
+    },
+    {
+      "day": 4.0,
+      "direction": "ATAC_to_RNA",
+      "gain": 0.014825714180914657,
+      "null995": 0.005412521644312345
+    },
+    {
+      "day": 7.0,
+      "direction": "RNA_to_ATAC",
+      "gain": 0.028819426557040867,
+      "null995": 0.01781154451028428
+    },
+    {
+      "day": 7.0,
+      "direction": "ATAC_to_RNA",
+      "gain": 0.028290144836365275,
+      "null995": 0.016678576013643247
+    },
+    {
+      "day": 10.0,
+      "direction": "RNA_to_ATAC",
+      "gain": 0.01638160620879337,
+      "null995": 0.008169817623874703
+    },
+    {
+      "day": 10.0,
+      "direction": "ATAC_to_RNA",
+      "gain": 0.01541903397298085,
+      "null995": 0.009000385120787175
+    }
+  ],
+  "max_null995": 0.01781154451028428,
+  "floor": 0.032,
+  "alpha": 0.008333333333333333,
+  "sc": [
+    {
+      "direction": "RNA_to_ATAC",
+      "accepted": true,
+      "base_audit": 1.0408659513625638,
+      "augmented_audit": 1.024305506656928,
+      "age_groups": 8,
+      "outputs_sha256": "7af3d6b16da94a1778d2d240afcc7054699fd2c8cd130f95324c2114ea2a7cf7"
+    },
+    {
+      "direction": "ATAC_to_RNA",
+      "accepted": true,
+      "base_audit": 1.1515883947516525,
+      "augmented_audit": 1.135679989810084,
+      "age_groups": 8,
+      "outputs_sha256": "fce1bf10e557551ed8dd5ef9600f8f54ef3062a2325b3860b8935f44ece35755"
+    }
+  ]
+}
