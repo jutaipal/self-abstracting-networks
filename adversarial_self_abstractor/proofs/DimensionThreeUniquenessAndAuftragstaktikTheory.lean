@@ -102,7 +102,7 @@ theorem ehrenfest_stable_orbits_iff_d_eq_3 (D : Nat) (L : Int) (hD : 3 ≤ D) (h
       omega
   · intro hEq
     subst hEq
-    have h1 : (4 : Int) - (3 : Int) = 1 := by decide
+    have h1 : (4 : Int) - ((3 : Nat) : Int) = 1 := by decide
     rw [h1, Int.one_mul]
     exact hL2
 
