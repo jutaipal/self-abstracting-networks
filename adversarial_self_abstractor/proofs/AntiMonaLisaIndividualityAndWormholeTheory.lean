@@ -266,11 +266,135 @@ theorem wormhole_strictly_beats_discrete_graph_rewrites
   exact ⟨by omega, h_lb, wormhole_projection_is_strictly_orthogonal v_base Δ⟩
 
 -- ============================================================================
--- AXIOM AUDIT (zero sorry, zero custom axioms)
+-- PART C: FINITE-DIMENSIONAL ERRATUM & CORRECTION (CREDITING ASTRA'S AUDIT `915136aa`)
+--         Product Vectors Span Tensor Space -> Orthogonal Complement Is {0};
+--         Entanglement Is Non-Factorizability (Non-Zero 2x2 Minor), NOT Orthogonality!
+-- ============================================================================
+
+/-- Finite-dimensional rank-1 product vector `u ⊗ v` on `Fin m → Fin k → Int`. -/
+def prodMat {m k : Nat} (u : Fin m → Int) (v : Fin k → Int) : Fin m → Fin k → Int :=
+  fun i j => u i * v j
+
+/-- Basis indicator vector `δ_a` on `Fin n → Int`. -/
+def basisVec {n : Nat} (a : Fin n) : Fin n → Int :=
+  fun i => if i = a then 1 else 0
+
+/-- Exact finite-dimensional Frobenius inner product on `Fin m → Fin k → Int`. -/
+def dotMat {m k : Nat} (A B : Fin m → Fin k → Int) : Int :=
+  dot (fun i : Fin m => dot (A i) (B i)) (fun _ => 1)
+
+private theorem dot_basisVec_right : {n : Nat} → (r : Fin n → Int) → (a : Fin n) →
+    dot r (basisVec a) = r a
+  | 0, _, a => Fin.elim0 a
+  | n + 1, r, a => by
+    refine Fin.cases ?_ ?_ a
+    · simp only [dot, basisVec, ↓reduceIte, Int.mul_one]
+      have h_zero : (fun i : Fin n => if i.succ = (0 : Fin (n + 1)) then (1 : Int) else 0) = (fun _ => 0) := by
+        funext i
+        simp [Fin.succ_ne_zero]
+      rw [h_zero, dot_comm, dot_zero_left, Int.add_zero]
+    · intro j
+      simp only [dot, basisVec]
+      have h_ne : (0 : Fin (n + 1)) ≠ j.succ := (Fin.succ_ne_zero j).symm
+      rw [if_neg h_ne, Int.mul_zero, Int.zero_add]
+      have h_shift : (fun i : Fin n => if i.succ = j.succ then (1 : Int) else 0) = basisVec j := by
+        funext i
+        simp only [basisVec, Fin.succ_inj]
+      rw [h_shift]
+      exact dot_basisVec_right (fun i => r i.succ) j
+
+private theorem dot_basis_row : {m k : Nat} → (R : Fin m → Fin k → Int) → (a : Fin m) → (b : Fin k) →
+    dotMat R (prodMat (basisVec a) (basisVec b)) = R a b := by
+  intro m k R a b
+  unfold dotMat
+  have h_row : (fun i : Fin m => dot (R i) (prodMat (basisVec a) (basisVec b) i)) =
+      vScale (R a b) (basisVec a) := by
+    funext i
+    by_cases hi : i = a
+    · subst hi
+      simp only [vScale, basisVec, ↓reduceIte, Int.mul_one]
+      have hp : prodMat (basisVec i) (basisVec b) i = basisVec b := by
+        funext j
+        simp [prodMat, basisVec]
+      rw [hp]
+      exact dot_basisVec_right (R i) b
+    · simp only [vScale, basisVec, if_neg hi, Int.mul_zero]
+      have hp : prodMat (basisVec a) (basisVec b) i = fun _ => 0 := by
+        funext j
+        simp [prodMat, basisVec, if_neg hi]
+      rw [hp, dot_comm, dot_zero_left]
+  rw [h_row, dot_scale_left, dot_comm, dot_basisVec_right (fun _ => 1) a, Int.mul_one]
+
+/-- **Theorem 5 (Astra's Exact Finite-Dimensional Correction — Zero Infinities):**
+    On ANY finite-dimensional tensor-product space `Fin m × Fin k → Int`,
+    the rank-1 product vectors `{u ⊗ v}` SPAN the entire space.
+    Therefore, ANY tensor `R` orthogonal to every product vector MUST be
+    identically zero (`R = 0`)!
+    (This contrasts cleanly with Theorem 1, where `inGroupSubspace` is a PROPER
+    linear subspace of additive group indicators, so a non-zero orthogonal
+    Anti-Mona Lisa residual exists.) -/
+theorem product_vectors_span_tensor_space_orth_is_zero
+    {m k : Nat}
+    (R : Fin m → Fin k → Int)
+    (h_orth_all_products : ∀ u v, dotMat R (prodMat u v) = 0) :
+    ∀ (a : Fin m) (b : Fin k), R a b = 0 := by
+  intro a b
+  have h := h_orth_all_products (basisVec a) (basisVec b)
+  rw [dot_basis_row R a b] at h
+  exact h
+
+/-- Exact 2×2 determinant (minor) on `Fin 2 → Fin 2 → Int`. -/
+def det2 (M : Fin 2 → Fin 2 → Int) : Int :=
+  M 0 0 * M 1 1 - M 0 1 * M 1 0
+
+/-- Every rank-1 product vector `u ⊗ v` has identically zero 2×2 determinant. -/
+theorem det2_prodMat_zero (u v : Fin 2 → Int) : det2 (prodMat u v) = 0 := by
+  unfold det2 prodMat
+  have h1 : u 0 * v 0 * (u 1 * v 1) = u 0 * v 1 * (u 1 * v 0) := by
+    calc u 0 * v 0 * (u 1 * v 1)
+        = u 0 * (v 0 * (u 1 * v 1)) := by rw [Int.mul_assoc]
+      _ = u 0 * ((v 0 * u 1) * v 1) := by rw [Int.mul_assoc]
+      _ = u 0 * ((u 1 * v 0) * v 1) := by rw [Int.mul_comm (v 0) (u 1)]
+      _ = u 0 * (u 1 * (v 0 * v 1)) := by rw [Int.mul_assoc]
+      _ = u 0 * (u 1 * (v 1 * v 0)) := by rw [Int.mul_comm (v 0) (v 1)]
+      _ = u 0 * ((u 1 * v 1) * v 0) := by rw [← Int.mul_assoc (u 1) (v 1) (v 0)]
+      _ = u 0 * ((v 1 * u 1) * v 0) := by rw [Int.mul_comm (u 1) (v 1)]
+      _ = u 0 * (v 1 * (u 1 * v 0)) := by rw [Int.mul_assoc]
+      _ = u 0 * v 1 * (u 1 * v 0) := by rw [← Int.mul_assoc]
+  omega
+
+/-- Finite integer Bell state `|Φ⁺⟩ = e₀⊗f₀ + e₁⊗f₁` on `Fin 2 × Fin 2 → Int`. -/
+def bellState : Fin 2 → Fin 2 → Int :=
+  fun i j => if i = j then 1 else 0
+
+/-- **Theorem 6 (Entanglement Is Non-Factorizability, NOT Orthogonality to Products):**
+    On finite `Fin 2 × Fin 2 → Int`, the Bell state `|Φ⁺⟩`:
+      1. Is **strictly non-factorizable**: `∀ u v, prodMat u v ≠ bellState`
+         (proved via the non-linear algebraic invariant `det2 bellState = 1 ≠ 0 = det2 (u ⊗ v)`),
+      2. Is **NOT orthogonal to product vectors**: `⟨bellState, e₀ ⊗ f₀⟩ = 1 ≠ 0`!
+    Note: Non-factorizability is also satisfied by classical correlated mixtures
+    (non-rank-1 density matrices); genuine Bell nonlocality additionally requires
+    lying outside the convex hull of local product distributions (Bell polytope). -/
+theorem bell_state_is_non_factorizable_not_orthogonal :
+    (∀ u v, prodMat u v ≠ bellState) ∧
+    dotMat bellState (prodMat (basisVec 0) (basisVec 0)) = 1 := by
+  constructor
+  · intro u v h_eq
+    have h_det : det2 (prodMat u v) = det2 bellState := congrArg det2 h_eq
+    rw [det2_prodMat_zero u v] at h_det
+    have h_bell : det2 bellState = 1 := by decide
+    omega
+  · rw [dot_basis_row bellState 0 0]
+    decide
+
+-- ============================================================================
+-- AXIOM AUDIT (zero sorry, zero Classical.choice, zero custom axioms)
 -- ============================================================================
 #print axioms anti_mona_lisa_individuality_irreducible
 #print axioms wormhole_projection_is_strictly_orthogonal
 #print axioms discrete_rewrite_chain_lower_bound
 #print axioms wormhole_strictly_beats_discrete_graph_rewrites
+#print axioms product_vectors_span_tensor_space_orth_is_zero
+#print axioms bell_state_is_non_factorizable_not_orthogonal
 
 end AntiMonaLisaIndividualityAndWormholeTheory
