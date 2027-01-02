@@ -1,0 +1,173 @@
+{
+  "task1a_full_ebi_goa_dti": {
+    "goa_stats": {
+      "n_matched_proteins": 2310,
+      "n_total_proteins": 2324,
+      "match_pct": 99.4,
+      "n_annotations": 59809,
+      "n_shared_go_all": 5977,
+      "n_shared_go_F": 1539,
+      "n_shared_go_P": 3758,
+      "n_shared_go_C": 680
+    },
+    "transductive_edge_split": {
+      "summary": {
+        "SingleScale_DTI_Only": {
+          "auroc_mean": 0.8555,
+          "auroc_std": 0.0014,
+          "auprc_mean": 0.8961,
+          "brier_mean": 0.14
+        },
+        "BioSNAP_GF_Miner_1RowGO": {
+          "auroc_mean": 0.8566,
+          "auroc_std": 0.002,
+          "auprc_mean": 0.8973,
+          "brier_mean": 0.1396
+        },
+        "Full_EBI_GOA_MF_Only": {
+          "auroc_mean": 0.9237,
+          "auroc_std": 0.0019,
+          "auprc_mean": 0.9393,
+          "brier_mean": 0.1041
+        },
+        "Full_EBI_GOA_All3_Crystal": {
+          "auroc_mean": 0.9304,
+          "auroc_std": 0.0017,
+          "auprc_mean": 0.9429,
+          "brier_mean": 0.1006
+        },
+        "Full_EBI_GOA_All3_Hybrid": {
+          "auroc_mean": 0.9318,
+          "auroc_std": 0.0008,
+          "auprc_mean": 0.9428,
+          "brier_mean": 0.1
+        }
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_seed42_exprs": [
+        "MAX(GO_ALL_TARGET_SIM)",
+        "LOG1P_ABS(DEG_PROT_DTI)",
+        "LOG1P_ABS(DEG_DRUG_DTI)",
+        "LOG1P_ABS(GO_MF_SUM)",
+        "DIV_SAFE(DTI_3PATH_COS, DEG_P+1)",
+        "LOG1P_ABS(GO_CC_SUM)",
+        "LOG1P_ABS(DEG_GO_MF)"
+      ]
+    },
+    "inductive_cold_start_protein": {
+      "summary": {
+        "SingleScale_DTI_Only": {
+          "auroc_mean": 0.5,
+          "auroc_std": 0.0,
+          "auprc_mean": 0.5,
+          "brier_mean": 0.25
+        },
+        "BioSNAP_GF_Miner_1RowGO": {
+          "auroc_mean": 0.6003,
+          "auroc_std": 0.0586,
+          "auprc_mean": 0.5962,
+          "brier_mean": 0.2443
+        },
+        "Full_EBI_GOA_MF_Only": {
+          "auroc_mean": 0.8985,
+          "auroc_std": 0.0061,
+          "auprc_mean": 0.9142,
+          "brier_mean": 0.1263
+        },
+        "Full_EBI_GOA_All3_Crystal": {
+          "auroc_mean": 0.9118,
+          "auroc_std": 0.0048,
+          "auprc_mean": 0.9241,
+          "brier_mean": 0.1178
+        },
+        "Full_EBI_GOA_All3_Hybrid": {
+          "auroc_mean": 0.9118,
+          "auroc_std": 0.0048,
+          "auprc_mean": 0.9241,
+          "brier_mean": 0.1178
+        }
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_seed42_exprs": [
+        "MAX(GO_ALL_TARGET_SIM)",
+        "LOG1P_ABS(DEG_DRUG_DTI)",
+        "LOG1P_ABS(DEG_GO_MF)",
+        "LOG1P_ABS(GO_CC_SUM)",
+        "MAX(GO_MF_TARGET_SIM)"
+      ]
+    }
+  },
+  "task1b_4scale_polypharmacy_goa": {
+    "transductive_4scale": {
+      "summary": {
+        "SingleScale_DDI_Only": {
+          "auroc_mean": 0.9069,
+          "auroc_std": 0.0027,
+          "auprc_mean": 0.8982
+        },
+        "CrossScale_DDI_DTI_v9": {
+          "auroc_mean": 0.9231,
+          "auroc_std": 0.0022,
+          "auprc_mean": 0.9151
+        },
+        "CrossScale_4Scale_Plus_GOA_Crystal": {
+          "auroc_mean": 0.931,
+          "auroc_std": 0.0017,
+          "auprc_mean": 0.9227
+        },
+        "CrossScale_4Scale_Plus_GOA_Hybrid": {
+          "auroc_mean": 0.9397,
+          "auroc_std": 0.0014,
+          "auprc_mean": 0.9319
+        }
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_seed42_exprs": [
+        "LOG1P_ABS(CN_DDI)",
+        "MAX(CROSS_PATH_MEAN_PROT_DDI)",
+        "MAX(CROSS_PATH_MEAN_GO_MF_DDI)",
+        "LOG1P_ABS(CROSS_PATH_SUM_PROT_DDI)",
+        "LOG1P_ABS(MUL(DEG_DDI_u, DEG_DDI_v))",
+        "LOG1P_ABS(CN_GO_ALL)",
+        "MAX(CROSS_PATH_MEAN_GO_ALL_DDI)",
+        "ADD(CROSS_PATH_MEAN_DIS_DDI)",
+        "LOG1P_ABS(ADD(DEG_PROT_u, DEG_PROT_v))",
+        "LOG1P_ABS(MUL(DEG_DIS_u, DEG_DIS_v))"
+      ]
+    },
+    "cold_start_4scale": {
+      "summary": {
+        "SingleScale_DDI_Only": {
+          "auroc_mean": 0.5,
+          "auroc_std": 0.0,
+          "auprc_mean": 0.5
+        },
+        "CrossScale_DDI_DTI_v9": {
+          "auroc_mean": 0.7384,
+          "auroc_std": 0.0204,
+          "auprc_mean": 0.7398
+        },
+        "CrossScale_4Scale_Plus_GOA_Crystal": {
+          "auroc_mean": 0.7511,
+          "auroc_std": 0.0131,
+          "auprc_mean": 0.7604
+        },
+        "CrossScale_4Scale_Plus_GOA_Hybrid": {
+          "auroc_mean": 0.7511,
+          "auroc_std": 0.0131,
+          "auprc_mean": 0.7604
+        }
+      },
+      "shuffled_null_fd_rate": 0.0,
+      "sample_seed42_exprs": [
+        "ADD(CROSS_PATH_MEAN_PROT_DDI)",
+        "ADD(CROSS_PATH_MEAN_GO_MF_DDI)",
+        "LOG1P_ABS(W_CN_AA_GO_ALL)",
+        "ADD(CROSS_PATH_MEAN_DIS_DDI)",
+        "LOG1P_ABS(CROSS_PATH_SUM_PROT_DDI)",
+        "LOG1P_ABS(ADD(DEG_DDI_u, DEG_DDI_v))"
+      ]
+    }
+  },
+  "total_wall_s": 90.1
+}

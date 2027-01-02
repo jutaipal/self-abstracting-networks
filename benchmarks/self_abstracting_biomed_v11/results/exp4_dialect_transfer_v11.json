@@ -1,0 +1,73 @@
+{
+  "dialect_terms_16": [
+    "LOG1P_ABS(SUM(MUL(x8, x9)))",
+    "SUM(MUL(x3, x13))",
+    "MAX(M_HETERO_HETERO)",
+    "MEAN(MUL(x2, NBR_MEAN(x4)))",
+    "DIV_SAFE(SUM(M_POLYAROM_FUSED), N_atoms+1)",
+    "MAX(x7)",
+    "SUM(MUL(x2, x4))",
+    "MEAN(MUL(x3, x4))",
+    "SUM(MUL(x0, NBR_MEAN(x3)))",
+    "DIV_SAFE(SUM(W_NBR_SUM(x8)), SUM(x0)+1)",
+    "MAX(x8)",
+    "MAX(x10)",
+    "MAX(M_SULF_PHOS)",
+    "MEAN(MUL(x0, x1))",
+    "SUM(MUL(x1, x15))",
+    "MEAN(NBR_SUM(x7))"
+  ],
+  "endpoints": {
+    "TDC_herg": {
+      "n_molecules": 655,
+      "cold_start_auroc": 0.8108,
+      "warm_dialect_auroc": 0.8178,
+      "delta_auroc": 0.007,
+      "cold_start_brier": 0.1531,
+      "warm_dialect_brier": 0.1567,
+      "mean_warm_macros_adopted": 2.0,
+      "shuffled_null_fd_rate": 0.0
+    },
+    "TDC_dili": {
+      "n_molecules": 475,
+      "cold_start_auroc": 0.8431,
+      "warm_dialect_auroc": 0.7827,
+      "delta_auroc": -0.0604,
+      "cold_start_brier": 0.1695,
+      "warm_dialect_brier": 0.1899,
+      "mean_warm_macros_adopted": 2.4,
+      "shuffled_null_fd_rate": 0.0
+    },
+    "TDC_pgp_broccatelli": {
+      "n_molecules": 1218,
+      "cold_start_auroc": 0.8809,
+      "warm_dialect_auroc": 0.9002,
+      "delta_auroc": 0.0193,
+      "cold_start_brier": 0.141,
+      "warm_dialect_brier": 0.1328,
+      "mean_warm_macros_adopted": 2.6,
+      "shuffled_null_fd_rate": 0.0
+    },
+    "TDC_bioavailability_ma": {
+      "n_molecules": 640,
+      "cold_start_auroc": 0.533,
+      "warm_dialect_auroc": 0.533,
+      "delta_auroc": 0.0,
+      "cold_start_brier": 0.165,
+      "warm_dialect_brier": 0.165,
+      "mean_warm_macros_adopted": 0.0,
+      "shuffled_null_fd_rate": 0.0
+    },
+    "ClinTox_CT_TOX": {
+      "n_molecules": 1477,
+      "cold_start_auroc": 0.8068,
+      "warm_dialect_auroc": 0.8068,
+      "delta_auroc": 0.0,
+      "cold_start_brier": 0.0428,
+      "warm_dialect_brier": 0.0428,
+      "mean_warm_macros_adopted": 0.4,
+      "shuffled_null_fd_rate": 0.0
+    }
+  },
+  "total_wall_s": 61.3
+}

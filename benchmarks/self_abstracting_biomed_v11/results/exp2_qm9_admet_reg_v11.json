@@ -1,0 +1,669 @@
+{
+  "part2a_qm9_134k_scaling_uncertainty": {
+    "n_qm9_total": 133885,
+    "scales": {
+      "N_500": {
+        "n_avail_mean": 500,
+        "summary": {
+          "Morgan_ECFP4_Ridge": {
+            "r2_mean": 0.592,
+            "r2_std": 0.0209,
+            "mae_mean": 0.02291,
+            "cat_res_mean": 0.9779
+          },
+          "Pure_SparseMPNN_12ch": {
+            "r2_mean": 0.6517,
+            "r2_std": 0.0282,
+            "mae_mean": 0.02101,
+            "cat_res_mean": 0.986
+          },
+          "Scratch_Crystal_Only": {
+            "r2_mean": 0.5459,
+            "r2_std": 0.0344,
+            "mae_mean": 0.02442,
+            "cat_res_mean": 0.9739
+          },
+          "BiomedLangV11_Hybrid": {
+            "r2_mean": 0.5758,
+            "r2_std": 0.0081,
+            "mae_mean": 0.02361,
+            "cat_res_mean": 0.9783
+          },
+          "Orthogonal_Blend_ECFP4_SAN": {
+            "r2_mean": 0.6026,
+            "r2_std": 0.0207,
+            "mae_mean": 0.02287,
+            "cat_res_mean": 0.9815
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 2,
+          "Crystal_Plus_Res": 0,
+          "Joint_Injected_MPNN": 1
+        },
+        "shuffled_null_fd_rate": 0.0
+      },
+      "N_2000": {
+        "n_avail_mean": 2000,
+        "summary": {
+          "Morgan_ECFP4_Ridge": {
+            "r2_mean": 0.6627,
+            "r2_std": 0.0103,
+            "mae_mean": 0.02061,
+            "cat_res_mean": 0.9858
+          },
+          "Pure_SparseMPNN_12ch": {
+            "r2_mean": 0.7672,
+            "r2_std": 0.0258,
+            "mae_mean": 0.01708,
+            "cat_res_mean": 0.9946
+          },
+          "Scratch_Crystal_Only": {
+            "r2_mean": 0.5915,
+            "r2_std": 0.068,
+            "mae_mean": 0.02352,
+            "cat_res_mean": 0.9826
+          },
+          "BiomedLangV11_Hybrid": {
+            "r2_mean": 0.7311,
+            "r2_std": 0.0295,
+            "mae_mean": 0.0183,
+            "cat_res_mean": 0.9924
+          },
+          "Orthogonal_Blend_ECFP4_SAN": {
+            "r2_mean": 0.7473,
+            "r2_std": 0.0166,
+            "mae_mean": 0.01772,
+            "cat_res_mean": 0.9936
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 0,
+          "Crystal_Plus_Res": 1,
+          "Joint_Injected_MPNN": 2
+        },
+        "shuffled_null_fd_rate": 0.0
+      },
+      "N_8000": {
+        "n_avail_mean": 8000,
+        "summary": {
+          "Morgan_ECFP4_Ridge": {
+            "r2_mean": 0.5398,
+            "r2_std": 0.2564,
+            "mae_mean": 0.02333,
+            "cat_res_mean": 0.9568
+          },
+          "Pure_SparseMPNN_12ch": {
+            "r2_mean": 0.5813,
+            "r2_std": 0.3505,
+            "mae_mean": 0.02116,
+            "cat_res_mean": 0.9587
+          },
+          "Scratch_Crystal_Only": {
+            "r2_mean": 0.5928,
+            "r2_std": 0.1031,
+            "mae_mean": 0.02337,
+            "cat_res_mean": 0.9812
+          },
+          "BiomedLangV11_Hybrid": {
+            "r2_mean": 0.7018,
+            "r2_std": 0.1802,
+            "mae_mean": 0.01826,
+            "cat_res_mean": 0.9824
+          },
+          "Orthogonal_Blend_ECFP4_SAN": {
+            "r2_mean": 0.7076,
+            "r2_std": 0.172,
+            "mae_mean": 0.01815,
+            "cat_res_mean": 0.9844
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 0,
+          "Crystal_Plus_Res": 2,
+          "Joint_Injected_MPNN": 1
+        },
+        "shuffled_null_fd_rate": 0.0
+      },
+      "N_32000": {
+        "n_avail_mean": 32000,
+        "summary": {
+          "Morgan_ECFP4_Ridge": {
+            "r2_mean": 0.7621,
+            "r2_std": 0.0112,
+            "mae_mean": 0.01735,
+            "cat_res_mean": 0.9935
+          },
+          "Pure_SparseMPNN_12ch": {
+            "r2_mean": 0.8942,
+            "r2_std": 0.0082,
+            "mae_mean": 0.01093,
+            "cat_res_mean": 0.9981
+          },
+          "Scratch_Crystal_Only": {
+            "r2_mean": 0.699,
+            "r2_std": 0.0358,
+            "mae_mean": 0.0201,
+            "cat_res_mean": 0.9925
+          },
+          "BiomedLangV11_Hybrid": {
+            "r2_mean": 0.9067,
+            "r2_std": 0.0065,
+            "mae_mean": 0.01027,
+            "cat_res_mean": 0.9982
+          },
+          "Orthogonal_Blend_ECFP4_SAN": {
+            "r2_mean": 0.9076,
+            "r2_std": 0.0065,
+            "mae_mean": 0.01025,
+            "cat_res_mean": 0.9982
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 0,
+          "Crystal_Plus_Res": 2,
+          "Joint_Injected_MPNN": 1
+        },
+        "shuffled_null_fd_rate": 0.0
+      },
+      "N_FULL": {
+        "n_avail_mean": 106211,
+        "summary": {
+          "Morgan_ECFP4_Ridge": {
+            "r2_mean": 0.7998,
+            "r2_std": 0.0053,
+            "mae_mean": 0.01588,
+            "cat_res_mean": 0.9955
+          },
+          "Pure_SparseMPNN_12ch": {
+            "r2_mean": 0.9216,
+            "r2_std": 0.0018,
+            "mae_mean": 0.00944,
+            "cat_res_mean": 0.9986
+          },
+          "Scratch_Crystal_Only": {
+            "r2_mean": 0.7651,
+            "r2_std": 0.0046,
+            "mae_mean": 0.0174,
+            "cat_res_mean": 0.9955
+          },
+          "BiomedLangV11_Hybrid": {
+            "r2_mean": 0.9305,
+            "r2_std": 0.0022,
+            "mae_mean": 0.00888,
+            "cat_res_mean": 0.9986
+          },
+          "Orthogonal_Blend_ECFP4_SAN": {
+            "r2_mean": 0.9313,
+            "r2_std": 0.0016,
+            "mae_mean": 0.00883,
+            "cat_res_mean": 0.9986
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 0,
+          "Crystal_Plus_Res": 1,
+          "Joint_Injected_MPNN": 2
+        },
+        "shuffled_null_fd_rate": 0.0
+      }
+    },
+    "null_fds_by_scale": {
+      "N_500": 0.0,
+      "N_2000": 0.0,
+      "N_8000": 0.0,
+      "N_32000": 0.0,
+      "N_FULL": 0.0
+    },
+    "uncertainty_transfer": {
+      "SAN_const": {
+        "nll_bits_per_mol": -4.3231,
+        "err_sigma_rho": 0.0,
+        "det_auc": 0.5,
+        "cov90": 0.9266
+      },
+      "SAN_phys_sigma": {
+        "nll_bits_per_mol": -4.3887,
+        "err_sigma_rho": 0.1414,
+        "det_auc": 0.8918,
+        "cov90": 0.9187
+      },
+      "SAN_neural_mlp_sigma": {
+        "nll_bits_per_mol": -3.9502,
+        "err_sigma_rho": 0.1193,
+        "det_auc": 0.9627,
+        "cov90": 0.9945
+      },
+      "ECFP4_const": {
+        "nll_bits_per_mol": -3.5606,
+        "err_sigma_rho": 0.0,
+        "det_auc": 0.5,
+        "cov90": 0.9209
+      },
+      "ECFP4_plus_SAN_sigma": {
+        "nll_bits_per_mol": -3.5808,
+        "err_sigma_rho": 0.0725,
+        "det_auc": 0.7095,
+        "cov90": 0.9186
+      },
+      "MPNN_const": {
+        "nll_bits_per_mol": -4.2354,
+        "err_sigma_rho": 0.0,
+        "det_auc": 0.5,
+        "cov90": 0.9278
+      },
+      "MPNN_plus_SAN_sigma": {
+        "nll_bits_per_mol": -4.2916,
+        "err_sigma_rho": 0.1502,
+        "det_auc": 0.8211,
+        "cov90": 0.9218
+      },
+      "sample_seed42_phys_terms": [
+        "Polar_frac",
+        "Formal_charge",
+        "Halogen_cnt",
+        "Fused_rings",
+        "Ring_frac"
+      ]
+    }
+  },
+  "part2a_qm9_alpha_134k": {
+    "n_qm9_total": 133885,
+    "scales": {
+      "N_FULL": {
+        "n_avail_mean": 106211,
+        "summary": {
+          "Morgan_ECFP4_Ridge": {
+            "r2_mean": 0.6478,
+            "r2_std": 0.0011,
+            "mae_mean": 3.33839,
+            "cat_res_mean": 0.9744
+          },
+          "Pure_SparseMPNN_12ch": {
+            "r2_mean": 0.9716,
+            "r2_std": 0.0026,
+            "mae_mean": 0.90081,
+            "cat_res_mean": 0.9995
+          },
+          "Scratch_Crystal_Only": {
+            "r2_mean": 0.9441,
+            "r2_std": 0.0087,
+            "mae_mean": 1.19076,
+            "cat_res_mean": 0.9984
+          },
+          "BiomedLangV11_Hybrid": {
+            "r2_mean": 0.9868,
+            "r2_std": 0.0006,
+            "mae_mean": 0.56953,
+            "cat_res_mean": 0.9997
+          },
+          "Orthogonal_Blend_ECFP4_SAN": {
+            "r2_mean": 0.9868,
+            "r2_std": 0.0007,
+            "mae_mean": 0.56966,
+            "cat_res_mean": 0.9996
+          }
+        },
+        "mdl_mode_counts": {
+          "Crystal_Only": 0,
+          "Crystal_Plus_Res": 3,
+          "Joint_Injected_MPNN": 0
+        },
+        "shuffled_null_fd_rate": 0.0
+      }
+    },
+    "null_fds_by_scale": {
+      "N_FULL": 0.0
+    },
+    "uncertainty_transfer": {
+      "SAN_const": {
+        "nll_bits_per_mol": 1.8646,
+        "err_sigma_rho": 0.0,
+        "det_auc": 0.5,
+        "cov90": 0.9437
+      },
+      "SAN_phys_sigma": {
+        "nll_bits_per_mol": 1.7233,
+        "err_sigma_rho": 0.1661,
+        "det_auc": 0.9078,
+        "cov90": 0.9427
+      },
+      "SAN_neural_mlp_sigma": {
+        "nll_bits_per_mol": 2.0847,
+        "err_sigma_rho": 0.1941,
+        "det_auc": 0.9531,
+        "cov90": 0.9933
+      },
+      "ECFP4_const": {
+        "nll_bits_per_mol": 4.2296,
+        "err_sigma_rho": 0.0,
+        "det_auc": 0.5,
+        "cov90": 0.9113
+      },
+      "ECFP4_plus_SAN_sigma": {
+        "nll_bits_per_mol": 4.354,
+        "err_sigma_rho": 0.0013,
+        "det_auc": 0.4795,
+        "cov90": 0.9194
+      },
+      "MPNN_const": {
+        "nll_bits_per_mol": 2.4178,
+        "err_sigma_rho": 0.0,
+        "det_auc": 0.5,
+        "cov90": 0.9277
+      },
+      "MPNN_plus_SAN_sigma": {
+        "nll_bits_per_mol": 2.2761,
+        "err_sigma_rho": 0.204,
+        "det_auc": 0.9157,
+        "cov90": 0.9325
+      },
+      "sample_seed42_phys_terms": [
+        "Aromatic_frac",
+        "Ring_frac",
+        "Formal_charge",
+        "Max_eccentricity",
+        "Fused_rings"
+      ]
+    }
+  },
+  "part2b_tdc_admet_reg_uncertainty": {
+    "TDC_ld50_zhu": {
+      "description": "Acute Mammalian LD50 Toxicity",
+      "n_molecules": 7385,
+      "summary": {
+        "Morgan_ECFP4_Ridge": {
+          "r2_mean": 0.3316,
+          "r2_std": 0.021,
+          "mae_mean": 0.6687,
+          "cat_res_mean": 0.913
+        },
+        "Pure_SparseMPNN_12ch": {
+          "r2_mean": 0.2661,
+          "r2_std": 0.0419,
+          "mae_mean": 0.7055,
+          "cat_res_mean": 0.9021
+        },
+        "Scratch_Crystal_Only": {
+          "r2_mean": 0.1902,
+          "r2_std": 0.0544,
+          "mae_mean": 0.7595,
+          "cat_res_mean": 0.8931
+        },
+        "BiomedLangV11_Hybrid": {
+          "r2_mean": 0.306,
+          "r2_std": 0.0381,
+          "mae_mean": 0.6775,
+          "cat_res_mean": 0.9095
+        },
+        "Orthogonal_Blend_ECFP4_SAN": {
+          "r2_mean": 0.3599,
+          "r2_std": 0.0176,
+          "mae_mean": 0.6494,
+          "cat_res_mean": 0.9168
+        }
+      },
+      "uncertainty": {
+        "SAN_const": {
+          "nll_bits_per_mol": 2.0233,
+          "err_sigma_rho": 0.0,
+          "det_auc": 0.5,
+          "cov90": 0.8225
+        },
+        "SAN_phys": {
+          "nll_bits_per_mol": 1.9248,
+          "err_sigma_rho": 0.2431,
+          "det_auc": 0.7073,
+          "cov90": 0.8339
+        },
+        "SAN_mlp": {
+          "nll_bits_per_mol": 1.8284,
+          "err_sigma_rho": 0.2925,
+          "det_auc": 0.7576,
+          "cov90": 0.9093
+        },
+        "ECFP4_const": {
+          "nll_bits_per_mol": 1.9785,
+          "err_sigma_rho": 0.0,
+          "det_auc": 0.5,
+          "cov90": 0.8395
+        },
+        "ECFP4_plus_SAN_sigma": {
+          "nll_bits_per_mol": 1.894,
+          "err_sigma_rho": 0.1952,
+          "det_auc": 0.6907,
+          "cov90": 0.8509
+        }
+      },
+      "mdl_mode_counts": {
+        "Crystal_Only": 0,
+        "Crystal_Plus_Res": 1,
+        "Joint_Injected_MPNN": 4
+      },
+      "shuffled_null_fd_rate": 0.0
+    },
+    "TDC_caco2_wang": {
+      "description": "Human Intestinal Caco-2 Perm.",
+      "n_molecules": 910,
+      "summary": {
+        "Morgan_ECFP4_Ridge": {
+          "r2_mean": 0.6007,
+          "r2_std": 0.0436,
+          "mae_mean": 0.4049,
+          "cat_res_mean": 0.9804
+        },
+        "Pure_SparseMPNN_12ch": {
+          "r2_mean": 0.6055,
+          "r2_std": 0.1112,
+          "mae_mean": 0.3952,
+          "cat_res_mean": 0.979
+        },
+        "Scratch_Crystal_Only": {
+          "r2_mean": 0.5564,
+          "r2_std": 0.0522,
+          "mae_mean": 0.4263,
+          "cat_res_mean": 0.9678
+        },
+        "BiomedLangV11_Hybrid": {
+          "r2_mean": 0.5783,
+          "r2_std": 0.09,
+          "mae_mean": 0.4126,
+          "cat_res_mean": 0.9706
+        },
+        "Orthogonal_Blend_ECFP4_SAN": {
+          "r2_mean": 0.6288,
+          "r2_std": 0.0734,
+          "mae_mean": 0.3931,
+          "cat_res_mean": 0.9846
+        }
+      },
+      "uncertainty": {
+        "SAN_const": {
+          "nll_bits_per_mol": 1.1542,
+          "err_sigma_rho": 0.0,
+          "det_auc": 0.5,
+          "cov90": 0.864
+        },
+        "SAN_phys": {
+          "nll_bits_per_mol": 1.1542,
+          "err_sigma_rho": 0.0,
+          "det_auc": 0.5,
+          "cov90": 0.864
+        },
+        "SAN_mlp": {
+          "nll_bits_per_mol": 2.5282,
+          "err_sigma_rho": 0.1209,
+          "det_auc": 0.8224,
+          "cov90": 0.8753
+        },
+        "ECFP4_const": {
+          "nll_bits_per_mol": 1.0725,
+          "err_sigma_rho": 0.0,
+          "det_auc": 0.5,
+          "cov90": 0.9356
+        },
+        "ECFP4_plus_SAN_sigma": {
+          "nll_bits_per_mol": 1.0725,
+          "err_sigma_rho": 0.0,
+          "det_auc": 0.5,
+          "cov90": 0.9356
+        }
+      },
+      "mdl_mode_counts": {
+        "Crystal_Only": 4,
+        "Crystal_Plus_Res": 0,
+        "Joint_Injected_MPNN": 1
+      },
+      "shuffled_null_fd_rate": 0.0
+    },
+    "TDC_ppbr_az": {
+      "description": "Human Plasma Protein Binding",
+      "n_molecules": 1614,
+      "summary": {
+        "Morgan_ECFP4_Ridge": {
+          "r2_mean": 0.1672,
+          "r2_std": 0.0378,
+          "mae_mean": 10.4304,
+          "cat_res_mean": 0.9072
+        },
+        "Pure_SparseMPNN_12ch": {
+          "r2_mean": 0.2744,
+          "r2_std": 0.0868,
+          "mae_mean": 9.2529,
+          "cat_res_mean": 0.9199
+        },
+        "Scratch_Crystal_Only": {
+          "r2_mean": 0.2129,
+          "r2_std": 0.0294,
+          "mae_mean": 9.7156,
+          "cat_res_mean": 0.9152
+        },
+        "BiomedLangV11_Hybrid": {
+          "r2_mean": 0.1825,
+          "r2_std": 0.078,
+          "mae_mean": 9.7699,
+          "cat_res_mean": 0.9105
+        },
+        "Orthogonal_Blend_ECFP4_SAN": {
+          "r2_mean": 0.2457,
+          "r2_std": 0.0538,
+          "mae_mean": 9.4942,
+          "cat_res_mean": 0.9152
+        }
+      },
+      "uncertainty": {
+        "SAN_const": {
+          "nll_bits_per_mol": 5.9255,
+          "err_sigma_rho": 0.0,
+          "det_auc": 0.5,
+          "cov90": 0.9089
+        },
+        "SAN_phys": {
+          "nll_bits_per_mol": 5.7176,
+          "err_sigma_rho": 0.4948,
+          "det_auc": 0.7562,
+          "cov90": 0.9112
+        },
+        "SAN_mlp": {
+          "nll_bits_per_mol": 5.887,
+          "err_sigma_rho": 0.3127,
+          "det_auc": 0.6447,
+          "cov90": 0.8747
+        },
+        "ECFP4_const": {
+          "nll_bits_per_mol": 5.9475,
+          "err_sigma_rho": 0.0,
+          "det_auc": 0.5,
+          "cov90": 0.9231
+        },
+        "ECFP4_plus_SAN_sigma": {
+          "nll_bits_per_mol": 5.7919,
+          "err_sigma_rho": 0.3267,
+          "det_auc": 0.7392,
+          "cov90": 0.9207
+        }
+      },
+      "mdl_mode_counts": {
+        "Crystal_Only": 2,
+        "Crystal_Plus_Res": 1,
+        "Joint_Injected_MPNN": 2
+      },
+      "shuffled_null_fd_rate": 0.0
+    },
+    "TDC_half_life_obach": {
+      "description": "Human Clinical Half-Life (log)",
+      "n_molecules": 664,
+      "summary": {
+        "Morgan_ECFP4_Ridge": {
+          "r2_mean": 0.1561,
+          "r2_std": 0.0941,
+          "mae_mean": 0.8175,
+          "cat_res_mean": 0.9164
+        },
+        "Pure_SparseMPNN_12ch": {
+          "r2_mean": 0.0257,
+          "r2_std": 0.1307,
+          "mae_mean": 0.8972,
+          "cat_res_mean": 0.9088
+        },
+        "Scratch_Crystal_Only": {
+          "r2_mean": -0.026,
+          "r2_std": 0.0502,
+          "mae_mean": 0.9094,
+          "cat_res_mean": 0.9126
+        },
+        "BiomedLangV11_Hybrid": {
+          "r2_mean": -0.0036,
+          "r2_std": 0.0573,
+          "mae_mean": 0.9014,
+          "cat_res_mean": 0.9183
+        },
+        "Orthogonal_Blend_ECFP4_SAN": {
+          "r2_mean": 0.1477,
+          "r2_std": 0.0827,
+          "mae_mean": 0.8374,
+          "cat_res_mean": 0.9316
+        }
+      },
+      "uncertainty": {
+        "SAN_const": {
+          "nll_bits_per_mol": 2.2901,
+          "err_sigma_rho": 0.0,
+          "det_auc": 0.5,
+          "cov90": 0.9145
+        },
+        "SAN_phys": {
+          "nll_bits_per_mol": 2.2858,
+          "err_sigma_rho": 0.0005,
+          "det_auc": 0.4889,
+          "cov90": 0.9107
+        },
+        "SAN_mlp": {
+          "nll_bits_per_mol": 3.7838,
+          "err_sigma_rho": 0.177,
+          "det_auc": 0.5753,
+          "cov90": 0.7757
+        },
+        "ECFP4_const": {
+          "nll_bits_per_mol": 2.1422,
+          "err_sigma_rho": 0.0,
+          "det_auc": 0.5,
+          "cov90": 0.9069
+        },
+        "ECFP4_plus_SAN_sigma": {
+          "nll_bits_per_mol": 2.1312,
+          "err_sigma_rho": -0.0104,
+          "det_auc": 0.5086,
+          "cov90": 0.9069
+        }
+      },
+      "mdl_mode_counts": {
+        "Crystal_Only": 4,
+        "Crystal_Plus_Res": 1,
+        "Joint_Injected_MPNN": 0
+      },
+      "shuffled_null_fd_rate": 0.0
+    }
+  },
+  "total_wall_s": 401.5
+}
