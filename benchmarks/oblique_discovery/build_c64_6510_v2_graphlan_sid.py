@@ -38,8 +38,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-ART_PRG = Path("/home/agy/.gemini/antigravity-cli/brain/5543c501-f96e-40fe-8ebb-74a6169f4217/jtsoft84_graphlan_d3_v2.prg")
-REPO_PRG = Path(__file__).resolve().parent / "jtsoft84_graphlan_d3_v2.prg"
+ART_PRG = Path("/home/agy/.gemini/antigravity-cli/brain/5543c501-f96e-40fe-8ebb-74a6169f4217/JTSOFT-1984_graphlan_d3_v2.prg")
+REPO_PRG = Path(__file__).resolve().parent / "JTSOFT-1984_graphlan_d3_v2.prg"
 
 
 class Mini6510AssemblerV2:
