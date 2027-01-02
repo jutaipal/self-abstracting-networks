@@ -25,3 +25,30 @@ theorem share (k gate sharedIDs splitIDs together separate : Nat) :
   omega
 
 end Shared
+
+namespace Shared
+-- Mask characterization independent of the algorithm used to propose masks.
+-- An alternative must pay for every one of its own predicates and references.
+def bestGroup (p : Plan) (alternatives : List Plan) (B E : Nat) :=
+  feasible p B E ∧ ∀ q ∈ alternatives, feasible q B E → bits p ≤ bits q
+
+theorem membership (p : Plan) (alternatives : List Plan) (B E : Nat) :
+    bestGroup p alternatives B E ↔
+    p.work ≤ B ∧ p.loss ≤ E ∧
+    ∀ q ∈ alternatives, q.work ≤ B → q.loss ≤ E →
+      (p.residual : Int) - q.residual ≤
+      ((q.predicate : Int) - p.predicate) + ((q.members : Int) - p.members) +
+      ((q.payload : Int) - p.payload) := by
+  unfold bestGroup feasible bits
+  constructor
+  · rintro ⟨⟨a,b⟩,h⟩
+    refine ⟨a,b,?_⟩
+    intro q hq hw he
+    have := h q hq ⟨hw,he⟩
+    omega
+  · rintro ⟨a,b,h⟩
+    refine ⟨⟨a,b⟩,?_⟩
+    rintro q hq ⟨hw,he⟩
+    have := h q hq hw he
+    omega
+end Shared
