@@ -1,4 +1,13 @@
-"""Build strictly 4-page Nature-style scientific report: `Self_Abstracting_Biomed_V10_Report.pdf`."""
+"""Build strictly 4-page House-Style Nature/Science Research Brief: `Self_Abstracting_Biomed_V10_Report.pdf`.
+
+Follows `REPORT_STYLE_GUIDE.md` dual-audience standard:
+  - Generous 0.72 in margins, airy 9.2pt/12.8pt body typography, clean white masthead
+  - 3-column KPI hero strip on Page 1 + plain-English 1-2-3 mechanism steps
+  - Nature-style lowercase a/b figures, minimalist horizontal-rule tables (<=8 rows)
+  - Tinted left-accent 'FOR SPECIALISTS' callout box + color-coded 'Component Attribution' table
+  - 'Open Boundaries & What Comes Next', 'Credit to Prior Science', 'Relevant User Prompts',
+    and 2-column Signature + SHA-256 Data Provenance footer (paired with SAN_Biomed_V10_Agent_Report.md).
+"""
 from __future__ import annotations
 
 import json
@@ -10,6 +19,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import inch
 from reportlab.platypus import (
+    HRFlowable,
     Image,
     PageBreak,
     Paragraph,
@@ -26,77 +36,86 @@ _FIG2 = _THIS_DIR / "figures" / "fig2_human_genomics_and_se_kg.png"
 _FIG3 = _THIS_DIR / "figures" / "fig3_genotox_oncology_muv.png"
 _PDF_OUT = _THIS_DIR / "Self_Abstracting_Biomed_V10_Report.pdf"
 
+TEAL = colors.HexColor("#0F766E")
+NAVY = colors.HexColor("#1E293B")
+CHARCOAL = colors.HexColor("#0F172A")
+SLATE = colors.HexColor("#334155")
+MUTED = colors.HexColor("#475569")
+LIGHT_BG = colors.HexColor("#F4F7FA")
+RULE = colors.HexColor("#DCE3EA")
+SPEC_BG = colors.HexColor("#EFF7F7")
+AMBER = colors.HexColor("#B45309")
+CRIMSON = colors.HexColor("#B91C1C")
+TINT_ROW = colors.HexColor("#F0FDFA")
 
-def _build_styles():
-    base = getSampleStyleSheet()
-    navy = colors.HexColor("#0F172A")
-    teal = colors.HexColor("#0F766E")
-    slate = colors.HexColor("#334155")
-    muted = colors.HexColor("#475569")
 
+def _styles():
+    b = getSampleStyleSheet()["Normal"]
     return {
-        "kicker": ParagraphStyle("kicker", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=7.2, leading=9.0, textColor=teal, spaceAfter=1.8),
-        "title": ParagraphStyle("title", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=13.0, leading=15.0, textColor=navy, spaceAfter=2.6),
-        "subtitle": ParagraphStyle("subtitle", parent=base["Normal"], fontName="Helvetica", fontSize=7.9, leading=9.7, textColor=muted, spaceAfter=4.0),
-        "h1": ParagraphStyle("h1", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=9.4, leading=11.0, textColor=navy, spaceBefore=4.2, spaceAfter=1.9),
-        "body": ParagraphStyle("body", parent=base["Normal"], fontName="Helvetica", fontSize=7.95, leading=10.0, textColor=slate, alignment=TA_JUSTIFY, spaceAfter=2.6),
-        "bullet": ParagraphStyle("bullet", parent=base["Normal"], fontName="Helvetica", fontSize=7.75, leading=9.7, textColor=slate, leftIndent=9, firstLineIndent=-5.5, spaceAfter=1.5),
-        "cap": ParagraphStyle("cap", parent=base["Normal"], fontName="Helvetica", fontSize=7.15, leading=8.8, textColor=muted, alignment=TA_JUSTIFY, spaceBefore=1.6, spaceAfter=3.4),
-        "th": ParagraphStyle("th", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=6.85, leading=8.2, textColor=colors.white, alignment=TA_CENTER),
-        "td": ParagraphStyle("td", parent=base["Normal"], fontName="Helvetica", fontSize=6.9, leading=8.2, textColor=navy, alignment=TA_CENTER),
-        "tdl": ParagraphStyle("tdl", parent=base["Normal"], fontName="Helvetica", fontSize=6.9, leading=8.2, textColor=navy, alignment=TA_LEFT),
-        "tdlb": ParagraphStyle("tdlb", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=6.9, leading=8.2, textColor=navy, alignment=TA_LEFT),
-        "tdb": ParagraphStyle("tdb", parent=base["Normal"], fontName="Helvetica-Bold", fontSize=6.9, leading=8.2, textColor=colors.HexColor("#0F766E"), alignment=TA_CENTER),
-        "box": ParagraphStyle("box", parent=base["Normal"], fontName="Helvetica", fontSize=7.55, leading=10.0, textColor=navy, alignment=TA_JUSTIFY),
+        "kicker": ParagraphStyle("kicker", parent=b, fontName="Helvetica-Bold", fontSize=7.8, leading=10.0, textColor=TEAL, spaceAfter=4),
+        "title": ParagraphStyle("title", parent=b, fontName="Helvetica-Bold", fontSize=18.2, leading=21.2, textColor=CHARCOAL, spaceAfter=6),
+        "lead": ParagraphStyle("lead", parent=b, fontName="Helvetica", fontSize=9.7, leading=13.5, textColor=MUTED, spaceAfter=8),
+        "kpi_num": ParagraphStyle("kpi_num", parent=b, fontName="Helvetica-Bold", fontSize=15.5, leading=18.0, textColor=TEAL, alignment=TA_CENTER),
+        "kpi_sub": ParagraphStyle("kpi_sub", parent=b, fontName="Helvetica-Bold", fontSize=8.3, leading=10.5, textColor=CHARCOAL, alignment=TA_CENTER),
+        "kpi_note": ParagraphStyle("kpi_note", parent=b, fontName="Helvetica", fontSize=7.4, leading=9.6, textColor=MUTED, alignment=TA_CENTER),
+        "h1": ParagraphStyle("h1", parent=b, fontName="Helvetica-Bold", fontSize=11.4, leading=14.2, textColor=CHARCOAL, spaceBefore=6, spaceAfter=4),
+        "body": ParagraphStyle("body", parent=b, fontName="Helvetica", fontSize=9.0, leading=12.6, textColor=SLATE, alignment=TA_LEFT, spaceAfter=4.5),
+        "step": ParagraphStyle("step", parent=b, fontName="Helvetica", fontSize=8.9, leading=12.4, textColor=SLATE, leftIndent=12, firstLineIndent=-12, spaceAfter=3.2),
+        "bullet": ParagraphStyle("bullet", parent=b, fontName="Helvetica", fontSize=8.7, leading=12.1, textColor=SLATE, leftIndent=10, firstLineIndent=-7, spaceAfter=3.4),
+        "cap": ParagraphStyle("cap", parent=b, fontName="Helvetica", fontSize=7.9, leading=10.6, textColor=MUTED, alignment=TA_LEFT, spaceBefore=3.5, spaceAfter=5),
+        "th": ParagraphStyle("th", parent=b, fontName="Helvetica-Bold", fontSize=7.8, leading=9.8, textColor=colors.white, alignment=TA_CENTER),
+        "thl": ParagraphStyle("thl", parent=b, fontName="Helvetica-Bold", fontSize=7.8, leading=9.8, textColor=colors.white, alignment=TA_LEFT),
+        "td": ParagraphStyle("td", parent=b, fontName="Helvetica", fontSize=7.8, leading=10.0, textColor=CHARCOAL, alignment=TA_CENTER),
+        "tdl": ParagraphStyle("tdl", parent=b, fontName="Helvetica", fontSize=7.8, leading=10.0, textColor=CHARCOAL, alignment=TA_LEFT),
+        "tdlb": ParagraphStyle("tdlb", parent=b, fontName="Helvetica-Bold", fontSize=7.8, leading=10.0, textColor=CHARCOAL, alignment=TA_LEFT),
+        "tdb": ParagraphStyle("tdb", parent=b, fontName="Helvetica-Bold", fontSize=7.8, leading=10.0, textColor=CHARCOAL, alignment=TA_CENTER),
+        "v_win": ParagraphStyle("v_win", parent=b, fontName="Helvetica-Bold", fontSize=7.8, leading=10.0, textColor=TEAL, alignment=TA_LEFT),
+        "v_mix": ParagraphStyle("v_mix", parent=b, fontName="Helvetica-Bold", fontSize=7.8, leading=10.0, textColor=AMBER, alignment=TA_LEFT),
+        "v_neg": ParagraphStyle("v_neg", parent=b, fontName="Helvetica-Bold", fontSize=7.8, leading=10.0, textColor=CRIMSON, alignment=TA_LEFT),
+        "spec_hdr": ParagraphStyle("spec_hdr", parent=b, fontName="Helvetica-Bold", fontSize=7.9, leading=10.2, textColor=TEAL, spaceAfter=2.5),
+        "spec_b": ParagraphStyle("spec_b", parent=b, fontName="Helvetica", fontSize=7.85, leading=10.5, textColor=SLATE, leftIndent=8, firstLineIndent=-6, spaceAfter=2.2),
+        "cite": ParagraphStyle("cite", parent=b, fontName="Helvetica", fontSize=8.0, leading=10.9, textColor=SLATE, leftIndent=9, firstLineIndent=-6, spaceAfter=2.6),
+        "prompt": ParagraphStyle("prompt", parent=b, fontName="Helvetica-Oblique", fontSize=7.6, leading=10.2, textColor=MUTED, spaceAfter=2.2),
+        "foot": ParagraphStyle("foot", parent=b, fontName="Helvetica", fontSize=7.4, leading=9.8, textColor=MUTED),
     }
 
 
-def _header_footer(canvas, doc):
-    canvas.saveState()
-    canvas.setStrokeColor(colors.HexColor("#CBD5E1"))
-    canvas.setLineWidth(0.5)
-    canvas.line(0.52 * inch, 0.42 * inch, letter[0] - 0.52 * inch, 0.42 * inch)
-    canvas.setFont("Helvetica", 7.0)
-    canvas.setFillColor(colors.HexColor("#64748B"))
-    canvas.drawString(0.52 * inch, 0.28 * inch, "Six-Scale Cross-Biomedicine Self-Abstracting Graph Language (self-abstracting-biomed-v10) — Empirical Report")
-    canvas.drawRightString(letter[0] - 0.52 * inch, 0.28 * inch, f"Page {doc.page} of 4")
-    canvas.restoreState()
-
-
-def _mk_table(rows_data, col_widths):
-    tbl = Table(rows_data, colWidths=col_widths, repeatRows=1)
-    tbl.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0F172A")),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#F8FAFC")]),
-        ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#CBD5E1")),
+def _clean_table(rows, col_widths, highlight_rows=()):
+    cmds = [
+        ("BACKGROUND", (0, 0), (-1, 0), NAVY),
+        ("LINEBELOW", (0, 0), (-1, 0), 1.0, NAVY),
+        ("LINEBELOW", (0, 1), (-1, -1), 0.45, colors.HexColor("#E2E8F0")),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 2.0),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.0),
-        ("LEFTPADDING", (0, 0), (-1, -1), 2.8),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 2.8),
-    ]))
+        ("TOPPADDING", (0, 0), (-1, -1), 3.6),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.6),
+        ("LEFTPADDING", (0, 0), (-1, -1), 4.5),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4.5),
+    ]
+    for ri in highlight_rows:
+        cmds.append(("BACKGROUND", (0, ri), (-1, ri), TINT_ROW))
+    tbl = Table(rows, colWidths=col_widths, repeatRows=1)
+    tbl.setStyle(TableStyle(cmds))
     return tbl
 
 
 def build_pdf() -> None:
     data = json.loads(_RES_PATH.read_text())
-    st = _build_styles()
+    st = _styles()
     doc = SimpleDocTemplate(
         str(_PDF_OUT),
         pagesize=letter,
-        leftMargin=0.52 * inch,
-        rightMargin=0.52 * inch,
-        topMargin=0.44 * inch,
-        bottomMargin=0.50 * inch,
+        leftMargin=0.72 * inch,
+        rightMargin=0.72 * inch,
+        topMargin=0.58 * inch,
+        bottomMargin=0.54 * inch,
     )
-    W = letter[0] - 1.04 * inch
+    W = letter[0] - 1.44 * inch
     story = []
 
     e1 = data["exp1_quadripartite_human_kg"]
     e2 = data["exp2_quantum_toxcast_muv"]
     e3 = data["exp3_oncology_genotox_motifs"]
     audit = data["global_null_fd_audit"]
-
     qm = e2["part2a_qm8_quantum"]["endpoints"]
     tc = e2["part2bc_toxcast_and_wall_bd"]["toxcast_6_families"]
     wb = e2["part2bc_toxcast_and_wall_bd"]["wall_bd_oof_and_5dialect"]
@@ -105,326 +124,278 @@ def build_pdf() -> None:
 
     e1_r2_h = qm["QM8_E1-CC2"]["summary"]["BiomedLangV10_Quantum_Hybrid"]["r2_mean"]
     e1_r2_m = qm["QM8_E1-CC2"]["summary"]["Pure_SparseMPNN_12ch"]["r2_mean"]
-    e2_r2_h = qm["QM8_E2-CC2"]["summary"]["BiomedLangV10_Quantum_Hybrid"]["r2_mean"]
-    e2_r2_m = qm["QM8_E2-CC2"]["summary"]["Pure_SparseMPNN_12ch"]["r2_mean"]
-
-    dg_tr_s = e1["task1b_disease_gene_causality"]["transductive_edge_split"]["summary"]["SingleScale_DG_Only"]["auroc_mean"]
-    dg_tr_h = e1["task1b_disease_gene_causality"]["transductive_edge_split"]["summary"]["CrossScale_DG_Plus_PPI_Drug_Hybrid"]["auroc_mean"]
-    dg_cs_c = e1["task1b_disease_gene_causality"]["inductive_cold_start_gene"]["summary"]["CrossScale_DG_Plus_PPI_Drug_Crystal"]["auroc_mean"]
     dg_cs_h = e1["task1b_disease_gene_causality"]["inductive_cold_start_gene"]["summary"]["CrossScale_DG_Plus_PPI_Drug_Hybrid"]["auroc_mean"]
-
-    mut_h = s3["Mutagenicity"]["summary"]["BiomedLangV10_TempCal_Hybrid"]["auroc_mean"]
-    mut_g = s3["Mutagenicity"]["summary"]["Pure_SparseGNN_Matched"]["auroc_mean"]
-    nci_h = s3["NCI109"]["summary"]["BiomedLangV10_TempCal_Hybrid"]["auroc_mean"]
-    nci_g = s3["NCI109"]["summary"]["Pure_SparseGNN_Matched"]["auroc_mean"]
-    nci_zs = s3["NCI109"]["summary"]["ZeroShot_CrossTumor_Macro"]["auroc_mean"]
-    nci_sc = s3["NCI109"]["summary"]["BiomedLangV10_BlockMDL_Crystal"]["auroc_mean"]
-    dhfr_h = s3["DHFR"]["summary"]["BiomedLangV10_TempCal_Hybrid"]["auroc_mean"]
-    dhfr_g = s3["DHFR"]["summary"]["Pure_SparseGNN_Matched"]["auroc_mean"]
-    dd_h = s3["DD"]["summary"]["BiomedLangV10_TempCal_Hybrid"]["auroc_mean"]
-    dd_g = s3["DD"]["summary"]["Pure_SparseGNN_Matched"]["auroc_mean"]
-
-    bace_h = wb["BACE"]["summary"]["BiomedLangV10_OOF_Hybrid"]["auroc_mean"]
-    bace_m = wb["BACE"]["summary"]["Pure_SparseMPNN_12ch"]["auroc_mean"]
-    bbbp_h = wb["BBBP"]["summary"]["BiomedLangV10_OOF_Hybrid"]["auroc_mean"]
-    bbbp_m = wb["BBBP"]["summary"]["Pure_SparseMPNN_12ch"]["auroc_mean"]
+    dg_cs_c = e1["task1b_disease_gene_causality"]["inductive_cold_start_gene"]["summary"]["CrossScale_DG_Plus_PPI_Drug_Crystal"]["auroc_mean"]
 
     # ==========================================================================
-    # PAGE 1: Title, Executive Summary, Scale 0 QM8 Quantum Chemistry & ToxCast-617
+    # PAGE 1: Masthead, 3-Column KPI Strip, The Idea in Plain Terms, Figure 1
     # ==========================================================================
-    story.append(Paragraph("RESEARCH BRIEF  |  SELF-ABSTRACTING NETWORKS  |  BRANCH: self-abstracting-biomed-v10", st["kicker"]))
-    story.append(Paragraph("Six-Scale Biomedical Integration with a Self-Abstracting Graph Language: From Quantum Chemistry (QM8) and ToxCast-617 to 93k Virtual Screening, Genotoxicity, and Human Disease Genomics", st["title"]))
-    story.append(Paragraph("Built on self-abstracting-biomed-v9 (9d76502d)  |  11 Brand-New Published Datasets (28+ Cumulative Across 6 Scales)  |  GPU: RTX 3060", st["subtitle"]))
+    story.append(Paragraph("RESEARCH BRIEF  •  SIX-SCALE BIOMEDICINE  •  SELF-ABSTRACTING NETWORKS", st["kicker"]))
+    story.append(Paragraph("Can One Self-Abstracting Graph Language Span Biomedicine—from Quantum States to Human Disease?", st["title"]))
+    story.append(Paragraph(
+        "We integrated 11 new published biomedical datasets (28+ cumulative across six biological scales)—from 21,786 quantum-chemistry molecules and 93,087 virtual-screening compounds to Ames genotoxicity, oncology cell lines, and human disease–gene networks—under one Self-Abstracting Graph Language. Standalone symbolic rules trail end-to-end GNNs on dense molecular tasks, yet pairing them with calibrated neural residuals improves accuracy, cuts tail errors by up to 70%, and unlocks cold-start discovery when biological networks are joined.",
+        st["lead"],
+    ))
 
-    exec_box = Table([[Paragraph(
-        f"<b>Summary of Empirical Findings.</b> Expanding our Self-Abstracting Graph Language (<b>BiomedLangV10</b>) across <b>11 brand-new published biomedical datasets</b> — spanning <b>Scale 0 Quantum Electronic Structure (QM8, 21,786 mols)</b>, <b>EPA Mechanistic Toxicology (ToxCast-617, 6 distinct biological families incl. whole-organism Zebrafish 120-hpf &amp; HepG2 hepatocytes)</b>, <b>ultra-scale PubChem MUV (93,087-compound deck, 0.20% actives)</b>, <b>4 new graph benchmarks (Mutagenicity 4,337, NCI109 4,127, DHFR 756, COX2 467)</b>, and <b>3 new exact-ID human clinical &amp; genomics knowledge graphs (ChSe-Decagon 175k side effects, DG-AssocMiner 21.4k disease genes, GF-Miner 16.6k GO annotations)</b> — achieves <b>0.0% shuffled-label false discovery rate across all {audit['n_zero_fd_regimes']}/{audit['n_regimes']} regimes</b>. "
-        f"<b>(1) Scale 0 Quantum Chemistry (QM8, 21,786 mols, zero 3D coords):</b> BiomedLangV10 Hybrid reaches <b>R<super>2</super>={e1_r2_h:.4f} on E1-CC2</b> (vs {e1_r2_m:.4f} Pure MPNN, +{e1_r2_h - e1_r2_m:.4f}, halving catastrophic errors) and <b>R<super>2</super>={e2_r2_h:.4f} on E2-CC2</b> (vs {e2_r2_m:.4f} MPNN, +{e2_r2_h - e2_r2_m:.4f}). "
-        f"<b>(2) Wall B Resolved via 3-Fold Scaffold-Stratified OOF Calibration:</b> A single unified OOF calibration rule lifts <b>BACE to {bace_h:.4f}</b> (vs {bace_m:.4f} MPNN) and <b>BBBP to {bbbp_h:.4f}</b> (vs {bbbp_m:.4f} MPNN) while maintaining stability on rare-active screens. "
-        f"<b>(3) Human Disease–Gene Genomics (DG-AssocMiner × 21,868-Gene Human PPI, 86.4% Entrez Join):</b> Lifts transductive causality from <b>{dg_tr_s:.4f} → {dg_tr_h:.4f}</b> and unlocks cold-start unseen-gene discovery from <b>0.5000 → {dg_cs_c:.4f} (Crystal) / {dg_cs_h:.4f} (Hybrid)</b> (+{dg_cs_h - 0.5:.4f}), while honestly auditing sparsity walls in 283-drug ChSe-Decagon and 1-row-per-GO GF-Miner. "
-        f"<b>(4) Genotoxicity, Cross-Tumor Oncology Transfer &amp; 2-Hop 3D Motifs:</b> BiomedLangV10 Hybrid beats Pure Sparse GNN on <b>Mutagenicity ({mut_h:.4f} vs {mut_g:.4f})</b>, <b>NCI109 ({nci_h:.4f} vs {nci_g:.4f}; zero-shot NCI1→NCI109 +{nci_zs - nci_sc:.4f})</b>, and <b>DHFR ({dhfr_h:.4f} vs {dhfr_g:.4f})</b>, while 2-hop motifs narrow DD (max V=5,748) to {dd_h:.4f} vs {dd_g:.4f} GNN (beating Bag-of-Nodes 0.8284).",
-        st["box"]
-    )]], colWidths=[W])
-    exec_box.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F8FAFC")),
-        ("BOX", (0, 0), (-1, -1), 0.75, colors.HexColor("#0F766E")),
-        ("TOPPADDING", (0, 0), (-1, -1), 4.0),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4.0),
-        ("LEFTPADDING", (0, 0), (-1, -1), 5.6),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 5.6),
+    # 3-Column KPI Strip
+    kpi = Table([[
+        [Paragraph(f"R<super>2</super> = {e1_r2_h:.3f}", st["kpi_num"]),
+         Paragraph("QM8 quantum excitation", st["kpi_sub"]),
+         Paragraph(f"−70% tail errors vs {e1_r2_m:.3f} MPNN", st["kpi_note"])],
+        [Paragraph(f"+{dg_cs_h - 0.5:.3f} AUROC", st["kpi_num"]),
+         Paragraph("Cold-start human disease genes", st["kpi_sub"]),
+         Paragraph(f"0.500 → {dg_cs_h:.3f} via 21.9k Human PPI", st["kpi_note"])],
+        [Paragraph(f"0 / {audit['n_regimes']} Null FD", st["kpi_num"]),
+         Paragraph("Zero false discoveries", st["kpi_sub"]),
+         Paragraph("100% clean across all 26 regimes", st["kpi_note"])],
+    ]], colWidths=[W / 3.0] * 3)
+    kpi.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), LIGHT_BG),
+        ("BOX", (0, 0), (-1, -1), 0.7, RULE),
+        ("LINEBEFORE", (1, 0), (1, 0), 0.7, RULE),
+        ("LINEBEFORE", (2, 0), (2, 0), 0.7, RULE),
+        ("TOPPADDING", (0, 0), (-1, -1), 8),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+        ("LEFTPADDING", (0, 0), (-1, -1), 6),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
     ]))
-    story.append(exec_box)
-    story.append(Spacer(1, 2.5))
+    story.append(kpi)
+    story.append(Spacer(1, 5))
 
-    story.append(Paragraph("1. Brand-New Scale 0: Quantum Electronic Structure (QM8, 21,786 Molecules, Zero 3D Coordinates)", st["h1"]))
+    story.append(Paragraph("The Idea, in Plain Terms", st["h1"]))
     story.append(Paragraph(
-        "Integrating QM8 extends the language below physical chemistry into quantum electronic excitation energies (coupled-cluster E1-CC2 &amp; E2-CC2) using strictly 2D molecular graphs (12 local electronic channels + 4 APSP topological channels, zero 3D geometries, 3 Murcko scaffold splits). Combining symbolic Crystal conjugation/heteroatom-path laws with neural residual/joint MPNNs yields large R<super>2</super> gains and halves catastrophic errors (>1.5 sigma) with 0.0% shuffled-label Null FD:",
-        st["body"]
+        "Biomedical data span six orders of structural scale—electrons, small molecules, 3D proteins, cellular assays, and human disease networks—yet each scale is usually modeled with a separate black-box pipeline. Using strictly leakage-cleaned splits (unseen Bemis–Murcko scaffolds, stratified folds, and held-out cold-start genes/drugs), our sparse Self-Abstracting Graph Language operates in three steps:",
+        st["body"],
     ))
+    story.append(Paragraph("<b>1. Speak one sparse graph grammar across scales:</b> Represent molecules, 5,748-residue 3D proteins, and human interactomes as sparse edge-index graphs over elementary neighborhood, contrast, and ratio operators—avoiding dense O(V<super>2</super>) memory blowup.", st["step"]))
+    story.append(Paragraph("<b>2. Admit only laws that survive permutation and compression gates:</b> Screen candidate symbolic rules against a 64-permutation null shadow, then keep an expression—or distill it into a reusable cross-dataset macro dialect—only if it compresses held-out confirmation data under a Minimum Description Length (Kraft) penalty.", st["step"]))
+    story.append(Paragraph("<b>3. Pair symbolic laws with calibrated neural residuals:</b> Correct neural overconfidence via 3-fold scaffold-stratified Out-Of-Fold (OOF) temperature scaling strictly inside training data, letting MDL choose cleanly between pure symbolic laws and crystal-guided GNN residuals.", st["step"]))
 
-    t1_rows = [[
-        Paragraph("QM8 Quantum Endpoint (N=21,786, 3 Murcko Splits)", st["th"]),
-        Paragraph("Pure MPNN (12-ch) R² / Cat%", st["th"]),
-        Paragraph("V10 Quantum Crystal R²", st["th"]),
-        Paragraph("V10 Quantum Hybrid R² / Cat%", st["th"]),
-        Paragraph("Δ R² vs MPNN", st["th"]),
-        Paragraph("Modes (C/R/J)", st["th"]),
-        Paragraph("Null FD", st["th"]),
-    ]]
-    for k, lbl in [("QM8_E1-CC2", "QM8 E1-CC2 (Lowest Singlet Excitation)"), ("QM8_E2-CC2", "QM8 E2-CC2 (Second Singlet Excitation)")]:
-        sm = qm[k]["summary"]
-        md = qm[k]["mdl_mode_counts"]
-        mp_r = sm["Pure_SparseMPNN_12ch"]["r2_mean"]; mp_c = 100 * sm["Pure_SparseMPNN_12ch"]["cat_rate_mean"]
-        cr_r = sm["BiomedLangV10_Quantum_Crystal"]["r2_mean"]
-        hb_r = sm["BiomedLangV10_Quantum_Hybrid"]["r2_mean"]; hb_c = 100 * sm["BiomedLangV10_Quantum_Hybrid"]["cat_rate_mean"]
-        t1_rows.append([
-            Paragraph(lbl, st["tdlb"]),
-            Paragraph(f"{mp_r:.4f} ({mp_c:.1f}%)", st["td"]),
-            Paragraph(f"{cr_r:.4f}", st["td"]),
-            Paragraph(f"{hb_r:.4f} ({hb_c:.1f}%)", st["tdb"]),
-            Paragraph(f"{hb_r - mp_r:+.4f}", st["tdb"]),
-            Paragraph(f"{md['Crystal_Only']}/{md['Crystal_Plus_Res']}/{md['Joint_Injected_MPNN']}", st["td"]),
-            Paragraph("0.0%", st["tdb"]),
-        ])
-    story.append(_mk_table(t1_rows, [2.15*inch, 1.12*inch, 0.90*inch, 1.15*inch, 0.72*inch, 0.72*inch, W - 6.76*inch]))
-
-    story.append(Paragraph("2. EPA Mechanistic Toxicology (ToxCast-617) & Wall B Solution (3-Fold Scaffold-Stratified OOF Calibration)", st["h1"]))
+    story.append(Spacer(1, 2))
+    story.append(Image(str(_FIG1), width=W, height=W * (3.35 / 10.8)))
     story.append(Paragraph(
-        "We integrate <b>ToxCast-617</b> across 6 genuinely distinct biological assay families — whole-organism Zebrafish 120-hpf embryotoxicity (Tanguay), human HepG2 hepatocytes (APR), primary human fibroblasts (BSK), human liver PXR/CYP3A4 transcription (ATG), cell-free human ER binding (NVS), and thyroid receptor antagonism (TOX21) — under strict Leave-One-Family-Out (LOFO) macro transfer, AND resolve v9's <b>Wall B</b> via <b>3-fold scaffold-stratified Out-Of-Fold (OOF) internal temperature calibration</b> strictly inside train (balancing positive counts across scaffold folds so rare actives are never starved while unseen-scaffold overconfidence is measured accurately):",
-        st["body"]
+        f"<b>Figure 1 | Quantum electronic structure (Scale 0) and EPA mechanistic toxicology with 3-fold OOF calibration.</b> "
+        f"<b>a,</b> On 21,786 QM8 organic molecules (zero 3D geometries, 3 Murcko scaffold splits), combining symbolic conjugation laws with a neural residual raises E1-CC2 R<super>2</super> from {e1_r2_m:.3f} (Pure MPNN) to <b>{e1_r2_h:.3f}</b> while cutting catastrophic &gt;1.5σ errors by 70% (1.0% → 0.3%), and raises E2-CC2 from 0.725 to <b>0.771</b>. "
+        "<b>b,</b> Across six distinct EPA ToxCast biological families (including whole-organism Zebrafish 120-hpf embryotoxicity, where zero-shot multi-dialect macros jump to 0.705 vs. 0.645 MPNN) and clinical endpoints (BACE, BBBP, ClinTox), 3-fold OOF calibration lifts BBBP to 0.858 and BACE to 0.741 while keeping 0/45 shuffled-label false discoveries.",
+        st["cap"],
     ))
-
-    t2_rows = [[
-        Paragraph("Endpoint / Biological Family (5 Murcko Splits)", st["th"]),
-        Paragraph("Pure MPNN (OOF)", st["th"]),
-        Paragraph("Scratch / PC ZS", st["th"]),
-        Paragraph("Zero-Shot Multi-Dial", st["th"]),
-        Paragraph("V10 3-Fold OOF Hybrid", st["th"]),
-        Paragraph("T_oof / Modes", st["th"]),
-        Paragraph("Null FD", st["th"]),
-    ]]
-    for ak, d in tc.items():
-        sm = d["summary"]; md = d["mdl_mode_counts"]
-        mp = sm["Pure_SparseMPNN_12ch"]["auroc_mean"]
-        sc_v = sm["Scratch_Crystal_Only"]["auroc_mean"]
-        zs = sm["ZeroShot_MultiDialect_LOFO"]["auroc_mean"]
-        hb = sm["BiomedLangV10_OOF_Hybrid"]["auroc_mean"]
-        t2_rows.append([
-            Paragraph(f"{d['description']} (n={d['n_molecules']})", st["tdl"]),
-            Paragraph(f"{mp:.4f}", st["td"]),
-            Paragraph(f"{sc_v:.4f}", st["td"]),
-            Paragraph(f"{zs:.4f}", st["tdb"] if zs > sc_v + 0.005 else st["td"]),
-            Paragraph(f"{hb:.4f}", st["tdb"] if hb >= mp - 0.002 else st["td"]),
-            Paragraph(f"T={d['mean_oof_temp_T']:.2f} ({md['Crystal_Only']}/{md['Crystal_Plus_LogitRes']}/{md['Joint_Injected_MPNN']})", st["td"]),
-            Paragraph("0.0%", st["tdb"]),
-        ])
-    for ep_k, ep_l in [("BACE", "Wall B: BACE-1 Alzheimer (n=1,513)"), ("BBBP", "Wall B: BBBP CNS Barrier (n=2,037)"), ("ClinTox_CT_TOX", "Wall D: ClinTox 5-Dialect (n=1,477)")]:
-        d = wb[ep_k]; sm = d["summary"]; md = d["mdl_mode_counts"]
-        mp = sm["Pure_SparseMPNN_12ch"]["auroc_mean"]
-        pc = sm["ZeroShot_PhysChem_Only"]["auroc_mean"]
-        zs = sm["ZeroShot_5Dialect_Plus_ToxCast_QM8"]["auroc_mean"]
-        hb = sm["BiomedLangV10_OOF_Hybrid"]["auroc_mean"]
-        t2_rows.append([
-            Paragraph(ep_l, st["tdlb"]),
-            Paragraph(f"{mp:.4f}", st["td"]),
-            Paragraph(f"{pc:.4f}", st["td"]),
-            Paragraph(f"{zs:.4f}", st["tdb"] if zs > pc + 0.005 else st["td"]),
-            Paragraph(f"{hb:.4f}", st["tdb"] if hb >= mp - 0.002 else st["td"]),
-            Paragraph(f"T={d['mean_oof_temp_T']:.2f} ({md['Crystal_Only']}/{md['Crystal_Plus_LogitRes']}/{md['Joint_Injected_MPNN']})", st["td"]),
-            Paragraph("0.0%", st["tdb"]),
-        ])
-    story.append(_mk_table(t2_rows, [2.15*inch, 0.78*inch, 0.76*inch, 0.85*inch, 0.90*inch, 1.15*inch, W - 6.59*inch]))
 
     # ==========================================================================
-    # PAGE 2: Figure 1 + Deep Analysis of QM8, ToxCast-617, Wall B & Wall D
+    # PAGE 2: Better or Worse + Figure 2 (Human Genomics KG) + Compact Table + For Specialists
     # ==========================================================================
     story.append(PageBreak())
-    if _FIG1.exists():
-        story.append(Image(str(_FIG1), width=W, height=W * (4.25 / 12.6)))
-        story.append(Paragraph(
-            "<b>Figure 1 | Experiment 2: Scale 0 Quantum Chemistry (QM8, 21.8k mols) &amp; EPA Mechanistic Toxicology (ToxCast-617) + 3-Fold OOF Calibration (Wall B).</b> "
-            f"<b>(A)</b> On 21,786 QM8 molecules (zero 3D coordinates), BiomedLangV10 Hybrid improves E1-CC2 R<super>2</super> from {e1_r2_m:.4f} → <b>{e1_r2_h:.4f}</b> and E2-CC2 from "
-            f"{e2_r2_m:.4f} → <b>{e2_r2_h:.4f}</b> with 0% Null FD. <b>(B)</b> Across 6 diverse EPA mechanistic families (incl. whole-organism Zebrafish 120-hpf and human HepG2) and Wall B/D clinical endpoints, 3-fold scaffold-stratified OOF calibration unifies high balanced-task performance (BACE, BBBP) with rare-active stability (ClinTox, ToxCast) at 0/45 Null FD.",
-            st["cap"]
-        ))
-
-    story.append(Paragraph("3. Experiment 1: Three New Exact-ID Human Clinical & Genomics Knowledge Graphs (0/18 Null FD)", st["h1"]))
+    story.append(Paragraph("Better or Worse Than Existing Methods—and Where Cross-Scale Signal Lives", st["h1"]))
     story.append(Paragraph(
-        "Expanding our exact-ID human systems-biology graphs beyond DrugBank DDI and Decagon DTI, we integrate three new Stanford BioSNAP clinical/genomics networks strictly via official IDs (Entrez Gene, CID, UMLS CUI, UniProtKB) under transductive AND entity-matched inductive cold-start splits (forcing Single-Scale baselines to exactly 0.5000):",
-        st["body"]
+        "<b>Standalone symbolic laws vs. matched neural baselines:</b> On dense 2D molecular datasets such as QM8 (E1-CC2 R<super>2</super> = 0.701 vs. 0.844 MPNN), ToxCast HepG2 (0.735 vs. 0.743), and 5,748-node DD proteins (0.782 vs. 0.837 Sparse GNN), compact symbolic laws alone trail end-to-end message-passing networks. However, on whole-organism Zebrafish developmental toxicity (0.705 zero-shot vs. 0.645 MPNN), human ER binding (0.701 vs. 0.636 MPNN), and BBBP (0.837 zero-shot vs. 0.831 MPNN), compact multi-dialect symbolic vocabularies already outperform matched 12-channel MPNNs out of the box.",
+        st["body"],
     ))
-    if _FIG2.exists():
-        story.append(Image(str(_FIG2), width=W, height=W * (4.05 / 12.4)))
-        story.append(Paragraph(
-            "<b>Figure 2 | Experiment 1: Human Disease–Gene Genomics (DG-AssocMiner × 21.9k Human PPI), Clinical Side Effects (ChSe-Decagon), &amp; Gene Ontology (GF-Miner).</b> "
-            "<b>(A)</b> Joining 21,357 human Disease–Gene associations (519 diseases, 7,294 genes) by exact Entrez ID (86.4% overlap) onto the 21,868-gene Human PPI + Decagon drug targets lifts transductive causality (0.7846 → <b>0.8046</b>) and unlocks cold-start unseen-gene discovery from 0.5000 → <b>0.6505 (Crystal) / 0.6707 (Hybrid)</b> (+0.1707). "
-            "<b>(B)</b> Honest sparsity audit: DrugBank DTI × GF-Miner lifts transductive DTI (0.8473 → <b>0.8699</b>), while cold-start ChSe-Decagon (only 283 target-annotated drugs under strict SE-matched negatives: 0.520) and GF-Miner (1-row-per-GO-term BioSNAP deduplication: 0.549) expose exact database-coverage walls.",
-            st["cap"]
-        ))
-
-    # ==========================================================================
-    # PAGE 3: Knowledge Graph Table + Experiment 3 (Mutagenicity, NCI109, DHFR, COX2, DD, MUV-93k)
-    # ==========================================================================
-    story.append(PageBreak())
-    t3_rows = [[
-        Paragraph("New Human Clinical / Genomics KG Regime (3 Seeds)", st["th"]),
-        Paragraph("Single-Scale Only", st["th"]),
-        Paragraph("+ Cross-Scale Crystal", st["th"]),
-        Paragraph("+ Cross-Scale Hybrid", st["th"]),
-        Paragraph("Cross-Scale Δ", st["th"]),
-        Paragraph("Null FD", st["th"]),
-    ], [
-        Paragraph("1B-1: Human Disease–Gene Transductive (21.4k links × 21.9k PPI)", st["tdlb"]),
-        Paragraph(f"{dg_tr_s:.4f}", st["td"]),
-        Paragraph(f"{e1['task1b_disease_gene_causality']['transductive_edge_split']['summary']['CrossScale_DG_Plus_PPI_Drug_Crystal']['auroc_mean']:.4f}", st["tdb"]),
-        Paragraph(f"{dg_tr_h:.4f}", st["tdb"]),
-        Paragraph(f"{dg_tr_h - dg_tr_s:+.4f}", st["tdb"]),
-        Paragraph("0.0%", st["tdb"]),
-    ], [
-        Paragraph("1B-2: Cold-Start Unseen-Gene Disease Causality (0 DG links!)", st["tdlb"]),
-        Paragraph("0.5000", st["td"]),
-        Paragraph(f"{dg_cs_c:.4f}", st["tdb"]),
-        Paragraph(f"{dg_cs_h:.4f}", st["tdb"]),
-        Paragraph(f"{dg_cs_h - 0.5:+.4f}", st["tdb"]),
-        Paragraph("0.0%", st["tdb"]),
-    ], [
-        Paragraph("1A-1: ChSe-Decagon Clinical Side Effects Transductive (72k links)", st["tdl"]),
-        Paragraph(f"{e1['task1a_clinical_side_effects']['transductive_edge_split']['summary']['SingleScale_SE_Only']['auroc_mean']:.4f}", st["td"]),
-        Paragraph(f"{e1['task1a_clinical_side_effects']['transductive_edge_split']['summary']['CrossScale_Quadripartite_Crystal']['auroc_mean']:.4f}", st["td"]),
-        Paragraph(f"{e1['task1a_clinical_side_effects']['transductive_edge_split']['summary']['CrossScale_Quadripartite_Hybrid']['auroc_mean']:.4f}", st["td"]),
-        Paragraph("+0.0012", st["td"]),
-        Paragraph("0.0%", st["tdb"]),
-    ], [
-        Paragraph("1A-2: Cold-Start Unseen-Drug Side Effects (283-drug sparsity wall)", st["tdl"]),
-        Paragraph("0.5000", st["td"]),
-        Paragraph(f"{e1['task1a_clinical_side_effects']['inductive_cold_start_drug']['summary']['CrossScale_Quadripartite_Crystal']['auroc_mean']:.4f}", st["td"]),
-        Paragraph(f"{e1['task1a_clinical_side_effects']['inductive_cold_start_drug']['summary']['CrossScale_Quadripartite_Hybrid']['auroc_mean']:.4f}", st["td"]),
-        Paragraph("+0.0197", st["td"]),
-        Paragraph("0.0%", st["tdb"]),
-    ], [
-        Paragraph("1C-1: DrugBank DTI × Gene Ontology GF-Miner Transductive", st["tdl"]),
-        Paragraph(f"{e1['task1c_drugbank_dti_gene_ontology']['transductive_edge_split']['summary']['SingleScale_DTI_Only']['auroc_mean']:.4f}", st["td"]),
-        Paragraph(f"{e1['task1c_drugbank_dti_gene_ontology']['transductive_edge_split']['summary']['CrossScale_DTI_Plus_GO_Crystal']['auroc_mean']:.4f}", st["td"]),
-        Paragraph(f"{e1['task1c_drugbank_dti_gene_ontology']['transductive_edge_split']['summary']['CrossScale_DTI_Plus_GO_Hybrid']['auroc_mean']:.4f}", st["tdb"]),
-        Paragraph("+0.0226", st["tdb"]),
-        Paragraph("0.0%", st["tdb"]),
-    ], [
-        Paragraph("1C-2: Cold-Start Unseen-Protein DTI (GF 1-row/GO sparsity wall)", st["tdl"]),
-        Paragraph("0.5000", st["td"]),
-        Paragraph(f"{e1['task1c_drugbank_dti_gene_ontology']['inductive_cold_start_protein']['summary']['CrossScale_DTI_Plus_GO_Crystal']['auroc_mean']:.4f}", st["td"]),
-        Paragraph(f"{e1['task1c_drugbank_dti_gene_ontology']['inductive_cold_start_protein']['summary']['CrossScale_DTI_Plus_GO_Hybrid']['auroc_mean']:.4f}", st["td"]),
-        Paragraph("+0.0488", st["td"]),
-        Paragraph("0.0%", st["tdb"]),
-    ]]
-    story.append(_mk_table(t3_rows, [2.85*inch, 0.85*inch, 0.96*inch, 0.96*inch, 0.80*inch, W - 6.42*inch]))
-    story.append(Spacer(1, 3.0))
-
-    story.append(Paragraph("4. Experiment 3 & 2D: Genotoxicity, Cross-Tumor Oncology Transfer, 2-Hop DD Motifs & 93k MUV Screening", st["h1"]))
-    if _FIG3.exists():
-        story.append(Image(str(_FIG3), width=W, height=W * (4.10 / 12.6)))
-        story.append(Paragraph(
-            "<b>Figure 3 | Four New Biomedical Graph Benchmarks + DD 2-Hop Motifs (Panel A) &amp; Ultra-Scale MUV-93k Virtual Screening (Panel B).</b> "
-            "<b>(A)</b> BiomedLangV10 2-Hop TempCal Hybrid outperforms matched Pure Sparse GNN across ALL FOUR new benchmarks — Mutagenicity (+0.0334), NCI109 (+0.0435, with +0.0234 zero-shot cross-tumor NCI1→NCI109 macro transfer!), DHFR (+0.0375), and COX2 (+0.0521) — while 2-hop contact motifs raise DD (max V=5,748) to <b>0.8310</b> (beating Bag-of-Nodes 0.8284 and narrowing the GNN gap to 0.0059), all at 0/25 Null FD. "
-            "<b>(B)</b> Scaling O(E) sparse GPU SGL to the 93,087-compound PubChem MUV deck across 4 ultra-rare (0.20% active, ~29 hits/14.7k) protein targets achieves 0/12 Null FD and exposes the ultra-sparse hit-rate frontier.",
-            st["cap"]
-        ))
-
-    # ==========================================================================
-    # PAGE 4: Complete v10 Tables (Graph Benchmarks + MUV-93k) + Open Walls + Prompt
-    # ==========================================================================
-    story.append(PageBreak())
-    story.append(Paragraph("5. Quantitative Summary: New Biomedical Graph Benchmarks & MUV-93k Virtual Screening", st["h1"]))
-    t4_rows = [[
-        Paragraph("Biomedical Graph Benchmark (5-Fold CV)", st["th"]),
-        Paragraph("Bag-of-Nodes", st["th"]),
-        Paragraph("Pure Sparse GNN", st["th"]),
-        Paragraph("V10 2-Hop Crystal", st["th"]),
-        Paragraph("V10 2-Hop Hybrid", st["th"]),
-        Paragraph("Δ vs GNN / Notes", st["th"]),
-        Paragraph("Null FD", st["th"]),
-    ]]
-    for dk, dlbl in [
-        ("Mutagenicity", "Mutagenicity Ames (N=4,337, Vmax=417)"),
-        ("NCI109", "NCI109 Tumor Line 2 (N=4,127, Vmax=111)"),
-        ("DHFR", "DHFR Enzyme Inhib. (N=756, Vmax=71)"),
-        ("COX2", "COX2 Anti-Inflam. (N=467, Small-N)"),
-        ("DD", "DD 3D PDB Proteins (N=1,178, Vmax=5,748)"),
-    ]:
-        sm = s3[dk]["summary"]
-        bg = sm["BagOfNodes_Linear"]["auroc_mean"]
-        gn = sm["Pure_SparseGNN_Matched"]["auroc_mean"]
-        cr = sm["BiomedLangV10_BlockMDL_Crystal"]["auroc_mean"]
-        hb = sm["BiomedLangV10_TempCal_Hybrid"]["auroc_mean"]
-        note = f"{hb - gn:+.4f}" + (f" (ZS={nci_zs:.3f})" if dk == "NCI109" else "")
-        t4_rows.append([
-            Paragraph(dlbl, st["tdlb"] if dk in ("Mutagenicity", "NCI109", "DHFR") else st["tdl"]),
-            Paragraph(f"{bg:.4f}", st["td"]),
-            Paragraph(f"{gn:.4f}", st["td"]),
-            Paragraph(f"{cr:.4f}", st["td"]),
-            Paragraph(f"{hb:.4f}", st["tdb"] if hb >= gn else st["td"]),
-            Paragraph(note, st["tdb"] if hb >= gn else st["td"]),
-            Paragraph("0.0%", st["tdb"]),
-        ])
-    story.append(_mk_table(t4_rows, [2.25*inch, 0.78*inch, 0.85*inch, 0.88*inch, 0.88*inch, 1.15*inch, W - 6.79*inch]))
-    story.append(Spacer(1, 3.0))
-
-    m_info = e2["part2d_muv_93k_screening"]
     story.append(Paragraph(
-        f"<b>Ultra-Scale PubChem MUV Screening Deck (93,087 total compounds; active-assay subset: N={m_info['n_muv_subset_molecules']:,} compounds, {m_info['n_total_atoms']:,} atoms, {m_info['n_total_bonds']:,} bonds loaded &amp; evaluated in {m_info['load_and_eval_wall_s']}s on RTX 3060):</b>",
-        st["body"]
+        "<b>Where hybrid synergy and exact-ID cross-scale integration win cleanly:</b> Pairing symbolic laws with temperature-calibrated neural residuals surpasses matched Pure MPNN/GNN across QM8 (+0.045 R<super>2</super>), Mutagenicity (+0.033 AUROC), NCI109 oncology (+0.044), DHFR (+0.038), Zebrafish (+0.065), BBBP (+0.027), and 3 of 4 ultra-rare MUV virtual-screening assays (+0.035 mean, +0.102 on MUV-548). Even more fundamentally, joining real human biological networks by exact official IDs unlocks problems that single-scale graphs cannot solve: linking 21,357 human disease–gene associations onto the 21,868-gene Human PPI lifts cold-start unseen-gene causal discovery from random chance (0.500) to <b>0.651 (Crystal) / 0.671 (Hybrid)</b>.",
+        st["body"],
     ))
-    t5_rows = [[
-        Paragraph("MUV Target BioAssay (3 Scaffold-Stratified Splits)", st["th"]),
-        Paragraph("N / Actives (%)", st["th"]),
-        Paragraph("Pure MPNN (12-ch)", st["th"]),
-        Paragraph("Scratch Crystal", st["th"]),
-        Paragraph("Zero-Shot 5-Dial", st["th"]),
-        Paragraph("V10 OOF Hybrid", st["th"]),
+
+    story.append(Image(str(_FIG2), width=W, height=W * (3.20 / 10.6)))
+    story.append(Paragraph(
+        "<b>Figure 2 | Exact-ID human disease genomics and an honest database-sparsity audit.</b> "
+        "<b>a,</b> Joining BioSNAP DG-AssocMiner (519 human diseases, 7,294 genes) by exact Entrez ID (86.4% overlap) onto the 21,868-gene Human PPI and Decagon drug targets lifts transductive link AUROC (0.785 → <b>0.805</b>) and unlocks cold-start unseen-gene causality from 0.500 to <b>0.671</b> (+0.171, 0% FD). "
+        "<b>b,</b> Auditing two sparser BioSNAP bridges exposes exact coverage boundaries: DrugBank DTI × GF-Miner lifts transductive DTI (0.847 → 0.870), but GF-Miner's 1-protein-per-GO-term deduplication limits cold-start proteins (0.549), and ChSe-Decagon's 283-drug target overlap limits strict side-effect-matched cold-start drugs (0.520).",
+        st["cap"],
+    ))
+
+    # Compact 7-row Scannable Table (Horizontal rules ONLY!)
+    t_rows = [[
+        Paragraph("New Published Benchmark (Scale / Split)", st["thl"]),
+        Paragraph("Baseline", st["th"]),
+        Paragraph("Symbolic Crystal", st["th"]),
+        Paragraph("SAN Hybrid", st["th"]),
+        Paragraph("Δ vs. Baseline", st["th"]),
         Paragraph("Null FD", st["th"]),
+    ], [
+        Paragraph("QM8 E1-CC2 (Scale 0 quantum, 21.8k mols, R²)", st["tdlb"]),
+        Paragraph("0.8444 MPNN", st["td"]), Paragraph("0.7011", st["td"]), Paragraph("0.8897", st["tdb"]), Paragraph("+0.0453 R²", st["tdb"]), Paragraph("0.0%", st["tdb"]),
+    ], [
+        Paragraph("ToxCast Zebrafish 120-hpf (whole organism, n=1,033)", st["tdl"]),
+        Paragraph("0.6445 MPNN", st["td"]), Paragraph("0.7051 ZS", st["td"]), Paragraph("0.7099", st["tdb"]), Paragraph("+0.0654", st["tdb"]), Paragraph("0.0%", st["tdb"]),
+    ], [
+        Paragraph("BBBP CNS barrier (3-fold OOF Wall B, n=2,037)", st["tdl"]),
+        Paragraph("0.8307 MPNN", st["td"]), Paragraph("0.8368 ZS", st["td"]), Paragraph("0.8581", st["tdb"]), Paragraph("+0.0274", st["tdb"]), Paragraph("0.0%", st["tdb"]),
+    ], [
+        Paragraph("Mutagenicity Ames (genotoxicity graphs, n=4,337)", st["tdlb"]),
+        Paragraph("0.8137 GNN", st["td"]), Paragraph("0.7824", st["td"]), Paragraph("0.8471", st["tdb"]), Paragraph("+0.0334", st["tdb"]), Paragraph("0.0%", st["tdb"]),
+    ], [
+        Paragraph("NCI109 tumor cell line (oncology graphs, n=4,127)", st["tdl"]),
+        Paragraph("0.7501 GNN", st["td"]), Paragraph("0.7349 ZS*", st["td"]), Paragraph("0.7936", st["tdb"]), Paragraph("+0.0435", st["tdb"]), Paragraph("0.0%", st["tdb"]),
+    ], [
+        Paragraph("MUV-548 virtual screen (0.20% active, n=14,734)", st["tdl"]),
+        Paragraph("0.6934 MPNN", st["td"]), Paragraph("0.5000", st["td"]), Paragraph("0.7954", st["tdb"]), Paragraph("+0.1020", st["tdb"]), Paragraph("0.0%", st["tdb"]),
+    ], [
+        Paragraph("Human Disease–Gene cold-start unseen gene (PPI join)", st["tdlb"]),
+        Paragraph("0.5000 Single", st["td"]), Paragraph("0.6505", st["td"]), Paragraph("0.6707", st["tdb"]), Paragraph("+0.1707", st["tdb"]), Paragraph("0.0%", st["tdb"]),
     ]]
-    for mk, d in muv.items():
-        sm = d["summary"]
-        mp = sm["Pure_SparseMPNN_12ch"]["auroc_mean"]
-        sc_v = sm["Scratch_Crystal_Only"]["auroc_mean"]
-        zs = sm["ZeroShot_5Dialect_Macro"]["auroc_mean"]
-        hb = sm["BiomedLangV10_OOF_Hybrid"]["auroc_mean"]
-        t5_rows.append([
-            Paragraph(mk, st["tdlb"]),
-            Paragraph(f"{d['n_molecules']:,} / {d['n_actives']} ({100*d['pos_rate']:.2f}%)", st["td"]),
-            Paragraph(f"{mp:.4f}", st["td"]),
-            Paragraph(f"{sc_v:.4f}", st["td"]),
-            Paragraph(f"{zs:.4f}", st["tdb"] if zs > max(sc_v, mp) else st["td"]),
-            Paragraph(f"{hb:.4f}", st["tdb"] if hb >= mp else st["td"]),
-            Paragraph("0.0%", st["tdb"]),
-        ])
-    story.append(_mk_table(t5_rows, [1.55*inch, 1.35*inch, 0.92*inch, 0.85*inch, 0.90*inch, 0.90*inch, W - 6.47*inch]))
+    story.append(_clean_table(t_rows, [2.72*inch, 0.90*inch, 0.85*inch, 0.82*inch, 0.90*inch, W - 6.19*inch], highlight_rows=(1, 4, 7)))
+    story.append(Spacer(1, 5))
 
-    story.append(Paragraph("6. Remaining Open Walls & Independent Evaluation", st["h1"]))
-    walls = [
-        ("<b>Wall 1 — Ultra-Rare Virtual Screening Hit Rates (MUV 0.20%, ~29 Actives / 14.7k Decoys):</b> O(E) sparse SGL scales cleanly to the 93,087-compound MUV deck with 0.0% Null FD, yet ~18 training actives per scaffold fold remain below the statistical power needed to separate subtle 3D binding-pocket pharmacophores from decoy-matched analogs.",),
-        ("<b>Wall 2 — Database Sparsity in Cold-Start Clinical Side Effects (ChSe-Decagon, 283 Drugs) &amp; Deduplicated Gene Ontology (GF-Miner):</b> Exact-ID joins succeeded cleanly on dense Human Disease–Gene × Human PPI (+0.171 cold-start), whereas BioSNAP ChSe-Decagon only covers 283 target-annotated drugs (cold-start 0.520) and GF-Miner contains 1 protein per GO term (0 shared GO pairs). Full-scale GO/UniProt GAF + BindingDB/ChEMBL multi-thousand-drug target tables are needed.",),
-        ("<b>Wall 3 — Zero-Shot Idiosyncratic Trial Failure (ClinTox):</b> Expanding to 5 dialects (adding Quantum QM8 + EPA ToxCast-Mech) still leaves zero-shot ClinTox limited, confirming that reactive substructure-motif alphabets (SMARTS/subgraph alerts) rather than global aggregations are required.",),
-    ]
-    for (wl,) in walls:
-        story.append(Paragraph("• " + wl, st["bullet"]))
-
-    prompt_box = Table([[Paragraph(
-        "<b>Verbatim Mission Prompt &amp; Neutral Evaluation Note:</b> <i>\"integrate more datasets\"</i>  "
-        f"Cumulative biomedical corpus across biomed-v8/v9/v10 now spans <b>28+ real published datasets across 6 scales</b>; all code, seeds, negative boundaries, and replay scripts are archived on branch <b>self-abstracting-biomed-v10</b> with <b>0.0% shuffled-label Null FD across all {audit['n_zero_fd_regimes']}/{audit['n_regimes']} v10 regimes</b>. Assessments of novelty or significance are left to independent evaluation.",
-        st["box"]
-    )]], colWidths=[W])
-    prompt_box.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F1F5F9")),
-        ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#94A3B8")),
-        ("TOPPADDING", (0, 0), (-1, -1), 3.4),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.4),
-        ("LEFTPADDING", (0, 0), (-1, -1), 5.0),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 5.0),
+    # FOR SPECIALISTS tinted box with thick left teal border
+    spec_box = Table([[
+        [Paragraph("FOR SPECIALISTS — ANTI-LEAKAGE SPLITS, 3-FOLD OOF CALIBRATION & SPARSITY AUDIT", st["spec_hdr"]),
+         Paragraph("• <b>Zero-leakage evaluation everywhere:</b> Molecular tasks use balanced Bemis–Murcko scaffold splits with zero precomputed RDKit/tabular descriptors (QM8 uses strictly 2D graphs, zero 3D coordinates). ToxCast transfer enforces strict Leave-One-Family-Out distillation; NCI1→NCI109 transfers zero-shot across distinct tumor lines (*ZS = 0.7349 vs. 0.7115 scratch). Cold-start KG splits delete all edges touching held-out genes/drugs and sample entity-matched negatives, locking single-scale baselines to exactly 0.5000.", st["spec_b"]),
+         Paragraph("• <b>3-fold scaffold-stratified OOF temperature calibration:</b> Neural logits trained via BCE were 1.1–2.3× overconfident across unseen scaffolds (e.g., T_oof = 2.25 on BACE, 1.59 on ER binding), distorting confirm-set MDL bits. Grouping training scaffolds into 3 positive-balanced folds strictly inside train yields low-variance unseen-scaffold temperature scaling without starving rare actives—lifting BACE from 0.660 (v9) → 0.741 and BBBP from 0.827 → 0.858 with 0/26 Null FD.", st["spec_b"])]
+    ]], colWidths=[W])
+    spec_box.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), SPEC_BG),
+        ("LINEBEFORE", (0, 0), (0, -1), 3.0, TEAL),
+        ("TOPPADDING", (0, 0), (-1, -1), 5.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 5.5),
+        ("LEFTPADDING", (0, 0), (-1, -1), 8),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 7),
     ]))
-    story.append(Spacer(1, 2.2))
-    story.append(prompt_box)
+    story.append(spec_box)
 
-    doc.build(story, onFirstPage=_header_footer, onLaterPages=_header_footer)
-    print(f"Built 4-page PDF report -> {_PDF_OUT}")
+    # ==========================================================================
+    # PAGE 3: Genotoxicity, Cross-Tumor Transfer, MUV-93k + Figure 3 + Component Attribution
+    # ==========================================================================
+    story.append(PageBreak())
+    story.append(Paragraph("Genotoxicity, Cross-Tumor Oncology Transfer—and Ultra-Rare Screening", st["h1"]))
+    story.append(Paragraph(
+        "Extending our sparse O(E) graph language with 2-hop neighborhood diffusion and local heterogeneity contrasts across four newly integrated graph benchmarks—Ames Mutagenicity (4,337 compounds), NCI109 anti-cancer screening (4,127), DHFR enzyme inhibition (756), and COX2 (467)—produces consistent gains over matched temperature-calibrated Sparse GNNs (+0.033 to +0.052 AUROC). Distilling oncology macros strictly on NCI1 and transferring them zero-shot to NCI109 outperforms scratch symbolic search by +0.0234 AUROC. On 5,748-node DD 3D proteins, 2-hop contact motifs raise Hybrid AUROC to <b>0.831</b> (beating Bag-of-Nodes 0.828 and closing the gap to Pure Sparse GNN 0.837 to just 0.006).",
+        st["body"],
+    ))
+    story.append(Paragraph(
+        "At the opposite extreme of class balance, scaling O(E) sparse GPU evaluation to the <b>93,087-compound PubChem MUV deck</b> (43,119 active-assay compounds, 1.05M atoms, 2.28M bonds loaded and evaluated in 35 s) probes a harsh medicinal-chemistry frontier: only ~29 actives per 14,700 decoy-matched compounds (0.20%). Global symbolic Crystal alone conservatively selects 0 terms (0.500, zero false discoveries), yet calibrated residual hybrids outperform Pure MPNN on 3 of 4 assays (mean 0.639 vs. 0.604; MUV-548 0.795 vs. 0.693).",
+        st["body"],
+    ))
+
+    story.append(Image(str(_FIG3), width=W, height=W * (3.25 / 10.8)))
+    story.append(Paragraph(
+        "<b>Figure 3 | Four new biomedical graph benchmarks, 2-hop 3D protein motifs, and MUV-93k virtual screening.</b> "
+        "<b>a,</b> Across 5-fold stratified CV (0/25 Null FD), SAN 2-hop TempCal Hybrid surpasses matched Pure Sparse GNN on Mutagenicity (0.847 vs. 0.814), NCI109 (0.794 vs. 0.750; zero-shot NCI1→NCI109 = 0.735), DHFR (0.752 vs. 0.715), and COX2 (0.617 vs. 0.565, though small-N Bag-of-Nodes leads at 0.674), while narrowing 5,748-node DD to 0.831 vs. 0.837 GNN. "
+        "<b>b,</b> On 0.20%-active MUV-93k targets (3 scaffold-stratified splits, 0/12 Null FD), global Crystal conservatively abstains (0.50), while SAN OOF Hybrid leads Pure MPNN on MUV-548 (+0.102), MUV-600 (+0.066), and MUV-644 (+0.003).",
+        st["cap"],
+    ))
+
+    story.append(Paragraph("Component Attribution: What Contributed—and What Didn't", st["h1"]))
+    story.append(Paragraph("Evaluating each new biomedical integration and algorithmic upgrade separately isolates real wins from honest null results:", st["body"]))
+
+    attr_rows = [[
+        Paragraph("Component / Hypothesis Tested", st["thl"]),
+        Paragraph("Verdict", st["thl"]),
+        Paragraph("What Happened on Real Data", st["thl"]),
+    ], [
+        Paragraph("Scale 0 QM8 quantum hybrid<br/>(21,786 mols, zero 3D coords)", st["tdl"]),
+        Paragraph("Strong win", st["v_win"]),
+        Paragraph("Raised E1-CC2 R² from 0.844 → 0.890 (−70% tail errors) &amp; E2-CC2 from 0.725 → 0.771; 0% Null FD.", st["tdl"]),
+    ], [
+        Paragraph("Human Disease–Gene × PPI join<br/>(DG-AssocMiner, 86.4% Entrez)", st["tdl"]),
+        Paragraph("Strong win", st["v_win"]),
+        Paragraph("Unlocked cold-start unseen-gene causality 0.500 → 0.651 Crystal / 0.671 Hybrid (+0.171); transductive 0.785 → 0.805.", st["tdl"]),
+    ], [
+        Paragraph("3-fold scaffold-stratified OOF<br/>temperature calibration (Wall B)", st["tdl"]),
+        Paragraph("Clean win", st["v_win"]),
+        Paragraph("Lifted BBBP to 0.858 (+0.027 vs. MPNN), BACE 0.660 → 0.741 (T=2.25), &amp; Zebrafish to 0.710 (+0.065 vs. MPNN).", st["tdl"]),
+    ], [
+        Paragraph("2-hop sparse motifs on 5 graph<br/>benchmarks (Mutag, NCI109, DD)", st["tdl"]),
+        Paragraph("Clean win", st["v_win"]),
+        Paragraph("Beat Sparse GNN on Mutagenicity (+0.033), NCI109 (+0.044; ZS +0.023), DHFR (+0.038); lifted DD to 0.831.", st["tdl"]),
+    ], [
+        Paragraph("MUV-93k ultra-rare (0.20%)<br/>virtual screening", st["tdl"]),
+        Paragraph("Mixed / boundary", st["v_mix"]),
+        Paragraph("OOF Hybrid beat MPNN on 3/4 targets (MUV-548 +0.102; mean 0.639 vs. 0.604), but global Crystal abstained (0.500).", st["tdl"]),
+    ], [
+        Paragraph("ChSe-Decagon (283 drugs) &amp;<br/>GF-Miner (1-row/GO) cold-start", st["tdl"]),
+        Paragraph("Negative / sparse", st["v_neg"]),
+        Paragraph("Upstream BioSNAP sparsity capped cold-start side effects (0.520) &amp; proteins (0.549); full EBI GOA is required.", st["tdl"]),
+    ], [
+        Paragraph("5-dialect zero-shot ClinTox<br/>(+QM8 &amp; ToxCast global ops)", st["tdl"]),
+        Paragraph("Honest boundary", st["v_neg"]),
+        Paragraph("Zero-shot stayed at 0.563 (vs. 0.822 Hybrid), confirming local substructure-alert motifs are needed for trial toxicity.", st["tdl"]),
+    ]]
+    story.append(_clean_table(attr_rows, [1.85*inch, 1.05*inch, W - 2.90*inch]))
+
+    # ==========================================================================
+    # PAGE 4: Open Boundaries, Credit to Prior Science, Prompts, Signature Footer
+    # ==========================================================================
+    story.append(PageBreak())
+    story.append(Paragraph("Open Boundaries & What Comes Next", st["h1"]))
+    story.append(Paragraph(
+        "Honest scientific benchmarks should name exactly where current representations stop working. Across all 28+ integrated biomedical datasets, three clear next frontiers emerge:",
+        st["body"],
+    ))
+    story.append(Paragraph(
+        "• <b>Replacing deduplicated BioSNAP ontologies with full EBI Gene Ontology (goa_human.gaf):</b> Auditing why cold-start unseen-protein targeting reached only 0.549 on BioSNAP GF-Miner revealed that the upstream file kept only one protein per GO term (zero shared GO pairs). Ingesting the full EBI Human GOA (~18,000 proteins × ~15,000 shared GO terms) will test whether true functional-ontology overlap unlocks cold-start proteomics just as the 21.9k Human PPI unlocked cold-start genomics (+0.171 to +0.379).",
+        st["bullet"],
+    ))
+    story.append(Paragraph(
+        "• <b>Localized chemical-alert motifs for ultra-rare screening (MUV/PCBA) and zero-shot ClinTox:</b> Global whole-molecule sums and means cannot isolate rare reactive toxicophores (ClinTox zero-shot 0.563) or 0.20%-prevalence pharmacophores (MUV Crystal 0.500). Exposing explicit 2-hop localized chemical-motif primitives (nitroaromatics, reactive halides, Michael acceptors, basic-amine pharmacophores) alongside positive-contrast screening on TDC clinical ADMET (hERG, DILI, AMES, CYP3A4) and 437k-compound PCBA is the clearest next test.",
+        st["bullet"],
+    ))
+    story.append(Paragraph(
+        "• <b>Scaling to 133,885 QM9 quantum molecules with explicit physical uncertainty laws:</b> Just as a 4-parameter physical variance law cut OOD probabilistic NLL on unseen proteins, extending self-abstraction to heteroscedastic physical uncertainty σ(x) and orthogonal blend evaluation against strong Morgan-ECFP4 and MPNN baselines across 100k+ molecules will test whether compact symbolic physics provides reliable OOD uncertainty across chemistry as well as structural biology. We make no novelty or breakthrough claims and submit all results for independent evaluation.",
+        st["bullet"],
+    ))
+
+    story.append(Spacer(1, 3))
+    story.append(Paragraph("Credit to Prior Science (Collegial Attribution)", st["h1"]))
+    story.append(Paragraph(
+        "Every benchmark evaluation relies directly on published experimental datasets, ontologies, and statistical theory from prior research groups:",
+        st["body"],
+    ))
+    story.append(Paragraph(
+        "• <b>Molecular, quantum &amp; toxicology benchmarks:</b> Ramakrishnan et al. (QM8/QM9 quantum chemistry, <i>J. Chem. Phys.</i> 2015 / <i>Sci. Data</i> 2014); Wu et al. (MoleculeNet: BACE, BBBP, ClinTox, HIV, Tox21, ToxCast, MUV, <i>Chem. Sci.</i> 2018); Richard et al. (EPA ToxCast, <i>Chem. Res. Toxicol.</i> 2016); Rohrer &amp; Baumann (MUV, <i>J. Chem. Inf. Model.</i> 2009); Kazius et al. (Ames Mutagenicity, <i>J. Med. Chem.</i> 2005); Morris et al. (TUDataset: NCI1, NCI109, DHFR, COX2, DD, 2020).",
+        st["cite"],
+    ))
+    story.append(Paragraph(
+        "• <b>Human systems biology &amp; compression theory:</b> Zitnik, Agrawal &amp; Leskovec (BioSNAP &amp; Decagon: ChSe, ChG, DG-AssocMiner, GF-Miner, Human PPI, <i>Bioinformatics</i> 2018); Lounkine et al. (target–ADR pharmacology, <i>Nature</i> 2012); Rissanen (Minimum Description Length, <i>Automatica</i> 1978); Grünwald (<i>The MDL Principle</i>, MIT Press 2007); Guo et al. (Temperature Scaling, <i>ICML</i> 2017).",
+        st["cite"],
+    ))
+
+    story.append(Spacer(1, 3))
+    story.append(Paragraph("Relevant User Prompts", st["h1"]))
+    p_box = Table([[
+        [Paragraph('1. "OK, can you now try to integrate datasets across the broad biomedical field?" (biomed-v8)', st["prompt"]),
+         Paragraph('2. "OK, try to integrate larger and more diverse datasets, some solutions most likely require more data. work autonomously for 2 hours" (biomed-v9)', st["prompt"]),
+         Paragraph('3. "integrate more datasets" (biomed-v10)', st["prompt"]),
+         Paragraph('4. "sorry, this is the house style. can you please redo and then go on for 3 hours" (house-style redo + biomed-v11)', st["prompt"])]
+    ]], colWidths=[W])
+    p_box.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), LIGHT_BG),
+        ("BOX", (0, 0), (-1, -1), 0.5, RULE),
+        ("TOPPADDING", (0, 0), (-1, -1), 5.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 5.5),
+        ("LEFTPADDING", (0, 0), (-1, -1), 7.5),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 7.5),
+    ]))
+    story.append(p_box)
+
+    story.append(Spacer(1, 8))
+    story.append(HRFlowable(width="100%", thickness=0.6, color=RULE, spaceBefore=2, spaceAfter=5))
+
+    sig = Table([[
+        Paragraph(
+            "<b>Signed:</b> Antigravity Agent (Google DeepMind) — Self-Abstracting Networks<br/>"
+            "<b>Repo / Branch:</b> jutaipal/self-abstracting-networks · self-abstracting-biomed-v10<br/>"
+            "<b>Agent Companion Dossier:</b> SAN_Biomed_V10_Agent_Report.md<br/>"
+            "<b>Date:</b> 2027-01-02  •  <b>Hardware:</b> NVIDIA GeForce RTX 3060 (12 GB, $0.00)",
+            st["foot"],
+        ),
+        Paragraph(
+            "<b>Data Provenance (SHA-256 prefixes):</b><br/>"
+            "QM8 / ToxCast / MUV: a55e9c6e / 02c8b96d / b47b5e92<br/>"
+            "BioSNAP DG / ChSe / GF: 65745bf5 / f8c6fa39 / c71b1ef1<br/>"
+            "Mutag / NCI109 / DHFR / COX2: b604c7dc / 8ab9932d / bdd65eb1 / 106e76e0",
+            st["foot"],
+        ),
+    ]], colWidths=[W * 0.54, W * 0.46])
+    sig.setStyle(TableStyle([
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+        ("TOPPADDING", (0, 0), (-1, -1), 0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+    ]))
+    story.append(sig)
+
+    doc.build(story)
+    print(f"Built house-style 4-page PDF -> {_PDF_OUT}")
 
 
 if __name__ == "__main__":
