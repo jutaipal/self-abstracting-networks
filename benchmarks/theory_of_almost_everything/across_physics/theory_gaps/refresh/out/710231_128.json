@@ -1,0 +1,333 @@
+{
+ "null": {
+  "challenge": {
+   "null": 12,
+   "reject": 52
+  },
+  "perm_challenge": {
+   "null": 11,
+   "reject": 53
+  },
+  "perm_primary": {
+   "null": 27,
+   "pG": 1,
+   "reject": 34,
+   "xG": 1,
+   "yO": 1
+  },
+  "primary": {
+   "null": 36,
+   "reject": 25,
+   "xG": 2,
+   "xO": 1
+  }
+ },
+ "pG": {
+  "challenge": {
+   "pG": 20,
+   "reject": 44
+  },
+  "perm_challenge": {
+   "null": 13,
+   "reject": 51
+  },
+  "perm_primary": {
+   "null": 28,
+   "reject": 33,
+   "xG": 2,
+   "xO": 1
+  },
+  "primary": {
+   "pG": 29,
+   "reject": 35
+  }
+ },
+ "pGO": {
+  "challenge": {
+   "pGO": 24,
+   "reject": 40
+  },
+  "perm_challenge": {
+   "null": 12,
+   "reject": 52
+  },
+  "perm_primary": {
+   "null": 25,
+   "reject": 36,
+   "xG": 3
+  },
+  "primary": {
+   "pGO": 33,
+   "reject": 30,
+   "yO": 1
+  }
+ },
+ "pI": {
+  "challenge": {
+   "pI": 16,
+   "reject": 48
+  },
+  "perm_challenge": {
+   "null": 10,
+   "reject": 54
+  },
+  "perm_primary": {
+   "null": 28,
+   "pG": 1,
+   "pO": 2,
+   "reject": 28,
+   "xG": 1,
+   "xO": 1,
+   "yG": 2,
+   "yO": 1
+  },
+  "primary": {
+   "pI": 32,
+   "reject": 32
+  }
+ },
+ "pO": {
+  "challenge": {
+   "pO": 20,
+   "reject": 44
+  },
+  "perm_challenge": {
+   "null": 12,
+   "reject": 52
+  },
+  "perm_primary": {
+   "null": 21,
+   "reject": 41,
+   "yO": 2
+  },
+  "primary": {
+   "pO": 35,
+   "reject": 29
+  }
+ },
+ "pselect": {
+  "challenge": {
+   "reject": 64
+  },
+  "perm_challenge": {
+   "null": 21,
+   "reject": 43
+  },
+  "perm_primary": {
+   "null": 40,
+   "pO": 1,
+   "reject": 21,
+   "xO": 1,
+   "yG": 1
+  },
+  "primary": {
+   "pGO": 31,
+   "reject": 33
+  }
+ },
+ "xG": {
+  "challenge": {
+   "reject": 39,
+   "xG": 25
+  },
+  "perm_challenge": {
+   "null": 8,
+   "reject": 56
+  },
+  "perm_primary": {
+   "null": 22,
+   "pG": 1,
+   "reject": 38,
+   "xG": 1,
+   "xO": 1,
+   "yG": 1
+  },
+  "primary": {
+   "reject": 23,
+   "xG": 41
+  }
+ },
+ "xGO": {
+  "challenge": {
+   "reject": 47,
+   "xGO": 17
+  },
+  "perm_challenge": {
+   "null": 18,
+   "reject": 46
+  },
+  "perm_primary": {
+   "null": 29,
+   "pG": 1,
+   "reject": 32,
+   "xO": 1,
+   "yG": 1
+  },
+  "primary": {
+   "reject": 31,
+   "xGO": 33
+  }
+ },
+ "xI": {
+  "challenge": {
+   "reject": 50,
+   "xI": 14
+  },
+  "perm_challenge": {
+   "null": 11,
+   "reject": 53
+  },
+  "perm_primary": {
+   "null": 22,
+   "pO": 1,
+   "reject": 37,
+   "xG": 1,
+   "yG": 3
+  },
+  "primary": {
+   "reject": 39,
+   "xI": 25
+  }
+ },
+ "xO": {
+  "challenge": {
+   "reject": 48,
+   "xO": 16
+  },
+  "perm_challenge": {
+   "null": 8,
+   "reject": 56
+  },
+  "perm_primary": {
+   "null": 26,
+   "reject": 34,
+   "xO": 3,
+   "yG": 1
+  },
+  "primary": {
+   "reject": 40,
+   "xGO": 1,
+   "xO": 23
+  }
+ },
+ "xselect": {
+  "challenge": {
+   "reject": 64
+  },
+  "perm_challenge": {
+   "null": 19,
+   "reject": 45
+  },
+  "perm_primary": {
+   "null": 38,
+   "reject": 26
+  },
+  "primary": {
+   "reject": 26,
+   "xGO": 38
+  }
+ },
+ "yG": {
+  "challenge": {
+   "reject": 49,
+   "yG": 15
+  },
+  "perm_challenge": {
+   "null": 17,
+   "reject": 47
+  },
+  "perm_primary": {
+   "null": 31,
+   "pG": 1,
+   "pO": 1,
+   "reject": 29,
+   "xO": 1,
+   "yO": 1
+  },
+  "primary": {
+   "reject": 26,
+   "yG": 37,
+   "yI": 1
+  }
+ },
+ "yGO": {
+  "challenge": {
+   "reject": 47,
+   "yGO": 17
+  },
+  "perm_challenge": {
+   "null": 13,
+   "reject": 51
+  },
+  "perm_primary": {
+   "null": 30,
+   "pO": 1,
+   "reject": 33
+  },
+  "primary": {
+   "reject": 30,
+   "yGO": 34
+  }
+ },
+ "yI": {
+  "challenge": {
+   "reject": 38,
+   "yI": 26
+  },
+  "perm_challenge": {
+   "null": 8,
+   "reject": 56
+  },
+  "perm_primary": {
+   "null": 27,
+   "reject": 36,
+   "yG": 1
+  },
+  "primary": {
+   "reject": 25,
+   "yI": 39
+  }
+ },
+ "yO": {
+  "challenge": {
+   "reject": 43,
+   "yO": 21
+  },
+  "perm_challenge": {
+   "null": 18,
+   "reject": 46
+  },
+  "perm_primary": {
+   "null": 37,
+   "pO": 1,
+   "reject": 24,
+   "xO": 1,
+   "yO": 1
+  },
+  "primary": {
+   "reject": 21,
+   "yO": 43
+  }
+ },
+ "yselect": {
+  "challenge": {
+   "reject": 64
+  },
+  "perm_challenge": {
+   "null": 15,
+   "reject": 49
+  },
+  "perm_primary": {
+   "null": 26,
+   "pG": 1,
+   "pO": 1,
+   "reject": 35,
+   "yO": 1
+  },
+  "primary": {
+   "reject": 35,
+   "yG": 1,
+   "yGO": 28
+  }
+ }
+}

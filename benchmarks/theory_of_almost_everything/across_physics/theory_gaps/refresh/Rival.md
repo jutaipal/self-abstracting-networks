@@ -1,0 +1,5 @@
+# Post-pilot amendment
+
+In the locked primary test, a randomly chosen G or O response was always mistaken for GO at n=1024. The separate analyst challenge rejected these. Now explicitly add the fair selector with unknown polarity to the designer's alternatives, retaining all first-stage settings, nuisance intervals and error limits. Ask for the fewest **additional** settings per projection. This is a conditional extension, not a claim of globally minimal design after changing the model family.
+
+Freeze [the result](rival.json) and test once on fresh PCG64 seeds 710317 and 710333 with 1024 trials per setting, 64 replicates per label including null and the three selectors. Use shared observations for repeated arms, and reuse the same primary counts in the comparison between old and extended rules. Shuffle within projection and replicate over the five distinct settings. Check exact tickets, rejection, mistakes and the failure on copied routing. No re-estimation of thresholds. Save all raw counts.
