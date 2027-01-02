@@ -1,0 +1,11 @@
+'Observable.plus' depends on axioms: [propext]
+'Observable.cancel' does not depend on any axioms
+'Observable.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observable.commute' does not depend on any axioms
+'Observable.signatureInvariant' depends on axioms: [propext, Quot.sound]
+'Observable.constantAlongTime' does not depend on any axioms
+'Observable.alignment' depends on axioms: [propext, Quot.sound]
+'Observable.exchangeAuto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observable.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observable.lagInvariant' depends on axioms: [propext, Quot.sound]
+'Observable.noFixedPhase' does not depend on any axioms
