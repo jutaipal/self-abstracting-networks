@@ -1,0 +1,20 @@
+'Shared.same_target' does not depend on any axioms
+'Shared.related' depends on axioms: [propext]
+'Shared.blind' does not depend on any axioms
+'Shared.fixed_tape' does not depend on any axioms
+'Shared.post_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.attainable' does not depend on any axioms
+'Shared.move_charge' depends on axioms: [propext, Quot.sound]
+'Deadline.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deadline.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deadline.detect_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deadline.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deadline.outside' depends on axioms: [propext, Quot.sound]
+'Minimum.order' depends on axioms: [propext, Quot.sound]
+'Minimum.flips' depends on axioms: [propext, Quot.sound]
+'Minimum.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum.fixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minimum.capacity' depends on axioms: [propext, Quot.sound]
+'Minimum.adaptive_lower' depends on axioms: [propext, Quot.sound]
+'Minimum.upper' does not depend on any axioms
