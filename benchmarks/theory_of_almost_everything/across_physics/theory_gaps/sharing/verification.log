@@ -1,0 +1,29 @@
+Lean (version 4.16.0, x86_64-unknown-linux-gnu, commit 128a1e6b0a82, Release)
+3.12.16 2.3.5
+san/hasa/urhasa/__init__.py: OK
+san/hasa/urhasa/terms.py: OK
+san/hasa/urhasa/abstract.py: OK
+san/hasa/urhasa/writer.py: OK
+san/hasa/urhasa/discovery.py: OK
+san/hasa/urhasa/experiment.py: OK
+san/hasa/polynomial_codec.py: OK
+san/hasa/math_graph_projector.py: OK
+san/hasa/finitist_graph_mdl.py: OK
+san/hasa/frame_consolidator.py: OK
+table105.csv: OK
+smoke.csv: OK
+observed/852013.csv: OK
+observed/852041.csv: OK
+observed/852103.csv: OK
+observed/852149.csv: OK
+replayed/852013.csv: OK
+replayed/852041.csv: OK
+replayed/852103.csv: OK
+replayed/852149.csv: OK
+Certified costs and collisions for all five menus [-1, 1, 1, -1, 1, -1, -1, 1]
+852013 ms [('active', -6.1081, 0), ('sham', 0.0794, 11), ('adjusted', -5.9687, 0), ('route0', -5.7723, 1), ('route1', -5.9378, 1)]
+852013 logratio [('active', -0.1056, 9), ('sham', -0.0267, 9), ('adjusted', 0.1405, 11), ('route0', -0.0928, 10), ('route1', 0.0386, 12)]
+852041 ms [('active', -5.3359, 2), ('sham', 0.4746, 14), ('adjusted', -5.0975, 1), ('route0', -5.9098, 3), ('route1', -5.3654, 3)]
+852041 logratio [('active', 0.0192, 10), ('sham', 0.1409, 15), ('adjusted', -0.1727, 6), ('route0', -0.3191, 9), ('route1', -0.066, 8)]
+Matched schedules, operation counts and checksums for all four archived timing repeats.
+14 theorems, simulations and all archived analyses verified.
