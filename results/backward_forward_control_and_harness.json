@@ -8,7 +8,7 @@
       "x1"
     ],
     "sana_decoys": 0,
-    "sana_total_solve_sec": 0.04,
+    "sana_total_solve_sec": 0.03,
     "sana_upright_steps_of_200": 151,
     "sana_final_upright_cos": 0.9973,
     "mlp_ood_r2": 0.61986,
@@ -18,12 +18,21 @@
     "oracle_final_upright_cos": 0.9973
   },
   "part2_flight_control_safety_harness": {
-    "sana_chart": "log",
+    "sana_chart": "id",
     "sana_seams": [
-      "log(x1)",
-      "log(x2)",
-      "log(x0)",
-      "x2^2"
+      "x1",
+      "x2",
+      "x0",
+      "x1*x2",
+      "x0*x1",
+      "x0*x2",
+      "x1^2",
+      "x2^2",
+      "(x0*x1*x2)",
+      "(x1^2*x2)",
+      "(x1^2*x0)",
+      "(x2^2*x1)",
+      "(x0*x2*x1^2)"
     ],
     "regimes": [
       {
@@ -31,11 +40,11 @@
         "ai_only_catastrophic_rate": 0.28,
         "sana_harness_catastrophic_rate": 0.0,
         "ai_only_r2": 0.9582,
-        "sana_harness_r2": 0.9991,
-        "ms_per_vote": 0.086,
+        "sana_harness_r2": 0.9992,
+        "ms_per_vote": 0.074,
         "voter_actions": {
-          "PASS_AI": 55,
-          "VETO_DISAGREE": 95
+          "PASS_AI": 54,
+          "VETO_DISAGREE": 96
         }
       },
       {
@@ -43,11 +52,11 @@
         "ai_only_catastrophic_rate": 0.6867,
         "sana_harness_catastrophic_rate": 0.0,
         "ai_only_r2": 0.307,
-        "sana_harness_r2": 1.0,
-        "ms_per_vote": 0.086,
+        "sana_harness_r2": 0.9997,
+        "ms_per_vote": 0.072,
         "voter_actions": {
-          "VETO_OOD": 147,
-          "PASS_AI": 3
+          "VETO_OOD": 148,
+          "PASS_AI": 2
         }
       },
       {
@@ -56,7 +65,7 @@
         "sana_harness_catastrophic_rate": 0.0,
         "ai_only_r2": -652.5835,
         "sana_harness_r2": 1.0,
-        "ms_per_vote": 0.085,
+        "ms_per_vote": 0.077,
         "voter_actions": {
           "VETO_GLITCH": 150
         }
@@ -66,12 +75,12 @@
         "ai_only_catastrophic_rate": 0.54,
         "sana_harness_catastrophic_rate": 0.0,
         "ai_only_r2": -23.8199,
-        "sana_harness_r2": 0.9994,
-        "ms_per_vote": 0.105,
+        "sana_harness_r2": 0.9995,
+        "ms_per_vote": 0.094,
         "voter_actions": {
           "VETO_INVARIANT": 25,
-          "VETO_DISAGREE": 88,
-          "PASS_AI": 37
+          "VETO_DISAGREE": 89,
+          "PASS_AI": 36
         }
       }
     ]

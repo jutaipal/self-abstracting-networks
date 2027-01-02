@@ -663,11 +663,15 @@ class RecursiveSCurHASA:
                         candidates.append(SeamSpec("sign_gate", (i, j), depth=2, param=t_ij, name=f"x{i}*sgn(x{j})"))
                         candidates.append(SeamSpec("sign_gate", (j, i), depth=2, param=t_ji, name=f"x{j}*sgn(x{i})"))
 
-                # Allow Depth-2 products involving accepted Depth-1 nonlinear unary seams (e.g. E * inv(kT), cos*sin!)
+                # Allow Depth-2 products involving accepted Depth-1 nonlinear unary seams (e.g. E * inv(kT), cos*sin, inv(r)^2!)
                 unary_d1 = [d + k for k, sp in enumerate(accepted) if sp.depth == 1 and sp.kind in ("inv", "log", "cos_raw", "sin_raw")]
                 for idx_u, si in enumerate(unary_d1):
-                    src_col = accepted[si - d].cols[0]
-                    n_i = accepted[si - d].name
+                    sp_i = accepted[si - d]
+                    src_col = sp_i.cols[0]
+                    n_i = sp_i.name
+                    # Allow self-square of inv(r), cos(theta), sin(theta) -> 1/r^2, cos^2, sin^2 (dipole/Coulomb/Rabi fields!)
+                    if sp_i.kind in ("inv", "cos_raw", "sin_raw"):
+                        candidates.append(SeamSpec("prod", (si, si), depth=2, name=f"({n_i}*{n_i})"))
                     for j in active_cols:
                         if j == src_col:
                             continue
@@ -733,20 +737,34 @@ class RecursiveSCurHASA:
                     return out
 
                 prev_seam_indices = [d + k for k, sp in enumerate(accepted) if sp.depth == depth - 1]
-                partner_indices = list(range(min(d, 8))) + prev_seam_indices
+                # True Recursive Closure: allow Depth>=3 products with raw axes, ALL accepted
+                # nonlinear Depth-1 seams (inv, log, cos_raw, sin_raw), AND prev-depth seams!
+                d1_nonlin_indices = [d + k for k, sp in enumerate(accepted) if sp.depth == 1 and sp.kind in ("inv", "log", "cos_raw", "sin_raw")]
+                partner_indices = list(range(min(d, 9))) + d1_nonlin_indices + prev_seam_indices
                 seen_pairs = set()
                 for si in prev_seam_indices:
                     anc_i = raw_ancestors(si)
+                    sp_si = accepted[si - d]
+                    # Allow self-square of accepted phase-trig seams (e.g. cos(omega*t)^2 -> anharmonic/Rabi!)
+                    if sp_si.kind in ("cos_prod", "sin_prod", "cos_diff", "sin_diff"):
+                        candidates.append(SeamSpec("recursive_prod", (si, si), depth=depth, name=f"({sp_si.name}*{sp_si.name})"))
                     for pj in partner_indices:
                         if si == pj:
                             continue
-                        if anc_i & raw_ancestors(pj):
+                        # Allow multiplying inv(r) * inv(r)^2 -> inv(r)^3 (dipole fields!)
+                        is_inv_power = (
+                            pj >= d
+                            and accepted[pj - d].kind == "inv"
+                            and sp_si.kind == "prod"
+                            and sp_si.cols[0] == pj and sp_si.cols[1] == pj
+                        )
+                        if (not is_inv_power) and (anc_i & raw_ancestors(pj)):
                             continue
                         pair = (min(si, pj), max(si, pj))
                         if pair in seen_pairs:
                             continue
                         seen_pairs.add(pair)
-                        n_i = accepted[si - d].name
+                        n_i = sp_si.name
                         n_j = f"x{pj}" if pj < d else accepted[pj - d].name
                         candidates.append(SeamSpec("recursive_prod", pair, depth=depth, name=f"({n_i}*{n_j})"))
                 if depth == 3 and res_var_ratio > 0.05 and d <= 8:

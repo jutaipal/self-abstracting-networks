@@ -1,0 +1,43 @@
+{
+  "trial_1_symplectic_3body_md": {
+    "train_size": "3-atom trimer (zero 6-atom data for SANA!)",
+    "test_cluster": "6-atom 3D octahedral cluster, 1,500 symplectic Velocity-Verlet steps",
+    "sana_pair_r2": 0.9999,
+    "sana_3body_r2": 0.9959,
+    "sana_decoys_admitted": 0,
+    "force_r2_on_6atom_cluster": {
+      "Classical_Pairwise_LJ_WrongField": -4502.7796,
+      "Direct_MLP_Force_Net": 0.8571,
+      "SANA_KAEL_Conservative_Potential": 0.9791
+    },
+    "hamiltonian_max_energy_drift_1500_steps": {
+      "Exact_Quantum_Oracle": 1.1e-05,
+      "SANA_KAEL_Conservative_Potential": 0.000869,
+      "Classical_Pairwise_LJ": 0.003408,
+      "Direct_MLP_NonConservative": 55989.9987
+    },
+    "rdf_g_of_r_correlation_vs_exact_md": {
+      "SANA_KAEL_Conservative_Potential": 0.9881,
+      "Classical_Pairwise_LJ": 0.3906,
+      "Direct_MLP_NonConservative": 0.9185
+    }
+  },
+  "trial_2_explicit_solvent_to_kael_pmf": {
+    "explicit_solvent_system": "2 solutes + 40 explicit WCA solvent atoms in 2D periodic box (78 Langevin trajectories)",
+    "explicit_md_total_sec": 6.58,
+    "hydration_barrier_detected_kT": 2.235,
+    "sana_pmf_dual_basis_triggered": false,
+    "sana_pmf_seams": [
+      "x1",
+      "x2"
+    ],
+    "heldout_r2_solvent_pmf_only": 0.7469,
+    "heldout_r2_total_pmf": {
+      "Naive_Vacuum_NoSolvent": 0.6287,
+      "SANA_KAEL_Implicit_Hydration_PMF": 0.9061
+    },
+    "explicit_md_us_per_r_eval": 253074.0,
+    "sana_kael_implicit_us_per_r_eval": 1.07,
+    "implicit_vs_explicit_speedup_x": 236488.0
+  }
+}
