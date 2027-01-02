@@ -1,0 +1,80 @@
+{
+  "exp1_emergent_3d_gravity_and_anisotropy": {
+    "lattice_3d": "24x24x24 (13824 finite sites)",
+    "UV_finite_potential_at_r0": 0.246,
+    "emergent_potential_power_slope_expected_neg1": -1.508,
+    "emergent_force_power_slope_expected_neg2": -2.159,
+    "blind_UMGP_force_formula": "((2/23)*(x1)^2 + SmoothResid\u22a5[r2_val=0.768, ood_gate])",
+    "blind_UMGP_outer_R2_on_r_gt_6.5": -330.75192,
+    "cubic_lattice_anisotropy_r3_pct": 33.12,
+    "cubic_lattice_anisotropy_r6_pct": 6.38
+  },
+  "exp2_and_3_slits_decoherence_and_aharonov_bohm": {
+    "unitary_norm_after_80_steps": 1.0,
+    "coherent_center_intensity": 0.0,
+    "coherent_fringe_visibility": 0.2074,
+    "coherent_vs_classical_contrast": 0.9721,
+    "observer_free_bath_decohered_visibility": 0.1998,
+    "sorkin_triple_slit_I3_max_error": 1.8611563782443123e-24,
+    "aharonov_bohm_Phi_pi_center_intensity": 0.0,
+    "aharonov_bohm_center_bright_to_dark_ratio": 0.09669
+  },
+  "exp4_tunneling_boost_and_trotter_drift": {
+    "thickness_exponential_decay_scan": [
+      {
+        "L_sites": 2,
+        "T_compositional": 0.198397,
+        "log_T": -1.6175
+      },
+      {
+        "L_sites": 4,
+        "T_compositional": 0.013631,
+        "log_T": -4.2954
+      },
+      {
+        "L_sites": 6,
+        "T_compositional": 0.000901,
+        "log_T": -7.0117
+      },
+      {
+        "L_sites": 8,
+        "T_compositional": 6.2e-05,
+        "log_T": -9.684
+      }
+    ],
+    "fitted_kappa_at_V0_0.60": 0.6729,
+    "steep_barrier_matched_energy_V0_1.00": {
+      "kappa_QM_theory": 1.1402,
+      "kappa_comp_cosh_theory": 1.086,
+      "T_continuum_QM": 3.4e-05,
+      "T_compositional_lattice": 8e-05,
+      "compositional_tunneling_boost_ratio": 2.33
+    },
+    "trotter_seam_energy_oscillation": {
+      "dt_0.15_energy_swing": 4e-05,
+      "dt_0.60_energy_swing": 0.000243,
+      "ratio_4x_dt_expected_approx_16x": 6.09
+    }
+  },
+  "exp5_emergent_tp_and_airplane_lift": {
+    "emergent_ideal_gas_blind_UMGP": {
+      "formula_x0_rho_x1_T": "(x0*x1)",
+      "outer_R2": 0.99993,
+      "mean_P_over_rhoT": 0.9996
+    },
+    "jussi_airplane_lift_to_floor_test": {
+      "exact_air_weight_mg": 320.0,
+      "wing_OFF_net_floor_force": 326.73,
+      "wing_ON_net_floor_force": 996.56,
+      "lift_force_on_suspended_wing": 658.5,
+      "extra_force_carried_to_floor": 669.83,
+      "floor_transfer_ratio_expected_1.00": 1.017
+    }
+  },
+  "exp6_four_concrete_gaps_exposed_by_building_it": [
+    "1. Spin & Fermions (Pauli exclusion): scalar x<->p waves are bosonic; 2-component Dirac/Weyl walk is required for matter stability & neutron-star degeneracy pressure.",
+    "2. Cubic lattice anisotropy vs Lorentz isotropy: regular cubic grids show 6-15% force anisotropy at r=3 cells -> requires either a <= 1e-27 m (GRB 090510) or disordered/causal-set graph.",
+    "3. Dynamical spacetime metric: scalar flux potential Phi(x) gives Newtonian 1/r^2, not yet dynamical curved link weights g_{mu,nu} / gravitational waves.",
+    "4. Free parameters & gauge group choice: building the executable universe still forces you to type in (a, dt, m, G, U(1) vs SU(3)xSU(2)xU(1)) as input knobs."
+  ]
+}

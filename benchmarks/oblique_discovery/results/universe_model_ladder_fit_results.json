@@ -1,0 +1,367 @@
+{
+  "domain1_cosmology_pantheon_plus": {
+    "n_dev": 957,
+    "n_outer": 516,
+    "M0": {
+      "k_params": 1,
+      "params": {
+        "H0_km_s_Mpc": {
+          "value": 66.9364,
+          "err_1sigma": 0.2024
+        }
+      },
+      "dev_chi2": 814.52,
+      "dev_chi2_per_dof": 0.852,
+      "dev_BIC": 821.38,
+      "outer_chi2": 409.86,
+      "outer_chi2_per_pt": 0.794,
+      "outer_rms_mag": 0.1986
+    },
+    "M1": {
+      "k_params": 2,
+      "params": {
+        "H0_km_s_Mpc": {
+          "value": 72.9229,
+          "err_1sigma": 0.3564
+        },
+        "Omega_m": {
+          "value": 0.3433,
+          "err_1sigma": 0.0242
+        }
+      },
+      "dev_chi2": 429.34,
+      "dev_chi2_per_dof": 0.45,
+      "dev_BIC": 443.07,
+      "outer_chi2": 210.96,
+      "outer_chi2_per_pt": 0.409,
+      "outer_rms_mag": 0.1451
+    },
+    "M2": {
+      "k_params": 3,
+      "params": {
+        "H0_km_s_Mpc": {
+          "value": 72.9212,
+          "err_1sigma": 0.3569
+        },
+        "Omega_m": {
+          "value": 0.3433,
+          "err_1sigma": 0.0242
+        },
+        "beta_hostmass_x_color": {
+          "value": -0.0007,
+          "err_1sigma": 0.0079
+        }
+      },
+      "dev_chi2": 429.33,
+      "dev_chi2_per_dof": 0.45,
+      "dev_BIC": 449.92,
+      "outer_chi2": 211.15,
+      "outer_chi2_per_pt": 0.409,
+      "outer_rms_mag": 0.1451
+    },
+    "M3": {
+      "k_params": 5,
+      "params": {
+        "H0_km_s_Mpc": {
+          "value": 72.5921,
+          "err_1sigma": 0.5731
+        },
+        "Omega_m": {
+          "value": 0.176,
+          "err_1sigma": 0.9681
+        },
+        "beta_hostmass_x_color": {
+          "value": -0.0012,
+          "err_1sigma": 0.0079
+        },
+        "w0": {
+          "value": -0.7151,
+          "err_1sigma": 0.7085
+        },
+        "wa": {
+          "value": 0.169,
+          "err_1sigma": 3.3081
+        }
+      },
+      "dev_chi2": 428.11,
+      "dev_chi2_per_dof": 0.45,
+      "dev_BIC": 462.43,
+      "outer_chi2": 212.1,
+      "outer_chi2_per_pt": 0.411,
+      "outer_rms_mag": 0.1457
+    }
+  },
+  "domain2_nuclear_ame2020": {
+    "n_dev": 1740,
+    "n_outer": 747,
+    "M0": {
+      "k_params": 1,
+      "params": {
+        "a_V_bulk_MeV": {
+          "value": 7.92838,
+          "err_1sigma": 0.00807
+        }
+      },
+      "dev_chi2": 4384454.96,
+      "dev_chi2_per_dof": 2521.251,
+      "dev_BIC": 4384462.42,
+      "outer_chi2": 1872045.7,
+      "outer_chi2_per_pt": 2506.085,
+      "outer_rms": 50.13461
+    },
+    "M1": {
+      "k_params": 4,
+      "params": {
+        "a_V_bulk_MeV": {
+          "value": 15.49896,
+          "err_1sigma": 0.0282
+        },
+        "a_S_surface_seam_MeV": {
+          "value": 17.14041,
+          "err_1sigma": 0.08845
+        },
+        "a_C_coulomb_MeV": {
+          "value": 0.70049,
+          "err_1sigma": 0.00197
+        },
+        "a_A_Pauli_asym_MeV": {
+          "value": 22.69578,
+          "err_1sigma": 0.0705
+        }
+      },
+      "dev_chi2": 18546.19,
+      "dev_chi2_per_dof": 10.683,
+      "dev_BIC": 18576.04,
+      "outer_chi2": 8045.83,
+      "outer_chi2_per_pt": 10.771,
+      "outer_rms": 3.31416
+    },
+    "M2": {
+      "k_params": 6,
+      "params": {
+        "a_V_bulk_MeV": {
+          "value": 15.86795,
+          "err_1sigma": 0.026
+        },
+        "a_S_surface_seam_MeV": {
+          "value": 18.52232,
+          "err_1sigma": 0.08593
+        },
+        "a_C_coulomb_MeV": {
+          "value": 0.72078,
+          "err_1sigma": 0.00173
+        },
+        "a_A_Pauli_asym_MeV": {
+          "value": 23.4078,
+          "err_1sigma": 0.0616
+        },
+        "a_P_pairing_MeV": {
+          "value": 12.34792,
+          "err_1sigma": 0.86193
+        },
+        "a_shell_magic_MeV": {
+          "value": 4.58261,
+          "err_1sigma": 0.16655
+        }
+      },
+      "dev_chi2": 11855.21,
+      "dev_chi2_per_dof": 6.837,
+      "dev_BIC": 11899.98,
+      "outer_chi2": 5350.87,
+      "outer_chi2_per_pt": 7.163,
+      "outer_rms": 2.72871
+    },
+    "M3": {
+      "k_params": 9,
+      "params": {
+        "a_V_bulk_MeV": {
+          "value": 15.67573,
+          "err_1sigma": 0.07249
+        },
+        "a_S_surface_seam_MeV": {
+          "value": 17.51156,
+          "err_1sigma": 0.45346
+        },
+        "a_C_coulomb_MeV": {
+          "value": 0.70424,
+          "err_1sigma": 0.00269
+        },
+        "a_A_Pauli_asym_MeV": {
+          "value": 30.72876,
+          "err_1sigma": 0.35706
+        },
+        "a_P_pairing_MeV": {
+          "value": 11.2373,
+          "err_1sigma": 0.57488
+        },
+        "a_shell_magic_MeV": {
+          "value": 5.03469,
+          "err_1sigma": 0.11379
+        },
+        "a_surf_asym_MeV": {
+          "value": -48.65754,
+          "err_1sigma": 1.88509
+        },
+        "a_curv_MeV": {
+          "value": 1.90997,
+          "err_1sigma": 0.84019
+        },
+        "a_Wigner_MeV": {
+          "value": 57.14259,
+          "err_1sigma": 3.14224
+        }
+      },
+      "dev_chi2": 5249.52,
+      "dev_chi2_per_dof": 3.033,
+      "dev_BIC": 5316.68,
+      "outer_chi2": 2097.21,
+      "outer_chi2_per_pt": 2.808,
+      "outer_rms": 1.68319
+    }
+  },
+  "domain3_atomic_nist_HI": {
+    "n_dev": 10,
+    "n_outer": 15,
+    "M0": {
+      "k_params": 0,
+      "params": {
+        "R_inf_fixed_cm1": {
+          "value": 109737.3157,
+          "err_1sigma": 0.0
+        }
+      },
+      "dev_chi2": 55298341.54,
+      "dev_chi2_per_dof": 5529834.15,
+      "dev_BIC": 55298341.54,
+      "outer_chi2": 127553568.49,
+      "outer_chi2_per_pt": 8503571.23,
+      "outer_rms_cm1": 58.3218
+    },
+    "M1": {
+      "k_params": 1,
+      "params": {
+        "R_H_fitted_cm1": {
+          "value": 109678.79274,
+          "err_1sigma": 0.00787
+        }
+      },
+      "dev_chi2": 2.45,
+      "dev_chi2_per_dof": 0.272,
+      "dev_BIC": 4.75,
+      "outer_chi2": 10.97,
+      "outer_chi2_per_pt": 0.731,
+      "outer_rms": 0.0171
+    },
+    "M2": {
+      "k_params": 2,
+      "params": {
+        "R_H_cm1": {
+          "value": 109678.08847,
+          "err_1sigma": 0.51655
+        },
+        "c_rel_n3_cm1": {
+          "value": 0.68893,
+          "err_1sigma": 0.50524
+        }
+      },
+      "dev_chi2": 0.59,
+      "dev_chi2_per_dof": 0.074,
+      "dev_BIC": 5.2,
+      "outer_chi2": 0.65,
+      "outer_chi2_per_pt": 0.043,
+      "outer_rms": 0.00416
+    },
+    "M3": {
+      "k_params": 3,
+      "params": {
+        "R_H_cm1": {
+          "value": 109676.74324,
+          "err_1sigma": 1.85849
+        },
+        "c_rel_n3_cm1": {
+          "value": 5.91684,
+          "err_1sigma": 6.95633
+        },
+        "c_lattice_n4_cm1": {
+          "value": -3.89583,
+          "err_1sigma": 5.17015
+        }
+      },
+      "dev_chi2": 0.02,
+      "dev_chi2_per_dof": 0.003,
+      "dev_BIC": 6.93,
+      "outer_chi2": 1.08,
+      "outer_chi2_per_pt": 0.072,
+      "outer_rms": 0.00538
+    }
+  },
+  "domain4_neutron_stars_joint": {
+    "n_real_obs": 5,
+    "M0": {
+      "chi2_total_5obs": 12.81,
+      "M_max_Msun": 1.898,
+      "R_1.42_km": 10.96,
+      "R_2.08_km": 10.62,
+      "Lambda_1.4": 364.4,
+      "k_params": 0,
+      "BIC_5obs": 12.81
+    },
+    "M1": {
+      "chi2_total_5obs": 3.18,
+      "M_max_Msun": 2.828,
+      "R_1.42_km": 11.42,
+      "R_2.08_km": 12.47,
+      "Lambda_1.4": 514.0,
+      "params": {
+        "cs2": 0.8
+      },
+      "k_params": 1,
+      "BIC_5obs": 4.79
+    },
+    "M2": {
+      "chi2_total_5obs": 3.2,
+      "M_max_Msun": 2.504,
+      "R_1.42_km": 11.49,
+      "R_2.08_km": 12.38,
+      "Lambda_1.4": 527.5,
+      "params": {
+        "cs2": 0.55,
+        "rho_tr_over_sat": 1.7
+      },
+      "k_params": 2,
+      "BIC_5obs": 6.42
+    },
+    "M3": {
+      "chi2_total_5obs": 3.16,
+      "M_max_Msun": 2.823,
+      "R_1.42_km": 11.42,
+      "R_2.08_km": 12.46,
+      "Lambda_1.4": 511.5,
+      "params": {
+        "cs2": 0.8,
+        "rho_tr_over_sat": 1.8,
+        "gamma_crust": 2.4
+      },
+      "k_params": 3,
+      "BIC_5obs": 7.99
+    }
+  },
+  "grand_total_ladder": {
+    "M0": {
+      "total_k_params": 2,
+      "total_BIC_4domains": 59683638.15
+    },
+    "M1": {
+      "total_k_params": 8,
+      "total_BIC_4domains": 19028.65
+    },
+    "M2": {
+      "total_k_params": 13,
+      "total_BIC_4domains": 12361.52
+    },
+    "M3": {
+      "total_k_params": 20,
+      "total_BIC_4domains": 5794.03
+    }
+  }
+}
