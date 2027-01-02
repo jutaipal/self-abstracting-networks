@@ -19,6 +19,7 @@ Every external solver or API dependency is strictly optional:
 """
 from __future__ import annotations
 
+import copy
 import importlib
 import json
 import math
@@ -920,13 +921,14 @@ class CompositeAdviser:
         first_cat = "adjust_strategy"
         q_id = questions[0].question_id if questions else None
         # Track incremental spend across sub-advisers so composite calls NEVER exceed shared budget!
-        shadow_budget = AdviserBudget.from_dict(budget.to_dict())
+        shadow_budget = copy.copy(budget)
 
         for adv_obj in self.advisers:
             ok, _ = shadow_budget.can_spend(calls=1)
             if not ok:
                 break
-            res = adv_obj.advise(context, questions, shadow_budget)
+            # RH-02: only this loop should book a reply on the shared shadow budget.
+            res = adv_obj.advise(context, questions, copy.copy(shadow_budget))
             if res is None:
                 continue
             if res.async_pending:

@@ -11,7 +11,7 @@ Key Capabilities:
        - Early / progressing (`bootstrap`): visionary OFF, backtracking OFF (no tampering).
        - Developed & stalled WITH residual headroom: backtracking FIRST, then residual-mode
          visionary escape (`deviation_mode="lazy_on_stall"`).
-       - Very developed & AT irreducible noise floor (`saturated_noise_floor`): visionary OFF,
+       - Developed & provisionally saturated (`saturated_noise_floor`): visionary OFF,
          F42 anti-tampering guard active (diagnostic / rollback on degradation).
   2. **Failure-Mode Audits (F03, F06/F24, F11/F17, F12/F32, F31, F33/F34/F41, F42, F43, F45, F46, F47):**
      Inspects session context & questions and emits strictly `validate_advice_safety`-compliant
@@ -193,13 +193,20 @@ def assess_maturity_policy(
     min_headroom_bits: float = 2.0,
     n_active: int = 0,
     adviser_slop_rate: float = 0.0,
+    residual_candidates: bool = False,
 ) -> MaturityPolicy:
-    """Compute the light 2D maturity policy for backtracking, visionary escape, and advice deviation."""
+    """Use explicit headroom first. At a stall, screened interactions override the R² heuristic.
+
+    A candidate warrants a search, never acceptance. Callers without a residual
+    screen retain the legacy fallback. Saturation is a provisional search decision.
+    """
     stall = max(0, int(stall_streak))
 
     # Determine whether meaningful explainable headroom remains above the irreducible noise floor
     if residual_headroom_bits is not None:
         has_headroom = float(residual_headroom_bits) >= float(min_headroom_bits)
+    elif stall and residual_candidates:
+        has_headroom = True
     elif val_r2 is not None:
         has_headroom = float(val_r2) < float(noise_floor_r2_ceiling)
     else:
@@ -215,7 +222,9 @@ def assess_maturity_policy(
             visionary_recommended=False,
             residual_only_visionary=True,
             deviation_mode="lazy_on_stall",
-            reason="Model is at/near the irreducible noise floor; disable exploratory jumps to prevent F42 tampering.",
+            reason=("Residual headroom is below the configured bit threshold."
+                    if residual_headroom_bits is not None else
+                    "High aggregate fit. Reassess residual candidates at a stall before widening."),
         )
 
     # Phase 1: Progressing cleanly (not stalled) -> keep defaults light, zero interference!
@@ -389,6 +398,12 @@ class ReasoningHelperAdviser:
         headroom_bits = context.get("residual_headroom_bits")
         slop_rate = float(context.get("adviser_slop_rate", 0.0))
 
+        # RH-03: use the training screen already paid for by formulate_questions.
+        # Rare interactions can explain little total variance even at a large effect size.
+        has_residual_cands = any(
+            bool(q.diagnostics.get("top_residual_pairs")) or bool(q.diagnostics.get("top_residual_triples"))
+            for q in questions
+        )
         policy = assess_maturity_policy(
             stall_streak=stall,
             val_r2=(None if val_r2 is None else float(val_r2)),
@@ -397,6 +412,7 @@ class ReasoningHelperAdviser:
             min_headroom_bits=self.min_headroom_bits,
             n_active=len(active_ids),
             adviser_slop_rate=slop_rate,
+            residual_candidates=has_residual_cands,
         )
 
         triggered: List[str] = []
@@ -410,7 +426,7 @@ class ReasoningHelperAdviser:
         # 1. F42: Anti-tampering when saturated at noise floor or validation degraded after an edit
         last_val_delta = context.get("last_val_delta_bits")
         if policy.phase == "saturated_noise_floor" and stall >= 1:
-            _flag("F42", "Model is at the noise floor; avoid exploratory tampering and verify on locked test/null.")
+            _flag("F42", "Search provisionally saturated. Audit the residuals before further edits.")
         if last_val_delta is not None and float(last_val_delta) < -1.0:
             _flag("F42", f"Last modification degraded validation by {float(last_val_delta):.2f}b; consider rollback to last validated checkpoint.")
 
@@ -486,10 +502,6 @@ class ReasoningHelperAdviser:
         }
 
         # 9. F43: Classify the blocker wall when stalled
-        has_residual_cands = any(
-            bool(q.diagnostics.get("top_residual_pairs")) or bool(q.diagnostics.get("top_residual_triples"))
-            for q in questions
-        )
         if stall == 0:
             wall_class = "none"
         elif policy.phase == "saturated_noise_floor":
@@ -686,7 +698,6 @@ class ReasoningHelperAdviser:
             return None
 
         wall = time.perf_counter() - t0
-        budget.record_spend(calls=1, wall_seconds=wall)
         q_id = questions[0].question_id if questions else None
         adv = Advice(
             adviser_name=self.name,
@@ -703,7 +714,10 @@ class ReasoningHelperAdviser:
             },
         )
         ok_safe, _ = validate_advice_safety(adv, n_features=d)
-        return adv if ok_safe else None
+        if not ok_safe:
+            return None
+        budget.record_spend(calls=1, wall_seconds=wall)
+        return adv
 
 
 __all__ = [

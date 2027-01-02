@@ -2160,7 +2160,9 @@ class SANSession:
             ok_adv, _ = self.budget.adviser_budget.can_spend(calls=1)
             if ok_adv:
                 ctx = self.inspect()
-                consulted_advice = self.adviser.advise(ctx, questions, self.budget.adviser_budget)
+                # RH-02: the session books returned advice below. Give standalone
+                # advisers the remaining allowance without sharing its live counters.
+                consulted_advice = self.adviser.advise(ctx, questions, copy.copy(self.budget.adviser_budget))
                 if consulted_advice is not None:
                     if consulted_advice.async_pending:
                         # Asynchronous human consultation: suspend cleanly WITHOUT double-charging a call!
