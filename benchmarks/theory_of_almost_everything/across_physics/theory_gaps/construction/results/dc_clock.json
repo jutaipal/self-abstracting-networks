@@ -1,0 +1,64 @@
+{
+ "budgets": [
+  16,
+  24,
+  32,
+  64
+ ],
+ "rank_including_event": 23,
+ "blocks": 24,
+ "median_control_scan": 0.13358004234822946,
+ "842021": {
+  "injected": [
+   -93,
+   -2
+  ],
+  "zero_error": [
+   [
+    -93,
+    -2
+   ]
+  ],
+  "selected": {
+   "sync": [
+    0,
+    -1
+   ],
+   "whole": [
+    -92,
+    -2
+   ],
+   "flex": [
+    -93,
+    -2
+   ]
+  }
+ },
+ "842057": {
+  "injected": [
+   82,
+   -2
+  ],
+  "zero_error": [
+   [
+    82,
+    -2
+   ]
+  ],
+  "selected": {
+   "sync": [
+    0,
+    -1
+   ],
+   "whole": [
+    80,
+    -2
+   ],
+   "flex": [
+    82,
+    -2
+   ]
+  }
+ },
+ "sha256": "e05a36a95f47bbf06f9d9e28a0609e84f108ba81a09bbfe235fa0d0a8114f3a9"
+}

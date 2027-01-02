@@ -16,3 +16,6 @@
 'Channel.crossed' does not depend on any axioms
 'Channel.masked' does not depend on any axioms
 'Channel.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Propagation.cone' depends on axioms: [propext, Quot.sound]
+'Propagation.flood_reach' depends on axioms: [propext, Quot.sound]
