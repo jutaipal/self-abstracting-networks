@@ -841,6 +841,7 @@ def render_score_to_wav(
     out_wav_path: str | Path,
     *,
     vocal_backend: str = "formant",
+    practiced_band: bool = False,
     seed: int = 2027,
 ) -> Dict:
     """Pure Presentation Renderer: synthesizes ANY `SymbolicScore` to 44.1 kHz stereo PCM.
@@ -896,41 +897,65 @@ def render_score_to_wav(
         else:
             singer_name = "Vela Speech-SC (Consonant-Preserving Speech -> Singing)"
 
-    buses = {k: StereoBus(n_tot) for k in ("harp", "bells", "organ", "strings", "pad", "cello", "vocal", "bass", "perc")}
+    buses = {k: StereoBus(n_tot) for k in ("harp", "bells", "organ", "strings", "pad", "cello", "rhythm_gtr", "vocal", "bass", "perc")}
+    rng_band = np.random.default_rng(seed + 777)
+
+    def _cab_voicing(sig: np.ndarray, *, dark: float) -> np.ndarray:
+        lp = 3600.0 + 1400.0 * (1.0 - dark)
+        x = fft_filter(sig, hp_hz=95.0, lp_hz=lp, order=2)
+        return x + 0.18 * fft_filter(x, hp_hz=700.0, lp_hz=1850.0, order=2)
 
     # Group simultaneous pad notes by start_beat for rich stereo pad rendering
     pad_groups: Dict[float, List[NoteEvent]] = {}
     prev_vocal_breath = True
     for idx, ev in enumerate(score.events):
-        t_s = ev.start_beat * bs
+        # Practiced band: subtle organic human micro-timing (tight pocket, zero robotic grid stiffness!)
+        micro_t = 0.0
+        if practiced_band:
+            if ev.track == "cello":
+                micro_t = float(rng_band.uniform(-0.008, 0.012))  # expressive rubato lean
+            elif ev.track == "harp":
+                micro_t = float(rng_band.uniform(-0.006, 0.010))
+            elif ev.track == "perc":
+                # Laid-back snare (+5 ms pocket), locked kick (±2 ms)
+                micro_t = 0.005 if ev.articulation in ("snare", "rim") else float(rng_band.uniform(-0.002, 0.003))
+        t_s = max(0.0, ev.start_beat * bs + micro_t)
         d_s = max(0.06, ev.dur_beats * bs)
         if ev.track == "pad":
             pad_groups.setdefault(round(ev.start_beat, 3), []).append(ev)
         elif ev.track == "organ":
             oL, oR = _synth_dark_organ_note(ev.midi, d_s, vel=ev.velocity, darkness=ev.darkness, idx=idx)
-            buses["organ"].add_stereo(oL, oR, t_s, gain=0.92)
+            buses["organ"].add_stereo(oL, oR, t_s, gain=0.96 if practiced_band else 0.92)
         elif ev.track == "harp":
             sig = _synth_harp(ev.midi, d_s, vel=ev.velocity, dark=(ev.articulation == "dark_pluck"), seed=seed + idx * 7)
-            buses["harp"].add_mono(sig, t_s, pan=ev.pan, gain=0.82)
+            buses["harp"].add_mono(sig, t_s, pan=ev.pan, gain=0.84 if practiced_band else 0.82)
         elif ev.track == "bells":
             sig = synth_crystal_bell(ev.midi, d_s, vel=ev.velocity, glassy=0.35)
-            buses["bells"].add_mono(sig, t_s, pan=ev.pan, gain=0.70)
+            buses["bells"].add_mono(sig, t_s, pan=ev.pan, gain=0.72 if practiced_band else 0.70)
         elif ev.track == "strings":
             sp = (ev.articulation == "spiccato")
             sig = synth_chamber_strings_ostinato(ev.midi, d_s, spiccato=sp, intensity=ev.velocity, seed=seed + idx * 11)
             if ev.darkness > 0.60:
                 sig = fft_filter(sig, lp_hz=1550.0, order=2)
-            buses["strings"].add_mono(sig, t_s, pan=ev.pan, gain=0.70)
+            buses["strings"].add_mono(sig, t_s, pan=ev.pan, gain=0.78 if practiced_band else 0.70)
         elif ev.track == "cello":
+            # Practiced Kael: continuous legato bow overlap (+65 ms), deeper dynamic bow-pressure arc,
+            # and warmer expressive vibrato!
+            d_c = d_s + (0.065 if practiced_band else 0.0)
+            bp_c = (0.86 if ev.darkness > 0.65 else (0.82 if ev.start_beat >= 96.0 else 0.74)) if practiced_band else (0.74 if ev.darkness > 0.5 else 0.78)
+            vib_c = (ev.vibrato_cents * 1.18 if practiced_band else ev.vibrato_cents) / 100.0
             sig = synth_bowed_cello(
-                ev.midi, d_s, midi_bend_to=ev.bend_to,
-                bow_pressure=0.74 if ev.darkness > 0.5 else 0.78,
-                vib_depth_semi=ev.vibrato_cents / 100.0,
+                ev.midi, d_c, midi_bend_to=ev.bend_to,
+                bow_pressure=bp_c,
+                vib_depth_semi=vib_c,
                 gain=ev.velocity, seed=seed + idx * 13,
             )
             if ev.darkness > 0.65:
-                sig = fft_filter(sig, lp_hz=1500.0 if ev.darkness > 0.80 else 1850.0, order=2)
-            buses["cello"].add_mono(sig, t_s, pan=ev.pan, gain=1.02)
+                sig = fft_filter(sig, lp_hz=1950.0 if practiced_band else (1500.0 if ev.darkness > 0.80 else 1850.0), order=2)
+            if practiced_band:
+                # Warm cello body + singing bow rosin shimmer (2.4-4.2 kHz)
+                sig = sig + 0.16 * fft_filter(sig, hp_hz=160.0, lp_hz=420.0, order=2) + 0.14 * fft_filter(sig, hp_hz=2300.0, lp_hz=4300.0, order=2)
+            buses["cello"].add_mono(sig, t_s, pan=-0.08 if practiced_band else ev.pan, gain=1.14 if practiced_band else 1.02)
         elif ev.track == "vocal":
             if sc_speech is not None:
                 continue  # Rendered cleanly in word-groups below (preserving multi-syllable co-articulation!)
@@ -964,13 +989,50 @@ def render_score_to_wav(
             buses["vocal"].add_stereo(vL, vR, t_s, gain=v_gain)
             prev_vocal_breath = bool(ev.breath_after)
         elif ev.track == "bass":
-            sig = synth_sub_bass(ev.midi, d_s, vel=ev.velocity, warmth=0.22)
-            buses["bass"].add_mono(sig, t_s, pan=0.0, gain=0.82)
+            sig = synth_sub_bass(ev.midi, d_s, vel=ev.velocity, warmth=0.28 if practiced_band else 0.22)
+            buses["bass"].add_mono(sig, t_s, pan=0.0, gain=0.90 if practiced_band else 0.82)
+            # Practiced Sable (Double-Tracked Warm Symphonic-Rock Guitar!) enters tastefully on the SAME
+            # harmonic roots in Act II-III (dark muted tension) & Act V climax (radiant ringing swells)!
+            if practiced_band:
+                from semantic_pedalboard import synth_power_chord
+                b_bar = int(ev.start_beat // 4.0)
+                if 15 <= b_bar <= 22:
+                    # Act III Patent shadow: subtle dark double-tracked palm-muted rhythm weight
+                    rm = ev.midi + 12.0 if ev.midi < 36 else ev.midi
+                    gl = _cab_voicing(synth_power_chord(rm, 1.35 * bs, palm_mute=True, drive=6.4, seed=seed + idx * 31), dark=0.78)
+                    gr = _cab_voicing(synth_power_chord(rm, 1.35 * bs, palm_mute=True, drive=6.7, seed=seed + idx * 31 + 503), dark=0.74)
+                    buses["rhythm_gtr"].add_mono(gl * 0.44 * ev.velocity, t_s, pan=-0.78, gain=0.75)
+                    buses["rhythm_gtr"].add_mono(gr * 0.44 * ev.velocity, t_s + 0.008, pan=0.78, gain=0.75)
+                elif 33 <= b_bar <= 38:
+                    # Act V Kintsugi Reconciliation climax: monumental warm double-tracked power swells!
+                    rm = ev.midi + 12.0 if ev.midi < 36 else ev.midi
+                    sw_w = 0.62 if b_bar <= 37 else 0.36
+                    gl = _cab_voicing(synth_power_chord(rm, 3.6 * bs, palm_mute=False, drive=5.8, seed=seed + idx * 37), dark=0.25)
+                    gr = _cab_voicing(synth_power_chord(rm, 3.6 * bs, palm_mute=False, drive=6.1, seed=seed + idx * 37 + 701), dark=0.20)
+                    # Gentle 80 ms swell-in so guitars breathe organically behind Kael & Vela
+                    ns = min(int(0.08 * SR), len(gl) // 4)
+                    if ns > 1:
+                        sw_r = 0.5 - 0.5 * np.cos(np.pi * np.linspace(0.0, 1.0, ns))
+                        gl[:ns] *= sw_r
+                        gr[:ns] *= sw_r
+                    buses["rhythm_gtr"].add_mono(gl * sw_w * ev.velocity, t_s, pan=-0.80, gain=0.80)
+                    buses["rhythm_gtr"].add_mono(gr * sw_w * ev.velocity, t_s + 0.007, pan=0.80, gain=0.80)
         elif ev.track == "perc":
-            sig = synth_drum(ev.articulation, vel=ev.velocity, seed=seed + idx * 5)
+            v_p = ev.velocity * (1.06 if (practiced_band and abs(ev.start_beat % 4.0) < 0.05) else 1.0)
+            sig = synth_drum(ev.articulation, vel=min(1.0, v_p), seed=seed + idx * 5)
             if ev.darkness > 0.75:
-                sig = fft_filter(sig, lp_hz=580.0 if ev.articulation == "kick" else 1180.0, order=2)
-            buses["perc"].add_mono(sig, t_s, pan=ev.pan, gain=0.72)
+                sig = fft_filter(sig, lp_hz=680.0 if (practiced_band and ev.articulation == "kick") else (580.0 if ev.articulation == "kick" else 1350.0 if practiced_band else 1180.0), order=2)
+            buses["perc"].add_mono(sig, t_s, pan=ev.pan, gain=0.84 if practiced_band else 0.72)
+
+    # Practiced Drummer #7: tasteful musical transition fills at Act turnarounds (Bars 6, 14, 23, 32)
+    if practiced_band:
+        for fill_bar, f_vel, f_dark in [(6, 0.45, 0.70), (14, 0.58, 0.80), (23, 0.52, 0.45), (32, 0.72, 0.15)]:
+            b_end = fill_bar * 4.0 + 2.5
+            for fk, (off_b, kind, mul) in enumerate([(0.0, "kick", 0.78), (0.5, "snare", 0.68), (0.75, "snare", 0.55), (1.0, "kick", 0.88), (1.25, "snare", 0.85)]):
+                fd = synth_drum(kind, vel=min(1.0, f_vel * mul), seed=seed + fill_bar * 41 + fk)
+                if f_dark > 0.65:
+                    fd = fft_filter(fd, lp_hz=1250.0, order=2)
+                buses["perc"].add_mono(fd, (b_end + off_b) * bs, pan=-0.12 + 0.06 * fk, gain=0.78)
 
     if sc_speech is not None:
         v_evs = score.vocal_events()
@@ -978,30 +1040,32 @@ def render_score_to_wav(
             phrases = sc_speech.group_score_phrases(v_evs)
             for pi, phr in enumerate(phrases):
                 vL, vR, t_p = sc_speech.synthesize_phrase(phr, bs, seed=seed + pi * 31)
-                buses["vocal"].add_stereo(vL, vR, t_p, gain=1.68 if golden_halo_mode else 1.75)
+                if practiced_band:
+                    # Sit Vela warmly INSIDE the same cathedral hall as Kael & Sable (tame dry TTS fizz >5.2 kHz)
+                    vL = fft_filter(vL, hp_hz=125.0, lp_hz=5200.0, order=2)
+                    vR = fft_filter(vR, hp_hz=125.0, lp_hz=5200.0, order=2)
+                buses["vocal"].add_stereo(vL, vR, t_p, gain=1.52 if practiced_band else (1.68 if golden_halo_mode else 1.75))
             # Tri-Axiom Golden Bargain Halo: real-human Martin/urHASA sung vowel bloom tucked softly
-            # underneath ONLY after consonant onset (+80 ms delay, wide warm stereo halo, -6.5 dB)!
+            # underneath ONLY after consonant onset (+55 ms delay, wide warm stereo halo)!
             if golden_halo_mode and vela_human is not None:
                 prev_hb = True
                 for hi, ev in enumerate(v_evs):
                     d_s = max(0.24, ev.dur_beats * bs)
-                    # Carry real-human sung sustain cleanly to the full bar end (+0.22s smooth release tail)
-                    d_halo = d_s + (0.26 if ev.breath_after else 0.10)
+                    d_halo = d_s + (0.34 if practiced_band and ev.breath_after else (0.26 if ev.breath_after else 0.14))
                     hL, hR = vela_human.synthesize_note(
-                        ev.midi, d_halo, vowel=ev.vowel, vel=min(1.0, ev.velocity * 1.05),
-                        choir_width=0.72, lyric="", bend_to=ev.bend_to,
+                        ev.midi, d_halo, vowel=ev.vowel, vel=min(1.0, ev.velocity * (1.10 if practiced_band else 1.05)),
+                        choir_width=0.78 if practiced_band else 0.72, lyric="", bend_to=ev.bend_to,
                         vibrato_cents=ev.vibrato_cents, breath_after=ev.breath_after,
                         phrase_start=prev_hb, seed=seed + hi * 29,
                     )
-                    # Soft 105 ms swell-in so halo NEVER blurs crisp consonants, then blooms seamlessly across full sustain!
                     ns = min(int(0.105 * SR), len(hL) // 2)
                     if ns > 1:
                         sw = 0.5 - 0.5 * np.cos(np.pi * np.linspace(0.0, 1.0, ns))
                         hL[:ns] *= sw
                         hR[:ns] *= sw
-                    hL = fft_filter(hL, hp_hz=135.0, lp_hz=3100.0, order=2)
-                    hR = fft_filter(hR, hp_hz=135.0, lp_hz=3100.0, order=2)
-                    buses["vocal"].add_stereo(hL, hR, ev.start_beat * bs + 0.055, gain=0.92)
+                    hL = fft_filter(hL, hp_hz=135.0, lp_hz=3300.0, order=2)
+                    hR = fft_filter(hR, hp_hz=135.0, lp_hz=3300.0, order=2)
+                    buses["vocal"].add_stereo(hL, hR, ev.start_beat * bs + 0.050, gain=1.08 if practiced_band else 0.92)
                     prev_hb = bool(ev.breath_after)
         else:
             word_groups = sc_speech.group_score_words(v_evs)
@@ -1023,32 +1087,34 @@ def render_score_to_wav(
         pL, pR = synth_hypersphere_pad(notes, d_s, swell=vel, bright=max(0.15, 1.0 - dark), orbit_hz=0.14, phase0=b_key * 0.25)
         buses["pad"].add_stereo(pL, pR, t_s, gain=0.86)
 
-    # Studio Mastering & Space (carve vocal presence pocket when H-ASA singer is lead!)
-    cL, cR = stereo_space_reverb(fft_filter(buses["cello"].L, hp_hz=62.0, lp_hz=5600.0), fft_filter(buses["cello"].R, hp_hz=62.0, lp_hz=5600.0), tail_s=2.8, wet=0.34, decay_s=0.74)
-    vL, vR = stereo_space_reverb(fft_filter(buses["vocal"].L, hp_hz=120.0, lp_hz=6800.0), fft_filter(buses["vocal"].R, hp_hz=120.0, lp_hz=6800.0), tail_s=2.8, wet=0.30, decay_s=0.68)
+    # Studio Mastering & Space (carve vocal + cello pocket cleanly!)
+    cL, cR = stereo_space_reverb(fft_filter(buses["cello"].L, hp_hz=60.0, lp_hz=6200.0), fft_filter(buses["cello"].R, hp_hz=60.0, lp_hz=6200.0), tail_s=2.8, wet=0.32, decay_s=0.72)
+    vL, vR = stereo_space_reverb(fft_filter(buses["vocal"].L, hp_hz=120.0, lp_hz=6600.0), fft_filter(buses["vocal"].R, hp_hz=120.0, lp_hz=6600.0), tail_s=3.0 if practiced_band else 2.8, wet=0.36 if practiced_band else 0.30, decay_s=0.76 if practiced_band else 0.68)
+    gL, gR = stereo_space_reverb(buses["rhythm_gtr"].L, buses["rhythm_gtr"].R, tail_s=1.8, wet=0.18, decay_s=0.45)
+    gL = fft_filter(gL, notch_hz=1450.0, notch_depth=0.35, notch_bw_oct=0.85)
+    gR = fft_filter(gR, notch_hz=1450.0, notch_depth=0.35, notch_bw_oct=0.85)
     hL, hR = stereo_space_reverb(buses["harp"].L, buses["harp"].R, tail_s=3.0, wet=0.36, decay_s=0.78)
     bL, bR = stereo_space_reverb(buses["bells"].L, buses["bells"].R, tail_s=3.2, wet=0.40, decay_s=0.85)
     oL, oR = stereo_space_reverb(buses["organ"].L, buses["organ"].R, tail_s=3.0, wet=0.30, decay_s=0.78)
     sL, sR = stereo_space_reverb(buses["strings"].L, buses["strings"].R, tail_s=2.4, wet=0.26, decay_s=0.62)
     pL, pR = stereo_space_reverb(buses["pad"].L, buses["pad"].R, tail_s=2.8, wet=0.26, decay_s=0.72)
-    dL, dR = stereo_space_reverb(buses["perc"].L, buses["perc"].R, tail_s=1.2, wet=0.12, decay_s=0.28)
-    bsL = fft_filter(buses["bass"].L, hp_hz=28.0, lp_hz=126.0, order=2)
-    bsR = fft_filter(buses["bass"].R, hp_hz=28.0, lp_hz=126.0, order=2)
+    dL, dR = stereo_space_reverb(buses["perc"].L, buses["perc"].R, tail_s=1.3, wet=0.15 if practiced_band else 0.12, decay_s=0.30)
+    bsL = fft_filter(buses["bass"].L, hp_hz=28.0, lp_hz=132.0, order=2)
+    bsR = fft_filter(buses["bass"].R, hp_hz=28.0, lp_hz=132.0, order=2)
 
     if hasa_engine is not None or vela_human is not None or sc_speech is not None:
-        # Automatic smooth sidechain vocal pocket (-3.5 dB on backing pads/strings, while Kael's Solo Cello
-        # stays proud in a true duet pocket at +3.0 dB / gentle -1.0 dB duck!)
         v_env = np.sqrt(fft_filter(0.5 * (buses["vocal"].L ** 2 + buses["vocal"].R ** 2), lp_hz=4.5, order=1).clip(0.0))
         v_env = np.clip(v_env / max(float(np.percentile(v_env, 98)), 1e-4), 0.0, 1.0)
-        duck = 1.0 - 0.36 * v_env
-        cello_duck = 1.0 - 0.12 * v_env
-        # Carve 1.6 kHz presence pocket in pad so sung lyrics + cello sit cleanly in front!
+        duck = 1.0 - (0.32 if practiced_band else 0.36) * v_env
+        cello_duck = 1.0 - 0.10 * v_env
         pL = fft_filter(pL, notch_hz=1650.0, notch_depth=0.38, notch_bw_oct=0.85)
         pR = fft_filter(pR, notch_hz=1650.0, notch_depth=0.38, notch_bw_oct=0.85)
-        cello_gain = 1.44 if golden_halo_mode else 1.24
-        vocal_mix_gain = 1.78 if golden_halo_mode else 1.95
-        mix_L = duck * (1.00 * hL + 0.88 * bL + 0.84 * oL + 0.70 * sL + 0.74 * pL) + cello_duck * (cello_gain * cL) + vocal_mix_gain * vL + 0.82 * bsL + 0.68 * dL
-        mix_R = duck * (1.00 * hR + 0.88 * bR + 0.84 * oR + 0.70 * sR + 0.74 * pR) + cello_duck * (cello_gain * cR) + vocal_mix_gain * vR + 0.82 * bsR + 0.68 * dR
+        cello_gain = 1.52 if practiced_band else (1.44 if golden_halo_mode else 1.24)
+        vocal_mix_gain = 1.66 if practiced_band else (1.78 if golden_halo_mode else 1.95)
+        perc_gain = 0.84 if practiced_band else 0.68
+        gtr_gain = 0.86 if practiced_band else 0.0
+        mix_L = duck * (1.00 * hL + 0.88 * bL + 0.84 * oL + 0.74 * sL + 0.74 * pL + gtr_gain * gL) + cello_duck * (cello_gain * cL) + vocal_mix_gain * vL + 0.88 * bsL + perc_gain * dL
+        mix_R = duck * (1.00 * hR + 0.88 * bR + 0.84 * oR + 0.74 * sR + 0.74 * pR + gtr_gain * gR) + cello_duck * (cello_gain * cR) + vocal_mix_gain * vR + 0.88 * bsR + perc_gain * dR
     else:
         mix_L = 1.16 * hL + 1.04 * bL + 0.94 * oL + 0.80 * sL + 0.84 * pL + 1.24 * cL + 1.18 * vL + 0.82 * bsL + 0.72 * dL
         mix_R = 1.16 * hR + 1.04 * bR + 0.94 * oR + 0.80 * sR + 0.84 * pR + 1.24 * cR + 1.18 * vR + 0.82 * bsR + 0.72 * dR
@@ -1146,6 +1212,7 @@ def main() -> None:
     import argparse
     ap = argparse.ArgumentParser(description="Render The Golden Bargain (SymbolicScore -> MIDI + Singer Manifest + WAV)")
     ap.add_argument("--vocal-backend", default="golden_bargain", choices=["formant", "hasa", "vela", "vela_human", "vela_urhasa", "vela_expressive", "sc_speech", "sc_phrase", "golden_bargain"])
+    ap.add_argument("--practiced-band", action="store_true", help="Enable practiced-band performance (micro-rubato, legato cello, Sable rhythm swells, Drummer #7 fills, warmer hall blend)")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     res_dir = THIS_DIR / "results"
@@ -1153,7 +1220,7 @@ def main() -> None:
     mid_path = score.export_midi(res_dir / "the_golden_bargain.mid")
     manifest_path = score.export_singer_manifest(res_dir / "the_golden_bargain_singer_manifest.json")
     default_map = {
-        "golden_bargain": "the_golden_bargain_golden_final.wav",
+        "golden_bargain": "the_golden_bargain_practiced_band.wav" if args.practiced_band else "the_golden_bargain_golden_final.wav",
         "sc_phrase": "the_golden_bargain_natural_phrase.wav",
         "sc_speech": "the_golden_bargain_s2s_vector.wav",
         "vela_expressive": "the_golden_bargain_vela_expressive.wav",
@@ -1164,7 +1231,7 @@ def main() -> None:
         "formant": "the_golden_bargain_v2.wav",
     }
     out_wav = Path(args.out) if args.out else (res_dir / default_map[args.vocal_backend])
-    report = render_score_to_wav(score, out_wav, vocal_backend=args.vocal_backend)
+    report = render_score_to_wav(score, out_wav, vocal_backend=args.vocal_backend, practiced_band=args.practiced_band)
     report["midi_path"] = str(mid_path)
     report["singer_manifest_path"] = str(manifest_path)
     print(json.dumps(report, indent=2))
