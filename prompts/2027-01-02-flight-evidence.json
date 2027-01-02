@@ -1,0 +1,18 @@
+{
+  "date": "2027-01-02",
+  "model": "OpenAI Codex (GPT-6)",
+  "reasoning_level": null,
+  "base": "3efa3a8fb20e1e8b692a3c1bb8c3a9f5b0c7d72c",
+  "branch": "urHASA-connectome-mdl",
+  "research_commits": [
+    "a1bd337b9d298e68febe2d5516ec74f46155eb29",
+    "84df1ce7db24425451d5178330835a4b85318bf0",
+    "d8c649c224c2e5ff6d904089e83bef894bf0313d",
+    "22beb1344c12b3ba1cf093edc49839e2edbbd050",
+    "0fac00aa4a509116c90465740cf6f67b8dbea469",
+    "4495a6cd37d1f197d74dbb74ffc8d42b3e07f50a"
+  ],
+  "prompts": [
+    "OK, can you now use urH-ASA and actual flight recordings to narrow down the 2,400 candidate paths and identify which distributed circuits control each of the 6 DOF? Test on held-out perturbations and manoeuvres."
+  ]
+}
