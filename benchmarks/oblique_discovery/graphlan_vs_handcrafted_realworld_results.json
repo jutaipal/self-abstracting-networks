@@ -1,0 +1,245 @@
+{
+  "benchmark_1_megascale_unseen_domains": {
+    "n_variants": 51545,
+    "n_domains": 51,
+    "runtime_sec": 27.92,
+    "mode_A_pure_6_biophysical_features": {
+      "flat_linear_L2": {
+        "n_test": 51545,
+        "k_params": 7,
+        "r2": 0.2616,
+        "pearson_r": 0.5115,
+        "rmse": 0.8499,
+        "total_mdl_bits": 93481.0
+      },
+      "handcrafted_dense_poly2_hack": {
+        "n_test": 51545,
+        "k_params": 28,
+        "r2": 0.3237,
+        "pearson_r": 0.569,
+        "rmse": 0.8134,
+        "total_mdl_bits": 90381.8
+      },
+      "handcrafted_dense_poly3_hack": {
+        "n_test": 51545,
+        "k_params": 84,
+        "r2": 0.341,
+        "pearson_r": 0.5841,
+        "rmse": 0.8029,
+        "total_mdl_bits": 89854.7
+      },
+      "blind_graphlan_recursive_solver": {
+        "n_test": 51545,
+        "k_params": 16,
+        "r2": 0.3172,
+        "pearson_r": 0.5634,
+        "rmse": 0.8173,
+        "total_mdl_bits": 90640.4,
+        "mean_depth": 3.0,
+        "fold0_graphlan_wire": "#G{0:I0;1:I1;2:I2;3:I3;4:I4;5:I5;6:*(1,4);7:Q(1);8:*(1,3);9:G(3);10:*(2,9);11:*(2,3);12:*(3,4);13:*(0,12);14:*(4,7);15:*(4,11);16:O(4,1,5,3,2,6,7,8,10,11,12,13,14,15)}",
+        "fold0_wire_bits": "835.0 bits (167 chars)",
+        "fold0_equation": "y = -0.5497 -0.2675\u00b7Burial_8A +0.2148\u00b7dHydro -0.2183\u00b7ProGly +0.0698\u00b7dVol -0.0486\u00b7WT_Vol +0.1483\u00b7(dHydro * Burial_8A) -0.0728\u00b7(dHydro)^2 -0.0965\u00b7(dHydro * dVol) +0.0654\u00b7(WT_Vol * sgn(dVol)) +0.0783\u00b7(WT_Vol * dVol) +0.0559\u00b7(dVol * Burial_8A) -0.0597\u00b7(WT_Hydro * (dVol * Burial_8A)) -0.0449\u00b7(Burial_8A * (dHydro)^2) +0.0432\u00b7(Burial_8A * (WT_Vol * dVol))"
+      }
+    },
+    "mode_B_with_sub_pair_lookup_vs_2dir_hack": {
+      "flat_sub_pair_only": {
+        "n_test": 51545,
+        "k_params": 1,
+        "r2": 0.2429,
+        "pearson_r": 0.4933,
+        "rmse": 0.8606,
+        "total_mdl_bits": 94365.5
+      },
+      "handcrafted_2dir_biophysical_hack": {
+        "n_test": 51545,
+        "k_params": 6,
+        "r2": 0.3415,
+        "pearson_r": 0.5846,
+        "rmse": 0.8027,
+        "total_mdl_bits": 89218.4
+      },
+      "blind_graphlan_recursive_solver": {
+        "n_test": 51545,
+        "k_params": 11,
+        "r2": 0.3519,
+        "pearson_r": 0.5936,
+        "rmse": 0.7963,
+        "total_mdl_bits": 88665.6,
+        "mean_depth": 2.6,
+        "fold0_graphlan_wire": "#G{0:I0;1:I1;2:I2;3:I4;4:I5;5:I6;6:*(0,4);7:G(0);8:*(4,7);9:*(2,4);10:O(0,4,1,5,3,6,8,9)}",
+        "fold0_wire_bits": "445.0 bits (89 chars)",
+        "fold0_equation": "y = -0.6478 +0.4701\u00b7SubMean -0.3026\u00b7Burial_8A +0.1010\u00b7WT_Hydro -0.0639\u00b7ProGly -0.0443\u00b7dVol +0.0614\u00b7(SubMean * Burial_8A) +0.0498\u00b7(Burial_8A * sgn(SubMean)) +0.0639\u00b7(dHydro * Burial_8A)"
+      }
+    },
+    "shuffled_null_audit": {
+      "detected_depth": 0,
+      "accepted_seams": 0,
+      "wire": "#G{}"
+    }
+  },
+  "benchmark_2_human_cancer_enhancers_fold10": {
+    "K562": {
+      "n_train": 176994,
+      "n_test_fold10": 19670,
+      "selected_top_features": [
+        "ETS2",
+        "ETV1",
+        "ELK1",
+        "KLF4",
+        "ETV4",
+        "FLI1",
+        "ELF2",
+        "EHF",
+        "EGR1",
+        "ZNF444",
+        "GC",
+        "CpG"
+      ],
+      "flat_linear_L2": {
+        "n_test": 19670,
+        "k_params": 13,
+        "r2": 0.1695,
+        "pearson_r": 0.4119,
+        "rmse": 0.4423,
+        "total_mdl_bits": 17209.6
+      },
+      "handcrafted_2dir_dense_poly2_hack": {
+        "n_test": 19670,
+        "k_params": 91,
+        "r2": 0.2291,
+        "pearson_r": 0.4788,
+        "rmse": 0.4261,
+        "total_mdl_bits": 16708.1
+      },
+      "blind_graphlan_recursive_solver": {
+        "n_test": 19670,
+        "k_params": 10,
+        "r2": 0.181,
+        "pearson_r": 0.4258,
+        "rmse": 0.4392,
+        "total_mdl_bits": 16989.8,
+        "detected_depth": 2,
+        "braess_pruned": 0,
+        "graphlan_wire": "#G{0:I0;1:I1;2:I3;3:I4;4:I6;5:I7;6:I9;7:I10;8:I11;9:*(1,4);10:O(0,1,2,3,5,8,7,6,9)}",
+        "wire_bits": "415.0 bits (83 chars)",
+        "equation": "y = -0.1329 +0.0577\u00b7ETS2 +0.0925\u00b7ETV1 +0.0981\u00b7KLF4 -0.0707\u00b7ETV4 +0.0429\u00b7EHF +0.0796\u00b7CpG -0.0563\u00b7GC +0.0433\u00b7ZNF444 +0.0487\u00b7(ETV1 * ELF2)"
+      },
+      "shuffled_null_wire": "#G{}",
+      "shuffled_null_depth": 0
+    },
+    "HepG2": {
+      "n_train": 110628,
+      "n_test_fold10": 12298,
+      "selected_top_features": [
+        "ETS2",
+        "ETV1",
+        "ELK1",
+        "ETV4",
+        "FLI1",
+        "CTCF",
+        "ELF2",
+        "EHF",
+        "SPDEF",
+        "MEF2A",
+        "GC",
+        "CpG"
+      ],
+      "flat_linear_L2": {
+        "n_test": 12298,
+        "k_params": 13,
+        "r2": 0.1665,
+        "pearson_r": 0.408,
+        "rmse": 0.6637,
+        "total_mdl_bits": 17989.9
+      },
+      "handcrafted_2dir_dense_poly2_hack": {
+        "n_test": 12298,
+        "k_params": 91,
+        "r2": 0.1907,
+        "pearson_r": 0.4367,
+        "rmse": 0.654,
+        "total_mdl_bits": 18258.2
+      },
+      "blind_graphlan_recursive_solver": {
+        "n_test": 12298,
+        "k_params": 6,
+        "r2": 0.1721,
+        "pearson_r": 0.4151,
+        "rmse": 0.6614,
+        "total_mdl_bits": 17882.4,
+        "detected_depth": 2,
+        "braess_pruned": 3,
+        "graphlan_wire": "#G{0:I0;1:I1;2:I5;3:I10;4:I11;5:*(0,1);6:O(0,4,3,2,5)}",
+        "wire_bits": "270.0 bits (54 chars)",
+        "equation": "y = -0.2772 +0.1110\u00b7ETS2 +0.0883\u00b7CpG +0.0916\u00b7GC -0.1806\u00b7CTCF +0.0654\u00b7(ETS2 * ETV1)"
+      },
+      "shuffled_null_wire": "#G{}",
+      "shuffled_null_depth": 0
+    },
+    "K562_minus_HepG2_Switch": {
+      "n_matched_train": 14106,
+      "n_matched_test_fold10": 1534,
+      "selected_top_features": [
+        "POU3F2",
+        "POU2F1",
+        "POU4F1",
+        "MEF2A",
+        "FOXG1",
+        "POU3F1",
+        "FOXK1",
+        "EGR1",
+        "LMX1B",
+        "ZSCAN9",
+        "GC",
+        "CpG"
+      ],
+      "flat_linear_L2": {
+        "n_test": 1534,
+        "k_params": 13,
+        "r2": 0.3004,
+        "pearson_r": 0.5494,
+        "rmse": 0.3624,
+        "total_mdl_bits": 962.9
+      },
+      "handcrafted_2dir_dense_poly2_hack": {
+        "n_test": 1534,
+        "k_params": 91,
+        "r2": 0.3084,
+        "pearson_r": 0.5561,
+        "rmse": 0.3603,
+        "total_mdl_bits": 1362.8
+      },
+      "blind_graphlan_recursive_solver": {
+        "n_test": 1534,
+        "k_params": 3,
+        "r2": 0.2921,
+        "pearson_r": 0.5421,
+        "rmse": 0.3646,
+        "total_mdl_bits": 922.9,
+        "detected_depth": 1,
+        "braess_pruned": 0,
+        "graphlan_wire": "#G{0:I10;1:I11;2:O(0,1)}",
+        "wire_bits": "120.0 bits (24 chars)",
+        "equation": "y = +0.0441 -0.1157\u00b7GC -0.1112\u00b7CpG"
+      }
+    },
+    "runtime_sec": 21.25
+  },
+  "benchmark_3_cross_domain_homoiconic_metasleep": {
+    "universes_solved": [
+      "Real_MegaScale_Proteins",
+      "Real_K562_Enhancers",
+      "Real_HepG2_Enhancers",
+      "Real_K562_minus_HepG2_Switch"
+    ],
+    "solver_graphlan_wire": "#G{0:I0;1:I1;2:I2;3:W(0,1);4:L2(3);5:L1(4,2);6:SC(5);7:BR(6);8:OB(7);9:MS(2,7)}",
+    "solver_graphlan_bits": 395.0,
+    "macros_abstracted": {
+      "@0": "\u03bb(a,b):*(a,G(b))"
+    },
+    "raw_corpus_bits": 1995.0,
+    "compressed_corpus_bits": 1995.0,
+    "wire_bits_saved": 0.0,
+    "meta_sleep_bits_collapsed": 236.0
+  }
+}

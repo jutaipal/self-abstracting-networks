@@ -202,9 +202,9 @@ def compile_seams_to_graphlan(
 class GraphLanVM:
     """Executes the GraphLan-encoded `RecursiveSCurHASA` solver & compresses model graphs."""
 
-    def __init__(self, solver_graph: Optional[GraphProgram] = None, seed: int = 42) -> None:
+    def __init__(self, solver_graph: Optional[GraphProgram] = None, seed: int = 42, **solver_kwargs: Any) -> None:
         self.solver_graph = solver_graph or build_recursive_solver_graphlan()
-        self.engine = RecursiveSCurHASA(seed=seed)
+        self.engine = RecursiveSCurHASA(seed=seed, **solver_kwargs)
         self.model_graphs: List[GraphProgram] = []
 
     def execute_solver_graph(
