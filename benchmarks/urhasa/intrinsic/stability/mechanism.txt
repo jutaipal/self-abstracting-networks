@@ -1,0 +1,43 @@
+default_17011_0 0.17402 [('native', 'raw', 0.171407, False), ('conditional', 'raw', 0.171407, False)]
+default_18211_0 0.17402 [('native', 'raw', 0.171407, False), ('conditional', 'raw', 0.171407, False)]
+default_19403_0 0.17402 [('native', 'raw', 0.171407, False), ('conditional', 'raw', 0.171407, False)]
+vix_17011_0 1.52128 [('native', 'raw', 1.557598, False), ('conditional', 'raw', 1.557598, False)]
+vix_18211_0 1.52128 [('native', 'sets', 1.557598, False), ('conditional', 'sets', 1.557598, False)]
+vix_19403_0 1.52128 [('native', 'raw', 1.557598, False), ('conditional', 'raw', 1.557598, False)]
+wind_17011_0 1.47232 [('native', 'radius', 1.266288, False), ('conditional', 'radius', 1.266288, False)]
+wind_18211_0 1.47232 [('native', 'iteration', 1.257326, False), ('conditional', 'iteration', 1.257326, False)]
+wind_19403_0 1.47232 [('native', 'subtract', 1.257326, False), ('conditional', 'subtract', 1.257326, False)]
+wti_17011_0 1.20186 [('native', 'raw', 1.300781, True), ('conditional', 'raw', 1.300781, True)]
+wti_18211_0 1.20186 [('native', 'raw', 1.300781, True), ('conditional', 'raw', 1.300781, True)]
+wti_19403_0 1.20186 [('native', 'raw', 1.300781, True), ('conditional', 'raw', 1.300781, True)]
+0.95 native {'missing': 11, 'T': 1, 'switch': 0, 'accepted': 0, 'under_e': 1, 'beats_last': 1, 'large': 45}
+0.95 conditional {'missing': 11, 'T': 1, 'switch': 0, 'accepted': 0, 'under_e': 1, 'beats_last': 1, 'large': 45}
+0.95 average {'missing': 11, 'T': 1, 'switch': 0, 'accepted': 0, 'under_e': 1, 'beats_last': 1, 'large': 45}
+0.95 context {'missing': 11, 'T': 1, 'switch': 0, 'accepted': 0, 'under_e': 1, 'beats_last': 1, 'large': 45}
+0.95 pooled {'missing': 11, 'T': 1, 'switch': 0, 'accepted': 0, 'under_e': 1, 'beats_last': 1, 'large': 45}
+0.95 rotated {'missing': 11, 'T': 1, 'switch': 0, 'accepted': 0, 'under_e': 1, 'beats_last': 1, 'large': 45}
+1.0 native {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 7, 'beats_last': 6, 'large': 164}
+1.0 conditional {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 7, 'beats_last': 6, 'large': 164}
+1.0 average {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 7, 'beats_last': 6, 'large': 164}
+1.0 context {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 7, 'beats_last': 6, 'large': 164}
+1.0 pooled {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 7, 'beats_last': 6, 'large': 164}
+1.0 rotated {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 7, 'beats_last': 6, 'large': 164}
+1.05 native {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 164}
+1.05 conditional {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 164}
+1.05 average {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 164}
+1.05 context {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 164}
+1.05 pooled {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 164}
+1.05 rotated {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 164}
+1.2 native {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 164}
+1.2 conditional {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 164}
+1.2 average {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 164}
+1.2 context {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 164}
+1.2 pooled {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 164}
+1.2 rotated {'T': 12, 'switch': 0, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 164}
+null native {'T': 4, 'switch': 0, 'accepted': 0, 'under_e': 3, 'beats_last': 3, 'large': 995}
+null conditional {'T': 4, 'switch': 0, 'accepted': 0, 'under_e': 3, 'beats_last': 3, 'large': 995}
+terms 110 opposite signs 0
+fit_seconds 0.3864397605000005
+audit_seconds 0.016720189999999135
+native median q99 / persistence 3.17132008485892 mean coverage 0.9694443666954244
+conditional median q99 / persistence 3.17132008485892 mean coverage 0.9694443666954244

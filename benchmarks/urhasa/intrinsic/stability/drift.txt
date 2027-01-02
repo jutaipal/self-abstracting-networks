@@ -1,0 +1,42 @@
+default_17011_0 [100, 100, 100, 100, 100, 100, 100, 100] [('raw', 0.17140744620956055, False), ('raw', 0.17140744620956055, False)]
+default_18211_0 [100, 100, 100, 100, 100, 100, 100, 100] [('raw', 0.17140744620956055, False), ('raw', 0.17140744620956055, False)]
+default_19403_0 [100, 100, 100, 100, 100, 100, 100, 100] [('raw', 0.17140744620956055, False), ('raw', 0.17140744620956055, False)]
+vix_17011_0 [13, 13, 13, 13, 13, 13, 13, 13] [('raw', 1.5575977997927328, False), ('raw', 1.5575977997927328, False)]
+vix_18211_0 [13, 13, 13, 13, 13, 13, 13, 13] [('sets', 1.5575977997927328, False), ('sets', 1.5575977997927328, False)]
+vix_19403_0 [13, 13, 13, 13, 13, 13, 13, 13] [('raw', 1.5575977997927328, False), ('raw', 1.5575977997927328, False)]
+wind_17011_0 [0, 21, 21, 0, 17, 21, 0, 0] [('radius', 1.2662876699106043, False), ('radius', 1.2662876699106043, False)]
+wind_18211_0 [17, 0, 0, 21, 0, 0, 22, 21] [('iteration', 1.2573263095796612, False), ('raw', 1.2662876699106043, False)]
+wind_19403_0 [17, 21, 17, 21, 0, 21, 0, 17] [('subtract', 1.2573263095796612, False), ('raw', 1.2662876699106043, False)]
+wti_17011_0 [413, 413, 413, 413, 413, 413, 413, 413] [('raw', 1.3007813731867337, True), ('raw', 1.3007813731867337, True)]
+wti_18211_0 [413, 413, 413, 413, 413, 413, 413, 413] [('raw', 1.3007813731867337, True), ('raw', 1.3007813731867337, True)]
+wti_19403_0 [413, 413, 413, 413, 413, 413, 413, 413] [('raw', 1.3007813731867337, True), ('raw', 1.3007813731867337, True)]
+nonzero 86
+0 0.95 drift {'missing': 11, 'T': 1, 'switch': 0, 'accepted': 0, 'under_e': 1, 'beats_last': 1, 'large': 45}
+0 0.95 pooledDrift {'missing': 11, 'T': 1, 'switch': 0, 'accepted': 0, 'under_e': 1, 'beats_last': 1, 'large': 45}
+0 0.95 modelDrift {'missing': 11, 'T': 1, 'switch': 0, 'accepted': 0, 'under_e': 1, 'beats_last': 1, 'large': 45}
+0 1.0 drift {'T': 10, 'switch': 2, 'accepted': 3, 'under_e': 7, 'beats_last': 6, 'large': 168, 'L': 2}
+0 1.0 pooledDrift {'T': 10, 'switch': 2, 'accepted': 3, 'under_e': 7, 'beats_last': 6, 'large': 168, 'L': 2}
+0 1.0 modelDrift {'T': 10, 'switch': 2, 'accepted': 3, 'under_e': 7, 'beats_last': 6, 'large': 168, 'L': 2}
+0 1.05 drift {'T': 10, 'switch': 2, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 168, 'L': 2}
+0 1.05 pooledDrift {'T': 10, 'switch': 2, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 168, 'L': 2}
+0 1.05 modelDrift {'T': 10, 'switch': 2, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 168, 'L': 2}
+0 1.2 drift {'T': 10, 'switch': 2, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 168, 'L': 2}
+0 1.2 pooledDrift {'T': 10, 'switch': 2, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 168, 'L': 2}
+0 1.2 modelDrift {'T': 10, 'switch': 2, 'accepted': 3, 'under_e': 9, 'beats_last': 6, 'large': 168, 'L': 2}
+default_17011_1 [0, 0, 0, 0, 0, 0, 0, 0] [('raw', 1.0991828753973485, False), ('raw', 1.0991828753973485, False)]
+vix_17011_1 [0, 0, 0, 0, 0, 0, 0, 0] [('raw', 4.681189362442554, False), ('raw', 4.681189362442554, False)]
+wind_17011_1 [0, 0, 0, 0, 0, 0, 0, 0] [('raw', 1.4083878510019059, False), ('raw', 1.4083878510019059, False)]
+wti_17011_1 [0, 0, 0, 0, 0, 0, 0, 0] [('raw', 41.402920992395565, False), ('raw', 41.402920992395565, False)]
+nonzero 0
+1 0.95 drift {'missing': 4}
+1 0.95 pooledDrift {'missing': 4}
+1 0.95 modelDrift {'missing': 4}
+1 1.0 drift {'T': 4, 'switch': 0, 'accepted': 0, 'under_e': 2, 'beats_last': 3, 'large': 995}
+1 1.0 pooledDrift {'T': 4, 'switch': 0, 'accepted': 0, 'under_e': 2, 'beats_last': 3, 'large': 995}
+1 1.0 modelDrift {'T': 4, 'switch': 0, 'accepted': 0, 'under_e': 2, 'beats_last': 3, 'large': 995}
+1 1.05 drift {'T': 4, 'switch': 0, 'accepted': 0, 'under_e': 3, 'beats_last': 3, 'large': 995}
+1 1.05 pooledDrift {'T': 4, 'switch': 0, 'accepted': 0, 'under_e': 3, 'beats_last': 3, 'large': 995}
+1 1.05 modelDrift {'T': 4, 'switch': 0, 'accepted': 0, 'under_e': 3, 'beats_last': 3, 'large': 995}
+1 1.2 drift {'T': 4, 'switch': 0, 'accepted': 0, 'under_e': 4, 'beats_last': 3, 'large': 995}
+1 1.2 pooledDrift {'T': 4, 'switch': 0, 'accepted': 0, 'under_e': 4, 'beats_last': 3, 'large': 995}
+1 1.2 modelDrift {'T': 4, 'switch': 0, 'accepted': 0, 'under_e': 4, 'beats_last': 3, 'large': 995}
