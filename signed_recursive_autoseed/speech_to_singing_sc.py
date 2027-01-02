@@ -549,15 +549,17 @@ class SpeechToSingingSC:
         pcm_probe, sr = self._speak_word(phrase_text, length_scale=1.0)
         dur_base = max(0.20, len(pcm_probe) / sr)
         if self.style == "golden_bargain":
-            # Natural vocal phrasing (length_scale 1.48..2.02) + gentle stretch (<=1.38x)
-            # so phrases fill their musical bars cleanly without robotic TD-PSOLA buzz!
-            target_ls = float(np.clip((dur_musical / dur_base) * 0.94, 1.48, 2.02))
-            max_stretch = 1.38
-            lam_pitch = 0.88
-            micro_keep = 0.22
+            # Natural conversational flow on early syllables (length_scale 1.38..1.72, early stretch <=1.15x)
+            # while allocating the real singing sustain onto the FINAL stressed vowel of each phrase!
+            target_ls = float(np.clip((dur_musical / dur_base) * 0.78, 1.38, 1.78))
+            max_early_stretch = 1.16
+            max_final_stretch = 2.45
+            lam_pitch = 0.90
+            micro_keep = 0.20
         else:
             target_ls = float(np.clip((dur_musical / dur_base) * 0.96, 1.25, 2.25))
-            max_stretch = 1.65
+            max_early_stretch = 1.65
+            max_final_stretch = 1.65
             lam_pitch = 1.00
             micro_keep = 0.16
         pcm_sp, sr = self._speak_word(phrase_text, length_scale=target_ls)
@@ -569,9 +571,9 @@ class SpeechToSingingSC:
 
         # P-center anticipation for the phrase onset
         t_pcenter_sp = float(np.clip(spans[0][0] + 0.014, 0.0, min(0.16, 0.35 * dur_sp)))
-        dur_target = t_pcenter_sp + dur_musical
+        # Give phrase-final notes true human singing sustain (+0.22s natural bloom in golden_bargain!)
+        dur_target = t_pcenter_sp + dur_musical + (0.22 if self.style == "golden_bargain" else 0.0)
 
-        # Gentle global time alignment (<=1.28x in golden_bargain -> ZERO TD-PSOLA metallic buzz!)
         manip = call(snd, "To Manipulation", 0.008, 70.0, 520.0)
         pt = call(manip, "Extract pitch tier")
         dt = call(manip, "Extract duration tier")
@@ -580,20 +582,46 @@ class SpeechToSingingSC:
 
         core_spans: List[Tuple[float, float]] = []
         for s0, s1 in spans:
-            if s1 - s0 >= 0.065:
-                core_spans.append((s0 + 0.022, s1 - 0.022))
+            if s1 - s0 >= 0.060:
+                core_spans.append((s0 + 0.020, s1 - 0.020))
         if not core_spans:
             s0, s1 = max(spans, key=lambda ab: ab[1] - ab[0])
             core_spans = [(s0, s1)]
-        t_core = sum(c1 - c0 for c0, c1 in core_spans)
-        t_locked = max(0.0, dur_sp - t_core)
-        stretch = float(np.clip((dur_target - t_locked) / max(t_core, 0.08), 0.82, max_stretch))
+
+        # Phrase-Final Singing Sustain Allocation:
+        #   - Early vowel nuclei move briskly & naturally (0.95x..max_early_stretch)
+        #   - The FINAL vowel nucleus of the phrase holds & blooms (up to max_final_stretch)
+        #     so every line ends like a real human singer ("open aaair...", "all freeee...", "home in liiiight...")!
+        if self.style == "golden_bargain" and len(core_spans) >= 2:
+            early_spans = core_spans[:-1]
+            final_span = core_spans[-1]
+            t_early = sum(c1 - c0 for c0, c1 in early_spans)
+            t_final = max(0.04, final_span[1] - final_span[0])
+            t_locked = max(0.0, dur_sp - t_early - t_final)
+            early_s = float(np.clip(1.06, 0.92, max_early_stretch))
+            rem_need = dur_target - t_locked - early_s * t_early
+            final_s = float(np.clip(rem_need / t_final, 1.35, max_final_stretch))
+            span_stretches = [(c0, c1, early_s) for c0, c1 in early_spans] + [(final_span[0], final_span[1], final_s)]
+            stretch = final_s
+        elif self.style == "golden_bargain":
+            # Single-word phrase ("dark"): keep onset/coda crisp and bloom the central vowel!
+            c0, c1 = core_spans[0]
+            t_final = max(0.04, c1 - c0)
+            t_locked = max(0.0, dur_sp - t_final)
+            final_s = float(np.clip((dur_target - t_locked) / t_final, 1.35, max_final_stretch))
+            span_stretches = [(c0, c1, final_s)]
+            stretch = final_s
+        else:
+            t_core = sum(c1 - c0 for c0, c1 in core_spans)
+            t_locked = max(0.0, dur_sp - t_core)
+            stretch = float(np.clip((dur_target - t_locked) / max(t_core, 0.08), 0.82, max_early_stretch))
+            span_stretches = [(c0, c1, stretch) for c0, c1 in core_spans]
 
         call(dt, "Add point", 0.0, 1.0)
-        for c0, c1 in core_spans:
+        for c0, c1, sf in span_stretches:
             call(dt, "Add point", max(0.001, c0 - 0.010), 1.0)
-            call(dt, "Add point", c0, stretch)
-            call(dt, "Add point", c1, stretch)
+            call(dt, "Add point", c0, sf)
+            call(dt, "Add point", c1, sf)
             call(dt, "Add point", min(dur_sp - 0.001, c1 + 0.010), 1.0)
         call(dt, "Add point", dur_sp, 1.0)
 
@@ -601,8 +629,8 @@ class SpeechToSingingSC:
         n_pts = max(64, int(round(dur_sp / 0.006)))
         ts_grid = np.linspace(0.0, dur_sp, n_pts)
         dt_vals = np.ones_like(ts_grid)
-        for c0, c1 in core_spans:
-            dt_vals[(ts_grid >= c0) & (ts_grid <= c1)] = stretch
+        for c0, c1, sf in span_stretches:
+            dt_vals[(ts_grid >= c0) & (ts_grid <= c1)] = sf
         t_sung = np.cumsum(np.r_[0.0, np.diff(ts_grid) * 0.5 * (dt_vals[:-1] + dt_vals[1:])])
         pcenter_sung = float(np.interp(t_pcenter_sp, ts_grid, t_sung))
 
